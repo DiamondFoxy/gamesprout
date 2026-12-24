@@ -11,7 +11,7 @@
 | Godot                | Yes    | Yes     | Yes              | Yes   | 4.8                      |
 | Roblox Studio        | No     | Yes     | Yes              | Yes   | Yes                      |
 | GameMaker            | No     | Yes     | Yes              | Yes   | LTS 2026                 |
-| Clickteam Fusion 2.5 | No     | No      | One              | Yes   | Free edition             |
+| Clickteam Fusion 2.5 | No     | Yes     | Yes              | Yes   | Free edition             |
 | GDevelop             | No     | No      | One              | No    | No                       |
 | Phaser and web       | No     | No      | A few            | No    | Not needed               |
 | Construct 3          | No     | No      | General only     | No    | No                       |

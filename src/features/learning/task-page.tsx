@@ -61,6 +61,7 @@ const languageNames: Record<Snippet["lang"], string> = {
   gdscript: "GDScript",
   luau: "Luau",
   gml: "GML",
+  events: "Events",
   nodes: "Visual Editor nodes",
   text: "Text",
 };
@@ -72,9 +73,39 @@ const highlightAs: Partial<Record<Snippet["lang"], string>> = {
   gml: "gml",
 };
 
+/** Clickteam events: a "When:" line starts a row, the other lines are its actions. */
+function EventRows({ text }: { text: string }) {
+  return (
+    <div className="task-events">
+      {text.split("\n").map((line, index) => (
+        <p
+          key={index}
+          className={
+            line.startsWith("When:")
+              ? "task-events-condition"
+              : "task-events-action"
+          }
+        >
+          {line}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export function CodeSnippet({ snippet }: { snippet: Snippet }) {
   const [copied, setCopied] = useState("");
   const language = highlightAs[snippet.lang];
+  // Events are chosen from menus, so there is nothing to copy.
+  if (snippet.lang === "events")
+    return (
+      <div className="task-code">
+        <div className="task-code-bar task-events-bar">
+          <span>{languageNames.events}</span>
+        </div>
+        <EventRows text={snippet.text} />
+      </div>
+    );
   return (
     <div className="task-code">
       <div className="task-code-bar">

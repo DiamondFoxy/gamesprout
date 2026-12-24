@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Clickteam Fusion Starter: a free course of six lessons that builds a small coin game with events instead of typed code. Choose Clickteam in Tutorials or Clickteam Fusion in the first guide, or search for it.
 - Add GameMaker Starter: a free course of six lessons that builds a small coin game, from an empty project to walls, a score and an ending. Choose GameMaker in Tutorials or in the first guide, or search for it.
 - Fix lessons that were slightly wider than a phone screen because of a picture label.
 - Add Roblox Studio Starter: a free course of six lessons that builds a small coin game, from an empty place to a score and lava. Choose Roblox in Tutorials or in the first guide, or search for it.

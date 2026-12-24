@@ -1,0 +1,199 @@
+{
+  "id": "clickteam-fusion-starter-4-s1",
+  "kind": "tutorial",
+  "title": "The Event Editor: Collect a coin with an event",
+  "parent": "clickteam-fusion-starter-4",
+  "order": 1,
+  "what": {
+    "goal": "Make a coin and your first event, so the coin disappears when the player touches it.",
+    "why": "Events are the rules of your game. Each row has a condition, “when this happens”, and actions, “do that”. Clickteam Fusion uses them instead of typed code.",
+    "result": "A coin that disappears when you move into it.",
+    "image": "/learning/photo/clickteam/play.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Move without code"]
+  },
+  "engines": ["clickteam"],
+  "where": {
+    "clickteam": {
+      "available": true,
+      "name": "Event Editor",
+      "breadcrumb": [["Toolbar", "Event Editor"]],
+      "panel": "Event Editor",
+      "image": "/learning/photo/clickteam/events.jpg",
+      "notes": "Conditions are in the column on the left. Every object has its own column, and a tick means that the object has an action in that row.",
+      "verified": true,
+      "docs": "https://docs.clickteam.com/clickteam-fusion/the-editors/the-event-editor/",
+      "highlight": [
+        {
+          "label": "Conditions",
+          "box": [0.4, 17.8, 46.5, 65.2]
+        },
+        {
+          "label": "Actions",
+          "box": [47.2, 17.8, 50.9, 65.2]
+        }
+      ]
+    }
+  },
+  "how": {
+    "clickteam": {
+      "steps": [
+        {
+          "action": "Insert another Active object to the right of the player.",
+          "where": "Create new object ▸ Active",
+          "image": "/learning/photo/clickteam/objects.jpg",
+          "highlight": [
+            {
+              "label": "Active",
+              "box": [35.1, 15, 11.7, 10]
+            }
+          ]
+        },
+        {
+          "action": "Double-click it and press Clear. Choose the Ellipse tool, the filled shape and yellow, then drag from corner to corner. Press OK.",
+          "where": "Picture editor ▸ Ellipse tool",
+          "image": "/learning/photo/clickteam/circle.jpg",
+          "see": "A yellow circle.",
+          "highlight": [
+            {
+              "label": "Ellipse tool",
+              "box": [5.2, 33.8, 4.2, 4]
+            },
+            {
+              "label": "Filled shape",
+              "box": [7, 49.5, 4.2, 4.3]
+            },
+            {
+              "label": "Colours",
+              "box": [83.6, 6.3, 15.2, 47]
+            }
+          ]
+        },
+        {
+          "action": "Change its name to Coin.",
+          "where": "Properties ▸ About ▸ Name",
+          "image": "/learning/photo/clickteam/name.jpg",
+          "see": "The Workspace shows Player and Coin.",
+          "highlight": [
+            {
+              "label": "About tab",
+              "box": [37, 12.6, 5.2, 5.6]
+            },
+            {
+              "label": "Name",
+              "box": [1.2, 24.8, 40.9, 4.8]
+            }
+          ]
+        },
+        {
+          "action": "Press Event Editor in the toolbar, or Ctrl+E. Then click New condition.",
+          "where": "Toolbar ▸ Event Editor",
+          "image": "/learning/photo/clickteam/toolbar.jpg",
+          "see": "A window with pictures of everything you can test.",
+          "highlight": [
+            {
+              "label": "Event Editor",
+              "box": [45.8, 9.3, 2.6, 6.5]
+            }
+          ]
+        },
+        {
+          "action": "Right-click Player. Choose Collisions, then Another object. Select Coin and press OK.",
+          "where": "New condition ▸ Player ▸ Collisions ▸ Another object",
+          "image": "/learning/photo/clickteam/collide.jpg",
+          "see": "Row 1 says “Collision between” with both pictures.",
+          "highlight": [
+            {
+              "label": "Another object",
+              "box": [59.5, 35.2, 20, 4.8]
+            }
+          ]
+        },
+        {
+          "action": "In row 1, right-click the empty square under Coin and choose Destroy.",
+          "where": "Event Editor ▸ Coin ▸ Destroy",
+          "image": "/learning/photo/clickteam/destroy.jpg",
+          "code": {
+            "lang": "events",
+            "text": "When: Collision between Player and Coin\nCoin ▸ Destroy"
+          },
+          "see": "A tick in the square.",
+          "highlight": [
+            {
+              "label": "Destroy",
+              "box": [74.5, 91.2, 7.5, 4.6]
+            }
+          ]
+        },
+        {
+          "action": "Press Run Frame and move into the coin.",
+          "where": "Toolbar ▸ Run Frame",
+          "image": "/learning/photo/clickteam/toolbar.jpg",
+          "see": "The coin disappears.",
+          "highlight": [
+            {
+              "label": "Run Frame",
+              "box": [87.9, 9.3, 2.6, 6.5]
+            }
+          ]
+        }
+      ],
+      "check": "The coin disappears as soon as the player touches it.",
+      "mistakes": [
+        {
+          "problem": "The player disappears instead of the coin.",
+          "fix": "The tick is in the wrong column. Delete it, then right-click the square under Coin."
+        },
+        {
+          "problem": "You can’t find the coin’s column.",
+          "fix": "The pictures at the top are your objects. Hold the pointer over one to see its name."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a tick in the event grid mean?",
+      "options": [
+        "That object has an action in this row",
+        "The row was tested and works",
+        "The object is visible"
+      ],
+      "correct": 0,
+      "explanation": "The row says when something happens. The tick under an object says that the object does something then.",
+      "review": 6
+    },
+    {
+      "type": "location",
+      "prompt": "In Clickteam Fusion, where do you find Event Editor?",
+      "options": [
+        "Toolbar ▸ Event Editor",
+        "Insert ▸ New Object ▸ Counter",
+        "Event Editor ▸ New condition"
+      ],
+      "correct": 0,
+      "explanation": "Clickteam: Toolbar ▸ Event Editor. It is in the Event Editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Clickteam Fusion steps in order.",
+      "options": [
+        "Insert another Active object to the right of the player.",
+        "Double-click it and press Clear. Choose the Ellipse tool, the filled shape and yellow, then drag from corner to corner. Press OK.",
+        "Change its name to Coin.",
+        "Press Event Editor in the toolbar, or Ctrl+E. Then click New condition."
+      ],
+      "correct": 0,
+      "explanation": "In Clickteam Fusion: 1. Insert another Active object to the right of the player. 2. Double-click it and press Clear. Choose the Ellipse tool, the filled shape and yellow, then drag from corner to corner. Press OK. 3. Change its name to Coin. 4. Press Event Editor in the toolbar, or Ctrl+E. Then click New condition.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

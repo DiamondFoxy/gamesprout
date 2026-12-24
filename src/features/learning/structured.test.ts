@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and at least 40 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(190);
+    expect(count("tutorial")).toBe(202);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBeGreaterThanOrEqual(40);
   });
@@ -74,17 +74,19 @@ describe("structured learning content", () => {
     }
   });
 
-  it("keeps the Roblox and GameMaker courses to their own engine", () => {
+  it("keeps the Roblox, GameMaker and Clickteam courses to their own engine", () => {
     const own = items.filter((item) => item.engines);
-    expect(own).toHaveLength(24);
+    expect(own).toHaveLength(36);
     for (const item of own) {
       const [engine] = item.engines!;
       expect(item.id).toMatch(
-        engine === "roblox"
-          ? /^roblox-studio-starter-\d-s[12]$/
-          : /^gamemaker-starter-\d-s[12]$/,
+        {
+          roblox: /^roblox-studio-starter-\d-s[12]$/,
+          gamemaker: /^gamemaker-starter-\d-s[12]$/,
+          clickteam: /^clickteam-fusion-starter-\d-s[12]$/,
+        }[engine as "roblox" | "gamemaker" | "clickteam"],
       );
-      expect(["roblox", "gamemaker"]).toContain(engine);
+      expect(["roblox", "gamemaker", "clickteam"]).toContain(engine);
       expect(Object.keys(item.where)).toEqual([engine]);
       expect(Object.keys(item.how)).toEqual([engine]);
       expect(new Set(item.questions.map((q) => q.options.join())).size).toBe(3);
@@ -93,7 +95,7 @@ describe("structured learning content", () => {
       expect(Object.keys(item.where), item.id).toHaveLength(4);
   });
 
-  it("shows real Unity, Unreal, Roblox and GameMaker screenshots with highlights inside the photo", () => {
+  it("shows real Unity, Unreal, Roblox, GameMaker and Clickteam screenshots with highlights inside the photo", () => {
     for (const item of items)
       for (const engine of enginesOf(item)) {
         if (engine === "visual" || engine === "godot") continue;

@@ -13,11 +13,12 @@
 //   na: "Not built in. Closest alternative: ...",  // marks the feature unavailable
 //   notes: "Extra note",
 // }
-// `engines` on a lesson lists the only engines it covers (Roblox and GameMaker lessons).
+// `engines` on a lesson lists the only engines it covers (Roblox, GameMaker and Clickteam lessons).
 export const engines = ["visual", "unity", "unreal", "godot"];
 export const enginesOf = (spec) => spec.engines ?? engines;
 export const engineShort = {
   gamemaker: "GameMaker",
+  clickteam: "Clickteam",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -26,6 +27,7 @@ export const engineShort = {
 };
 export const engineTitle = {
   gamemaker: "GameMaker",
+  clickteam: "Clickteam Fusion",
   visual: "our Visual Editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -163,6 +165,14 @@ export const play = {
     v: true,
     docs: "https://manual.gamemaker.io/lts/en/Introduction/The_Start_Page.htm",
     others: ["File ▸ Save Project", "Asset Browser ▸ Room1"],
+  },
+  clickteam: {
+    name: "Run Frame",
+    at: [["Toolbar", "Run Frame"]],
+    panel: "Game window",
+    v: true,
+    docs: "https://docs.clickteam.com/clickteam-fusion/exploring-the-screen/the-run-toolbar/",
+    others: ["File ▸ Save", "Workspace ▸ Frame 1"],
   },
   visual: {
     name: "Play",

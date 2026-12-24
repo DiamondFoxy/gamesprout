@@ -8,7 +8,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Unit tests (Vitest)                   | 195 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 247 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
+| Browser tests, desktop and phone size | 263 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -20,6 +20,8 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
+In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
 **Arabic**
 
 - 17 screens on desktop and phone size: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
@@ -30,6 +32,11 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 - All 100 links were opened on 24 December 2026. Most answered the link script. Six websites refuse scripts and were opened in other ways.
 - Search, type and licence filters, reload, empty result, licence text and links on desktop and phone size.
+
+**Clickteam Fusion Starter**
+
+- The finished game was built in the Clickteam Fusion window with the same menus as the lessons, saved, and played with the keyboard. The player moved, each of the five coins disappeared and added 1, the win message showed after the last coin, the player stopped at the top, bottom and left edges, and R started the game again with 0 coins. The right edge was not tried.
+- Every lesson opens and keeps its ticked steps after a reload, as a guest, a learner and an admin, on desktop and phone size, without sideways scrolling. The course filter, both searches, the first guide and the event rows were tested.
 
 **GameMaker Starter**
 

@@ -274,9 +274,15 @@ export function withWhereMaps(item) {
       if (real.highlight.length) where.highlight = real.highlight;
     } else where.image = wherePicture(engine, where.panel);
   }
-  // ③ steps: each Unity, Unreal, Roblox and GameMaker step shows the real editor with the
+  // ③ steps: each Unity, Unreal, Roblox, GameMaker and Clickteam step shows the real editor with the
   // panel from its location ("Inspector ▸ Add Component") outlined.
-  for (const engine of ["unity", "unreal", "roblox", "gamemaker"]) {
+  for (const engine of [
+    "unity",
+    "unreal",
+    "roblox",
+    "gamemaker",
+    "clickteam",
+  ]) {
     for (const step of item.how[engine]?.steps ?? []) {
       if (step.image) continue;
       const real = wherePhoto(engine, step.where);

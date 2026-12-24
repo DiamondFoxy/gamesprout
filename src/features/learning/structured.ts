@@ -5,10 +5,12 @@
  * admin edits or by the public content feed.
  */
 export const engineIds = ["visual", "unity", "unreal", "godot"] as const;
-/** Roblox Studio and GameMaker have their own lessons; the shared lessons don't cover them. */
-export type EngineId = (typeof engineIds)[number] | "roblox" | "gamemaker";
+/** Roblox Studio, GameMaker and Clickteam Fusion have their own lessons; the shared lessons don't cover them. */
+export type EngineId =
+  (typeof engineIds)[number] | "roblox" | "gamemaker" | "clickteam";
 export const engineNames: Record<EngineId, string> = {
   gamemaker: "GameMaker",
+  clickteam: "Clickteam Fusion",
   visual: "Our Visual Editor",
   unity: "Unity 6 LTS",
   unreal: "Unreal 5.4+",
@@ -17,6 +19,7 @@ export const engineNames: Record<EngineId, string> = {
 };
 export const engineShort: Record<EngineId, string> = {
   gamemaker: "GameMaker",
+  clickteam: "Clickteam",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -31,7 +34,7 @@ export const kindFolders: Record<ItemKind, string> = {
 };
 
 export interface Snippet {
-  /** csharp (Unity), blueprint / cpp (Unreal), gdscript (Godot), luau (Roblox), gml (GameMaker), nodes (our editor) */
+  /** csharp (Unity), blueprint / cpp (Unreal), gdscript (Godot), luau (Roblox), gml (GameMaker), events (Clickteam rows), nodes (our editor) */
   lang:
     | "csharp"
     | "cpp"
@@ -39,6 +42,7 @@ export interface Snippet {
     | "gdscript"
     | "luau"
     | "gml"
+    | "events"
     | "nodes"
     | "text";
   text: string;

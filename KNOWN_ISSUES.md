@@ -17,6 +17,17 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
+**Clickteam Fusion Starter**
+
+- Checked in Clickteam Fusion 2.5 Free Edition on Windows. Clickteam Fusion runs on Windows only.
+- The exact limits of the Free Edition were not found. The program says that objects and events are limited. For its free export it names 3 frames, 30 active objects, 100 backdrop objects, 150 events, and no global events or behaviors. The course uses 1 frame, 6 Active objects and 4 events, and the program showed no limit message.
+- Three tips were not tried in the program: changing Speed to 30, deleting a tick in the wrong column, and copies made with Clone Object having no events.
+- Nobody else has followed the lessons from start to finish yet.
+- Some pictures show the finished project, so they contain objects that the learner adds later.
+- Exporting a finished game was not tested and is not part of the course.
+- Lessons are in English only. Code Lab has no Clickteam exercises.
+- The warning below about publishing the online content also applies to these lessons.
+
 **GameMaker Starter**
 
 - Checked in GameMaker LTS 2026 on Windows, without signing in. Other versions can look different. The Mac shortcut is the usual Mac key and was not tested.

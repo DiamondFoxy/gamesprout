@@ -1,0 +1,182 @@
+{
+  "id": "clickteam-fusion-starter-5-s1",
+  "kind": "tutorial",
+  "title": "Score and more coins: Count the coins",
+  "parent": "clickteam-fusion-starter-5",
+  "order": 1,
+  "what": {
+    "goal": "Show a score, add one point for each coin and make five coins at once.",
+    "why": "One event can have many actions, and it works for every copy of an object. That is why a small list of events can run a whole game.",
+    "result": "Five coins and a number that goes up by 1 for each coin.",
+    "image": "/learning/photo/clickteam/play.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["The Event Editor"]
+  },
+  "engines": ["clickteam"],
+  "where": {
+    "clickteam": {
+      "available": true,
+      "name": "Counter object",
+      "breadcrumb": [["Insert", "New Object", "Counter"]],
+      "panel": "Create new object with Counter",
+      "image": "/learning/photo/clickteam/objects.jpg",
+      "notes": "A Counter stores a number and shows it on the screen. It starts at 0.",
+      "verified": true,
+      "docs": "https://docs.clickteam.com/clickteam-fusion/the-editors/the-event-editor-menus/",
+      "highlight": [
+        {
+          "label": "Counter",
+          "box": [35.1, 45, 11.7, 10]
+        }
+      ]
+    }
+  },
+  "how": {
+    "clickteam": {
+      "steps": [
+        {
+          "action": "Open the Frame Editor with its toolbar button or Ctrl+M.",
+          "where": "Toolbar ▸ Frame Editor",
+          "image": "/learning/photo/clickteam/toolbar.jpg",
+          "highlight": [
+            {
+              "label": "Frame Editor",
+              "box": [42.8, 9.3, 2.6, 6.5]
+            }
+          ]
+        },
+        {
+          "action": "Insert a Counter object in the top left corner.",
+          "where": "Create new object ▸ Counter",
+          "image": "/learning/photo/clickteam/objects.jpg",
+          "see": "The number 0.",
+          "highlight": [
+            {
+              "label": "Counter",
+              "box": [35.1, 45, 11.7, 10]
+            }
+          ]
+        },
+        {
+          "action": "Right-click the coin and choose Duplicate.",
+          "where": "Frame Editor ▸ Coin ▸ Duplicate",
+          "image": "/learning/photo/clickteam/coinmenu.jpg",
+          "see": "A window with Rows and Columns.",
+          "highlight": [
+            {
+              "label": "Duplicate",
+              "box": [12.1, 38.3, 31.8, 3.7]
+            }
+          ]
+        },
+        {
+          "action": "Set Rows to 5 and Row Spacing to 40, then press OK. If a coin is outside the frame, drag it back in.",
+          "where": "Duplicate Object",
+          "image": "/learning/photo/clickteam/duplicate.jpg",
+          "see": "Five coins below each other.",
+          "highlight": [
+            {
+              "label": "Rows",
+              "box": [32.2, 45.1, 30.4, 8.6]
+            },
+            {
+              "label": "Row Spacing",
+              "box": [20.9, 67.4, 41.7, 8.6]
+            }
+          ]
+        },
+        {
+          "action": "Open the Event Editor. In row 1, right-click the square under the Counter and choose Add to Counter.",
+          "where": "Event Editor ▸ Counter ▸ Add to Counter",
+          "image": "/learning/photo/clickteam/objects.jpg",
+          "see": "A window that asks for a number.",
+          "highlight": [
+            {
+              "label": "Counter",
+              "box": [35.1, 45, 11.7, 10]
+            }
+          ]
+        },
+        {
+          "action": "Type 1 and press OK.",
+          "where": "Add to Counter window",
+          "image": "",
+          "code": {
+            "lang": "events",
+            "text": "When: Collision between Player and Coin\nCoin ▸ Destroy\nCounter ▸ Add to Counter ▸ 1"
+          },
+          "see": "Row 1 now has a tick under Coin and under Counter."
+        },
+        {
+          "action": "Press Run Frame and collect the coins.",
+          "where": "Toolbar ▸ Run Frame",
+          "image": "/learning/photo/clickteam/toolbar.jpg",
+          "see": "The number goes up by 1 for each coin.",
+          "highlight": [
+            {
+              "label": "Run Frame",
+              "box": [87.9, 9.3, 2.6, 6.5]
+            }
+          ]
+        }
+      ],
+      "check": "The number starts at 0 and is 5 after the last coin.",
+      "mistakes": [
+        {
+          "problem": "You get 25 rows of coins instead of 5.",
+          "fix": "The 5 was added after the old number. Press Ctrl+Z, open Duplicate again and delete the old number before you type."
+        },
+        {
+          "problem": "Only the first coin works.",
+          "fix": "The others were made with Clone Object, which makes a new object without events. Delete them and use Duplicate."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "spot",
+      "prompt": "The coins disappear, but the score stays 0. What is missing in this event?",
+      "options": [
+        "An action under Counter",
+        "A second condition",
+        "Another Player object"
+      ],
+      "correct": 0,
+      "explanation": "The row needs a tick under Counter too, with Add to Counter and the number 1.",
+      "review": 5,
+      "code": "When: Collision between Player and Coin\nCoin ▸ Destroy"
+    },
+    {
+      "type": "location",
+      "prompt": "In Clickteam Fusion, where do you find Counter object?",
+      "options": [
+        "Insert ▸ New Object ▸ Counter",
+        "Event Editor ▸ New condition",
+        "Workspace Toolbar ▸ Application 1 ▸ Frame 1"
+      ],
+      "correct": 0,
+      "explanation": "Clickteam: Insert ▸ New Object ▸ Counter. It is in the Create new object with Counter.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Clickteam Fusion steps in order.",
+      "options": [
+        "Open the Frame Editor with its toolbar button or Ctrl+M.",
+        "Insert a Counter object in the top left corner.",
+        "Right-click the coin and choose Duplicate.",
+        "Set Rows to 5 and Row Spacing to 40, then press OK. If a coin is outside the frame, drag it back in."
+      ],
+      "correct": 0,
+      "explanation": "In Clickteam Fusion: 1. Open the Frame Editor with its toolbar button or Ctrl+M. 2. Insert a Counter object in the top left corner. 3. Right-click the coin and choose Duplicate. 4. Set Rows to 5 and Row Spacing to 40, then press OK. If a coin is outside the frame, drag it back in.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

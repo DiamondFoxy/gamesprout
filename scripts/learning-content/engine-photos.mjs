@@ -231,11 +231,11 @@ const gmCrops = {
   gui: [225, 186, 1008, 435],
   game: [0, 0, 1366, 768],
 };
-const G = (shot, ...boxes) => {
-  const [left, top, width, height] = gmCrops[shot];
+const cropped = (engine, crops, shot, boxes) => {
+  const [left, top, width, height] = crops[shot];
   const part = (value, all) => Math.round((value / all) * 1000) / 10;
   return {
-    image: photo("gamemaker", shot),
+    image: photo(engine, shot),
     highlight: boxes.map(([label, [x, y, w, h]]) => ({
       label,
       box: [
@@ -247,6 +247,7 @@ const G = (shot, ...boxes) => {
     })),
   };
 };
+const G = (shot, ...boxes) => cropped("gamemaker", gmCrops, shot, boxes);
 const gm = {
   assets: ["Asset Browser", [1240, 78, 204, 292]],
   room: ["Room editor", [384, 90, 848, 505]],
@@ -324,9 +325,154 @@ const gamemakerViews = [
   [/asset browser/, G("room", gm.assets)],
 ];
 
+/* ---------- Clickteam Fusion: the same units as the GameMaker pictures ---------- */
+const ctCrops = {
+  filemenu: [0, 0, 300, 262],
+  toolbar: [0, 17, 570, 215],
+  frame: [0, 17, 1060, 740],
+  background: [0, 440, 330, 270],
+  objects: [540, 210, 376, 360],
+  textobject: [540, 210, 376, 360],
+  draw: [526, 188, 406, 404],
+  circle: [526, 194, 402, 396],
+  name: [0, 440, 330, 270],
+  movetype: [0, 450, 330, 335],
+  movement: [0, 440, 330, 270],
+  coinmenu: [780, 270, 330, 350],
+  duplicate: [610, 285, 230, 175],
+  events: [145, 73, 460, 135],
+  condition: [88, 50, 300, 290],
+  collide: [88, 50, 400, 290],
+  destroy: [145, 73, 560, 285],
+  nocoins: [88, 50, 490, 290],
+  restart: [145, 73, 460, 335],
+  appear: [145, 73, 760, 390],
+  stop: [145, 73, 700, 345],
+  edge: [0, 0, 345, 478],
+  text: [0, 440, 330, 270],
+  hidden: [0, 440, 330, 270],
+  win: [498, 216, 460, 382],
+};
+const F = (shot, ...boxes) => cropped("clickteam", ctCrops, shot, boxes);
+const ct = {
+  workspace: ["Workspace", [2, 75, 140, 140]],
+  properties: ["Properties", [2, 445, 140, 300]],
+  frame: ["Your frame", [584, 237, 455, 341]],
+};
+const clickteamViews = [
+  [/file ▸ new/, F("filemenu", ["New", [22, 35, 160, 12]])],
+  [/file ▸ save/, F("filemenu", ["Save", [22, 82, 160, 12]])],
+  [/workspace and properties/, F("frame", ct.workspace, ct.properties)],
+  [/workspace/, F("toolbar", ["Frame 1", [28, 104, 50, 13]])],
+  [
+    /background color/,
+    F(
+      "background",
+      ["Background color", [4, 562, 69, 12]],
+      ["Green", [105, 585, 12, 12]],
+    ),
+  ],
+  [/properties ▸ settings/, F("background", ["Settings", [4, 474, 16, 15]])],
+  [/insert/, F("toolbar", ["Insert menu", [100, 19, 26, 12]])],
+  [/counter$/, F("objects", ["Counter", [672, 372, 44, 36]])],
+  [/text ▸ string/, F("textobject", ["String", [728, 266, 38, 34]])],
+  [/create new object/, F("objects", ["Active", [672, 264, 44, 36]])],
+  [/picture editor ▸ clear/, F("draw", ["Clear", [532, 217, 14, 14]])],
+  [
+    /fill tool/,
+    F(
+      "draw",
+      ["Fill tool", [530, 345, 18, 16]],
+      ["Colours", [862, 219, 61, 186]],
+    ),
+  ],
+  [
+    /ellipse tool/,
+    F(
+      "circle",
+      ["Ellipse tool", [547, 328, 17, 16]],
+      ["Filled shape", [554, 390, 17, 17]],
+      ["Colours", [862, 219, 61, 186]],
+    ),
+  ],
+  [
+    /about ▸ name/,
+    F("name", ["About tab", [122, 474, 17, 15]], ["Name", [4, 507, 135, 13]]),
+  ],
+  [
+    /movement ▸ type/,
+    F(
+      "movetype",
+      ["Type", [4, 521, 135, 16]],
+      ["Eight Directions", [84, 602, 150, 13]],
+    ),
+  ],
+  [/movement ▸ speed/, F("movement", ["Speed", [4, 591, 135, 13]])],
+  [/movement ▸ stop/, F("stop", ["Stop", [682, 174, 26, 14]])],
+  [/movement tab/, F("movetype", ["Movement tab", [42, 474, 18, 15]])],
+  [
+    /movement/,
+    F(
+      "movement",
+      ["Movement tab", [42, 462, 18, 15]],
+      ["Type", [4, 508, 135, 15]],
+    ),
+  ],
+  [/paragraph/, F("text", ["Paragraph 1", [4, 505, 135, 13]])],
+  [
+    /visible at start/,
+    F(
+      "hidden",
+      ["Display Options tab", [21, 462, 17, 15]],
+      ["Visible at start", [6, 497, 76, 13]],
+    ),
+  ],
+  [/coin ▸ duplicate/, F("coinmenu", ["Duplicate", [820, 404, 105, 13]])],
+  [
+    /duplicate object/,
+    F(
+      "duplicate",
+      ["Rows", [684, 364, 70, 15]],
+      ["Row Spacing", [658, 403, 96, 15]],
+    ),
+  ],
+  [/another object/, F("collide", ["Another object", [326, 152, 80, 14]])],
+  [/pick or count/, F("nocoins", ["All destroyed", [326, 246, 124, 14]])],
+  [/keyboard picture/, F("condition", ["Keyboard picture", [271, 97, 36, 32]])],
+  [/test position/, F("edge", ["Pointing out", [84, 135, 180, 205]])],
+  [/coin ▸ destroy/, F("destroy", ["Destroy", [562, 333, 42, 13]])],
+  [/add to counter$/, F("events", ["Square under Counter", [553, 98, 22, 22]])],
+  [/visibility/, F("appear", ["Reappear", [760, 197, 92, 14]])],
+  [/restart the/, F("restart", ["Restart", [438, 203, 100, 14]])],
+  // These small windows have no picture of their own.
+  [/add to counter window/, null],
+  [/four events/, F("events", ["Your events", [147, 97, 214, 88]])],
+  [/toolbar ▸ event editor/, F("toolbar", ["Event Editor", [261, 37, 15, 14]])],
+  [/toolbar ▸ frame editor/, F("toolbar", ["Frame Editor", [244, 37, 15, 14]])],
+  [/run frame/, F("toolbar", ["Run Frame", [501, 37, 15, 14]])],
+  [
+    /event editor/,
+    F(
+      "events",
+      ["Conditions", [147, 97, 214, 88]],
+      ["Actions", [362, 97, 234, 88]],
+    ),
+  ],
+  [/game window/, F("win", ["Your game", [502, 256, 452, 338]])],
+  [
+    /frame editor ▸ (active|player)/,
+    F("frame", ["Player", [645, 386, 31, 31]]),
+  ],
+  [/frame/, F("frame", ct.frame)],
+];
+
 /** The real photo and highlighted panels for an engine's "where" panel. */
 export function wherePhoto(engine, panel) {
-  const own = { roblox: robloxViews, gamemaker: gamemakerViews }[engine];
+  const own = {
+    roblox: robloxViews,
+    gamemaker: gamemakerViews,
+    clickteam: clickteamViews,
+  }[engine];
   if (own)
     return own.find(([rule]) => rule.test(panel.toLowerCase()))?.[1] ?? null;
   const views =
@@ -422,6 +568,7 @@ export const coursePhotos = {
   "tilemaps-world-building": r("tile-map-editor"),
   "roblox-studio-starter": photo("roblox", "play"),
   "gamemaker-starter": photo("gamemaker", "play"),
+  "clickteam-fusion-starter": photo("clickteam", "play"),
 };
 
 export const chapterPhotos = {

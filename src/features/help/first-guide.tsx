@@ -98,13 +98,15 @@ export function FirstGuide({
     setOpen(false);
   };
   if (!open) return null;
-  // The last two engines in the list have their own course.
+  // The last three engines in the list have their own course.
   const tutorials =
     engine === 4
       ? "/paths/roblox-studio-starter"
       : engine === 5
         ? "/paths/gamemaker-starter"
-        : "/create/tutorials";
+        : engine === 6
+          ? "/paths/clickteam-fusion-starter"
+          : "/create/tutorials";
   const options =
     step === 1
       ? ["English", "العربية"]

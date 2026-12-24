@@ -258,7 +258,11 @@ if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) {
       );
       for (const [engine, where] of Object.entries(item.where)) {
         // These use real screenshots (engine-photos.mjs).
-        if (["unity", "unreal", "roblox", "gamemaker"].includes(engine))
+        if (
+          ["unity", "unreal", "roblox", "gamemaker", "clickteam"].includes(
+            engine,
+          )
+        )
           continue;
         const key = slug(engine, where.panel);
         if (seen.has(key)) continue;

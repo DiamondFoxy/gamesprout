@@ -1,0 +1,238 @@
+{
+  "id": "clickteam-fusion-starter-6-s1",
+  "kind": "tutorial",
+  "title": "Win and restart: Finish and test the game",
+  "parent": "clickteam-fusion-starter-6",
+  "order": 1,
+  "what": {
+    "goal": "Add a win message, a restart key and edges, then test the whole game.",
+    "why": "An ending tells players that they made it, and a restart key lets them try again. Now your project is a complete small game.",
+    "result": "A small game with a start, a goal, an ending and a way to play again.",
+    "image": "/learning/photo/clickteam/play.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Score and more coins"]
+  },
+  "engines": ["clickteam"],
+  "where": {
+    "clickteam": {
+      "available": true,
+      "name": "New condition",
+      "breadcrumb": [["Event Editor", "New condition"]],
+      "panel": "Event Editor with four events",
+      "image": "/learning/photo/clickteam/events.jpg",
+      "notes": "Your finished game has four events. Read each row out loud: when this happens, do that.",
+      "verified": true,
+      "docs": "https://docs.clickteam.com/clickteam-fusion/the-editors/the-event-editor/",
+      "highlight": [
+        {
+          "label": "Your events",
+          "box": [0.4, 17.8, 46.5, 65.2]
+        }
+      ]
+    }
+  },
+  "how": {
+    "clickteam": {
+      "steps": [
+        {
+          "action": "In the Frame Editor, insert a String object. You find it under Text.",
+          "where": "Create new object ▸ Text ▸ String",
+          "image": "/learning/photo/clickteam/textobject.jpg",
+          "highlight": [
+            {
+              "label": "String",
+              "box": [50, 15.6, 10.1, 9.4]
+            }
+          ]
+        },
+        {
+          "action": "Change Paragraph 1 to “You win! Press R” and change its name to WinText.",
+          "where": "Properties ▸ Paragraph 1",
+          "image": "/learning/photo/clickteam/text.jpg",
+          "highlight": [
+            {
+              "label": "Paragraph 1",
+              "box": [1.2, 24.1, 40.9, 4.8]
+            }
+          ]
+        },
+        {
+          "action": "Press the Display Options tab and turn off Visible at start.",
+          "where": "Properties ▸ Visible at start",
+          "image": "/learning/photo/clickteam/hidden.jpg",
+          "see": "A small abc picture shows where the hidden text is.",
+          "highlight": [
+            {
+              "label": "Display Options tab",
+              "box": [6.4, 8.1, 5.2, 5.6]
+            },
+            {
+              "label": "Visible at start",
+              "box": [1.8, 21.1, 23, 4.8]
+            }
+          ]
+        },
+        {
+          "action": "In the Event Editor, make a new condition. Right-click Coin and choose Pick or count, then Have all “Coin” been destroyed.",
+          "where": "New condition ▸ Coin ▸ Pick or count",
+          "image": "/learning/photo/clickteam/nocoins.jpg",
+          "see": "The row says “Last Coin has been destroyed”.",
+          "highlight": [
+            {
+              "label": "All destroyed",
+              "box": [48.6, 67.6, 25.3, 4.8]
+            }
+          ]
+        },
+        {
+          "action": "In that row, right-click the square under WinText. Choose Visibility, then Make Object Reappear.",
+          "where": "Event Editor ▸ WinText ▸ Visibility",
+          "image": "/learning/photo/clickteam/appear.jpg",
+          "code": {
+            "lang": "events",
+            "text": "When: Last Coin has been destroyed\nWinText ▸ Visibility ▸ Make Object Reappear"
+          },
+          "highlight": [
+            {
+              "label": "Reappear",
+              "box": [80.9, 31.8, 12.1, 3.6]
+            }
+          ]
+        },
+        {
+          "action": "Make a new condition. Right-click the keyboard picture and choose The keyboard, then Upon pressing a key. Press R.",
+          "where": "New condition ▸ Keyboard picture",
+          "image": "/learning/photo/clickteam/condition.jpg",
+          "see": "The row says “Upon pressing R”.",
+          "highlight": [
+            {
+              "label": "Keyboard picture",
+              "box": [61, 16.2, 12, 11]
+            }
+          ]
+        },
+        {
+          "action": "In that row, right-click the square under the chessboard picture. Choose Restart the current frame.",
+          "where": "Event Editor ▸ Chessboard ▸ Restart the current frame",
+          "image": "/learning/photo/clickteam/restart.jpg",
+          "code": {
+            "lang": "events",
+            "text": "When: Upon pressing \"R\"\nStoryboard Controls ▸ Restart the current frame"
+          },
+          "highlight": [
+            {
+              "label": "Restart",
+              "box": [63.7, 38.8, 21.7, 4.2]
+            }
+          ]
+        },
+        {
+          "action": "Make a new condition. Right-click Player and choose Position, then Test position of “Player”. Press the four arrows that point out of the frame, then OK.",
+          "where": "Test position of Player",
+          "image": "/learning/photo/clickteam/edge.jpg",
+          "see": "The row says “leaves the play area”.",
+          "highlight": [
+            {
+              "label": "Pointing out",
+              "box": [24.3, 28.2, 52.2, 42.9]
+            }
+          ]
+        },
+        {
+          "action": "In that row, right-click the square under Player. Choose Movement, then Stop.",
+          "where": "Event Editor ▸ Player ▸ Movement ▸ Stop",
+          "image": "/learning/photo/clickteam/stop.jpg",
+          "code": {
+            "lang": "events",
+            "text": "When: Player leaves the play area\nPlayer ▸ Movement ▸ Stop"
+          },
+          "highlight": [
+            {
+              "label": "Stop",
+              "box": [76.7, 29.3, 3.7, 4.1]
+            }
+          ]
+        },
+        {
+          "action": "Press Run Frame. Try every edge, collect all five coins and press R.",
+          "where": "Toolbar ▸ Run Frame",
+          "image": "/learning/photo/clickteam/toolbar.jpg",
+          "see": "The edges stop you. The win message shows, and R starts again.",
+          "highlight": [
+            {
+              "label": "Run Frame",
+              "box": [87.9, 9.3, 2.6, 6.5]
+            }
+          ]
+        },
+        {
+          "action": "Close the game window and save your game.",
+          "where": "File ▸ Save",
+          "image": "/learning/photo/clickteam/filemenu.jpg",
+          "highlight": [
+            {
+              "label": "Save",
+              "box": [7.3, 31.3, 53.3, 4.6]
+            }
+          ]
+        }
+      ],
+      "check": "The player stays inside the frame, the message shows after the last coin and R starts the game again.",
+      "mistakes": [
+        {
+          "problem": "The win message shows from the start.",
+          "fix": "Select WinText and turn off Visible at start under Display Options."
+        },
+        {
+          "problem": "The player still leaves the frame.",
+          "fix": "Delete that row and make it again. Select all four arrows that point out of the frame."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How does the game know that you won?",
+      "options": [
+        "The last coin has been destroyed",
+        "The player touches the message",
+        "You press R"
+      ],
+      "correct": 0,
+      "explanation": "“Last Coin has been destroyed” is true when no coins are left, so it works for any number of coins.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Clickteam Fusion, where do you find New condition?",
+      "options": [
+        "Event Editor ▸ New condition",
+        "Workspace Toolbar ▸ Application 1 ▸ Frame 1",
+        "Insert ▸ New Object ▸ Active"
+      ],
+      "correct": 0,
+      "explanation": "Clickteam: Event Editor ▸ New condition. It is in the Event Editor with four events.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Clickteam Fusion steps in order.",
+      "options": [
+        "In the Frame Editor, insert a String object. You find it under Text.",
+        "Change Paragraph 1 to “You win! Press R” and change its name to WinText.",
+        "Press the Display Options tab and turn off Visible at start.",
+        "In the Event Editor, make a new condition. Right-click Coin and choose Pick or count, then Have all “Coin” been destroyed."
+      ],
+      "correct": 0,
+      "explanation": "In Clickteam Fusion: 1. In the Frame Editor, insert a String object. You find it under Text. 2. Change Paragraph 1 to “You win! Press R” and change its name to WinText. 3. Press the Display Options tab and turn off Visible at start. 4. In the Event Editor, make a new condition. Right-click Coin and choose Pick or count, then Have all “Coin” been destroyed.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

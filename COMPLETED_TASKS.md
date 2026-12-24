@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 011 (25 December 2026)
+
+**Clickteam Fusion Starter** (Tutorials, Clickteam; free for everyone)
+
+- Six lessons that build a small coin game: an application and a frame, an Active object, a ready-made movement, the Event Editor, a score with five coins, and a win message with a restart key and edges.
+- Lessons show events as a "When" line with the actions below it, because Clickteam Fusion has no typed code.
+- Pictures are from Clickteam Fusion 2.5 Free Edition, without a user name or the owner's projects.
+- The whole game was built and played by hand in Clickteam Fusion before the lessons were written.
+- Clickteam is in the Tutorials filter, the first guide, the search and the AI Assistant's lesson search.
+
 ## Checkpoint 010 (25 December 2026)
 
 **GameMaker Starter** (Tutorials, GameMaker; free for everyone)

@@ -63,7 +63,7 @@ export const articles: Article[] = [
     id: "choose-path",
     category: "Lessons & knowledge checks",
     title: "Choose your first learning path",
-    body: "Start with Unity 2D Starter Path, Godot Fundamentals, Roblox Studio Starter, GameMaker Starter, or Game Design Basics. Search or filter by engine. A Free badge means the path is available to guests and local accounts.",
+    body: "Start with Unity 2D Starter Path, Godot Fundamentals, Roblox Studio Starter, GameMaker Starter, Clickteam Fusion Starter, or Game Design Basics. Search or filter by engine. A Free badge means the path is available to guests and local accounts.",
   },
   {
     id: "lesson-check",

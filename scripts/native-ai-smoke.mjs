@@ -192,8 +192,9 @@ try {
   await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({ path: join(shots, "assistant-top.png") });
   log("answer with code and source: ok");
+  // Needs a long answer: a short one can end before Stop is pressed.
   await ask(
-    "Write a very long backstory with twenty characters for my pirate RPG",
+    "Design a pirate RPG with twenty quests and describe every quest in detail",
   );
   await page.waitForTimeout(150);
   await page.getByRole("button", { name: "Stop" }).click();

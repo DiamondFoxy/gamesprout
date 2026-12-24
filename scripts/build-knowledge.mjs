@@ -13,6 +13,7 @@ const engines = {
   godot: "4.3+",
   roblox: "",
   gamemaker: "LTS 2026",
+  clickteam: "2.5",
 };
 const route = (item) => {
   if (item.kind === "glossary") return "/glossary/" + item.id;
