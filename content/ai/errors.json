@@ -1,0 +1,245 @@
+[
+  {
+    "id": "unity-nullref",
+    "engine": "unity",
+    "title": "NullReferenceException",
+    "match": "NullReferenceException",
+    "cause": "The script used a variable that does not point to any object yet.",
+    "fix": "Go to the line named in the message. Find the variable left of the dot and set it before that line, for example with GetComponent in Awake or by dragging the object into its Inspector field.",
+    "simpler": "Log each variable on that line with Debug.Log to see which one prints Null."
+  },
+  {
+    "id": "unity-unassigned",
+    "engine": "unity",
+    "title": "UnassignedReferenceException",
+    "match": "UnassignedReferenceException",
+    "cause": "A public or SerializeField variable was never filled in the Inspector.",
+    "fix": "Select the object with this script and drag the missing object into the empty field in the Inspector.",
+    "simpler": "Check that the script is not also on a second object whose field is still empty."
+  },
+  {
+    "id": "unity-missing-component",
+    "engine": "unity",
+    "title": "MissingComponentException",
+    "match": "MissingComponentException",
+    "cause": "The script asked for a component that the GameObject does not have.",
+    "fix": "Add the component named in the message with Add Component.",
+    "simpler": "Put [RequireComponent(typeof(TheComponent))] above the class so Unity adds it when you attach the script."
+  },
+  {
+    "id": "unity-missing-reference",
+    "engine": "unity",
+    "title": "MissingReferenceException",
+    "match": "MissingReferenceException",
+    "cause": "The object was destroyed, but a script still uses it.",
+    "fix": "Check that the object is not null before using it, or stop the script when the object is destroyed.",
+    "simpler": "Disable the object with SetActive(false) instead of calling Destroy."
+  },
+  {
+    "id": "unity-cs0246",
+    "engine": "unity",
+    "title": "CS0246: type or namespace not found",
+    "match": "CS0246",
+    "cause": "The compiler does not know the class name. It is misspelled, its using line is missing, or its package is not installed.",
+    "fix": "Check the spelling and capital letters, then add the matching using line at the top of the script.",
+    "simpler": "If the name comes from a package, install that package in Window > Package Manager."
+  },
+  {
+    "id": "unity-cs1002",
+    "engine": "unity",
+    "title": "CS1002: ; expected",
+    "match": "CS1002",
+    "cause": "A statement is missing its semicolon.",
+    "fix": "Add ; at the end of the line in the message, or of the line just above it.",
+    "simpler": "Fix the first error in the Console first. Later errors often disappear with it."
+  },
+  {
+    "id": "unity-cs0103",
+    "engine": "unity",
+    "title": "CS0103: name does not exist",
+    "match": "CS0103",
+    "cause": "The variable or method is misspelled, or it was created inside another block or method.",
+    "fix": "Check the spelling. If the variable is needed in several methods, declare it at the top of the class.",
+    "simpler": "Compare capital letters first: speed and Speed are different names."
+  },
+  {
+    "id": "unity-cs0029",
+    "engine": "unity",
+    "title": "CS0029: cannot convert type",
+    "match": "CS0029|CS0266",
+    "cause": "A value of one type was stored in a variable of another type.",
+    "fix": "Change the variable type or convert the value.",
+    "simpler": "For decimal numbers in Unity, write 0.5f and use float."
+  },
+  {
+    "id": "unity-class-name",
+    "engine": "unity",
+    "title": "Can't add script: class name mismatch",
+    "match": "Can't add script|script class cannot be found",
+    "cause": "Unity could not find a MonoBehaviour class for the script, often because the file has a compile error or the class name differs from the file name.",
+    "fix": "Fix every red error in the Console, then make the class name match the file name exactly.",
+    "simpler": "Create a new script with the right name and paste the code inside its class."
+  },
+  {
+    "id": "unity-input",
+    "engine": "unity",
+    "title": "Input class used with the Input System active",
+    "match": "UnityEngine\\.Input|active Input handling",
+    "cause": "The script uses the older Input class, but the project is set to use only the Input System package.",
+    "fix": "Read input through the Input System package instead of the Input class.",
+    "simpler": "While learning, set Active Input Handling to Both in Project Settings > Player and restart Unity."
+  },
+  {
+    "id": "csharp-index",
+    "engine": "unity",
+    "title": "IndexOutOfRangeException",
+    "match": "IndexOutOfRangeException|ArgumentOutOfRangeException",
+    "cause": "The code asked for a list or array position that does not exist. The first position is 0 and the last is the length minus 1.",
+    "fix": "Use < instead of <= in the loop condition, and check the list is not empty.",
+    "simpler": "Use foreach when you do not need the position number."
+  },
+  {
+    "id": "unreal-accessed-none",
+    "engine": "unreal",
+    "title": "Accessed None trying to read property",
+    "match": "Accessed None",
+    "cause": "A Blueprint used an object reference that is empty.",
+    "fix": "Open the Blueprint and node named in the message. Set the reference before that node runs.",
+    "simpler": "Drag from the reference, add Is Valid and continue only from its Is Valid pin."
+  },
+  {
+    "id": "unreal-access-violation",
+    "engine": "unreal",
+    "title": "EXCEPTION_ACCESS_VIOLATION",
+    "match": "EXCEPTION_ACCESS_VIOLATION",
+    "cause": "C++ code used a pointer that is null or already destroyed.",
+    "fix": "Read the first line of the call stack that belongs to your project. Check the pointer on that line before using it.",
+    "simpler": "Mark object pointers with UPROPERTY() so Unreal tracks them, and test them with IsValid."
+  },
+  {
+    "id": "unreal-lnk2019",
+    "engine": "unreal",
+    "title": "LNK2019: unresolved external symbol",
+    "match": "LNK2019|LNK2001",
+    "cause": "A function was declared but the linker found no code for it, or its module is missing.",
+    "fix": "Write the function body in the .cpp file with ClassName:: in front of its name. If it is an engine function, add its module to PublicDependencyModuleNames in the Build.cs file.",
+    "simpler": "Compare the declaration and the function body character by character, including const."
+  },
+  {
+    "id": "unreal-c1083",
+    "engine": "unreal",
+    "title": "C1083: cannot open include file",
+    "match": "C1083",
+    "cause": "The include path is wrong or the header belongs to a module that is not listed.",
+    "fix": "Correct the include path, then add the module to the Build.cs file if it comes from the engine.",
+    "simpler": "Look up the class in the Unreal documentation. Its page lists the header and the module."
+  },
+  {
+    "id": "unreal-generated",
+    "engine": "unreal",
+    "title": "generated.h must be the last include",
+    "match": "generated\\.h",
+    "cause": "The generated header is not the last include in the header file.",
+    "fix": "Move the .generated.h include below every other #include in that file.",
+    "simpler": "Create the class again from Tools > New C++ Class and copy your code in."
+  },
+  {
+    "id": "cpp-undeclared",
+    "engine": "unreal",
+    "title": "C2065: undeclared identifier",
+    "match": "C2065|C3861",
+    "cause": "The compiler does not know the name on this line.",
+    "fix": "Check the spelling, then include the header that declares it.",
+    "simpler": "Fix the first error in the Output Log first and build again."
+  },
+  {
+    "id": "godot-nil-call",
+    "engine": "godot",
+    "title": "Nonexistent function in base 'Nil'",
+    "match": "base '?(Nil|null instance)'?",
+    "cause": "The variable is null, so there is no object to use. The node path is often wrong.",
+    "fix": "Check the node path used with $ or get_node against the Scene dock, and load the node with @onready.",
+    "simpler": "Drag the node from the Scene dock into the script while holding Ctrl. Godot writes the correct path."
+  },
+  {
+    "id": "godot-node-not-found",
+    "engine": "godot",
+    "title": "Node not found",
+    "match": "Node not found",
+    "cause": "No node exists at the path in the message.",
+    "fix": "Correct the path. It starts from the node that owns the script and capital letters matter.",
+    "simpler": "Give the node a unique name with Access as Unique Name and use %NodeName."
+  },
+  {
+    "id": "godot-undeclared",
+    "engine": "godot",
+    "title": "Identifier not declared in the current scope",
+    "match": "not declared in the current scope",
+    "cause": "The name is misspelled or the variable was created inside another block.",
+    "fix": "Check the spelling, or declare it with var at the top of the script.",
+    "simpler": "If this came from a Godot 3 tutorial, look up the Godot 4 name of the function."
+  },
+  {
+    "id": "godot-indent",
+    "engine": "godot",
+    "title": "Unexpected indentation",
+    "match": "Unexpected \"?Indent|Expected indented block|Mixed use of tabs and spaces",
+    "cause": "The spaces or tabs at the start of the line do not match the block above.",
+    "fix": "Use one tab for each level and indent the line after every colon.",
+    "simpler": "Select the lines and use Edit > Convert Indent to Tabs in the script editor."
+  },
+  {
+    "id": "roblox-index-nil",
+    "engine": "roblox",
+    "title": "attempt to index nil with",
+    "match": "attempt to index nil",
+    "cause": "The object before the dot does not exist when the line runs.",
+    "fix": "In a LocalScript, get the object with parent:WaitForChild(\"Name\") because it may still be loading.",
+    "simpler": "Print the object on the line above to see which part is nil."
+  },
+  {
+    "id": "roblox-call-nil",
+    "engine": "roblox",
+    "title": "attempt to call a nil value",
+    "match": "attempt to call a nil value",
+    "cause": "The function name is misspelled or the function is defined later in the script.",
+    "fix": "Check the spelling and move the local function above the line that uses it.",
+    "simpler": "Check that methods use a colon, such as part:Destroy()."
+  },
+  {
+    "id": "roblox-yield",
+    "engine": "roblox",
+    "title": "Infinite yield possible",
+    "match": "Infinite yield possible",
+    "cause": "WaitForChild has waited more than five seconds for a child that has not appeared.",
+    "fix": "Check the child's name and that it is inside the object you are waiting on.",
+    "simpler": "Watch the Explorer while the game runs to see where the object really is."
+  },
+  {
+    "id": "gamemaker-variable",
+    "engine": "gamemaker",
+    "title": "Variable not set before reading it",
+    "match": "not set before reading it",
+    "cause": "The event read a variable that this instance has not created.",
+    "fix": "Give the variable a starting value in the object's Create event.",
+    "simpler": "Check the spelling, and use other.name if the variable belongs to the other instance in a collision."
+  },
+  {
+    "id": "js-undefined",
+    "engine": "web",
+    "title": "Cannot read properties of undefined",
+    "match": "Cannot read propert(y|ies) of (undefined|null)",
+    "cause": "The value before the dot is undefined or null.",
+    "fix": "Set the value before this line runs. In Phaser, create objects in create and use them in update.",
+    "simpler": "Log the value with console.log on the line above."
+  },
+  {
+    "id": "python-indent",
+    "engine": "python",
+    "title": "IndentationError",
+    "match": "IndentationError|TabError",
+    "cause": "The spaces at the start of the line do not match its block.",
+    "fix": "Use four spaces for each level and indent the line after every colon.",
+    "simpler": "Turn on Render Whitespace in your code editor to see mixed tabs and spaces."
+  }
+]

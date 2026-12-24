@@ -3,7 +3,7 @@ import { useEngineBridge } from "./features/engine/bridge";
 import { hasFeature, planName } from "./features/pro/plans";
 import { useEntitlementRole } from "./features/pro/entitlement";
 import { GlobalSearch } from "./features/global-search";
-import { LifeBuoy } from "lucide-react";
+import { Bot, LifeBuoy } from "lucide-react";
 
 import { HelpTour } from "./features/help/tour";
 import { FirstGuide } from "./features/help/first-guide";
@@ -94,6 +94,8 @@ const loadLab = () => import("./features/lab/screen");
 const loadCreate = () => import("./features/create/screen");
 const loadChapters = () => import("./features/chapters/screen");
 const Chapters = lazy(loadChapters);
+const loadAssistant = () => import("./features/ai/screen");
+const Assistant = lazy(loadAssistant);
 const Unlocks = lazy(() => import("./features/rewards/unlocks"));
 const VisualTutorials = lazy(() => import("./features/create/tutorials"));
 const StudyPanel = lazy(() =>
@@ -134,6 +136,7 @@ const preloads: Record<string, () => Promise<unknown>> = {
   "/create": loadCreate,
   "/chapters": loadChapters,
   "/code-lab": loadLab,
+  "/assistant": loadAssistant,
   "/admin": loadAdmin,
   "/settings": loadSettings,
   "/help": loadHelp,
@@ -153,6 +156,7 @@ const links = [
   ["/pro", "Creator Tier", Crown, "View plans and Creator Tier features"],
   ["/settings", "Settings", Settings, "Display, appearance, and account"],
   ["/code-lab", "Code Lab", Code, "Write and test game scripts"],
+  ["/assistant", "AI Assistant", Bot, "Ask about engines, code and design"],
   ["/help", "Help & Support", LifeBuoy, "Find advice and report problems"],
   ["/admin", "Admin", Shield, "Manage content and learners"],
 ] as const;
@@ -287,6 +291,7 @@ function AppShell({
     "/admin",
     "/glossary",
     "/engine",
+    "/assistant",
     "/signin",
   ].includes(location.pathname);
   const canPreview = role === "admin";
@@ -811,6 +816,7 @@ function AppShell({
                     path="/code-lab"
                     element={<CodeLab role={visualRole} />}
                   />
+                  <Route path="/assistant" element={<Assistant />} />
                   <Route path="/my-code" element={<MyCode />} />
                   <Route path="/review" element={<Mistakes />} />
                   <Route path="/profile" element={<Profile />} />

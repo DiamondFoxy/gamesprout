@@ -1,0 +1,274 @@
+[
+  {
+    "id": "unity-move-2d",
+    "engine": "unity",
+    "title": "Move a player left and right in 2D",
+    "words": "movement walk horizontal script keyboard",
+    "text": "1. Give the player a Rigidbody 2D and a Collider 2D.\n2. Create a C# script named PlayerMovement, paste the code, then drag it onto the player.\n3. Press Play and use A and D or the arrow keys.\n```csharp\nusing UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class PlayerMovement : MonoBehaviour\n{\n    [SerializeField] float speed = 5f;\n    Rigidbody2D body;\n    InputAction move;\n\n    void Awake()\n    {\n        body = GetComponent<Rigidbody2D>();\n        move = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void FixedUpdate()\n    {\n        float x = move.ReadValue<Vector2>().x;\n        body.linearVelocity = new Vector2(x * speed, body.linearVelocity.y);\n    }\n}\n```\nThis is for Unity 6. Before Unity 6, linearVelocity is called velocity. \"Move\" is an action in the default project-wide input actions.",
+    "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rigidbody2D-linearVelocity.html"
+  },
+  {
+    "id": "unity-jump-2d",
+    "engine": "unity",
+    "title": "Make a player jump in 2D",
+    "words": "jumping ground check script space",
+    "text": "1. Add an empty child object at the player's feet and name it Feet.\n2. Put the ground on its own layer named Ground.\n3. Add this script to the player, then fill Feet and Ground in the Inspector.\n```csharp\nusing UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class PlayerJump : MonoBehaviour\n{\n    [SerializeField] float jumpSpeed = 8f;\n    [SerializeField] Transform feet;\n    [SerializeField] LayerMask ground;\n    Rigidbody2D body;\n    InputAction jump;\n\n    void Awake()\n    {\n        body = GetComponent<Rigidbody2D>();\n        jump = InputSystem.actions.FindAction(\"Jump\");\n    }\n\n    void Update()\n    {\n        bool onGround = Physics2D.OverlapCircle(feet.position, 0.1f, ground);\n        if (jump.WasPressedThisFrame() && onGround)\n            body.linearVelocity = new Vector2(body.linearVelocity.x, jumpSpeed);\n    }\n}\n```\nIf the player never jumps, check the Ground layer and the Feet position first.",
+    "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics2D.OverlapCircle.html"
+  },
+  {
+    "id": "godot-move-2d",
+    "engine": "godot",
+    "title": "Move and jump with CharacterBody2D",
+    "words": "movement walk left right player script gdscript jumping",
+    "text": "1. Make a scene with a CharacterBody2D that has a Sprite2D and a CollisionShape2D.\n2. Attach this script to the CharacterBody2D.\n```gdscript\nextends CharacterBody2D\n\nconst SPEED = 300.0\nconst JUMP_VELOCITY = -400.0\n\nfunc _physics_process(delta: float) -> void:\n    if not is_on_floor():\n        velocity += get_gravity() * delta\n\n    if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():\n        velocity.y = JUMP_VELOCITY\n\n    var direction := Input.get_axis(\"ui_left\", \"ui_right\")\n    velocity.x = direction * SPEED\n\n    move_and_slide()\n```\nmove_and_slide uses velocity and already includes delta. Do not multiply velocity.x by delta. A negative y value moves up.",
+    "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html"
+  },
+  {
+    "id": "unreal-move",
+    "engine": "unreal",
+    "title": "Move a character with Enhanced Input",
+    "words": "movement walk player blueprint keyboard",
+    "text": "1. Create an Input Action named IA_Move and set its value type to Axis2D (Vector2D).\n2. Create an Input Mapping Context and map W, A, S and D to IA_Move. Add Negate and Swizzle modifiers so each key points the right way.\n3. In the Character Blueprint, on BeginPlay, get the Enhanced Input Local Player Subsystem and call Add Mapping Context.\n4. Add the IA_Move event. Connect Action Value X to the Scale Value of Add Movement Input with Get Actor Right Vector.\n5. Connect Action Value Y to a second Add Movement Input with Get Actor Forward Vector.\nThe Third Person template already contains this setup, so starting from it is the simplest option.",
+    "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine"
+  },
+  {
+    "id": "roblox-touch",
+    "engine": "roblox",
+    "title": "Run code when a player touches a part",
+    "words": "script luau touched damage kill brick coin player",
+    "text": "1. Insert a Script inside the part.\n2. Paste this code. It runs on the server.\n```lua\nlocal Players = game:GetService(\"Players\")\nlocal part = script.Parent\n\npart.Touched:Connect(function(hit)\n    local character = hit.Parent\n    local player = Players:GetPlayerFromCharacter(character)\n    if not player then return end\n\n    local humanoid = character:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid:TakeDamage(10)\n    end\nend)\n```\nTouched can fire many times. Add a short cooldown if damage repeats too fast.",
+    "docs": "https://create.roblox.com/docs/reference/engine/classes/BasePart"
+  },
+  {
+    "id": "roblox-remote",
+    "engine": "roblox",
+    "title": "Send a message between client and server",
+    "words": "remoteevent multiplayer localscript luau server security",
+    "text": "1. Put a RemoteEvent in ReplicatedStorage and name it BuyItem.\n2. In a LocalScript: game.ReplicatedStorage:WaitForChild(\"BuyItem\"):FireServer(\"Sword\")\n3. In a server Script:\n```lua\nlocal event = game.ReplicatedStorage:WaitForChild(\"BuyItem\")\nevent.OnServerEvent:Connect(function(player, itemName)\n    -- Check the price and the player's coins here.\n    print(player.Name, \"wants\", itemName)\nend)\n```\nPlayers can change what a LocalScript sends. The server must check every value and decide the price itself.",
+    "docs": "https://create.roblox.com/docs/scripting/events/remote"
+  },
+  {
+    "id": "gamemaker-move",
+    "engine": "gamemaker",
+    "title": "Move a player in GameMaker",
+    "words": "movement walk left right gml script keyboard",
+    "text": "1. Create an object named obj_player with a sprite, and a wall object named obj_wall.\n2. In the player's Create event write: move_speed = 4;\n3. In the Step event:\n```gml\nvar _x = keyboard_check(vk_right) - keyboard_check(vk_left);\nvar _y = keyboard_check(vk_down) - keyboard_check(vk_up);\nmove_and_collide(_x * move_speed, _y * move_speed, obj_wall);\n```\n4. Place both objects in the room and run the game.",
+    "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Movement_And_Collisions/Movement/move_and_collide.htm"
+  },
+  {
+    "id": "phaser-move",
+    "engine": "web",
+    "title": "Move a player in Phaser",
+    "words": "movement walk left right javascript keyboard browser",
+    "text": "Create the sprite and keys once in create, then set the speed in update.\n```js\ncreate() {\n  this.player = this.physics.add.sprite(100, 100, \"player\");\n  this.keys = this.input.keyboard.createCursorKeys();\n}\nupdate() {\n  const left = this.keys.left.isDown ? 1 : 0;\n  const right = this.keys.right.isDown ? 1 : 0;\n  this.player.setVelocityX((right - left) * 200);\n}\n```\nArcade physics applies the time between frames for you."
+  },
+  {
+    "id": "clickteam-move",
+    "engine": "clickteam",
+    "title": "Move a player in Clickteam Fusion 2.5",
+    "words": "movement walk platform eight directions event editor",
+    "text": "1. Insert an Active object and select it.\n2. In its Properties open the Movement tab and choose a type, such as Platform or Eight Directions.\n3. In the Event Editor add a condition: collision between the player and the background or the other object.\n4. For its action, right-click under the player and choose Movement, then Stop.\nClickteam Fusion uses event lines instead of written code."
+  },
+  {
+    "id": "gdevelop-move",
+    "engine": "gdevelop",
+    "title": "Move a player in GDevelop",
+    "words": "movement walk platform behavior top-down",
+    "text": "1. Select the player object and open Behaviors, then Add a behavior.\n2. For a side view add Platformer character. For a top view add Top-down movement.\n3. For a side view, also give the ground the Platform behavior.\n4. Start the preview. The arrow keys work by default."
+  },
+  {
+    "id": "falling",
+    "engine": "",
+    "title": "Player falls through the floor",
+    "words": "fall ground collider collision pass through",
+    "text": "Check these in order:\n1. The floor and the player both have a collider or collision shape.\n2. Neither collider is set as a trigger, sensor or overlap-only.\n3. Both use the same kind of physics. In Unity, 2D colliders do not touch 3D colliders.\n4. The physics layers are allowed to collide with each other.\n5. The player moves through its physics body, not by changing its position directly.\n6. For very fast objects, use continuous collision detection or a thicker floor."
+  },
+  {
+    "id": "delta",
+    "engine": "",
+    "title": "Delta time and frame rate",
+    "words": "deltatime movement speed fps fast slow computers",
+    "text": "Delta time is the time in seconds since the last frame. Without it, a computer at 120 FPS moves an object twice as far each second as one at 60 FPS.\nRule: position change = speed in units per second × delta time.\nExample: speed 5 at 60 FPS moves 5 × 0.0167 = 0.083 units each frame, which adds up to 5 units each second.\nDo not multiply twice. Setting a physics velocity already means units per second."
+  },
+  {
+    "id": "game-loop",
+    "engine": "",
+    "title": "What a game loop does",
+    "words": "engine update render fixed time step input",
+    "text": "A game loop repeats until the player quits:\n1. Read input.\n2. Update the game by the time that passed.\n3. Draw the frame.\nPhysics is steadier with a fixed step. Add the frame's time to a counter. While the counter holds at least 1/60 second, run one physics step and subtract 1/60. Limit how many steps run in one frame, so a slow frame can't lock the game."
+  },
+  {
+    "id": "aabb",
+    "engine": "custom",
+    "title": "AABB collision detection",
+    "words": "box rectangle overlap own engine collision code",
+    "text": "An AABB is a box that never rotates. Two boxes overlap when they overlap on both axes.\n```cpp\nstruct Box { float x, y, w, h; };\n\nbool overlaps(const Box& a, const Box& b) {\n    return a.x < b.x + b.w && a.x + a.w > b.x &&\n           a.y < b.y + b.h && a.y + a.h > b.y;\n}\n```\nTo push them apart, measure the overlap on x and on y and move along the smaller one. For rotated shapes use the Separating Axis Theorem."
+  },
+  {
+    "id": "sdl-window",
+    "engine": "custom",
+    "title": "Open a window with SDL3",
+    "words": "sdl own engine window event loop cpp",
+    "text": "```cpp\n#include <SDL3/SDL.h>\n#include <SDL3/SDL_main.h>\n\nint main(int, char**) {\n    if (!SDL_Init(SDL_INIT_VIDEO)) return 1;\n    SDL_Window* window = nullptr;\n    SDL_Renderer* renderer = nullptr;\n    if (!SDL_CreateWindowAndRenderer(\"My game\", 1280, 720, 0, &window, &renderer)) return 1;\n    bool running = true;\n    while (running) {\n        SDL_Event event;\n        while (SDL_PollEvent(&event))\n            if (event.type == SDL_EVENT_QUIT) running = false;\n        SDL_SetRenderDrawColor(renderer, 30, 30, 46, 255);\n        SDL_RenderClear(renderer);\n        SDL_RenderPresent(renderer);\n    }\n    SDL_Quit();\n}\n```\nIn SDL3, SDL_Init returns true on success. In SDL2 it returns 0.",
+    "docs": "https://wiki.libsdl.org/SDL3/SDL_CreateWindowAndRenderer"
+  },
+  {
+    "id": "normal-map",
+    "engine": "",
+    "title": "Normal maps",
+    "words": "normal map texture bump surface light detail pbr",
+    "text": "A normal map is a texture that changes which way each point of a surface seems to face. Light then shows bumps and scratches, but the model gets no extra polygons and its outline stays the same.\nMost normal maps look blue-purple because blue stands for the direction straight out of the surface.\nIf bumps look pushed in, the green channel is flipped: Unity and Godot use the OpenGL style (Y+), Unreal uses the DirectX style (Y-). Import it as a normal map, not as a color texture."
+  },
+  {
+    "id": "pbr",
+    "engine": "",
+    "title": "PBR texture maps",
+    "words": "materials roughness metallic albedo base color ambient occlusion texture",
+    "text": "Base color: the plain color with no shadows painted in.\nRoughness: 0 is a sharp mirror-like reflection, 1 is matte.\nMetallic: 1 for bare metal, 0 for everything else.\nNormal: small surface detail without extra polygons.\nAmbient occlusion: soft shade in corners and cracks.\nOnly base color is a color texture. Import roughness, metallic, normal and occlusion as linear data (sRGB off).\nUnity's Lit material uses smoothness, which is 1 minus roughness."
+  },
+  {
+    "id": "blender-export",
+    "engine": "",
+    "title": "Export a model from Blender to a game engine",
+    "words": "blender export import fbx gltf glb unity unreal godot scale",
+    "text": "1. In Blender's Object Mode select the model and press Ctrl+A, then All Transforms.\n2. Check that faces point outward: turn on Face Orientation in Viewport Overlays. Blue is outside.\n3. Choose File > Export. Pick glTF 2.0 (.glb) for Godot, or FBX for Unity and Unreal.\n4. In the export settings limit the export to selected objects. Turn on Apply Modifiers.\n5. Copy the file into the project: Assets in Unity, the project folder in Godot, or the Content Drawer's Import button in Unreal.\nComplex Blender materials do not transfer. Bake them to image textures first.",
+    "docs": "https://docs.blender.org/manual/en/latest/"
+  },
+  {
+    "id": "import-problems",
+    "engine": "",
+    "title": "Fix models that import wrong",
+    "words": "missing textures wrong scale rotated normals broken animation import blender fbx",
+    "text": "Too big or small: apply scale in Blender with Ctrl+A, then check the import scale.\nLying on its side: apply rotation, then export with the engine's up axis. Blender uses Z up. Unity and Godot use Y up.\nMissing textures: export the image files as well and connect them to the material in the engine.\nHoles in the surface: faces point inward. In Edit Mode select all and press Shift+N.\nBroken animation: export the armature with the mesh, and bake the animation if it uses constraints."
+  },
+  {
+    "id": "cascadeur-export",
+    "engine": "",
+    "title": "Move a Cascadeur animation into a game",
+    "words": "cascadeur export fbx animation unity unreal godot",
+    "text": "1. Import your rigged character into Cascadeur as FBX.\n2. Block the main poses first, then use its physics tools to correct balance and jumps.\n3. Export the scene or the animation as FBX.\n4. Import the FBX in your engine. Use the same skeleton as the original character.\n5. If the character has a different skeleton, retarget the animation: Humanoid rig in Unity or IK Retargeter in Unreal.\nWhat you can export depends on your Cascadeur plan. Check its site."
+  },
+  {
+    "id": "blend",
+    "engine": "",
+    "title": "Blend from walk to run",
+    "words": "animation blending blend tree blend space state machine idle",
+    "text": "Use one number, the character's speed, to mix the clips.\nUnity: Animator window, right-click > Create State > From New Blend Tree. Use a float parameter named Speed and add idle, walk and run.\nUnreal: create a Blend Space 1D with a Speed axis and place the three animations on it.\nGodot: AnimationTree with a BlendSpace1D node.\nChange the number smoothly. Walk and run should put the same foot down at the same moment in the cycle, or the feet will slide."
+  },
+  {
+    "id": "cutscene",
+    "engine": "",
+    "title": "Plan a short cutscene",
+    "words": "cutscene cinematic boss introduction storyboard camera shots skip",
+    "text": "1. Write one sentence: what must the player know or feel afterwards?\n2. Draw 4 to 6 small storyboard frames: place, danger, close-up, action, back to the player.\n3. Give each shot a camera, a length and a sound. Two to four seconds is a good start.\n4. Turn off player input at the start and always turn it back on at the end.\n5. Add a skip button. Skipping must leave the game in the same state as watching.\n6. End with the camera close to the gameplay view, so control returns smoothly."
+  },
+  {
+    "id": "unity-timeline",
+    "engine": "unity",
+    "title": "Make a cutscene with Timeline and Cinemachine",
+    "words": "cutscene cinematic timeline cinemachine camera sequencer",
+    "text": "1. Install Cinemachine in Window > Package Management > Package Manager.\n2. Create an empty object named Cutscene. Open Window > Sequencing > Timeline and choose Create.\n3. Add a Cinemachine Track and drag the camera that has the Cinemachine Brain onto it.\n4. Add Cinemachine cameras to the scene and place one shot clip for each. Overlap two clips to blend.\n5. Add an Animation Track for the character and an Audio Track for sound.\n6. Turn off Play On Awake on the Playable Director. Call Play() from a trigger.",
+    "docs": "https://docs.unity3d.com/Packages/com.unity.timeline@1.8/manual/index.html"
+  },
+  {
+    "id": "unreal-sequencer",
+    "engine": "unreal",
+    "title": "Make a cutscene with Sequencer",
+    "words": "cutscene cinematic level sequence camera cuts",
+    "text": "1. Choose Add Level Sequence in the toolbar's Cinematics menu and save it.\n2. In Sequencer create a Cine Camera Actor with the camera button. A Camera Cuts track appears.\n3. Add your character with + Track > Actor to Sequencer, then add an Animation track.\n4. Move the playhead, change the camera and add keyframes on Transform.\n5. To play it in the game, use Create Level Sequence Player in the Level Blueprint, then Play.",
+    "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-sequencer-movie-tool-overview"
+  },
+  {
+    "id": "godot-cutscene",
+    "engine": "godot",
+    "title": "Make a cutscene with AnimationPlayer",
+    "words": "cutscene cinematic animationplayer camera",
+    "text": "1. Add an AnimationPlayer to the scene and create an animation named intro.\n2. Add a second camera for the cutscene.\n3. Key the camera's Current property and position, the character's position and any label text.\n4. Add a Call Method track to call your own functions, such as turning input off and on.\n5. Start it with $AnimationPlayer.play(\"intro\").\n6. To skip, call $AnimationPlayer.advance() with the time that is left, so the final keys still apply.",
+    "docs": "https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html"
+  },
+  {
+    "id": "prediction",
+    "engine": "",
+    "title": "Client prediction and lag",
+    "words": "client prediction server reconciliation lag compensation multiplayer ping",
+    "text": "Client prediction hides network delay for your own character.\n1. The client sends the input to the server and moves at once, without waiting.\n2. The server runs the same input and sends back the real position.\n3. The client compares. If they differ, it goes to the server's position and replays the inputs the server has not answered yet. This is called reconciliation.\nOther players are drawn slightly in the past and moved smoothly between updates. This is called interpolation.\nLag compensation is different: the server looks back in time to check what the shooter saw."
+  },
+  {
+    "id": "network-types",
+    "engine": "",
+    "title": "Local, peer-to-peer and server multiplayer",
+    "words": "multiplayer split screen lan peer-to-peer dedicated server client-server difference",
+    "text": "Local or split screen: one computer, no network. The simplest to build.\nLAN: computers on the same network. One can host.\nPeer-to-peer: players connect to each other. No server cost, but cheating is easier and home routers can block connections.\nListen server: one player's computer is the server. That player has no delay, and the match ends if they leave.\nDedicated server: a separate computer decides everything. The fairest choice, but you pay for hosting.\nStart with local multiplayer unless online play is the main idea."
+  },
+  {
+    "id": "state-machine",
+    "engine": "",
+    "title": "State machines for enemies",
+    "words": "enemy ai npc patrol chase attack states",
+    "text": "A state machine lets an enemy do one thing at a time.\nPatrol: walk between points. If the player is within 8 units, go to Chase.\nChase: move to the player. Within 1.5 units go to Attack. Beyond 12 units go to Patrol.\nAttack: strike, wait, then return to Chase.\nUse a larger distance to stop chasing than to start (12 and 8), so the enemy does not flicker between states. Use an enum and a switch for a few states. Choose a behavior tree when there are many."
+  },
+  {
+    "id": "astar",
+    "engine": "",
+    "title": "A* pathfinding",
+    "words": "pathfinding a* grid navigation navmesh shortest path",
+    "text": "A* finds a short path on a grid or graph.\nFor each cell: f = g + h. g is the cost from the start. h is a guess of the cost to the goal.\n1. Put the start in the open list.\n2. Take the cell with the lowest f. If it is the goal, follow the parents back.\n3. For each free neighbour, work out the new g. If it is lower than before, save it and set the parent.\n4. Repeat until the open list is empty, which means there is no path.\nOn a 4-way grid use h = |dx| + |dy|. In most engines the built-in navigation mesh is the simpler option."
+  },
+  {
+    "id": "save",
+    "engine": "",
+    "title": "Save and load a game",
+    "words": "save system load json file progress",
+    "text": "1. Put only the data you need in one small class: level, position, coins and a version number.\n2. Turn it into JSON and write it to the engine's user folder: Application.persistentDataPath in Unity, user:// in Godot, or a SaveGame object in Unreal.\n3. Write to a temporary file first, then rename it. A crash then can't destroy the old save.\n4. When loading, handle a missing or broken file by starting a new game.\n5. Use the version number to update old saves.\nPlayers can edit local saves. Keep online scores on a server."
+  },
+  {
+    "id": "raycast",
+    "engine": "",
+    "title": "Raycasts",
+    "words": "raycast shoot line of sight ground check hit",
+    "text": "A raycast sends an invisible line and reports the first thing it hits. Use it for shooting, line of sight and ground checks.\nIt needs a start point, a direction, a length and the layers to test.\nUnity 3D: Physics.Raycast(origin, direction, out RaycastHit hit, distance, mask)\nUnity 2D: Physics2D.Raycast(origin, direction, distance, mask)\nGodot: a RayCast2D or RayCast3D node, then is_colliding() and get_collider().\nUnreal Blueprint: Line Trace By Channel.\nCommon mistake: the ray starts inside the player and hits the player first. Leave the player's layer out of the mask."
+  },
+  {
+    "id": "clipping-audio",
+    "engine": "",
+    "title": "Stop loud sounds from clipping",
+    "words": "audio clipping distortion volume loud mix limiter audacity",
+    "text": "Clipping happens when the mix goes above 0 dB and the top of the wave is cut off.\n1. Lower each sound so its peaks stay near -6 dB. In Audacity use Effect > Volume and Compression > Amplify or Normalize.\n2. Limit how many copies of one sound can play together.\n3. Send sounds to groups such as Music, Effects and Voice, and lower the groups.\n4. Put a limiter on the master group as a safety net, not as the main fix.\n5. If the recording itself is distorted, record it again at a lower level."
+  },
+  {
+    "id": "performance",
+    "engine": "",
+    "title": "Fix a slow game",
+    "words": "performance fps optimization slow lag profiler draw calls",
+    "text": "1. Measure first. Open the Profiler in Unity or Godot, or type stat unit in Unreal. 60 FPS means 16.7 ms for each frame.\n2. Find out whether the CPU or the GPU is slower. Lower the resolution: if the FPS rises a lot, the GPU is the limit.\n3. GPU: fewer real-time shadows and lights, less transparent overlap, smaller textures.\n4. CPU: do less every frame, look up objects once and keep them, reuse bullets with a pool.\n5. Change one thing, then measure again. Test a real build, because the editor is slower."
+  },
+  {
+    "id": "steam-page",
+    "engine": "",
+    "title": "Prepare a Steam store page",
+    "words": "steam store page publishing capsule trailer screenshots",
+    "text": "1. Create a Steamworks partner account. Valve charges a fee for each game. Check the current amount on its site.\n2. Prepare the capsule images, at least five screenshots of real gameplay and a short trailer that starts with gameplay.\n3. Write one clear sentence that says what the player does. Put the genre in it.\n4. Choose accurate tags and fill in the content survey for age ratings.\n5. Publish the Coming Soon page early. It must be public for at least two weeks before release.\nValve reviews the page and the build. Leave extra time.",
+    "docs": "https://partner.steamgames.com/doc/store"
+  },
+  {
+    "id": "marketing",
+    "engine": "",
+    "title": "Advertise a game for free",
+    "words": "marketing advertise promotion social media wishlist discord influencer press kit",
+    "text": "1. Write one sentence that explains your game, then use it everywhere.\n2. Record clips of 5 to 15 seconds. Show the most interesting moment in the first second.\n3. Post regularly in one or two places where players of your genre already are. Follow each community's rules on self-promotion.\n4. Always link one page: your Steam or itch.io page.\n5. Release a small demo and join a game jam or a festival such as Steam Next Fest.\n6. Send creators who play similar games a short message with a key and a press kit.\nWatch which posts bring visits and do more of those. No method promises sales."
+  },
+  {
+    "id": "difficulty",
+    "engine": "",
+    "title": "Design fun platformer levels",
+    "words": "level design platformer difficulty fun teach mechanic",
+    "text": "1. Show a new idea in a safe place where failing costs nothing.\n2. Use it again with a small risk.\n3. Combine it with something the player already knows.\n4. Finish with one surprise, then give a rest.\nLet the player see a danger before it can hurt them. Put a checkpoint before a hard part, not after it.\nWatch someone play without helping. Change the place where they stop, not the place you find hard."
+  },
+  {
+    "id": "boss",
+    "engine": "",
+    "title": "Design a boss fight",
+    "words": "boss fight attack pattern telegraph phases combat",
+    "text": "1. Choose one skill from your game that the boss will test.\n2. Give each attack a warning, an attack and a rest. The rest is when the player can hit back.\n3. Start with two or three attacks. Teach them one at a time.\n4. At half health add one new attack or change the arena, instead of only adding more health.\n5. Make each hit clear with sound, flash and a health bar.\n6. Restart quickly after a loss."
+  }
+]

@@ -71,6 +71,14 @@ Desktop and Android use `learning.sqlite3`. Guest progress transfers when you re
 - Admin edits and decisions apply on the current device. A local administrator assigns Creator Tier entitlement. The pricing screen still displays the configured prices. Online checkout and billing are disabled in this edition.
 - Windows, Android and Linux use direct Rust SQLite commands. Admin-only changes and account scoping are checked in Rust. The frontend receives no raw SQL interface.
 
+## AI Assistant
+
+Open **AI Assistant** in the side menu to ask a game-making question, paste an error message or get a game idea. Answers come from checked guides and lessons first, and this works offline on every version.
+
+The desktop app can also run a small AI model on your computer. Choose a size under **Local AI** and select the download button. The models are about 0.5 to 3 GB. Small models make mistakes, so test code in a copy of your project. The local AI has been tested on Windows only.
+
+See [AI_BENCHMARKS.md](AI_BENCHMARKS.md), [APP_COMPATIBILITY.md](APP_COMPATIBILITY.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
 ## Themes and admin editing
 
 Settings → Appearance offers four Free presets, system color mode, and 90–130% text sizing. Gem shop rewards unlock matching presets. Creator Tier adds the custom palette editor, local theme files, sidebar controls, backgrounds, fonts, editor themes, and accessibility settings. The custom palette editor warns when the text contrast falls below 4.5:1 on the main surfaces.

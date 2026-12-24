@@ -2,7 +2,11 @@ mod device_state;
 #[cfg(any(target_os = "linux", test))]
 pub mod linux_startup;
 #[cfg(desktop)]
+mod ai;
+#[cfg(desktop)]
 mod engines;
+#[cfg(desktop)]
+mod software;
 mod local_accounts;
 mod local_sessions;
 mod local_support;
@@ -68,6 +72,7 @@ pub fn run() {
     let app = {
         let app = app
             .plugin(tauri_plugin_autostart::Builder::new().build())
+            .manage(ai::Ai::default())
             .manage(engines::bridge::Bridge::start());
         let app = if has_updater_config(context.config()) {
             app.plugin(tauri_plugin_updater::Builder::new().build())
@@ -75,6 +80,16 @@ pub fn run() {
             app
         };
         app.invoke_handler(tauri::generate_handler![
+            ai::ai_status,
+            ai::ai_download,
+            ai::ai_cancel_download,
+            ai::ai_start,
+            ai::ai_stop,
+            ai::ai_cancel,
+            ai::ai_chat,
+            ai::ai_remove,
+            software::detect_software,
+            software::open_software,
             engines::detect_engines,
             engines::validate_engine,
             engines::launch_project,
@@ -122,5 +137,14 @@ pub fn run() {
         linux_startup::log("window created");
         Ok(())
     });
-    app.run(context).expect("failed to start application");
+    app.build(context)
+        .expect("failed to start application")
+        .run(|_handle, _event| {
+            // The AI runs in its own process, so close it with the app.
+            #[cfg(desktop)]
+            if let tauri::RunEvent::Exit = _event {
+                use tauri::Manager;
+                _handle.state::<ai::Ai>().stop();
+            }
+        });
 }

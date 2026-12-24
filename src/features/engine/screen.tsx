@@ -15,6 +15,7 @@ import {
   type PluginEngine,
 } from "./bridge";
 import { downloadBlob } from "../pro/downloads";
+import { CreativeSoftware } from "./software-list";
 import { openExternal, platform } from "../pro/platform";
 
 export type Engine = "unity" | "unreal" | "godot";
@@ -474,6 +475,7 @@ export function EngineConnect({ role }: { role: Role }) {
           <p>Projects you open from here will appear in this list.</p>
         )}
       </Card>
+      <CreativeSoftware />
       <details className="dashboard-stats extra-editor">
         <summary>Godot 4</summary>
         {renderEditor("godot")}

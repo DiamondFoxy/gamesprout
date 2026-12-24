@@ -16,7 +16,10 @@ test("chapter rewards are shown once and completion loads after refresh", async 
     .getByRole("link", { name: /Start chapter/ })
     .first()
     .click();
-  const sections = page.getByRole("navigation", { name: "Sections" });
+  const sections = page.getByRole("navigation", {
+    name: "Sections",
+    exact: true,
+  });
   await expect(sections.getByRole("link")).toHaveCount(8);
   await expect(
     sections.getByRole("link", { name: /Game idea and loop/ }),

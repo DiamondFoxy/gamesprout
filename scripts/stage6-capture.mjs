@@ -3,9 +3,11 @@
 // Run: node scripts/stage6-capture.mjs [base url] [output folder]
 import { mkdir, rename, readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { chromium, devices } from "@playwright/test";
 
-const base = process.argv[2] ?? "https://diamondfoxy.github.io/gamedev-content/";
+const base =
+  process.argv[2] ?? "https://diamondfoxy.github.io/gamedev-content/";
 const out = resolve(process.argv[3] ?? "Stage6_Submission/MVP_Evidence");
 const shots = join(out, "screenshots");
 await mkdir(shots, { recursive: true });
@@ -26,7 +28,9 @@ const shot = async (name) => {
   n += 1;
   await page.mouse.move(1435, 895);
   await pause(400);
-  await page.screenshot({ path: join(shots, String(n).padStart(2, "0") + "-" + name + ".png") });
+  await page.screenshot({
+    path: join(shots, String(n).padStart(2, "0") + "-" + name + ".png"),
+  });
 };
 const caption = async (text) => {
   await page.evaluate((text) => {
@@ -35,10 +39,20 @@ const caption = async (text) => {
       box = document.createElement("div");
       box.id = "stage6-caption";
       Object.assign(box.style, {
-        position: "fixed", left: "50%", bottom: "18px", transform: "translateX(-50%)",
-        zIndex: 99999, padding: "10px 18px", borderRadius: "10px", maxWidth: "80%",
-        background: "rgba(11,19,0,0.88)", color: "#B8F15A", font: "600 20px Inter, Segoe UI, sans-serif",
-        boxShadow: "0 4px 18px rgba(0,0,0,0.5)", pointerEvents: "none", textAlign: "center",
+        position: "fixed",
+        left: "50%",
+        bottom: "18px",
+        transform: "translateX(-50%)",
+        zIndex: 99999,
+        padding: "10px 18px",
+        borderRadius: "10px",
+        maxWidth: "80%",
+        background: "rgba(11,19,0,0.88)",
+        color: "#B8F15A",
+        font: "600 20px Inter, Segoe UI, sans-serif",
+        boxShadow: "0 4px 18px rgba(0,0,0,0.5)",
+        pointerEvents: "none",
+        textAlign: "center",
       });
       document.body.appendChild(box);
     }
@@ -65,88 +79,289 @@ try {
   await page.goto(url("/"));
   await page.waitForTimeout(2500);
   await skipGuide();
-  await step("GameSprout: learn to make games step by step, in our editor, Unity, Unreal or Godot", async () => {}, "home", 3000);
+  await step(
+    "GameSprout: learn to make games step by step, in our editor, Unity, Unreal or Godot",
+    async () => {},
+    "home",
+    3000,
+  );
 
   // 2. Create a game without code.
-  await step("1 · Create a game from a template, no code needed", async () => {
-    await page.goto(url("/create"));
-    await page.waitForTimeout(1500);
-    await page.getByRole("button", { name: "Platformer", exact: true }).click();
-  }, "create-platformer", 2500);
-  await step("2 · Press Play: the game runs instantly", async () => {
-    await page.getByRole("button", { name: "Play", exact: true }).click();
-    await page.keyboard.down("ArrowRight");
-    await page.waitForTimeout(700);
-    await page.keyboard.up("ArrowRight");
-  }, "play", 2500);
-  await page.getByRole("button", { name: "Stop", exact: true }).click().catch(() => {});
-  await step("3 · Change how the game works with nodes: raise the jump height", async () => {
-    await page.getByLabel("Jump height").fill("440").catch(() => {});
-  }, "node-graph-jump", 2500);
-  await step("4 · Ask the built-in assistant why the game doesn't work", async () => {
-    await page.getByRole("button", { name: "Why doesn't my game work?" }).first().click().catch(() => {});
-  }, "assistant", 2500);
-  await step("5 · Export the game to the Web and share it", async () => {
-    await page.getByRole("button", { name: "Export to Web", exact: true }).click().catch(() => {});
-  }, "export-web", 2500);
+  await step(
+    "1 · Create a game from a template, no code needed",
+    async () => {
+      await page.goto(url("/create"));
+      await page.waitForTimeout(1500);
+      await page
+        .getByRole("button", { name: "Platformer", exact: true })
+        .click();
+    },
+    "create-platformer",
+    2500,
+  );
+  await step(
+    "2 · Press Play: the game runs instantly",
+    async () => {
+      await page.getByRole("button", { name: "Play", exact: true }).click();
+      await page.keyboard.down("ArrowRight");
+      await page.waitForTimeout(700);
+      await page.keyboard.up("ArrowRight");
+    },
+    "play",
+    2500,
+  );
+  await page
+    .getByRole("button", { name: "Stop", exact: true })
+    .click()
+    .catch(() => {});
+  await step(
+    "3 · Change how the game works with nodes: select Jump and raise the jump height",
+    async () => {
+      await page
+        .locator(".studio-node-help")
+        .filter({ hasText: /^Jump/ })
+        .click();
+      await page.getByLabel("Jump height").fill("440");
+    },
+    "node-graph-jump",
+    2800,
+  );
+  await step(
+    "4 · Add a coin and connect On Collision to Add Score",
+    async () => {
+      await page
+        .locator(".studio-asset-list button")
+        .filter({ hasText: /Add coin$/ })
+        .click();
+      await page.locator('[data-guide-target="score"]').first().click();
+      await page
+        .getByRole("button", { name: "Remove selected node", exact: true })
+        .click();
+      await page.getByLabel("Node", { exact: true }).selectOption("Add Score");
+      await page.getByRole("button", { name: "Add node", exact: true }).click();
+      await page
+        .getByLabel("From node")
+        .selectOption({ label: "On Collision (output 4)" });
+      await page
+        .getByLabel("To node")
+        .selectOption({ label: "Add Score (input 4)" });
+      await page.getByRole("button", { name: "Connect nodes" }).click();
+    },
+    "coin-and-score",
+    2800,
+  );
+  await step(
+    "5 · Play: the higher jump and the coin score work straight away",
+    async () => {
+      await page.getByRole("button", { name: "Play", exact: true }).click();
+      const scene = page.getByLabel("Game scene", { exact: true });
+      await scene.scrollIntoViewIfNeeded();
+      await scene.focus();
+      await page.keyboard.down("ArrowRight");
+      for (let i = 0; i < 40; i++) {
+        if (/^[1-9]/.test((await scene.getAttribute("data-score")) ?? "0"))
+          break;
+        await page.waitForTimeout(150);
+      }
+      await page.keyboard.up("ArrowRight");
+    },
+    "play-score",
+    2800,
+  );
+  await step(
+    "6 · The built-in assistant checks the game for problems",
+    async () => {
+      await page
+        .getByRole("button", { name: "Why doesn't my game work?" })
+        .first()
+        .click();
+    },
+    "assistant",
+    2800,
+  );
+  const download = page.waitForEvent("download");
+  await step(
+    "7 · Export to Web: one click makes a game anyone can play",
+    async () => {
+      await page
+        .getByRole("button", { name: "Export to Web", exact: true })
+        .click();
+    },
+    null,
+    1500,
+  );
+  const exported = await download;
+  const zip = join(out, "exported-game", "game-web.zip");
+  await mkdir(join(out, "exported-game"), { recursive: true });
+  await exported.saveAs(zip);
+  const { unzipSync } = await import("fflate");
+  const { readFile, writeFile } = await import("node:fs/promises");
+  const files = unzipSync(await readFile(zip));
+  await writeFile(
+    join(out, "exported-game", "index.html"),
+    files["index.html"],
+  );
+  await step(
+    "8 · The exported game runs on its own in any browser",
+    async () => {
+      await page.goto(
+        pathToFileURL(join(out, "exported-game", "index.html")).href,
+      );
+      const game = page.getByLabel("Game scene");
+      await game.focus();
+      await page.keyboard.down("ArrowRight");
+      await page.waitForTimeout(1500);
+      await page.keyboard.up("ArrowRight");
+    },
+    "exported-game",
+    2800,
+  );
 
   // 3. Learning: chapters, real engine screenshots, glossary.
-  await step("6 · Chapters: build a whole game, one section at a time", async () => {
-    await page.goto(url("/chapters"));
-    await page.waitForTimeout(1500);
-  }, "chapters", 2500);
-  await step("7 · Each section: pick your engine on the left", async () => {
-    await page.goto(url("/chapters/2d/4"));
-    await page.waitForTimeout(1500);
-    await page.locator(".task-engine-menu").getByRole("button", { name: /Unity 6/ }).click();
-  }, "chapter-section-engine", 2500);
-  await step("8 · Real Unity and Unreal screenshots show exactly where to click", async () => {
-    await page.locator(".task-shot-frame").first().scrollIntoViewIfNeeded();
-    await page.evaluate(() => document.querySelector(".task-shot-frame")?.scrollIntoView({ block: "center" }));
-  }, "where-to-find-it-unity", 3000);
-  await step("9 · Step by step, each step with its real editor picture", async () => {
-    await page.locator(".task-engine-menu").getByRole("button", { name: /Unreal/ }).click();
-    await page.waitForTimeout(800);
-    await page.evaluate(() => document.querySelector(".task-steps li")?.scrollIntoView({ block: "start" }));
-  }, "steps-unreal", 3000);
-  await step("10 · Check what you learned with questions, and earn XP and gems", async () => {
-    await page.evaluate(() => document.querySelector("[id$='-questions']")?.scrollIntoView({ block: "start" }));
-  }, "questions", 2500);
-  await step("11 · Glossary: every term with a real engine picture", async () => {
-    await page.goto(url("/glossary"));
-    await page.waitForTimeout(2000);
-  }, "glossary", 2500);
-  await step("12 · Tutorials: 24 courses for Unity, Unreal, Godot, design and art", async () => {
-    await page.goto(url("/paths"));
-    await page.waitForTimeout(2000);
-  }, "tutorials", 2500);
-  await step("13 · Rewards keep learners coming back", async () => {
-    await page.goto(url("/rewards"));
-    await page.waitForTimeout(1800);
-  }, "rewards", 2200);
-  await step("14 · Free to start. Creator Tier: 7.500 BHD a month", async () => {
-    await page.goto(url("/pro"));
-    await page.waitForTimeout(1800);
-  }, "pricing", 3000);
-  await step("15 · Built-in user testing: consent, timed tasks and a questionnaire", async () => {
-    await page.goto(new URL("?test=1", base).href);
-    await page.waitForTimeout(2500);
-  }, "user-testing-consent", 3000);
+  await step(
+    "9 · Chapters: build a whole game, one section at a time",
+    async () => {
+      await page.goto(url("/chapters"));
+      await page.waitForTimeout(1500);
+    },
+    "chapters",
+    2500,
+  );
+  await step(
+    "10 · Each section: pick your engine on the left",
+    async () => {
+      await page.goto(url("/chapters/2d/4"));
+      await page.waitForTimeout(1500);
+      await page
+        .locator(".task-engine-menu")
+        .getByRole("button", { name: /Unity 6/ })
+        .click();
+    },
+    "chapter-section-engine",
+    2500,
+  );
+  await step(
+    "11 · Real Unity and Unreal screenshots show exactly where to click",
+    async () => {
+      await page.locator(".task-shot-frame").first().scrollIntoViewIfNeeded();
+      await page.evaluate(() =>
+        document
+          .querySelector(".task-shot-frame")
+          ?.scrollIntoView({ block: "center" }),
+      );
+    },
+    "where-to-find-it-unity",
+    3000,
+  );
+  await step(
+    "12 · Step by step, each step with its real editor picture",
+    async () => {
+      await page
+        .locator(".task-engine-menu")
+        .getByRole("button", { name: /Unreal/ })
+        .click();
+      await page.waitForTimeout(800);
+      await page.evaluate(() =>
+        document
+          .querySelector(".task-steps li")
+          ?.scrollIntoView({ block: "start" }),
+      );
+    },
+    "steps-unreal",
+    3000,
+  );
+  await step(
+    "13 · Check what you learned with questions, and earn XP and gems",
+    async () => {
+      await page.evaluate(() =>
+        document
+          .querySelector("[id$='-questions']")
+          ?.scrollIntoView({ block: "start" }),
+      );
+    },
+    "questions",
+    2500,
+  );
+  await step(
+    "14 · Glossary: every term with a real engine picture",
+    async () => {
+      await page.goto(url("/glossary"));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(2000);
+    },
+    "glossary",
+    2500,
+  );
+  await step(
+    "15 · Tutorials: 24 courses for Unity, Unreal, Godot, design and art",
+    async () => {
+      await page.goto(url("/paths"));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(2000);
+    },
+    "tutorials",
+    2500,
+  );
+  await step(
+    "16 · Rewards keep learners coming back",
+    async () => {
+      await page.goto(url("/rewards"));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(1800);
+    },
+    "rewards",
+    2200,
+  );
+  await step(
+    "17 · Free to start. Creator Tier: 7.500 BHD a month",
+    async () => {
+      await page.goto(url("/pro"));
+      await page.waitForTimeout(1800);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page
+        .getByText(/7\.500 BHD/)
+        .first()
+        .scrollIntoViewIfNeeded()
+        .catch(() => {});
+    },
+    "pricing",
+    3000,
+  );
+  await step(
+    "18 · Built-in user testing: consent, timed tasks and a questionnaire",
+    async () => {
+      await page.goto(new URL("?test=1", base).href);
+      await page.waitForTimeout(2500);
+    },
+    "user-testing-consent",
+    3000,
+  );
 } finally {
   const video = page.video();
   await context.close();
-  if (video) await rename(await video.path(), join(out, "GameSprout-MVP-demo.webm"));
+  if (video)
+    await rename(await video.path(), join(out, "GameSprout-MVP-demo.webm"));
 }
 
 // Phone screenshots: the same MVP on a mobile screen.
 const phone = await browser.newContext({ ...devices["Pixel 7"] });
-await phone.addInitScript(() => localStorage.setItem("gamedev:first-guide:v1", "{}"));
+await phone.addInitScript(() =>
+  localStorage.setItem("gamedev:first-guide:v1", "{}"),
+);
 const mobile = await phone.newPage();
-for (const [route, name] of [["/", "phone-home"], ["/chapters/2d/4", "phone-chapter"], ["/create", "phone-create"]]) {
+for (const [route, name] of [
+  ["/", "phone-home"],
+  ["/chapters/2d/4", "phone-chapter"],
+  ["/create", "phone-create"],
+]) {
   await mobile.goto(url(route));
   await mobile.waitForTimeout(2500);
   await mobile.screenshot({ path: join(shots, name + ".png") });
 }
 await phone.close();
 await browser.close();
-console.log((await readdir(shots)).length, "screenshots and the demo video in", out);
+console.log(
+  (await readdir(shots)).length,
+  "screenshots and the demo video in",
+  out,
+);

@@ -10,6 +10,7 @@ export const editorRoutes = [
   ["/rewards#shop", "Gem Shop"],
   ["/pro", "Creator Tier"],
   ["/code-lab", "Code Lab"],
+  ["/assistant", "AI Assistant"],
 ] as const;
 export function FeatureSettings({
   configured = [],

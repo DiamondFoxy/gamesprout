@@ -1,0 +1,792 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { Button, Card, Heading, Status } from "../../components/ui";
+import { openExternal } from "../pro/platform";
+import { indexEntry } from "../learning/structured-content";
+import { AnswerText } from "./answer";
+import {
+  agentById,
+  agents,
+  assistantEngines,
+  documentedEngines,
+  levels,
+  type Level,
+} from "./agents";
+import { excerpt, findPlaces, knownErrors } from "./errors";
+import { ideaGenres, makeIdea } from "./ideas";
+import { loadKnowledge, type Hit } from "./knowledge";
+import { ModelPanel } from "./model-panel";
+import { buildMessages, type Message } from "./prompt";
+import { classify, refusal } from "./scope";
+import {
+  aiStatus,
+  cancelAnswer,
+  canJudgeScope,
+  chat,
+  localAi,
+  modelSaysGaming,
+  needsSource,
+  useAssistantSettings,
+} from "./service";
+import "./assistant.css";
+
+type Entry = {
+  id: number;
+  question: string;
+  text: string;
+  hits: Hit[];
+  state:
+    | "thinking"
+    | "writing"
+    | "done"
+    | "stopped"
+    | "error"
+    | "refused"
+    | "unclear";
+  /** A checked guide that answers the question, shown word for word. */
+  guide?: Hit["chunk"];
+  /** True when a model wrote the text; false for lesson search. */
+  ai: boolean;
+};
+const tabs = [
+  ["ask", "Ask a question"],
+  ["fix", "Fix an error"],
+  ["ideas", "Game ideas"],
+] as const;
+const maxFile = 200 * 1024;
+
+export default function Assistant() {
+  const [params, setParams] = useSearchParams();
+  const tab = tabs.find(([id]) => id === params.get("tab"))?.[0] ?? "ask";
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [busy, setBusy] = useState(false);
+  const status = useQuery({
+    queryKey: ["ai-status"],
+    queryFn: aiStatus,
+    enabled: localAi,
+    networkMode: "always",
+  });
+  const settings = useAssistantSettings();
+  const next = useRef(1);
+  const stopped = useRef(false);
+  const lesson = indexEntry(params.get("item") ?? "");
+
+  useEffect(
+    () => () => {
+      stopped.current = true;
+      if (localAi) void cancelAnswer().catch(() => undefined);
+    },
+    [],
+  );
+  const lessonEngine = params.get("engine");
+  const setSettings = settings.set;
+  useEffect(() => {
+    if (lessonEngine && assistantEngines.some(([id]) => id === lessonEngine))
+      setSettings({ engine: lessonEngine });
+  }, [lessonEngine, setSettings]);
+
+  async function ask(
+    question: string,
+    options: {
+      file?: { name: string; text: string };
+      agent?: string;
+      /** The learner confirmed that the question is about their game. */
+      confirmed?: boolean;
+      /** Use the model even when a guide answers the question. */
+      explain?: boolean;
+    } = {},
+  ) {
+    const id = next.current++;
+    const change = (values: Partial<Entry>) =>
+      setEntries((all) =>
+        all.map((entry) => (entry.id === id ? { ...entry, ...values } : entry)),
+      );
+    setEntries((all) => [
+      ...all,
+      { id, question, text: "", hits: [], state: "thinking", ai: false },
+    ]);
+    setBusy(true);
+    stopped.current = false;
+    try {
+      const running = status.data?.running;
+      const search = await loadKnowledge();
+      const engine = settings.engine;
+      // Follow-ups such as "why?" need the earlier question to search well.
+      const topic =
+        (lesson ? lesson.title + " " : "") +
+        (question.length < 40 && entries.length
+          ? entries.at(-1)!.question + " "
+          : "") +
+        question;
+      const hits = search(
+        topic.slice(0, 1500),
+        engine,
+        3,
+        knownErrors(question).map((error) => "error:" + error.id),
+      );
+      const listed = options.confirmed
+        ? "in"
+        : classify(question, entries.length > 0);
+      // A close match in the lessons also shows that it is about games.
+      let scope = listed === "unclear" && hits.length ? "in" : listed;
+      if (scope === "unclear" && canJudgeScope(running)) {
+        if (await modelSaysGaming(question)) scope = "in";
+        if (stopped.current) return change({ state: "stopped" });
+      }
+      if (scope !== "in")
+        return change({
+          text: refusal,
+          state: scope === "out" ? "refused" : "unclear",
+        });
+      if (stopped.current) return change({ state: "stopped" });
+      change({ hits });
+      if (!running)
+        return change({
+          state: "done",
+          text: hits.length
+            ? ""
+            : "The built-in lessons don't cover this. " +
+              (localAi
+                ? "Turn on the local AI for a wider answer, or try different words."
+                : "Try different words, or name the engine part you are using."),
+        });
+      if (!hits.length && !options.file && needsSource(running))
+        return change({
+          state: "done",
+          text: "The built-in lessons and guides don't cover this, and the Ultra Lite model is too small to answer it safely alone. Try different words or a larger model.",
+        });
+      // Small models add menus and code that do not exist. When a checked guide
+      // answers the question, show it as written and offer the model after it.
+      const top = hits[0]?.chunk;
+      const guide =
+        !options.file && (top?.kind === "guide" || top?.kind === "error")
+          ? top
+          : undefined;
+      if (
+        guide &&
+        !options.explain &&
+        settings.language === "English" &&
+        !entries.some((entry) => entry.guide === guide)
+      )
+        return change({ state: "done", guide });
+      const context = status.data!.context ?? 2048;
+      const history: Message[] = entries
+        .filter((entry) => entry.ai && entry.state === "done")
+        .slice(-4)
+        .flatMap((entry) => [
+          { role: "user", content: entry.question },
+          { role: "assistant", content: entry.text },
+        ]);
+      const reply = Math.min(900, Math.floor(context / 3));
+      const messages = buildMessages({
+        shown: Boolean(guide),
+        agent: agentById(options.agent ?? settings.agent),
+        engine:
+          assistantEngines.find(([key]) => key === engine && key)?.[1] ?? "",
+        level: settings.level,
+        language: settings.language,
+        hits,
+        file: options.file,
+        history,
+        question: lesson ? `(Lesson: ${lesson.title}) ${question}` : question,
+        context,
+        reply,
+      });
+      let text = "";
+      change({ state: "writing", ai: true, guide });
+      const answer = await chat(messages, reply, (piece) => {
+        text += piece;
+        change({ text });
+      });
+      change({
+        text: answer.text || text,
+        state: answer.stopped ? "stopped" : "done",
+      });
+    } catch (error) {
+      change({
+        state: "error",
+        text: error instanceof Error ? error.message : String(error),
+      });
+      if (localAi) void status.refetch();
+    } finally {
+      setBusy(false);
+    }
+  }
+  function stop() {
+    stopped.current = true;
+    if (localAi) void cancelAnswer().catch(() => undefined);
+  }
+
+  return (
+    <>
+      <Heading
+        title="AI Assistant"
+        subtitle="Help with game engines, code, design, art and publishing."
+      />
+      <div className="filters" role="group" aria-label="Assistant tools">
+        {tabs.map(([id, label]) => (
+          <Button
+            type="button"
+            className="chip"
+            key={id}
+            aria-pressed={tab === id}
+            onClick={() => setParams(id === "ask" ? {} : { tab: id })}
+          >
+            {label}
+          </Button>
+        ))}
+      </div>
+      {tab === "ideas" ? (
+        <Ideas />
+      ) : (
+        <div className="ai-layout">
+          <div className="stack">
+            {tab === "fix" ? (
+              <FixError
+                ask={ask}
+                busy={busy}
+                running={Boolean(status.data?.running)}
+              />
+            ) : null}
+            <Conversation
+              entries={entries}
+              again={
+                busy
+                  ? undefined
+                  : (entry, options) => {
+                      setEntries((all) => all.filter((e) => e !== entry));
+                      void ask(entry.question, { confirmed: true, ...options });
+                    }
+              }
+            />
+            {tab === "ask" && (
+              <Ask
+                ask={ask}
+                stop={stop}
+                busy={busy}
+                empty={!entries.length}
+                lesson={lesson?.title}
+              />
+            )}
+            {tab === "fix" && busy && <Button onClick={stop}>Stop</Button>}
+            {entries.length > 0 && !busy && (
+              <div className="actions">
+                <Button variant="quiet" onClick={() => setEntries([])}>
+                  Start a new chat
+                </Button>
+                <span className="small muted">
+                  Chats are cleared when you leave this page.
+                </span>
+              </div>
+            )}
+          </div>
+          <aside className="stack" aria-label="Assistant settings">
+            <Choices />
+            <ModelPanel status={status} />
+          </aside>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Choices() {
+  const settings = useAssistantSettings();
+  return (
+    <Card className="stack">
+      <h2>Your setup</h2>
+      <label>
+        Specialist
+        <select
+          value={settings.agent}
+          onChange={(event) => settings.set({ agent: event.target.value })}
+        >
+          {agents.map((agent) => (
+            <option key={agent.id} value={agent.id}>
+              {agent.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Engine
+        <select
+          value={settings.engine}
+          onChange={(event) => settings.set({ engine: event.target.value })}
+        >
+          {assistantEngines.map(([id, name]) => (
+            <option key={id} value={id}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+      {settings.engine && !documentedEngines.includes(settings.engine) && (
+        <p className="small">
+          The app has no lessons for this engine yet, so check answers against
+          its official manual.
+        </p>
+      )}
+      <label>
+        Your level
+        <select
+          value={settings.level}
+          onChange={(event) =>
+            settings.set({ level: event.target.value as Level })
+          }
+        >
+          {levels.map((level) => (
+            <option key={level}>{level}</option>
+          ))}
+        </select>
+      </label>
+      {localAi && (
+        <label>
+          Answer language
+          <select
+            value={settings.language}
+            onChange={(event) => settings.set({ language: event.target.value })}
+          >
+            {[
+              "English",
+              "Arabic",
+              "Spanish",
+              "French",
+              "German",
+              "Turkish",
+            ].map((language) => (
+              <option key={language}>{language}</option>
+            ))}
+          </select>
+        </label>
+      )}
+    </Card>
+  );
+}
+
+const engineName = (id: string) =>
+  assistantEngines.find(([key]) => key && key === id)?.[1] ??
+  { visual: "Our Visual Editor", python: "Python" }[id] ??
+  id;
+const sourceName = ({ title, engine, version }: Hit["chunk"]) =>
+  title +
+  (engine
+    ? ` (${[engineName(engine), version].filter(Boolean).join(" ")})`
+    : "");
+
+function Conversation({
+  entries,
+  again,
+}: {
+  entries: Entry[];
+  /** Replaces an entry by asking the same question with other options. */
+  again?: (
+    entry: Entry,
+    options: { confirmed?: boolean; explain?: boolean },
+  ) => void;
+}) {
+  if (!entries.length) return null;
+  return (
+    <div className="stack" role="log" aria-label="Conversation">
+      {entries.map((entry) => (
+        <article key={entry.id} className="card ai-entry">
+          <h3 dir="auto">{entry.question}</h3>
+          {entry.guide && (
+            <div className="ai-guide">
+              <strong>Guide: {sourceName(entry.guide)}</strong>
+              <AnswerText text={entry.guide.text} />
+            </div>
+          )}
+          {entry.guide && entry.text && <h4>More from the AI</h4>}
+          {entry.state === "thinking" && <p role="status">Looking it up…</p>}
+          {entry.state === "writing" && !entry.text && (
+            <p role="status">Thinking…</p>
+          )}
+          {entry.state === "error" ? (
+            <Status error>{entry.text}</Status>
+          ) : (
+            <div dir="auto">
+              <AnswerText text={entry.text} />
+            </div>
+          )}
+          {entry.state === "unclear" && again && (
+            <div className="actions">
+              <Button onClick={() => again(entry, { confirmed: true })}>
+                It&apos;s about my game
+              </Button>
+            </div>
+          )}
+          {entry.state === "stopped" && <p className="small">Stopped.</p>}
+          {entry.guide && !entry.ai && again && (
+            <div className="actions">
+              <Button onClick={() => again(entry, { explain: true })}>
+                Ask the AI too
+              </Button>
+            </div>
+          )}
+          {!entry.ai &&
+            !entry.guide &&
+            entry.state === "done" &&
+            entry.hits.length > 0 && (
+              <div className="stack">
+                <p>The closest matches in the lessons and guides:</p>
+                {entry.hits.map(({ chunk }) => (
+                  <details key={chunk.id} open={chunk === entry.hits[0].chunk}>
+                    <summary>
+                      {chunk.title}
+                      {chunk.engine ? " · " + engineName(chunk.engine) : ""}
+                    </summary>
+                    <AnswerText text={chunk.text} />
+                  </details>
+                ))}
+              </div>
+            )}
+          {entry.hits.length > 0 && entry.state !== "error" && (
+            <div className="ai-sources">
+              <strong>Lessons and guides used</strong>
+              {entry.hits.map(({ chunk }, index) => (
+                <span key={chunk.id}>
+                  [{index + 1}]{" "}
+                  {chunk.to ? (
+                    <Link className="text-link" to={chunk.to}>
+                      {sourceName(chunk)}
+                    </Link>
+                  ) : (
+                    sourceName(chunk)
+                  )}
+                  {chunk.docs && (
+                    <>
+                      {" · "}
+                      <button
+                        type="button"
+                        className="text-link ai-link"
+                        onClick={() => void openExternal(chunk.docs!)}
+                      >
+                        official manual
+                      </button>
+                    </>
+                  )}
+                </span>
+              ))}
+            </div>
+          )}
+          {entry.ai && entry.state === "done" && (
+            <p className="small">
+              {entry.hits.length
+                ? "Written by a small AI model. Test code in a copy of your project first."
+                : "No lesson covers this, so this answer comes from the AI model alone. Check it in the official manual."}
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Ask({
+  ask,
+  stop,
+  busy,
+  empty,
+  lesson,
+}: {
+  ask: (
+    q: string,
+    o?: { file?: { name: string; text: string } },
+  ) => Promise<void>;
+  stop: () => void;
+  busy: boolean;
+  empty: boolean;
+  lesson?: string;
+}) {
+  const [question, setQuestion] = useState("");
+  const [file, setFile] = useState<{ name: string; text: string }>();
+  const [problem, setProblem] = useState("");
+  const agent = agentById(useAssistantSettings((s) => s.agent));
+  function send() {
+    const text = question.trim();
+    if (!text || busy) return;
+    setQuestion("");
+    void ask(text, { file });
+  }
+  return (
+    <form
+      className="card stack ai-ask"
+      onSubmit={(event) => {
+        event.preventDefault();
+        send();
+      }}
+    >
+      {lesson && <p className="small">About this lesson: {lesson}</p>}
+      <label>
+        Your question
+        <textarea
+          rows={3}
+          dir="auto"
+          maxLength={4000}
+          value={question}
+          placeholder={"For example: " + agent.example}
+          onChange={(event) => setQuestion(event.target.value)}
+          onKeyDown={(event) => {
+            if (
+              event.key === "Enter" &&
+              !event.shiftKey &&
+              !event.nativeEvent.isComposing
+            ) {
+              event.preventDefault();
+              send();
+            }
+          }}
+        />
+      </label>
+      {localAi && (
+        <label className="small">
+          Attach a script (the assistant only reads it)
+          <input
+            type="file"
+            accept=".cs,.cpp,.h,.gd,.lua,.luau,.js,.ts,.py,.gml,.rs,.java,.kt,.swift,.glsl,.hlsl,.shader,.txt,.log,.json"
+            onChange={(event) => {
+              const picked = event.target.files?.[0];
+              setProblem("");
+              setFile(undefined);
+              if (!picked) return;
+              if (picked.size > maxFile)
+                return setProblem("Choose a file smaller than 200 KB.");
+              void picked
+                .text()
+                .then((text) => setFile({ name: picked.name, text }));
+            }}
+          />
+        </label>
+      )}
+      {problem && <Status error>{problem}</Status>}
+      <div className="actions">
+        {busy ? (
+          <Button onClick={stop}>Stop</Button>
+        ) : (
+          <Button variant="primary" type="submit" disabled={!question.trim()}>
+            Ask
+          </Button>
+        )}
+        {empty && (
+          <Button
+            type="button"
+            disabled={busy}
+            onClick={() => void ask(agent.example)}
+          >
+            Try: {agent.example}
+          </Button>
+        )}
+      </div>
+    </form>
+  );
+}
+
+function FixError({
+  ask,
+  busy,
+  running,
+}: {
+  ask: (
+    q: string,
+    o?: {
+      file?: { name: string; text: string };
+      agent?: string;
+      explain?: boolean;
+    },
+  ) => Promise<void>;
+  busy: boolean;
+  running: boolean;
+}) {
+  const [log, setLog] = useState("");
+  const [code, setCode] = useState("");
+  const [checked, setChecked] = useState<{ log: string; code: string }>();
+  const errors = checked ? knownErrors(checked.log) : [];
+  const places = checked ? findPlaces(checked.log) : [];
+  const lines =
+    checked?.code && places[0] ? excerpt(checked.code, places[0].line) : [];
+  return (
+    <>
+      <Card className="stack ai-ask">
+        <label>
+          Paste the error message
+          <textarea
+            rows={5}
+            className="ai-mono"
+            maxLength={20000}
+            value={log}
+            placeholder="NullReferenceException: Object reference not set to an instance of an object&#10;Player.Update () (at Assets/Player.cs:12)"
+            onChange={(event) => setLog(event.target.value)}
+          />
+        </label>
+        <label>
+          Paste the script it names (optional)
+          <textarea
+            rows={5}
+            className="ai-mono"
+            spellCheck={false}
+            maxLength={200000}
+            value={code}
+            onChange={(event) => setCode(event.target.value)}
+          />
+        </label>
+        <div className="actions">
+          <Button
+            variant="primary"
+            disabled={!log.trim()}
+            onClick={() => setChecked({ log, code })}
+          >
+            Find the problem
+          </Button>
+        </div>
+      </Card>
+      {checked && (
+        <Card className="stack">
+          <h2>What we found</h2>
+          {places.length > 0 && (
+            <p>
+              Look here first: <strong>{places[0].file}</strong>, line{" "}
+              <strong>{places[0].line}</strong>
+              {places[0].column ? ", column " + places[0].column : ""}
+              {places.length > 1 &&
+                ". Also named: " +
+                  places
+                    .slice(1)
+                    .map((p) => p.file + ":" + p.line)
+                    .join(", ")}
+              .
+            </p>
+          )}
+          {lines.length > 0 && (
+            <pre
+              className="ai-excerpt"
+              tabIndex={0}
+              aria-label="Code around the error"
+            >
+              {lines.map((line) => (
+                <span
+                  key={line.number}
+                  className={
+                    line.number === places[0].line ? "ai-line-hit" : ""
+                  }
+                >
+                  {String(line.number).padStart(4)}{" "}
+                  {line.number === places[0].line ? "▶ " : "  "}
+                  {line.text + "\n"}
+                </span>
+              ))}
+            </pre>
+          )}
+          {errors.map((error) => (
+            <section key={error.id} className="stack">
+              <h3>{error.title}</h3>
+              <p>{error.cause}</p>
+              <p>
+                <strong>Fix: </strong>
+                {error.fix}
+              </p>
+              <p>
+                <strong>Simpler option: </strong>
+                {error.simpler}
+              </p>
+            </section>
+          ))}
+          {!errors.length && (
+            <p>
+              This message is not in the offline error guide.{" "}
+              {running
+                ? "Ask the AI to explain it."
+                : places.length
+                  ? "Start with the line above."
+                  : "Check that you pasted the first red error, including its file and line."}
+            </p>
+          )}
+          {running && (
+            <div className="actions">
+              <Button
+                disabled={busy}
+                onClick={() =>
+                  void ask(
+                    "Explain this game script error and the smallest fix. Show only the lines that change.\n" +
+                      checked.log.slice(0, 1500),
+                    {
+                      agent: "debugging",
+                      explain: true,
+                      file: checked.code
+                        ? {
+                            name: places[0]?.file ?? "script",
+                            // Send the part around the error when it's known.
+                            text: places[0]
+                              ? excerpt(checked.code, places[0].line, 25)
+                                  .map((l) => l.number + ": " + l.text)
+                                  .join("\n") || checked.code
+                              : checked.code,
+                          }
+                        : undefined,
+                    },
+                  )
+                }
+              >
+                Explain with AI
+              </Button>
+            </div>
+          )}
+        </Card>
+      )}
+    </>
+  );
+}
+
+function Ideas() {
+  const [genre, setGenre] = useState("");
+  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
+  const idea = makeIdea(seed, genre);
+  const rows = [
+    ["Main rule", idea.mechanic],
+    ["Character", idea.character],
+    ["First level", idea.level],
+    ["Player's goal", idea.goal],
+    ["Test it first", idea.firstTest],
+  ];
+  return (
+    <Card className="stack ai-ideas">
+      <label>
+        Type of game
+        <select
+          value={genre}
+          onChange={(event) => setGenre(event.target.value)}
+        >
+          <option value="">Surprise me</option>
+          {ideaGenres.map((name) => (
+            <option key={name}>{name}</option>
+          ))}
+        </select>
+      </label>
+      <div aria-live="polite" className="stack">
+        <h2>{idea.name}</h2>
+        <p>{idea.pitch}</p>
+        <dl>
+          {rows.map(([label, text]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="actions">
+        <Button
+          variant="primary"
+          onClick={() => setSeed(Math.floor(Math.random() * 1e9))}
+        >
+          New idea
+        </Button>
+      </div>
+      <p className="small">
+        Names are suggestions only. Search the stores and trademark lists before
+        you use one.
+      </p>
+    </Card>
+  );
+}

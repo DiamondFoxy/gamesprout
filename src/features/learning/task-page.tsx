@@ -511,6 +511,16 @@ export function TaskPage({
             );
           })}
         </ol>
+        <Link
+          className="text-link task-ask"
+          to={
+            "/assistant?item=" +
+            encodeURIComponent(item.id) +
+            (engine === "visual" ? "" : "&engine=" + engine)
+          }
+        >
+          Ask the AI Assistant
+        </Link>
         {aside}
       </nav>
       <div className="task-body">

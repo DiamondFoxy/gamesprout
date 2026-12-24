@@ -40,6 +40,7 @@ uuid = { version = "1", features = ["v4"] }
 tauri-plugin-notification = "2"
 
 [target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects"] }
 keyring = { version = "3.6", features = ["windows-native"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
@@ -58,3 +59,12 @@ tauri-plugin-updater = "2"
 
 tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
 zip = { version = "4.6", default-features = false, features = ["deflate"] }
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+tokio = { version = "1", features = ["time", "macros"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+flate2 = "1"
+tar = "0.4"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }

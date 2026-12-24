@@ -26,6 +26,11 @@ const menus: Record<string, Destination[]> = {
     { label: "Web Playground", to: "/code-lab?track=web" },
     { label: "My Code", to: "/my-code" },
   ],
+  "/assistant": [
+    { label: "Ask a question", to: "/assistant" },
+    { label: "Fix an error", to: "/assistant?tab=fix" },
+    { label: "Game ideas", to: "/assistant?tab=ideas" },
+  ],
   "/rewards": [
     { label: "Daily check-in", to: "/rewards#daily" },
     { label: "Quests", to: "/rewards#quests" },
@@ -36,6 +41,7 @@ const menus: Record<string, Destination[]> = {
   "/help": helpDestinations.map(([label, to]) => ({ label, to })),
   "/more": [
     { label: "Code Lab", to: "/code-lab" },
+    { label: "AI Assistant", to: "/assistant" },
     { label: "Help & Support", to: "/help" },
     { label: "Review mistakes", to: "/review" },
     { label: "Glossary", to: "/glossary" },

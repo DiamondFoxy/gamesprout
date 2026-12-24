@@ -1,0 +1,59 @@
+# Resume instructions
+
+Use this when the owner says "Continue your job and start where you stopped."
+
+1. Read this file, [PROGRESS.md](PROGRESS.md), [REMAINING_TASKS.md](REMAINING_TASKS.md) and [NEXT_STEPS.md](NEXT_STEPS.md).
+2. Run `git status` and `git log -5`. The work is on the local branch `codex/stage6-mvp`.
+3. Start at "Exact next task" in NEXT_STEPS.md. Do not rebuild finished parts.
+
+## Rules from the owner
+
+- Do not push, create repositories, publish releases, upload ZIP files or deploy until the owner clearly says so. Local commits are fine.
+- No secrets, personal files or downloaded caches in commits or ZIP files. Run `gitleaks` before each commit.
+- Do not replace the last good ZIP. Make the next number and check it first.
+- Do not claim that something is tested, built or supported unless it is.
+- Ask before downloading anything other than project packages and the approved AI files.
+
+## Set up
+
+```
+pnpm install
+pnpm dev
+pnpm tauri dev
+```
+
+## Checks
+
+```
+pnpm exec tsc --noEmit
+pnpm lint
+pnpm test
+pnpm build
+pnpm e2e
+pnpm content:check
+node scripts/build-knowledge.mjs --check
+```
+
+In `src-tauri`, run `cargo test --lib`. Build with `VITE_UNLOCK_PRO_TESTING=false` before `pnpm e2e`.
+
+## Test the AI in the real app
+
+1. `pnpm tauri build --debug --no-bundle --config tests/ai-smoke.tauri.json`
+2. Copy `src-tauri/target/debug/game-dev-learning.exe` out of the build folder as `ai-smoke.exe`.
+3. `node scripts/native-ai-smoke.mjs <ai-smoke.exe> <screenshot folder> <2B model file>`
+
+It uses its own data folder, `com.gamedev.learning.ai-smoke`, so real progress is safe.
+
+## Where things are
+
+| What                    | Where                                       |
+| ----------------------- | ------------------------------------------- |
+| Assistant screens       | `src/features/ai/`                          |
+| AI engine and downloads | `src-tauri/src/ai.rs`                       |
+| Find and open software  | `src-tauri/src/software.rs`                 |
+| Guides and errors       | `content/ai/`, then run `pnpm ai:knowledge` |
+| Models for testing      | `C:\dev\gs-ai` (not in Git or the ZIP)      |
+| Figma source files      | `C:\dev\gs-media\figma`                     |
+| Checkpoint ZIP files    | `C:\dev\gs-checkpoints`                     |
+
+Internal names such as `com.gamedev.learning` and `game-dev-learning` are kept on purpose, so that updates and saved progress keep working.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add the AI Assistant: ask about game making, fix an error message or get a game idea. Checked guides and lessons answer first, with links to the official manuals.
+- Add an optional local AI for the desktop app, with four sizes for 4 to 12 GB computers. Questions stay on your computer.
+- Engine Connect finds and opens art, audio and coding software that you have installed.
+
 ## 0.9.12
 
 - Fix pictures missing from course covers, glossary terms and lessons. An older online content update had empty picture fields that hid the app's own pictures; empty fields are now ignored, and the online content (version 9) carries every picture.

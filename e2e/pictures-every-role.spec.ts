@@ -69,16 +69,23 @@ async function expectAllPictures(page: Page, where: string, minimum: number) {
     const pictures = [
       ...document.querySelectorAll<HTMLImageElement>("main img"),
     ];
-    // decode() settles once the picture has loaded or failed, with no race.
+    // decode() settles once a picture has loaded or failed, but can wait for
+    // ever on one the page replaces, so each picture gets 15 seconds. A picture
+    // that is still on the page and empty after that is reported below.
     await Promise.all(
-      pictures.map((image) => image.decode().catch(() => undefined)),
+      pictures.map((image) =>
+        Promise.race([
+          image.decode().catch(() => undefined),
+          new Promise((done) => setTimeout(done, 15_000)),
+        ]),
+      ),
     );
     window.scrollTo(0, 0);
     return {
       shown: pictures.filter((image) => image.src.includes("/learning/"))
         .length,
       broken: pictures
-        .filter((image) => !image.naturalWidth)
+        .filter((image) => image.isConnected && !image.naturalWidth)
         .map((image) => image.src),
       empty: [...document.querySelectorAll("main div.slot")].map(
         (slot) => slot.textContent,

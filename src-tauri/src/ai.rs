@@ -1,0 +1,530 @@
+//! Runs a small language model on this computer with llama.cpp's server.
+//! Nothing is bundled: the learner starts each download, the files come from
+//! the fixed list below, and each one must match its SHA-256 before use.
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::{
+    fs,
+    io::Write,
+    path::{Path, PathBuf},
+    process::{Child, Command, Stdio},
+    sync::{
+        atomic::{AtomicBool, AtomicU64, Ordering},
+        Mutex,
+    },
+    time::{Duration, Instant},
+};
+use tauri::{ipc::Channel, Manager, State};
+
+const MB: u64 = 1024 * 1024;
+
+pub struct Model {
+    id: &'static str,
+    name: &'static str,
+    profile: &'static str,
+    /// Computer memory this profile is meant for, in GB.
+    ram: u64,
+    context: u32,
+    file: &'static str,
+    url: &'static str,
+    size: u64,
+    sha256: &'static str,
+}
+pub const MODELS: &[Model] = &[
+    Model { id: "ultra-lite", name: "Qwen3.5 0.8B", profile: "Ultra Lite", ram: 4, context: 3072,
+        file: "Qwen3.5-0.8B-Q4_K_M.gguf", size: 532_517_120,
+        url: "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf",
+        sha256: "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517" },
+    Model { id: "lite", name: "Qwen2.5 Coder 1.5B", profile: "Lite", ram: 6, context: 4096,
+        file: "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf", size: 1_117_320_768,
+        url: "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+        sha256: "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046" },
+    Model { id: "standard", name: "Qwen3.5 2B", profile: "Standard", ram: 8, context: 4096,
+        file: "Qwen3.5-2B-Q4_K_M.gguf", size: 1_280_835_840,
+        url: "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf",
+        sha256: "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223" },
+    Model { id: "advanced", name: "Qwen3.5 4B", profile: "Advanced", ram: 12, context: 8192,
+        file: "Qwen3.5-4B-Q4_K_M.gguf", size: 2_740_937_888,
+        url: "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf",
+        sha256: "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4" },
+];
+
+/// The llama.cpp build for this computer: file, size and SHA-256.
+const RUNTIME: Option<(&str, u64, &str)> = if cfg!(all(windows, target_arch = "x86_64")) {
+    Some(("llama-b13700-bin-win-vulkan-x64.zip", 31_190_404, "8004d6a1a3ae38f1ba6476d230965b4ef464e8e18d901c743ac8286d7beafde5"))
+} else if cfg!(all(target_os = "linux", target_arch = "x86_64")) {
+    Some(("llama-b13700-bin-ubuntu-vulkan-x64.tar.gz", 29_522_252, "15ca5ab034e930d88d908b77a014cbb8932a18077efafeaaec78aacb98af3684"))
+} else if cfg!(all(target_os = "linux", target_arch = "aarch64")) {
+    Some(("llama-b13700-bin-ubuntu-vulkan-arm64.tar.gz", 24_957_593, "06af2df274b48646769974d4150e7e2195662580ba0e34f36b730ca7a616e418"))
+} else if cfg!(all(target_os = "macos", target_arch = "aarch64")) {
+    Some(("llama-b13700-bin-macos-arm64.tar.gz", 17_924_682, "3806168381cf1b43b253ef84e493fffa4bbc8476b0ce82b947f19e2a38639677"))
+} else {
+    None
+};
+const RUNTIME_BASE: &str = "https://github.com/ggml-org/llama.cpp/releases/download/b13700/";
+
+pub struct Server {
+    child: Child,
+    port: u16,
+    key: String,
+    model: &'static str,
+    context: u32,
+    mode: Mode,
+    device: String,
+}
+impl Drop for Server {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
+}
+#[derive(Default)]
+pub struct Ai {
+    server: Mutex<Option<Server>>,
+    /// Raised by each new answer or a Stop press, so older answers end.
+    turn: AtomicU64,
+    downloading: AtomicBool,
+    cancel_download: AtomicBool,
+    starting: AtomicBool,
+}
+impl Ai {
+    pub fn stop(&self) {
+        self.turn.fetch_add(1, Ordering::SeqCst);
+        self.cancel_download.store(true, Ordering::SeqCst);
+        if let Ok(mut server) = self.server.lock() { server.take(); }
+    }
+}
+/// Clears a busy flag however the command ends.
+struct Busy<'a>(&'a AtomicBool);
+impl<'a> Busy<'a> {
+    fn begin(flag: &'a AtomicBool, message: &str) -> Result<Self, String> {
+        if flag.swap(true, Ordering::SeqCst) { Err(message.into()) } else { Ok(Self(flag)) }
+    }
+}
+impl Drop for Busy<'_> {
+    fn drop(&mut self) { self.0.store(false, Ordering::SeqCst); }
+}
+
+#[derive(Clone, Copy, Serialize, Deserialize, PartialEq, Debug)]
+#[serde(rename_all = "lowercase")]
+pub enum Mode { Auto, Cpu, Gpu }
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct ModelInfo {
+    id: &'static str,
+    name: &'static str,
+    profile: &'static str,
+    ram: u64,
+    context: u32,
+    size: u64,
+    installed: bool,
+}
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Status {
+    supported: bool,
+    runtime_installed: bool,
+    runtime_size: u64,
+    ram_total: u64,
+    ram_free: u64,
+    cores: usize,
+    models: Vec<ModelInfo>,
+    running: Option<&'static str>,
+    context: Option<u32>,
+    mode: Option<Mode>,
+    device: Option<String>,
+}
+#[derive(Serialize, Clone)]
+pub struct Progress { file: String, received: u64, total: u64 }
+#[derive(Serialize, Deserialize, Clone)]
+pub struct Message { role: String, content: String }
+#[derive(Serialize, Default, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct Answer {
+    pub text: String,
+    pub stopped: bool,
+    pub first_token_ms: u64,
+    pub total_ms: u64,
+    pub tokens_per_second: f64,
+}
+
+fn folder(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    app.path().app_local_data_dir().map(|path| path.join("ai")).map_err(|_| "Could not find the app data folder.".into())
+}
+fn model(id: &str) -> Result<&'static Model, String> {
+    MODELS.iter().find(|model| model.id == id).ok_or_else(|| "Unknown AI model.".into())
+}
+fn installed(dir: &Path, model: &Model) -> bool {
+    // Only files that passed the checksum are ever given this name.
+    fs::metadata(dir.join("models").join(model.file)).is_ok_and(|file| file.len() == model.size)
+}
+fn server_program(dir: &Path) -> Option<PathBuf> {
+    let name = if cfg!(windows) { "llama-server.exe" } else { "llama-server" };
+    let root = dir.join("runtime");
+    let nested = fs::read_dir(&root).ok()?.flatten().map(|entry| entry.path().join(name));
+    std::iter::once(root.join(name)).chain(nested).find(|path| path.is_file())
+}
+fn memory() -> (u64, u64) {
+    let mut system = sysinfo::System::new();
+    system.refresh_memory();
+    (system.total_memory(), system.available_memory())
+}
+fn hidden(command: &mut Command) -> &mut Command {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    }
+    command
+}
+
+/// Ends the AI process if the app crashes or is killed, so it can't stay
+/// behind holding gigabytes of memory. A normal exit stops it in `Drop`.
+#[cfg(windows)]
+fn tie_to_app(child: &Child) {
+    use std::os::windows::io::AsRawHandle;
+    use windows_sys::Win32::System::JobObjects::*;
+    // SAFETY: the job handle is deliberately kept open for the life of the app.
+    // Windows closes it when the app ends, which ends the processes inside.
+    unsafe {
+        let job = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+        if job.is_null() { return; }
+        let mut limits: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = std::mem::zeroed();
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        SetInformationJobObject(job, JobObjectExtendedLimitInformation, (&raw const limits).cast(),
+            std::mem::size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>() as u32);
+        AssignProcessToJobObject(job, child.as_raw_handle() as _);
+    }
+}
+#[cfg(not(windows))]
+fn tie_to_app(_child: &Child) {}
+
+/// Picks one graphics card from llama.cpp's device list. A separate card is
+/// used automatically; graphics built into the processor only on request.
+fn pick_device(list: &str, mode: Mode) -> Option<(String, String)> {
+    if mode == Mode::Cpu { return None; }
+    let devices: Vec<(String, String)> = list.lines().filter_map(|line| {
+        let (id, rest) = line.trim().split_once(": ")?;
+        let gpu = ["Vulkan", "CUDA", "MTL", "Metal"].iter().any(|kind| id.starts_with(kind));
+        gpu.then(|| (id.to_owned(), rest.split(" (").next().unwrap_or(rest).to_owned()))
+    }).collect();
+    let separate = devices.iter().find(|(id, name)| {
+        id.starts_with("MTL") || id.starts_with("Metal")
+            || ["NVIDIA", "GeForce", "Radeon RX", "Radeon Pro", "Arc"].iter().any(|word| name.contains(word))
+    });
+    match mode {
+        Mode::Gpu => separate.or(devices.first()).cloned(),
+        _ => separate.cloned(),
+    }
+}
+
+/// Chooses the context size and the least free memory to start with.
+/// Measured on the CPU, a model used up to 1.75 times its file size.
+fn plan_memory(model: &Model, free: u64) -> (u32, u64) {
+    let context = if free < model.size * 7 / 4 + 512 * MB { model.context.min(2048) } else { model.context };
+    (context, model.size * 5 / 4 + 300 * MB)
+}
+
+pub fn start_server(dir: &Path, id: &str, mode: Mode) -> Result<Server, String> {
+    let model = model(id)?;
+    if !installed(dir, model) { return Err("Download this model first.".into()); }
+    let program = server_program(dir).ok_or("Download the AI engine first.")?;
+    let listed = hidden(Command::new(&program).arg("--list-devices").stdin(Stdio::null()))
+        .output().map_err(|_| "The AI engine could not start. Remove it and download it again.")?;
+    let device = pick_device(&String::from_utf8_lossy(&listed.stdout), mode);
+    if mode == Mode::Gpu && device.is_none() {
+        return Err("No supported graphics card was found. Choose Automatic or CPU.".into());
+    }
+    let (_, free) = memory();
+    let (context, needed) = plan_memory(model, free);
+    if free < needed {
+        return Err(format!("{} needs about {:.1} GB of free memory and {:.1} GB is free. Close other apps or choose a smaller model.",
+            model.name, needed as f64 / 1e9, free as f64 / 1e9));
+    }
+    let port = std::net::TcpListener::bind(("127.0.0.1", 0)).and_then(|socket| socket.local_addr())
+        .map_err(|_| "Could not open a local port for the AI.")?.port();
+    let key = uuid::Uuid::new_v4().to_string();
+    let threads = sysinfo::System::physical_core_count().unwrap_or(4).clamp(1, 8);
+    let mut command = Command::new(&program);
+    command.args(["--host", "127.0.0.1", "--port", &port.to_string(), "--ctx-size", &context.to_string(),
+            "--threads", &threads.to_string(), "--parallel", "1", "--cache-ram", "0", "--no-ui",
+            "--reasoning", "off", "--sleep-idle-seconds", "300"])
+        .arg("--model").arg(dir.join("models").join(model.file))
+        .args(match &device {
+            Some((id, _)) => ["--device", id, "--gpu-layers", if mode == Mode::Gpu { "all" } else { "auto" }],
+            None => ["--device", "none", "--gpu-layers", "0"],
+        })
+        // The key travels in the environment so other users can't read it.
+        .env("LLAMA_API_KEY", &key)
+        .stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    let child = hidden(&mut command).spawn().map_err(|_| "The AI engine could not start.")?;
+    tie_to_app(&child);
+    Ok(Server { child, port, key, model: model.id, context, mode, device: device.map_or("CPU".into(), |(_, name)| name) })
+}
+
+pub async fn wait_ready(server: &mut Server) -> Result<(), String> {
+    let client = reqwest::Client::builder().timeout(Duration::from_secs(2)).no_proxy().build().map_err(|error| error.to_string())?;
+    let started = Instant::now();
+    while started.elapsed() < Duration::from_secs(120) {
+        if server.child.try_wait().ok().flatten().is_some() {
+            return Err("The AI stopped while loading. Try a smaller model or CPU mode.".into());
+        }
+        let health = client.get(format!("http://127.0.0.1:{}/health", server.port)).send().await;
+        if health.is_ok_and(|response| response.status().is_success()) { return Ok(()); }
+        tokio::time::sleep(Duration::from_millis(150)).await;
+    }
+    Err("The AI took too long to load. Try a smaller model.".into())
+}
+
+/// Reads one server-sent event line: the new text, or None for other lines.
+fn delta(line: &[u8]) -> Option<String> {
+    let data = std::str::from_utf8(line).ok()?.trim().strip_prefix("data: ")?;
+    let event: serde_json::Value = serde_json::from_str(data).ok()?;
+    event["choices"][0]["delta"]["content"].as_str().map(str::to_owned)
+}
+
+pub async fn stream_answer(
+    port: u16, key: &str, messages: &[Message], max_tokens: u32,
+    keep_going: impl Fn() -> bool, mut on_text: impl FnMut(&str),
+) -> Result<Answer, String> {
+    let client = reqwest::Client::builder().no_proxy().build().map_err(|error| error.to_string())?;
+    let started = Instant::now();
+    let send = client.post(format!("http://127.0.0.1:{port}/v1/chat/completions")).bearer_auth(key)
+        .json(&serde_json::json!({
+            "messages": messages, "stream": true, "max_tokens": max_tokens,
+            "temperature": 0.3, "top_p": 0.9, "repeat_penalty": 1.05,
+        })).send();
+    tokio::pin!(send);
+    let mut response = loop {
+        tokio::select! {
+            result = &mut send => break result.map_err(|_| "The AI is not responding. Start it again.")?,
+            _ = tokio::time::sleep(Duration::from_millis(100)) => if !keep_going() {
+                return Ok(Answer { stopped: true, ..Default::default() });
+            },
+        }
+    };
+    if !response.status().is_success() {
+        return Err("The question was too long for this model. Start a new chat or attach a smaller file.".into());
+    }
+    let mut answer = Answer::default();
+    let mut pieces = 0u32;
+    let mut waiting = Vec::new();
+    loop {
+        // Dropping the response closes the connection, which stops the model.
+        if !keep_going() { answer.stopped = true; break; }
+        let bytes = match tokio::time::timeout(Duration::from_millis(200), response.chunk()).await {
+            Err(_) => continue,
+            Ok(Ok(Some(bytes))) => bytes,
+            Ok(Ok(None)) => break,
+            Ok(Err(_)) => return Err("The AI stopped before it finished.".into()),
+        };
+        waiting.extend_from_slice(&bytes);
+        while let Some(end) = waiting.iter().position(|byte| *byte == b'\n') {
+            let line: Vec<u8> = waiting.drain(..=end).collect();
+            let Some(text) = delta(&line).filter(|text| !text.is_empty()) else { continue };
+            if pieces == 0 { answer.first_token_ms = started.elapsed().as_millis() as u64; }
+            pieces += 1;
+            answer.text.push_str(&text);
+            on_text(&text);
+        }
+    }
+    answer.total_ms = started.elapsed().as_millis() as u64;
+    let writing = answer.total_ms.saturating_sub(answer.first_token_ms).max(1);
+    answer.tokens_per_second = f64::from(pieces.saturating_sub(1)) * 1000.0 / writing as f64;
+    Ok(answer)
+}
+
+async fn download(url: &str, target: &Path, size: u64, sha256: &str, cancel: &AtomicBool, mut progress: impl FnMut(u64)) -> Result<(), String> {
+    let parent = target.parent().ok_or("Invalid download folder.")?;
+    fs::create_dir_all(parent).map_err(|_| "Could not create the AI folder.")?;
+    // A cancelled or failed download deletes its temporary file.
+    let mut file = tempfile::NamedTempFile::new_in(parent).map_err(|_| "Could not create the download file.")?;
+    let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(20)).read_timeout(Duration::from_secs(60))
+        .build().map_err(|_| "Could not start the download.")?;
+    let mut response = client.get(url).send().await.and_then(reqwest::Response::error_for_status)
+        .map_err(|_| "The download is unavailable. Check your internet connection.")?;
+    let (mut hash, mut received, mut shown) = (Sha256::new(), 0u64, Instant::now());
+    while let Some(bytes) = response.chunk().await.map_err(|_| "The download was interrupted. Try again.")? {
+        if cancel.load(Ordering::SeqCst) { return Err("Download cancelled.".into()); }
+        received += bytes.len() as u64;
+        if received > size { return Err("The download was larger than expected.".into()); }
+        hash.update(&bytes);
+        file.write_all(&bytes).map_err(|_| "Could not save the download. Check your free disk space.")?;
+        if shown.elapsed() > Duration::from_millis(250) { progress(received); shown = Instant::now(); }
+    }
+    if format!("{:x}", hash.finalize()) != sha256 { return Err("The download did not match its checksum, so it was deleted.".into()); }
+    file.as_file().sync_all().map_err(|_| "Could not save the download.")?;
+    file.persist(target).map_err(|_| "Could not save the download.")?;
+    progress(size);
+    Ok(())
+}
+
+fn unpack(archive: &Path, target: &Path) -> Result<(), String> {
+    let parent = target.parent().ok_or("Invalid AI folder.")?;
+    let temporary = tempfile::tempdir_in(parent).map_err(|_| "Could not unpack the AI engine.")?;
+    let file = fs::File::open(archive).map_err(|_| "Could not read the AI engine.")?;
+    #[cfg(windows)]
+    zip::ZipArchive::new(file).and_then(|mut zip| zip.extract(temporary.path())).map_err(|_| "Could not unpack the AI engine.")?;
+    #[cfg(not(windows))]
+    tar::Archive::new(flate2::read::GzDecoder::new(file)).unpack(temporary.path()).map_err(|_| "Could not unpack the AI engine.")?;
+    let _ = fs::remove_dir_all(target);
+    fs::rename(temporary.keep(), target).map_err(|_| "Could not install the AI engine.".to_owned())
+}
+
+#[tauri::command]
+pub async fn ai_status(app: tauri::AppHandle, ai: State<'_, Ai>) -> Result<Status, String> {
+    let dir = folder(&app)?;
+    let mut server = ai.server.lock().map_err(|_| "The AI is unavailable.")?;
+    if server.as_mut().is_some_and(|server| server.child.try_wait().ok().flatten().is_some()) { server.take(); }
+    let (ram_total, ram_free) = memory();
+    Ok(Status {
+        supported: RUNTIME.is_some(),
+        runtime_installed: server_program(&dir).is_some(),
+        runtime_size: RUNTIME.map_or(0, |(_, size, _)| size),
+        ram_total, ram_free,
+        cores: sysinfo::System::physical_core_count().unwrap_or(0),
+        models: MODELS.iter().map(|model| ModelInfo {
+            id: model.id, name: model.name, profile: model.profile, ram: model.ram, context: model.context,
+            size: model.size, installed: installed(&dir, model),
+        }).collect(),
+        running: server.as_ref().map(|server| server.model),
+        context: server.as_ref().map(|server| server.context),
+        mode: server.as_ref().map(|server| server.mode),
+        device: server.as_ref().map(|server| server.device.clone()),
+    })
+}
+
+#[tauri::command]
+pub async fn ai_download(app: tauri::AppHandle, ai: State<'_, Ai>, id: String, on_progress: Channel<Progress>) -> Result<(), String> {
+    let _busy = Busy::begin(&ai.downloading, "A download is already running.")?;
+    ai.cancel_download.store(false, Ordering::SeqCst);
+    let dir = folder(&app)?;
+    let model = model(&id)?;
+    if server_program(&dir).is_none() {
+        let (file, size, sha256) = RUNTIME.ok_or("Local AI is not available on this device.")?;
+        let archive = dir.join(file);
+        download(&format!("{RUNTIME_BASE}{file}"), &archive, size, sha256, &ai.cancel_download, |received| {
+            let _ = on_progress.send(Progress { file: "AI engine".into(), received, total: size });
+        }).await?;
+        let target = dir.join("runtime");
+        let result = unpack(&archive, &target);
+        let _ = fs::remove_file(&archive);
+        result?;
+    }
+    if !installed(&dir, model) {
+        download(model.url, &dir.join("models").join(model.file), model.size, model.sha256, &ai.cancel_download, |received| {
+            let _ = on_progress.send(Progress { file: model.name.into(), received, total: model.size });
+        }).await?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
+pub fn ai_cancel_download(ai: State<'_, Ai>) { ai.cancel_download.store(true, Ordering::SeqCst); }
+
+#[tauri::command]
+pub async fn ai_start(app: tauri::AppHandle, ai: State<'_, Ai>, id: String, mode: Mode) -> Result<(), String> {
+    let _busy = Busy::begin(&ai.starting, "The AI is already starting.")?;
+    // Unload first so two models never share the memory.
+    ai.server.lock().map_err(|_| "The AI is unavailable.")?.take();
+    let dir = folder(&app)?;
+    let mut server = tauri::async_runtime::spawn_blocking(move || start_server(&dir, &id, mode)).await.map_err(|_| "The AI could not start.")??;
+    wait_ready(&mut server).await?;
+    *ai.server.lock().map_err(|_| "The AI is unavailable.")? = Some(server);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn ai_stop(ai: State<'_, Ai>) { ai.turn.fetch_add(1, Ordering::SeqCst); if let Ok(mut server) = ai.server.lock() { server.take(); } }
+
+#[tauri::command]
+pub fn ai_cancel(ai: State<'_, Ai>) { ai.turn.fetch_add(1, Ordering::SeqCst); }
+
+#[tauri::command]
+pub async fn ai_chat(ai: State<'_, Ai>, messages: Vec<Message>, max_tokens: u32, on_text: Channel<String>) -> Result<Answer, String> {
+    let turn = ai.turn.fetch_add(1, Ordering::SeqCst) + 1;
+    let (port, key) = {
+        let server = ai.server.lock().map_err(|_| "The AI is unavailable.")?;
+        let server = server.as_ref().ok_or("Start the AI first.")?;
+        (server.port, server.key.clone())
+    };
+    stream_answer(port, &key, &messages, max_tokens.clamp(1, 2048), || ai.turn.load(Ordering::SeqCst) == turn, |text| {
+        let _ = on_text.send(text.to_owned());
+    }).await
+}
+
+#[tauri::command]
+pub fn ai_remove(app: tauri::AppHandle, ai: State<'_, Ai>, id: String) -> Result<(), String> {
+    let model = model(&id)?;
+    let mut server = ai.server.lock().map_err(|_| "The AI is unavailable.")?;
+    if server.as_ref().is_some_and(|server| server.model == model.id) { server.take(); }
+    let path = folder(&app)?.join("models").join(model.file);
+    if path.exists() { fs::remove_file(path).map_err(|_| "Could not remove the model.")?; }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    const LIST: &str = "Available devices:\n  Vulkan0: AMD Radeon(TM) Graphics (104388 MiB, 99168 MiB free)\n  Vulkan1: NVIDIA GeForce RTX 5070 Ti (15995 MiB, 15227 MiB free)\n";
+
+    #[test]
+    fn chooses_a_separate_card_before_built_in_graphics() {
+        assert_eq!(pick_device(LIST, Mode::Auto).unwrap().0, "Vulkan1");
+        assert_eq!(pick_device(LIST, Mode::Gpu).unwrap().1, "NVIDIA GeForce RTX 5070 Ti");
+        assert!(pick_device(LIST, Mode::Cpu).is_none());
+        let built_in = "  Vulkan0: AMD Radeon(TM) Graphics (2048 MiB, 1000 MiB free)";
+        assert!(pick_device(built_in, Mode::Auto).is_none());
+        assert_eq!(pick_device(built_in, Mode::Gpu).unwrap().0, "Vulkan0");
+    }
+    #[test]
+    fn reads_only_answer_text_from_the_stream() {
+        assert_eq!(delta(b"data: {\"choices\":[{\"delta\":{\"content\":\"Hi\"}}]}\n").as_deref(), Some("Hi"));
+        assert!(delta(b"data: [DONE]\n").is_none());
+        assert!(delta(b": keep-alive\n").is_none());
+    }
+    #[test]
+    fn every_download_is_pinned_and_checked() {
+        for model in MODELS {
+            assert!(model.url.starts_with("https://huggingface.co/") && !model.url.contains("/main/"));
+            assert!(model.url.ends_with(model.file) && model.sha256.len() == 64);
+        }
+        assert!(super::model("../other").is_err());
+    }
+    #[test]
+    fn low_memory_uses_a_shorter_context_before_it_refuses() {
+        let model = model("standard").unwrap();
+        assert_eq!(plan_memory(model, 8_000 * MB).0, 4096);
+        let (context, needed) = plan_memory(model, 2_200 * MB);
+        assert_eq!(context, 2048);
+        assert!(needed < 2_200 * MB && needed > model.size);
+    }
+    #[test]
+    fn an_incomplete_model_is_not_installed() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::create_dir_all(dir.path().join("models")).unwrap();
+        fs::write(dir.path().join("models").join(MODELS[0].file), b"partial").unwrap();
+        assert!(!installed(dir.path(), &MODELS[0]));
+        assert!(start_server(dir.path(), "ultra-lite", Mode::Cpu).is_err());
+    }
+    /// Needs real files: set GAMESPROUT_AI_DIR to a folder with runtime/ and models/.
+    #[tokio::test]
+    #[ignore]
+    async fn answers_streams_and_stops_with_a_real_model() {
+        let dir = PathBuf::from(std::env::var("GAMESPROUT_AI_DIR").unwrap());
+        let mut server = start_server(&dir, "ultra-lite", Mode::Cpu).unwrap();
+        wait_ready(&mut server).await.unwrap();
+        let ask = [Message { role: "user".into(), content: "Explain what a collider does in a game, in detail.".into() }];
+        let mut pieces = 0;
+        let answer = stream_answer(server.port, &server.key, &ask, 60, || true, |_| pieces += 1).await.unwrap();
+        assert!(pieces > 5 && !answer.text.is_empty() && !answer.stopped, "{answer:?}");
+        let seen = std::cell::Cell::new(0);
+        let stopped = stream_answer(server.port, &server.key, &ask, 800, || seen.get() < 3, |_| seen.set(seen.get() + 1)).await.unwrap();
+        assert!(stopped.stopped && seen.get() < 60);
+        assert!(stream_answer(server.port, "wrong-key", &ask, 5, || true, |_| ()).await.is_err());
+        let port = server.port;
+        drop(server);
+        assert!(std::net::TcpStream::connect(("127.0.0.1", port)).is_err());
+    }
+}

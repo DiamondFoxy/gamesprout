@@ -1,0 +1,240 @@
+/**
+ * Drives the real desktop app (built with tests/ai-smoke.tauri.json, so it has
+ * its own data folder): downloads a model in the app, asks, stops, and closes.
+ * Usage: node scripts/native-ai-smoke.mjs <app.exe> <screenshot folder> [model.gguf to link]
+ */
+import { spawn, execFileSync } from "node:child_process";
+import { existsSync, linkSync, mkdirSync } from "node:fs";
+import { basename, join } from "node:path";
+import { chromium, expect } from "@playwright/test";
+
+const [exe, shots, extra] = process.argv.slice(2);
+mkdirSync(shots, { recursive: true });
+const folder = join(
+  process.env.LOCALAPPDATA,
+  "com.gamedev.learning.ai-smoke",
+  "ai",
+);
+if (extra) {
+  mkdirSync(join(folder, "models"), { recursive: true });
+  const target = join(folder, "models", basename(extra));
+  if (!existsSync(target)) linkSync(extra, target);
+}
+const servers = () =>
+  execFileSync(
+    "powershell",
+    [
+      "-NoProfile",
+      "-Command",
+      "@(Get-CimInstance Win32_Process -Filter \"Name='llama-server.exe'\" | Where-Object CommandLine -match 'ai-smoke').Count",
+    ],
+    { encoding: "utf8" },
+  ).trim();
+const port = 19291;
+const app = spawn(exe, [], {
+  stdio: "ignore",
+  env: {
+    ...process.env,
+    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=" + port,
+  },
+});
+async function crashCheck() {
+  const second = spawn(exe, [], {
+    stdio: "ignore",
+    env: {
+      ...process.env,
+      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=" + port,
+    },
+  });
+  let page;
+  for (let i = 0; i < 60 && !page; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    const browser = await chromium
+      .connectOverCDP("http://127.0.0.1:" + port, { timeout: 1500 })
+      .catch(() => null);
+    page = browser
+      ?.contexts()
+      .flatMap((c) => c.pages())
+      .find((p) => p.url().includes("tauri.localhost"));
+  }
+  await page.evaluate(() =>
+    window.__TAURI_INTERNALS__.invoke("ai_start", {
+      id: "ultra-lite",
+      mode: "cpu",
+    }),
+  );
+  expect(servers()).toBe("1");
+  second.kill();
+  await new Promise((r) => setTimeout(r, 1500));
+  console.log("models left after a crash:", servers());
+  expect(servers()).toBe("0");
+}
+const log = (...text) => console.log(...text);
+try {
+  let page;
+  for (let i = 0; i < 60 && !page; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    const browser = await chromium
+      .connectOverCDP("http://127.0.0.1:" + port, { timeout: 1500 })
+      .catch(() => null);
+    page = browser
+      ?.contexts()
+      .flatMap((c) => c.pages())
+      .find((p) => p.url().includes("tauri.localhost"));
+  }
+  if (!page) throw new Error("The app window did not open.");
+  page.setDefaultTimeout(15000);
+  await expect(page.locator("header.titlebar")).toBeAttached({
+    timeout: 20000,
+  });
+  await page.evaluate(() =>
+    localStorage.setItem("gamedev:first-guide:v1", "{}"),
+  );
+  await page.reload();
+  // A new install asks for an account first.
+  const guest = page.getByRole("link", { name: "Continue as guest" });
+  await guest.waitFor({ timeout: 8000 }).catch(() => undefined);
+  if (await guest.isVisible()) await guest.click();
+  const go = (hash) =>
+    page.evaluate((h) => {
+      location.hash = h;
+    }, hash);
+  await go("#/assistant");
+  const model = page.getByLabel("Model");
+  await expect(page.getByRole("heading", { name: "Local AI" })).toBeVisible();
+  log("models:", (await model.locator("option").allInnerTexts()).join(" | "));
+  await model.selectOption("ultra-lite");
+  const download = page.getByRole("button", { name: /^Download / });
+  if (await download.isVisible()) {
+    log(await download.innerText());
+    await download.click();
+    await expect(page.getByText(/^Downloading /)).toBeVisible();
+    await page.getByRole("button", { name: "Cancel download" }).click();
+    await expect(page.getByRole("alert")).toContainText("Download cancelled");
+    log("cancel: ok");
+    const from = Date.now();
+    await download.click();
+    await expect(page.getByRole("button", { name: "Turn on" })).toBeVisible({
+      timeout: 240000,
+    });
+    log(
+      "download, check and unpack:",
+      Math.round((Date.now() - from) / 1000) + "s",
+    );
+  }
+  await page.getByRole("button", { name: "Turn on" }).click();
+  await expect(page.getByText(/^On · /)).toBeVisible({ timeout: 60000 });
+  log("running on:", await page.getByText(/^On · /).innerText());
+  if (extra) {
+    await model.selectOption("standard");
+    await page
+      .getByRole("button", { name: "Switch to these settings" })
+      .click();
+    await expect(page.getByRole("button", { name: "Turn off" })).toBeVisible({
+      timeout: 60000,
+    });
+    expect(servers()).toBe("1");
+    log("switching keeps one model loaded: ok");
+  }
+  await page
+    .getByLabel("Engine", { exact: false })
+    .and(page.locator("select"))
+    .last()
+    .selectOption("unity");
+  await page
+    .getByLabel("Specialist")
+    .and(page.locator("select"))
+    .selectOption("programming");
+  const ask = async (text) => {
+    await page.getByLabel("Your question").fill(text);
+    await page.getByRole("button", { name: "Ask", exact: true }).click();
+  };
+  await ask("Write a script that moves my player left and right");
+  await expect(page.locator(".ai-guide .ai-code")).toContainText(
+    "linearVelocity",
+  );
+  await expect(page.getByText("Written by a small AI model")).toHaveCount(0);
+  await page.screenshot({ path: join(shots, "assistant-guide.png") });
+  await page.getByRole("button", { name: "Ask the AI too" }).click();
+  await expect(page.getByText("Written by a small AI model")).toBeVisible({
+    timeout: 60000,
+  });
+  await page.screenshot({ path: join(shots, "assistant-answer.png") });
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.screenshot({ path: join(shots, "assistant-top.png") });
+  log("answer with code and source: ok");
+  await ask(
+    "Write a very long backstory with twenty characters for my pirate RPG",
+  );
+  await page.waitForTimeout(150);
+  await page.getByRole("button", { name: "Stop" }).click();
+  await expect(page.getByText("Stopped.")).toBeVisible();
+  log("stop: ok");
+  await ask("Who won the election?");
+  await expect(page.getByText(/I specialize in gaming/).last()).toBeVisible();
+  log("scope: ok");
+  await go("#/assistant?tab=fix");
+  await page
+    .getByLabel("Paste the error message")
+    .fill(
+      "NullReferenceException: Object reference not set to an instance of an object\nPlayerMovement.FixedUpdate () (at Assets/PlayerMovement.cs:8)",
+    );
+  await page
+    .getByLabel("Paste the script it names (optional)")
+    .fill(
+      "using UnityEngine;\n\npublic class PlayerMovement : MonoBehaviour\n{\n    Rigidbody2D body;\n    void FixedUpdate()\n    {\n        body.linearVelocity = Vector2.right * 5;\n    }\n}",
+    );
+  await page.getByRole("button", { name: "Find the problem" }).click();
+  await page.screenshot({ path: join(shots, "assistant-fix.png") });
+  await page.getByRole("button", { name: "Explain with AI" }).click();
+  await expect(
+    page.getByText("Written by a small AI model").last(),
+  ).toBeVisible({ timeout: 60000 });
+  await expect(page.locator(".ai-entry .ai-text").last()).toContainText(
+    /null|GetComponent|assign/i,
+    { timeout: 60000 },
+  );
+  await expect(page.getByRole("button", { name: "Stop" })).toHaveCount(0, {
+    timeout: 60000,
+  });
+  log(
+    "explain with AI:",
+    (await page.locator(".ai-entry .ai-text").last().innerText()).slice(0, 700),
+  );
+  await go("#/assistant?tab=ideas");
+  await page.screenshot({ path: join(shots, "assistant-ideas.png") });
+  await go("#/engine");
+  const list = page.locator(".card", {
+    hasText: "Art, audio and coding software",
+  });
+  await expect(
+    list.getByRole("button", { name: /^Open / }).first(),
+  ).toBeVisible({ timeout: 20000 });
+  log(
+    "software found:",
+    (await list.getByRole("button", { name: /^Open / }).allInnerTexts()).join(
+      ", ",
+    ),
+  );
+  await list.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: join(shots, "software.png") });
+  // Close the window as a person would, with a model still loaded.
+  expect(servers()).toBe("1");
+  await page
+    .evaluate(() =>
+      window.__TAURI_INTERNALS__.invoke("plugin:window|close", {
+        label: "main",
+      }),
+    )
+    .catch(() => undefined);
+  for (let i = 0; i < 20 && app.exitCode === null; i++)
+    await new Promise((r) => setTimeout(r, 500));
+  log("app closed:", app.exitCode, "models still running:", servers());
+  expect(servers()).toBe("0");
+  // Kill a second run while its model is loaded, as a crash would.
+  await crashCheck();
+  log("PASS");
+} finally {
+  if (app.exitCode === null) app.kill();
+}
+process.exit(0);
