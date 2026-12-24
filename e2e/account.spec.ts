@@ -6,7 +6,7 @@ test.skip(
   !url || !secret,
   "Requires a local Supabase instance with the schema and seed applied.",
 );
-test("a free account signs in, syncs guest progress, and cannot access admin or a Creator Tier lesson", async ({
+test("a free account signs in, syncs guest progress, and cannot access admin or a Pro lesson", async ({
   page,
   browser,
 }) => {

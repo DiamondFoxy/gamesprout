@@ -1,6 +1,8 @@
-# Billing setup for Learner Plus and Creator Tier
+# Billing setup
 
-Learner Plus is the weekly plan (1.000 BHD a week). Creator Tier keeps the monthly and yearly prices. The app shows the prices from Admin → Settings → Pricing, so set the weekly price there too (Weekly display price).
+> **Do not switch on real payments with these steps as they are.** They describe the plans before December 2026: Learner Plus (now Plus) by the week, and Creator Tier (now Pro) by the month or year. The app now has Student, Plus and Pro, each by the month or year. Before going live, give each of the six prices its own ID, change `supabase/functions/billing` and `stripe-webhook` to match, and test them in Stripe's test mode. Student and Plus both give the `plus` role.
+
+Learner Plus is the weekly plan (1.000 BHD a week). Creator Tier keeps the monthly and yearly prices. The app shows the prices from Admin → Plans & Pricing.
 
 ## Stripe (web)
 

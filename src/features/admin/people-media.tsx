@@ -79,8 +79,8 @@ export function Users() {
                 }
               >
                 <option value="free">Free</option>
-                <option value="plus">Learner Plus</option>
-                <option value="pro">Creator Tier</option>
+                <option value="plus">Plus</option>
+                <option value="pro">Pro</option>
                 <option value="admin">Admin</option>
               </select>
             </label>
@@ -163,9 +163,7 @@ export function Media({ data }: { data: Dataset }) {
                 <h3>{file.name}</h3>
                 <p>
                   {used.length ? used.join(", ") : "Unused"} ·{" "}
-                  {file.bucket === "pro-media"
-                    ? "Creator Tier media"
-                    : "Public media"}
+                  {file.bucket === "pro-media" ? "Pro media" : "Public media"}
                 </p>
               </div>
               <Button

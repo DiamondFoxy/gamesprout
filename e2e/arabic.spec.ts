@@ -96,6 +96,7 @@ const screens = [
   ["error help", "/assistant?tab=fix", "المساعد الذكي"],
   ["game ideas", "/assistant?tab=ideas", "المساعد الذكي"],
   ["resources", "/resources", "موارد مجانية"],
+  ["plans", "/pro", "الباقات والأسعار"],
   ["more", "/more", "المزيد"],
 ] as const;
 for (const [name, route, heading] of screens)

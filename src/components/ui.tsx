@@ -30,10 +30,11 @@ export function Card({
 }) {
   return <section className={"card " + className}>{children}</section>;
 }
+/** Marks paid content. All of it opens with Student, Plus or Pro. */
 export function Badge({ pro }: { pro: boolean }) {
   return (
     <span className={pro ? "badge pro" : "badge free"}>
-      {pro ? tr("Creator Tier") : tr("FREE")}
+      {pro ? tr("Plus") : tr("FREE")}
     </span>
   );
 }
@@ -99,7 +100,7 @@ export function Heading({
   );
 }
 export function Locked({
-  children = tr("Unlock with Creator Tier"),
+  children = tr("Plus or Pro"),
 }: {
   children?: ReactNode;
 }) {

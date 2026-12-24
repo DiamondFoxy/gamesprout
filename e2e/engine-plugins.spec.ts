@@ -7,16 +7,14 @@ test("free learners see the engine plugins locked", async ({ page }) => {
   ).toBeVisible();
   const unity = page.locator(".plugin-card").filter({ hasText: "Unity" });
   await expect(unity).toContainText("Not installed");
-  await expect(unity.getByRole("link")).toContainText(
-    "Learner Plus or Creator Tier",
-  );
+  await expect(unity.getByRole("link")).toContainText("Plus or Pro");
 });
 
-test("Learner Plus chooses to install a plugin after seeing what it adds", async ({
+test("Plus chooses to install a plugin after seeing what it adds", async ({
   page,
 }) => {
   await page.goto("/#/pro");
-  await page.getByRole("button", { name: "Get Learner Plus · Demo" }).click();
+  await page.getByRole("button", { name: "Get Plus · Demo" }).click();
   await page.goto("/#/engine");
   const unreal = page.locator(".plugin-card").filter({ hasText: "Unreal" });
   await expect(unreal).toContainText("Not installed");

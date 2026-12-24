@@ -44,7 +44,7 @@ export interface Term {
   image: string;
 }
 export type Role = "guest" | "free" | "plus" | "pro" | "admin";
-/** Advanced content: open to Learner Plus, Creator Tier and admins. */
+/** Advanced content: open to Plus, Pro and admins. */
 export const canRead = (role: Role, pro: boolean) =>
   !pro || role === "plus" || role === "pro" || role === "admin";
 export const categories = [

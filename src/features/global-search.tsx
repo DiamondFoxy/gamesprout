@@ -436,7 +436,7 @@ function SearchResults({ close }: { close: () => void }) {
                 )}
                 {entry.pro !== undefined && (
                   <small className={entry.pro ? "badge pro" : "badge free"}>
-                    {entry.pro ? tr("Creator Tier") : tr("FREE")}
+                    {entry.pro ? tr("Plus") : tr("FREE")}
                   </small>
                 )}
               </button>

@@ -53,7 +53,7 @@ namespace GameDevLearning
             LearnerView(snapshot);
             if (snapshot.learner != null && !snapshot.learner.allowed)
             {
-                EditorGUILayout.HelpBox("Your steps appear here with Learner Plus or Creator Tier. Upgrade in the app under Creator Tier.", MessageType.Warning);
+                EditorGUILayout.HelpBox("Your steps appear here with Plus or Pro. Upgrade in the app under Plans.", MessageType.Warning);
             }
             else if (!snapshot.HasTask)
             {

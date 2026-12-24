@@ -10,7 +10,7 @@ The public site is configured at [GameSprout MVP](https://diamondfoxy.github.io/
 
 Run `pnpm build:web`, then `pnpm preview`. Open the printed URL as a guest. For the installed app, use the release installer and first-admin setup where applicable. Use the tester script in the testing folder.
 
-Creator Tier defaults to 7.500 BHD monthly. The team can change pricing with `PRO_MONTHLY_PRICE` before building or through Plans & Pricing in an Admin session.
+Version 0.9.12, the MVP release, shows Learner Plus and Creator Tier (7.500 BHD a month). Later versions show Free, Student, Plus and Pro. Admins change prices in Plans & Pricing.
 
 ## Study results and submission
 

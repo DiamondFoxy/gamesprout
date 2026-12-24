@@ -9,6 +9,7 @@ import { Bot, LifeBuoy } from "lucide-react";
 import { HelpTour } from "./features/help/tour";
 import { FirstGuide } from "./features/help/first-guide";
 import { deviceStorage } from "./lib/device-storage";
+import { menuNames } from "./features/settings/themes";
 import { useThemeRuntime } from "./features/settings/theme-runtime";
 import { useGuest } from "./features/learning/progress";
 import { UpdateBanner } from "./features/settings/updates";
@@ -181,12 +182,7 @@ const links = [
     Gem,
     msg("See the features earned through learning"),
   ],
-  [
-    "/pro",
-    msg("Creator Tier"),
-    Crown,
-    msg("View plans and Creator Tier features"),
-  ],
+  ["/pro", msg("Plans"), Crown, msg("Compare plans and prices")],
   [
     "/settings",
     msg("Settings"),
@@ -374,14 +370,14 @@ function AppShell({
   const linksForUser = paid
     ? [...links].sort((a, b) => {
         const order = [
-          ...preferences.pinned,
-          ...preferences.sidebar,
+          ...menuNames(preferences.pinned),
+          ...menuNames(preferences.sidebar),
           ...links.map((item) => item[1]),
         ];
         return order.indexOf(a[1]) - order.indexOf(b[1]);
       })
     : links;
-  const personalOrder = paid ? (preferences.appearance?.order ?? []) : [];
+  const personalOrder = paid ? menuNames(preferences.appearance?.order) : [];
   const navOrder = [
     ...personalOrder.flatMap((label) =>
       links.filter((item) => item[1] === label).map((item) => item[0]),
@@ -395,7 +391,7 @@ function AppShell({
       ([path]) =>
         (path !== "/admin" || role === "admin") &&
         (!paid ||
-          !preferences.appearance?.hidden.includes(
+          !menuNames(preferences.appearance?.hidden).includes(
             links.find((item) => item[0] === path)?.[1] ?? "",
           )) &&
         !navigation.some((item) => item.route === path && item.hidden),
@@ -722,7 +718,7 @@ function AppShell({
                   <h3>{tr("Unlock every learning path")}</h3>
                   <p>{tr("Advanced projects, videos, and certificates.")}</p>
                   <Link className="button primary" to="/pro">
-                    {tr("Explore Creator Tier")}
+                    {tr("See the plans")}
                   </Link>
                 </Card>
               )}

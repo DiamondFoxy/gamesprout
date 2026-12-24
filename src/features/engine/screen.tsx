@@ -254,7 +254,7 @@ export function EngineConnect({ role }: { role: Role }) {
             </Button>
           ) : (
             <Link className="button" to="/pro">
-              <Locked>Download Starter (Creator Tier)</Locked>
+              <Locked>Download Starter (Pro)</Locked>
             </Link>
           )}
           {engine === "godot" &&
@@ -372,7 +372,7 @@ export function EngineConnect({ role }: { role: Role }) {
           </Button>
         ) : (
           <Link className="button" to="/pro">
-            <Locked>Learner Plus or Creator Tier</Locked>
+            <Locked>Plus or Pro</Locked>
           </Link>
         )}
       </Card>

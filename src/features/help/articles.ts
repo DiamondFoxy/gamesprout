@@ -115,9 +115,9 @@ export const articles: Article[] = [
   },
   {
     id: "pro",
-    category: "Creator Tier",
-    title: "How Creator Tier access works offline",
-    body: "Open Creator Tier and choose the demo upgrade. Testing access may already be enabled. Creator Tier opens advanced paths, the remaining Code Lab exercises, and more appearance options on this device.",
+    category: "Plans",
+    title: "How paid plans work offline",
+    body: "Open Plans and choose a demo plan. No money is taken. Testing access may already be enabled. Student and Plus open advanced paths, the remaining Code Lab exercises and the engine plugins on this device. Pro adds unlimited projects, starter projects, certificates and more appearance options.",
   },
   {
     id: "appearance",
@@ -129,11 +129,11 @@ export const articles: Article[] = [
     id: "custom-themes",
     category: "Themes",
     title: "Create or share a custom theme",
-    body: "With Creator Tier, edit the custom theme colors and give your theme a name. Review the contrast warning before saving. Use Export theme to share a JSON file.",
+    body: "With Pro, edit the custom theme colors and give your theme a name. Review the contrast warning before saving. Use Export theme to share a JSON file.",
   },
   {
     id: "admin",
-    category: "Creator Tier",
+    category: "Plans",
     title: "Publish admin edits on this device",
     body: "Turn on Edit mode, make your changes, and Preview the draft. Select Publish to make the changes visible on this device. Export a content pack to move them elsewhere.",
   },

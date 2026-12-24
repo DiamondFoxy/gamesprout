@@ -430,3 +430,7 @@ export function sliceSource(colors: Palette, slice: Slice, themes: Theme[]) {
     ),
   )?.id;
 }
+
+/** Saved menu choices use the menu names, and "Creator Tier" is now "Plans". */
+export const menuNames = (saved: string[] = []) =>
+  saved.map((name) => (name === "Creator Tier" ? "Plans" : name));

@@ -314,6 +314,7 @@ try {
     ["assistant", "#/assistant"],
     ["fix", "#/assistant?tab=fix"],
     ["resources", "#/resources"],
+    ["plans", "#/pro"],
   ]) {
     await go(hash);
     await expect(page.locator("main h1").first()).toHaveText(

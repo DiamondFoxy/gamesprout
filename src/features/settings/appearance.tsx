@@ -17,6 +17,7 @@ import {
   sliceSource,
   slices,
   type Palette,
+  menuNames,
   type Theme,
 } from "./themes";
 const sections = [
@@ -25,7 +26,7 @@ const sections = [
   msg("Glossary"),
   msg("Engine Connect"),
   msg("Rewards"),
-  msg("Creator Tier"),
+  msg("Plans"),
   msg("Code Lab"),
 ];
 export function AppearanceControls({
@@ -39,7 +40,12 @@ export function AppearanceControls({
 }) {
   const editor = useInlineEditor();
   const { preferences, set } = usePreferences();
-  const appearance = { ...appearanceDefaults, ...preferences.appearance };
+  const stored = { ...appearanceDefaults, ...preferences.appearance };
+  const appearance = {
+    ...stored,
+    order: menuNames(stored.order),
+    hidden: menuNames(stored.hidden),
+  };
   const themes = [
     ...presets,
     ...publishedThemes(useContent().data?.content.themes),
@@ -100,7 +106,7 @@ export function AppearanceControls({
                 allowed
                   ? theme.name
                   : theme.name +
-                    (theme.reward ? " · unlock in Rewards" : " · Creator Tier")
+                    (theme.reward ? " · unlock in Rewards" : " · Pro")
               }
               disabled={!allowed}
               aria-pressed={(appearance.selected || defaultTheme) === theme.id}
@@ -125,7 +131,7 @@ export function AppearanceControls({
                   ? ""
                   : theme.reward
                     ? " " + tr("· Rewards")
-                    : " " + tr("· Creator Tier")}
+                    : " " + tr("· Pro")}
               </span>
             </Button>
           );
@@ -172,7 +178,7 @@ export function AppearanceControls({
       </div>
       <fieldset disabled={!pro} className="stack">
         <legend>
-          {tr("Creator Tier appearance controls{value}", {
+          {tr("Pro appearance controls{value}", {
             value: pro
               ? ""
               : " " + tr("· upgrade to mix themes and pick any colour"),

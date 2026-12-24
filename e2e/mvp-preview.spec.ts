@@ -24,13 +24,3 @@ test("home previews an illustrated term and opens the free Unity lesson", async 
     page.getByRole("heading", { name: "Setting Up Your First 2D Scene" }),
   ).toBeVisible();
 });
-
-test("Creator Tier displays Bahrain dinars with three decimal places", async ({
-  page,
-}) => {
-  await page.goto("/#/pro");
-  await page.getByRole("button", { name: "Monthly", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: /[0-9]+\.[0-9]{3} BHD \/ month/ }),
-  ).toBeVisible();
-});

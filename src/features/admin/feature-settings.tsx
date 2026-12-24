@@ -8,7 +8,7 @@ export const editorRoutes = [
   ["/engine", "Engine Connect"],
   ["/rewards", "Rewards"],
   ["/rewards#shop", "Gem Shop"],
-  ["/pro", "Creator Tier"],
+  ["/pro", "Plans"],
   ["/code-lab", "Code Lab"],
   ["/assistant", "AI Assistant"],
   ["/resources", "Free Resources"],

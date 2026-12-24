@@ -17,6 +17,17 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
+**Plans and prices**
+
+- Payments are a demo. The Stripe and app store code still uses the old weekly, monthly and yearly scheme. See SETUP_BILLING.md before taking real payments.
+- Anyone can tick "I am a student". Nothing is checked.
+- Prices are the same in every country, and have not been compared with real running costs.
+- Admins can change prices and feature text, but not plan names or what a plan opens.
+- Feature lines that an admin writes have no Arabic.
+- Released version 0.9.12, the Stage 6 report and its capture scripts, MVP_AUDIT.md and the online content still show the old names and BHD prices.
+- Database error messages still say Learner Plus and Creator Tier, because applied migrations must not change.
+- The sample items in the community store still show BHD.
+
 **Free Resources**
 
 - Licences were read by an AI assistant on 24 December 2026. This is not legal advice, and websites can change their terms.
@@ -44,7 +55,7 @@
 
 **Tests**
 
-- `pictures-every-role.spec.ts` sometimes waited for ever for a picture that the page had replaced. Each picture now has a 15-second limit, and an empty picture still fails the test. The full suite has passed once since the change.
+- `pictures-every-role.spec.ts` sometimes waited for ever for a picture that the page had replaced. Each picture now has a 15-second limit, and an empty picture still fails the test. On 25 December 2026 it failed once in a full run: two pictures were not loaded after 15 seconds. The files exist and 24 repeats passed, so it seems to depend on load, but the cause is not proven.
 
 **Content**
 

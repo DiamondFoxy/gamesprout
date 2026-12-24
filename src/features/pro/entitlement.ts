@@ -6,7 +6,7 @@ import type { Role } from "../learning/model";
 const prefix = "gamedev:creator-demo:";
 const changes = "gamedev:creator-demo";
 const ephemeral = new Map<string, DemoPlan>();
-type DemoPlan = "plus" | "pro";
+export type DemoPlan = "student" | "plus" | "pro";
 
 function subscribe(listener: () => void) {
   window.addEventListener(changes, listener);
@@ -36,27 +36,47 @@ function storedPlan(key: string): DemoPlan | null {
   if (current) return current;
   try {
     const value = localStorage.getItem(key);
-    return value === "true" ? "pro" : value === "plus" ? "plus" : null;
+    return value === "true"
+      ? "pro"
+      : value === "plus" || value === "student"
+        ? value
+        : null;
   } catch {
     return null;
   }
 }
 
-export function useEntitlementRole(override?: Role): Role {
-  const signedRole = useRole();
-  const owner = useSession((state) => state.user?.id);
-  const testing = useAppSettings().data.app.unlockProForEveryone === true;
+/** Ends the demo plan. The person's own role and progress stay. */
+export function endDemoPlan(owner?: string) {
   const key = prefix + (owner ?? "guest");
-  const demo = useSyncExternalStore(
+  ephemeral.delete(key);
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* Only the current session had it. */
+  }
+  window.dispatchEvent(new Event(changes));
+}
+export function useDemoPlan() {
+  const owner = useSession((state) => state.user?.id);
+  const key = prefix + (owner ?? "guest");
+  return useSyncExternalStore(
     subscribe,
     () => storedPlan(key),
     () => null,
   );
+}
+
+export function useEntitlementRole(override?: Role): Role {
+  const signedRole = useRole();
+  const testing = useAppSettings().data.app.unlockProForEveryone === true;
+  const demo = useDemoPlan();
   const role = override ?? signedRole;
   if (role === "admin" || role === "pro") return role;
   if (testing) return "pro";
   if (override !== undefined) return role;
   if (demo === "pro") return "pro";
-  if (role === "plus" || demo === "plus") return "plus";
+  // Student opens the same things as Plus.
+  if (role === "plus" || demo) return "plus";
   return role;
 }

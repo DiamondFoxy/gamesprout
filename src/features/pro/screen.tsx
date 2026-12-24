@@ -1,57 +1,38 @@
-import { activateDemoPlan, activateDemoPro } from "./entitlement";
-import { hasFeature } from "./plans";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Badge, Button, Card, Heading } from "../../components/ui";
-import { useSession } from "../account/session";
-import { formatPrice, useAppSettings } from "../account/settings-data";
-import { InlineText, useDraftValue } from "../admin/inline";
-import { canRead, type Role } from "../learning/model";
+import { Button, Card, Heading } from "../../components/ui";
+import { tr } from "../../i18n";
+import { useRole, useSession } from "../account/session";
+import { useAppSettings } from "../account/settings-data";
+import { InlineText } from "../admin/inline";
 import { recordStudyAction } from "../create/study-model";
+import type { Role } from "../learning/model";
+import {
+  activateDemoPlan,
+  endDemoPlan,
+  useDemoPlan,
+  type DemoPlan,
+} from "./entitlement";
+import {
+  comparison,
+  hasFeature,
+  memberPlan,
+  planPrice,
+  yearlyPrice,
+  type Plan,
+} from "./plans";
 
-const freeFeatures = [
-  "Visual scripting editor and two game projects",
-  "Playable Web export",
-  "Beginner learning paths (Game Design, Unity, Godot, 2D Art)",
-  "Interactive glossary tooltips in lessons",
-  "Searchable Game Dev Glossary",
-  "Step checkmarks and progress tracking",
-  "Daily, weekly and monthly gem rewards",
-];
-const proFeatures = [
-  "Everything in Free",
-  "Unlimited visual scripting projects",
-  "Advanced paths (Unreal Engine 5, Publishing)",
-  "Downloadable starter projects",
-  "In-editor Helper Plugin for Unity and Unreal",
-  "Advanced Code Lab exercises and appearance settings",
-  "Gold Creator Tier badge",
-];
-const plusFeatures = [
-  "Everything in Free",
-  "Advanced paths (Unreal Engine 5, Publishing)",
-  "Advanced Code Lab exercises",
-  "Unity & Unreal plugin: your progress and steps inside the editor",
-  "Pay weekly, cancel any week",
-];
-const features: [string, boolean, boolean][] = [
-  ["Beginner Paths, Hover Tooltips & Glossary", true, true],
-  ["Advanced Paths (Unreal Engine 5, Publishing)", false, true],
-  ["Advanced Code Lab", false, true],
-  ["Unity & Unreal In-Editor Plugin", false, true],
-  ["Downloadable Starter Projects", false, false],
-  ["Unlimited Projects & Appearance Settings", false, false],
-  ["Certificates & Creator Tier Badge", false, false],
-];
-function featureList(value: unknown, fallback: string[]) {
-  return Array.isArray(value) && value.every((item) => typeof item === "string")
-    ? (value as string[])
-    : fallback;
-}
+const paidPlans = [
+  ["student", "Student", "studentMonthly", "planStudent"],
+  ["plus", "Plus", "plusMonthly", "planPlus"],
+  ["pro", "Pro", "proMonthly", "planPro"],
+] as const;
+const rank: Record<Plan, number> = { free: 0, student: 1, plus: 1, pro: 2 };
+
 export function Pricing({ role }: { role: Role }) {
-  const creatorPrice = useRef<HTMLHeadingElement>(null);
+  const proPrice = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    const heading = creatorPrice.current;
+    const heading = proPrice.current;
     if (!heading) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) recordStudyAction("pricing");
@@ -59,160 +40,168 @@ export function Pricing({ role }: { role: Role }) {
     observer.observe(heading);
     return () => observer.disconnect();
   }, []);
-  const session = useSession((state) => state.user);
+  const owner = useSession((state) => state.user?.id);
   const { pricing, app } = useAppSettings().data;
-  const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
-  const price = useDraftValue(
-    { scope: "pricing", item: "pricing", field: period },
-    pricing[period],
-  );
-  const plans = pricing as typeof pricing & {
-    freeFeatures?: unknown;
-    proFeatures?: unknown;
-    plusFeatures?: unknown;
-    weekly?: number;
-  };
-  const weeklyPrice = useDraftValue(
-    { scope: "pricing", item: "pricing", field: "weekly" },
-    plans.weekly ?? 1,
-  );
-  const pro = hasFeature(role, "starterProjects");
-  const plus = canRead(role, true);
-  const amount = formatPrice(price, pricing.currency);
-  const savings = Math.round(
-    100 * (1 - pricing.yearly / (pricing.monthly * 12)),
-  );
+  const [yearly, setYearly] = useState(false);
+  const [student, setStudent] = useState(false);
+  const demo = useDemoPlan();
+  const current = memberPlan(role, useRole(), demo);
+
+  function action(plan: DemoPlan, name: string): ReactNode {
+    if (plan === current) return <Button disabled>{tr("Your plan")}</Button>;
+    if (rank[plan] <= rank[current])
+      return <Button disabled>{tr("Included in your plan")}</Button>;
+    return (
+      <Button
+        variant={plan === "pro" ? "primary" : undefined}
+        disabled={plan === "student" && !student}
+        onClick={() => activateDemoPlan(plan, owner)}
+      >
+        {tr("Get {plan} · Demo", { plan: tr(name) })}
+      </Button>
+    );
+  }
   return (
     <div className="pricing stack">
       <Heading
-        title="Simple, Friendly Pricing"
-        subtitle="Start building your first game completely free. Learner Plus opens advanced paths and the engine plugin for a small weekly price. Creator Tier adds starter projects, unlimited projects and certificates."
+        title={tr("Plans and prices")}
+        subtitle={tr(
+          "Learn and build your first games for free. Choose a paid plan when you want more.",
+        )}
       />
+      <p className="small">
+        {tr("This is a demo. No money is taken and you do not need a card.")}
+      </p>
       <div className="bar pricing-toggle">
         <Button
-          aria-pressed={period === "monthly"}
+          aria-pressed={!yearly}
           data-guide-target="monthly"
-          onClick={() => setPeriod("monthly")}
+          onClick={() => setYearly(false)}
         >
-          Monthly
+          {tr("Monthly")}
         </Button>
-        <Button
-          aria-pressed={period === "yearly"}
-          onClick={() => setPeriod("yearly")}
-        >
-          Yearly{savings > 0 ? " (Save " + savings + "%)" : ""}
+        <Button aria-pressed={yearly} onClick={() => setYearly(true)}>
+          {pricing.yearlyDiscount > 0
+            ? tr("Yearly (save {percent}%)", {
+                percent: pricing.yearlyDiscount,
+              })
+            : tr("Yearly")}
         </Button>
+        <InlineText
+          buttonOnly
+          numeric
+          target={{
+            scope: "pricing",
+            item: "pricing",
+            field: "yearlyDiscount",
+          }}
+          value={String(pricing.yearlyDiscount)}
+        />
       </div>
       <div className="plans">
         <Card className="plan">
-          <Badge pro={false} />
-          <h3>Starter Learner</h3>
-          <h2>{formatPrice(0, pricing.currency)} / forever</h2>
+          <h3>{tr("Free")}</h3>
+          <h2>{planPrice(0, pricing.planCurrency)}</h2>
           <ul>
-            {featureList(plans.freeFeatures, freeFeatures).map((feature) => (
-              <li key={feature}>{feature}</li>
+            {pricing.planFree.map((feature) => (
+              <li key={feature}>{tr(feature)}</li>
             ))}
           </ul>
-          {plus ? (
-            <Link className="button" to="/paths">
-              Browse learning paths
-            </Link>
+          {current === "free" ? (
+            <Button disabled>{tr("Your plan")}</Button>
           ) : (
-            <Button disabled>Current Free Plan</Button>
+            <Button disabled>{tr("Included in your plan")}</Button>
           )}
         </Card>
-        <Card className="plan plus-plan">
-          <span className="badge free">New · Cheapest way in</span>
-          <h3>
-            Learner Plus{" "}
-            <InlineText
-              buttonOnly
-              numeric
-              target={{ scope: "pricing", item: "pricing", field: "weekly" }}
-              value={String(weeklyPrice)}
-            />
-          </h3>
-          <h2>{formatPrice(weeklyPrice, pricing.currency)} / week</h2>
-          <ul>
-            {featureList(plans.plusFeatures, plusFeatures).map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-          {pro ? (
-            <Button disabled>Included in your plan</Button>
-          ) : plus ? (
-            <Button disabled>Current Learner Plus Plan</Button>
-          ) : (
-            <Button onClick={() => activateDemoPlan("plus", session?.id)}>
-              Get Learner Plus · Demo
-            </Button>
-          )}
-        </Card>
-        <Card className="plan pro-plan">
-          <span className="badge pro">Creator Tier · Most popular</span>
-          <h3>
-            Creator Tier{" "}
-            <InlineText
-              buttonOnly
-              numeric
-              target={{ scope: "pricing", item: "pricing", field: period }}
-              value={String(price)}
-            />
-          </h3>
-          <h2 ref={creatorPrice}>
-            {amount} / {period === "monthly" ? "month" : "year"}
-          </h2>
-          <ul>
-            {featureList(plans.proFeatures, proFeatures).map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-          {pro ? (
-            <Link className="button primary" to="/code-lab">
-              Open Code Lab
-            </Link>
-          ) : (
-            <Button
-              variant="primary"
-              onClick={() => activateDemoPro(session?.id)}
-            >
-              Upgrade to Creator Tier · Demo
-            </Button>
-          )}
-          {app.unlockProForEveryone && (
-            <p className="small muted">Free during testing</p>
-          )}
-        </Card>
+        {paidPlans.map(([plan, name, field, list]) => {
+          const monthly = pricing[field];
+          const price = planPrice(
+            yearly ? yearlyPrice(monthly, pricing) : monthly,
+            pricing.planCurrency,
+          );
+          return (
+            <Card className={`plan ${plan}-plan`} key={plan}>
+              <h3>
+                {tr(name)}{" "}
+                <InlineText
+                  buttonOnly
+                  numeric
+                  target={{ scope: "pricing", item: "pricing", field }}
+                  value={String(monthly)}
+                />
+              </h3>
+              <h2 ref={plan === "pro" ? proPrice : undefined}>
+                {yearly
+                  ? tr("{price} / year", { price })
+                  : tr("{price} / month", { price })}
+              </h2>
+              <ul>
+                {pricing[list].map((feature) => (
+                  <li key={feature}>{tr(feature)}</li>
+                ))}
+              </ul>
+              {plan === "student" && rank[current] < rank.student && (
+                <label className="student-check">
+                  <input
+                    type="checkbox"
+                    checked={student}
+                    onChange={(event) => setStudent(event.target.checked)}
+                  />{" "}
+                  {tr("I am a student")}
+                </label>
+              )}
+              {action(plan, name)}
+              {plan === "pro" && app.unlockProForEveryone && (
+                <p className="small muted">{tr("Free during testing")}</p>
+              )}
+            </Card>
+          );
+        })}
       </div>
-      <h2>Compare plans</h2>
+      {demo && (
+        <div className="actions">
+          <Button onClick={() => endDemoPlan(owner)}>
+            {tr("End the demo plan")}
+          </Button>
+          <span className="small">
+            {tr("Your progress and projects stay on this device.")}
+          </span>
+        </div>
+      )}
+      <h2>{tr("Compare plans")}</h2>
       <Card className="admin-scroll">
         <table className="plan-comparison">
           <thead>
             <tr>
-              <th scope="col">Feature</th>
-              <th scope="col">Free</th>
-              <th scope="col">Learner Plus</th>
+              <th scope="col">{tr("Feature")}</th>
+              <th scope="col">{tr("Free")}</th>
+              <th scope="col">{tr("Student and Plus")}</th>
               <th scope="col" className="gold">
-                Creator Tier
+                {tr("Pro")}
               </th>
             </tr>
           </thead>
           <tbody>
-            {features.map(([name, free, weekly]) => (
+            {comparison.map(([name, feature]) => (
               <tr key={name}>
-                <th scope="row">{name}</th>
-                <td className={free ? "teal" : "muted"}>
-                  {free ? "Included" : "—"}
-                </td>
-                <td className={weekly ? "teal" : "muted"}>
-                  {weekly ? "Included" : "—"}
-                </td>
-                <td className="teal">Included</td>
+                <th scope="row">{tr(name)}</th>
+                {(["free", "plus", "pro"] as const).map((column) => {
+                  const included = !feature || hasFeature(column, feature);
+                  return (
+                    <td key={column} className={included ? "teal" : "muted"}>
+                      {included ? tr("Included") : "—"}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
         </table>
       </Card>
+      <p className="small">
+        {tr("Everything in the Free plan stays free.")}{" "}
+        <Link to="/help">{tr("Help & Support")}</Link>
+      </p>
     </div>
   );
 }

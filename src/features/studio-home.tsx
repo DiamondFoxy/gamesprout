@@ -228,7 +228,7 @@ export function StudioHome({
                       className={"studio-overline " + (path.pro ? "" : "muted")}
                     >
                       {tr("{value} · {length} lessons", {
-                        value: path.pro ? tr("Creator Tier") : tr("Free"),
+                        value: path.pro ? tr("Plus") : tr("Free"),
                         length: path.lessons.length,
                       })}
                     </p>
@@ -251,9 +251,7 @@ export function StudioHome({
                         className="studio-link"
                         to={allowed ? "/paths/" + path.id : "/pro"}
                       >
-                        {allowed
-                          ? tr("Explore path")
-                          : tr("Unlock with Creator Tier")}
+                        {allowed ? tr("Explore path") : tr("Plus or Pro")}
                         {allowed ? (
                           <ArrowRight size={15} />
                         ) : (

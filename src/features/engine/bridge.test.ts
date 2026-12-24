@@ -83,7 +83,7 @@ describe("engine bridge snapshot", () => {
     )!;
     const base = {
       name: "Ada",
-      plan: "Learner Plus",
+      plan: "Plus",
       level: 2,
       xp: 120,
       gems: 4,

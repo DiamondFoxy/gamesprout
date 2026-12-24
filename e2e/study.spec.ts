@@ -86,10 +86,10 @@ test("detect all six testing tasks and exclude the demo from storage", async ({
     .getByRole("button", { name: "Export to Web", exact: true })
     .click();
   await next();
-  await namesInDirections("Creator Tier", "Monthly");
+  await namesInDirections("Plans", "Monthly");
   await panel.getByRole("link", { name: "Open plan comparison" }).click();
   await page
-    .getByRole("heading", { name: /7\.500 BHD \/ month/ })
+    .getByRole("heading", { name: "$6.99 / month" })
     .scrollIntoViewIfNeeded();
   await next();
   for (const answer of await panel.locator("select[name^=sus]").all())

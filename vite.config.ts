@@ -23,9 +23,6 @@ export default defineConfig(({ mode }) => ({
             loadEnv(mode, process.cwd(), "RELAY_URL").RELAY_URL ||
             "",
     ),
-    "import.meta.env.VITE_PRO_MONTHLY_PRICE": JSON.stringify(
-      loadEnv(mode, process.cwd(), "PRO_MONTHLY_PRICE").PRO_MONTHLY_PRICE ?? "",
-    ),
   },
   plugins: [
     ...(mode === "standalone"

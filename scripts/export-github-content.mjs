@@ -41,7 +41,16 @@ const files = new Map([
   ["content/glossary.json", glossary],
   [
     "content/settings.json",
-    { pricing: { currency: "BHD", symbol: "BD", monthly: 7.5, yearly: 55.8 } },
+    {
+      // The same fields as defaultPlans in src/features/pro/plans.ts.
+      pricing: {
+        planCurrency: "USD",
+        studentMonthly: 1.99,
+        plusMonthly: 3.99,
+        proMonthly: 6.99,
+        yearlyDiscount: 20,
+      },
+    },
   ],
 ]);
 for (const [folder, rows] of [

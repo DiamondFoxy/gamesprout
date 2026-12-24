@@ -9,6 +9,7 @@ import {
   type LocalUser,
 } from "../account/provider";
 import { authNotice, useSession } from "../account/session";
+import { PlansEditor } from "./plans-editor";
 import { localSettings } from "../account/settings-data";
 import { SupportAdmin } from "../help/admin";
 import { useLabCatalog } from "../lab/service";
@@ -42,18 +43,6 @@ const flat: Record<string, RecordFields> = {
   branding: localSettings.branding,
   defaultTheme: { defaultTheme: localSettings.app.defaultTheme },
   app: localSettings.app,
-  pricing: {
-    ...localSettings.pricing,
-    freeFeatures: [
-      "Beginner learning paths and glossary",
-      "Knowledge checks, rewards and progress",
-    ],
-    proFeatures: [
-      "Everything in Free",
-      "Advanced paths and starter projects",
-      "Editor helpers and customization",
-    ],
-  },
   rewards: defaultRewards as unknown as RecordFields,
 };
 const defaults: Record<string, RecordFields> = {
@@ -215,13 +204,14 @@ function WorkspaceTab({
     Glossary: ["glossary"],
     "Code Lab": ["exercises"],
     "Rewards & Shop": ["rewards"],
-    "Plans & Pricing": ["pricing"],
     Appearance: ["branding", "defaultTheme"],
     "App Settings": ["app"],
   };
   return (
     <>
-      {tab === "Media Library" ? (
+      {tab === "Plans & Pricing" ? (
+        <PlansEditor />
+      ) : tab === "Media Library" ? (
         <Media collections={collections} />
       ) : (
         <DraftEditor sections={options[tab] ?? []} collections={collections} />
@@ -530,9 +520,9 @@ function DraftEditor({
                   onChange={(event) => onChange(event.target.checked)}
                 />{" "}
                 {key === "pro"
-                  ? "Paid only (Learner Plus and Creator Tier)"
+                  ? "Paid only (Plus and Pro)"
                   : key === "unlockProForEveryone"
-                    ? "Unlock Creator Tier for everyone (testing)"
+                    ? "Unlock Pro for everyone (testing)"
                     : fieldName}
               </label>
             );
@@ -818,8 +808,8 @@ function Users() {
         >
           <option value="">All roles</option>
           <option value="free">Free</option>
-          <option value="plus">Learner Plus</option>
-          <option value="pro">Creator Tier</option>
+          <option value="plus">Plus</option>
+          <option value="pro">Pro</option>
           <option value="admin">Admin</option>
         </select>
       </div>
@@ -872,8 +862,8 @@ function Users() {
               Role
               <select name="role">
                 <option value="free">Free</option>
-                <option value="plus">Learner Plus</option>
-                <option value="pro">Creator Tier</option>
+                <option value="plus">Plus</option>
+                <option value="pro">Pro</option>
                 <option value="admin">Admin</option>
               </select>
             </label>
@@ -949,8 +939,8 @@ function Users() {
                     }
                   >
                     <option value="free">Free</option>
-                    <option value="plus">Learner Plus</option>
-                    <option value="pro">Creator Tier</option>
+                    <option value="plus">Plus</option>
+                    <option value="pro">Pro</option>
                     <option value="admin">Admin</option>
                   </select>
                 </td>
@@ -1049,7 +1039,7 @@ function Dashboard() {
       <div className="admin-stats">
         {[
           ["Users", users],
-          ["Creator Tier users", pro],
+          ["Pro users", pro],
           ["Lessons completed today", today],
           ["Gems earned", gems],
         ].map(([label, value]) => (

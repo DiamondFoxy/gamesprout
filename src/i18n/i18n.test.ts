@@ -8,6 +8,7 @@ import { channels, presets, slices } from "../features/settings/themes";
 import { planName } from "../features/pro/plans";
 import { frameStyles, usePreferences } from "../lib/preferences";
 import { resources } from "../features/resources/list";
+import { comparison, defaultPlans } from "../features/pro/plans";
 import ar from "./ar.json";
 import { tr } from ".";
 
@@ -65,6 +66,8 @@ describe("Arabic interface", () => {
       ...["Score:", "Action", "Click to score", "Arrow keys to move"],
       ...destinations.map(([name]) => name),
       ...channels,
+      ...comparison.map(([name]) => name),
+      ...Object.values(defaultPlans).filter(Array.isArray).flat(),
       ...resources.flatMap((item) => [item.about, item.note ?? "All"]),
       ...slices.map(([, label]) => label),
       ...frameStyles,

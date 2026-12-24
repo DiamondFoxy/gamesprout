@@ -129,7 +129,7 @@ export const kindLabels = {
   lesson: "Bonus Lesson",
   badge: "Badge",
   freeze: "Streak Freeze",
-  trial: "Creator Tier Trial",
+  trial: "Pro Trial",
 } as const;
 export const shopSections = [
   ["course", "Gem courses"],

@@ -271,7 +271,7 @@ function ProjectStudio({
             {unlocks.extraProject
               ? "You’ve unlocked a third project slot."
               : "Free includes two projects."}{" "}
-            <Link to="/pro">Explore Creator Tier</Link> for unlimited projects.
+            <Link to="/pro">See the Pro plan</Link> for unlimited projects.
           </p>
         )}
         <label>
@@ -533,11 +533,11 @@ function ProjectStudio({
               )
             }
           >
-            PC / Mobile export · Preview: available in Creator Tier
+            PC / Mobile export · Preview: available in Pro
           </button>
         ) : (
           <Link className="button" to="/pro">
-            PC / Mobile export · Preview: available in Creator Tier
+            PC / Mobile export · Preview: available in Pro
           </Link>
         )}
       </div>
@@ -728,7 +728,9 @@ function ProjectStudio({
             </label>
           )}
           <h2>Offline assistant</h2>
-          <p className="muted">Advanced AI: coming with Creator Tier</p>
+          <p className="muted">
+            For more help, ask the <Link to="/assistant">AI Assistant</Link>.
+          </p>
           {selected?.block === "Change Scene" && (
             <label>
               Destination scene

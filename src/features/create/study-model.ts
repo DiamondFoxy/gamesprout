@@ -4,7 +4,7 @@ export const tasks = [
   "Add a coin and connect On Collision to Add Score.",
   "Ask the companion why your game doesn't work.",
   "Export the game to Web.",
-  "Find the Creator Tier and its monthly price.",
+  "Find the Pro plan and its monthly price.",
 ] as const;
 
 export const taskDirections = [
@@ -22,10 +22,7 @@ export const taskDirections = [
     "diagnose",
   ],
   ["Sidebar → Create → your project → Export to Web.", "export"],
-  [
-    "Sidebar → Creator Tier → Monthly. Read the price on the Creator Tier card.",
-    "monthly",
-  ],
+  ["Sidebar → Plans → Monthly. Read the price on the Pro card.", "monthly"],
 ] as const;
 
 export const susItems = [
@@ -46,7 +43,7 @@ export const feedbackFields = [
   "Confusing",
   "Missing",
   "Would use",
-  "Would pay 7.500 BHD/month",
+  "Would pay the Pro price",
 ] as const;
 export type StudyTask = {
   seconds: number;

@@ -135,7 +135,7 @@ function Dashboard() {
       <div className="grid">
         {[
           ["Users", stats.users],
-          ["Creator Tier subscribers", stats.subscribers],
+          ["Pro subscribers", stats.subscribers],
           ["Lesson completions", stats.completed],
         ].map(([label, value]) => (
           <Card className="stat" key={label}>
@@ -322,7 +322,7 @@ function PathEditor({
         </label>
       </div>
       <Toggle
-        label="Creator Tier path"
+        label="Paid path (Plus and Pro)"
         value={row.pro}
         set={(pro) => patch({ pro })}
       />
@@ -415,12 +415,12 @@ function LessonEditor({
         set={(duration) => patch({ duration })}
       />
       <Toggle
-        label="Creator Tier lesson"
+        label="Paid lesson (Plus and Pro)"
         value={row.pro}
         set={(pro) => patch({ pro })}
       />
       <MediaField
-        label="Creator Tier video"
+        label="Paid video (Plus and Pro)"
         privateAsset
         accept="video/mp4,video/webm"
         value={row.video}
@@ -680,7 +680,7 @@ function PricingAdmin({ initial }: { initial: ConfigData["pricing"] }) {
         Native builds display prices from the app store.
       </p>
       <NumberField
-        label="Weekly display price (Learner Plus)"
+        label="Weekly display price (Plus)"
         value={row.weekly ?? 1}
         set={(weekly) => set({ ...row, weekly })}
       />

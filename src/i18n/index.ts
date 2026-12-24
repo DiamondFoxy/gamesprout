@@ -54,9 +54,15 @@ export function tr(
 
 /** Screens with translated text. Other screens stay English, left to right. */
 export const isTranslated = (path: string) =>
-  ["/", "/settings", "/assistant", "/resources", "/more", "/profile"].includes(
-    path,
-  );
+  [
+    "/",
+    "/settings",
+    "/assistant",
+    "/resources",
+    "/pro",
+    "/more",
+    "/profile",
+  ].includes(path);
 
 /** Sets the page language, which also sets the reading direction. */
 export function applyLanguage(code: Language) {

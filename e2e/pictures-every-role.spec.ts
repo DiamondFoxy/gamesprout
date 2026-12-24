@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Every picture slot is filled for every kind of user: a guest, a free
- * learner, Creator Tier and an admin see the same chapter, lesson, glossary,
+ * learner, Pro and an admin see the same chapter, lesson, glossary,
  * course and reward pictures, and no empty "name · size" box anywhere.
  */
 type Role = "guest" | "free" | "pro" | "admin";

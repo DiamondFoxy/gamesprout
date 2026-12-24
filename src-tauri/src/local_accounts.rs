@@ -34,7 +34,7 @@ const SEED: &[(&str, &str, &str, Option<&str>)] = &[
     ),
     (
         "pro@test.app",
-        "Creator Tier Learner",
+        "Pro Learner",
         "pro",
         option_env!("SEEDED_PRO_HASH"),
     ),
@@ -147,7 +147,7 @@ pub fn database(app: &AppHandle) -> Result<Connection, String> {
     });
     Ok(db)
 }
-/// Databases created before Learner Plus only accept free, pro and admin.
+/// Databases created before Plus only accept free, pro and admin.
 /// Rebuild the users table with the wider role check, keeping every row.
 fn allow_plus_role(db: &mut Connection) -> Result<(), String> {
     let definition: String = db
@@ -452,7 +452,7 @@ fn add_user(db: &mut Connection, data: &Value, enrollment: Enrollment<'_>) -> Re
         Enrollment::ByAdmin { actor, role } if ["free", "plus", "pro", "admin"].contains(&role) =>
             (role, Some((actor.to_owned(), if role=="admin" {"Created admin"} else {"Created user"}))),
         Enrollment::ByAdmin { .. } => {
-            return Err("Choose Free, Learner Plus, Creator Tier, or Admin.".into())
+            return Err("Choose Free, Plus, Pro, or Admin.".into())
         }
         Enrollment::SelfRegistration => {
             if needs_first_admin(&tx)? { return Err("Use first-admin setup for this device.".into()); }

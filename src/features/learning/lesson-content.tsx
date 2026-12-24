@@ -104,7 +104,7 @@ export function LessonContent({
       <>
         <Heading
           title="Advanced lesson"
-          subtitle="Learner Plus (weekly) or Creator Tier opens this lesson."
+          subtitle="The Student, Plus and Pro plans open this lesson."
         />
         {role === "guest" && (
           <SignInLink className="button">

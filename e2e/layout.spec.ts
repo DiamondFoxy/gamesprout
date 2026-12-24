@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("public Home loads the shipped brand and Creator Tier pricing", async ({
+test("public Home loads the shipped brand and Pro pricing", async ({
   page,
 }) => {
   await page.goto("/#/");
@@ -26,10 +26,12 @@ test("public Home loads the shipped brand and Creator Tier pricing", async ({
       .toBeGreaterThan(0);
   }
   await page.goto("/#/pro");
-  await expect(page.getByRole("heading", { name: /7\.500 BHD/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "$6.99 / month" }),
+  ).toBeVisible();
   await page.getByRole("button", { name: /Yearly/ }).click();
   await expect(
-    page.getByRole("heading", { name: /55\.800 BHD/ }),
+    page.getByRole("heading", { name: "$67.10 / year" }),
   ).toBeVisible();
 });
 const screens = [
@@ -38,7 +40,7 @@ const screens = [
   ["glossary", "Game Dev Glossary"],
   ["engine", "Engine Connect"],
   ["rewards", "Rewards & Gem Shop"],
-  ["pro", "Simple, Friendly Pricing"],
+  ["pro", "Plans and prices"],
   ["settings", "Settings"],
   ["admin", "Admin"],
 ];

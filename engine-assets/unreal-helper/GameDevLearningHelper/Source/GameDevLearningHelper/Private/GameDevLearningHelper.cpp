@@ -307,7 +307,7 @@ private:
         }
         if (!Bool(Learner, TEXT("allowed")))
         {
-            AddText(Root, TEXT("Your steps appear here with Learner Plus or Creator Tier. Upgrade in the app under Creator Tier."));
+            AddText(Root, TEXT("Your steps appear here with Plus or Pro. Upgrade in the app under Plans."));
             return;
         }
         const TSharedPtr<FJsonObject> Task = Obj(Snapshot, TEXT("task"));

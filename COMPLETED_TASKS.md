@@ -1,5 +1,18 @@
 # Completed tasks
 
+## Checkpoint 005 (25 December 2026)
+
+**Plans and prices** (`/pro`)
+
+- Four plans: Free, Student $1.99, Plus $3.99 and Pro $6.99 a month, with 20% off for a year.
+- Plus replaces the name Learner Plus, and Pro replaces Creator Tier.
+- Student opens the same things as Plus. The learner ticks "I am a student"; no documents are collected.
+- The page says that it is a demo and that no money is taken. "End the demo plan" goes back to the person's own plan.
+- Admins change prices, currency, yearly discount and feature lists in Admin, Plans & Pricing. Wrong values are refused.
+- Plans chosen in earlier versions still open what they did, and saved menu choices still work.
+- Old BHD prices in the online content are ignored.
+- The page is in Arabic. Pictures are in `design/pricing/`.
+
 ## Checkpoint 004 (24 December 2026)
 
 **Free Resources** (`/resources`, desktop, phone and web)

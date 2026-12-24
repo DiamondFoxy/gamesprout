@@ -322,7 +322,7 @@ export function FrameEditor({
                 title={
                   anyColor
                     ? tr("Pick any colour")
-                    : tr("Any colour is a Creator Tier feature")
+                    : tr("Any colour is a Pro feature")
                 }
               >
                 <input

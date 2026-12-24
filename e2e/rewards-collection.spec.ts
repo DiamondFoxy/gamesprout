@@ -33,13 +33,13 @@ test("rewards are grouped, earned by progress and equipped", async ({
   await expect(page.locator(".path-card .course-badge").first()).toBeVisible();
 });
 
-test("only Creator Tier can mix theme parts", async ({ page }) => {
+test("only Pro can mix theme parts", async ({ page }) => {
   await page.goto("/#/settings?tab=Appearance");
   await expect(page.getByRole("button", { name: "Mix themes" })).toBeDisabled();
   await page.goto("/#/pro");
   await page
     .getByRole("button", {
-      name: "Upgrade to Creator Tier · Demo",
+      name: "Get Pro · Demo",
       exact: true,
     })
     .click();
