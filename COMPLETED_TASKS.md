@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 008 (25 December 2026)
+
+**Cinematics Lab** (`/cinematics`, free for everyone)
+
+- Put one to six camera shots in order, and play them as one cutscene. Each shot is a card on a storyboard.
+- For each shot, choose the subject, shot size (wide, medium, close-up), camera movement (still, pan, dolly, zoom), length, and a cut or fade to the next shot.
+- The scene has real depth: a dolly changes near things more than the mountains, and a zoom changes everything equally.
+- Explains each term, has three goals, and shows where each setting is in Unity, Unreal and Godot.
+- Keyboard only, reduced motion, Reset, English and Arabic, search, and a new guide for the AI Assistant. Admins can hide the page. Pictures are in `design/cinematics/`.
+- Animation Lab and Cinematics Lab share the clock and the word list in `src/features/workspace/`.
+
 ## Checkpoint 007 (25 December 2026)
 
 **Animation Lab** (`/animation`, free for everyone)

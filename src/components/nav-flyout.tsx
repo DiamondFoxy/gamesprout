@@ -49,6 +49,7 @@ const menus: Record<string, Destination[]> = {
     { label: msg("AI Assistant"), to: "/assistant" },
     { label: msg("Physics Lab"), to: "/physics" },
     { label: msg("Animation Lab"), to: "/animation" },
+    { label: msg("Cinematics Lab"), to: "/cinematics" },
     { label: msg("Free Resources"), to: "/resources" },
     { label: msg("Help & Support"), to: "/help" },
     { label: msg("Review mistakes"), to: "/review" },

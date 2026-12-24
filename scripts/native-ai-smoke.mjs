@@ -316,6 +316,7 @@ try {
     ["resources", "#/resources"],
     ["physics", "#/physics"],
     ["animation", "#/animation"],
+    ["cinematics", "#/cinematics"],
     ["plans", "#/pro"],
   ]) {
     await go(hash);

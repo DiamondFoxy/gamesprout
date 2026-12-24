@@ -1,0 +1,167 @@
+import { msg } from "../../i18n";
+import type { Engine, Setting } from "../workspace/parts";
+import {
+  total,
+  type Join,
+  type Move,
+  type Shot,
+  type Size,
+  type Subject,
+} from "./model";
+
+type Choice<T> = readonly (readonly [T, string, string])[];
+export const subjects: readonly (readonly [Subject, string])[] = [
+  ["hero", msg("Hero")],
+  ["monster", msg("Monster")],
+  ["tower", msg("Tower")],
+];
+export const sizes: Choice<Size> = [
+  [
+    "wide",
+    msg("Wide"),
+    msg("Shows the place around the subject. Good for the first shot."),
+  ],
+  [
+    "medium",
+    msg("Medium"),
+    msg("Shows most of the subject. Good for actions and talking."),
+  ],
+  [
+    "close",
+    msg("Close-up"),
+    msg("Fills the picture. Good for feelings and small details."),
+  ],
+];
+export const moves: Choice<Move> = [
+  ["still", msg("Still"), msg("The camera does not move.")],
+  [
+    "pan",
+    msg("Pan"),
+    msg("The camera turns to the side but stays in its place."),
+  ],
+  [
+    "dolly",
+    msg("Dolly"),
+    msg("The camera moves closer. Near things grow more than the mountains."),
+  ],
+  [
+    "zoom",
+    msg("Zoom"),
+    msg("The lens changes and the camera stays. Everything grows equally."),
+  ],
+];
+export const joins: Choice<Join> = [
+  ["cut", msg("Cut"), msg("Changes at once. Most shots change this way.")],
+  [
+    "fade",
+    msg("Fade"),
+    msg(
+      "Goes dark, then shows the next shot. Good when time or place changes.",
+    ),
+  ],
+];
+
+export const words: readonly (readonly [string, string])[] = [
+  [
+    msg("Shot"),
+    msg("What one camera shows, from its start until the next change."),
+  ],
+  [msg("Sequence"), msg("Shots in order that tell one small part of a story.")],
+  [
+    msg("Storyboard"),
+    msg("One small picture for each shot. It helps you plan before you build."),
+  ],
+  [
+    msg("Dolly or zoom"),
+    msg(
+      "A dolly moves the camera and a zoom changes the lens. Watch the mountains to see the difference.",
+    ),
+  ],
+];
+
+export const engines: readonly (readonly [Engine, string])[] = [
+  ["unity", "Unity 6 + Cinemachine 3"],
+  ["unreal", "Unreal Engine 5"],
+  ["godot", "Godot 4 (3D)"],
+];
+/**
+ * Setting names were checked on 25 December 2026: Unity in the Timeline 1.8
+ * and Cinemachine 3.1 manuals, Unreal in Epic's 5.9 documentation, and Godot
+ * in the class list of 4.8.
+ */
+export const settings: readonly Setting[] = [
+  {
+    name: msg("Order and cuts"),
+    where: {
+      unity:
+        "Window > Sequencing > Timeline > Cinemachine Track > Cinemachine Shot clips",
+      unreal: "Sequencer > Add Track (+) > Camera Cut Track > Add Camera (+)",
+      godot: "Camera3D > Current, with a keyframe in an AnimationPlayer",
+    },
+  },
+  {
+    name: msg("Shot length"),
+    where: {
+      unity: "Timeline window > select a clip > Inspector > Duration",
+      unreal: "Camera Cut Track > drag the edge of a section",
+      godot: "Animation panel > move the keyframes of Current",
+    },
+  },
+  {
+    name: msg("Zoom"),
+    where: {
+      unity: "Cinemachine Camera > Lens > Field Of View",
+      unreal: "Cine Camera Actor > Current Focal Length",
+      godot: "Camera3D > Fov",
+    },
+  },
+  {
+    name: msg("Dolly"),
+    where: {
+      unity: "Cinemachine Spline Dolly component",
+      unreal:
+        "Place Actors > Cinematic > Camera Rig Rail > Current Position on Rail",
+      godot: "Camera3D > Position, with keyframes in an AnimationPlayer",
+    },
+  },
+  {
+    name: msg("Fade"),
+    where: {
+      unity: "Black UI image > Canvas Group > Alpha, with keyframes",
+      unreal: "Sequencer > Add Track (+) > Fade Track",
+      godot: "Black ColorRect > Color, with keyframes",
+    },
+  },
+];
+
+export const goals: readonly {
+  name: string;
+  hint: string;
+  done: (shots: readonly Shot[]) => boolean;
+}[] = [
+  {
+    name: msg("Start with a wide shot and end with a close-up."),
+    hint: msg("Choose the last shot, then change its size."),
+    done: (shots) =>
+      shots.length > 1 &&
+      shots[0].size === "wide" &&
+      shots[shots.length - 1].size === "close",
+  },
+  {
+    name: msg("Use four shots or more in 8 seconds or less."),
+    hint: msg("Short shots feel faster. Add a shot, then make some shorter."),
+    done: (shots) => shots.length >= 4 && total(shots) <= 8,
+  },
+  {
+    name: msg("Show the same subject with a dolly and with a zoom."),
+    hint: msg("Then play both and watch the mountains."),
+    done: (shots) =>
+      shots.some(
+        (one) =>
+          one.move === "dolly" &&
+          shots.some(
+            (two) => two.move === "zoom" && two.subject === one.subject,
+          ),
+      ),
+  },
+];

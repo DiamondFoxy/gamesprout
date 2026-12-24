@@ -45,6 +45,28 @@ export function Goals({
   );
 }
 
+export function Words({
+  words,
+}: {
+  words: readonly (readonly [string, string])[];
+}) {
+  return (
+    <Card className="stack work-goals">
+      <h2>{tr("Words to know")}</h2>
+      <dl className="work-words">
+        {words.map(([word, meaning]) => (
+          <div key={word}>
+            <dt>
+              <strong>{tr(word)}</strong>
+            </dt>
+            <dd>{tr(meaning)}</dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  );
+}
+
 export type Setting = {
   name: string;
   /** An engine without a place has no such setting in its manual. */

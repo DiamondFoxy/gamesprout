@@ -17,6 +17,14 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
+**Cinematics Lab**
+
+- The scene is fixed: flat drawings of a hero, a monster and a tower. They do not move, and there is no sound or free camera placement.
+- Fades always go to black. A blend from one camera to another is not shown.
+- Setting names come from the Timeline 1.8 and Cinemachine 3.1 manuals, Epic's Unreal 5.9 documentation and Godot 4.8's class list. They were not tried in the editors. Cinemachine 2, which some projects still use, has other names.
+- Godot's manual pages that were read do not describe switching cameras with an AnimationPlayer. The page suggests keyframes on the Current property, because any property can be animated.
+- Shots and finished goals are not saved when you leave the page, and cannot be exported.
+
 **Animation Lab**
 
 - It animates one box for two seconds. There are no characters, bones or sprite sheets, and easing curves cannot be drawn by hand.

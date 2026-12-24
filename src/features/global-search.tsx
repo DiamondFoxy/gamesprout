@@ -243,6 +243,12 @@ function SearchResults({ close }: { close: () => void }) {
         detail: tr("Try keyframes, easing and frame rate"),
         to: "/animation",
       },
+      {
+        kind: "Resources",
+        title: tr("Cinematics Lab"),
+        detail: tr("Plan camera shots for a cutscene"),
+        to: "/cinematics",
+      },
       ...["Display", "Appearance", "General", "Account", "About"].map(
         (title): Entry => ({
           kind: "Settings",

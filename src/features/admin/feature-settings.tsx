@@ -13,6 +13,7 @@ export const editorRoutes = [
   ["/assistant", "AI Assistant"],
   ["/physics", "Physics Lab"],
   ["/animation", "Animation Lab"],
+  ["/cinematics", "Cinematics Lab"],
   ["/resources", "Free Resources"],
 ] as const;
 export function FeatureSettings({

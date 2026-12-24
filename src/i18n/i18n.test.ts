@@ -11,6 +11,7 @@ import { resources } from "../features/resources/list";
 import { comparison, defaultPlans } from "../features/pro/plans";
 import { controls, goals, places } from "../features/physics/lessons";
 import * as animation from "../features/animation/lessons";
+import * as cinematics from "../features/cinematics/lessons";
 import ar from "./ar.json";
 import { tr } from ".";
 
@@ -68,6 +69,15 @@ describe("Arabic interface", () => {
       ...["Score:", "Action", "Click to score", "Arrow keys to move"],
       ...destinations.map(([name]) => name),
       ...channels,
+      ...cinematics.subjects.map(([, name]) => name),
+      ...[
+        ...cinematics.sizes,
+        ...cinematics.moves,
+        ...cinematics.joins,
+      ].flatMap(([, name, about]) => [name, about]),
+      ...cinematics.words.flat(),
+      ...cinematics.settings.map((item) => item.name),
+      ...cinematics.goals.flatMap((item) => [item.name, item.hint]),
       ...animation.controls.map((item) => item.name),
       ...animation.easings.flatMap(([, name, about]) => [name, about]),
       ...animation.words.flat(),

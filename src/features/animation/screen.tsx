@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useReducedMotionConfig } from "framer-motion";
 import { Button, Card, Heading } from "../../components/ui";
 import { tr } from "../../i18n";
-import { EngineSettings, Goals, number } from "../workspace/parts";
+import { EngineSettings, Goals, Words, number } from "../workspace/parts";
+import { usePlayback } from "../workspace/playback";
 import {
   controls,
   easings,
@@ -46,36 +47,16 @@ export default function AnimationLab() {
   const reduced = useReducedMotionConfig();
   const [keys, setKeys] = useState<readonly Key[]>(start);
   const [chosen, setChosen] = useState(start[1].id);
-  const [time, setTime] = useState(0);
-  const [playing, setPlaying] = useState(!reduced);
   const [loop, setLoop] = useState(true);
+  const { time, setTime, playing, setPlaying } = usePlayback(
+    duration,
+    loop,
+    !reduced,
+  );
   const [onion, setOnion] = useState(true);
   const [rate, setRate] = useState<number>(24);
   const [reached, setReached] = useState<number[]>([]);
   const track = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!playing) return;
-    let request = 0;
-    let last: number | undefined;
-    let now = time >= duration ? 0 : time;
-    const draw = (clock: number) => {
-      now += (clock - (last ?? clock)) / 1000;
-      last = clock;
-      if (now >= duration && !loop) {
-        setTime(duration);
-        setPlaying(false);
-        return;
-      }
-      now %= duration;
-      setTime(now);
-      request = requestAnimationFrame(draw);
-    };
-    request = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(request);
-    // Playing goes on from the time that was shown when it began.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, loop]);
 
   const key = keys.find((item) => item.id === chosen) ?? keys[0];
   const place = keys.indexOf(key) + 1;
@@ -367,19 +348,7 @@ export default function AnimationLab() {
         </Card>
       </div>
       <Goals goals={goals} reached={reached} />
-      <Card className="stack work-goals">
-        <h2>{tr("Words to know")}</h2>
-        <dl className="work-words">
-          {words.map(([word, meaning]) => (
-            <div key={word}>
-              <dt>
-                <strong>{tr(word)}</strong>
-              </dt>
-              <dd>{tr(meaning)}</dd>
-            </div>
-          ))}
-        </dl>
-      </Card>
+      <Words words={words} />
       <EngineSettings
         engines={engines}
         settings={settings}

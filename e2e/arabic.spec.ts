@@ -98,6 +98,7 @@ const screens = [
   ["resources", "/resources", "موارد مجانية"],
   ["physics", "/physics", "مختبر الفيزياء"],
   ["animation", "/animation", "مختبر التحريك"],
+  ["cinematics", "/cinematics", "مختبر المشاهد السينمائية"],
   ["plans", "/pro", "الباقات والأسعار"],
   ["more", "/more", "المزيد"],
 ] as const;

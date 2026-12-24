@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Cinematics Lab: put camera shots in order, change their size, movement, length and cut or fade, and play them as a short cutscene. It shows where each setting is in Unity, Unreal and Godot.
 - Add Animation Lab: set keyframes on a timeline, change the easing, frame rate, loop and onion skin, and see the movement at once.
 - Add Physics Lab: change gravity, mass, bounce and friction and see at once how a crate falls, bounces and slides. It shows where each setting is in Unity, Unreal and Godot.
 - New plans: Free, Student $1.99, Plus $3.99 and Pro $6.99 a month. Plus was Learner Plus and Pro was Creator Tier; what you unlocked stays unlocked. Payments are still a demo. Admins can change the prices and feature lists.

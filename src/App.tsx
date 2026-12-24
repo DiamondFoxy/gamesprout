@@ -66,6 +66,7 @@ import {
   Cpu,
   Code,
   Crown,
+  Film,
   Flame,
   Gem,
   Gamepad2,
@@ -113,6 +114,8 @@ const loadPhysics = () => import("./features/physics/screen");
 const PhysicsLab = lazy(loadPhysics);
 const loadAnimation = () => import("./features/animation/screen");
 const AnimationLab = lazy(loadAnimation);
+const loadCinematics = () => import("./features/cinematics/screen");
+const CinematicsLab = lazy(loadCinematics);
 const loadResources = () => import("./features/resources/screen");
 const FreeResources = lazy(loadResources);
 const Unlocks = lazy(() => import("./features/rewards/unlocks"));
@@ -158,6 +161,7 @@ const preloads: Record<string, () => Promise<unknown>> = {
   "/assistant": loadAssistant,
   "/physics": loadPhysics,
   "/animation": loadAnimation,
+  "/cinematics": loadCinematics,
   "/resources": loadResources,
   "/admin": loadAdmin,
   "/settings": loadSettings,
@@ -215,6 +219,12 @@ const links = [
     msg("Animation Lab"),
     Clapperboard,
     msg("Try keyframes, easing and frame rate"),
+  ],
+  [
+    "/cinematics",
+    msg("Cinematics Lab"),
+    Film,
+    msg("Plan camera shots for a cutscene"),
   ],
   [
     "/resources",
@@ -367,6 +377,7 @@ function AppShell({
     "/resources",
     "/physics",
     "/animation",
+    "/cinematics",
     "/signin",
   ].includes(location.pathname);
   const canPreview = role === "admin";
@@ -904,6 +915,7 @@ function AppShell({
                     <Route path="/assistant" element={<Assistant />} />
                     <Route path="/physics" element={<PhysicsLab />} />
                     <Route path="/animation" element={<AnimationLab />} />
+                    <Route path="/cinematics" element={<CinematicsLab />} />
                     <Route path="/resources" element={<FreeResources />} />
                     <Route path="/my-code" element={<MyCode />} />
                     <Route path="/review" element={<Mistakes />} />
