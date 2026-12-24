@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   engines,
+  enginesOf,
   engineShort,
   engineTitle,
   how,
@@ -32,19 +33,20 @@ const data = JSON.parse(
 );
 const output = [];
 const engineEntries = (spec) =>
-  Object.fromEntries(engines.map((engine) => [engine, spec[engine]]));
+  Object.fromEntries(enginesOf(spec).map((engine) => [engine, spec[engine]]));
 const fill = (spec) => ({
-  where: Object.fromEntries(engines.map((e) => [e, where(spec[e])])),
-  how: Object.fromEntries(engines.map((e) => [e, how(spec[e])])),
+  ...(spec.engines ? { engines: spec.engines } : {}),
+  where: Object.fromEntries(enginesOf(spec).map((e) => [e, where(spec[e])])),
+  how: Object.fromEntries(enginesOf(spec).map((e) => [e, how(spec[e])])),
 });
 const rotate = (index, spec, avoid) => {
-  const order = ["unity", "godot", "unreal", "visual"];
+  const order = spec.engines ?? ["unity", "godot", "unreal", "visual"];
   for (let offset = 0; offset < order.length; offset++) {
     const engine = order[(index + offset) % order.length];
     if (engine !== avoid && !spec[engine].na && spec[engine].steps.length >= 3)
       return engine;
   }
-  return order.find((engine) => engine !== avoid);
+  return order.find((engine) => engine !== avoid) ?? order[0];
 };
 const missing = (kind, id) => {
   throw new Error(`No ${kind} content written for ${id}`);
@@ -114,7 +116,7 @@ data.lessons.forEach((lesson, index) => {
   // The second task tests the result and changes one thing.
   const reviewId = lesson.id + "-s2";
   const review = Object.fromEntries(
-    engines.map((engine) => {
+    enginesOf(spec).map((engine) => {
       const source = spec[engine];
       const start = play[engine];
       const unavailable = source.na;
@@ -148,7 +150,9 @@ data.lessons.forEach((lesson, index) => {
                   .reverse()
                   .find(
                     ([, location]) =>
-                      !/\bPlay\b|Run |Your notes|Phone|Browser/.test(location),
+                      !/\bPlay\b|Run |Your notes|Phone|Browser|Output window|Save to File/.test(
+                        location,
+                      ),
                   )?.[1] ?? source.panel;
               return [
                 `Stop the run and change one value you set in the previous task, in ${edited}.`,
@@ -172,12 +176,15 @@ data.lessons.forEach((lesson, index) => {
       ];
     }),
   );
+  if (spec.engines) review.engines = spec.engines;
   const reviewEngine = rotate(index + 2, review);
   const choiceEngine = rotate(index + 3, review, reviewEngine);
   const otherChecks = allTutorialSpecs
     .filter(
       (other) =>
-        other.id !== spec.id && (isReward(spec.id) || !isReward(other.id)),
+        other.id !== spec.id &&
+        other[choiceEngine] &&
+        (isReward(spec.id) || !isReward(other.id)),
     )
     .map((other) => other[choiceEngine].check);
   const problem = spec[choiceEngine].mistakes?.[0]?.[0];
@@ -221,10 +228,11 @@ data.lessons.forEach((lesson, index) => {
         prompt: `In ${engineTitle[reviewEngine]}, where do you start a test run?`,
         ...arrange(
           trail(play[reviewEngine].at[0]),
-          engines
-            .filter((engine) => engine !== reviewEngine)
-            .map((engine) => trail(play[engine].at[0]))
-            .slice(hashOf(reviewId) % 2),
+          play[reviewEngine].others ??
+            engines
+              .filter((engine) => engine !== reviewEngine)
+              .map((engine) => trail(play[engine].at[0]))
+              .slice(hashOf(reviewId) % 2),
           reviewId + "play",
         ),
         explanation: `${engineTitle[reviewEngine][0].toUpperCase() + engineTitle[reviewEngine].slice(1)}: ${trail(play[reviewEngine].at[0])} (${play[reviewEngine].name}).`,
@@ -353,6 +361,7 @@ termSpecs.forEach((spec, index) => {
     .filter(
       (item) =>
         item.kind !== "glossary" &&
+        !item.engines &&
         item.id.endsWith("-s2") === false &&
         !isReward(item.id),
     )

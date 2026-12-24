@@ -1,0 +1,180 @@
+{
+  "id": "roblox-studio-starter-4-s1",
+  "kind": "tutorial",
+  "title": "Collect a coin: Make a coin to collect",
+  "parent": "roblox-studio-starter-4",
+  "order": 1,
+  "what": {
+    "goal": "Make a gold coin that disappears when a player touches it.",
+    "why": "“When a player touches this, do that” is behind coins, doors, checkpoints and traps. You will use the same few lines in most Roblox games.",
+    "result": "A gold ball that disappears when your character walks into it.",
+    "image": "/learning/photo/roblox/play.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Your first script"]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "Coin script",
+      "breadcrumb": [
+        ["Home", "Part", "Sphere"],
+        ["Explorer", "Coin", "⊕", "Script"]
+      ],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/script.jpg",
+      "notes": "This script goes inside the coin, so script.Parent in the code means the coin.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/tutorials/curriculums/core/scripting/script-game-behavior",
+      "highlight": [
+        {
+          "label": "Script editor",
+          "box": [0.2, 14.3, 85.4, 82.4]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Open the small arrow next to Part and choose Sphere.",
+          "where": "Home ▸ Part ▾ ▸ Sphere",
+          "image": "/learning/photo/roblox/overview.jpg",
+          "see": "A grey ball in the place.",
+          "highlight": [
+            {
+              "label": "Home tab",
+              "box": [0.2, 6.2, 62, 5.2]
+            }
+          ]
+        },
+        {
+          "action": "Change Name to Coin, set Size to 2, 2, 2 and Position to 0, 3, -9.",
+          "where": "Properties ▸ Name, Size and Position",
+          "image": "/learning/photo/roblox/properties.jpg",
+          "highlight": [
+            {
+              "label": "Properties",
+              "box": [85.8, 80.2, 14, 16.6]
+            }
+          ]
+        },
+        {
+          "action": "Turn Anchored on and CanCollide off, then choose a yellow in Color.",
+          "where": "Properties ▸ Anchored, CanCollide and Color",
+          "image": "/learning/photo/roblox/properties.jpg",
+          "see": "A yellow ball between the start pad and Platform1.",
+          "highlight": [
+            {
+              "label": "Properties",
+              "box": [85.8, 80.2, 14, 16.6]
+            }
+          ]
+        },
+        {
+          "action": "Point at Coin, press ⊕ and choose Script.",
+          "where": "Explorer ▸ Coin ▸ ⊕ ▸ Script",
+          "image": "/learning/photo/roblox/insert.jpg",
+          "highlight": [
+            {
+              "label": "Press ⊕, then Script",
+              "box": [66.9, 29, 22.8, 13]
+            }
+          ]
+        },
+        {
+          "action": "Delete the example line and type this code.",
+          "where": "Script editor",
+          "image": "/learning/photo/roblox/script.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Players = game:GetService(\"Players\")\nlocal coin = script.Parent\n\nlocal function onTouched(otherPart)\n    local player = Players:GetPlayerFromCharacter(otherPart.Parent)\n    if player then\n        print(\"Coin collected\")\n        coin:Destroy()\n    end\nend\n\ncoin.Touched:Connect(onTouched)"
+          },
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [0.2, 14.3, 85.4, 82.4]
+            }
+          ]
+        },
+        {
+          "action": "Press Play and walk into the coin.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/overview.jpg",
+          "see": "The coin disappears.",
+          "highlight": [
+            {
+              "label": "Play and Stop",
+              "box": [4.8, 3, 5.2, 3.4]
+            }
+          ]
+        },
+        {
+          "action": "Look for the message, then press Stop.",
+          "where": "Output window ▸ Coin collected",
+          "image": "/learning/photo/roblox/output-coin.jpg",
+          "see": "The line “Coin collected”.",
+          "highlight": [
+            {
+              "label": "Your message",
+              "box": [0.2, 30, 34, 14]
+            }
+          ]
+        }
+      ],
+      "check": "The coin disappears and Output shows “Coin collected”.",
+      "mistakes": [
+        {
+          "problem": "Nothing happens when you touch the coin.",
+          "fix": "The script must be inside Coin. In the Explorer, drag it onto Coin if it is somewhere else."
+        },
+        {
+          "problem": "The coin falls through the ground when the game starts.",
+          "fix": "Turn on Anchored. With CanCollide off, nothing else holds the coin up."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The script is inside the part named Coin. What is script.Parent?",
+      "options": ["The coin", "The player", "The whole place"],
+      "correct": 0,
+      "explanation": "Parent is the item one level up in the Explorer. The script is inside Coin, so its parent is the coin.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find Coin script?",
+      "options": [
+        "Explorer ▸ Coin ▸ ⊕ ▸ Script",
+        "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
+        "Home ▸ Part"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Explorer ▸ Coin ▸ ⊕ ▸ Script. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Open the small arrow next to Part and choose Sphere.",
+        "Change Name to Coin, set Size to 2, 2, 2 and Position to 0, 3, -9.",
+        "Turn Anchored on and CanCollide off, then choose a yellow in Color.",
+        "Point at Coin, press ⊕ and choose Script."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Open the small arrow next to Part and choose Sphere. 2. Change Name to Coin, set Size to 2, 2, 2 and Position to 0, 3, -9. 3. Turn Anchored on and CanCollide off, then choose a yellow in Color. 4. Point at Coin, press ⊕ and choose Script.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

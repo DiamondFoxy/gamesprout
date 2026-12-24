@@ -172,8 +172,49 @@ const unrealViews = [
   [/viewport/, R("level-crate", level.viewport, level.outliner)],
 ];
 
+/* ---------- Roblox Studio: boxes are already percentages of each picture ---------- */
+const X = (shot, ...boxes) => ({
+  image: photo("roblox", shot),
+  highlight: boxes.map(([label, box]) => ({ label, box })),
+});
+const studio = {
+  tabs: ["Home tab", [0.2, 6.2, 62, 5.2]],
+  play: ["Play and Stop", [4.8, 3, 5.2, 3.4]],
+  file: ["File menu", [1.6, 0.4, 2, 2.4]],
+  window: ["Window menu", [12.6, 0.4, 3, 2.4]],
+  view: ["3D viewport", [0.2, 14.3, 85.4, 82.4]],
+  explorer: ["Explorer", [85.8, 11.7, 14, 68.2]],
+  properties: ["Properties", [85.8, 80.2, 14, 16.6]],
+};
+const robloxViews = [
+  // The start page shows the owner's own games, so it has no picture.
+  [/start page/, null],
+  [/coin collected/, X("output-coin", ["Your message", [0.2, 30, 34, 14]])],
+  [/output window/, X("output", ["Your message", [0.2, 52, 70, 12.5]])],
+  [/^window/, X("overview", studio.window)],
+  [/⊕|insert/, X("insert", ["Press ⊕, then Script", [66.9, 29, 22.8, 13]])],
+  [/leaderboard in/, X("play", ["Leaderboard", [84.3, 9.6, 15.5, 13.7]])],
+  [/game view/, X("play", ["Game view", [0.3, 0.6, 99.4, 98.6]])],
+  [/script editor/, X("script", ["Script editor", studio.view[1]])],
+  [
+    /explorer and properties/,
+    X("overview", studio.explorer, studio.properties),
+  ],
+  [/home tab and/, X("properties", studio.tabs, studio.properties)],
+  [/^properties/, X("properties", studio.properties)],
+  [/explorer/, X("overview", studio.explorer)],
+  [/play/, X("overview", studio.play)],
+  [/^file/, X("overview", studio.file)],
+  [/^home/, X("overview", studio.tabs)],
+  [/viewport/, X("overview", studio.view)],
+];
+
 /** The real photo and highlighted panels for an engine's "where" panel. */
 export function wherePhoto(engine, panel) {
+  if (engine === "roblox")
+    return (
+      robloxViews.find(([rule]) => rule.test(panel.toLowerCase()))?.[1] ?? null
+    );
   const views =
     engine === "unity" ? unityViews : engine === "unreal" ? unrealViews : null;
   if (!views) return null;
@@ -265,6 +306,7 @@ export const coursePhotos = {
   "boss-battle-design": r("ai-controller"),
   "inventory-crafting": r("widget-designer"),
   "tilemaps-world-building": r("tile-map-editor"),
+  "roblox-studio-starter": photo("roblox", "play"),
 };
 
 export const chapterPhotos = {

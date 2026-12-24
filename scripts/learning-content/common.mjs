@@ -13,18 +13,22 @@
 //   na: "Not built in. Closest alternative: ...",  // marks the feature unavailable
 //   notes: "Extra note",
 // }
+// `engines` on a lesson lists the only engines it covers (Roblox lessons).
 export const engines = ["visual", "unity", "unreal", "godot"];
+export const enginesOf = (spec) => spec.engines ?? engines;
 export const engineShort = {
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
   godot: "Godot",
+  roblox: "Roblox Studio",
 };
 export const engineTitle = {
   visual: "our Visual Editor",
   unity: "Unity",
   unreal: "Unreal",
   godot: "Godot",
+  roblox: "Roblox Studio",
 };
 
 const snippet = (value) =>
@@ -185,5 +189,17 @@ export const play = {
     panel: "Run bar and Output panel",
     v: true,
     docs: "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html",
+  },
+  roblox: {
+    name: "Play",
+    at: [
+      ["Top bar", "Play (F5)"],
+      ["Window", "Output"],
+    ],
+    panel: "Top bar and game view",
+    v: true,
+    docs: "https://create.roblox.com/docs/studio/testing-modes",
+    // Wrong answers for "where do you start a test run?"
+    others: ["File ▸ Save to File", "Explorer ▸ ServerScriptService"],
   },
 };

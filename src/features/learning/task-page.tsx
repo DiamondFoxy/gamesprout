@@ -18,6 +18,7 @@ import {
 import hljs from "highlight.js/lib/core";
 import csharp from "highlight.js/lib/languages/csharp";
 import cpp from "highlight.js/lib/languages/cpp";
+import lua from "highlight.js/lib/languages/lua";
 import python from "highlight.js/lib/languages/python";
 import { Button, Progress, Slot } from "../../components/ui";
 import { EditorPhoto } from "../admin/editor-fields";
@@ -26,6 +27,7 @@ import { fallbackToWeb, localPicture } from "../../lib/picture";
 import {
   engineIds,
   engineNames,
+  enginesOf,
   passed as passes,
   requiredCorrect,
   shuffled,
@@ -41,12 +43,13 @@ import {
   recordAttempt,
   setPreferredEngine,
   toggleStep,
+  useItemEngine,
   useItemResult,
-  usePreferredEngine,
 } from "./structured-content";
 import "./task-page.css";
 hljs.registerLanguage("csharp", csharp);
 hljs.registerLanguage("cpp", cpp);
+hljs.registerLanguage("lua", lua);
 hljs.registerLanguage("python", python);
 
 const languageNames: Record<Snippet["lang"], string> = {
@@ -54,6 +57,7 @@ const languageNames: Record<Snippet["lang"], string> = {
   cpp: "C++",
   blueprint: "Blueprint nodes",
   gdscript: "GDScript",
+  luau: "Luau",
   nodes: "Visual Editor nodes",
   text: "Text",
 };
@@ -61,6 +65,7 @@ const highlightAs: Partial<Record<Snippet["lang"], string>> = {
   csharp: "csharp",
   cpp: "cpp",
   gdscript: "python",
+  luau: "lua",
 };
 
 export function CodeSnippet({ snippet }: { snippet: Snippet }) {
@@ -379,7 +384,8 @@ export function TaskPage({
   engineMenu?: boolean;
 }) {
   const glossary = item.kind === "glossary";
-  const engine = usePreferredEngine();
+  const engine = useItemEngine(item);
+  const engines = enginesOf(item);
   useEffect(() => {
     rememberBridgeItem(item.id);
   }, [item.id]);
@@ -574,7 +580,7 @@ export function TaskPage({
               <div>
                 <dt>Engines</dt>
                 <dd>
-                  {engineIds
+                  {engines
                     .filter((id) => item.where[id]?.available)
                     .map((id) => engineNames[id])
                     .join(", ")}
@@ -604,8 +610,12 @@ export function TaskPage({
               Showing <strong>{engineNames[engine]}</strong>. Change the engine
               in the menu on the left.
             </p>
-          ) : (
+          ) : engines.length > 1 ? (
             <EngineTabs engine={engine} item={item} />
+          ) : (
+            <p className="muted small">
+              This lesson is only for <strong>{engineNames[engine]}</strong>.
+            </p>
           )}
           {where && (
             <div className="stack">

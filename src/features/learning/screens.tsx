@@ -136,20 +136,23 @@ export const PathCard = memo(function PathCard({
             <Link to={"/lesson/" + path.lessons[0].id}>{tr("Continue")}</Link>
           )}
           <Link to={"/paths/" + path.id}>{tr("View lessons")}</Link>
-          <Link
-            to={
-              "/code-lab?track=" +
-              (path.category === "Unity"
-                ? "unity"
-                : path.category === "Godot"
-                  ? "godot"
-                  : path.category === "Unreal"
-                    ? "unreal"
-                    : "web")
-            }
-          >
-            {tr("Code exercises")}
-          </Link>
+          {/* Code Lab has no Roblox exercises. */}
+          {path.category !== "Roblox" && (
+            <Link
+              to={
+                "/code-lab?track=" +
+                (path.category === "Unity"
+                  ? "unity"
+                  : path.category === "Godot"
+                    ? "godot"
+                    : path.category === "Unreal"
+                      ? "unreal"
+                      : "web")
+              }
+            >
+              {tr("Code exercises")}
+            </Link>
+          )}
         </div>
       )}
     </Card>

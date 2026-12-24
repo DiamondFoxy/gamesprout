@@ -1,0 +1,159 @@
+{
+  "id": "roblox-studio-starter-3-s1",
+  "kind": "tutorial",
+  "title": "Your first script: Make a platform change colour",
+  "parent": "roblox-studio-starter-3",
+  "order": 1,
+  "what": {
+    "goal": "Write a script that prints a message and changes the colour of Platform1 every second.",
+    "why": "Scripts make a place do things. Printing a message is also the quickest way to find out if a script runs at all.",
+    "result": "A message in the Output window and a platform that blinks.",
+    "image": "/learning/photo/roblox/play.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Build with parts"]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "New script",
+      "breadcrumb": [
+        ["Explorer", "ServerScriptService", "⊕", "Script"],
+        ["Window", "Output"]
+      ],
+      "panel": "Insert menu in the Explorer",
+      "image": "/learning/photo/roblox/insert.jpg",
+      "notes": "Roblox scripts are written in a language called Luau. Scripts in ServerScriptService run for the whole game.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/studio/script-editor",
+      "highlight": [
+        {
+          "label": "Press ⊕, then Script",
+          "box": [66.9, 29, 22.8, 13]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Open the Output window.",
+          "where": "Window ▸ Output",
+          "image": "/learning/photo/roblox/overview.jpg",
+          "see": "An Output window at the bottom of Studio.",
+          "highlight": [
+            {
+              "label": "Window menu",
+              "box": [12.6, 0.4, 3, 2.4]
+            }
+          ]
+        },
+        {
+          "action": "Point at ServerScriptService, press the ⊕ that appears and choose Script.",
+          "where": "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
+          "image": "/learning/photo/roblox/insert.jpg",
+          "see": "The script editor opens with one line of example code.",
+          "highlight": [
+            {
+              "label": "Press ⊕, then Script",
+              "box": [66.9, 29, 22.8, 13]
+            }
+          ]
+        },
+        {
+          "action": "Delete the example line and type this code.",
+          "where": "Script editor",
+          "image": "/learning/photo/roblox/script.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Workspace = game:GetService(\"Workspace\")\nlocal platform = Workspace:WaitForChild(\"Platform1\")\n\nprint(\"Hello from my first script\")\n\nwhile true do\n    platform.Color = Color3.fromRGB(80, 200, 120)\n    task.wait(1)\n    platform.Color = Color3.fromRGB(240, 120, 80)\n    task.wait(1)\nend"
+          },
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [0.2, 14.3, 85.4, 82.4]
+            }
+          ]
+        },
+        {
+          "action": "Press Play.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/overview.jpg",
+          "see": "Platform1 changes between green and orange.",
+          "highlight": [
+            {
+              "label": "Play and Stop",
+              "box": [4.8, 3, 5.2, 3.4]
+            }
+          ]
+        },
+        {
+          "action": "Find your message in the Output window, then press Stop.",
+          "where": "Output window",
+          "image": "/learning/photo/roblox/output.jpg",
+          "see": "The line “Hello from my first script”.",
+          "highlight": [
+            {
+              "label": "Your message",
+              "box": [0.2, 52, 70, 12.5]
+            }
+          ]
+        }
+      ],
+      "check": "Output shows “Hello from my first script” and Platform1 changes colour every second.",
+      "mistakes": [
+        {
+          "problem": "Output says “Infinite yield possible” and names Platform1.",
+          "fix": "The script can’t find the platform. Give the part the exact name Platform1, with a capital P and no space."
+        },
+        {
+          "problem": "Studio stops responding when the test starts.",
+          "fix": "A loop without task.wait never pauses. Check that both task.wait(1) lines are inside the loop."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "spot",
+      "prompt": "This loop makes the game freeze. What is missing?",
+      "options": ["task.wait(1)", "print(\"start\")", "A second script"],
+      "correct": 0,
+      "explanation": "A loop that never waits gives the game no time to do anything else. task.wait pauses it for a moment.",
+      "review": 3,
+      "code": "while true do\n    platform.Color = Color3.fromRGB(80, 200, 120)\nend"
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find New script?",
+      "options": [
+        "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
+        "Window ▸ Explorer",
+        "Home ▸ Part"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script. It is in the Insert menu in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Open the Output window.",
+        "Point at ServerScriptService, press the ⊕ that appears and choose Script.",
+        "Delete the example line and type this code.",
+        "Press Play."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Open the Output window. 2. Point at ServerScriptService, press the ⊕ that appears and choose Script. 3. Delete the example line and type this code. 4. Press Play.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

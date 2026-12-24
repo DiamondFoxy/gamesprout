@@ -4,6 +4,23 @@ const read = (name) =>
   readFileSync(new URL("../content/" + name, import.meta.url), "utf8")
     .trim()
     .split(/\r?\n/);
+// Covers, step pictures and glossary pictures were added after seeding. Keep them by id.
+const saved = JSON.parse(
+  readFileSync(
+    new URL("../src/features/learning/device-data.json", import.meta.url),
+    "utf8",
+  ),
+);
+const pictures = new Map([
+  ...saved.paths.map((path) => ["path:" + path.id, path.cover]),
+  ...saved.lessons.flatMap((lesson) =>
+    lesson.steps.map((step, index) => [
+      "step:" + lesson.id + ":" + index,
+      step.image,
+    ]),
+  ),
+  ...saved.glossary.map((term) => ["term:" + term.id, term.image]),
+]);
 const slug = (title) =>
   title
     .toLowerCase()
@@ -14,8 +31,9 @@ const paths = read("paths.txt").map((line, position) => {
   const id = slug(title);
   const count = exercises.split(";").length;
   // "gems" courses are unlocked only with reward gems, on every plan.
+  // "free" keeps a longer course open to everyone.
   const reward = unlock === "gems";
-  const pro = !reward && count >= 4;
+  const pro = !reward && unlock !== "free" && count >= 4;
   const lessons = exercises.split(";").map((exercise, index) => {
     const [title, text] = exercise.split(":");
     const code =
@@ -33,7 +51,7 @@ const paths = read("paths.txt").map((line, position) => {
         {
           title: "Try it",
           text,
-          image: "",
+          image: pictures.get("step:" + id + "-" + (index + 1) + ":0") ?? "",
           code,
           language: code ? "csharp" : "plaintext",
         },
@@ -43,7 +61,7 @@ const paths = read("paths.txt").map((line, position) => {
             "Run the exercise for " +
             title.toLowerCase() +
             " twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          image: "",
+          image: pictures.get("step:" + id + "-" + (index + 1) + ":1") ?? "",
           code: "",
           language: "plaintext",
         },
@@ -68,7 +86,7 @@ const paths = read("paths.txt").map((line, position) => {
     pro,
     position,
     difficulty: pro || reward ? "Intermediate" : "Beginner",
-    cover: "",
+    cover: pictures.get("path:" + id) ?? "",
     ...(reward ? { reward: true } : {}),
     lessons,
   };
@@ -83,7 +101,7 @@ const glossary = read("glossary.txt")
         term,
         definition: definition + ".",
         category,
-        image: "",
+        image: pictures.get("term:" + slug(term)) ?? "",
       };
     });
   })
@@ -103,8 +121,18 @@ const lessons = paths.flatMap((path) => path.lessons);
 const exercises = makeExercises();
 const questions = makeQuestions(paths, exercises);
 const quote = (value) => "'" + String(value).replaceAll("'", "''") + "'";
+// Built-in pictures ship with the app, so the database rows leave them empty.
+const noPictures = (row) => ({
+  ...row,
+  ...("cover" in row ? { cover: "" } : {}),
+  ...("image" in row ? { image: "" } : {}),
+  ...("steps" in row
+    ? { steps: row.steps.map((step) => ({ ...step, image: "" })) }
+    : {}),
+});
 const sql = (table, rows) =>
   rows
+    .map(noPictures)
     .map((row) => {
       const cols = Object.keys(row);
       const values = Object.entries(row).map(([key, v]) =>

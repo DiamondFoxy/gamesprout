@@ -98,6 +98,9 @@ export function FirstGuide({
     setOpen(false);
   };
   if (!open) return null;
+  // Roblox Studio is the last engine in the list and has its own course.
+  const tutorials =
+    engine === 4 ? "/paths/roblox-studio-starter" : "/create/tutorials";
   const options =
     step === 1
       ? ["English", "العربية"]
@@ -187,7 +190,7 @@ export function FirstGuide({
             <Button
               onClick={() => {
                 close();
-                navigate(goal === 1 ? "/create/tutorials" : "/create");
+                navigate(goal === 1 ? tutorials : "/create");
               }}
             >
               {goal === 1 ? labels.tutorial : labels.project}

@@ -6,7 +6,13 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), "utf8"));
-const engines = { visual: "", unity: "6 LTS", unreal: "5.4+", godot: "4.3+" };
+const engines = {
+  visual: "",
+  unity: "6 LTS",
+  unreal: "5.4+",
+  godot: "4.3+",
+  roblox: "",
+};
 const route = (item) => {
   if (item.kind === "glossary") return "/glossary/" + item.id;
   const [, parent, step] = /^(.*)-s?(\d+)$/.exec(item.id);

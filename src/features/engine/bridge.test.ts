@@ -54,7 +54,7 @@ const item = {
   },
   questions: [],
   links: [],
-} as StructuredItem;
+} as unknown as StructuredItem;
 
 describe("engine bridge snapshot", () => {
   it("flattens one engine's where and how with ticked steps", () => {
@@ -99,7 +99,7 @@ describe("engine bridge snapshot", () => {
     const allowed = bridgeSnapshot({ ...base, allowed: true });
     expect(Object.keys(allowed.tasks)).toEqual(["unity", "unreal"]);
     expect(allowed.progress.tasksPassed).toBe(1);
-    expect(allowed.progress.tasksTotal).toBe(182);
+    expect(allowed.progress.tasksTotal).toBe(194);
     expect(allowed.progress.termsTotal).toBe(49);
     const locked = bridgeSnapshot({ ...base, allowed: false });
     expect(locked.tasks).toEqual({});

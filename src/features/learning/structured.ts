@@ -5,18 +5,21 @@
  * admin edits or by the public content feed.
  */
 export const engineIds = ["visual", "unity", "unreal", "godot"] as const;
-export type EngineId = (typeof engineIds)[number];
+/** Roblox Studio has its own lessons; the shared lessons don't cover it. */
+export type EngineId = (typeof engineIds)[number] | "roblox";
 export const engineNames: Record<EngineId, string> = {
   visual: "Our Visual Editor",
   unity: "Unity 6 LTS",
   unreal: "Unreal 5.4+",
   godot: "Godot 4.3+",
+  roblox: "Roblox Studio",
 };
 export const engineShort: Record<EngineId, string> = {
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
   godot: "Godot",
+  roblox: "Roblox Studio",
 };
 export type ItemKind = "tutorial" | "chapter" | "glossary";
 export const kindFolders: Record<ItemKind, string> = {
@@ -26,8 +29,8 @@ export const kindFolders: Record<ItemKind, string> = {
 };
 
 export interface Snippet {
-  /** csharp (Unity), blueprint / cpp (Unreal), gdscript (Godot), nodes (our editor) */
-  lang: "csharp" | "cpp" | "blueprint" | "gdscript" | "nodes" | "text";
+  /** csharp (Unity), blueprint / cpp (Unreal), gdscript (Godot), luau (Roblox), nodes (our editor) */
+  lang: "csharp" | "cpp" | "blueprint" | "gdscript" | "luau" | "nodes" | "text";
   text: string;
 }
 export interface What {
@@ -117,6 +120,8 @@ export interface StructuredItem {
   parent: string;
   order: number;
   what: What;
+  /** Set when a lesson covers only these engines. Left out: all of engineIds. */
+  engines?: EngineId[];
   where: Record<EngineId, WhereEntry>;
   how: Record<EngineId, HowEntry>;
   questions: Question[];
@@ -124,6 +129,10 @@ export interface StructuredItem {
   /** Glossary: ids of tutorials and chapters that use the term. */
   links: string[];
 }
+
+/** The engines an item has instructions for. */
+export const enginesOf = (item: StructuredItem): readonly EngineId[] =>
+  item.engines?.length ? item.engines : engineIds;
 
 export const requiredQuestions = (kind: ItemKind) =>
   kind === "glossary" ? 2 : 3;
@@ -143,7 +152,7 @@ export function itemProblems(item: StructuredItem): string[] {
   if (!text(item.what?.why)) problems.push("① missing why it matters");
   if (item.kind !== "glossary" && !text(item.what?.result))
     problems.push("① missing result");
-  for (const engine of engineIds) {
+  for (const engine of enginesOf(item)) {
     const where = item.where?.[engine];
     const how = item.how?.[engine];
     if (!where) {
@@ -262,7 +271,7 @@ export function keepPictures(
   const item = structuredClone(replaced);
   if (!item.what?.image && base.what?.image)
     item.what = { ...item.what, image: base.what.image };
-  for (const engine of engineIds) {
+  for (const engine of enginesOf(base)) {
     const where = item.where?.[engine];
     const builtIn = base.where?.[engine];
     if (where && builtIn && !where.image && builtIn.image) {

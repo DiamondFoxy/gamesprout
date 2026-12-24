@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { courses } from "../src/features/chapters/catalog.ts";
 import {
-  engineIds,
+  enginesOf,
   engineNames,
   itemProblems,
 } from "../src/features/learning/structured.ts";
@@ -46,7 +46,7 @@ for (const [label, items, expected] of groups) {
       console.error(`✗ ${item.kind} ${item.id}: ${problems.join("; ")}`);
     } else complete++;
     questions += item.questions?.length ?? 0;
-    for (const engine of engineIds)
+    for (const engine of enginesOf(item))
       if (item.where?.[engine] && !item.where[engine].verified)
         unverified.push({ item, engine });
   }

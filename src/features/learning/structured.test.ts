@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   applyOverride,
-  engineIds,
+  enginesOf,
   itemProblems,
   passed,
   requiredCorrect,
@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and at least 40 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(166);
+    expect(count("tutorial")).toBe(178);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBeGreaterThanOrEqual(40);
   });
@@ -34,7 +34,7 @@ describe("structured learning content", () => {
     const files: string[] = [];
     for (const item of items) {
       if (item.what.image) files.push(item.what.image);
-      for (const engine of engineIds) {
+      for (const engine of enginesOf(item)) {
         if (item.where[engine].image) files.push(item.where[engine].image);
         const how = item.how[engine];
         for (const step of how.steps) {
@@ -69,14 +69,28 @@ describe("structured learning content", () => {
   it("fills the ① and ② picture of every item and engine", () => {
     for (const item of items) {
       expect(item.what.image, item.id + " what").not.toBe("");
-      for (const engine of engineIds)
+      for (const engine of enginesOf(item))
         expect(item.where[engine].image, item.id + " " + engine).not.toBe("");
     }
   });
 
-  it("shows real Unity and Unreal screenshots with highlights inside the photo", () => {
+  it("keeps the Roblox course to Roblox Studio and the others without it", () => {
+    const own = items.filter((item) => item.engines);
+    expect(own).toHaveLength(12);
+    for (const item of own) {
+      expect(item.id).toMatch(/^roblox-studio-starter-\d-s[12]$/);
+      expect(Object.keys(item.where)).toEqual(["roblox"]);
+      expect(Object.keys(item.how)).toEqual(["roblox"]);
+      expect(new Set(item.questions.map((q) => q.options.join())).size).toBe(3);
+    }
+    for (const item of items.filter((entry) => !entry.engines))
+      expect(Object.keys(item.where), item.id).toHaveLength(4);
+  });
+
+  it("shows real Unity, Unreal and Roblox screenshots with highlights inside the photo", () => {
     for (const item of items)
-      for (const engine of ["unity", "unreal"] as const) {
+      for (const engine of enginesOf(item)) {
+        if (engine === "visual" || engine === "godot") continue;
         const where = item.where[engine];
         expect(where.image, item.id + " " + engine).not.toMatch(
           /^\/learning\/(where|art)\//,
@@ -110,7 +124,7 @@ describe("structured learning content", () => {
   it("gives every item all four sections and every engine tab", () => {
     for (const item of items) {
       expect(itemProblems(item), item.id).toEqual([]);
-      for (const engine of engineIds) {
+      for (const engine of enginesOf(item)) {
         expect(item.where[engine].breadcrumb.length, item.id).toBeGreaterThan(
           0,
         );

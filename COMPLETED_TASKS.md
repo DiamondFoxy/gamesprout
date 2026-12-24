@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 009 (25 December 2026)
+
+**Roblox Studio Starter** (Tutorials, Roblox; free for everyone)
+
+- Six lessons with 12 tasks: make a place, build platforms, write a first script, collect a coin, keep score, and add lava and play the whole game.
+- Same four parts as the other lessons: what to do, where to find it, how to do it, questions. Pictures are from Roblox Studio, without the account name or avatar.
+- Menus and scripts were checked in the official documentation. All five scripts were also run in Roblox Studio.
+- A lesson can now cover only some engines. Older lessons did not change. A Roblox lesson does not change the engine you chose for the other lessons.
+- Roblox is in the Tutorials filter, the first guide, the search and the AI Assistant's lesson search.
+- `scripts/seed.mjs` keeps the pictures that were added by hand.
+
 ## Checkpoint 008 (25 December 2026)
 
 **Cinematics Lab** (`/cinematics`, free for everyone)

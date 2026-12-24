@@ -17,6 +17,14 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
+**Roblox Studio Starter**
+
+- The scripts were tested in a place file with the same parts and numbers as the lessons. Studio's own Baseplate template was not opened, and the jumps to the second and third platform were not walked.
+- Checked on Windows only. The Mac shortcuts come from the documentation or the usual Mac keys.
+- Publishing a game was not tested, because it needs an account. It is mentioned as optional.
+- Lessons are in English only, like the other courses. Code Lab has no Roblox exercises.
+- Do not publish the online content with these lessons before an app version that supports them. Older versions expect all four engines in every lesson.
+
 **Cinematics Lab**
 
 - The scene is fixed: flat drawings of a hero, a monster and a tower. They do not move, and there is no sound or free camera placement.

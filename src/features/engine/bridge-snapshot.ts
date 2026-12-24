@@ -1,6 +1,10 @@
 import { appConfig } from "../../app.config";
 import contentIndex from "../../../content/learning/index.json";
-import type { StructuredItem } from "../learning/structured";
+import {
+  engineNames,
+  enginesOf,
+  type StructuredItem,
+} from "../learning/structured";
 
 /** Engines whose plugins read the bridge. */
 export const pluginEngines = ["unity", "unreal"] as const;
@@ -34,7 +38,11 @@ export function engineTask(
     name: where?.name ?? "",
     panel: where?.panel ?? "",
     trails: (where?.breadcrumb ?? []).map((trail) => trail.join(" ▸ ")),
-    note: where?.notes ?? "",
+    note: where
+      ? where.notes
+      : `This lesson is for ${enginesOf(item)
+          .map((id) => engineNames[id])
+          .join(", ")}.`,
     unverified: where ? !where.verified : false,
     steps: (how?.steps ?? []).map((step, index) => ({
       index,

@@ -10,6 +10,7 @@ import contentIndex from "../../../content/learning/index.json";
 import {
   applyOverride,
   engineIds,
+  enginesOf,
   type EngineId,
   type ItemKind,
   type StructuredItem,
@@ -132,6 +133,12 @@ export function usePreferredEngine() {
     readPreferredEngine,
     () => "visual" as EngineId,
   );
+}
+/** The engine shown for an item: the preferred one, or the item's own. */
+export function useItemEngine(item: StructuredItem): EngineId {
+  const preferred = usePreferredEngine();
+  const engines = enginesOf(item);
+  return engines.includes(preferred) ? preferred : engines[0];
 }
 export function setPreferredEngine(engine: EngineId) {
   currentEngine = engine;

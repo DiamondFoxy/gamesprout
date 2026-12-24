@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button, Card, Status } from "../../components/ui";
 import { authNotice } from "../account/session";
 import {
-  engineIds,
+  enginesOf,
   engineNames,
   itemProblems,
   type EngineId,
@@ -68,10 +68,14 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
   const [filter, setFilter] = useState("");
   const { item } = useStructuredItem(id);
   const [draft, setDraft] = useState<StructuredItem>();
-  const [engine, setEngine] = useState<EngineId>("visual");
+  const [chosenEngine, setEngine] = useState<EngineId>("visual");
   const [section, setSection] = useState(0);
   useEffect(() => setDraft(item && structuredClone(item)), [item]);
   const problems = useMemo(() => (draft ? itemProblems(draft) : []), [draft]);
+  const engines = draft ? enginesOf(draft) : [];
+  const engine = engines.includes(chosenEngine)
+    ? chosenEngine
+    : (engines[0] ?? "visual");
   if (!editor) return null;
   const shown = entries.filter((entry) =>
     (entry.title + " " + entry.id).toLowerCase().includes(filter.toLowerCase()),
@@ -99,7 +103,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
     });
   const engineTabs = (
     <div className="task-engines" role="group" aria-label="Engine to edit">
-      {engineIds.map((value) => (
+      {engines.map((value) => (
         <button
           type="button"
           key={value}
@@ -440,6 +444,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                                         unity: "csharp",
                                         unreal: "blueprint",
                                         godot: "gdscript",
+                                        roblox: "luau",
                                       } as const
                                     )[engine],
                                   text: event.target.value,

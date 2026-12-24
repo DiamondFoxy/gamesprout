@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                        |
 | ------------------------------------- | --------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                          |
-| Unit tests (Vitest)                   | 194 passed                                                                                    |
+| Unit tests (Vitest)                   | 195 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 215 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
+| Browser tests, desktop and phone size | 231 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -30,6 +30,13 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 - All 100 links were opened on 24 December 2026. Most answered the link script. Six websites refuse scripts and were opened in other ways.
 - Search, type and licence filters, reload, empty result, licence text and links on desktop and phone size.
+
+**Roblox Studio Starter**
+
+- In Roblox Studio, a test game showed the message in Output, changed the platform colour every second, removed each coin and printed the message, counted a coin on the leaderboard, and sent the character back to the start after the lava with the score kept.
+- Every lesson opens and keeps its ticked steps after a reload, as a guest, a learner and an admin, on desktop and phone size, without sideways scrolling or empty pictures.
+- One lesson was passed and the pass was kept after a reload. The filter, both searches, the first guide and the Luau code box were tested. The engine chosen for other lessons stays the same.
+- The older lessons were compared with checkpoint 008 and did not change.
 
 **Cinematics Lab**
 
