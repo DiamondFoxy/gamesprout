@@ -1,4 +1,4 @@
-import { tr } from "../../i18n";
+import { rtl, tr } from "../../i18n";
 import { memo } from "react";
 import { useCourseLock } from "../rewards/earned";
 import { CourseUnlock } from "../rewards/course-unlock";
@@ -31,6 +31,7 @@ import {
   Progress,
   Slot,
   Status,
+  inEnglish,
 } from "../../components/ui";
 import { useCatalog } from "./catalog";
 import { canRead, categories, type Path, type Term, type Role } from "./model";
@@ -463,9 +464,15 @@ function TermTip({
       <button type="button" aria-describedby={tipId}>
         {label}
       </button>
-      <span className="term-tooltip" id={tipId} role="tooltip">
-        <strong>{term.term}</strong>
-        <span>{term.definition}</span>
+      <span
+        className="term-tooltip"
+        id={tipId}
+        role="tooltip"
+        lang={rtl() ? "ar" : "en"}
+        dir={rtl() ? "rtl" : "ltr"}
+      >
+        <strong {...inEnglish}>{term.term}</strong>
+        <span {...inEnglish}>{term.definition}</span>
         <Slot
           name="tooltip_image"
           size="320×180"
@@ -473,12 +480,15 @@ function TermTip({
         />
         {where && (
           <span>
-            <strong>Where to find it</strong> ({engineNames[engine]}) ·{" "}
-            {where.name} · {where.breadcrumb[0].join(" ▸ ")}
-            {!where.verified && " · ⚠ Check in your version"}
+            <strong>{tr("Where to find it")}</strong> ({tr(engineNames[engine])}
+            ) ·{" "}
+            <span {...inEnglish}>
+              {where.name} · {where.breadcrumb[0].join(" ▸ ")}
+            </span>
+            {!where.verified && " · ⚠ " + tr("Check in your version")}
           </span>
         )}
-        <Link to={"/glossary/" + term.id}>Learn more</Link>
+        <Link to={"/glossary/" + term.id}>{tr("Learn more")}</Link>
       </span>
     </span>
   );
@@ -498,9 +508,9 @@ function GlossaryTerm({ id }: { id: string }) {
   const next = position >= 0 ? terms[position + 1] : undefined;
   if (!item)
     return isPending ? (
-      <div className="skeleton" aria-label="Loading term" />
+      <div className="skeleton" aria-label={tr("Loading term")} />
     ) : (
-      <Status error>This glossary term could not be found.</Status>
+      <Status error>{tr("This glossary term could not be found.")}</Status>
     );
   return (
     <TaskPage
@@ -508,10 +518,14 @@ function GlossaryTerm({ id }: { id: string }) {
       heading={
         <section className="card task-section">
           <Link to="/glossary" className="muted small">
-            ← Game Dev Glossary
+            {tr("← Game Dev Glossary")}
           </Link>
-          <Heading title={term?.term ?? item.title} subtitle={term?.category}>
-            {learned && <span className="term-learned">Learned ✓</span>}
+          <Heading
+            title={term?.term ?? item.title}
+            subtitle={term && tr(term.category)}
+            content="title"
+          >
+            {learned && <span className="term-learned">{tr("Learned ✓")}</span>}
           </Heading>
           {term && (
             <InlineText
@@ -522,12 +536,12 @@ function GlossaryTerm({ id }: { id: string }) {
           )}
         </section>
       }
-      next={next && { to: "/glossary/" + next.id, label: "Next term" }}
+      next={next && { to: "/glossary/" + next.id, label: tr("Next term") }}
       reportTask={"Glossary: " + (term?.term ?? item.title)}
       onPass={() => {
         const already = learned;
         awardGlossary(id);
-        return already ? "Learned ✓" : "Learned ✓ +5 XP · +1 gem";
+        return already ? tr("Learned ✓") : tr("Learned ✓ +5 XP · +1 gem");
       }}
     />
   );
@@ -552,12 +566,19 @@ function GlossaryList() {
   return (
     <>
       <Heading
-        title="Game Dev Glossary"
-        subtitle="Search beginner-friendly definitions for the terms you meet in lessons."
+        title={tr("Game Dev Glossary")}
+        subtitle={tr(
+          "Search beginner-friendly definitions for the terms you meet in lessons.",
+        )}
       >
-        <span className="tag">{filtered.length} Terms</span>
         <span className="tag">
-          {learned.length} of {terms.length} learned
+          {tr("{count} Terms", { count: filtered.length })}
+        </span>
+        <span className="tag">
+          {tr("{count} of {total} learned", {
+            count: learned.length,
+            total: terms.length,
+          })}
         </span>
       </Heading>
       <div className="glossary-search">
@@ -566,7 +587,7 @@ function GlossaryList() {
           onChange={(term) =>
             setParams(term ? { term } : {}, { replace: true })
           }
-          label="Search glossary"
+          label={tr("Search glossary")}
         />
       </div>
       <div className="bar filters">
@@ -577,23 +598,23 @@ function GlossaryList() {
             key={group}
             onClick={() => setCategory(group)}
           >
-            {group}
+            {tr(group)}
           </Button>
         ))}
       </div>
       {isPending ? (
-        <div className="skeleton" aria-label="Loading glossary" />
+        <div className="skeleton" aria-label={tr("Loading glossary")} />
       ) : isError ? (
-        <Status error>Could not load glossary.</Status>
+        <Status error>{tr("Could not load glossary.")}</Status>
       ) : filtered.length ? (
         <div className="split glossary-grid">
           {filtered.map((t) => (
             <Card key={t.id} className="stack">
               <div className="row">
-                <h3>{t.term}</h3>
-                <span className="tag">{t.category}</span>
+                <h3 {...inEnglish}>{t.term}</h3>
+                <span className="tag">{tr(t.category)}</span>
               </div>
-              <p className="small">
+              <p className="small" {...inEnglish}>
                 <InlineText
                   target={{
                     scope: "glossary",
@@ -611,23 +632,25 @@ function GlossaryList() {
               />
               <div className="row">
                 {claims.includes("glossary:" + t.id) ? (
-                  <span className="term-learned">Learned ✓</span>
+                  <span className="term-learned">{tr("Learned ✓")}</span>
                 ) : (
-                  <span className="muted small">2 questions · +5 XP</span>
+                  <span className="muted small">
+                    {tr("2 questions · +5 XP")}
+                  </span>
                 )}
                 <Link
                   className="button"
                   to={"/glossary/" + t.id}
-                  aria-label={"Open " + t.term}
+                  aria-label={tr("Open {name}", { name: t.term })}
                 >
-                  Open term <ChevronRight size={15} aria-hidden />
+                  {tr("Open term")} <ChevronRight size={15} aria-hidden />
                 </Link>
               </div>
             </Card>
           ))}
         </div>
       ) : (
-        <Status>No glossary terms match.</Status>
+        <Status>{tr("No glossary terms match.")}</Status>
       )}
     </>
   );

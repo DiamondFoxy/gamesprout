@@ -2,7 +2,7 @@
 
 In the suggested order. NEXT_STEPS.md names the exact next task.
 
-1. **Arabic, third part:** have a fluent speaker review `src/i18n/ar.json`, then translate Rewards, Chapters, Glossary, Create, Code Lab and Engine Connect, and the buttons on lesson pages. Lessons come after that. Add Arabic words to the assistant's question filter and lesson search.
+1. **Arabic, fourth part:** have a fluent speaker review `src/i18n/ar.json`, then translate Code Lab, the mistakes review page, My Code, Engine Connect and Create. Lessons come after that. Add Arabic words to the assistant's question filter and lesson search.
 2. **App name:** read it from `src/app.config.ts` in the remaining files.
 3. **Free resources, upkeep:** check the licences again every six months. `pnpm content:check` lists the ones that are due.
 4. **Pricing, second part:** regional prices, real payments (web and app stores), and optional online AI with your own key. The owner must choose a payment provider first.

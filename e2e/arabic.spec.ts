@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { signInAs } from "./sign-in";
 
@@ -50,6 +51,12 @@ const problems = (page: Page) =>
       const box = item.getBoundingClientRect();
       const name = item.tagName + " " + item.textContent?.trim().slice(0, 40);
       if (!box.width) continue;
+      // Rows of tabs on a phone are swiped sideways inside their own box.
+      let row = item.parentElement;
+      while (row && !/auto|scroll/.test(getComputedStyle(row).overflowX))
+        row = row.parentElement;
+      if (row && row !== document.documentElement && row !== document.body)
+        continue;
       if (box.left < -1 || box.right > width + 1)
         found.push("outside: " + name);
       const style = getComputedStyle(item);
@@ -78,7 +85,7 @@ const english = (page: Page) =>
         /[A-Za-z]{3,} [A-Za-z]{2,}/.test(text) &&
         !/\p{Script=Arabic}/u.test(text) &&
         parent.checkVisibility() &&
-        !parent.closest('[dir="auto"], [lang="en"], .slot, script, option')
+        !parent.closest('[dir="auto"], [lang="en"], .slot, pre, script, option')
       )
         left.push(text.slice(0, 60));
     }
@@ -113,6 +120,14 @@ const screens = [
   ["bug report", "/help/bug?task=Test", "المساعدة والدعم"],
   ["keyboard shortcuts", "/help/shortcuts", "المساعدة والدعم"],
   ["help about", "/help/about", "المساعدة والدعم"],
+  ["rewards", "/rewards", "المكافآت ومتجر الجواهر"],
+  ["unlocks", "/unlocks", "الميزات المفتوحة"],
+  ["glossary", "/glossary", "مصطلحات تطوير الألعاب"],
+  ["glossary without results", "/glossary?term=zzzz", "مصطلحات تطوير الألعاب"],
+  ["chapters", "/chapters", "الفصول"],
+  ["chapter", "/chapters/2d", "الفصل"],
+  ["paid lesson", "/lesson/2d-game-art-animation-1", "درس متقدم"],
+  ["missing lesson", "/lesson/not-a-lesson", "الدرس غير موجود"],
 ] as const;
 for (const [name, route, heading] of screens)
   test(`Arabic ${name} is translated and fits`, async ({ page }, info) => {
@@ -241,6 +256,103 @@ test("an Arabic support ticket can be saved and opened again", async ({
   await expect(page.getByRole("heading", { name: /^الطلب / })).toBeVisible();
 });
 
+/** Answers every question with the answers in the content file. */
+async function answer(page: Page, file: string) {
+  const { questions } = JSON.parse(readFileSync(file, "utf8")) as {
+    questions: { type: string; correct?: number; options: string[] }[];
+  };
+  for (const [index, question] of questions.entries()) {
+    const card = page.locator(".task-question").nth(index);
+    if (question.type !== "order") {
+      await card.locator("input").nth(question.correct!).check();
+      continue;
+    }
+    for (const [place, option] of question.options.entries())
+      for (let turn = 0; turn < question.options.length; turn++) {
+        const texts = await card
+          .locator("li > span:first-child")
+          .allInnerTexts();
+        if (texts.indexOf(option) <= place) break;
+        await card
+          .getByRole("button", { name: /^انقل إلى أعلى/ })
+          .nth(texts.indexOf(option))
+          .click();
+      }
+  }
+}
+
+for (const [name, route, file, passed] of [
+  ["glossary term", "/glossary/actor", "glossary/actor", "تعلّمته ✓"],
+  ["chapter section", "/chapters/2d/1", "chapters/2d-1", "اكتمل القسم!"],
+  [
+    "lesson",
+    "/lesson/unity-2d-starter-path-1",
+    "tutorials/unity-2d-starter-path-1-s1",
+    "اكتملت الخطوة.",
+  ],
+] as const)
+  test(`an Arabic ${name} can be finished`, async ({ page }, info) => {
+    await open(page, route);
+    await expect(page.locator(".task-question").first()).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await page.screenshot({
+      path: info.outputPath("task.png"),
+      fullPage: true,
+    });
+    expect(await problems(page)).toEqual([]);
+    expect(await english(page)).toEqual([]);
+    // Menu paths are English, so they read from left to right.
+    await expect(page.locator(".task-crumbs").first()).toHaveCSS(
+      "direction",
+      "ltr",
+    );
+    await page.getByRole("button", { name: "أنجزتها", exact: true }).click();
+    await answer(page, "content/learning/" + file + ".json");
+    await page.getByRole("button", { name: "تحقق من الإجابات" }).click();
+    await expect(page.locator(".task-section .status")).toContainText(passed);
+    await page.screenshot({
+      path: info.outputPath("passed.png"),
+      fullPage: true,
+    });
+    expect(await problems(page)).toEqual([]);
+    expect(await english(page)).toEqual([]);
+  });
+
+test("the Arabic daily reward can be claimed and spent", async ({
+  page,
+}, info) => {
+  await open(page, "/rewards");
+  await page.getByRole("button", { name: "استلم المكافأة اليومية" }).click();
+  await expect(page.getByText("تم استلام المكافأة اليومية.")).toBeVisible();
+  await expect(page.locator(".app-header, main").first()).toContainText("25");
+  await page
+    .getByRole("button", { name: "استخدم", exact: true })
+    .first()
+    .click();
+  await expect(page.locator("main .status")).toContainText("تم استخدام");
+  await translated(page, info.outputPath("claimed.png"));
+});
+
+test("a word in a lesson explains itself in Arabic", async ({ page }, info) => {
+  await open(page, "/lesson/unity-2d-starter-path-1");
+  await page.locator(".lesson-text .term button").first().focus();
+  const tip = page.locator(".term-tooltip:visible");
+  await expect(tip.getByText("أين تجده")).toBeVisible();
+  await expect(tip).toHaveCSS("direction", "rtl");
+  const box = (await tip.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await translated(page, info.outputPath("tip.png"));
+});
+
+test("Arabic glossary categories filter the list", async ({ page }) => {
+  await open(page, "/glossary");
+  await page.getByRole("button", { name: "الصوت", exact: true }).click();
+  const tags = page.locator(".glossary-grid .tag");
+  await expect(tags.first()).toHaveText("الصوت");
+  expect(new Set(await tags.allInnerTexts())).toEqual(new Set(["الصوت"]));
+});
+
 test("Arabic studio home is translated and fits", async ({ page }, info) => {
   await open(page, "/", true);
   await expect(page.locator("main h1").first()).toHaveText("الرئيسية");
@@ -272,7 +384,7 @@ test("the language setting changes the page and stays after a reload", async ({
 });
 
 test("untranslated pages say so and stay left to right", async ({ page }) => {
-  await open(page, "/glossary");
+  await open(page, "/code-lab");
   await expect(page.getByText("هذه الصفحة بالإنجليزية")).toBeVisible();
   await expect(page.locator(".page-language")).toHaveAttribute("dir", "ltr");
 });

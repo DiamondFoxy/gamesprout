@@ -1,8 +1,16 @@
+import { tr } from "../../i18n";
 import { InlineText } from "../admin/inline";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { Button, Card, Heading, Progress, Status } from "../../components/ui";
+import {
+  Button,
+  Card,
+  Heading,
+  Progress,
+  Status,
+  inEnglish,
+} from "../../components/ui";
 import { useCatalog } from "../learning/catalog";
 import {
   scores,
@@ -42,7 +50,9 @@ export function QuestionCard({
       onAnswer?.(result.correct);
     } catch (error) {
       setError(
-        error instanceof Error ? error.message : "Could not check your answer.",
+        error instanceof Error
+          ? error.message
+          : tr("Could not check your answer."),
       );
     } finally {
       setBusy(false);
@@ -57,7 +67,7 @@ export function QuestionCard({
     <Card className="knowledge-card">
       <div className="stack">
         <fieldset disabled={busy || done}>
-          <legend>
+          <legend {...inEnglish}>
             <InlineText
               target={{
                 scope: "knowledge_questions",
@@ -71,14 +81,14 @@ export function QuestionCard({
             <ol className="stack">
               {order.map((part, index) => (
                 <li className="row" key={part}>
-                  <span>
+                  <span {...inEnglish}>
                     {index + 1}. {part}
                   </span>
                   <span className="bar">
                     <Button
                       type="button"
                       disabled={index === 0}
-                      aria-label={"Move " + part + " up"}
+                      aria-label={tr("Move {item} up", { item: part })}
                       onClick={() => move(index, index - 1)}
                     >
                       <ArrowUp size={15} />
@@ -86,7 +96,7 @@ export function QuestionCard({
                     <Button
                       type="button"
                       disabled={index === order.length - 1}
-                      aria-label={"Move " + part + " down"}
+                      aria-label={tr("Move {item} down", { item: part })}
                       onClick={() => move(index, index + 1)}
                     >
                       <ArrowDown size={15} />
@@ -97,7 +107,7 @@ export function QuestionCard({
             </ol>
           ) : question.question_type === "code" ? (
             <label className="field">
-              Missing code
+              {tr("Missing code")}
               <input
                 autoComplete="off"
                 spellCheck={false}
@@ -114,7 +124,7 @@ export function QuestionCard({
                   checked={value === option}
                   onChange={() => setValue(option)}
                 />
-                {option}
+                <span {...inEnglish}>{option}</span>
               </label>
             ))
           )}
@@ -125,27 +135,31 @@ export function QuestionCard({
           disabled={busy || done || (!ordering && !value)}
         >
           {done
-            ? "Passed"
+            ? tr("Passed")
             : busy
-              ? "Checking answer…"
+              ? tr("Checking answer…")
               : feedback
-                ? "Retry answer"
-                : "Check answer"}
+                ? tr("Retry answer")
+                : tr("Check answer")}
         </Button>
       </div>
       {feedback && (
         <Status error={!feedback.correct && !feedback.queued}>
           {feedback.queued
-            ? "Answer queued for sync."
+            ? tr("Answer queued for sync.")
             : feedback.correct
-              ? "Correct."
-              : "Incorrect."}{" "}
-          {feedback.explanation}
+              ? tr("Correct.")
+              : tr("Incorrect.")}{" "}
+          <span {...inEnglish}>{feedback.explanation}</span>
           {(feedback.gems > 0 || feedback.xp > 0) && (
             <>
               {" "}
-              +{feedback.xp} XP
-              {feedback.gems ? +", +" + feedback.gems + " gems" : ""}.
+              {feedback.gems
+                ? tr("+{xp} XP, +{gems} gems.", {
+                    xp: feedback.xp,
+                    gems: feedback.gems,
+                  })
+                : tr("+{xp} XP.", { xp: feedback.xp })}
             </>
           )}
           <div>
@@ -159,7 +173,7 @@ export function QuestionCard({
                   ?.scrollIntoView({ block: "start" });
               }}
             >
-              Review this step
+              {tr("Review this step")}
             </a>
           </div>
         </Status>

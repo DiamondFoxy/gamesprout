@@ -56,9 +56,16 @@ export function tr(
 export const isTranslated = (path: string) =>
   path.startsWith("/paths/") ||
   path.startsWith("/help/") ||
+  path.startsWith("/lesson/") ||
+  path.startsWith("/chapters/") ||
+  path.startsWith("/glossary/") ||
   [
     "/paths",
     "/help",
+    "/rewards",
+    "/unlocks",
+    "/chapters",
+    "/glossary",
     "/",
     "/settings",
     "/assistant",

@@ -1,3 +1,4 @@
+import { msg, tr } from "../../i18n";
 import type { ShopItem } from "./model";
 
 /** What a reward item can be earned by, besides buying it with gems. */
@@ -25,15 +26,19 @@ export function earnLabel(earn: Earn) {
   const n = earn.at;
   switch (earn.by) {
     case "level":
-      return "Reach level " + n;
+      return tr("Reach level {n}", { n });
     case "streak":
-      return "Keep a " + n + "-day check-in streak";
+      return tr("Keep a {n}-day check-in streak", { n });
     case "tasks":
-      return "Pass " + n + " tutorial " + (n === 1 ? "task" : "tasks");
+      return n === 1
+        ? tr("Pass 1 tutorial task")
+        : tr("Pass {n} tutorial tasks", { n });
     case "courses":
-      return n === 1 ? "Finish a course" : "Finish " + n + " courses";
+      return n === 1 ? tr("Finish a course") : tr("Finish {n} courses", { n });
     case "terms":
-      return "Learn " + n + " glossary " + (n === 1 ? "term" : "terms");
+      return n === 1
+        ? tr("Learn 1 glossary term")
+        : tr("Learn {n} glossary terms", { n });
   }
 }
 
@@ -120,26 +125,26 @@ export function courseBadges(
 }
 
 export const kindLabels = {
-  course: "Gem Course",
-  theme: "Theme",
-  icon: "Profile Icon",
-  frame: "Avatar Frame",
-  banner: "Profile Banner",
-  asset: "Studio Pack",
-  lesson: "Bonus Lesson",
-  badge: "Badge",
-  freeze: "Streak Freeze",
-  trial: "Pro Trial",
+  course: msg("Gem Course"),
+  theme: msg("Theme"),
+  icon: msg("Profile Icon"),
+  frame: msg("Avatar Frame"),
+  banner: msg("Profile Banner"),
+  asset: msg("Studio Pack"),
+  lesson: msg("Bonus Lesson"),
+  badge: msg("Badge"),
+  freeze: msg("Streak Freeze"),
+  trial: msg("Pro Trial"),
 } as const;
 export const shopSections = [
-  ["course", "Gem courses"],
-  ["theme", "Themes"],
-  ["icon", "Profile icons"],
-  ["frame", "Avatar frames"],
-  ["banner", "Profile banners"],
-  ["asset", "Create studio packs"],
-  ["lesson", "Bonus lessons"],
-  ["badge", "Badges"],
-  ["freeze", "Streak protection"],
-  ["trial", "Trials"],
+  ["course", msg("Gem courses")],
+  ["theme", msg("Themes")],
+  ["icon", msg("Profile icons")],
+  ["frame", msg("Avatar frames")],
+  ["banner", msg("Profile banners")],
+  ["asset", msg("Create studio packs")],
+  ["lesson", msg("Bonus lessons")],
+  ["badge", msg("Badges")],
+  ["freeze", msg("Streak protection")],
+  ["trial", msg("Trials")],
 ] as const;

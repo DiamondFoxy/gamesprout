@@ -1,3 +1,4 @@
+import { rtl, tr } from "../../i18n";
 import { InlineText, useDraftValue } from "../admin/inline";
 import { CourseUnlock } from "../rewards/course-unlock";
 import { useCourseLock } from "../rewards/earned";
@@ -21,6 +22,7 @@ import {
   Locked,
   Progress,
   Status,
+  inEnglish,
 } from "../../components/ui";
 import { LessonText } from "../../components/lesson-text";
 import { useSession } from "../account/session";
@@ -88,14 +90,15 @@ export function LessonContent({
     lastOpened.current = id;
     if (initialStep !== undefined || position?.lesson !== id) resume(id, step);
   }, [id, initialStep, step, resume, allowed, lesson.data, position, ready]);
-  if (isError) return <Status error>Could not load lesson information.</Status>;
+  if (isError)
+    return <Status error>{tr("Could not load lesson information.")}</Status>;
   if (!data || (allowed && lesson.isPending))
-    return <div className="skeleton" aria-label="Loading lesson" />;
-  if (!path || !summary) return <Heading title="Lesson not found" />;
+    return <div className="skeleton" aria-label={tr("Loading lesson")} />;
+  if (!path || !summary) return <Heading title={tr("Lesson not found")} />;
   if (locked(path))
     return (
       <>
-        <Heading title={summary.title} subtitle={path.title} />
+        <Heading title={summary.title} subtitle={path.title} content />
         <CourseUnlock path={path} />
       </>
     );
@@ -103,12 +106,12 @@ export function LessonContent({
     return (
       <>
         <Heading
-          title="Advanced lesson"
-          subtitle="The Student, Plus and Pro plans open this lesson."
+          title={tr("Advanced lesson")}
+          subtitle={tr("The Student, Plus and Pro plans open this lesson.")}
         />
         {role === "guest" && (
           <SignInLink className="button">
-            Sign in to open this lesson
+            {tr("Sign in to open this lesson")}
           </SignInLink>
         )}
         <Link className="button primary" to="/pro">
@@ -119,7 +122,7 @@ export function LessonContent({
   if (!lesson.data)
     return (
       <Status error>
-        Lesson content is unavailable. Reconnect and try again.
+        {tr("Lesson content is unavailable. Reconnect and try again.")}
       </Status>
     );
   const content = lesson.data;
@@ -160,7 +163,7 @@ export function LessonContent({
         typeof content.quiz.answer === "number" &&
         choice !== content.quiz.answer
       ) {
-        setStatus("Try again. Compare the outcome with what you expected.");
+        setStatus(tr("Try again. Compare the outcome with what you expected."));
         return;
       }
       await record({
@@ -171,14 +174,14 @@ export function LessonContent({
       });
       setStatus(
         kind === "complete"
-          ? "Lesson completed."
+          ? tr("Lesson completed.")
           : kind === "step"
-            ? "Step completed."
-            : "Quiz passed.",
+            ? tr("Step completed.")
+            : tr("Quiz passed."),
       );
     } catch (error) {
       setStatus(
-        error instanceof Error ? error.message : "Could not save progress.",
+        error instanceof Error ? error.message : tr("Could not save progress."),
       );
     } finally {
       setBusy(false);
@@ -208,9 +211,13 @@ export function LessonContent({
   return (
     <>
       <Link to={"/paths/" + path.id} className="muted small">
-        ← {path.title}
+        {rtl() ? "→" : "←"} <span {...inEnglish}>{path.title}</span>
       </Link>
-      <Heading title={lessonTitle} subtitle={content.duration + " min"}>
+      <Heading
+        title={lessonTitle}
+        subtitle={tr("{minutes} min", { minutes: content.duration })}
+        content="title"
+      >
         <div className="bar">
           <Badge pro={path.pro || content.pro} />
           <InlineText
@@ -219,20 +226,20 @@ export function LessonContent({
             buttonOnly
           />
           <Link to="/review" className="button">
-            Review mistakes
+            {tr("Review mistakes")}
           </Link>
           {session && (
             <Button
               onClick={() => {
                 try {
                   saveOffline(session.id, content);
-                  setStatus("Lesson text saved for offline use.");
+                  setStatus(tr("Lesson text saved for offline use."));
                 } catch {
-                  setStatus("Could not save the lesson on this device.");
+                  setStatus(tr("Could not save the lesson on this device."));
                 }
               }}
             >
-              Save offline
+              {tr("Save offline")}
             </Button>
           )}
         </div>
@@ -244,9 +251,12 @@ export function LessonContent({
           heading={
             <section className="card task-section" id="lesson-step">
               <p className="muted small">
-                Step {step + 1} of {content.steps.length}
+                {tr("Step {step} of {count}", {
+                  step: step + 1,
+                  count: content.steps.length,
+                })}
               </p>
-              <h2>
+              <h2 {...inEnglish}>
                 <InlineText
                   value={current.title}
                   target={{
@@ -256,7 +266,7 @@ export function LessonContent({
                   }}
                 />
               </h2>
-              <p className="lesson-text">
+              <p className="lesson-text" {...inEnglish}>
                 <LessonText
                   text={stepText}
                   part={(text) => renderGlossary(text, data.glossary)}
@@ -276,7 +286,10 @@ export function LessonContent({
                   className="slot image lesson-step-photo"
                   src={localPicture(current.image)}
                   onError={fallbackToWeb(current.image)}
-                  alt={"Step " + (step + 1) + ": " + current.title}
+                  alt={tr("Step {n}: {title}", {
+                    n: step + 1,
+                    title: current.title,
+                  })}
                   loading="lazy"
                   decoding="async"
                 />
@@ -294,7 +307,7 @@ export function LessonContent({
           }
           aside={
             <div className="task-aside">
-              <h2>Lesson steps</h2>
+              <h2>{tr("Lesson steps")}</h2>
               {content.steps.map((entry, i) => (
                 <button
                   type="button"
@@ -307,7 +320,7 @@ export function LessonContent({
                   onClick={() => selectStep(i)}
                 >
                   {isStepPassed(i) ? <Check size={14} /> : i + 1 + "."}{" "}
-                  {entry.title}
+                  <span {...inEnglish}>{entry.title}</span>
                 </button>
               ))}
             </div>
@@ -316,10 +329,10 @@ export function LessonContent({
             step + 1 < content.steps.length
               ? {
                   to: "/lesson/" + id + "?step=" + (step + 2),
-                  label: "Next task",
+                  label: tr("Next task"),
                 }
               : next
-                ? { to: "/lesson/" + next.id, label: "Next task" }
+                ? { to: "/lesson/" + next.id, label: tr("Next task") }
                 : undefined
           }
           reportTask={`${lessonTitle}, step ${step + 1}: ${item.title}`}
@@ -332,28 +345,26 @@ export function LessonContent({
               firstTry,
             );
             return earned
-              ? "+" +
-                  earned.xp +
-                  " XP · +" +
-                  earned.gems +
-                  " gems. Step completed."
-              : "Step completed.";
+              ? tr("+{xp} XP · +{gems} gems. Step completed.", earned)
+              : tr("Step completed.");
           }}
         />
       ) : (
-        <div className="skeleton" aria-label="Loading task" />
+        <div className="skeleton" aria-label={tr("Loading task")} />
       )}
       <div className="stack lesson-checks">
         {assessments.loading ? (
-          <p role="status">Loading knowledge checks…</p>
+          <p role="status">{tr("Loading knowledge checks…")}</p>
         ) : assessments.error ? (
           <Status error>
-            Could not load the knowledge checks. Reconnect and try again.
+            {tr(
+              "Could not load the knowledge checks. Reconnect and try again.",
+            )}
           </Status>
         ) : (
           stepChecks(step).length > 0 && (
             <Card className="lesson-question-group">
-              <h3>Step knowledge check</h3>
+              <h3>{tr("Step knowledge check")}</h3>
               {stepChecks(step).map((question) => (
                 <QuestionCard
                   key={question.id}
@@ -369,18 +380,22 @@ export function LessonContent({
         )}
         {structured ? (
           <Card>
-            <h2>Final quiz</h2>
+            <h2>{tr("Final quiz")}</h2>
             {!allSteps ? (
-              <p>Pass the questions in each step to unlock this quiz.</p>
+              <p>
+                {tr("Pass the questions in each step to unlock this quiz.")}
+              </p>
             ) : finals.length > 0 ? (
               <div className="lesson-question-group">
                 <p>
-                  {answered} of {finals.length} correct · Pass with 70% or
-                  higher.
+                  {tr("{count} of {total} correct · Pass with 70% or higher.", {
+                    count: answered,
+                    total: finals.length,
+                  })}
                 </p>
                 <Progress
                   value={(100 * answered) / finals.length}
-                  label="Final quiz score"
+                  label={tr("Final quiz score")}
                 />
                 {finals.map((question) => (
                   <QuestionCard
@@ -396,16 +411,16 @@ export function LessonContent({
                 ))}
               </div>
             ) : (
-              <p>This lesson has no final questions yet.</p>
+              <p>{tr("This lesson has no final questions yet.")}</p>
             )}
           </Card>
         ) : (
           !assessments.loading &&
           !assessments.error && (
             <Card>
-              <h2>Lesson quiz</h2>
+              <h2>{tr("Lesson quiz")}</h2>
               <fieldset>
-                <legend>{content.quiz.question}</legend>
+                <legend {...inEnglish}>{content.quiz.question}</legend>
                 {content.quiz.choices.map((c, i) => (
                   <label className="list-item bar" key={i}>
                     <input
@@ -415,7 +430,7 @@ export function LessonContent({
                       checked={(quiz?.choice ?? choice) === i}
                       onChange={() => setChoice(i)}
                     />
-                    {c}
+                    <span {...inEnglish}>{c}</span>
                   </label>
                 ))}
               </fieldset>
@@ -425,7 +440,7 @@ export function LessonContent({
                 }
                 onClick={() => void legacy("quiz", 0)}
               >
-                {quiz ? "Quiz passed" : "Check answer"}
+                {quiz ? tr("Quiz passed") : tr("Check answer")}
               </Button>
             </Card>
           )
@@ -435,12 +450,12 @@ export function LessonContent({
       <div className="actions">
         {previous && (
           <Link className="button" to={"/lesson/" + previous.id}>
-            Previous
+            {tr("Previous")}
           </Link>
         )}
         {completed ? (
           <span className="button" role="status">
-            <Check size={15} /> Lesson completed
+            <Check size={15} /> {tr("Lesson completed")}
           </span>
         ) : (
           !structured && (
@@ -449,13 +464,13 @@ export function LessonContent({
               disabled={busy || !allSteps || !quiz}
               onClick={() => void legacy("complete", 0)}
             >
-              Mark Complete
+              {tr("Mark Complete")}
             </Button>
           )
         )}
         {next && (
           <Link className="button" to={"/lesson/" + next.id}>
-            Next lesson
+            {tr("Next lesson")}
           </Link>
         )}
       </div>

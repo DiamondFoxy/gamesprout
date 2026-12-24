@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import type { CSSProperties } from "react";
 import {
   Award,
@@ -76,13 +77,12 @@ export function CourseBadgeIcon({
       className={"course-badge" + (badge.done ? " earned" : "")}
       title={
         badge.done
-          ? badge.title + " · finished"
-          : badge.title +
-            " · " +
-            badge.finished +
-            " of " +
-            badge.total +
-            " lessons"
+          ? tr("{title} · finished", { title: badge.title })
+          : tr("{title} · {count} of {total} lessons", {
+              title: badge.title,
+              count: badge.finished,
+              total: badge.total,
+            })
       }
       style={
         { width: size, height: size, "--badge": badge.color } as CSSProperties
@@ -99,7 +99,7 @@ export function RewardPreview({ item }: { item: ShopItem }) {
     return (
       <div className="reward-preview course">
         <BookOpen size={40} />
-        <span>3 lessons · 6 tasks</span>
+        <span>{tr("3 lessons · 6 tasks")}</span>
       </div>
     );
   if (item.kind === "icon")
@@ -124,7 +124,7 @@ export function RewardPreview({ item }: { item: ShopItem }) {
             key={asset.name}
             className={"pack-chip " + asset.kind.toLowerCase()}
             style={{ background: asset.color }}
-            title={asset.name}
+            title={tr(asset.name)}
           />
         ))}
       </div>

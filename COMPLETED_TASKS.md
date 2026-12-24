@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 013 (25 December 2026)
+
+**Arabic, third part: Rewards, Glossary, Chapters and lesson pages**
+
+- In Arabic, right to left: Rewards and the Gem Shop, Unlocks, the glossary, the chapters, and the buttons, headings, messages and question labels on every lesson, chapter and glossary page.
+- Lesson text, questions, glossary definitions and course names stay in English. Menu paths such as "Inspector ▸ Add Component" read from left to right.
+- The explanation that opens on a glossary word in a lesson has Arabic labels.
+- Tests finish a lesson, a chapter section and a glossary term in Arabic, and claim the daily reward.
+- Changed in every language: progress in Rewards reads "0 of 3" instead of "0 / 3", because "0 / 3" can be read backwards in Arabic.
+- Pictures are in `design/arabic/`.
+
 ## Checkpoint 012 (25 December 2026)
 
 **Arabic, second part: sign-in, Tutorials and Help**

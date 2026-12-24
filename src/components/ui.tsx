@@ -80,6 +80,9 @@ export function Slot({
     </div>
   );
 }
+/** Marks lesson content, which is in English, on a page in another language. */
+export const inEnglish = { lang: "en", dir: "auto" } as const;
+
 export function Heading({
   title,
   subtitle,
@@ -88,15 +91,15 @@ export function Heading({
 }: {
   title: string;
   subtitle?: string;
-  /** The title is lesson content, which is in English. */
-  content?: boolean;
+  /** The title, or all of the text, is lesson content in English. */
+  content?: boolean | "title";
   children?: ReactNode;
 }) {
-  const own = content ? { lang: "en", dir: "auto" } : {};
+  const own = content === true ? inEnglish : {};
   return (
     <header className="page-heading">
       <div>
-        <h1 {...own}>{title}</h1>
+        <h1 {...(content ? inEnglish : {})}>{title}</h1>
         {subtitle && <p {...own}>{subtitle}</p>}
       </div>
       {children}

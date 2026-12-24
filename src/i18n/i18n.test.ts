@@ -8,6 +8,9 @@ import { categories } from "../features/learning/model";
 import { channels, presets, slices } from "../features/settings/themes";
 import { planName } from "../features/pro/plans";
 import { frameStyles, usePreferences } from "../lib/preferences";
+import rewards from "../features/rewards/defaults.json";
+import { kindLabels, shopSections } from "../features/rewards/collection";
+import { engineNames } from "../features/learning/structured";
 import { resources } from "../features/resources/list";
 import { comparison, defaultPlans } from "../features/pro/plans";
 import { controls, goals, places } from "../features/physics/lessons";
@@ -76,6 +79,18 @@ describe("Arabic interface", () => {
           !["Roblox", "GameMaker", "Clickteam"].includes(name),
       ),
       ...channels,
+      ...rewards.quests.map((item) => item.title),
+      ...rewards.achievements.map((item) => item.title),
+      ...rewards.shop.flatMap((item) => [
+        ...(item.kind === "course" ? [] : [item.title]),
+        item.description,
+        ...(item.assets ?? []).map((asset) => asset.name),
+      ]),
+      ...Object.values(kindLabels),
+      ...shopSections.map(([, name]) => name),
+      engineNames.visual,
+      ...["Beginner", "Intermediate", "Easy", "Medium", "Hard", "Boss"],
+      ...["Engines", "Audio", "Programming", "Publishing", "Art", "Design"],
       ...cinematics.subjects.map(([, name]) => name),
       ...[
         ...cinematics.sizes,
@@ -112,6 +127,8 @@ describe("Arabic interface", () => {
       "src/features/account/social-flow.ts",
       "src/features/account/provider.ts",
       "src/features/help/service.ts",
+      "src/features/rewards/service.ts",
+      "src/features/rewards/model.ts",
     ].flatMap((file) =>
       [
         ...readFileSync(file, "utf8").matchAll(/"([A-Z][^"{}\n]{8,}[.!?])"/g),

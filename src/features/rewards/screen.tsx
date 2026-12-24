@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { SignInLink } from "../account/signin";
 import { useAppSettings } from "../account/settings-data";
 import { useDraftValue } from "../admin/inline";
@@ -13,6 +14,7 @@ import {
   Progress,
   Slot,
   Status,
+  inEnglish,
 } from "../../components/ui";
 import { usePreferences } from "../../lib/preferences";
 import { useSession } from "../account/session";
@@ -37,6 +39,9 @@ const equippable = [
   "badge",
   "lesson",
 ];
+/** Courses keep their English name, as in Tutorials. */
+const nameOf = (item: ShopItem) =>
+  item.kind === "course" ? item.title : tr(item.title);
 export function Rewards() {
   const { hash } = useLocation();
   const navigate = useNavigate();
@@ -78,7 +83,9 @@ export function Rewards() {
     const key = state.claims
       .filter((claim) => claim.startsWith("quest:" + id + ":"))
       .at(-1);
-    return key ? (state.claimed_at?.[key] ?? "Previous period") : "Never";
+    return key
+      ? (state.claimed_at?.[key] ?? tr("Previous period"))
+      : tr("Never");
   };
   const run = async (fn: () => Promise<void | "queued">, success: string) => {
     setBusy(true);
@@ -88,7 +95,9 @@ export function Rewards() {
       const result = await fn();
       if (result === "queued") {
         setMessage(
-          "Reward request saved on this device. Your balance updates after sync.",
+          tr(
+            "Reward request saved on this device. Your balance updates after sync.",
+          ),
         );
         return;
       }
@@ -96,7 +105,9 @@ export function Rewards() {
       setCelebration((n) => n + 1);
     } catch (error) {
       setFailed(true);
-      setMessage(error instanceof Error ? error.message : "The action failed.");
+      setMessage(
+        error instanceof Error ? tr(error.message) : tr("The action failed."),
+      );
     } finally {
       setBusy(false);
     }
@@ -125,28 +136,28 @@ export function Rewards() {
     if (item.kind === "badge") set({ badge: item.title });
     if (item.kind === "lesson")
       setBonus({
-        title: item.title,
+        title: tr(item.title),
         text: await bonusLesson(item.id, config),
       });
   }
   return (
     <>
       <Heading
-        title="Rewards & Gem Shop"
-        subtitle="Keep your streak alive and unlock extras with gems."
+        title={tr("Rewards & Gem Shop")}
+        subtitle={tr("Keep your streak alive and unlock extras with gems.")}
       >
         <div className="bar">
           <span className="button">
             <Gem size={16} className="gold" />
-            {state.gems} Gems
+            {tr("{gems} Gems", { gems: state.gems })}
           </span>
           <span className="button">
             <Flame size={16} className="teal" />
-            {state.streak} Day Streak
+            {tr("{streak} Day Streak", { streak: state.streak })}
           </span>
         </div>
       </Heading>
-      {error && <Status error>Could not load all rewards.</Status>}
+      {error && <Status error>{tr("Could not load all rewards.")}</Status>}
       {message && (
         <Status error={failed}>
           {!failed && (
@@ -165,36 +176,38 @@ export function Rewards() {
       <div className="grid">
         <Card className="reward-card">
           <div className="row">
-            <h3 id="daily">Daily Check-In</h3>
+            <h3 id="daily">{tr("Daily Check-In")}</h3>
             <span className="badge pro">
-              +
-              {
-                config.rules.check_in[
+              {tr("+{gems} Gems", {
+                gems: config.rules.check_in[
                   (checked
                     ? Math.max(0, state.streak - 1)
                     : state.last_checkin === dateKey(new Date(+time - 86400000))
                       ? state.streak
                       : 0) % 7
-                ]
-              }{" "}
-              Gems
+                ],
+              })}
             </span>
           </div>
           <p>
-            Claim every day to grow your streak counter and earn bonus gems.
+            {tr(
+              "Claim every day to grow your streak counter and earn bonus gems.",
+            )}
           </p>
           <p className="small">
-            Last claimed · {state.last_checkin ?? "Never"} · Next reset in{" "}
-            {countdown(boundaries("daily", time).end, time)}
+            {tr("Last claimed · {date} · Next reset in {time}", {
+              date: state.last_checkin ?? tr("Never"),
+              time: countdown(boundaries("daily", time).end, time),
+            })}
           </p>
           <Button
             variant="primary"
             disabled={busy || checked || loading}
             onClick={() =>
-              void run(() => action("checkin"), "Daily reward claimed.")
+              void run(() => action("checkin"), tr("Daily reward claimed."))
             }
           >
-            {checked ? "Claimed ✓" : "Claim Daily Reward"}
+            {checked ? tr("Claimed ✓") : tr("Claim Daily Reward")}
           </Button>
         </Card>
         {quests
@@ -202,21 +215,27 @@ export function Rewards() {
           .map((q) => (
             <Card className="reward-card" key={q.id}>
               <div className="row">
-                <h3>{q.title}</h3>
-                <span className="badge pro">+{q.gems} Gems</span>
+                <h3>{tr(q.title)}</h3>
+                <span className="badge pro">
+                  {tr("+{gems} Gems", { gems: q.gems })}
+                </span>
               </div>
               <p>
                 {q.period === "weekly"
-                  ? "Complete at least " +
-                    q.target +
-                    " lesson steps this week to collect your chest."
-                  : "Finish " +
-                    q.target +
-                    " lessons this month to earn your gem drop."}
+                  ? tr(
+                      "Complete at least {count} lesson steps this week to collect your chest.",
+                      { count: q.target },
+                    )
+                  : tr(
+                      "Finish {count} lessons this month to earn your gem drop.",
+                      { count: q.target },
+                    )}
               </p>
               <p className="small">
-                Last claimed · {lastClaimed(q.id)} · Next reset in{" "}
-                {countdown(q.end, time)}
+                {tr("Last claimed · {date} · Next reset in {time}", {
+                  date: lastClaimed(q.id),
+                  time: countdown(q.end, time),
+                })}
               </p>
               <Button
                 variant="primary"
@@ -224,14 +243,17 @@ export function Rewards() {
                   busy || state.claims.includes(q.key) || q.progress < q.target
                 }
                 onClick={() =>
-                  void run(() => action("quest", q.id), "Quest reward claimed.")
+                  void run(
+                    () => action("quest", q.id),
+                    tr("Quest reward claimed."),
+                  )
                 }
               >
                 {state.claims.includes(q.key)
-                  ? "Claimed ✓"
+                  ? tr("Claimed ✓")
                   : q.period === "weekly"
-                    ? "Claim Weekly Reward"
-                    : "Claim Monthly Reward"}
+                    ? tr("Claim Weekly Reward")
+                    : tr("Claim Monthly Reward")}
               </Button>
             </Card>
           ))}
@@ -239,18 +261,19 @@ export function Rewards() {
       {showShop && (
         <>
           <div className="section-title">
-            <h2 id="shop">Rewards Shop</h2>
+            <h2 id="shop">{tr("Rewards Shop")}</h2>
           </div>
           <p className="muted">
-            Earn rewards by learning, or unlock them with gems. Items marked
-            Earn only can't be bought.
+            {tr(
+              "Earn rewards by learning, or unlock them with gems. Items marked Earn only can't be bought.",
+            )}
           </p>
           {shopSections.map(([kind, heading]) => {
             const items = config.shop.filter((item) => item.kind === kind);
             if (!items.length) return null;
             return (
-              <section key={kind} className="stack" aria-label={heading}>
-                <h3 className="shop-heading">{heading}</h3>
+              <section key={kind} className="stack" aria-label={tr(heading)}>
+                <h3 className="shop-heading">{tr(heading)}</h3>
                 <div className="grid">
                   {items.map((item) => {
                     const have = owned[item.id] ?? 0;
@@ -290,36 +313,45 @@ export function Rewards() {
                           ))
                         )}
                         <div className="row path-meta">
-                          <span className="tag">{kinds[item.kind]}</span>
+                          <span className="tag">{tr(kinds[item.kind])}</span>
                           {fresh ? (
-                            <span className="badge free">New</span>
+                            <span className="badge free">{tr("New")}</span>
                           ) : isBuyable(item) ? (
-                            <span className="badge pro">{item.price} Gems</span>
+                            <span className="badge pro">
+                              {tr("{gems} Gems", { gems: item.price })}
+                            </span>
                           ) : (
-                            <span className="badge">Earn only</span>
+                            <span className="badge">{tr("Earn only")}</span>
                           )}
                         </div>
-                        <h3>{item.title}</h3>
-                        <p className="small">{item.description}</p>
+                        <h3 {...(item.kind === "course" ? inEnglish : {})}>
+                          {nameOf(item)}
+                        </h3>
+                        <p className="small">{tr(item.description)}</p>
                         {item.earn && !have && goal && (
                           <>
                             <p className="small">
-                              {earnLabel(item.earn)} · {goal.value} /{" "}
-                              {goal.target}
+                              {earnLabel(item.earn)} ·{" "}
+                              {tr("{count} of {total}", {
+                                count: goal.value,
+                                total: goal.target,
+                              })}
                             </p>
                             <Progress
                               value={goal.percent}
-                              label={item.title + " progress"}
+                              label={tr("{name} progress", {
+                                name: nameOf(item),
+                              })}
                             />
                           </>
                         )}
                         {item.kind === "trial" && !id ? (
                           <SignInLink className="button">
-                            Sign in for a trial
+                            {tr("Sign in for a trial")}
                           </SignInLink>
                         ) : have && item.kind === "asset" ? (
                           <span className="small">
-                            In your Create studio library ✓
+                            {tr("In your Create studio library ✓")}
                           </span>
                         ) : (
                           <Button
@@ -339,25 +371,33 @@ export function Rewards() {
                                 have && canEquip
                                   ? item.kind === "lesson" ||
                                     item.kind === "course"
-                                    ? "Opened."
-                                    : item.title + " equipped."
-                                  : "Reward unlocked.",
+                                    ? tr("Opened.")
+                                    : tr("{name} equipped.", {
+                                        name: nameOf(item),
+                                      })
+                                  : tr("Reward unlocked."),
                               )
                             }
                           >
                             {equipped
-                              ? "Equipped ✓"
+                              ? tr("Equipped ✓")
                               : have && canEquip
                                 ? item.kind === "lesson"
-                                  ? "Open lesson"
+                                  ? tr("Open lesson")
                                   : item.kind === "course"
-                                    ? "Open course"
-                                    : "Equip"
+                                    ? tr("Open course")
+                                    : tr("Equip")
                                 : item.kind === "freeze"
-                                  ? "Buy freeze · " + have + " owned"
+                                  ? tr("Buy freeze · {count} owned", {
+                                      count: have,
+                                    })
                                   : isBuyable(item)
-                                    ? "Unlock with " + item.price + " Gems"
-                                    : "Locked · " + earnLabel(item.earn!)}
+                                    ? tr("Unlock with {gems} Gems", {
+                                        gems: item.price,
+                                      })
+                                    : tr("Locked · {goal}", {
+                                        goal: earnLabel(item.earn!),
+                                      })}
                           </Button>
                         )}
                       </Card>
@@ -367,13 +407,14 @@ export function Rewards() {
               </section>
             );
           })}
-          <section className="stack" aria-label="Course badges">
+          <section className="stack" aria-label={tr("Course badges")}>
             <h3 className="shop-heading" id="course-badges">
-              Course badges
+              {tr("Course badges")}
             </h3>
             <p className="muted small">
-              Finish every lesson in a course to earn its badge. Badges show on
-              your profile and on the course card.
+              {tr(
+                "Finish every lesson in a course to earn its badge. Badges show on your profile and on the course card.",
+              )}
             </p>
             <div className="badge-shelf">
               {badges.map((badge) => (
@@ -382,11 +423,16 @@ export function Rewards() {
                   className={"badge-tile" + (badge.done ? "" : " locked")}
                 >
                   <CourseBadgeIcon badge={badge} />
-                  <span className="small">{badge.title}</span>
+                  <span className="small" {...inEnglish}>
+                    {badge.title}
+                  </span>
                   <span className="muted small">
                     {badge.done
-                      ? "Earned"
-                      : badge.finished + " / " + badge.total}
+                      ? tr("Earned")
+                      : tr("{count} of {total}", {
+                          count: badge.finished,
+                          total: badge.total,
+                        })}
                   </span>
                 </div>
               ))}
@@ -395,13 +441,17 @@ export function Rewards() {
         </>
       )}
       <Card className="dashboard-stats">
-        <h2>7-day check-in calendar</h2>{" "}
+        <h2>{tr("7-day check-in calendar")}</h2>{" "}
         <div className="reward-days">
           {config.rules.check_in.map((amount, i) => (
             <span
               className={checked && (state.streak - 1) % 7 === i ? "today" : ""}
               key={i}
-              title={"Day " + (i + 1) + (i === 6 ? " mystery chest" : "")}
+              title={
+                i === 6
+                  ? tr("Day {day} mystery chest", { day: i + 1 })
+                  : tr("Day {day}", { day: i + 1 })
+              }
             >
               <small>{i + 1}</small>
               {i === 6 ? <Gift size={14} /> : amount}
@@ -413,15 +463,17 @@ export function Rewards() {
         <Card className="dashboard-stats">
           <div className="row">
             <h2>{bonus.title}</h2>
-            <Button onClick={() => setBonus(undefined)}>Close</Button>
+            <Button onClick={() => setBonus(undefined)}>{tr("Close")}</Button>
           </div>
-          <p>{bonus.text}</p>
+          <p {...inEnglish}>{bonus.text}</p>
         </Card>
       )}
       <div className="section-title">
-        <h2 id="quests">Daily Quests</h2>
+        <h2 id="quests">{tr("Daily Quests")}</h2>
         <span className="muted small">
-          Resets in {countdown(boundaries("daily", time).end, time)}
+          {tr("Resets in {time}", {
+            time: countdown(boundaries("daily", time).end, time),
+          })}
         </span>
       </div>
       <div className="grid">
@@ -429,34 +481,46 @@ export function Rewards() {
           .filter((q) => q.period === "daily")
           .map((q) => (
             <Card className="reward-card" key={q.id}>
-              <h3>{q.title}</h3>
+              <h3>{tr(q.title)}</h3>
               <p>
-                {q.progress} / {q.target}
+                {tr("{count} of {total}", {
+                  count: q.progress,
+                  total: q.target,
+                })}
               </p>
-              <Progress value={(100 * q.progress) / q.target} label={q.title} />
+              <Progress
+                value={(100 * q.progress) / q.target}
+                label={tr(q.title)}
+              />
               <Button
                 disabled={
                   busy || q.progress < q.target || state.claims.includes(q.key)
                 }
                 onClick={() =>
-                  void run(() => action("quest", q.id), "Quest reward claimed.")
+                  void run(
+                    () => action("quest", q.id),
+                    tr("Quest reward claimed."),
+                  )
                 }
               >
                 {state.claims.includes(q.key)
-                  ? "Claimed"
-                  : "Claim " + q.gems + " Gems"}
+                  ? tr("Claimed")
+                  : tr("Claim {gems} Gems", { gems: q.gems })}
               </Button>
             </Card>
           ))}
       </div>
       <div className="section-title">
-        <h2 id="achievements">Achievements</h2>
+        <h2 id="achievements">{tr("Achievements")}</h2>
         <span className="tag">
-          Level {1 + Math.floor(state.xp / ratio)} · {state.xp} XP
+          {tr("Level {level} · {xp} XP", {
+            level: 1 + Math.floor(state.xp / ratio),
+            xp: state.xp,
+          })}
         </span>
       </div>
       <Progress
-        label="Progress to next level"
+        label={tr("Progress to next level")}
         value={(100 * (state.xp % ratio)) / ratio}
       />
       <div className="grid dashboard-stats">
@@ -466,8 +530,8 @@ export function Rewards() {
           return (
             <Card key={a.id}>
               <Trophy className={achieved ? "gold" : "muted"} size={20} />
-              <h3>{a.title}</h3>
-              <p>{achieved ? "Unlocked" : "Locked"}</p>
+              <h3>{tr(a.title)}</h3>
+              <p>{achieved ? tr("Unlocked") : tr("Locked")}</p>
             </Card>
           );
         })}

@@ -11,7 +11,8 @@
 **Arabic**
 
 - A computer wrote the Arabic text. A fluent speaker has not reviewed it.
-- Lessons and the pages not listed in COMPLETED_TASKS.md are still in English. A lesson page opened from an Arabic course is in English.
+- Lesson text, questions, chapter sections, glossary definitions, bonus lessons and "Try it in the app" button names are in English on Arabic pages. Longer English paragraphs line up on the right, which is harder to read.
+- Create, Code Lab, Engine Connect, My Code, the mistakes review page and the admin pages are still in English.
 - Arabic help articles use the English button names for Code Lab and the admin tools, because those pages are still in English.
 - The assistant's lessons and question filter are in English. An Arabic question without English game terms often finds nothing or needs the "It's about my game" button.
 - Messages from the AI engine and the error guide are in English. So are a few account messages with changing parts, and messages from Google and GitHub.

@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
@@ -8,6 +9,7 @@ import {
   Progress,
   Slot,
   Status,
+  inEnglish,
 } from "../../components/ui";
 import {
   awardChapter,
@@ -57,8 +59,10 @@ function ChapterList() {
   return (
     <div className="stack">
       <Heading
-        title="Chapters"
-        subtitle="Build a whole game one chapter at a time. Each chapter has sections, and every section works in our editor, Unity, Unreal and Godot."
+        title={tr("Chapters")}
+        subtitle={tr(
+          "Build a whole game one chapter at a time. Each chapter has sections, and every section works in our editor, Unity, Unreal and Godot.",
+        )}
       />
       <div className="chapter-cards">
         {courses.map((course, number) => (
@@ -79,20 +83,24 @@ function ChapterCard({ course, number }: { course: Course; number: number }) {
         name="chapter_cover"
         size="600×340"
         src={course.cover}
-        alt={"Chapter " + number + ": " + course.title}
+        alt={tr("Chapter {number}: {title}", { number, title: course.title })}
       />
       <div className="stack">
-        <span className="tag">Chapter {number}</span>
-        <h2>{course.title}</h2>
-        <p className="muted">{course.summary}</p>
+        <span className="tag">{tr("Chapter {number}", { number })}</span>
+        <h2 {...inEnglish}>{course.title}</h2>
+        <p className="muted" {...inEnglish}>
+          {course.summary}
+        </p>
         <Progress
           value={(completed * 100) / course.topics.length}
-          label={course.title + " progress"}
+          label={tr("{name} progress", { name: course.title })}
         />
         <div className="chapter-card-foot">
           <span className="muted small">
-            {course.topics.length} sections · {completed} of{" "}
-            {course.topics.length} done
+            {tr("{total} sections · {count} of {total} done", {
+              total: course.topics.length,
+              count: completed,
+            })}
           </span>
           <Link
             className="button primary"
@@ -103,10 +111,10 @@ function ChapterCard({ course, number }: { course: Course; number: number }) {
             }
           >
             {completed === 0
-              ? "Start chapter"
+              ? tr("Start chapter")
               : next === -1
-                ? "Review chapter"
-                : "Continue"}{" "}
+                ? tr("Review chapter")
+                : tr("Continue")}{" "}
             <ChevronRight size={16} aria-hidden />
           </Link>
         </div>
@@ -128,41 +136,46 @@ function ChapterView({ course, index }: { course: Course; index?: number }) {
       <header className="chapter-head">
         <div>
           <Link to="/chapters" className="muted small">
-            ← All chapters
+            {tr("← All chapters")}
           </Link>
           <h1>
-            Chapter {number} · {course.title}
+            {tr("Chapter {number}", { number })} ·{" "}
+            <span {...inEnglish}>{course.title}</span>
           </h1>
           <p className="muted">
-            {done.filter(Boolean).length} of {course.topics.length} sections
-            done
+            {tr("{count} of {total} sections done", {
+              count: done.filter(Boolean).length,
+              total: course.topics.length,
+            })}
           </p>
         </div>
         <div className="bar">
           {previous && (
             <Link className="button secondary" to={"/chapters/" + previous.id}>
-              <ChevronLeft size={16} aria-hidden /> Chapter {number - 1}
+              <ChevronLeft size={16} aria-hidden />{" "}
+              {tr("Chapter {number}", { number: number - 1 })}
             </Link>
           )}
           {following && (
             <Link className="button secondary" to={"/chapters/" + following.id}>
-              Chapter {number + 1} <ChevronRight size={16} aria-hidden />
+              {tr("Chapter {number}", { number: number + 1 })}{" "}
+              <ChevronRight size={16} aria-hidden />
             </Link>
           )}
         </div>
       </header>
-      <nav className="bar filters chapter-sections" aria-label="Sections">
+      <nav className="bar filters chapter-sections" aria-label={tr("Sections")}>
         {course.topics.map(([title, , , , , difficulty], step) => (
           <Link
             key={title}
             className="button secondary chip"
             to={sectionRoute(course, step)}
             aria-current={step === current ? "page" : undefined}
-            title={difficulty}
+            title={tr(difficulty)}
           >
             <span className="chapter-section-num">{step + 1}</span>
-            {title}
-            {done[step] && <Check size={14} aria-label="done" />}
+            <span {...inEnglish}>{title}</span>
+            {done[step] && <Check size={14} aria-label={tr("done")} />}
           </Link>
         ))}
       </nav>
@@ -183,30 +196,30 @@ function Section({ course, index }: { course: Course; index: number }) {
   const heading = (
     <section className="card task-section">
       <Heading
+        content="title"
         title={index + 1 + " · " + title}
-        subtitle={
-          "Section " +
-          (index + 1) +
-          " of " +
-          course.topics.length +
-          " · " +
-          difficulty +
-          " · +" +
-          xp +
-          " XP · +" +
-          gems +
-          " gems"
-        }
+        subtitle={tr(
+          "Section {n} of {total} · {difficulty} · +{xp} XP · +{gems} gems",
+          {
+            n: index + 1,
+            total: course.topics.length,
+            difficulty: tr(difficulty),
+            xp,
+            gems,
+          },
+        )}
       />
-      <p>{concept}</p>
-      <p className="muted small">{practice}</p>
+      <p {...inEnglish}>{concept}</p>
+      <p className="muted small" {...inEnglish}>
+        {practice}
+      </p>
     </section>
   );
   if (!item)
     return isPending ? (
-      <div className="skeleton" aria-label="Loading section" />
+      <div className="skeleton" aria-label={tr("Loading section")} />
     ) : (
-      <Status error>This section could not be loaded.</Status>
+      <Status error>{tr("This section could not be loaded.")}</Status>
     );
   return (
     <TaskPage
@@ -215,11 +228,11 @@ function Section({ course, index }: { course: Course; index: number }) {
       engineMenu
       next={
         index + 1 < course.topics.length
-          ? { to: sectionRoute(course, index + 1), label: "Next section" }
+          ? { to: sectionRoute(course, index + 1), label: tr("Next section") }
           : courses[courses.indexOf(course) + 1]
             ? {
                 to: "/chapters/" + courses[courses.indexOf(course) + 1].id,
-                label: "Next chapter",
+                label: tr("Next chapter"),
               }
             : undefined
       }
@@ -228,16 +241,12 @@ function Section({ course, index }: { course: Course; index: number }) {
       onPass={() => {
         const earned = awardChapter(id, xp, gems);
         return earned
-          ? "Section complete! +" +
-              earned.xp +
-              " XP · +" +
-              earned.gems +
-              " gems"
-          : "Section complete.";
+          ? tr("Section complete! +{xp} XP · +{gems} gems", earned)
+          : tr("Section complete.");
       }}
       footer={
         <section className="card task-section chapter-code">
-          <h3>Code example</h3>
+          <h3>{tr("Code example")}</h3>
           <div className="bar">
             {languages.map((name, i) => (
               <Button

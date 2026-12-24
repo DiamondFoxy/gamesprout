@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 export type Kind = "step" | "quiz" | "complete";
 export type Period = "daily" | "weekly" | "monthly";
 import type { Earn } from "./collection";
@@ -141,7 +142,11 @@ export function countdown(end: Date, now: Date) {
   const d = Math.floor(minutes / 1440),
     h = Math.floor(minutes / 60) % 24,
     m = minutes % 60;
-  return [d ? d + "d" : "", h ? h + "h" : "", m + "m"]
+  return [
+    d ? tr("{n}d", { n: d }) : "",
+    h ? tr("{n}h", { n: h }) : "",
+    tr("{n}m", { n: m }),
+  ]
     .filter(Boolean)
     .join(" ");
 }

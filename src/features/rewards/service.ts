@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useContent } from "../admin/local-data";
 import { deviceStorage, registerProfileStore } from "../../lib/device-storage";
 import { create } from "zustand";
@@ -28,7 +29,9 @@ export const useRewardWallet = () => useGuestRewards((store) => store.state);
 export function spendGuestGems(amount: number) {
   const current = useGuestRewards.getState();
   if (current.state.gems < amount)
-    throw new Error("You need " + amount + " gems for this hint.");
+    throw new Error(
+      tr("You need {gems} gems for this hint.", { gems: amount }),
+    );
   current.set({ ...current.state, gems: current.state.gems - amount });
 }
 export function giveGuestCheckReward(xp: number, gems: number) {

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { msg, rtl, tr } from "../../i18n";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { rememberBridgeItem } from "../engine/bridge";
 import { Link } from "react-router-dom";
 import {
@@ -21,7 +22,7 @@ import cpp from "highlight.js/lib/languages/cpp";
 import gml from "highlight.js/lib/languages/gml";
 import lua from "highlight.js/lib/languages/lua";
 import python from "highlight.js/lib/languages/python";
-import { Button, Progress, Slot } from "../../components/ui";
+import { Button, Progress, Slot, inEnglish } from "../../components/ui";
 import { EditorPhoto } from "../admin/editor-fields";
 import { useInlineEditor } from "../admin/inline";
 import { fallbackToWeb, localPicture } from "../../lib/picture";
@@ -57,13 +58,13 @@ hljs.registerLanguage("python", python);
 const languageNames: Record<Snippet["lang"], string> = {
   csharp: "C#",
   cpp: "C++",
-  blueprint: "Blueprint nodes",
+  blueprint: msg("Blueprint nodes"),
   gdscript: "GDScript",
   luau: "Luau",
   gml: "GML",
-  events: "Events",
-  nodes: "Visual Editor nodes",
-  text: "Text",
+  events: msg("Events"),
+  nodes: msg("Visual Editor nodes"),
+  text: msg("Text"),
 };
 const highlightAs: Partial<Record<Snippet["lang"], string>> = {
   csharp: "csharp",
@@ -101,25 +102,27 @@ export function CodeSnippet({ snippet }: { snippet: Snippet }) {
     return (
       <div className="task-code">
         <div className="task-code-bar task-events-bar">
-          <span>{languageNames.events}</span>
+          <span>{tr(languageNames.events)}</span>
         </div>
-        <EventRows text={snippet.text} />
+        <div lang="en" dir="ltr">
+          <EventRows text={snippet.text} />
+        </div>
       </div>
     );
   return (
     <div className="task-code">
       <div className="task-code-bar">
-        <span>{languageNames[snippet.lang] ?? snippet.lang}</span>
+        <span>{tr(languageNames[snippet.lang] ?? snippet.lang)}</span>
         <Button
           variant="quiet"
           onClick={() =>
             void navigator.clipboard.writeText(snippet.text).then(
-              () => setCopied("Copied"),
-              () => setCopied("Clipboard unavailable"),
+              () => setCopied(tr("Copied")),
+              () => setCopied(tr("Clipboard unavailable")),
             )
           }
         >
-          <Copy size={14} aria-hidden /> {copied || "Copy"}
+          <Copy size={14} aria-hidden /> {copied || tr("Copy")}
         </Button>
       </div>
       <pre>
@@ -158,7 +161,9 @@ function Highlights({ boxes }: { boxes?: { label: string; box: number[] }[] }) {
           }}
           aria-hidden
         >
-          <span className="task-shot-label">{label}</span>
+          <span className="task-shot-label" {...inEnglish}>
+            {label}
+          </span>
         </span>
       ))}
     </>
@@ -176,7 +181,7 @@ function PhotoCaption({ lines }: { lines?: string[] }) {
             <span className="task-photo-badge" aria-hidden>
               {n + 1}
             </span>
-            <span>{line}</span>
+            <span {...inEnglish}>{line}</span>
           </li>
         ))}
       </ol>
@@ -190,8 +195,8 @@ export function Breadcrumbs({ trails }: { trails: string[][] }) {
     <div className="task-trails">
       {trails.map((trail, index) => (
         <div className="task-trail-row" key={index}>
-          {index > 0 && <span className="task-then">then</span>}
-          <ol className="task-crumbs" aria-label="Location">
+          {index > 0 && <span className="task-then">{tr("then")}</span>}
+          <ol className="task-crumbs" dir="ltr" aria-label={tr("Location")}>
             {trail.map((part, step) => (
               <li key={step}>
                 {step > 0 && (
@@ -199,7 +204,9 @@ export function Breadcrumbs({ trails }: { trails: string[][] }) {
                     ▸
                   </span>
                 )}
-                <span className="task-chip">{part}</span>
+                <span className="task-chip" {...inEnglish}>
+                  {part}
+                </span>
               </li>
             ))}
           </ol>
@@ -213,7 +220,7 @@ const chipsOf = (where: string) => where.split(/\s*▸\s*/).filter(Boolean);
 export function EngineTabs({
   engine,
   item,
-  label = "Engine",
+  label = tr("Engine"),
   vertical = false,
 }: {
   engine: EngineId;
@@ -235,9 +242,9 @@ export function EngineTabs({
           aria-pressed={engine === id}
           onClick={() => setPreferredEngine(id)}
         >
-          {engineNames[id]}
+          <bdi>{tr(engineNames[id])}</bdi>
           {item && !item.where[id]?.available && (
-            <span className="task-pill-note"> · alternative</span>
+            <span className="task-pill-note"> · {tr("alternative")}</span>
           )}
         </button>
       ))}
@@ -286,11 +293,11 @@ function QuestionCard({
 }) {
   const right = graded && isCorrect(question, answer);
   const typeLabel = {
-    choice: "Multiple choice",
-    truefalse: "True or false",
-    location: "Where is it?",
-    order: "Put in order",
-    spot: "Spot the mistake",
+    choice: tr("Multiple choice"),
+    truefalse: tr("True or false"),
+    location: tr("Where is it?"),
+    order: tr("Put in order"),
+    spot: tr("Spot the mistake"),
   }[question.type];
   return (
     <div
@@ -303,7 +310,9 @@ function QuestionCard({
           <span className="task-question-type">
             {index + 1}. {typeLabel}
           </span>
-          <span className="task-question-prompt">{question.prompt}</span>
+          <span className="task-question-prompt" {...inEnglish}>
+            {question.prompt}
+          </span>
         </legend>
         {question.code && (
           <pre className="task-question-code">
@@ -314,11 +323,13 @@ function QuestionCard({
           <ol className="task-order">
             {answer.map((option, position) => (
               <li key={option}>
-                <span>{question.options[option]}</span>
+                <span {...inEnglish}>{question.options[option]}</span>
                 <span className="task-order-moves">
                   <Button
                     variant="quiet"
-                    aria-label={"Move up: " + question.options[option]}
+                    aria-label={tr("Move up: {item}", {
+                      item: question.options[option],
+                    })}
                     disabled={position === 0}
                     onClick={() => {
                       const next = [...answer];
@@ -333,7 +344,9 @@ function QuestionCard({
                   </Button>
                   <Button
                     variant="quiet"
-                    aria-label={"Move down: " + question.options[option]}
+                    aria-label={tr("Move down: {item}", {
+                      item: question.options[option],
+                    })}
                     disabled={position === answer.length - 1}
                     onClick={() => {
                       const next = [...answer];
@@ -366,7 +379,7 @@ function QuestionCard({
                   checked={answer === choice}
                   onChange={() => setAnswer(choice)}
                 />
-                <span>{option}</span>
+                <span {...inEnglish}>{option}</span>
               </label>
             ))}
           </div>
@@ -374,13 +387,13 @@ function QuestionCard({
       </fieldset>
       {graded && (
         <div className="task-feedback" role="status">
-          <strong>{right ? "✓ Correct." : "✗ Not quite."}</strong>{" "}
-          {question.explanation}{" "}
+          <strong>{right ? tr("✓ Correct.") : tr("✗ Not quite.")}</strong>{" "}
+          <span {...inEnglish}>{question.explanation}</span>{" "}
           {!right && (
             <button type="button" className="task-link" onClick={onReview}>
               {question.review > 0
-                ? "Review step " + question.review
-                : "Review where to find it"}
+                ? tr("Review step {n}", { n: question.review })
+                : tr("Review where to find it")}
             </button>
           )}
         </div>
@@ -459,10 +472,10 @@ export function TaskPage({
     field,
   });
   const sections = [
-    ["what", glossary ? "What it is" : "What to do", Target],
-    ["where", "Where to find it", MapPin],
-    ["how", glossary ? "How to use it" : "How to do it", ListOrdered],
-    ["questions", "Questions", CircleHelp],
+    ["what", glossary ? tr("What it is") : tr("What to do"), Target],
+    ["where", tr("Where to find it"), MapPin],
+    ["how", glossary ? tr("How to use it") : tr("How to do it"), ListOrdered],
+    ["questions", tr("Questions"), CircleHelp],
   ] as const;
   const progress =
     (checked.length + (result.passed ? total : 0)) /
@@ -481,21 +494,24 @@ export function TaskPage({
     setGraded(true);
     if (pass) {
       const note = result.passed
-        ? "You already earned this reward."
+        ? tr("You already earned this reward.")
         : onPass?.({ firstTry, correct, total });
       setMessage(
-        "Passed! " +
-          (firstTry && !result.passed ? "First-try bonus applied. " : "") +
-          (note || ""),
+        [
+          tr("Passed!"),
+          firstTry && !result.passed && tr("First-try bonus applied."),
+          note,
+        ]
+          .filter(Boolean)
+          .join(" "),
       );
     } else {
       onFail?.();
       setMessage(
-        "You need " +
-          requiredCorrect(total) +
-          " of " +
-          total +
-          " to pass. Review the steps and try again.",
+        tr(
+          "You need {count} of {total} to pass. Review the steps and try again.",
+          { count: requiredCorrect(total), total },
+        ),
       );
     }
   }
@@ -511,20 +527,22 @@ export function TaskPage({
 
   return (
     <div className="task-layout">
-      <nav className="task-menu card" aria-label="Task sections">
+      <nav className="task-menu card" aria-label={tr("Task sections")}>
         {engineMenu && (
           <div className="task-engine-menu">
-            <small className="task-engine-menu-title">Engine</small>
+            <small className="task-engine-menu-title">{tr("Engine")}</small>
             <EngineTabs engine={engine} item={item} vertical />
           </div>
         )}
         <div className="task-menu-progress">
           <small>
             {result.passed
-              ? "Complete ✓"
-              : Math.round(progress * 100) + "% complete"}
+              ? tr("Complete ✓")
+              : tr("{percent}% complete", {
+                  percent: Math.round(progress * 100),
+                })}
           </small>
-          <Progress value={progress * 100} label="Task progress" />
+          <Progress value={progress * 100} label={tr("Task progress")} />
         </div>
         <ol className="task-menu-list">
           {sections.map(([key, label, Icon], index) => {
@@ -535,8 +553,8 @@ export function TaskPage({
                   ? result.passed
                     ? "✓"
                     : unlocked
-                      ? "Ready"
-                      : "Locked"
+                      ? tr("Ready")
+                      : tr("Locked")
                   : "";
             return (
               <li key={key}>
@@ -564,7 +582,7 @@ export function TaskPage({
             (engine === "visual" ? "" : "&engine=" + engine)
           }
         >
-          Ask the AI Assistant
+          {tr("Ask the AI Assistant")}
         </Link>
         {aside}
       </nav>
@@ -577,19 +595,21 @@ export function TaskPage({
               ①
             </span>
             <Target size={18} aria-hidden />
-            {glossary ? "WHAT IT IS" : "WHAT TO DO"}
+            {glossary ? tr("WHAT IT IS") : tr("WHAT TO DO")}
           </h2>
-          <p className="task-goal">{item.what.goal}</p>
+          <p className="task-goal" {...inEnglish}>
+            {item.what.goal}
+          </p>
           <div className="task-what-grid">
             <div className="stack">
               <div>
-                <h3>Why it matters</h3>
-                <p>{item.what.why}</p>
+                <h3>{tr("Why it matters")}</h3>
+                <p {...inEnglish}>{item.what.why}</p>
               </div>
               {!glossary && (
                 <div>
-                  <h3>End result</h3>
-                  <p>{item.what.result}</p>
+                  <h3>{tr("End result")}</h3>
+                  <p {...inEnglish}>{item.what.result}</p>
                 </div>
               )}
             </div>
@@ -603,31 +623,37 @@ export function TaskPage({
           {!glossary && (
             <dl className="task-info">
               <div>
-                <dt>Difficulty</dt>
-                <dd>{item.what.difficulty}</dd>
+                <dt>{tr("Difficulty")}</dt>
+                <dd>{tr(item.what.difficulty)}</dd>
               </div>
               <div>
-                <dt>Time</dt>
-                <dd>{item.what.minutes} min</dd>
+                <dt>{tr("Time")}</dt>
+                <dd>{tr("{minutes} min", { minutes: item.what.minutes })}</dd>
               </div>
               <div>
-                <dt>Reward</dt>
-                <dd>
-                  +{item.what.reward.xp} XP · +{item.what.reward.gems} gems
-                </dd>
+                <dt>{tr("Reward")}</dt>
+                <dd>{tr("+{xp} XP · +{gems} gems", item.what.reward)}</dd>
               </div>
               <div>
-                <dt>Engines</dt>
+                <dt>{tr("Engines")}</dt>
                 <dd>
                   {engines
                     .filter((id) => item.where[id]?.available)
-                    .map((id) => engineNames[id])
-                    .join(", ")}
+                    .map((id, n) => (
+                      <Fragment key={id}>
+                        {n > 0 && (rtl() ? "، " : ", ")}
+                        <bdi>{tr(engineNames[id])}</bdi>
+                      </Fragment>
+                    ))}
                 </dd>
               </div>
               <div>
-                <dt>Prerequisites</dt>
-                <dd>{item.what.prerequisites.join(", ")}</dd>
+                <dt>{tr("Prerequisites")}</dt>
+                {item.what.prerequisites.join() === "None" ? (
+                  <dd>{tr("None")}</dd>
+                ) : (
+                  <dd {...inEnglish}>{item.what.prerequisites.join(", ")}</dd>
+                )}
               </div>
             </dl>
           )}
@@ -642,40 +668,57 @@ export function TaskPage({
               ②
             </span>
             <MapPin size={18} aria-hidden />
-            WHERE TO FIND IT
+            {tr("WHERE TO FIND IT")}
           </h2>
           {engineMenu ? (
             <p className="muted small">
-              Showing <strong>{engineNames[engine]}</strong>. Change the engine
-              in the menu on the left.
+              {tr("Showing")}{" "}
+              <strong>
+                <bdi>{tr(engineNames[engine])}</bdi>
+              </strong>
+              . {tr("Change the engine in the task menu.")}
             </p>
           ) : engines.length > 1 ? (
             <EngineTabs engine={engine} item={item} />
           ) : (
             <p className="muted small">
-              This lesson is only for <strong>{engineNames[engine]}</strong>.
+              {tr("This lesson is only for")}{" "}
+              <strong>
+                <bdi>{tr(engineNames[engine])}</bdi>
+              </strong>
+              .
             </p>
           )}
           {where && (
             <div className="stack">
               {!where.available && (
                 <p className="task-note">
-                  <strong>Not built into {engineNames[engine]}.</strong> Closest
-                  alternative: {where.notes}
+                  <strong>
+                    {tr("Not built into {engine}.", {
+                      engine: tr(engineNames[engine]),
+                    })}
+                  </strong>{" "}
+                  {tr("Closest alternative:")}{" "}
+                  <span {...inEnglish}>{where.notes}</span>
                 </p>
               )}
               <p className="task-name">
-                {glossary ? "In " + engineNames[engine] + " it is called " : ""}
-                <strong>{where.name}</strong>
+                {glossary &&
+                  tr("In {engine} it is called", {
+                    engine: tr(engineNames[engine]),
+                  }) + " "}
+                <strong {...inEnglish}>{where.name}</strong>
                 {!where.verified && (
                   <span className="task-warn">
-                    <TriangleAlert size={14} aria-hidden /> Check in your
-                    version
+                    <TriangleAlert size={14} aria-hidden />{" "}
+                    {tr("Check in your version")}
                   </span>
                 )}
               </p>
               <Breadcrumbs trails={where.breadcrumb} />
-              {where.available && where.notes && <p>{where.notes}</p>}
+              {where.available && where.notes && (
+                <p {...inEnglish}>{where.notes}</p>
+              )}
               <figure className="task-shot">
                 <div className="task-shot-frame">
                   <EditorPhoto
@@ -683,23 +726,24 @@ export function TaskPage({
                     name={engine + "_panel"}
                     size="1000×560"
                     src={where.image}
-                    alt={
-                      engineNames[engine] +
-                      " editor with the " +
-                      where.panel +
-                      " highlighted"
-                    }
+                    alt={tr("{engine} editor with the {panel} highlighted", {
+                      engine: tr(engineNames[engine]),
+                      panel: where.panel,
+                    })}
                   />
                   {where.image && <Highlights boxes={where.highlight} />}
                 </div>
                 <figcaption>
                   <span className="task-highlight" aria-hidden />
-                  Highlighted panel: <strong>{where.panel}</strong>
+                  {tr("Highlighted panel:")}{" "}
+                  <strong {...inEnglish}>{where.panel}</strong>
                 </figcaption>
               </figure>
               {where.docs && (
                 <a href={where.docs} target="_blank" rel="noreferrer">
-                  Official {engineNames[engine]} documentation
+                  {tr("Official {engine} documentation", {
+                    engine: tr(engineNames[engine]),
+                  })}
                 </a>
               )}
             </div>
@@ -712,11 +756,14 @@ export function TaskPage({
               ③
             </span>
             <ListOrdered size={18} aria-hidden />
-            {glossary ? "HOW TO USE IT" : "HOW TO DO IT"}
+            {glossary ? tr("HOW TO USE IT") : tr("HOW TO DO IT")}
           </h2>
           <p className="muted small">
-            Steps for <strong>{engineNames[engine]}</strong>. Tick each step as
-            you finish it; your progress is saved.
+            {tr("Steps for")}{" "}
+            <strong>
+              <bdi>{tr(engineNames[engine])}</bdi>
+            </strong>
+            . {tr("Tick each step as you finish it; your progress is saved.")}
           </p>
           <ol className="task-steps">
             {steps.map((step, index) => {
@@ -739,10 +786,14 @@ export function TaskPage({
                     <span className="task-step-num" aria-hidden>
                       {index + 1}
                     </span>
-                    <span>{step.action}</span>
+                    <span {...inEnglish}>{step.action}</span>
                   </label>
                   <div className="task-step-body">
-                    <ol className="task-crumbs small" aria-label="Location">
+                    <ol
+                      className="task-crumbs small"
+                      dir="ltr"
+                      aria-label={tr("Location")}
+                    >
                       <MapPin size={13} aria-hidden />
                       {chipsOf(step.where).map((part, n) => (
                         <li key={n}>
@@ -751,7 +802,9 @@ export function TaskPage({
                               ▸
                             </span>
                           )}
-                          <span className="task-chip">{part}</span>
+                          <span className="task-chip" {...inEnglish}>
+                            {part}
+                          </span>
                         </li>
                       ))}
                     </ol>
@@ -765,7 +818,10 @@ export function TaskPage({
                             name={"step_" + (index + 1)}
                             size="1000×560"
                             src={step.image}
-                            alt={"Step " + (index + 1) + ": " + step.action}
+                            alt={tr("Step {n}: {title}", {
+                              n: index + 1,
+                              title: step.action,
+                            })}
                           />
                           {step.image && <Highlights boxes={step.highlight} />}
                         </div>
@@ -778,14 +834,11 @@ export function TaskPage({
                           name={"step_" + (index + 1) + "_" + (n + 2)}
                           size="1000×560"
                           src={extra.image}
-                          alt={
-                            "Step " +
-                            (index + 1) +
-                            ", photo " +
-                            (n + 2) +
-                            ": " +
-                            (extra.caption[0] ?? step.action)
-                          }
+                          alt={tr("Step {n}, photo {photo}: {title}", {
+                            n: index + 1,
+                            photo: n + 2,
+                            title: extra.caption[0] ?? step.action,
+                          })}
                         />
                         <PhotoCaption lines={extra.caption} />
                       </figure>
@@ -793,8 +846,11 @@ export function TaskPage({
                     {step.code && <CodeSnippet snippet={step.code} />}
                     {step.see && (
                       <p className="task-see">
-                        <Check size={14} aria-hidden /> You should now see:{" "}
-                        {step.see}
+                        <Check size={14} aria-hidden />{" "}
+                        <span>
+                          {tr("You should now see:")}{" "}
+                          <span {...inEnglish}>{step.see}</span>
+                        </span>
                       </p>
                     )}
                   </div>
@@ -814,19 +870,26 @@ export function TaskPage({
                 onError={fallbackToWeb(how.video.src)}
               />
               <figcaption>
-                <strong>Watch the result.</strong> {how.video.caption}
+                <strong>{tr("Watch the result.")}</strong>{" "}
+                <span {...inEnglish}>{how.video.caption}</span>
               </figcaption>
             </figure>
           )}
           {how?.check && (
             <p className="task-see">
-              <Check size={14} aria-hidden /> <strong>Check it worked:</strong>{" "}
-              {how.check}
+              <Check size={14} aria-hidden />{" "}
+              <span>
+                <strong>{tr("Check it worked:")}</strong>{" "}
+                <span {...inEnglish}>{how.check}</span>
+              </span>
             </p>
           )}
           <div className="task-steps-done">
             <span role="status">
-              {checked.length} of {steps.length} steps done
+              {tr("{count} of {total} steps done", {
+                count: checked.length,
+                total: steps.length,
+              })}
             </span>
             <Button
               variant="primary"
@@ -836,18 +899,20 @@ export function TaskPage({
                 focusSection(anchor("questions"));
               }}
             >
-              I've done it
+              {tr("I've done it")}
             </Button>
           </div>
           {how?.mistakes.length ? (
             <div className="task-mistakes">
-              <h3>Common mistakes</h3>
+              <h3>{tr("Common mistakes")}</h3>
               <ul>
                 {how.mistakes.map((mistake, index) => (
                   <li key={index}>
-                    <span className="task-problem">{mistake.problem}</span>
+                    <span className="task-problem" {...inEnglish}>
+                      {mistake.problem}
+                    </span>
                     <ArrowRight size={14} aria-hidden />
-                    <span>{mistake.fix}</span>
+                    <span {...inEnglish}>{mistake.fix}</span>
                   </li>
                 ))}
               </ul>
@@ -855,19 +920,21 @@ export function TaskPage({
           ) : null}
           {item.practice && (
             <p className="task-practice">
-              <strong>Try it in the app:</strong>{" "}
+              <strong>{tr("Try it in the app:")}</strong>{" "}
               <Link className="button" to={item.practice.to}>
-                {item.practice.label}
+                <span {...inEnglish}>{item.practice.label}</span>
               </Link>
             </p>
           )}
           {glossary && links.length > 0 && (
             <div>
-              <h3>Used in these tasks</h3>
+              <h3>{tr("Used in these tasks")}</h3>
               <ul className="task-used">
                 {links.map(({ id, entry }) => (
                   <li key={id}>
-                    <Link to={itemRoute(id)}>{entry?.title}</Link>
+                    <Link to={itemRoute(id)} {...inEnglish}>
+                      {entry?.title}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -888,19 +955,28 @@ export function TaskPage({
               ④
             </span>
             <CircleHelp size={18} aria-hidden />
-            QUESTIONS
+            {tr("QUESTIONS")}
           </h2>
           {!unlocked ? (
             <p className="task-locked">
-              <Lock size={15} aria-hidden /> Finish the steps first. Tick every
-              step or press “I've done it” to unlock {total} questions.
+              <Lock size={15} aria-hidden />{" "}
+              {tr(
+                "Finish the steps first. Tick every step or press “I've done it” to unlock {total} questions.",
+                { total },
+              )}
             </p>
           ) : (
             <p className="muted small">
-              Answer {total} questions. Pass with {requiredCorrect(total)} of{" "}
-              {total}. Passing on the first try earns a 1.5× bonus.
+              {tr(
+                "Answer {total} questions. Pass with {count} of {total}. Passing on the first try earns a 1.5× bonus.",
+                { total, count: requiredCorrect(total) },
+              )}
               {result.passed &&
-                " Passed ✓ · best " + result.best + " of " + result.total + "."}
+                " " +
+                  tr("Passed ✓ · best {count} of {total}.", {
+                    count: result.best,
+                    total: result.total,
+                  })}
             </p>
           )}
           <div className="task-questions">
@@ -934,9 +1010,9 @@ export function TaskPage({
             {graded ? (
               <>
                 <strong role="status">
-                  {correct} of {total} correct
+                  {tr("{count} of {total} correct", { count: correct, total })}
                 </strong>
-                <Button onClick={retry}>Try again</Button>
+                <Button onClick={retry}>{tr("Try again")}</Button>
               </>
             ) : (
               <Button
@@ -944,7 +1020,7 @@ export function TaskPage({
                 disabled={!unlocked || !ready}
                 onClick={grade}
               >
-                Check answers
+                {tr("Check answers")}
               </Button>
             )}
           </div>
@@ -956,20 +1032,27 @@ export function TaskPage({
         </section>
 
         {footer}
-        <section className="card task-summary" aria-label="Task summary">
+        <section className="card task-summary" aria-label={tr("Task summary")}>
           <div>
-            <h2>Summary</h2>
-            <p>
+            <h2>{tr("Summary")}</h2>
+            <p {...inEnglish}>
               {glossary ? item.title + ": " : ""}
               {item.what.goal}
             </p>
             <p className="muted small">
-              {checked.length} of {steps.length} steps ·{" "}
+              {tr("{count} of {total} steps", {
+                count: checked.length,
+                total: steps.length,
+              })}{" "}
+              ·{" "}
               {result.passed
-                ? "Questions passed (" + result.best + "/" + result.total + ")"
+                ? tr("Questions passed ({count}/{total})", {
+                    count: result.best,
+                    total: result.total,
+                  })
                 : result.attempts
-                  ? "Questions not passed yet"
-                  : "Questions not tried yet"}
+                  ? tr("Questions not passed yet")
+                  : tr("Questions not tried yet")}
             </p>
           </div>
           <div className="task-summary-actions">
@@ -982,7 +1065,8 @@ export function TaskPage({
               className="button quiet"
               to={"/help/bug?task=" + encodeURIComponent(reportTask)}
             >
-              <Flag size={14} aria-hidden /> Report a mistake in this task
+              <Flag size={14} aria-hidden />{" "}
+              {tr("Report a mistake in this task")}
             </Link>
           </div>
         </section>

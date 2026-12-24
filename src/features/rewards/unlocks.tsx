@@ -1,3 +1,4 @@
+import { msg, tr } from "../../i18n";
 import { Link } from "react-router-dom";
 import { Card, Heading, Progress } from "../../components/ui";
 import { useRewards } from "./service";
@@ -13,30 +14,33 @@ export default function Unlocks() {
   return (
     <div className="stack">
       <Heading
-        title="Unlocks"
-        subtitle={
-          "Level " +
-          level +
-          " · Earn rewards by completing chapters and lessons."
-        }
+        title={tr("Unlocks")}
+        subtitle={tr(
+          "Level {level} · Earn rewards by completing chapters and lessons.",
+          { level },
+        )}
       />
       <div className="split">
         {(
           [
-            ["Extra project slot", 3, extraProject],
-            ["Full sound library", 5, soundLibrary],
+            [msg("Extra project slot"), 3, extraProject],
+            [msg("Full sound library"), 5, soundLibrary],
           ] as const
         ).map(([label, goal, earned]) => (
           <Card key={label} className="stack">
-            <h2>{label}</h2>
-            <p>{earned ? "Unlocked" : "Unlock at level " + goal}</p>
+            <h2>{tr(label)}</h2>
+            <p>
+              {earned
+                ? tr("Unlocked")
+                : tr("Unlock at level {level}", { level: goal })}
+            </p>
             <Progress
               value={Math.min(100, ((level - 1) * 100) / (goal - 1))}
-              label={label + " progress"}
+              label={tr("{name} progress", { name: tr(label) })}
             />
             {earned && (
               <Link className="button" to="/create">
-                Open Create
+                {tr("Open Create")}
               </Link>
             )}
           </Card>

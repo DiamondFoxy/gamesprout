@@ -28,7 +28,7 @@ test("rewards are grouped, earned by progress and equipped", async ({
   await expect(
     crown.getByRole("button", { name: "Locked · Reach level 8" }),
   ).toBeDisabled();
-  await expect(page.locator(".badge-tile").first()).toContainText("/");
+  await expect(page.locator(".badge-tile").first()).toContainText("0 of 3");
   await page.goto("/#/paths");
   await expect(page.locator(".path-card .course-badge").first()).toBeVisible();
 });
