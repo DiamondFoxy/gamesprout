@@ -127,6 +127,12 @@ export const assistantEngines = [
   ["custom", "My own engine"],
 ] as const;
 /** Engines with lessons in the knowledge pack. */
-export const documentedEngines = ["unity", "unreal", "godot", "roblox"];
+export const documentedEngines = [
+  "unity",
+  "unreal",
+  "godot",
+  "roblox",
+  "gamemaker",
+];
 export const levels = ["Beginner", "Intermediate", "Advanced"] as const;
 export type Level = (typeof levels)[number];

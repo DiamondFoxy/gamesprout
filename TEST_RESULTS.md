@@ -8,7 +8,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Unit tests (Vitest)                   | 195 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 231 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
+| Browser tests, desktop and phone size | 247 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -30,6 +30,13 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 - All 100 links were opened on 24 December 2026. Most answered the link script. Six websites refuse scripts and were opened in other ways.
 - Search, type and licence filters, reload, empty result, licence text and links on desktop and phone size.
+
+**GameMaker Starter**
+
+- GameMaker built and ran the finished game with its own tools. The keys were pressed by a test object: the player moved, all three coins were counted, the win message showed, a wall of blocks stopped the player, and R started the game again with 0 coins.
+- The simpler code from the earlier lessons moved the player and printed "Coin collected".
+- In the GameMaker window: the start page, new project page, sprite size, fill and ellipse tools, origin, new object, event menus, the choice between GML Code and GML Visual, dragging an object into the room, Run with F5 and Stop.
+- Every lesson opens and keeps its ticked steps after a reload, as a guest, a learner and an admin, on desktop and phone size. The course filter, both searches, the first guide and the GML code box were tested.
 
 **Roblox Studio Starter**
 

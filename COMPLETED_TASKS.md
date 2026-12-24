@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 010 (25 December 2026)
+
+**GameMaker Starter** (Tutorials, GameMaker; free for everyone)
+
+- Six lessons that build a small coin game: a project and a room, sprites and objects, movement in GML, a coin, a score, and walls with a win message and a restart key.
+- Pictures are from GameMaker LTS 2026, without a user name or the owner's projects. A step shows no picture where the only one available has later code in it.
+- Every script was run in GameMaker, and two error messages in the lessons were copied from real errors. Functions were checked in the official manual.
+- GameMaker is in the Tutorials filter, the first guide, the search and the AI Assistant's lesson search. GML code is coloured.
+- Fixed: a picture label near the right edge made a lesson wider than a phone screen. The tests now catch this.
+
 ## Checkpoint 009 (25 December 2026)
 
 **Roblox Studio Starter** (Tutorials, Roblox; free for everyone)

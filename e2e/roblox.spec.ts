@@ -26,9 +26,10 @@ for (const role of ["guest", "free", "admin"] as const)
       );
       await expect(page.getByRole("group", { name: "Engine" })).toHaveCount(0);
       await expect(page.locator("main div.slot")).toHaveCount(0);
-      const wide = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
-      );
+      // A phone screen stretches to fit, so compare with the size we asked for.
+      const wide =
+        (await page.evaluate(() => document.documentElement.scrollWidth)) -
+        page.viewportSize()!.width;
       expect(wide, goal).toBeLessThanOrEqual(0);
       if (index === 3)
         await page.screenshot({

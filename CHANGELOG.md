@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add GameMaker Starter: a free course of six lessons that builds a small coin game, from an empty project to walls, a score and an ending. Choose GameMaker in Tutorials or in the first guide, or search for it.
+- Fix lessons that were slightly wider than a phone screen because of a picture label.
 - Add Roblox Studio Starter: a free course of six lessons that builds a small coin game, from an empty place to a score and lava. Choose Roblox in Tutorials or in the first guide, or search for it.
 - Add Cinematics Lab: put camera shots in order, change their size, movement, length and cut or fade, and play them as a short cutscene. It shows where each setting is in Unity, Unreal and Godot.
 - Add Animation Lab: set keyframes on a timeline, change the easing, frame rate, loop and onion skin, and see the movement at once.

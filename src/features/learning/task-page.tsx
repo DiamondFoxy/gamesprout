@@ -18,6 +18,7 @@ import {
 import hljs from "highlight.js/lib/core";
 import csharp from "highlight.js/lib/languages/csharp";
 import cpp from "highlight.js/lib/languages/cpp";
+import gml from "highlight.js/lib/languages/gml";
 import lua from "highlight.js/lib/languages/lua";
 import python from "highlight.js/lib/languages/python";
 import { Button, Progress, Slot } from "../../components/ui";
@@ -49,6 +50,7 @@ import {
 import "./task-page.css";
 hljs.registerLanguage("csharp", csharp);
 hljs.registerLanguage("cpp", cpp);
+hljs.registerLanguage("gml", gml);
 hljs.registerLanguage("lua", lua);
 hljs.registerLanguage("python", python);
 
@@ -58,6 +60,7 @@ const languageNames: Record<Snippet["lang"], string> = {
   blueprint: "Blueprint nodes",
   gdscript: "GDScript",
   luau: "Luau",
+  gml: "GML",
   nodes: "Visual Editor nodes",
   text: "Text",
 };
@@ -66,6 +69,7 @@ const highlightAs: Partial<Record<Snippet["lang"], string>> = {
   cpp: "cpp",
   gdscript: "python",
   luau: "lua",
+  gml: "gml",
 };
 
 export function CodeSnippet({ snippet }: { snippet: Snippet }) {
@@ -110,7 +114,11 @@ function Highlights({ boxes }: { boxes?: { label: string; box: number[] }[] }) {
       {boxes?.map(({ label, box: [x, y, w, h] }) => (
         <span
           key={label + x + y}
-          className={"task-shot-box" + (y < 6 ? " is-top" : "")}
+          className={
+            "task-shot-box" +
+            (y < 6 ? " is-top" : "") +
+            (x > 60 ? " is-end" : "")
+          }
           style={{
             left: x + "%",
             top: y + "%",

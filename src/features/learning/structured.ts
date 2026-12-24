@@ -5,9 +5,10 @@
  * admin edits or by the public content feed.
  */
 export const engineIds = ["visual", "unity", "unreal", "godot"] as const;
-/** Roblox Studio has its own lessons; the shared lessons don't cover it. */
-export type EngineId = (typeof engineIds)[number] | "roblox";
+/** Roblox Studio and GameMaker have their own lessons; the shared lessons don't cover them. */
+export type EngineId = (typeof engineIds)[number] | "roblox" | "gamemaker";
 export const engineNames: Record<EngineId, string> = {
+  gamemaker: "GameMaker",
   visual: "Our Visual Editor",
   unity: "Unity 6 LTS",
   unreal: "Unreal 5.4+",
@@ -15,6 +16,7 @@ export const engineNames: Record<EngineId, string> = {
   roblox: "Roblox Studio",
 };
 export const engineShort: Record<EngineId, string> = {
+  gamemaker: "GameMaker",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -29,8 +31,16 @@ export const kindFolders: Record<ItemKind, string> = {
 };
 
 export interface Snippet {
-  /** csharp (Unity), blueprint / cpp (Unreal), gdscript (Godot), luau (Roblox), nodes (our editor) */
-  lang: "csharp" | "cpp" | "blueprint" | "gdscript" | "luau" | "nodes" | "text";
+  /** csharp (Unity), blueprint / cpp (Unreal), gdscript (Godot), luau (Roblox), gml (GameMaker), nodes (our editor) */
+  lang:
+    | "csharp"
+    | "cpp"
+    | "blueprint"
+    | "gdscript"
+    | "luau"
+    | "gml"
+    | "nodes"
+    | "text";
   text: string;
 }
 export interface What {

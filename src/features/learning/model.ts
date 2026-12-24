@@ -53,6 +53,7 @@ export const categories = [
   "Unreal",
   "Godot",
   "Roblox",
+  "GameMaker",
   "Game Design",
   "Art",
   "Audio",

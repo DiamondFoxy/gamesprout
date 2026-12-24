@@ -17,6 +17,15 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
+**GameMaker Starter**
+
+- Checked in GameMaker LTS 2026 on Windows, without signing in. Other versions can look different. The Mac shortcut is the usual Mac key and was not tested.
+- The last button for a new project (Let's Go!), the colour picker and holding Alt to place copies were not used in GameMaker. They come from the official manual and GameMaker's own hints.
+- The test project was built from GameMaker's blank template by a script, with the same objects, code and sizes as the lessons. Nobody has followed the lessons from start to finish by hand yet.
+- Exporting a finished game was not tested and is not part of the course.
+- Lessons are in English only. Code Lab has no GameMaker exercises.
+- The warning below about publishing the online content also applies to these lessons.
+
 **Roblox Studio Starter**
 
 - The scripts were tested in a place file with the same parts and numbers as the lessons. Studio's own Baseplate template was not opened, and the jumps to the second and third platform were not walked.

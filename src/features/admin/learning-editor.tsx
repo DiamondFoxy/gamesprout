@@ -445,6 +445,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                                         unreal: "blueprint",
                                         godot: "gdscript",
                                         roblox: "luau",
+                                        gamemaker: "gml",
                                       } as const
                                     )[engine],
                                   text: event.target.value,

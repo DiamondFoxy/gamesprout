@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and at least 40 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(178);
+    expect(count("tutorial")).toBe(190);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBeGreaterThanOrEqual(40);
   });
@@ -74,20 +74,26 @@ describe("structured learning content", () => {
     }
   });
 
-  it("keeps the Roblox course to Roblox Studio and the others without it", () => {
+  it("keeps the Roblox and GameMaker courses to their own engine", () => {
     const own = items.filter((item) => item.engines);
-    expect(own).toHaveLength(12);
+    expect(own).toHaveLength(24);
     for (const item of own) {
-      expect(item.id).toMatch(/^roblox-studio-starter-\d-s[12]$/);
-      expect(Object.keys(item.where)).toEqual(["roblox"]);
-      expect(Object.keys(item.how)).toEqual(["roblox"]);
+      const [engine] = item.engines!;
+      expect(item.id).toMatch(
+        engine === "roblox"
+          ? /^roblox-studio-starter-\d-s[12]$/
+          : /^gamemaker-starter-\d-s[12]$/,
+      );
+      expect(["roblox", "gamemaker"]).toContain(engine);
+      expect(Object.keys(item.where)).toEqual([engine]);
+      expect(Object.keys(item.how)).toEqual([engine]);
       expect(new Set(item.questions.map((q) => q.options.join())).size).toBe(3);
     }
     for (const item of items.filter((entry) => !entry.engines))
       expect(Object.keys(item.where), item.id).toHaveLength(4);
   });
 
-  it("shows real Unity, Unreal and Roblox screenshots with highlights inside the photo", () => {
+  it("shows real Unity, Unreal, Roblox and GameMaker screenshots with highlights inside the photo", () => {
     for (const item of items)
       for (const engine of enginesOf(item)) {
         if (engine === "visual" || engine === "godot") continue;

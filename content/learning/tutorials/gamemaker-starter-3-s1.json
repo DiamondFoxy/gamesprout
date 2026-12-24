@@ -1,0 +1,167 @@
+{
+  "id": "gamemaker-starter-3-s1",
+  "kind": "tutorial",
+  "title": "Move with the keyboard: Move with the arrow keys",
+  "parent": "gamemaker-starter-3",
+  "order": 1,
+  "what": {
+    "goal": "Add two events to obj_player so the arrow keys move it around the room.",
+    "why": "Events tell GameMaker when to run your code. Create runs once at the start and Step runs again and again while the game is on.",
+    "result": "A green square you can move in every direction.",
+    "image": "/learning/photo/gamemaker/play.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Sprites and objects"]
+  },
+  "engines": ["gamemaker"],
+  "where": {
+    "gamemaker": {
+      "available": true,
+      "name": "Step event",
+      "breadcrumb": [["obj_player", "Add Event", "Step", "Step"]],
+      "panel": "Object editor and its Events list",
+      "image": "/learning/photo/gamemaker/object.jpg",
+      "notes": "GameMaker’s language is called GML. keyboard_check gives 1 while a key is held down and 0 when it isn’t.",
+      "verified": true,
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/keyboard_check.htm",
+      "highlight": [
+        {
+          "label": "Events",
+          "box": [51.4, 1.9, 46.7, 64.3]
+        }
+      ]
+    }
+  },
+  "how": {
+    "gamemaker": {
+      "steps": [
+        {
+          "action": "Double-click obj_player to open it.",
+          "where": "Asset Browser ▸ obj_player",
+          "image": "/learning/photo/gamemaker/room.jpg",
+          "highlight": [
+            {
+              "label": "Asset Browser",
+              "box": [85.2, 7.9, 14, 38]
+            }
+          ]
+        },
+        {
+          "action": "Press Add Event and choose Create.",
+          "where": "Object editor ▸ Add Event ▸ Create",
+          "image": "/learning/photo/gamemaker/addevent.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [74.6, 45.1, 21, 3.6]
+            }
+          ]
+        },
+        {
+          "action": "If GameMaker asks for a scripting language, choose GML Code and press OK.",
+          "where": "Scripting Preference ▸ GML Code",
+          "image": "/learning/photo/gamemaker/language.jpg",
+          "see": "An empty code window.",
+          "highlight": [
+            {
+              "label": "GML Code",
+              "box": [6.1, 22.3, 40.5, 39.6]
+            }
+          ]
+        },
+        {
+          "action": "Type this line. It sets the speed of the player.",
+          "where": "Code window ▸ Create",
+          "image": "",
+          "code": {
+            "lang": "gml",
+            "text": "move_speed = 4;"
+          }
+        },
+        {
+          "action": "Press Add Event again. Choose Step, then Step.",
+          "where": "Object editor ▸ Add Event ▸ Step",
+          "image": "/learning/photo/gamemaker/addevent.jpg",
+          "highlight": [
+            {
+              "label": "Step",
+              "box": [74.6, 56.5, 21, 3.6]
+            }
+          ]
+        },
+        {
+          "action": "Type this code.",
+          "where": "Code window ▸ Step",
+          "image": "",
+          "code": {
+            "lang": "gml",
+            "text": "var _x = keyboard_check(vk_right) - keyboard_check(vk_left);\nvar _y = keyboard_check(vk_down) - keyboard_check(vk_up);\n\nx += _x * move_speed;\ny += _y * move_speed;"
+          }
+        },
+        {
+          "action": "Press Run and hold the arrow keys.",
+          "where": "Toolbar ▸ Run (F5)",
+          "image": "/learning/photo/gamemaker/toolbar.jpg",
+          "see": "The square moves while you hold a key.",
+          "highlight": [
+            {
+              "label": "Run",
+              "box": [41.2, 16.2, 4, 13.1]
+            }
+          ]
+        }
+      ],
+      "check": "The green square moves with the arrow keys and stops when you let go.",
+      "mistakes": [
+        {
+          "problem": "An error says move_speed is “not set before reading it”.",
+          "fix": "Add the Create event to obj_player and check that it has the line move_speed = 4;"
+        },
+        {
+          "problem": "The square does not move.",
+          "fix": "Click the game window first, so it gets the keys. Then check that the code is in the Step event."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which event runs again and again while the game is on?",
+      "options": ["Step", "Create", "Destroy"],
+      "correct": 0,
+      "explanation": "Create runs once when the object appears. Step runs many times each second, so it is the place for movement.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In GameMaker, where do you find Step event?",
+      "options": [
+        "obj_player ▸ Add Event ▸ Step ▸ Step",
+        "Asset Browser ▸ ⊕ ▸ Sprites ▸ Create",
+        "obj_player ▸ Add Event ▸ Collision ▸ obj_coin"
+      ],
+      "correct": 0,
+      "explanation": "GameMaker: obj_player ▸ Add Event ▸ Step ▸ Step. It is in the Object editor and its Events list.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these GameMaker steps in order.",
+      "options": [
+        "Double-click obj_player to open it.",
+        "Press Add Event and choose Create.",
+        "If GameMaker asks for a scripting language, choose GML Code and press OK.",
+        "Type this line. It sets the speed of the player."
+      ],
+      "correct": 0,
+      "explanation": "In GameMaker: 1. Double-click obj_player to open it. 2. Press Add Event and choose Create. 3. If GameMaker asks for a scripting language, choose GML Code and press OK. 4. Type this line. It sets the speed of the player.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

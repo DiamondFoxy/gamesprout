@@ -10,7 +10,7 @@
 | Unreal Engine        | Yes    | Yes     | Yes              | Yes   | 5.9                      |
 | Godot                | Yes    | Yes     | Yes              | Yes   | 4.8                      |
 | Roblox Studio        | No     | Yes     | Yes              | Yes   | Yes                      |
-| GameMaker            | No     | No      | A few            | Yes   | LTS 2026                 |
+| GameMaker            | No     | Yes     | Yes              | Yes   | LTS 2026                 |
 | Clickteam Fusion 2.5 | No     | No      | One              | Yes   | Free edition             |
 | GDevelop             | No     | No      | One              | No    | No                       |
 | Phaser and web       | No     | No      | A few            | No    | Not needed               |

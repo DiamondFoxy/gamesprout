@@ -1,0 +1,208 @@
+{
+  "id": "gamemaker-starter-4-s1",
+  "kind": "tutorial",
+  "title": "Collect coins in GameMaker: Collect a coin",
+  "parent": "gamemaker-starter-4",
+  "order": 1,
+  "what": {
+    "goal": "Make a yellow coin that disappears when the player touches it.",
+    "why": "“When these two things touch, do that” is behind coins, doors, enemies and traps. In GameMaker this is called a Collision event.",
+    "result": "A coin that disappears when you move into it.",
+    "image": "/learning/photo/gamemaker/play.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Move with the keyboard"]
+  },
+  "engines": ["gamemaker"],
+  "where": {
+    "gamemaker": {
+      "available": true,
+      "name": "Collision event",
+      "breadcrumb": [["obj_player", "Add Event", "Collision", "obj_coin"]],
+      "panel": "Add Event list",
+      "image": "/learning/photo/gamemaker/addevent.jpg",
+      "notes": "This event is inside obj_player. In the code, other means the thing the player touched, so here it is the coin.",
+      "verified": true,
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/instance_destroy.htm",
+      "highlight": [
+        {
+          "label": "Add Event",
+          "box": [51.6, 43, 45.9, 4.3]
+        },
+        {
+          "label": "Collision",
+          "box": [74.6, 87, 21, 3.6]
+        }
+      ]
+    }
+  },
+  "how": {
+    "gamemaker": {
+      "steps": [
+        {
+          "action": "Make a sprite called spr_coin. Set its size to 32 as before.",
+          "where": "Asset Browser ▸ ⊕ ▸ Sprites ▸ Create",
+          "image": "/learning/photo/gamemaker/create.jpg",
+          "highlight": [
+            {
+              "label": "Sprites",
+              "box": [50.6, 73.1, 9.2, 15.6]
+            }
+          ]
+        },
+        {
+          "action": "Press Edit Image and pick a yellow. Choose the filled Ellipse tool and drag from one corner to the other.",
+          "where": "Image editor ▸ Toolbox ▸ Ellipse tool",
+          "image": "/learning/photo/gamemaker/image.jpg",
+          "see": "A yellow circle.",
+          "highlight": [
+            {
+              "label": "Colours",
+              "box": [82.3, 17.3, 16.7, 13.7]
+            },
+            {
+              "label": "Ellipse tool",
+              "box": [85, 50.4, 2.4, 3.9]
+            }
+          ]
+        },
+        {
+          "action": "Go back to the sprite editor and set Origin to Middle Centre.",
+          "where": "Sprite editor ▸ Origin",
+          "image": "/learning/photo/gamemaker/sprite.jpg",
+          "highlight": [
+            {
+              "label": "Origin",
+              "box": [70.2, 6.3, 28.3, 4.4]
+            }
+          ]
+        },
+        {
+          "action": "Make an object called obj_coin and give it spr_coin.",
+          "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
+          "image": "/learning/photo/gamemaker/create.jpg",
+          "highlight": [
+            {
+              "label": "Objects",
+              "box": [50.6, 39.7, 9.2, 15.6]
+            }
+          ]
+        },
+        {
+          "action": "Open Room1, select the Instances layer and drag one obj_coin to the right of the player.",
+          "where": "Room editor ▸ Instances layer",
+          "image": "/learning/photo/gamemaker/layers.jpg",
+          "highlight": [
+            {
+              "label": "Instances layer",
+              "box": [1.9, 12.7, 28.9, 4.1]
+            },
+            {
+              "label": "Room editor",
+              "box": [54.9, 7.7, 44.6, 91.4]
+            }
+          ]
+        },
+        {
+          "action": "Open obj_player. Press Add Event, choose Collision and then obj_coin.",
+          "where": "Object editor ▸ Add Event ▸ Collision ▸ obj_coin",
+          "image": "/learning/photo/gamemaker/addevent.jpg",
+          "highlight": [
+            {
+              "label": "Collision",
+              "box": [74.6, 87, 21, 3.6]
+            }
+          ]
+        },
+        {
+          "action": "Type this code.",
+          "where": "Code window ▸ obj_coin",
+          "image": "",
+          "code": {
+            "lang": "gml",
+            "text": "instance_destroy(other);\nshow_debug_message(\"Coin collected\");"
+          }
+        },
+        {
+          "action": "Press Run and move into the coin.",
+          "where": "Toolbar ▸ Run (F5)",
+          "image": "/learning/photo/gamemaker/toolbar.jpg",
+          "see": "The coin disappears.",
+          "highlight": [
+            {
+              "label": "Run",
+              "box": [41.2, 16.2, 4, 13.1]
+            }
+          ]
+        },
+        {
+          "action": "Look for your message at the bottom of GameMaker, then close the game window.",
+          "where": "Output window",
+          "image": "/learning/photo/gamemaker/message.jpg",
+          "see": "The line “Coin collected”.",
+          "highlight": [
+            {
+              "label": "Output",
+              "box": [0.2, 37.3, 99.4, 49.8]
+            }
+          ]
+        }
+      ],
+      "check": "The coin disappears and Output shows “Coin collected”.",
+      "mistakes": [
+        {
+          "problem": "The player disappears instead of the coin.",
+          "fix": "Write instance_destroy(other); with the word other. Without it, the object that runs the code is removed."
+        },
+        {
+          "problem": "Nothing happens when you touch the coin.",
+          "fix": "The Collision event must be in obj_player and must name obj_coin."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The Collision event is in obj_player. What does other mean in its code?",
+      "options": [
+        "The coin that was touched",
+        "The player",
+        "Every object in the room"
+      ],
+      "correct": 0,
+      "explanation": "other is the second thing in the collision. The code runs in the player, so other is the coin.",
+      "review": 6
+    },
+    {
+      "type": "location",
+      "prompt": "In GameMaker, where do you find Collision event?",
+      "options": [
+        "obj_player ▸ Add Event ▸ Step ▸ Step",
+        "obj_game ▸ Add Event ▸ Draw ▸ Draw GUI",
+        "obj_player ▸ Add Event ▸ Collision ▸ obj_coin"
+      ],
+      "correct": 2,
+      "explanation": "GameMaker: obj_player ▸ Add Event ▸ Collision ▸ obj_coin. It is in the Add Event list.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these GameMaker steps in order.",
+      "options": [
+        "Make a sprite called spr_coin. Set its size to 32 as before.",
+        "Press Edit Image and pick a yellow. Choose the filled Ellipse tool and drag from one corner to the other.",
+        "Go back to the sprite editor and set Origin to Middle Centre.",
+        "Make an object called obj_coin and give it spr_coin."
+      ],
+      "correct": 0,
+      "explanation": "In GameMaker: 1. Make a sprite called spr_coin. Set its size to 32 as before. 2. Press Edit Image and pick a yellow. Choose the filled Ellipse tool and drag from one corner to the other. 3. Go back to the sprite editor and set Origin to Middle Centre. 4. Make an object called obj_coin and give it spr_coin.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

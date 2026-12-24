@@ -13,10 +13,11 @@
 //   na: "Not built in. Closest alternative: ...",  // marks the feature unavailable
 //   notes: "Extra note",
 // }
-// `engines` on a lesson lists the only engines it covers (Roblox lessons).
+// `engines` on a lesson lists the only engines it covers (Roblox and GameMaker lessons).
 export const engines = ["visual", "unity", "unreal", "godot"];
 export const enginesOf = (spec) => spec.engines ?? engines;
 export const engineShort = {
+  gamemaker: "GameMaker",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -24,6 +25,7 @@ export const engineShort = {
   roblox: "Roblox Studio",
 };
 export const engineTitle = {
+  gamemaker: "GameMaker",
   visual: "our Visual Editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -154,6 +156,14 @@ export function question([
 
 // Where each engine starts a test run. Used by the generated "Test and improve" steps.
 export const play = {
+  gamemaker: {
+    name: "Run",
+    at: [["Toolbar", "Run (F5)"]],
+    panel: "Game window",
+    v: true,
+    docs: "https://manual.gamemaker.io/lts/en/Introduction/The_Start_Page.htm",
+    others: ["File ▸ Save Project", "Asset Browser ▸ Room1"],
+  },
   visual: {
     name: "Play",
     at: [["Create", "Your project", "Play"]],

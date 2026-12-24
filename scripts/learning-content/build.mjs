@@ -150,7 +150,7 @@ data.lessons.forEach((lesson, index) => {
                   .reverse()
                   .find(
                     ([, location]) =>
-                      !/\bPlay\b|Run |Your notes|Phone|Browser|Output window|Save to File/.test(
+                      !/\bPlay\b|Run |Your notes|Phone|Browser|Output window|Save to File|Save Project/.test(
                         location,
                       ),
                   )?.[1] ?? source.panel;

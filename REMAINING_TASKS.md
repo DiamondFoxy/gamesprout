@@ -7,7 +7,7 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 3. **Free resources, upkeep:** check the licences again every six months. `pnpm content:check` lists the ones that are due.
 4. **Pricing, second part:** regional prices, real payments (web and app stores), and optional online AI with your own key. The owner must choose a payment provider first.
 5. **Interactive workspaces:** Physics, Animation and Cinematics Labs are done. Joints, 3D, bones, sprite sheets, camera blends and saving your work could be added later.
-6. **More engine courses:** Roblox is done. GameMaker and Clickteam are next, because they are installed here.
+6. **More engine courses:** Roblox and GameMaker are done. Clickteam is next, because the free edition is installed here.
 7. **Longer courses:** game AI, multiplayer, audio, Blender, build your own engine.
 8. **Figma design system:** colours, text styles, buttons, cards and inputs as components.
 9. **Videos** with subtitles and transcripts for the new screens.

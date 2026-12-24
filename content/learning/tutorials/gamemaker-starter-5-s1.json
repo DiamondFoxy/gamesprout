@@ -1,0 +1,181 @@
+{
+  "id": "gamemaker-starter-5-s1",
+  "kind": "tutorial",
+  "title": "Show a score: Count the coins",
+  "parent": "gamemaker-starter-5",
+  "order": 1,
+  "what": {
+    "goal": "Show a Coins score on the screen and add one point for every coin.",
+    "why": "A score gives players a reason to collect things. Keeping it in its own object means every other object can use it.",
+    "result": "The text “Coins: 0” in the corner, which goes up with each coin.",
+    "image": "/learning/photo/gamemaker/play.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Collect coins in GameMaker"]
+  },
+  "engines": ["gamemaker"],
+  "where": {
+    "gamemaker": {
+      "available": true,
+      "name": "Draw GUI event",
+      "breadcrumb": [["obj_game", "Add Event", "Draw", "Draw GUI"]],
+      "panel": "Collision code window",
+      "image": "/learning/photo/gamemaker/collision.jpg",
+      "notes": "Draw GUI draws on top of the game. Position 0, 0 is the top left corner of the screen.",
+      "verified": true,
+      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Draw_Events.htm",
+      "highlight": [
+        {
+          "label": "Collision code",
+          "box": [42.2, 6, 57.8, 92]
+        }
+      ]
+    }
+  },
+  "how": {
+    "gamemaker": {
+      "steps": [
+        {
+          "action": "Make an object called obj_game. It does not need a sprite.",
+          "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
+          "image": "/learning/photo/gamemaker/create.jpg",
+          "highlight": [
+            {
+              "label": "Objects",
+              "box": [50.6, 39.7, 9.2, 15.6]
+            }
+          ]
+        },
+        {
+          "action": "Add a Create event to obj_game and type this line.",
+          "where": "Code window ▸ Create",
+          "image": "",
+          "code": {
+            "lang": "gml",
+            "text": "coins = 0;"
+          }
+        },
+        {
+          "action": "Press Add Event, choose Draw and then Draw GUI. Type this code.",
+          "where": "Code window ▸ Draw GUI",
+          "image": "",
+          "code": {
+            "lang": "gml",
+            "text": "draw_set_colour(c_white);\ndraw_text(24, 24, \"Coins: \" + string(coins));"
+          }
+        },
+        {
+          "action": "Open the obj_coin event in obj_player and replace its code with this.",
+          "where": "Collision code window",
+          "image": "/learning/photo/gamemaker/collision.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "instance_destroy(other);\nobj_game.coins += 1;"
+          },
+          "see": "The new version adds 1 to the score.",
+          "highlight": [
+            {
+              "label": "Collision code",
+              "box": [42.2, 6, 57.8, 92]
+            }
+          ]
+        },
+        {
+          "action": "Open Room1 and select the Instances layer. Drag one obj_game into the room.",
+          "where": "Room editor ▸ Instances layer",
+          "image": "/learning/photo/gamemaker/layers.jpg",
+          "see": "A small question mark, because obj_game has no picture.",
+          "highlight": [
+            {
+              "label": "Instances layer",
+              "box": [1.9, 12.7, 28.9, 4.1]
+            },
+            {
+              "label": "Room editor",
+              "box": [54.9, 7.7, 44.6, 91.4]
+            }
+          ]
+        },
+        {
+          "action": "Drag two more obj_coin into the room, so there are three.",
+          "where": "Room editor ▸ Instances layer",
+          "image": "/learning/photo/gamemaker/layers.jpg",
+          "highlight": [
+            {
+              "label": "Instances layer",
+              "box": [1.9, 12.7, 28.9, 4.1]
+            },
+            {
+              "label": "Room editor",
+              "box": [54.9, 7.7, 44.6, 91.4]
+            }
+          ]
+        },
+        {
+          "action": "Press Run and collect the coins.",
+          "where": "Toolbar ▸ Run (F5)",
+          "image": "/learning/photo/gamemaker/toolbar.jpg",
+          "see": "The number goes up by 1 for each coin.",
+          "highlight": [
+            {
+              "label": "Run",
+              "box": [41.2, 16.2, 4, 13.1]
+            }
+          ]
+        }
+      ],
+      "check": "The corner shows “Coins: 0” and the number goes up by 1 per coin.",
+      "mistakes": [
+        {
+          "problem": "An error says “Unable to find instance for object index”.",
+          "fix": "obj_game is not in the room. Open Room1 and drag one in."
+        },
+        {
+          "problem": "The score never shows.",
+          "fix": "Check that the text code is in the Draw GUI event of obj_game, and that obj_game is in the room."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "spot",
+      "prompt": "This line stops the game with an error. What is missing?",
+      "options": ["string(coins)", "A second draw_text", "The word other"],
+      "correct": 0,
+      "explanation": "You can only join text to text. string() turns the number into text first.",
+      "review": 2,
+      "code": "draw_text(24, 24, \"Coins: \" + coins);"
+    },
+    {
+      "type": "location",
+      "prompt": "In GameMaker, where do you find Draw GUI event?",
+      "options": [
+        "obj_player ▸ Add Event ▸ Collision ▸ obj_coin",
+        "Asset Browser ▸ obj_wall",
+        "obj_game ▸ Add Event ▸ Draw ▸ Draw GUI"
+      ],
+      "correct": 2,
+      "explanation": "GameMaker: obj_game ▸ Add Event ▸ Draw ▸ Draw GUI. It is in the Collision code window.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these GameMaker steps in order.",
+      "options": [
+        "Make an object called obj_game. It does not need a sprite.",
+        "Add a Create event to obj_game and type this line.",
+        "Press Add Event, choose Draw and then Draw GUI. Type this code.",
+        "Open the obj_coin event in obj_player and replace its code with this."
+      ],
+      "correct": 0,
+      "explanation": "In GameMaker: 1. Make an object called obj_game. It does not need a sprite. 2. Add a Create event to obj_game and type this line. 3. Press Add Event, choose Draw and then Draw GUI. Type this code. 4. Open the obj_coin event in obj_player and replace its code with this.",
+      "review": 1
+    }
+  ],
+  "links": []
+}
