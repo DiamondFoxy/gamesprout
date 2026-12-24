@@ -79,7 +79,7 @@ for (const guide of read("content/ai/guides.json"))
     kind: "guide",
     engine: guide.engine,
     version: engines[guide.engine] ?? "",
-    to: "",
+    to: guide.to ?? "",
     text: guide.text,
     words: guide.words,
     ...(guide.docs ? { docs: guide.docs } : {}),

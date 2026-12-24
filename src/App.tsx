@@ -70,6 +70,7 @@ import {
   Home,
   Menu,
   Moon,
+  Package,
   Settings,
   Shield,
   Sun,
@@ -105,6 +106,8 @@ const loadChapters = () => import("./features/chapters/screen");
 const Chapters = lazy(loadChapters);
 const loadAssistant = () => import("./features/ai/screen");
 const Assistant = lazy(loadAssistant);
+const loadResources = () => import("./features/resources/screen");
+const FreeResources = lazy(loadResources);
 const Unlocks = lazy(() => import("./features/rewards/unlocks"));
 const VisualTutorials = lazy(() => import("./features/create/tutorials"));
 const StudyPanel = lazy(() =>
@@ -146,6 +149,7 @@ const preloads: Record<string, () => Promise<unknown>> = {
   "/chapters": loadChapters,
   "/code-lab": loadLab,
   "/assistant": loadAssistant,
+  "/resources": loadResources,
   "/admin": loadAdmin,
   "/settings": loadSettings,
   "/help": loadHelp,
@@ -195,6 +199,12 @@ const links = [
     msg("AI Assistant"),
     Bot,
     msg("Ask about engines, code and design"),
+  ],
+  [
+    "/resources",
+    msg("Free Resources"),
+    Package,
+    msg("Find free art, sound and tools"),
   ],
   [
     "/help",
@@ -338,6 +348,7 @@ function AppShell({
     "/glossary",
     "/engine",
     "/assistant",
+    "/resources",
     "/signin",
   ].includes(location.pathname);
   const canPreview = role === "admin";
@@ -873,6 +884,7 @@ function AppShell({
                       element={<CodeLab role={visualRole} />}
                     />
                     <Route path="/assistant" element={<Assistant />} />
+                    <Route path="/resources" element={<FreeResources />} />
                     <Route path="/my-code" element={<MyCode />} />
                     <Route path="/review" element={<Mistakes />} />
                     <Route path="/profile" element={<Profile />} />

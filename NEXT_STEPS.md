@@ -2,18 +2,19 @@
 
 ## Exact next task
 
-Build the free-resource directory (section 29 of the brief).
+Add the suggested pricing (section 31 of the brief): Free $0, Student $1.99, Plus $3.99 and Pro $6.99 a month.
 
-1. Collect free art, audio, font, model and tool sites that game makers can use. Open each link before adding it.
-2. For each one record: name, what it offers, licence, whether credit is needed, whether commercial use is allowed, link and the date it was checked. Write "varies" when each item has its own licence.
-3. Keep the list in one file under `content/` with a check script, like the other content.
-4. Add a page with search and filters for type and licence. Link it from the menu and from the assistant.
-5. Write its interface text through `tr()` and add the Arabic, so the language test stays green. Resource names stay as they are.
+1. Read `src/features/pro/` and the admin "Plans & Pricing" page first. Keep existing accounts and what they have unlocked.
+2. Put names, prices and features of the plans in one configuration that admins can edit. Do not fix prices in the screens.
+3. Decide what the Student plan includes and how a student is confirmed. Ask the owner if this is unclear.
+4. Keep payments in demo mode, and say so on the page. Do not connect a payment provider.
+5. Write new text through `tr()` and add the Arabic.
+6. Test every plan as a guest, learner and admin, on desktop and phone.
 
-It is done when every entry has a checked licence and date, and the page works on desktop, phone and in Arabic.
+It is done when an admin can change a price and every screen shows it, and no existing user loses access.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 004.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 005.

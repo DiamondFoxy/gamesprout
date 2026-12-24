@@ -5,13 +5,13 @@ Run on 24 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                        |
 | ------------------------------------- | --------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                          |
-| Unit tests (Vitest)                   | 146 passed                                                                                    |
+| Unit tests (Vitest)                   | 153 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
-| Rust test with a real model           | 1 passed                                                                                      |
-| Browser tests, desktop and phone size | 146 passed. 3 skipped because they need a live server, 5 because the feature is not on phones |
+| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
+| Browser tests, desktop and phone size | 155 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
-| Search for the right guide            | 16 of 16                                                                                      |
+| Search for the right guide            | 19 of 19                                                                                      |
 | Secret scan of the web build          | Nothing found                                                                                 |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
@@ -22,11 +22,18 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 **Arabic**
 
-- 12 screens on desktop and phone size: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
+- 13 screens on desktop and phone size: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
 - The language can be changed and is kept after a reload. The menu panel opens to the left. Error text stays left to right.
-- Real Windows app: Home, Settings and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.
+- Real Windows app: Home, Settings, Free Resources and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.
+
+**Free Resources**
+
+- All 100 links were opened on 24 December 2026. Most answered the link script. Six websites refuse scripts and were opened in other ways.
+- Search, type and licence filters, reload, empty result, licence text and links on desktop and phone size.
 
 **Not tested**
+
+- Selecting "Open website" inside the Windows app. The test opens the page but not your browser.
 
 - The Arabic wording, by a fluent speaker.
 - Arabic on Linux, macOS or a real phone, or with the app's custom fonts and right-hand side menu.

@@ -7,6 +7,7 @@ import { destinations } from "../features/help/articles";
 import { channels, presets, slices } from "../features/settings/themes";
 import { planName } from "../features/pro/plans";
 import { frameStyles, usePreferences } from "../lib/preferences";
+import { resources } from "../features/resources/list";
 import ar from "./ar.json";
 import { tr } from ".";
 
@@ -64,6 +65,7 @@ describe("Arabic interface", () => {
       ...["Score:", "Action", "Click to score", "Arrow keys to move"],
       ...destinations.map(([name]) => name),
       ...channels,
+      ...resources.flatMap((item) => [item.about, item.note ?? "All"]),
       ...slices.map(([, label]) => label),
       ...frameStyles,
       ...(["guest", "free", "plus", "pro", "admin"] as const).map(planName),

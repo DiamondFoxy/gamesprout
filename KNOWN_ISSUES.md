@@ -17,6 +17,14 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
+**Free Resources**
+
+- Licences were read by an AI assistant on 24 December 2026. This is not legal advice, and websites can change their terms.
+- Pixabay, CraftPix, Sonniss, ZapSplat, TextureCan and SoundImage refuse the link script. They were opened in other ways and must be checked by hand.
+- Blender's website shows a bot check, so Blender links to its manual and Phaser links to GitHub.
+- Left out because the licence could not be confirmed: Mixamo, Musopen, Font Library, Lospec palettes and Smithsonian Open Access.
+- Mixkit does not say whether credit is needed, so the page says to check the licence.
+
 **Project fixes**
 
 - The app cannot see unsaved changes in a code editor. Save there first.

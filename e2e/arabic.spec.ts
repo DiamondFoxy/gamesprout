@@ -95,6 +95,7 @@ const screens = [
   ["assistant", "/assistant", "المساعد الذكي"],
   ["error help", "/assistant?tab=fix", "المساعد الذكي"],
   ["game ideas", "/assistant?tab=ideas", "المساعد الذكي"],
+  ["resources", "/resources", "موارد مجانية"],
   ["more", "/more", "المزيد"],
 ] as const;
 for (const [name, route, heading] of screens)
@@ -175,4 +176,18 @@ test("an error log and its place keep their own direction", async ({
   await page.getByRole("button", { name: "اعثر على المشكلة" }).click();
   const place = page.getByText("Assets/Player.cs:8").last();
   await expect(place).toHaveCSS("direction", "ltr");
+});
+
+test("licence names line up with the other facts", async ({ page }) => {
+  await open(page, "/resources?q=kenney");
+  const facts = page.locator(".resource-card dd");
+  await expect(facts).toHaveCount(4);
+  const edges = await facts.evaluateAll((items) =>
+    items.map((item) => {
+      const range = document.createRange();
+      range.selectNodeContents(item);
+      return Math.round(range.getBoundingClientRect().right);
+    }),
+  );
+  expect(Math.max(...edges) - Math.min(...edges)).toBeLessThanOrEqual(3);
 });

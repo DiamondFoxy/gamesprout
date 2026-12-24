@@ -11,6 +11,7 @@ export const editorRoutes = [
   ["/pro", "Creator Tier"],
   ["/code-lab", "Code Lab"],
   ["/assistant", "AI Assistant"],
+  ["/resources", "Free Resources"],
 ] as const;
 export function FeatureSettings({
   configured = [],

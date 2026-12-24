@@ -7,6 +7,7 @@ import {
   Layers,
   ListChecks,
   Lock,
+  Package,
   Search,
   Settings,
 } from "lucide-react";
@@ -21,6 +22,7 @@ import { useCatalog } from "./learning/catalog";
 import { indexEntry } from "./learning/structured-content";
 import { canRead } from "./learning/model";
 import { courses } from "./chapters/catalog";
+import { resources } from "./resources/list";
 
 const icons = {
   Paths: Layers,
@@ -31,6 +33,7 @@ const icons = {
   Glossary: BookOpen,
   "Code Lab": Code,
   Help: HelpCircle,
+  Resources: Package,
   Settings,
   Admin: Settings,
 };
@@ -39,6 +42,7 @@ void [
   msg("Paths"),
   msg("Chapters"),
   msg("Questions"),
+  msg("Resources"),
   msg("Settings"),
   msg("Admin"),
 ];
@@ -220,6 +224,12 @@ function SearchResults({ close }: { close: () => void }) {
         title: article.title,
         detail: article.body,
         to: "/help/faq?article=" + encodeURIComponent(article.id),
+      })),
+      ...resources.map((item): Entry => ({
+        kind: "Resources",
+        title: item.name,
+        detail: tr(item.about),
+        to: "/resources?q=" + encodeURIComponent(item.name),
       })),
       ...["Display", "Appearance", "General", "Account", "About"].map(
         (title): Entry => ({

@@ -313,6 +313,7 @@ try {
     ["settings", "#/settings"],
     ["assistant", "#/assistant"],
     ["fix", "#/assistant?tab=fix"],
+    ["resources", "#/resources"],
   ]) {
     await go(hash);
     await expect(page.locator("main h1").first()).toHaveText(

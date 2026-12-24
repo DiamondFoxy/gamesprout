@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 004 (24 December 2026)
+
+**Free Resources** (`/resources`, desktop, phone and web)
+
+- 50 websites, tools and engines for 2D art, 3D models, textures, icons, fonts, sounds, music and more.
+- Each one shows its licence, whether credit is needed, whether paid games may use it, a warning where needed and the date it was checked.
+- Search, nine types and four licence filters. The filters are part of the address.
+- In the menu, in More, in the app search and in the assistant, which has a new guide about free assets.
+- In English and Arabic (the Arabic is unreviewed).
+- The list is `content/resources.json`. `pnpm content:check` checks it, and `node scripts/check-resources.mjs --links` opens every link.
+
 ## Checkpoint 003 (24 December 2026)
 
 **Arabic and right-to-left layout**

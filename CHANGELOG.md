@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Free Resources: 50 websites and tools for art, sound, fonts and game making, with the licence of each one. Search it, or filter by type and licence.
 - Add Arabic with a right-to-left layout for the menu, Home, Settings and the AI Assistant. Choose it in Settings, General. A fluent speaker has not checked the text yet, and lessons are still in English.
 - Add the AI Assistant: ask about game making, fix an error message or get a game idea. Checked guides and lessons answer first, with links to the official manuals.
 - Add an optional local AI for the desktop app, with four sizes for 4 to 12 GB computers. Questions stay on your computer.

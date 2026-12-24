@@ -47,6 +47,7 @@ const menus: Record<string, Destination[]> = {
   "/more": [
     { label: msg("Code Lab"), to: "/code-lab" },
     { label: msg("AI Assistant"), to: "/assistant" },
+    { label: msg("Free Resources"), to: "/resources" },
     { label: msg("Help & Support"), to: "/help" },
     { label: msg("Review mistakes"), to: "/review" },
     { label: msg("Glossary"), to: "/glossary" },

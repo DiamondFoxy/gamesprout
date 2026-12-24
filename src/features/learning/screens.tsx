@@ -36,7 +36,7 @@ import { useCatalog } from "./catalog";
 import { canRead, categories, type Path, type Term, type Role } from "./model";
 import { activityKey, useProgress } from "./progress";
 
-function SearchBox({
+export function SearchBox({
   value,
   onChange,
   label,
