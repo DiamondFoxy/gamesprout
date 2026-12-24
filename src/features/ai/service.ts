@@ -113,6 +113,9 @@ export const needsSource = (model: string | null | undefined) =>
 /** In testing only the 4B model could sort unclear questions reliably. */
 export const canJudgeScope = (model: string | null | undefined) =>
   model === "advanced";
+/** The two smaller models repaired at most 3 of 8 test scripts. */
+export const canFixCode = (model: string | null | undefined) =>
+  model === "standard" || model === "advanced";
 export async function modelSaysGaming(question: string) {
   const examples = [
     ["How do I make a door open?", "GAME"],

@@ -2,15 +2,16 @@
 
 ## Exact next task
 
-Build safe AI code changes on the **Fix an error** tab (sections 12, 13 and 33 of the brief).
+Start Arabic and right-to-left support (section 30 of the brief) with the parts everyone sees first.
 
-1. In `src-tauri/src/`, add `project_files.rs`. Let the user pick one project folder with the system dialog. Read and write only inside it, and refuse links that lead outside, hidden folders and files over 1 MB.
-2. Before each write, copy the original to the app's data folder with the date and a checksum. Add an undo command that refuses when the file has changed since.
-3. In `src/features/ai/`, add a comparison view with **Apply** and **Undo**. Never write without a click on Apply.
-4. Test path escapes, changed files, undo and cancel. Then add the steps to `scripts/native-ai-smoke.mjs`.
+1. Add `src/i18n/` with an English and an Arabic file, a small lookup function and a language choice in Settings. Missing Arabic text must fall back to English.
+2. Set `lang` and `dir` on the page. Keep code, file paths and error messages left to right.
+3. Move the text of the side menu, top bar, Home, Settings and AI Assistant into the language files.
+4. Add a test that every English key exists in Arabic, and a browser test of the right-to-left layout on desktop and phone.
+5. Mark the Arabic text as unreviewed until a fluent speaker has checked it. Do not claim that lessons are translated.
 
-It is done when a wrong line in a copy of a Unity script can be fixed, compared, applied and undone in the real app.
+It is done when those screens can be used in Arabic with no overlapping or cut-off text.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md) from item 2, then make checkpoint 002.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md) from item 2, then make checkpoint 003.

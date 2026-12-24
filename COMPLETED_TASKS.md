@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 002 (24 December 2026)
+
+**Fix it in your project** (Fix an error tab, desktop only)
+
+- Choose one project folder. The app finds the script that the error names.
+- "Suggest a fix" asks the local AI for the smallest change. It needs the Standard or Advanced model.
+- "Edit it myself" works without any model.
+- Compare the old and new lines, then select Apply. Nothing is written before that.
+- A checked backup is saved before every change. Undo puts it back, and refuses if the file has newer work.
+- Warnings appear when brackets no longer match, when much of the code changes, or when a fix may only hide the error.
+- Only code files up to 1 MB inside the folder can be opened. Hidden and generated folders, links that lead outside, and very wide folders such as the user's home folder are refused.
+
 ## Checkpoint 001 (24 December 2026)
 
 **AI Assistant** (`/assistant`, desktop, phone and web)

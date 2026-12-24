@@ -1,0 +1,164 @@
+[
+  {
+    "name": "Unity: component never assigned",
+    "engine": "Unity",
+    "file": "Assets/PlayerMovement.cs",
+    "line": 10,
+    "log": "NullReferenceException: Object reference not set to an instance of an object\nPlayerMovement.FixedUpdate () (at Assets/PlayerMovement.cs:10)",
+    "code": [
+      "using UnityEngine;",
+      "",
+      "public class PlayerMovement : MonoBehaviour",
+      "{",
+      "    [SerializeField] float speed = 5f;",
+      "    Rigidbody2D body;",
+      "",
+      "    void FixedUpdate()",
+      "    {",
+      "        body.linearVelocity = Vector2.right * speed;",
+      "    }",
+      "}"
+    ],
+    "want": [
+      "body\\s*=\\s*GetComponent<Rigidbody2D>\\(\\)",
+      "body\\.linearVelocity\\s*="
+    ]
+  },
+  {
+    "name": "Unity: missing semicolon",
+    "engine": "Unity",
+    "file": "Assets/Coin.cs",
+    "line": 9,
+    "log": "Assets/Coin.cs(9,28): error CS1002: ; expected",
+    "code": [
+      "using UnityEngine;",
+      "",
+      "public class Coin : MonoBehaviour",
+      "{",
+      "    public int value = 1;",
+      "",
+      "    void OnTriggerEnter2D(Collider2D other)",
+      "    {",
+      "        Destroy(gameObject)",
+      "    }",
+      "}"
+    ],
+    "want": [
+      "Destroy\\(gameObject\\);",
+      "OnTriggerEnter2D\\(Collider2D other\\)"
+    ]
+  },
+  {
+    "name": "Unity: misspelled variable",
+    "engine": "Unity",
+    "file": "Assets/Health.cs",
+    "line": 10,
+    "log": "Assets/Health.cs(10,9): error CS0103: The name 'curentHealth' does not exist in the current context",
+    "code": [
+      "using UnityEngine;",
+      "",
+      "public class Health : MonoBehaviour",
+      "{",
+      "    int currentHealth = 100;",
+      "",
+      "    public void TakeDamage(int amount)",
+      "    {",
+      "        if (amount <= 0) return;",
+      "        curentHealth -= amount;",
+      "        if (currentHealth <= 0) Destroy(gameObject);",
+      "    }",
+      "}"
+    ],
+    "want": ["\\bcurrentHealth -= amount;"],
+    "avoid": ["curentHealth"]
+  },
+  {
+    "name": "Unity: missing using line",
+    "engine": "Unity",
+    "file": "Assets/ScoreText.cs",
+    "line": 5,
+    "log": "Assets/ScoreText.cs(5,22): error CS0246: The type or namespace name 'TMP_Text' could not be found (are you missing a using directive or an assembly reference?)",
+    "code": [
+      "using UnityEngine;",
+      "",
+      "public class ScoreText : MonoBehaviour",
+      "{",
+      "    [SerializeField] TMP_Text label;",
+      "",
+      "    public void Show(int score)",
+      "    {",
+      "        label.text = \"Score: \" + score;",
+      "    }",
+      "}"
+    ],
+    "want": ["using TMPro;", "label\\.text = "]
+  },
+  {
+    "name": "Godot: wrong node path",
+    "engine": "Godot",
+    "file": "res://player.gd",
+    "line": 6,
+    "log": "Invalid call. Nonexistent function 'play' in base 'Nil'.\nres://player.gd:6 - the node is named AnimatedSprite2D",
+    "code": [
+      "extends CharacterBody2D",
+      "",
+      "@onready var sprite = get_node_or_null(\"Sprite\")",
+      "",
+      "func _ready() -> void:",
+      "\tsprite.play(\"idle\")"
+    ],
+    "want": ["AnimatedSprite2D", "sprite\\.play\\(\"idle\"\\)"]
+  },
+  {
+    "name": "Godot: missing colon",
+    "engine": "Godot",
+    "file": "res://enemy.gd",
+    "line": 5,
+    "log": "res://enemy.gd:5 - Parse Error: Expected \":\" after \"if\" condition.",
+    "code": [
+      "extends Node2D",
+      "",
+      "var health := 3",
+      "func hit() -> void:",
+      "\tif health <= 0",
+      "\t\tqueue_free()",
+      "\thealth -= 1"
+    ],
+    "want": ["if health <= 0:", "queue_free\\(\\)", "health -= 1"]
+  },
+  {
+    "name": "Roblox: part not loaded yet",
+    "engine": "Roblox Studio",
+    "file": "Workspace.Door.Script",
+    "line": 2,
+    "log": "Workspace.Door.Script:2: attempt to index nil with 'Touched'",
+    "code": [
+      "local door = workspace:FindFirstChild(\"Door\")",
+      "local sensor = door:FindFirstChild(\"Sensor\")",
+      "sensor.Touched:Connect(function(hit)",
+      "\tdoor.CanCollide = false",
+      "\tdoor.Transparency = 0.5",
+      "end)"
+    ],
+    "want": ["WaitForChild\\(\"Sensor\"\\)", "Touched:Connect"]
+  },
+  {
+    "name": "JavaScript: wrong name",
+    "engine": "Phaser / web",
+    "file": "game.js",
+    "line": 7,
+    "log": "Uncaught ReferenceError: playr is not defined\n    at update (game.js:7:3)",
+    "code": [
+      "let player;",
+      "function create() {",
+      "  player = this.physics.add.sprite(100, 100, \"hero\");",
+      "  this.cursors = this.input.keyboard.createCursorKeys();",
+      "}",
+      "function update() {",
+      "  playr.setVelocityX(this.cursors.left.isDown ? -200 : 0);",
+      "}"
+    ],
+    "want": ["\\bplayer\\.setVelocityX"],
+    "avoid": ["playr\\b"]
+  }
+]

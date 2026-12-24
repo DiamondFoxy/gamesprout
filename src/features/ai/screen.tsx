@@ -17,6 +17,7 @@ import { excerpt, findPlaces, knownErrors } from "./errors";
 import { ideaGenres, makeIdea } from "./ideas";
 import { loadKnowledge, type Hit } from "./knowledge";
 import { ModelPanel } from "./model-panel";
+import { ProjectFix } from "./project-fix";
 import { buildMessages, type Message } from "./prompt";
 import { classify, refusal } from "./scope";
 import {
@@ -247,6 +248,12 @@ export default function Assistant() {
                 ask={ask}
                 busy={busy}
                 running={Boolean(status.data?.running)}
+                setBusy={setBusy}
+                model={{
+                  id: status.data?.running ?? null,
+                  context: status.data?.context ?? 2048,
+                  engine: settings.engine ? engineName(settings.engine) : "",
+                }}
               />
             ) : null}
             <Conversation
@@ -587,6 +594,8 @@ function FixError({
   ask,
   busy,
   running,
+  setBusy,
+  model,
 }: {
   ask: (
     q: string,
@@ -598,6 +607,8 @@ function FixError({
   ) => Promise<void>;
   busy: boolean;
   running: boolean;
+  setBusy: (busy: boolean) => void;
+  model: { id: string | null; context: number; engine: string };
 }) {
   const [log, setLog] = useState("");
   const [code, setCode] = useState("");
@@ -733,6 +744,16 @@ function FixError({
             </div>
           )}
         </Card>
+      )}
+      {localAi && (
+        <ProjectFix
+          problem={
+            checked && { log: checked.log, place: places[0], help: errors[0] }
+          }
+          model={model}
+          busy={busy}
+          setBusy={setBusy}
+        />
       )}
     </>
   );

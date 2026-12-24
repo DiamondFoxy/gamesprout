@@ -4,7 +4,16 @@
  * Usage: node scripts/native-ai-smoke.mjs <app.exe> <screenshot folder> [model.gguf to link]
  */
 import { spawn, execFileSync } from "node:child_process";
-import { existsSync, linkSync, mkdirSync } from "node:fs";
+import {
+  existsSync,
+  linkSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { chromium, expect } from "@playwright/test";
 
@@ -31,10 +40,21 @@ const servers = () =>
     { encoding: "utf8" },
   ).trim();
 const port = 19291;
+// A throwaway project with one mistake. Debug builds use it instead of asking.
+const project = mkdtempSync(join(tmpdir(), "ai-smoke-project-"));
+const script = join(project, "Assets", "Scripts", "PlayerMovement.cs");
+const broken =
+  "using UnityEngine;\n\npublic class PlayerMovement : MonoBehaviour\n{\n    Rigidbody2D body;\n    void FixedUpdate()\n    {\n        body.linearVelocity = Vector2.right * 5;\n    }\n}\n".replaceAll(
+    "\n",
+    "\r\n",
+  );
+mkdirSync(join(project, "Assets", "Scripts"), { recursive: true });
+writeFileSync(script, broken);
 const app = spawn(exe, [], {
   stdio: "ignore",
   env: {
     ...process.env,
+    GAMESPROUT_TEST_PROJECT: project,
     WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=" + port,
   },
 });
@@ -201,6 +221,63 @@ try {
     "explain with AI:",
     (await page.locator(".ai-entry .ai-text").last().innerText()).slice(0, 700),
   );
+  if (extra) {
+    await page.getByRole("button", { name: "Choose project folder" }).click();
+    await page.getByRole("button", { name: "Suggest a fix" }).click();
+    const apply = page.getByRole("button", {
+      name: "Apply to PlayerMovement.cs",
+    });
+    await expect(apply).toBeVisible({ timeout: 60000 });
+    log(
+      "suggested:",
+      (await page.locator(".ai-diff-added").allInnerTexts()).join(" / "),
+    );
+    await expect(page.locator(".ai-diff-added").first()).toBeVisible();
+    expect(readFileSync(script, "utf8")).toBe(broken);
+    await page
+      .getByRole("heading", { name: "Fix it in your project" })
+      .scrollIntoViewIfNeeded();
+    await page.screenshot({ path: join(shots, "project-fix.png") });
+    await apply.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: join(shots, "project-compare.png") });
+    await apply.click();
+    await expect(
+      page.getByText(/PlayerMovement\.cs was changed/),
+    ).toBeVisible();
+    const fixed = readFileSync(script, "utf8");
+    expect(fixed).toMatch(/body\s*=\s*GetComponent<Rigidbody2D>\(\)/);
+    expect(fixed.replaceAll("\r\n", "")).not.toContain("\n");
+    log("compare and apply: ok");
+    // Undo must not remove newer work.
+    writeFileSync(script, fixed + "// newer");
+    const undo = page
+      .getByRole("button", { name: /^Undo the change to / })
+      .first();
+    await undo.click();
+    await expect(page.getByText(/would remove newer work/)).toBeVisible();
+    expect(readFileSync(script, "utf8")).toBe(fixed + "// newer");
+    writeFileSync(script, fixed);
+    await undo.click();
+    await expect(page.getByText(/is back to how it was/)).toBeVisible();
+    expect(readFileSync(script, "utf8")).toBe(broken);
+    expect(readdirSync(join(project, "Assets", "Scripts"))).toEqual([
+      "PlayerMovement.cs",
+    ]);
+    await page.screenshot({ path: join(shots, "project-undone.png") });
+    log("undo, and refuse when the file is newer: ok");
+    const outside = await page.evaluate(() =>
+      Promise.all(
+        ["../secret.cs", "C:/Windows/win.cs", ".git/a.py"].map((path) =>
+          window.__TAURI_INTERNALS__.invoke("project_open", { path }).then(
+            () => "opened",
+            () => "refused",
+          ),
+        ),
+      ),
+    );
+    expect(outside).toEqual(["refused", "refused", "refused"]);
+    log("paths outside the project: refused");
+  }
   await go("#/assistant?tab=ideas");
   await page.screenshot({ path: join(shots, "assistant-ideas.png") });
   await go("#/engine");

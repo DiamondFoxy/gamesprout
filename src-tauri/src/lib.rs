@@ -6,6 +6,8 @@ mod ai;
 #[cfg(desktop)]
 mod engines;
 #[cfg(desktop)]
+mod project_files;
+#[cfg(desktop)]
 mod software;
 mod local_accounts;
 mod local_sessions;
@@ -73,6 +75,7 @@ pub fn run() {
         let app = app
             .plugin(tauri_plugin_autostart::Builder::new().build())
             .manage(ai::Ai::default())
+            .manage(project_files::Project::default())
             .manage(engines::bridge::Bridge::start());
         let app = if has_updater_config(context.config()) {
             app.plugin(tauri_plugin_updater::Builder::new().build())
@@ -88,6 +91,14 @@ pub fn run() {
             ai::ai_cancel,
             ai::ai_chat,
             ai::ai_remove,
+            project_files::project_pick,
+            project_files::project_current,
+            project_files::project_forget,
+            project_files::project_find,
+            project_files::project_open,
+            project_files::project_apply,
+            project_files::project_undo,
+            project_files::project_changes,
             software::detect_software,
             software::open_software,
             engines::detect_engines,

@@ -35,6 +35,19 @@ The same 12 questions with the current instructions: when a guide is already on 
 | Standard, Qwen3.5 2B     | 3 of 3        | 38                | 1.21 s     | 2.1 GB           | 1.4 s     |
 | Advanced, Qwen3.5 4B     | 2 of 3        | 18                | 3.04 s     | 4.6 GB           | 2.3 s     |
 
+## Fixing a broken script
+
+Eight short scripts with one mistake each: four for Unity, two for Godot, one for Roblox and one for JavaScript. "Not used" means the app rejected the answer because code was missing or nothing had changed.
+
+| Model      | Fixed | Wrong | Not used |
+| ---------- | ----- | ----- | -------- |
+| Ultra Lite | 3     | 1     | 4        |
+| Lite       | 2     | 1     | 5        |
+| Standard   | 6     | 1     | 1        |
+| Advanced   | 8     | 0     | 0        |
+
+Only Standard and Advanced can suggest fixes in the app. Each fix took one second or less on this graphics card. Run it again with `node scripts/benchmark-fixes.mjs`.
+
 ## What this means
 
 - Ultra Lite is the least accurate, so it only answers when a guide or lesson covers the question.

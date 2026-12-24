@@ -6,6 +6,15 @@
 - The gaming filter is not perfect. On 25 new game questions it accepted 9 straight away; the rest need the "It's about my game" button. It blocked all 25 new questions on other subjects. Some words from that test were added later, so it no longer counts as unseen.
 - "Only answers about games" is a filter in the app. The models themselves are general models.
 - Arabic answers have not been checked.
+- A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
+
+**Project fixes**
+
+- The app cannot see unsaved changes in a code editor. Save there first.
+- Files must be UTF-8 text. Visual scripts such as Blueprints cannot be changed.
+- Roblox scripts live inside a place file, so they cannot be opened from a folder.
+- The chosen folder is forgotten when the app closes. Choose it again to undo an older change.
+- Backups stay in the app data folder under `code-backups` and are not removed automatically.
 
 **Local AI engine**
 
