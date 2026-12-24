@@ -97,6 +97,7 @@ const screens = [
   ["game ideas", "/assistant?tab=ideas", "المساعد الذكي"],
   ["resources", "/resources", "موارد مجانية"],
   ["physics", "/physics", "مختبر الفيزياء"],
+  ["animation", "/animation", "مختبر التحريك"],
   ["plans", "/pro", "الباقات والأسعار"],
   ["more", "/more", "المزيد"],
 ] as const;

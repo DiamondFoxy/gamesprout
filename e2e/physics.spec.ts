@@ -49,7 +49,7 @@ test("presets, goals and engine values follow the sliders", async ({
   await page.getByRole("button", { name: "No gravity" }).click();
   await expect(fact(page, "Highest bounce")).toHaveText("Never lands");
   await page.getByRole("button", { name: "Moon" }).click();
-  const engines = page.locator(".physics-engines");
+  const engines = page.locator(".work-engines");
   await expect(engines).toContainText("Your value there: -1.62");
   await engines.getByRole("button", { name: "Godot 4 (2D)" }).click();
   await expect(engines).toContainText("Your value there: 162");
@@ -115,7 +115,7 @@ test("the crate stays in view while each value changes", async ({
     // Put the slider in the middle of the space that a learner sees.
     await slider.evaluate((item) => item.scrollIntoView({ block: "end" }));
     await page.mouse.wheel(0, 150);
-    await expect(page.locator(".physics-room svg")).toBeInViewport({
+    await expect(page.locator(".work-room svg")).toBeInViewport({
       ratio: 0.95,
     });
     if (name === "Friction")
@@ -131,7 +131,7 @@ test("the title bar and short screens do not hide anything", async ({
   await page.setViewportSize({ width: 860, height: 800 });
   await page.goto("/#/physics");
   const slider = page.getByRole("slider", { name: "Friction", exact: true });
-  const svg = page.locator(".physics-room svg");
+  const svg = page.locator(".work-room svg");
   await slider.evaluate((item) => item.scrollIntoView({ block: "end" }));
   // The element at the top edge of the picture must be the picture itself.
   expect(

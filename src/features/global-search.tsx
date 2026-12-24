@@ -237,6 +237,12 @@ function SearchResults({ close }: { close: () => void }) {
         detail: tr("Try gravity, mass, bounce and friction"),
         to: "/physics",
       },
+      {
+        kind: "Resources",
+        title: tr("Animation Lab"),
+        detail: tr("Try keyframes, easing and frame rate"),
+        to: "/animation",
+      },
       ...["Display", "Appearance", "General", "Account", "About"].map(
         (title): Entry => ({
           kind: "Settings",

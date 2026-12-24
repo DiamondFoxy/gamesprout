@@ -1,7 +1,7 @@
 import { msg } from "../../i18n";
+import type { Engine, Setting } from "../workspace/parts";
 import type { Throw, Values } from "./model";
 
-export type Engine = "unity" | "unreal" | "godot";
 export const engines: readonly (readonly [Engine, string])[] = [
   ["unity", "Unity 6 (2D)"],
   ["unreal", "Unreal Engine 5"],
@@ -91,9 +91,13 @@ export const controls: readonly {
 ];
 
 /** How to make the material that holds bounce and friction. */
-export const materials: Partial<Record<Engine, string>> = {
-  unity: "Assets > Create > 2D > Physics Material 2D",
-  unreal: "Content Drawer > Add > Physics > Physical Material",
+export const material: Setting = {
+  name: msg("New material"),
+  where: {
+    unity: "Assets > Create > 2D > Physics Material 2D",
+    unreal: "Content Drawer > Add > Physics > Physical Material",
+    godot: "Inspector > Physics Material Override > New PhysicsMaterial",
+  },
 };
 
 /** The gravity on the slider in the units of each engine. */

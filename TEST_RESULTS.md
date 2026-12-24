@@ -5,13 +5,13 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                        |
 | ------------------------------------- | --------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                          |
-| Unit tests (Vitest)                   | 169 passed                                                                                    |
+| Unit tests (Vitest)                   | 180 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 181 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
+| Browser tests, desktop and phone size | 197 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
-| Search for the right guide            | 21 of 21                                                                                      |
+| Search for the right guide            | 23 of 23                                                                                      |
 | Secret scan of the web build          | Nothing found                                                                                 |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
@@ -22,14 +22,21 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 **Arabic**
 
-- 15 screens on desktop and phone size: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
+- 16 screens on desktop and phone size: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
 - The language can be changed and is kept after a reload. The menu panel opens to the left. Error text stays left to right.
-- Real Windows app: Home, Settings, Free Resources, Plans, Physics Lab and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.
+- Real Windows app: Home, Settings, Free Resources, Plans, Physics Lab, Animation Lab and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.
 
 **Free Resources**
 
 - All 100 links were opened on 24 December 2026. Most answered the link script. Six websites refuse scripts and were opened in other ways.
 - Search, type and licence filters, reload, empty result, licence text and links on desktop and phone size.
+
+**Animation Lab**
+
+- The model passes through every keyframe, and each of the five easings gives different movement.
+- In the page, every slider changes the animation with the keyboard only. Keyframes are added, dragged, moved with arrow keys and deleted, and cannot pass each other.
+- Frame rate, onion skin, loop, goals, engine names, reduced motion, and the box staying in view on a phone.
+- Opened as a guest, Free, Plus, Pro and admin.
 
 **Physics Lab**
 
@@ -37,7 +44,6 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 - In the page, each of the four sliders changes the path with the keyboard only and keeps the focus.
 - Presets, goals, play, pause, moving the time by hand, reduced motion, and the picture staying in view on a phone.
 - Opened as a guest, Free, Plus, Pro and admin.
-- The Windows app was tested just before the last layout change for narrow and short windows. That change was tested in the browser only.
 
 **Plans and prices**
 

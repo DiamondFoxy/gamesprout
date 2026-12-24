@@ -10,6 +10,7 @@ import { frameStyles, usePreferences } from "../lib/preferences";
 import { resources } from "../features/resources/list";
 import { comparison, defaultPlans } from "../features/pro/plans";
 import { controls, goals, places } from "../features/physics/lessons";
+import * as animation from "../features/animation/lessons";
 import ar from "./ar.json";
 import { tr } from ".";
 
@@ -67,6 +68,11 @@ describe("Arabic interface", () => {
       ...["Score:", "Action", "Click to score", "Arrow keys to move"],
       ...destinations.map(([name]) => name),
       ...channels,
+      ...animation.controls.map((item) => item.name),
+      ...animation.easings.flatMap(([, name, about]) => [name, about]),
+      ...animation.words.flat(),
+      ...animation.settings.map((item) => item.name),
+      ...animation.goals.flatMap((item) => [item.name, item.hint]),
       ...controls.flatMap((item) => [item.name, item.about]),
       ...goals.flatMap((item) => [item.name, item.hint]),
       ...places.map(([name]) => name),

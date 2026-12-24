@@ -112,6 +112,8 @@ test("an admin changes a price and the plans page shows it", async ({
     page.getByRole("heading", { name: "Physics Lab" }),
   ).toBeVisible();
   await expect(page.getByRole("slider")).toHaveCount(5);
+  await page.goto("/#/animation");
+  await expect(page.locator(".keyframe")).toHaveCount(3);
 });
 
 for (const [role, current, opensLesson] of [
@@ -153,5 +155,7 @@ for (const [role, current, opensLesson] of [
       page.getByRole("heading", { name: "Physics Lab" }),
     ).toBeVisible();
     await expect(page.getByRole("slider")).toHaveCount(5);
+    await page.goto("/#/animation");
+    await expect(page.locator(".keyframe")).toHaveCount(3);
   });
 }

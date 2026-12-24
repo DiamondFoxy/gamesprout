@@ -17,6 +17,13 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
+**Animation Lab**
+
+- It animates one box for two seconds. There are no characters, bones or sprite sheets, and easing curves cannot be drawn by hand.
+- Engines use their own curves, so the same easing name can move a little differently there.
+- No onion skin setting was found in the Unity 6.3 manual or in Epic's Sequencer pages, and the page says so.
+- The animation is not saved when you leave the page, and cannot be exported.
+
 **Physics Lab**
 
 - It is a simple 2D model with one crate that cannot tip over. Engines mix the bounce and friction of both surfaces, so their results differ.

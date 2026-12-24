@@ -46,19 +46,19 @@ It uses its own data folder, `com.gamedev.learning.ai-smoke`, so real progress i
 
 ## Where things are
 
-| What                          | Where                                                                            |
-| ----------------------------- | -------------------------------------------------------------------------------- |
-| Assistant screens             | `src/features/ai/`                                                               |
-| AI engine and downloads       | `src-tauri/src/ai.rs`                                                            |
-| Project folder, backups, undo | `src-tauri/src/project_files.rs`                                                 |
-| Find and open software        | `src-tauri/src/software.rs`                                                      |
-| Free resources                | `content/resources.json`, page in `src/features/resources/`                      |
-| Physics Lab                   | `src/features/physics/`: `model.ts` is the simulation, `lessons.ts` the text     |
-| Plans, prices and features    | `src/features/pro/plans.ts`, admin form in `src/features/admin/plans-editor.tsx` |
-| Interface languages           | `src/i18n/`; add Arabic for every new `tr()` text                                |
-| Guides and errors             | `content/ai/`, then run `pnpm ai:knowledge`                                      |
-| Models for testing            | `C:\dev\gs-ai` (not in Git or the ZIP)                                           |
-| Figma source files            | `C:\dev\gs-media\figma`                                                          |
-| Checkpoint ZIP files          | `C:\dev\gs-checkpoints`                                                          |
+| What                          | Where                                                                                                                                                             |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Assistant screens             | `src/features/ai/`                                                                                                                                                |
+| AI engine and downloads       | `src-tauri/src/ai.rs`                                                                                                                                             |
+| Project folder, backups, undo | `src-tauri/src/project_files.rs`                                                                                                                                  |
+| Find and open software        | `src-tauri/src/software.rs`                                                                                                                                       |
+| Free resources                | `content/resources.json`, page in `src/features/resources/`                                                                                                       |
+| Physics Lab, Animation Lab    | `src/features/physics/`, `src/features/animation/`: `model.ts` works out the movement, `lessons.ts` holds the text. Shared parts are in `src/features/workspace/` |
+| Plans, prices and features    | `src/features/pro/plans.ts`, admin form in `src/features/admin/plans-editor.tsx`                                                                                  |
+| Interface languages           | `src/i18n/`; add Arabic for every new `tr()` text                                                                                                                 |
+| Guides and errors             | `content/ai/`, then run `pnpm ai:knowledge`                                                                                                                       |
+| Models for testing            | `C:\dev\gs-ai` (not in Git or the ZIP)                                                                                                                            |
+| Figma source files            | `C:\dev\gs-media\figma`                                                                                                                                           |
+| Checkpoint ZIP files          | `C:\dev\gs-checkpoints`                                                                                                                                           |
 
 Internal names such as `com.gamedev.learning` and `game-dev-learning` are kept on purpose, so that updates and saved progress keep working.

@@ -6,7 +6,7 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 2. **App name:** read it from `src/app.config.ts` in the remaining files.
 3. **Free resources, upkeep:** check the licences again every six months. `pnpm content:check` lists the ones that are due.
 4. **Pricing, second part:** regional prices, real payments (web and app stores), and optional online AI with your own key. The owner must choose a payment provider first.
-5. **Interactive workspaces:** animation, then cinematics. Physics Lab is done; joints, forces and 3D could be added later.
+5. **Interactive workspaces:** cinematics (cameras and shots). Physics Lab and Animation Lab are done; joints, 3D, bones and sprite sheets could be added later.
 6. **More engine courses:** Roblox, GameMaker and Clickteam first, because they are installed here.
 7. **Longer courses:** game AI, multiplayer, audio, Blender, build your own engine.
 8. **Figma design system:** colours, text styles, buttons, cards and inputs as components.

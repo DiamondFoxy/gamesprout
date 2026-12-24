@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 007 (25 December 2026)
+
+**Animation Lab** (`/animation`, free for everyone)
+
+- Set up to eight keyframes on a two-second timeline. Each one has a time, position, height, rotation and size.
+- Move keyframes by dragging, with the arrow keys or with a slider. Add and delete them.
+- Five easings: linear, ease in, ease out, ease in and out, and hold. Dots on the path show the speed.
+- Choose 6, 12, 24 or 60 frames a second, loop, and onion skin.
+- Explains four words, has three goals, and shows where each setting is in Unity, Unreal and Godot.
+- Keyboard only, reduced motion, English and Arabic, search, and a new guide for the AI Assistant. Admins can hide the page. Pictures are in `design/animation/`.
+- Physics Lab and Animation Lab share their goals and engine parts in `src/features/workspace/`.
+
 ## Checkpoint 006 (25 December 2026)
 
 **Physics Lab** (`/physics`, free for everyone)

@@ -1,16 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useReducedMotionConfig } from "framer-motion";
-import { Check, Circle } from "lucide-react";
 import { Button, Card, Heading } from "../../components/ui";
-import { locale, tr } from "../../i18n";
+import { tr } from "../../i18n";
 import {
   controls,
   engineGravity,
   engines,
   goals,
-  materials,
+  material,
   places,
-  type Engine,
 } from "./lessons";
 import {
   frameRate,
@@ -21,11 +19,15 @@ import {
   type Frame,
   type Throw,
 } from "./model";
+import {
+  EngineSettings,
+  Goals,
+  number,
+  type Setting,
+} from "../workspace/parts";
 import "./physics.css";
 
 const original = throwCrate(start);
-const number = (value: number) =>
-  value.toLocaleString(locale(), { maximumFractionDigits: 2 });
 const line = (frames: Frame[]) =>
   frames
     .map(({ x, y }) => `${x.toFixed(2)},${(-y - room.crate / 2).toFixed(2)}`)
@@ -67,7 +69,7 @@ function Room({ result, auto }: { result: Throw; auto: boolean }) {
   }, [playing, last]);
   const time = frame / frameRate;
   return (
-    <Card className="stack physics-room">
+    <Card className="stack work-room">
       <svg
         viewBox={`0 ${-room.height - room.crate - 0.2} ${room.width} ${room.height + room.crate + 0.5}`}
         role="img"
@@ -91,7 +93,7 @@ function Room({ result, auto }: { result: Throw; auto: boolean }) {
         <span className="yours">{tr("Your crate")}</span>
         <span className="original">{tr("Original values")}</span>
       </p>
-      <div className="physics-play">
+      <div className="work-play">
         <Button
           variant="primary"
           onClick={() => {
@@ -107,7 +109,7 @@ function Room({ result, auto }: { result: Throw; auto: boolean }) {
               : tr("Play")}
         </Button>
         <label className="field">
-          {tr("Time: {time} seconds", { time: number(time) })}
+          {tr("Time: {time} s", { time: number(time) })}
           <input
             type="range"
             min={0}
@@ -117,7 +119,7 @@ function Room({ result, auto }: { result: Throw; auto: boolean }) {
               setPlaying(false);
               setFrame(Number(event.target.value));
             }}
-            aria-valuetext={tr("{n} seconds", { n: number(time) })}
+            aria-valuetext={tr("{n} s", { n: number(time) })}
           />
         </label>
       </div>
@@ -173,7 +175,6 @@ export default function PhysicsLab() {
   const reduced = useReducedMotionConfig();
   const [choice, setChoice] = useState<boolean>();
   const auto = choice ?? !reduced;
-  const [engine, setEngine] = useState<Engine>("unity");
   const [reached, setReached] = useState<number[]>([]);
   const result = useMemo(() => throwCrate(values), [values]);
   const change = (next: typeof values) => {
@@ -194,8 +195,8 @@ export default function PhysicsLab() {
           "Change a value and see at once how the crate falls, bounces and slides.",
         )}
       />
-      <div className="physics-layout">
-        <div className="stack physics-view">
+      <div className="work-layout">
+        <div className="stack work-view">
           <Room
             key={JSON.stringify(values) + auto}
             result={result}
@@ -203,7 +204,7 @@ export default function PhysicsLab() {
           />
           <Facts result={result} />
         </div>
-        <Card className="stack physics-values">
+        <Card className="stack work-values">
           <h2>{tr("Values")}</h2>
           {controls.map(({ key, name, unit, min, max, step, about }) => (
             <div key={key}>
@@ -261,83 +262,31 @@ export default function PhysicsLab() {
           </div>
         </Card>
       </div>
-      <Card className="stack physics-goals">
-        <h2>{tr("Try these goals")}</h2>
-        <ul role="status">
-          {goals.map((goal, i) => {
-            const done = reached.includes(i);
-            return (
-              <li key={goal.name}>
-                {done ? (
-                  <Check
-                    size={18}
-                    role="img"
-                    aria-label={tr("Done")}
-                    className="teal"
-                  />
-                ) : (
-                  <Circle size={18} role="img" aria-label={tr("Not done")} />
-                )}
-                <span>
-                  {tr(goal.name)}{" "}
-                  {!done && (
-                    <span className="small muted">{tr(goal.hint)}</span>
-                  )}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </Card>
-      <Card className="stack physics-engines">
-        <h2>{tr("Find these settings in your engine")}</h2>
-        <div className="bar filters">
-          {engines.map(([id, name]) => (
-            <Button
-              className="chip"
-              key={id}
-              aria-pressed={engine === id}
-              onClick={() => setEngine(id)}
-            >
-              <bdi lang="en">{name}</bdi>
-            </Button>
-          ))}
-        </div>
-        <dl>
-          {controls.map(({ key, name, where }) => (
-            <div key={key}>
-              <dt>{tr(name)}</dt>
-              <dd>
-                <bdi lang="en" dir="ltr">
-                  {where[engine]}
-                </bdi>
-                {key === "gravity" && (
-                  <>
-                    <br />
-                    {tr("Your value there:")}{" "}
-                    <bdi dir="ltr">{engineGravity[engine](values.gravity)}</bdi>
-                  </>
-                )}
-              </dd>
-            </div>
-          ))}
-          {materials[engine] && (
-            <div>
-              <dt>{tr("New material")}</dt>
-              <dd>
-                <bdi lang="en" dir="ltr">
-                  {materials[engine]}
-                </bdi>
-              </dd>
-            </div>
-          )}
-        </dl>
-        <p className="small">
-          {tr(
-            "Names can differ in other versions. This is a simple model: the crate cannot tip over, and an engine also mixes the bounce and friction of both surfaces, so its result will not be the same.",
-          )}
-        </p>
-      </Card>
+      <Goals goals={goals} reached={reached} />
+      <EngineSettings
+        engines={engines}
+        settings={controls
+          .map((control): Setting =>
+            control.key === "gravity"
+              ? {
+                  ...control,
+                  extra: (engine) => (
+                    <>
+                      <br />
+                      {tr("Your value there:")}{" "}
+                      <bdi dir="ltr">
+                        {engineGravity[engine](values.gravity)}
+                      </bdi>
+                    </>
+                  ),
+                }
+              : control,
+          )
+          .concat(material)}
+        note={tr(
+          "Names can differ in other versions. This is a simple model: the crate cannot tip over, and an engine also mixes the bounce and friction of both surfaces, so its result will not be the same.",
+        )}
+      />
     </>
   );
 }

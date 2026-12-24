@@ -1,21 +1,21 @@
 # Progress
 
-Work on the "AI-powered game development learning platform" brief. Last updated 25 December 2026, checkpoint 006.
+Work on the "AI-powered game development learning platform" brief. Last updated 25 December 2026, checkpoint 007.
 
 This is a large brief that needs several sessions. The first session added the local AI assistant and set up the checkpoints. The app was already at version 0.9.12 with lessons, chapters, a glossary, rewards, accounts, an admin panel and Unity, Unreal and Godot plugins.
 
-| Milestone                                        | State                                        |
-| ------------------------------------------------ | -------------------------------------------- |
-| 1. Review the app and the installed software     | Done                                         |
-| 2. Local AI assistant with lesson search         | Done on Windows                              |
-| 3. Find and open creative software               | Done on Windows                              |
-| 4. Game idea and name generator                  | Done                                         |
-| 5. Checkpoint files and verified ZIP             | Done                                         |
-| 6. Safe AI code changes (compare, back up, undo) | Done on Windows                              |
-| 7. Arabic and right-to-left layout               | Main screens done, Arabic not reviewed       |
-| 8. Free-resource directory                       | Done                                         |
-| 9. More engines, courses and visual workspaces   | Physics Lab done, the rest not started       |
-| 10. New pricing and more Linux packages          | Pricing done as a demo, packages not started |
+| Milestone                                        | State                                                    |
+| ------------------------------------------------ | -------------------------------------------------------- |
+| 1. Review the app and the installed software     | Done                                                     |
+| 2. Local AI assistant with lesson search         | Done on Windows                                          |
+| 3. Find and open creative software               | Done on Windows                                          |
+| 4. Game idea and name generator                  | Done                                                     |
+| 5. Checkpoint files and verified ZIP             | Done                                                     |
+| 6. Safe AI code changes (compare, back up, undo) | Done on Windows                                          |
+| 7. Arabic and right-to-left layout               | Main screens done, Arabic not reviewed                   |
+| 8. Free-resource directory                       | Done                                                     |
+| 9. More engines, courses and visual workspaces   | Physics Lab and Animation Lab done, the rest not started |
+| 10. New pricing and more Linux packages          | Pricing done as a demo, packages not started             |
 
 Nothing from this work has been pushed, released or published.
 

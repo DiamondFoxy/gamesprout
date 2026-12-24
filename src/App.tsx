@@ -60,6 +60,7 @@ import {
 } from "react-router-dom";
 import {
   Atom,
+  Clapperboard,
   BookOpen,
   Compass,
   Cpu,
@@ -110,6 +111,8 @@ const loadAssistant = () => import("./features/ai/screen");
 const Assistant = lazy(loadAssistant);
 const loadPhysics = () => import("./features/physics/screen");
 const PhysicsLab = lazy(loadPhysics);
+const loadAnimation = () => import("./features/animation/screen");
+const AnimationLab = lazy(loadAnimation);
 const loadResources = () => import("./features/resources/screen");
 const FreeResources = lazy(loadResources);
 const Unlocks = lazy(() => import("./features/rewards/unlocks"));
@@ -154,6 +157,7 @@ const preloads: Record<string, () => Promise<unknown>> = {
   "/code-lab": loadLab,
   "/assistant": loadAssistant,
   "/physics": loadPhysics,
+  "/animation": loadAnimation,
   "/resources": loadResources,
   "/admin": loadAdmin,
   "/settings": loadSettings,
@@ -205,6 +209,12 @@ const links = [
     msg("Physics Lab"),
     Atom,
     msg("Try gravity, mass, bounce and friction"),
+  ],
+  [
+    "/animation",
+    msg("Animation Lab"),
+    Clapperboard,
+    msg("Try keyframes, easing and frame rate"),
   ],
   [
     "/resources",
@@ -356,6 +366,7 @@ function AppShell({
     "/assistant",
     "/resources",
     "/physics",
+    "/animation",
     "/signin",
   ].includes(location.pathname);
   const canPreview = role === "admin";
@@ -892,6 +903,7 @@ function AppShell({
                     />
                     <Route path="/assistant" element={<Assistant />} />
                     <Route path="/physics" element={<PhysicsLab />} />
+                    <Route path="/animation" element={<AnimationLab />} />
                     <Route path="/resources" element={<FreeResources />} />
                     <Route path="/my-code" element={<MyCode />} />
                     <Route path="/review" element={<Mistakes />} />
