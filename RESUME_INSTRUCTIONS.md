@@ -38,7 +38,7 @@ In `src-tauri`, run `cargo test --lib`. Build with `VITE_UNLOCK_PRO_TESTING=fals
 
 ## Test the AI in the real app
 
-1. `pnpm tauri build --debug --no-bundle --config tests/ai-smoke.tauri.json`
+1. `pnpm build`, then `pnpm tauri build --debug --no-bundle --config tests/ai-smoke.tauri.json`. The second command reuses the last web build.
 2. Copy `src-tauri/target/debug/game-dev-learning.exe` out of the build folder as `ai-smoke.exe`.
 3. `node scripts/native-ai-smoke.mjs <ai-smoke.exe> <screenshot folder> <2B model file>`
 
