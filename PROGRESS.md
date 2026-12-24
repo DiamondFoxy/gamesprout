@@ -1,6 +1,6 @@
 # Progress
 
-Work on the "AI-powered game development learning platform" brief. Last updated 25 December 2026, checkpoint 005.
+Work on the "AI-powered game development learning platform" brief. Last updated 25 December 2026, checkpoint 006.
 
 This is a large brief that needs several sessions. The first session added the local AI assistant and set up the checkpoints. The app was already at version 0.9.12 with lessons, chapters, a glossary, rewards, accounts, an admin panel and Unity, Unreal and Godot plugins.
 
@@ -14,7 +14,7 @@ This is a large brief that needs several sessions. The first session added the l
 | 6. Safe AI code changes (compare, back up, undo) | Done on Windows                              |
 | 7. Arabic and right-to-left layout               | Main screens done, Arabic not reviewed       |
 | 8. Free-resource directory                       | Done                                         |
-| 9. More engines, courses and visual workspaces   | Not started                                  |
+| 9. More engines, courses and visual workspaces   | Physics Lab done, the rest not started       |
 | 10. New pricing and more Linux packages          | Pricing done as a demo, packages not started |
 
 Nothing from this work has been pushed, released or published.

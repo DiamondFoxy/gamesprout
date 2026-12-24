@@ -17,6 +17,12 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
+**Physics Lab**
+
+- It is a simple 2D model with one crate that cannot tip over. Engines mix the bounce and friction of both surfaces, so their results differ.
+- Setting names come from the Unity 6.3 manual, Epic's Unreal 5.9 documentation and Godot 4.8's own class list. Unreal is not installed on this computer now, so its names were not checked in the editor.
+- Values and finished goals are not saved when you leave the page, and give no rewards.
+
 **Plans and prices**
 
 - Payments are a demo. The Stripe and app store code still uses the old weekly, monthly and yearly scheme. See SETUP_BILLING.md before taking real payments.

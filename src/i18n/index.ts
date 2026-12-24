@@ -59,6 +59,7 @@ export const isTranslated = (path: string) =>
     "/settings",
     "/assistant",
     "/resources",
+    "/physics",
     "/pro",
     "/more",
     "/profile",

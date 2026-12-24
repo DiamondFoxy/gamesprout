@@ -231,6 +231,12 @@ function SearchResults({ close }: { close: () => void }) {
         detail: tr(item.about),
         to: "/resources?q=" + encodeURIComponent(item.name),
       })),
+      {
+        kind: "Resources",
+        title: tr("Physics Lab"),
+        detail: tr("Try gravity, mass, bounce and friction"),
+        to: "/physics",
+      },
       ...["Display", "Appearance", "General", "Account", "About"].map(
         (title): Entry => ({
           kind: "Settings",

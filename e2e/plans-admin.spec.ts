@@ -107,6 +107,11 @@ test("an admin changes a price and the plans page shows it", async ({
   ]);
   await page.getByRole("button", { name: "Yearly (save 50%)" }).click();
   await expect(price("pro")).toHaveText("$32.94 / year");
+  await page.goto("/#/physics");
+  await expect(
+    page.getByRole("heading", { name: "Physics Lab" }),
+  ).toBeVisible();
+  await expect(page.getByRole("slider")).toHaveCount(5);
 });
 
 for (const [role, current, opensLesson] of [
@@ -143,5 +148,10 @@ for (const [role, current, opensLesson] of [
     ).toBeVisible();
     await page.goto("/#/admin?section=Plans%20%26%20Pricing");
     await expect(page.getByLabel("Pro price a month")).toHaveCount(0);
+    await page.goto("/#/physics");
+    await expect(
+      page.getByRole("heading", { name: "Physics Lab" }),
+    ).toBeVisible();
+    await expect(page.getByRole("slider")).toHaveCount(5);
   });
 }

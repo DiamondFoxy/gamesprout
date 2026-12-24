@@ -53,6 +53,7 @@ It uses its own data folder, `com.gamedev.learning.ai-smoke`, so real progress i
 | Project folder, backups, undo | `src-tauri/src/project_files.rs`                                                 |
 | Find and open software        | `src-tauri/src/software.rs`                                                      |
 | Free resources                | `content/resources.json`, page in `src/features/resources/`                      |
+| Physics Lab                   | `src/features/physics/`: `model.ts` is the simulation, `lessons.ts` the text     |
 | Plans, prices and features    | `src/features/pro/plans.ts`, admin form in `src/features/admin/plans-editor.tsx` |
 | Interface languages           | `src/i18n/`; add Arabic for every new `tr()` text                                |
 | Guides and errors             | `content/ai/`, then run `pnpm ai:knowledge`                                      |

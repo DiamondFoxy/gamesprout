@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 006 (25 December 2026)
+
+**Physics Lab** (`/physics`, free for everyone)
+
+- Change gravity, mass, bounce and friction. The new path shows at once, next to the path of the original values.
+- Play, pause, or move the time by hand. Buttons set the gravity of Earth, the Moon, Jupiter or none.
+- A table shows the highest bounce, the distance and when the crate stops. Three goals tick themselves off.
+- Shows where each setting is in Unity, Unreal and Godot, and the gravity value to type there.
+- Works with the keyboard only. Nothing moves by itself when the device asks for less motion.
+- On phones the picture stays in view while a value changes.
+- In English and Arabic, in search, and in a new guide for the AI Assistant. Admins can hide the page. Pictures are in `design/physics/`.
+
 ## Checkpoint 005 (25 December 2026)
 
 **Plans and prices** (`/pro`)

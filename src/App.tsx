@@ -59,6 +59,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import {
+  Atom,
   BookOpen,
   Compass,
   Cpu,
@@ -107,6 +108,8 @@ const loadChapters = () => import("./features/chapters/screen");
 const Chapters = lazy(loadChapters);
 const loadAssistant = () => import("./features/ai/screen");
 const Assistant = lazy(loadAssistant);
+const loadPhysics = () => import("./features/physics/screen");
+const PhysicsLab = lazy(loadPhysics);
 const loadResources = () => import("./features/resources/screen");
 const FreeResources = lazy(loadResources);
 const Unlocks = lazy(() => import("./features/rewards/unlocks"));
@@ -150,6 +153,7 @@ const preloads: Record<string, () => Promise<unknown>> = {
   "/chapters": loadChapters,
   "/code-lab": loadLab,
   "/assistant": loadAssistant,
+  "/physics": loadPhysics,
   "/resources": loadResources,
   "/admin": loadAdmin,
   "/settings": loadSettings,
@@ -195,6 +199,12 @@ const links = [
     msg("AI Assistant"),
     Bot,
     msg("Ask about engines, code and design"),
+  ],
+  [
+    "/physics",
+    msg("Physics Lab"),
+    Atom,
+    msg("Try gravity, mass, bounce and friction"),
   ],
   [
     "/resources",
@@ -345,6 +355,7 @@ function AppShell({
     "/engine",
     "/assistant",
     "/resources",
+    "/physics",
     "/signin",
   ].includes(location.pathname);
   const canPreview = role === "admin";
@@ -880,6 +891,7 @@ function AppShell({
                       element={<CodeLab role={visualRole} />}
                     />
                     <Route path="/assistant" element={<Assistant />} />
+                    <Route path="/physics" element={<PhysicsLab />} />
                     <Route path="/resources" element={<FreeResources />} />
                     <Route path="/my-code" element={<MyCode />} />
                     <Route path="/review" element={<Mistakes />} />

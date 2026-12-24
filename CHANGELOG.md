@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Physics Lab: change gravity, mass, bounce and friction and see at once how a crate falls, bounces and slides. It shows where each setting is in Unity, Unreal and Godot.
 - New plans: Free, Student $1.99, Plus $3.99 and Pro $6.99 a month. Plus was Learner Plus and Pro was Creator Tier; what you unlocked stays unlocked. Payments are still a demo. Admins can change the prices and feature lists.
 - Add Free Resources: 50 websites and tools for art, sound, fonts and game making, with the licence of each one. Search it, or filter by type and licence.
 - Add Arabic with a right-to-left layout for the menu, Home, Settings and the AI Assistant. Choose it in Settings, General. A fluent speaker has not checked the text yet, and lessons are still in English.

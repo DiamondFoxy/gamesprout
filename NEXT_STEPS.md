@@ -2,19 +2,19 @@
 
 ## Exact next task
 
-Start the interactive workspaces with physics (REMAINING_TASKS.md, item 5).
+Build an animation workspace (REMAINING_TASKS.md, item 5), in the same way as Physics Lab in `src/features/physics/`.
 
-1. Read the physics parts of the brief notes in TASK_CHECKLIST.md, and `src/features/create/` for the game editor that already runs in the app.
-2. Build one page where a learner changes gravity, mass, bounce and friction and sees the result at once.
-3. Explain each value in one or two short sentences, and show where the same setting is in Unity, Unreal and Godot. Check each location before writing it.
-4. Add Reset, keyboard control and a reduced-motion option.
+1. Build one page where a learner sets keyframes for position, rotation and size on a timeline, and changes the easing.
+2. Show the movement at once, with onion skin (faded copies) and a frame rate choice.
+3. Explain each term in one or two short sentences, and show where it is in Unity, Unreal and Godot. Check each location before writing it.
+4. Add Reset, keyboard control and reduced motion.
 5. Write new text through `tr()` and add the Arabic.
 6. Test as a guest, learner and admin, on desktop and phone.
 
-It is done when every control changes the simulation, and the tests prove it.
+It is done when every control changes the animation, and the tests prove it.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 006.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 007.

@@ -314,6 +314,7 @@ try {
     ["assistant", "#/assistant"],
     ["fix", "#/assistant?tab=fix"],
     ["resources", "#/resources"],
+    ["physics", "#/physics"],
     ["plans", "#/pro"],
   ]) {
     await go(hash);
