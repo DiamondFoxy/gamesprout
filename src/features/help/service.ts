@@ -1,5 +1,6 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { useQuery } from "@tanstack/react-query";
+import { msg } from "../../i18n";
 import { browserState } from "../../lib/indexed-state";
 import type { Article } from "./articles";
 
@@ -56,7 +57,7 @@ export async function createTicket(payload: TicketPayload): Promise<Ticket> {
   const ticket: Ticket = {
     id: "GDQ-" + crypto.randomUUID().replaceAll("-", "").toUpperCase(),
     at: Math.floor(Date.now() / 1000),
-    status: "Saved locally",
+    status: msg("Saved locally"),
     payload,
     answer: "",
   };
@@ -76,8 +77,8 @@ export async function handoff(id: string) {
     cacheKey,
     JSON.stringify(
       existing.map((row) =>
-        row.id === id && row.status !== "Resolved"
-          ? { ...row, status: "Opened support channel" }
+        row.id === id && row.status !== msg("Resolved")
+          ? { ...row, status: msg("Opened support channel") }
           : row,
       ),
     ),

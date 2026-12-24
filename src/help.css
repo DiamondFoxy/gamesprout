@@ -9,6 +9,11 @@
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+/* Ticket numbers are long and have no spaces. */
+.help-page :is(h2, .row > .button) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .help-image {
   width: min(100%, 480px);
   height: auto;
@@ -42,6 +47,11 @@
 .help-page dd,
 .settings-panel dd {
   margin: 0;
+}
+/* Shortcuts such as Ctrl + F are read from left to right. */
+[dir="rtl"] .help-page dt:has(kbd) {
+  direction: ltr;
+  text-align: right;
 }
 .help-page summary {
   cursor: pointer;

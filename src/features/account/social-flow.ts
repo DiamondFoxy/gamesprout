@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrent, onOpenUrl } from "@tauri-apps/plugin-deep-link";
@@ -140,7 +141,7 @@ async function finish(pending: Attempt, code: string) {
     );
     await loadDeviceProfile(user.id);
     acceptRemote(user);
-    authNotice("Signed in as " + user.name + ".");
+    authNotice(tr("Signed in as {name}.", { name: user.name }));
   }
   const destination = pending.admin ? "/admin" : safeRoute(pending.destination);
   navigate?.(destination);

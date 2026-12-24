@@ -54,7 +54,11 @@ export function tr(
 
 /** Screens with translated text. Other screens stay English, left to right. */
 export const isTranslated = (path: string) =>
+  path.startsWith("/paths/") ||
+  path.startsWith("/help/") ||
   [
+    "/paths",
+    "/help",
     "/",
     "/settings",
     "/assistant",

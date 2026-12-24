@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import {
   acceptIdentity,
   authNotice,
@@ -104,7 +105,11 @@ function switchAction<T>(action: string, data: Record<string, unknown> = {}) {
     }
     acceptIdentity(user);
     if (user)
-      authNotice("Signed in as " + user.name + ". Your progress was saved.");
+      authNotice(
+        tr("Signed in as {name}. Your progress was saved.", {
+          name: user.name,
+        }),
+      );
     return result;
   });
 }

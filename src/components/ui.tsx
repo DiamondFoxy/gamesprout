@@ -83,17 +83,21 @@ export function Slot({
 export function Heading({
   title,
   subtitle,
+  content = false,
   children,
 }: {
   title: string;
   subtitle?: string;
+  /** The title is lesson content, which is in English. */
+  content?: boolean;
   children?: ReactNode;
 }) {
+  const own = content ? { lang: "en", dir: "auto" } : {};
   return (
     <header className="page-heading">
       <div>
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
+        <h1 {...own}>{title}</h1>
+        {subtitle && <p {...own}>{subtitle}</p>}
       </div>
       {children}
     </header>
@@ -123,7 +127,8 @@ export function Status({
       role={error ? "alert" : "status"}
       className={error ? "status error" : "status"}
     >
-      {children}
+      {/* Messages from the account service arrive as English text. */}
+      {typeof children === "string" ? tr(children) : children}
     </p>
   );
 }

@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { SocialButtons } from "./social-buttons";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -34,9 +35,16 @@ export function PasswordStrength({ value }: { value: string }) {
     Number(/[^a-z0-9]/i.test(value));
   return (
     <div className="stack small">
-      <meter min={0} max={5} value={score} aria-label="Password strength" />
+      <meter
+        min={0}
+        max={5}
+        value={score}
+        aria-label={tr("Password strength")}
+      />
       <span>
-        Strength · {score < 2 ? "Weak" : score < 4 ? "Fair" : "Strong"}
+        {tr("Strength · {level}", {
+          level: score < 2 ? tr("Weak") : score < 4 ? tr("Fair") : tr("Strong"),
+        })}
       </span>
     </div>
   );
@@ -50,14 +58,15 @@ export function RecoveryCode({
 }) {
   return (
     <Card className="stack">
-      <h2>Save your recovery code</h2>
+      <h2>{tr("Save your recovery code")}</h2>
       <p>
-        Write this code down and keep it somewhere safe. It can be used once to
-        reset your password.
+        {tr(
+          "Write this code down and keep it somewhere safe. It can be used once to reset your password.",
+        )}
       </p>
       <code className="selectable">{code}</code>
       <Button variant="primary" onClick={done}>
-        I saved the code
+        {tr("I saved the code")}
       </Button>
     </Card>
   );
@@ -87,7 +96,7 @@ export function SignIn() {
     <dialog
       ref={ref}
       className="account-dialog"
-      aria-label="Local account sign-in"
+      aria-label={tr("Local account sign-in")}
       onCancel={(event) => {
         event.preventDefault();
         afterSignIn(undefined);
@@ -153,18 +162,18 @@ function SignInForm() {
     enrollment.data?.enabled === false;
   const title =
     mode === "upgrade"
-      ? "Make this account an admin"
+      ? tr("Make this account an admin")
       : setup
-        ? "Create the first admin account"
+        ? tr("Create the first admin account")
         : adminTab
           ? mode === "signup"
-            ? "Create admin account"
-            : "Sign in as Admin"
+            ? tr("Create admin account")
+            : tr("Sign in as Admin")
           : mode === "signin"
-            ? "Sign in"
+            ? tr("Sign in")
             : mode === "signup"
-              ? "Create an account"
-              : "Recover account";
+              ? tr("Create an account")
+              : tr("Recover account");
   if (signedIn && !switching && !elevate && !busy && !recovery && !continuing)
     return <Navigate to={destination} replace />;
   if (recovery)
@@ -181,7 +190,7 @@ function SignInForm() {
       (mode === "signup" || mode === "recover") &&
       password !== confirmation
     ) {
-      setMessage("The passwords don’t match.");
+      setMessage(tr("The passwords don’t match."));
       return;
     }
     setBusy(true);
@@ -204,7 +213,7 @@ function SignInForm() {
         return;
       }
       await completeSignInAction(destination).catch(() =>
-        setMessage("Signed in. Open My Code and retry the save."),
+        setMessage(tr("Signed in. Open My Code and retry the save.")),
       );
       if (response.recoveryCode) {
         setRecovery(response.recoveryCode);
@@ -217,7 +226,7 @@ function SignInForm() {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Could not complete that request.",
+          : tr("Could not complete that request."),
       );
     } finally {
       setBusy(false);
@@ -234,7 +243,7 @@ function SignInForm() {
     <div className="form-panel">
       <Heading
         title={title}
-        subtitle="Your account and progress stay on this device."
+        subtitle={tr("Your account and progress stay on this device.")}
       />
       <Card className="stack">
         {(mode === "signin" || setup) && !elevate && (
@@ -250,7 +259,7 @@ function SignInForm() {
               <div
                 className="account-tabs"
                 role="group"
-                aria-label="Sign-in mode"
+                aria-label={tr("Sign-in mode")}
               >
                 <Button
                   aria-pressed={!adminTab}
@@ -259,7 +268,7 @@ function SignInForm() {
                     change("signin");
                   }}
                 >
-                  <UserRound size={15} /> User
+                  <UserRound size={15} /> {tr("User")}
                 </Button>
                 <Button
                   aria-pressed={adminTab}
@@ -268,13 +277,13 @@ function SignInForm() {
                     change("signin");
                   }}
                 >
-                  <Shield size={15} /> Admin
+                  <Shield size={15} /> {tr("Admin")}
                 </Button>
               </div>
             )}
             {adminTab && mode === "signin" && (
               <p className="muted">
-                Use an admin account to open the Admin Panel.
+                {tr("Use an admin account to open the Admin Panel.")}
               </p>
             )}
             {mode === "signin" &&
@@ -282,7 +291,7 @@ function SignInForm() {
               !elevate &&
               Boolean(accounts.data?.length) && (
                 <div className="stack">
-                  <h2>Switch account</h2>
+                  <h2>{tr("Switch account")}</h2>
                   {accounts.data?.map((account) => (
                     <Button
                       key={account.id}
@@ -303,10 +312,10 @@ function SignInForm() {
               )}
             {enrollmentBlocked ? (
               <Status>
-                Admin self-registration is disabled on this device.
+                {tr("Admin self-registration is disabled on this device.")}
               </Status>
             ) : continuing ? (
-              <Button onClick={finish}>Continue</Button>
+              <Button onClick={finish}>{tr("Continue")}</Button>
             ) : (
               <>
                 <form
@@ -315,7 +324,7 @@ function SignInForm() {
                 >
                   {mode === "signup" && (
                     <label className="field">
-                      Name
+                      {tr("Name")}
                       <input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -327,7 +336,7 @@ function SignInForm() {
                   )}
                   {!elevate && (
                     <label className="field">
-                      Username or email
+                      {tr("Username or email")}
                       <input
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -340,7 +349,7 @@ function SignInForm() {
                   )}
                   {mode === "recover" && (
                     <label className="field">
-                      Recovery code
+                      {tr("Recovery code")}
                       <input
                         required
                         value={code}
@@ -351,8 +360,8 @@ function SignInForm() {
                   )}
                   <label className="field">
                     {mode === "signin" || mode === "upgrade"
-                      ? "Password"
-                      : "New password"}
+                      ? tr("Password")
+                      : tr("New password")}
                     <input
                       ref={passwordInput}
                       required
@@ -371,7 +380,7 @@ function SignInForm() {
                     <>
                       <PasswordStrength value={password} />
                       <label className="field">
-                        Confirm password
+                        {tr("Confirm password")}
                         <input
                           required
                           type="password"
@@ -393,16 +402,17 @@ function SignInForm() {
                           checked={remember}
                           onChange={(e) => setRemember(e.target.checked)}
                         />{" "}
-                        Keep me signed in
+                        {tr("Keep me signed in")}
                       </label>
                     )}
                   <Button variant="primary" disabled={busy}>
                     {busy ? (
                       <>
-                        <span className="auth-spinner" aria-hidden /> Working…
+                        <span className="auth-spinner" aria-hidden />{" "}
+                        {tr("Working…")}
                       </>
                     ) : mode === "upgrade" ? (
-                      "Upgrade to Admin"
+                      tr("Upgrade to Admin")
                     ) : (
                       title
                     )}
@@ -415,9 +425,11 @@ function SignInForm() {
               <div className="actions">
                 {mode === "signin" && !switching && (
                   <>
-                    <span className="muted">Need an admin account?</span>
+                    <span className="muted">
+                      {tr("Need an admin account?")}
+                    </span>
                     <Button variant="quiet" onClick={() => change("signup")}>
-                      Create admin account
+                      {tr("Create admin account")}
                     </Button>
                   </>
                 )}
@@ -431,7 +443,7 @@ function SignInForm() {
                           change("signup");
                         }}
                       >
-                        Create a separate admin account
+                        {tr("Create a separate admin account")}
                       </Button>
                     )}
                     <Button
@@ -441,13 +453,13 @@ function SignInForm() {
                         change("signin");
                       }}
                     >
-                      Sign in as a user
+                      {tr("Sign in as a user")}
                     </Button>
                   </>
                 )}
                 {mode === "signup" && (
                   <Button variant="quiet" onClick={() => change("signin")}>
-                    Back to sign in
+                    {tr("Back to sign in")}
                   </Button>
                 )}
               </div>
@@ -458,16 +470,16 @@ function SignInForm() {
                   <>
                     {!switching && (
                       <Button variant="quiet" onClick={() => change("signup")}>
-                        Create free account
+                        {tr("Create free account")}
                       </Button>
                     )}
                     <Button variant="quiet" onClick={() => change("recover")}>
-                      Forgot password?
+                      {tr("Forgot password?")}
                     </Button>
                   </>
                 ) : (
                   <Button variant="quiet" onClick={() => change("signin")}>
-                    Back to sign in
+                    {tr("Back to sign in")}
                   </Button>
                 )}
               </div>
@@ -475,8 +487,9 @@ function SignInForm() {
           </>
         ) : (
           <Status>
-            Local accounts are available in the installed app. You can learn as
-            a guest here.
+            {tr(
+              "Local accounts are available in the installed app. You can learn as a guest here.",
+            )}
           </Status>
         )}
         <Link
@@ -486,7 +499,7 @@ function SignInForm() {
           }
           onClick={() => afterSignIn(undefined)}
         >
-          Continue as guest
+          {tr("Continue as guest")}
         </Link>
       </Card>
     </div>

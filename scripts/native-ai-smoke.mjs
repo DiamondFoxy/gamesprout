@@ -319,6 +319,8 @@ try {
     ["animation", "#/animation"],
     ["cinematics", "#/cinematics"],
     ["plans", "#/pro"],
+    ["tutorials", "#/paths"],
+    ["help", "#/help"],
   ]) {
     await go(hash);
     await expect(page.locator("main h1").first()).toHaveText(

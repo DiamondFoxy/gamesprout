@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import { Button, Status } from "../../components/ui";
 import type { Provider } from "./social-flow";
@@ -20,7 +21,7 @@ export function SocialButtons({
   const options = { admin, remember, destination };
   const start = async (name: string) => {
     if (!configured) {
-      setMessage(name + " sign-in isn’t set up yet.");
+      setMessage(tr("{name} sign-in isn’t set up yet.", { name }));
       return;
     }
     setBusy(true);
@@ -28,10 +29,12 @@ export function SocialButtons({
     try {
       const { startSocial } = await import("./social-flow");
       await startSocial(name.toLowerCase() as Provider, options);
-      setMessage("Finish signing in in your browser, then return to the app.");
+      setMessage(
+        tr("Finish signing in in your browser, then return to the app."),
+      );
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : "Sign-in could not start.",
+        error instanceof Error ? error.message : tr("Sign-in could not start."),
       );
     } finally {
       setBusy(false);
@@ -55,7 +58,7 @@ export function SocialButtons({
         setMessage(
           error instanceof Error
             ? error.message
-            : "Could not start device sign-in.",
+            : tr("Could not start device sign-in."),
         );
     }
   };
@@ -68,19 +71,19 @@ export function SocialButtons({
           disabled={busy}
           onClick={() => void start(provider)}
         >
-          Continue with {provider}
+          {tr("Continue with {provider}", { provider })}
         </Button>
       ))}
       {configured && (
         <Button type="button" onClick={() => void showCode()}>
-          Show code
+          {tr("Show code")}
         </Button>
       )}
       {device && (
         <Status>
-          GitHub device code <strong>{device.code}</strong>{" "}
+          {tr("GitHub device code")} <strong>{device.code}</strong>{" "}
           <a href={device.url} target="_blank" rel="noreferrer">
-            Open GitHub device verification
+            {tr("Open GitHub device verification")}
           </a>
         </Status>
       )}

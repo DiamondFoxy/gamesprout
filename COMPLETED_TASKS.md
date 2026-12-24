@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 012 (25 December 2026)
+
+**Arabic, second part: sign-in, Tutorials and Help**
+
+- In Arabic, right to left: sign-in, create account, admin sign-in, password recovery, the course list, each course page, and all six Help pages with their 26 articles.
+- Messages from the account and support services are in Arabic too, for example a wrong password. A test fails when a new message has no Arabic.
+- Help search finds Arabic and English words.
+- Course and lesson names stay in English, because the lessons are in English.
+- Fixed: in Arabic, the one-time recovery code disappeared after creating an account. It now stays until you press the button.
+- Fixed in every language: the sign-in window was in the corner instead of the middle, the support form was wider than a phone screen, and two help articles named buttons that no longer exist.
+
 ## Checkpoint 011 (25 December 2026)
 
 **Clickteam Fusion Starter** (Tutorials, Clickteam; free for everyone)

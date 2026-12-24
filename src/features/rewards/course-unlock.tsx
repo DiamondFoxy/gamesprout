@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Gem } from "lucide-react";
@@ -21,22 +22,28 @@ export function CourseUnlock({
   return (
     <Card className="stack course-unlock">
       <div className="row">
-        <h2>Gem course</h2>
+        <h2>{tr("Gem course")}</h2>
         <span className="badge pro">
-          <Gem size={14} /> {item.price} Gems
+          <Gem size={14} /> {tr("{gems} Gems", { gems: item.price })}
         </span>
       </div>
       <p>
-        {path.title} is a reward course. Unlock it with gems you earn from
-        lessons, quests and daily check-ins. It's yours to keep on every plan.
+        {tr(
+          "{title} is a reward course. Unlock it with gems you earn from lessons, quests and daily check-ins. It's yours to keep on every plan.",
+          { title: path.title },
+        )}
       </p>
       <Progress
         value={Math.min(100, (100 * state.gems) / item.price)}
-        label="Gems toward this course"
+        label={tr("Gems toward this course")}
       />
       <p className="small">
-        You have {state.gems} gems
-        {short ? " · " + short + " more to go" : " · enough to unlock"}
+        {short
+          ? tr("You have {gems} gems · {short} more to go", {
+              gems: state.gems,
+              short,
+            })
+          : tr("You have {gems} gems · enough to unlock", { gems: state.gems })}
       </p>
       <div className="actions">
         <Button
@@ -46,7 +53,7 @@ export function CourseUnlock({
             setBusy(true);
             setFailed(false);
             void action("buy", item.id)
-              .then(() => setMessage("Course unlocked."))
+              .then(() => setMessage(tr("Course unlocked.")))
               .catch((error: Error) => {
                 setFailed(true);
                 setMessage(error.message);
@@ -54,10 +61,10 @@ export function CourseUnlock({
               .finally(() => setBusy(false));
           }}
         >
-          Unlock with {item.price} Gems
+          {tr("Unlock with {gems} Gems", { gems: item.price })}
         </Button>
         <Link className="button" to="/rewards#quests">
-          Earn gems
+          {tr("Earn gems")}
         </Link>
       </div>
       {message && <Status error={failed}>{message}</Status>}

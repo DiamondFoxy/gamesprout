@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                        |
 | ------------------------------------- | --------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                          |
-| Unit tests (Vitest)                   | 195 passed                                                                                    |
+| Unit tests (Vitest)                   | 196 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 263 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
+| Browser tests, desktop and phone size | 295 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -24,9 +24,12 @@ In checkpoint 011 this test failed in two of its first four runs. In the failure
 
 **Arabic**
 
-- 17 screens on desktop and phone size: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
+- 28 screens on desktop and phone size, and each step of signing in, creating an account and recovering one: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
 - The language can be changed and is kept after a reload. The menu panel opens to the left. Error text stays left to right.
-- Real Windows app: Home, Settings, Free Resources, Plans, Physics Lab, Animation Lab, Cinematics Lab and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.
+- Tested with a stand-in for the account service: a wrong password, two different passwords, and a recovery code that stays until it is saved. Real accounts were not used in Arabic.
+- Saving, copying and opening a support ticket, the course filter and search, and Help search in Arabic and English.
+- One older picture test failed once in a full run while the computer was busy. It then passed 32 times out of 32.
+- Real Windows app: Home, Tutorials, Help, Settings, Free Resources, Plans, Physics Lab, Animation Lab, Cinematics Lab and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.
 
 **Free Resources**
 

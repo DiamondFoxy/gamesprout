@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add Arabic for sign-in, Tutorials and Help, including the help articles and account messages.
+- Fix the one-time recovery code disappearing after creating an account in Arabic.
+- Fix the sign-in window position, the support form width on phones, and old button names in two help articles.
 - Add Clickteam Fusion Starter: a free course of six lessons that builds a small coin game with events instead of typed code. Choose Clickteam in Tutorials or Clickteam Fusion in the first guide, or search for it.
 - Add GameMaker Starter: a free course of six lessons that builds a small coin game, from an empty project to walls, a score and an ending. Choose GameMaker in Tutorials or in the first guide, or search for it.
 - Fix lessons that were slightly wider than a phone screen because of a picture label.

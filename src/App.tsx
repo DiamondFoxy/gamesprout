@@ -503,7 +503,7 @@ function AppShell({
       </a>
       {notice && (
         <div className="auth-notice" role="status">
-          {notice}
+          {tr(notice)}
         </div>
       )}
       <InstructionHighlight />
@@ -574,7 +574,7 @@ function AppShell({
                   className="button quiet"
                   aria-label={tr("{name} account", { name: user.name })}
                 >
-                  <span>{user.name}</span>
+                  <span dir="auto">{user.name}</span>
                 </summary>
                 <div
                   className="account-dropdown card stack"
@@ -985,14 +985,7 @@ function AppShell({
                     />
                   </Routes>
                 </Untranslated>
-                {signInOpen &&
-                  (language === "en" ? (
-                    <SignIn />
-                  ) : (
-                    <div lang="en" dir="ltr">
-                      <SignIn />
-                    </div>
-                  ))}
+                {signInOpen && <SignIn />}
               </Suspense>
             )}
           </div>

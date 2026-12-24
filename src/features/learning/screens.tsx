@@ -178,17 +178,19 @@ export function Paths({ role }: { role: Role }) {
   return (
     <>
       <Heading
-        title="Tutorials"
-        subtitle="Choose an engine or discipline. Core beginner paths are Free; advanced studio workflows need the Student, Plus or Pro plan."
+        title={tr("Tutorials")}
+        subtitle={tr(
+          "Choose an engine or discipline. Core beginner paths are Free; advanced studio workflows need the Student, Plus or Pro plan.",
+        )}
       >
         <SearchBox
           value={search}
           onChange={setSearch}
-          label="Search tutorials"
+          label={tr("Search tutorials")}
         />
       </Heading>
       <Link className="button" to="/create/tutorials">
-        Visual scripting tutorials
+        {tr("Visual scripting tutorials")}
       </Link>
       <div className="bar filters">
         {categories.map((c) => (
@@ -198,14 +200,14 @@ export function Paths({ role }: { role: Role }) {
             aria-pressed={category === c}
             onClick={() => setCategory(c)}
           >
-            {c}
+            {tr(c)}
           </Button>
         ))}
       </div>
       {catalog.isPending ? (
-        <div className="skeleton" aria-label="Loading paths" />
+        <div className="skeleton" aria-label={tr("Loading paths")} />
       ) : catalog.isError ? (
-        <Status error>Could not load the learning paths.</Status>
+        <Status error>{tr("Could not load the learning paths.")}</Status>
       ) : matches.length ? (
         <div className="grid">
           {shown.map((p) => (
@@ -213,21 +215,21 @@ export function Paths({ role }: { role: Role }) {
           ))}
         </div>
       ) : (
-        <Status>No learning paths match your search.</Status>
+        <Status>{tr("No learning paths match your search.")}</Status>
       )}
       {overview && matches.length > 6 && (
         <div className="actions">
           <Button onClick={() => setExpanded(!expanded)}>
             {expanded
-              ? "Show featured paths"
-              : "Show all " + matches.length + " paths"}
+              ? tr("Show featured paths")
+              : tr("Show all {count} paths", { count: matches.length })}
           </Button>
         </div>
       )}
       {overview && matches.length > 0 && (
         <>
           <div className="section-title">
-            <h2>All Available Lessons</h2>
+            <h2>{tr("All Available Lessons")}</h2>
           </div>
           <div className="split">
             {matches
@@ -241,17 +243,19 @@ export function Paths({ role }: { role: Role }) {
                   {path.lessons.slice(0, 3).map((lesson, i) => (
                     <Card key={lesson.id}>
                       <div className="row">
-                        <span className="tag">{path.title}</span>
+                        <span className="tag" lang="en">
+                          {path.title}
+                        </span>
                         {path.reward ? (
-                          <span className="badge pro">Gems</span>
+                          <span className="badge pro">{tr("Gems")}</span>
                         ) : (
                           <Badge pro={path.pro || lesson.pro} />
                         )}
                       </div>
-                      <h3 className="lesson-preview-title">
+                      <h3 className="lesson-preview-title" lang="en" dir="auto">
                         {i + 1}. {lesson.title}
                       </h3>
-                      <p className="small">
+                      <p className="small" lang="en" dir="auto">
                         {
                           catalog.data.paths.find(
                             (p) => p.id === lesson.path_id,
@@ -260,7 +264,10 @@ export function Paths({ role }: { role: Role }) {
                       </p>
                       <div className="row">
                         <p className="small">
-                          {lesson.duration} min · {path.difficulty}
+                          {tr("{minutes} min · {level}", {
+                            minutes: lesson.duration,
+                            level: tr(path.difficulty),
+                          })}
                         </p>
                         <Link
                           className="path-open"
@@ -273,10 +280,10 @@ export function Paths({ role }: { role: Role }) {
                           }
                         >
                           {path.reward
-                            ? "Gem course →"
+                            ? tr("Gem course →")
                             : canRead(role, path.pro || lesson.pro)
-                              ? "Start lesson →"
-                              : "See the plans →"}
+                              ? tr("Start lesson →")
+                              : tr("See the plans →")}
                         </Link>
                       </div>
                     </Card>
@@ -298,8 +305,9 @@ export function PathDetail({ role }: { role: Role }) {
   const locked = useCourseLock();
   const path = data?.paths.find((p) => p.id === id);
   const gemLocked = locked(path);
-  if (isPending) return <div className="skeleton" aria-label="Loading path" />;
-  if (!path) return <Heading title="Path not found" />;
+  if (isPending)
+    return <div className="skeleton" aria-label={tr("Loading path")} />;
+  if (!path) return <Heading title={tr("Path not found")} />;
   const count = path.lessons.filter(
     (l) =>
       activities[activityKey({ lesson: l.id, kind: "complete", index: 0 })],
@@ -307,16 +315,16 @@ export function PathDetail({ role }: { role: Role }) {
   return (
     <>
       <Link to="/paths" className="muted small">
-        ← Tutorials
+        {tr("← Tutorials")}
       </Link>
-      <Heading title={path.title} subtitle={path.description}>
+      <Heading title={path.title} subtitle={path.description} content>
         <PathBadge path={path} />
         <Badge pro={path.pro} />
       </Heading>
       {gemLocked && <CourseUnlock path={path} />}
       <Card>
         <div className="row">
-          <h2>Lessons</h2>
+          <h2>{tr("Lessons")}</h2>
           {hasFeature(role, "certificates") &&
             count === path.lessons.length &&
             count > 0 && (
@@ -329,27 +337,32 @@ export function PathDetail({ role }: { role: Role }) {
                   }).catch((error) => setCertificateMessage(error.message))
                 }
               >
-                Download certificate
+                {tr("Download certificate")}
               </Button>
             )}
         </div>
         {certificateMessage && <Status error>{certificateMessage}</Status>}
         <p>
-          {count} of {path.lessons.length} completed
+          {tr("{count} of {total} completed", {
+            count,
+            total: path.lessons.length,
+          })}
         </p>
         <Progress
           value={path.lessons.length ? (100 * count) / path.lessons.length : 0}
-          label="Path progress"
+          label={tr("Path progress")}
         />
         {path.lessons.map((l) => {
           const allowed = canRead(role, path.pro || l.pro) && !gemLocked;
           return (
             <div className="row list-item" key={l.id}>
               <div>
-                <h3>{l.title}</h3>
+                <h3 lang="en" dir="auto">
+                  {l.title}
+                </h3>
                 <span className="bar muted small">
                   <Clock size={14} />
-                  {l.duration} min{" "}
+                  {tr("{minutes} min", { minutes: l.duration })}{" "}
                   {activities[
                     activityKey({ lesson: l.id, kind: "complete", index: 0 })
                   ] && <Check size={16} />}
@@ -357,14 +370,18 @@ export function PathDetail({ role }: { role: Role }) {
               </div>
               {gemLocked ? (
                 <span className="button" aria-disabled="true">
-                  <Locked>Gem course</Locked>
+                  <Locked>{tr("Gem course")}</Locked>
                 </span>
               ) : (
                 <Link
                   className="button"
                   to={allowed ? "/lesson/" + l.id : "/pro"}
                 >
-                  {allowed ? "Open lesson" : <Locked>Plus or Pro</Locked>}
+                  {allowed ? (
+                    tr("Open lesson")
+                  ) : (
+                    <Locked>{tr("Plus or Pro")}</Locked>
+                  )}
                 </Link>
               )}
             </div>

@@ -3,7 +3,8 @@ import ts from "typescript";
 import { afterEach, describe, expect, it } from "vitest";
 import { agents, assistantEngines, levels } from "../features/ai/agents";
 import { refusal } from "../features/ai/scope";
-import { destinations } from "../features/help/articles";
+import { articles, destinations } from "../features/help/articles";
+import { categories } from "../features/learning/model";
 import { channels, presets, slices } from "../features/settings/themes";
 import { planName } from "../features/pro/plans";
 import { frameStyles, usePreferences } from "../lib/preferences";
@@ -68,6 +69,12 @@ describe("Arabic interface", () => {
       refusal,
       ...["Score:", "Action", "Click to score", "Arrow keys to move"],
       ...destinations.map(([name]) => name),
+      ...articles.flatMap((item) => [item.category, item.title, item.body]),
+      ...categories.filter(
+        (name) =>
+          !["Unity", "Unreal", "Godot"].includes(name) &&
+          !["Roblox", "GameMaker", "Clickteam"].includes(name),
+      ),
       ...channels,
       ...cinematics.subjects.map(([, name]) => name),
       ...[
@@ -97,6 +104,21 @@ describe("Arabic interface", () => {
         .filter((name) => !["Synthwave", "Nord", "Dracula"].includes(name)),
     ];
     expect(names.filter((name) => !arabic[name])).toEqual([]);
+  });
+  it("has Arabic for messages from the account and support services", () => {
+    const messages = [
+      "src-tauri/src/local_accounts.rs",
+      "src-tauri/src/local_support.rs",
+      "src/features/account/social-flow.ts",
+      "src/features/account/provider.ts",
+      "src/features/help/service.ts",
+    ].flatMap((file) =>
+      [
+        ...readFileSync(file, "utf8").matchAll(/"([A-Z][^"{}\n]{8,}[.!?])"/g),
+      ].map((match) => match[1]),
+    );
+    expect(messages).toContain("Wrong username or credentials.");
+    expect(messages.filter((text) => !arabic[text])).toEqual([]);
   });
   it("keeps placeholders and uses Arabic letters", () => {
     for (const [english, text] of Object.entries(arabic)) {

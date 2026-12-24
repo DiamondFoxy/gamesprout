@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { signInAs } from "./sign-in";
 
 async function open(page: Page, route: string, studio = false) {
   await page.addInitScript((studio) => {
@@ -101,6 +102,17 @@ const screens = [
   ["cinematics", "/cinematics", "مختبر المشاهد السينمائية"],
   ["plans", "/pro", "الباقات والأسعار"],
   ["more", "/more", "المزيد"],
+  ["tutorials", "/paths", "الدروس التعليمية"],
+  ["tutorials without results", "/paths?q=zzzz", "الدروس التعليمية"],
+  ["course", "/paths/unity-2d-starter-path", "Unity 2D Starter Path"],
+  ["paid course", "/paths/unreal-engine-5-blueprints", "Unreal Engine 5"],
+  ["missing course", "/paths/not-a-course", "المسار غير موجود"],
+  ["help", "/help", "المساعدة والدعم"],
+  ["help articles", "/help/faq?article=recovery-code", "المساعدة والدعم"],
+  ["contact support", "/help/contact", "المساعدة والدعم"],
+  ["bug report", "/help/bug?task=Test", "المساعدة والدعم"],
+  ["keyboard shortcuts", "/help/shortcuts", "المساعدة والدعم"],
+  ["help about", "/help/about", "المساعدة والدعم"],
 ] as const;
 for (const [name, route, heading] of screens)
   test(`Arabic ${name} is translated and fits`, async ({ page }, info) => {
@@ -114,6 +126,120 @@ for (const [name, route, heading] of screens)
     expect(await problems(page)).toEqual([]);
     expect(await english(page)).toEqual([]);
   });
+
+/** Checks the page as it is now, after a step in a test. */
+async function translated(page: Page, path: string) {
+  await page.screenshot({ path });
+  expect(await problems(page)).toEqual([]);
+  expect(await english(page)).toEqual([]);
+}
+
+test("Arabic sign-in on the web is translated and fits", async ({
+  page,
+}, info) => {
+  await open(page, "/signin");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading").first()).toHaveText("تسجيل الدخول");
+  // Not pressed: a build with sign-in set up would open the real website.
+  await expect(
+    dialog.getByRole("button", { name: /المتابعة باستخدام .*Google/ }),
+  ).toBeVisible();
+  await expect(dialog).toHaveCSS("direction", "rtl");
+  const box = (await dialog.boundingBox())!;
+  const middle = box.x + box.width / 2;
+  expect(Math.abs(middle - page.viewportSize()!.width / 2)).toBeLessThan(12);
+  await translated(page, info.outputPath("signin-web.png"));
+  await dialog.getByRole("link", { name: "المتابعة كضيف" }).click();
+  await expect(dialog).toHaveCount(0);
+});
+
+test("Arabic sign-in in the installed app is translated and fits", async ({
+  page,
+}, info) => {
+  await signInAs(page, "guest");
+  await open(page, "/signin");
+  const dialog = page.getByRole("dialog");
+  const press = (name: string) =>
+    dialog.getByRole("button", { name, exact: true }).click();
+  await dialog.getByLabel("اسم المستخدم أو البريد الإلكتروني").fill("learner");
+  await dialog.getByLabel("كلمة المرور", { exact: true }).fill("wrong-pass");
+  await dialog.locator("form button").click();
+  await expect(dialog.getByRole("alert")).toHaveText(
+    "اسم المستخدم أو بيانات الدخول غير صحيحة.",
+  );
+  await translated(page, info.outputPath("signin-wrong.png"));
+  await press("هل نسيت كلمة المرور؟");
+  await expect(dialog.getByLabel("رمز الاسترداد")).toBeVisible();
+  await translated(page, info.outputPath("signin-recover.png"));
+  await press("العودة إلى تسجيل الدخول");
+  await press("المسؤول");
+  await translated(page, info.outputPath("signin-admin.png"));
+  await press("مستخدم");
+  await press("إنشاء حساب مجاني");
+  await dialog.getByLabel("الاسم", { exact: true }).fill("Test");
+  await dialog.getByLabel("اسم المستخدم أو البريد الإلكتروني").fill("learner");
+  await dialog.getByLabel("كلمة المرور الجديدة").fill("Test-only-31");
+  await dialog.getByLabel("تأكيد كلمة المرور").fill("different");
+  await dialog.locator("form button").click();
+  await expect(dialog.getByRole("alert")).toHaveText(
+    "كلمتا المرور غير متطابقتين.",
+  );
+  await translated(page, info.outputPath("signin-create.png"));
+  await dialog.getByLabel("تأكيد كلمة المرور").fill("Test-only-31");
+  await dialog.locator("form button").click();
+  await expect(
+    dialog.getByRole("heading", { name: "احفظ رمز الاسترداد" }),
+  ).toBeVisible();
+  await translated(page, info.outputPath("signin-code.png"));
+  // The code is shown once, so it must stay until the learner has saved it.
+  await expect(dialog.getByText("TEST-CODE-1234")).toBeVisible();
+  await press("حفظت الرمز");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+});
+
+test("Arabic course search, filters and full list work", async ({ page }) => {
+  await open(page, "/paths");
+  await page.getByRole("button", { name: /^عرض كل المسارات/ }).click();
+  expect(await page.locator(".path-card").count()).toBeGreaterThan(20);
+  expect(await problems(page)).toEqual([]);
+  expect(await english(page)).toEqual([]);
+  await page
+    .getByRole("button", { name: "تصميم الألعاب", exact: true })
+    .click();
+  await expect(page.getByText("Game Design Basics").first()).toBeVisible();
+  await page.getByRole("searchbox", { name: "البحث في الدروس" }).fill("zzzz");
+  await expect(page.getByText("لا توجد مسارات تطابق بحثك.")).toBeVisible();
+});
+
+test("Arabic help search finds Arabic and English words", async ({ page }) => {
+  await open(page, "/help/faq");
+  const search = page.getByLabel("البحث في مقالات المساعدة");
+  await search.fill("رمز الاسترداد");
+  const article = page.getByText("إعادة تعيين كلمة المرور برمز الاسترداد");
+  await expect(article).toBeVisible();
+  await search.fill("recovery code");
+  await expect(article).toBeVisible();
+  await article.click();
+  expect(await problems(page)).toEqual([]);
+  expect(await english(page)).toEqual([]);
+});
+
+test("an Arabic support ticket can be saved and opened again", async ({
+  page,
+}, info) => {
+  await open(page, "/help/contact");
+  await page.getByLabel("الاسم", { exact: true }).fill("متعلم");
+  await page.getByLabel("البريد الإلكتروني").fill("learner@example.test");
+  await page.getByLabel("الموضوع").fill("حفظ التقدّم");
+  await page.getByLabel("الرسالة", { exact: true }).fill("لم يُحفظ الدرس.");
+  await page.getByRole("button", { name: "حفظ الطلب", exact: true }).click();
+  await expect(page.getByText("الحالة · محفوظ على الجهاز")).toBeVisible();
+  await translated(page, info.outputPath("ticket.png"));
+  await page.reload();
+  await page.getByRole("button", { name: /حفظ التقدّم · / }).click();
+  await expect(page.getByRole("heading", { name: /^الطلب / })).toBeVisible();
+});
 
 test("Arabic studio home is translated and fits", async ({ page }, info) => {
   await open(page, "/", true);

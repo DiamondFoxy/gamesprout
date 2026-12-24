@@ -2,8 +2,11 @@ import type { Page } from "@playwright/test";
 
 export type Role = "guest" | "free" | "pro" | "admin";
 
-/** Signs in through a stand-in for the desktop account service. */
-export async function signInAs(page: Page, role: Exclude<Role, "guest">) {
+/**
+ * Signs in through a stand-in for the desktop account service. A guest sees the
+ * forms of the installed app: every password is wrong, and new accounts work.
+ */
+export async function signInAs(page: Page, role: Role) {
   await page.addInitScript((role) => {
     const user = {
       id: "22222222-2222-4222-8222-222222222222",
@@ -46,6 +49,15 @@ export async function signInAs(page: Page, role: Exclude<Role, "guest">) {
           }
           if (command !== "local_account") return null;
           const action = String(args.action);
+          if (role === "guest") {
+            if (action === "signin") throw "Wrong username or credentials.";
+            if (action === "signup")
+              return { user, recoveryCode: "TEST-CODE-1234" };
+            if (action === "bootstrap")
+              return { user: null, needsAdmin: false };
+            if (action === "accounts") return [];
+            if (action === "adminEnrollmentStatus") return { enabled: true };
+          }
           if (action === "bootstrap") return { user, needsAdmin: false };
           if (action === "session") return user;
           if (action === "accounts") return [user];

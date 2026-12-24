@@ -221,8 +221,8 @@ function SearchResults({ close }: { close: () => void }) {
       })),
       ...help.map((article): Entry => ({
         kind: "Help",
-        title: article.title,
-        detail: article.body,
+        title: tr(article.title),
+        detail: tr(article.body),
         to: "/help/faq?article=" + encodeURIComponent(article.id),
       })),
       ...resources.map((item): Entry => ({

@@ -1,4 +1,4 @@
-import { tr } from "../../i18n";
+import { msg, tr } from "../../i18n";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -57,7 +57,7 @@ export function Diagnostics() {
           <dt>{tr("Data folder")}</dt>
           <dd className="help-break">{query.data.path}</dd>
           <dt>{tr("Session storage")}</dt>
-          <dd>{query.data.method}</dd>
+          <dd>{tr(query.data.method)}</dd>
           <dt>{tr("Database")}</dt>
           <dd>{query.data.databaseOk ? tr("OK") : tr("Needs attention")}</dd>
           <dt>{tr("App version")}</dt>
@@ -79,14 +79,14 @@ export function Diagnostics() {
   );
 }
 const checklist = [
-  ["Choose a beginner path", "/paths"],
+  [msg("Choose a beginner path"), "/paths"],
   [
-    "Open a lesson and try a knowledge check",
+    msg("Open a lesson and try a knowledge check"),
     "/lesson/unity-2d-starter-path-1",
   ],
-  ["Look up a term", "/glossary"],
-  ["Run a Code Lab exercise", "/code-lab?track=web"],
-  ["Check your rewards", "/rewards"],
+  [msg("Look up a term"), "/glossary"],
+  [msg("Run a Code Lab exercise"), "/code-lab?track=web"],
+  [msg("Check your rewards"), "/rewards"],
 ] as const;
 function GettingStarted() {
   const start = useTour((state) => state.set);
@@ -111,25 +111,28 @@ function GettingStarted() {
   }
   return (
     <Card className="stack">
-      <h2>First 10 minutes</h2>
+      <h2>{tr("First 10 minutes")}</h2>
       <div className="bar">
         <Button variant="primary" onClick={() => start(0)}>
-          Start guided tour
+          {tr("Start guided tour")}
         </Button>
-        <Button onClick={replayGuide}>Replay the guide</Button>
+        <Button onClick={replayGuide}>{tr("Replay the guide")}</Button>
         <span>
-          {completed.length} of {checklist.length} complete
+          {tr("{count} of {total} complete", {
+            count: completed.length,
+            total: checklist.length,
+          })}
         </span>
       </div>
       {checklist.map(([label, to], i) => (
         <div className="bar" key={label}>
           <input
-            aria-label={label + " completed"}
+            aria-label={tr("{task} completed", { task: tr(label) })}
             checked={completed.includes(i)}
             type="checkbox"
             onChange={() => toggle(i)}
           />
-          <Link to={to}>{label}</Link>
+          <Link to={to}>{tr(label)}</Link>
         </div>
       ))}
     </Card>
@@ -147,6 +150,8 @@ function FAQ() {
     (article) =>
       (!category || article.category === category) &&
       [article.title, article.body, article.category]
+        // Arabic readers can also search with the English words.
+        .flatMap((text) => [text, tr(text)])
         .join(" ")
         .toLowerCase()
         .includes(search.trim().toLowerCase()),
@@ -155,14 +160,14 @@ function FAQ() {
     <div className="stack">
       {selected && (
         <Card>
-          <p>{selected.category}</p>
-          <h2>{selected.title}</h2>
-          <p>{selected.body}</p>
+          <p>{tr(selected.category)}</p>
+          <h2>{tr(selected.title)}</h2>
+          <p>{tr(selected.body)}</p>
         </Card>
       )}
       <Card className="stack">
         <label className="field">
-          Search help articles
+          {tr("Search help articles")}
           <input
             type="search"
             value={search}
@@ -170,24 +175,26 @@ function FAQ() {
           />
         </label>
         <label className="field">
-          Category
+          {tr("Category")}
           <select
             value={category}
             onChange={(event) => setCategory(event.target.value)}
           >
-            <option value="">All categories</option>
+            <option value="">{tr("All categories")}</option>
             {categories.map((group) => (
-              <option key={group}>{group}</option>
+              <option key={group} value={group}>
+                {tr(group)}
+              </option>
             ))}
           </select>
         </label>
         {filtered.length === 0 ? (
-          <Status>No articles match your search.</Status>
+          <Status>{tr("No articles match your search.")}</Status>
         ) : (
           filtered.map((article) => (
             <details key={article.id}>
-              <summary>{article.title}</summary>
-              <p>{article.body}</p>
+              <summary>{tr(article.title)}</summary>
+              <p>{tr(article.body)}</p>
             </details>
           ))
         )}
@@ -198,40 +205,40 @@ function FAQ() {
 function Shortcuts() {
   return (
     <Card className="stack">
-      <h2>Keyboard shortcuts</h2>
+      <h2>{tr("Keyboard shortcuts")}</h2>
       <dl>
         <dt>
           <kbd>F1</kbd>
         </dt>
-        <dd>Open Help &amp; Support.</dd>
+        <dd>{tr("Open Help & Support.")}</dd>
         <dt>
           <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd>
         </dt>
-        <dd>Move between controls.</dd>
+        <dd>{tr("Move between controls.")}</dd>
         <dt>
           <kbd>↑</kbd> / <kbd>↓</kbd>
         </dt>
-        <dd>Move between links in an open sidebar menu.</dd>
+        <dd>{tr("Move between links in an open sidebar menu.")}</dd>
         <dt>
           <kbd>Enter</kbd>
         </dt>
-        <dd>Follow a focused link or activate a button.</dd>
+        <dd>{tr("Follow a focused link or activate a button.")}</dd>
         <dt>
           <kbd>Esc</kbd>
         </dt>
-        <dd>Close a sidebar flyout or exit the guided tour.</dd>
+        <dd>{tr("Close a sidebar flyout or exit the guided tour.")}</dd>
         <dt>
           <kbd>Ctrl</kbd> + <kbd>F</kbd>
         </dt>
-        <dd>Find text inside the focused Code Lab editor.</dd>
+        <dd>{tr("Find text inside the focused Code Lab editor.")}</dd>
         <dt>
           <kbd>Ctrl</kbd> + <kbd>Z</kbd>
         </dt>
-        <dd>Undo an edit in the focused Code Lab editor.</dd>
+        <dd>{tr("Undo an edit in the focused Code Lab editor.")}</dd>
         <dt>
-          <kbd>Tab</kbd> then <kbd>Enter</kbd>
+          <kbd>Tab</kbd> {tr("then")} <kbd>Enter</kbd>
         </dt>
-        <dd>At the start of a page, activate Skip to content.</dd>
+        <dd>{tr("At the start of a page, activate Skip to content.")}</dd>
       </dl>
     </Card>
   );
@@ -244,7 +251,7 @@ function TicketForm({ bug }: { bug: boolean }) {
   const [email, setEmail] = useState("");
   const task = bug ? params.get("task")?.slice(0, 120) : undefined;
   const [topic, setTopic] = useState(
-    task ? "Mistake in learning content" : bug ? "Bug report" : "",
+    task ? tr("Mistake in learning content") : bug ? tr("Bug report") : "",
   );
   const [message, setMessage] = useState(task ? "Task: " + task + "\n\n" : "");
   const [image, setImage] = useState("");
@@ -285,7 +292,7 @@ function TicketForm({ bug }: { bug: boolean }) {
       !message.trim()
     ) {
       setProblem(true);
-      setNotice("Enter a name, valid email address, topic, and message.");
+      setNotice(tr("Enter a name, valid email address, topic, and message."));
       return;
     }
     setBusy(true);
@@ -302,7 +309,7 @@ function TicketForm({ bug }: { bug: boolean }) {
       setMessage("");
       setImage("");
       await cache.invalidateQueries({ queryKey: ["support-mine"] });
-      setNotice("Your ticket was saved on this device.");
+      setNotice(tr("Your ticket was saved on this device."));
     } catch (error) {
       setProblem(true);
       setNotice(error instanceof Error ? error.message : String(error));
@@ -338,12 +345,16 @@ function TicketForm({ bug }: { bug: boolean }) {
             encodeURIComponent(compose(activeTicket))
           : "";
     if (!url)
-      throw Error("A local administrator can configure that support channel.");
+      throw Error(
+        tr("A local administrator can configure that support channel."),
+      );
     await openExternal(url);
     await handoff(activeTicket.id);
     setActiveTicket({ ...activeTicket, status: "Opened support channel" });
     await cache.invalidateQueries({ queryKey: ["support-mine"] });
-    setNotice("Support channel opened. Submit the message there to send it.");
+    setNotice(
+      tr("Support channel opened. Submit the message there to send it."),
+    );
   }
   const community = safeWebsite(config.community);
   return (
@@ -352,7 +363,7 @@ function TicketForm({ bug }: { bug: boolean }) {
         <form className="stack" onSubmit={(event) => void save(event)}>
           <div className="split">
             <label className="field">
-              Name
+              {tr("Name")}
               <input
                 required
                 maxLength={120}
@@ -361,7 +372,7 @@ function TicketForm({ bug }: { bug: boolean }) {
               />
             </label>
             <label className="field">
-              Email
+              {tr("Email")}
               <input
                 required
                 type="email"
@@ -372,7 +383,7 @@ function TicketForm({ bug }: { bug: boolean }) {
             </label>
           </div>
           <label className="field">
-            Topic
+            {tr("Topic")}
             <input
               required
               maxLength={140}
@@ -381,7 +392,7 @@ function TicketForm({ bug }: { bug: boolean }) {
             />
           </label>
           <label className="field">
-            {bug ? "Describe the problem" : "Message"}
+            {bug ? tr("Describe the problem") : tr("Message")}
             <textarea
               required
               maxLength={5000}
@@ -391,7 +402,7 @@ function TicketForm({ bug }: { bug: boolean }) {
             />
           </label>
           <label className="field">
-            Screenshot (optional)
+            {tr("Screenshot (optional)")}
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -411,7 +422,7 @@ function TicketForm({ bug }: { bug: boolean }) {
               <img
                 className="help-image"
                 src={image}
-                alt="Screenshot preview"
+                alt={tr("Screenshot preview")}
               />
               <Button
                 type="button"
@@ -420,17 +431,19 @@ function TicketForm({ bug }: { bug: boolean }) {
                   setImage("");
                 }}
               >
-                Remove screenshot
+                {tr("Remove screenshot")}
               </Button>
             </div>
           )}
           {bug && (
             <label className="field">
-              Review the device details that will be included
+              {tr("Review the device details that will be included")}
               <textarea
                 readOnly
                 rows={6}
-                value={diagnostics ?? "Collecting device details…"}
+                lang={diagnostics ? "en" : undefined}
+                dir={diagnostics ? "ltr" : undefined}
+                value={diagnostics ?? tr("Collecting device details…")}
               />
             </label>
           )}
@@ -438,25 +451,30 @@ function TicketForm({ bug }: { bug: boolean }) {
             variant="primary"
             disabled={busy || (bug && diagnostics === undefined)}
           >
-            Save ticket
+            {tr("Save ticket")}
           </Button>
         </form>
         {notice && <Status error={problem}>{notice}</Status>}
       </Card>
       {activeTicket && (
         <Card className="stack">
-          <h2>Ticket {activeTicket.id}</h2>
-          <p>Status · {activeTicket.status}</p>
+          <h2>{tr("Ticket {id}", { id: activeTicket.id })}</h2>
+          <p>{tr("Status · {status}", { status: tr(activeTicket.status) })}</p>
           <label className="field">
-            Review message
-            <textarea readOnly rows={7} value={compose(activeTicket)} />
+            {tr("Review message")}
+            <textarea
+              readOnly
+              dir="auto"
+              rows={7}
+              value={compose(activeTicket)}
+            />
           </label>
           {activeTicket.payload.screenshot && (
             <a
               href={activeTicket.payload.screenshot}
               download="support-screenshot.webp"
             >
-              Save screenshot to attach
+              {tr("Save screenshot to attach")}
             </a>
           )}
           <div className="actions">
@@ -464,27 +482,28 @@ function TicketForm({ bug }: { bug: boolean }) {
               onClick={() =>
                 void run(async () => {
                   await navigator.clipboard.writeText(compose(activeTicket));
-                  setNotice("Message copied.");
+                  setNotice(tr("Message copied."));
                 })
               }
             >
-              Copy message
+              {tr("Copy message")}
             </Button>
             {validEmail(config.email ?? "") && (
               <Button onClick={() => void run(() => send("email"))}>
-                Open email app
+                {tr("Open email app")}
               </Button>
             )}
             {safeWebsite(config.website) && (
               <Button onClick={() => void run(() => send("web"))}>
-                Open support website
+                {tr("Open support website")}
               </Button>
             )}
           </div>
           {!validEmail(config.email ?? "") && !safeWebsite(config.website) && (
             <p>
-              Copy the message to share it. A local administrator can configure
-              an email or website.
+              {tr(
+                "Copy the message to share it. A local administrator can configure an email or website.",
+              )}
             </p>
           )}
           {notice && <Status error={problem}>{notice}</Status>}
@@ -493,19 +512,19 @@ function TicketForm({ bug }: { bug: boolean }) {
       {community && (
         <Card>
           <Button onClick={() => void run(() => openExternal(community))}>
-            Open community
+            {tr("Open community")}
           </Button>
         </Card>
       )}
       {Boolean(tickets.data?.length) && (
         <Card className="stack">
-          <h2>Saved tickets</h2>
+          <h2>{tr("Saved tickets")}</h2>
           {tickets.data?.map((ticket) => (
             <div key={ticket.id} className="row">
               <Button variant="quiet" onClick={() => setActiveTicket(ticket)}>
                 {ticket.payload.topic} · {ticket.id}
               </Button>
-              <span>{ticket.status}</span>
+              <span>{tr(ticket.status)}</span>
               {ticket.answer && <p>{ticket.answer}</p>}
             </div>
           ))}
@@ -520,8 +539,8 @@ export function HelpScreen() {
     destinations.find(([, url]) => url === path)?.[0] ?? "Getting Started";
   return (
     <div className="stack help-page">
-      <Heading title="Help & Support" subtitle={title} />
-      <nav className="bar help-nav" aria-label="Help topics">
+      <Heading title={tr("Help & Support")} subtitle={tr(title)} />
+      <nav className="bar help-nav" aria-label={tr("Help topics")}>
         {destinations.map(([label, to]) => (
           <Link
             key={to}
@@ -529,7 +548,7 @@ export function HelpScreen() {
             aria-current={path === to ? "page" : undefined}
             to={to}
           >
-            {label}
+            {tr(label)}
           </Link>
         ))}
       </nav>

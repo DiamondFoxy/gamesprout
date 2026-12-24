@@ -9,7 +9,7 @@ export const articles: Article[] = [
     id: "create-account",
     category: "Account & sign-in",
     title: "Create a local account",
-    body: "Open Sign in and choose Create a local account. Enter a name, username, and password of at least eight characters. Keep the recovery code somewhere private.",
+    body: "Open Sign in and choose Create free account. Enter a name, username, and password of at least eight characters. Keep the recovery code somewhere private.",
   },
   {
     id: "keep-me-signed-in",
@@ -33,7 +33,7 @@ export const articles: Article[] = [
     id: "recovery-code",
     category: "Account & sign-in",
     title: "Reset a password with your recovery code",
-    body: "From Sign in, choose Use a recovery code. Enter your username, the code, and a new password. Save the replacement code when it appears.",
+    body: "From Sign in, choose Forgot password? Enter your username, the code, and a new password. Save the replacement code when it appears.",
   },
   {
     id: "resume",
