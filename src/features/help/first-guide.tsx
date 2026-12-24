@@ -1,3 +1,4 @@
+import { usePreferences } from "../../lib/preferences";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Slot } from "../../components/ui";
@@ -46,7 +47,8 @@ export function FirstGuide({
   const owner = useSession((state) => state.user?.id);
   const [open, setOpen] = useState(() => !read(guideKey));
   const [step, setStep] = useState(0);
-  const [arabic, setArabic] = useState(false);
+  const { preferences, set: setPreference } = usePreferences();
+  const arabic = preferences.language === "ar";
   const [goal, setGoal] = useState(2);
   const [experience, setExperience] = useState(0);
   const [engine, setEngine] = useState(0);
@@ -150,7 +152,8 @@ export function FirstGuide({
                         : engine)
                 }
                 onClick={() => {
-                  if (step === 1) setArabic(index === 1);
+                  if (step === 1)
+                    setPreference({ language: index === 1 ? "ar" : "en" });
                   if (step === 2) setGoal(index);
                   if (step === 3) setExperience(index);
                   if (step === 4) setEngine(index);

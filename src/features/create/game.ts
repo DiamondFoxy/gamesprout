@@ -193,11 +193,13 @@ export function validWire(game: Game, wire: Wire) {
   );
 }
 
-// This function is also serialized for the standalone Web export.
+// The standalone web export copies this source, so it may only use its parameters.
 export function runGame(
   canvas: HTMLCanvasElement,
   game: Game,
   synth = synthesize,
+  /** Interface text; exported games use the English defaults. */
+  text = (english: string) => english,
 ) {
   const context = canvas.getContext("2d");
   if (!context) return () => {};
@@ -526,7 +528,7 @@ export function runGame(
     context.font = "16px system-ui";
     canvas.dataset.score = String(score);
     canvas.dataset.playerY = y.toFixed(1);
-    if (showScore) context.fillText("Score: " + score, 15, 25);
+    if (showScore) context.fillText(text("Score:") + " " + score, 15, 25);
     if (health !== undefined) {
       context.fillStyle = "#883f55";
       context.fillRect(15, 62, 100, 8);
@@ -537,12 +539,14 @@ export function runGame(
       context.fillStyle = "#c3f36b";
       context.fillRect(280, 0, 120, 48);
       context.fillStyle = "#181825";
-      context.fillText("Action", 315, 29);
+      context.fillText(text("Action"), 315, 29);
       context.fillStyle = "#00cec9";
     }
     context.fillText(
       message ||
-        (game.template === "Clicker" ? "Click to score" : "Arrow keys to move"),
+        (game.template === "Clicker"
+          ? text("Click to score")
+          : text("Arrow keys to move")),
       15,
       49,
     );

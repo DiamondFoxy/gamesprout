@@ -1,3 +1,4 @@
+import { msg, tr } from "../../i18n";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { isTauri } from "@tauri-apps/api/core";
@@ -11,11 +12,11 @@ import { platform } from "../pro/platform";
 
 type Notice = { id: string; text: string; url: string };
 const types = {
-  daily: "Daily reward",
-  streak: "Streak at risk",
-  quests: "Quest progress",
-  other: "Weekly and monthly rewards",
-  updates: "Update notifications",
+  daily: msg("Daily reward"),
+  streak: msg("Streak at risk"),
+  quests: msg("Quest progress"),
+  other: msg("Weekly and monthly rewards"),
+  updates: msg("Update notifications"),
 };
 type Preferences = Record<keyof typeof types, boolean> & {
   time: string;
@@ -89,8 +90,8 @@ export function useSystemUpdateNotice() {
         if (localStorage.getItem(key) === version) return;
         sendNotification({
           id: updateToastId,
-          title: "Update available: v" + version,
-          body: "Open the app’s Update panel to install it.",
+          title: tr("Update available: v{version}", { version }),
+          body: tr("Open the app’s Update panel to install it."),
           ...(platform === "android" ? { icon: "gdl_notification" } : {}),
         });
         localStorage.setItem(key, version);
@@ -107,7 +108,7 @@ export function NotificationSettings() {
   const [systemStatus, setSystemStatus] = useState("");
   return (
     <Card className="stack">
-      <h2>Notifications</h2>
+      <h2>{tr("Notifications")}</h2>
       {Object.entries(types).map(([key, label]) => (
         <label key={key} className="bar">
           <input
@@ -115,18 +116,18 @@ export function NotificationSettings() {
             checked={preferences[key as keyof typeof types] !== false}
             onChange={(event) => set({ [key]: event.target.checked })}
           />
-          {label}
+          {tr(label)}
         </label>
       ))}
       {(
         [
-          ["time", "Daily reminder time"],
-          ["quietStart", "Quiet hours start"],
-          ["quietEnd", "Quiet hours end"],
+          ["time", msg("Daily reminder time")],
+          ["quietStart", msg("Quiet hours start")],
+          ["quietEnd", msg("Quiet hours end")],
         ] as const
       ).map(([key, label]) => (
         <label key={key} className="field">
-          {label}
+          {tr(label)}
           <input
             type="time"
             value={preferences[key]}
@@ -134,12 +135,15 @@ export function NotificationSettings() {
           />
         </label>
       ))}
-      <p className="muted">Reminders appear in the app while it is running.</p>
+      <p className="muted">
+        {tr("Reminders appear in the app while it is running.")}
+      </p>
       {isTauri() && (
         <div className="stack">
           <p className="muted">
-            Allow system notifications to see update alerts outside the app
-            window.
+            {tr(
+              "Allow system notifications to see update alerts outside the app window.",
+            )}
           </p>
           <Button
             onClick={() => {
@@ -151,16 +155,16 @@ export function NotificationSettings() {
                   if (allowed) set({ updates: true });
                   setSystemStatus(
                     allowed
-                      ? "System notifications are allowed."
-                      : "Enable notifications in your device settings.",
+                      ? tr("System notifications are allowed.")
+                      : tr("Enable notifications in your device settings."),
                   );
                 })
                 .catch(() =>
-                  setSystemStatus("System notifications are unavailable."),
+                  setSystemStatus(tr("System notifications are unavailable.")),
                 );
             }}
           >
-            Allow system update alerts
+            {tr("Allow system update alerts")}
           </Button>
           <span role="status">{systemStatus}</span>
         </div>
@@ -190,7 +194,7 @@ export function Notifications() {
   if (updateVersion && preferences.updates !== false)
     items.push({
       id: "update:" + updateVersion,
-      text: "Update available: v" + updateVersion,
+      text: tr("Update available: v{version}", { version: updateVersion }),
       url: "/?updates=1",
     });
   if (!quiet) {
@@ -201,7 +205,7 @@ export function Notifications() {
     )
       items.push({
         id: "daily:" + today,
-        text: "Your daily reward is ready.",
+        text: tr("Your daily reward is ready."),
         url: "/rewards#daily",
       });
     if (
@@ -212,7 +216,7 @@ export function Notifications() {
     )
       items.push({
         id: "streak:" + today,
-        text: "Your streak is at risk. Claim your daily reward.",
+        text: tr("Your streak is at risk. Claim your daily reward."),
         url: "/rewards#daily",
       });
     for (const quest of quests) {
@@ -224,13 +228,15 @@ export function Notifications() {
       )
         items.push({
           id: quest.key,
-          text: quest.title + " is ready to claim.",
+          text: tr("{title} is ready to claim.", { title: tr(quest.title) }),
           url: "/rewards#quests",
         });
       else if (preferences.quests && quest.target - quest.progress === 1)
         items.push({
           id: quest.key + ":almost",
-          text: "One more step to finish " + quest.title + ".",
+          text: tr("One more step to finish {title}.", {
+            title: tr(quest.title),
+          }),
           url: "/rewards#quests",
         });
     }
@@ -240,31 +246,37 @@ export function Notifications() {
     <details className="update-control">
       <summary
         className="button quiet"
-        aria-label={"Notifications, " + unread.length + " unread"}
+        aria-label={tr("Notifications, {count} unread", {
+          count: unread.length,
+        })}
       >
         <Bell size={16} />
         {unread.length > 0 && <span>{unread.length}</span>}
       </summary>
       <section
         className="card stack update-panel"
-        aria-label="Notification inbox"
+        aria-label={tr("Notification inbox")}
       >
-        <strong>Notifications</strong>
-        {!unread.length && <p>You're all caught up.</p>}
+        <strong>{tr("Notifications")}</strong>
+        {!unread.length && <p>{tr("You're all caught up.")}</p>}
         {unread.map((item) => (
           <div key={item.id} className="stack">
             <Link to={item.url} onClick={() => dismiss([item.id])}>
               {item.text}
             </Link>
-            <Button onClick={() => dismiss([item.id])}>Mark as read</Button>
+            <Button onClick={() => dismiss([item.id])}>
+              {tr("Mark as read")}
+            </Button>
           </div>
         ))}
         {unread.length > 0 && (
           <Button onClick={() => dismiss(unread.map(({ id }) => id))}>
-            Clear all
+            {tr("Clear all")}
           </Button>
         )}
-        <Link to="/settings?tab=Notifications">Notification settings</Link>
+        <Link to="/settings?tab=Notifications">
+          {tr("Notification settings")}
+        </Link>
       </section>
     </details>
   );

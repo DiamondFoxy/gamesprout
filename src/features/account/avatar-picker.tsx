@@ -1,3 +1,4 @@
+import { msg, tr } from "../../i18n";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Camera } from "lucide-react";
 import { Button } from "../../components/ui";
@@ -14,7 +15,7 @@ function circle() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const drawing = canvas.getContext("2d");
-  if (!drawing) throw Error("This device could not open the image editor.");
+  if (!drawing) throw Error(tr("This device could not open the image editor."));
   drawing.beginPath();
   drawing.arc(size / 2, size / 2, size / 2, 0, 2 * Math.PI);
   drawing.clip();
@@ -23,24 +24,27 @@ function circle() {
 
 /** Backgrounds for the built-in profile pictures. */
 export const backgrounds = [
-  ["Night", "#2c2650", "#4b3f8f"],
-  ["Ocean", "#0984e3", "#00cec9"],
-  ["Sunset", "#e17055", "#fdcb6e"],
-  ["Forest", "#00b894", "#2d6a4f"],
-  ["Berry", "#e84393", "#6c5ce7"],
-  ["Ember", "#d63031", "#e17055"],
-  ["Mint", "#55efc4", "#81ecec"],
-  ["Slate", "#2d3436", "#636e72"],
-  ["Gold", "#f39c12", "#ffeaa7"],
-  ["Sky", "#74b9ff", "#a29bfe"],
+  [msg("Night"), "#2c2650", "#4b3f8f"],
+  [msg("Ocean"), "#0984e3", "#00cec9"],
+  [msg("Sunset"), "#e17055", "#fdcb6e"],
+  [msg("Forest"), "#00b894", "#2d6a4f"],
+  [msg("Berry"), "#e84393", "#6c5ce7"],
+  [msg("Ember"), "#d63031", "#e17055"],
+  [msg("Mint"), "#55efc4", "#81ecec"],
+  [msg("Slate"), "#2d3436", "#636e72"],
+  [msg("Gold"), "#f39c12", "#ffeaa7"],
+  [msg("Sky"), "#74b9ff", "#a29bfe"],
 ] as const;
 export const pictureGroups = [
-  ["Games", ["🎮", "🕹️", "👾", "🎲", "🧩", "🏆", "🎯", "🃏"]],
-  ["Animals", ["🦊", "🐱", "🐸", "🦉", "🐙", "🐝", "🐼", "🐧", "🦁", "🐢"]],
-  ["Fantasy", ["🐉", "🧙", "🧚", "🦄", "🧛", "🧜", "🤖", "👻"]],
-  ["Space", ["🚀", "🌙", "☀️", "🪐", "⭐", "☄️", "🛸", "🌌"]],
-  ["Nature", ["🌈", "🍀", "🌵", "🌸", "🍄", "🌊", "🔥", "❄️"]],
-  ["Food", ["🍕", "🍩", "🍓", "🍉", "🧁", "🍜"]],
+  [msg("Games"), ["🎮", "🕹️", "👾", "🎲", "🧩", "🏆", "🎯", "🃏"]],
+  [
+    msg("Animals"),
+    ["🦊", "🐱", "🐸", "🦉", "🐙", "🐝", "🐼", "🐧", "🦁", "🐢"],
+  ],
+  [msg("Fantasy"), ["🐉", "🧙", "🧚", "🦄", "🧛", "🧜", "🤖", "👻"]],
+  [msg("Space"), ["🚀", "🌙", "☀️", "🪐", "⭐", "☄️", "🛸", "🌌"]],
+  [msg("Nature"), ["🌈", "🍀", "🌵", "🌸", "🍄", "🌊", "🔥", "❄️"]],
+  [msg("Food"), ["🍕", "🍩", "🍓", "🍉", "🧁", "🍜"]],
 ] as const;
 
 export function emojiPicture(emoji: string, background: number) {
@@ -89,14 +93,18 @@ export function PictureGallery({
   const [failed, setFailed] = useState("");
   return (
     <div className="stack picture-gallery">
-      <div className="bar" role="radiogroup" aria-label="Picture background">
+      <div
+        className="bar"
+        role="radiogroup"
+        aria-label={tr("Picture background")}
+      >
         {backgrounds.map(([name, from, to], index) => (
           <button
             key={name}
             type="button"
             role="radio"
             aria-checked={background === index}
-            aria-label={name + " background"}
+            aria-label={tr("{name} background", { name: tr(name) })}
             className="swatch"
             style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
             onClick={() => setBackground(index)}
@@ -105,13 +113,16 @@ export function PictureGallery({
       </div>
       {pictureGroups.map(([group, emojis]) => (
         <div key={group} className="stack">
-          <span className="small muted">{group}</span>
-          <div className="bar" aria-label={group + " pictures"}>
+          <span className="small muted">{tr(group)}</span>
+          <div
+            className="bar"
+            aria-label={tr("{group} pictures", { group: tr(group) })}
+          >
             {emojis.map((emoji) => (
               <Button
                 key={emoji}
                 className="picture-option"
-                aria-label={"Picture " + emoji}
+                aria-label={tr("Picture {emoji}", { emoji })}
                 style={
                   {
                     "--from": backgrounds[background][1],
@@ -128,19 +139,19 @@ export function PictureGallery({
       ))}
       {icons.length > 0 && (
         <div className="stack">
-          <span className="small muted">Your reward icons</span>
-          <div className="bar" aria-label="Reward icon pictures">
+          <span className="small muted">{tr("Your reward icons")}</span>
+          <div className="bar" aria-label={tr("Reward icon pictures")}>
             {icons.map((icon) => (
               <button
                 key={icon.id}
                 type="button"
                 className="picture-reward"
-                aria-label={"Use " + icon.title + " as picture"}
+                aria-label={tr("Use {title} as picture", { title: icon.title })}
                 onClick={(event) => {
                   const svg = event.currentTarget.querySelector("svg");
                   if (svg)
                     void iconPicture(svg, icon.colors).then(onPick, () =>
-                      setFailed("Could not draw that icon."),
+                      setFailed(tr("Could not draw that icon.")),
                     );
                 }}
               >
@@ -175,7 +186,7 @@ export function CameraCapture({
     setError("");
     try {
       if (!navigator.mediaDevices?.getUserMedia)
-        throw Error("This device has no camera access.");
+        throw Error(tr("This device has no camera access."));
       stream.current = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "user", width: 720, height: 720 },
         audio: false,
@@ -190,8 +201,8 @@ export function CameraCapture({
     } catch (problem) {
       setError(
         problem instanceof Error && problem.name === "NotAllowedError"
-          ? "Camera access was blocked. Allow the camera, then try again."
-          : "No camera was found. Upload a photo instead.",
+          ? tr("Camera access was blocked. Allow the camera, then try again.")
+          : tr("No camera was found. Upload a photo instead."),
       );
     }
   }
@@ -220,7 +231,7 @@ export function CameraCapture({
     <>
       {!open && (
         <Button onClick={() => void start()}>
-          <Camera size={16} /> Take photo
+          <Camera size={16} /> {tr("Take photo")}
         </Button>
       )}
       {open && (
@@ -230,13 +241,13 @@ export function CameraCapture({
             className="camera-view"
             muted
             playsInline
-            aria-label="Camera preview"
+            aria-label={tr("Camera preview")}
           />
           <div className="actions">
             <Button variant="primary" onClick={capture}>
-              Capture
+              {tr("Capture")}
             </Button>
-            <Button onClick={stop}>Cancel</Button>
+            <Button onClick={stop}>{tr("Cancel")}</Button>
           </div>
         </div>
       )}
@@ -260,14 +271,14 @@ export function FrameEditor({
   onChange: (frame: string, custom?: CustomFrame) => void;
 }) {
   const options = [
-    { id: "none", title: "No frame" },
+    { id: "none", title: msg("No frame") },
     ...frames,
-    { id: "custom", title: "Custom frame" },
+    { id: "custom", title: msg("Custom frame") },
   ];
   return (
     <fieldset className="stack frame-editor">
-      <legend>Profile frame</legend>
-      <div className="bar" role="radiogroup" aria-label="Profile frame">
+      <legend>{tr("Profile frame")}</legend>
+      <div className="bar" role="radiogroup" aria-label={tr("Profile frame")}>
         {options.map((option) => (
           <button
             key={option.id}
@@ -281,22 +292,26 @@ export function FrameEditor({
               className={"frame-sample small frame-" + option.id}
               style={option.id === "custom" ? customStyle(custom) : undefined}
             />
-            <span className="small">{option.title}</span>
+            <span className="small">{tr(option.title)}</span>
           </button>
         ))}
       </div>
       {frame === "custom" && (
         <div className="split">
           <div className="field">
-            Colour
-            <div className="bar" role="radiogroup" aria-label="Frame colour">
+            {tr("Colour")}
+            <div
+              className="bar"
+              role="radiogroup"
+              aria-label={tr("Frame colour")}
+            >
               {frameColors.map((color) => (
                 <button
                   key={color}
                   type="button"
                   role="radio"
                   aria-checked={custom.color === color}
-                  aria-label={"Frame colour " + color}
+                  aria-label={tr("Frame colour {color}", { color })}
                   className="swatch"
                   style={{ background: color }}
                   onClick={() => onChange("custom", { ...custom, color })}
@@ -306,13 +321,13 @@ export function FrameEditor({
                 className="swatch any-color"
                 title={
                   anyColor
-                    ? "Pick any colour"
-                    : "Any colour is a Creator Tier feature"
+                    ? tr("Pick any colour")
+                    : tr("Any colour is a Creator Tier feature")
                 }
               >
                 <input
                   type="color"
-                  aria-label="Any frame colour"
+                  aria-label={tr("Any frame colour")}
                   disabled={!anyColor}
                   value={custom.color}
                   onChange={(event) =>
@@ -323,7 +338,7 @@ export function FrameEditor({
             </div>
           </div>
           <label className="field">
-            Style
+            {tr("Style")}
             <select
               value={custom.style}
               onChange={(event) =>
@@ -334,12 +349,14 @@ export function FrameEditor({
               }
             >
               {frameStyles.map((style) => (
-                <option key={style}>{style}</option>
+                <option key={style} value={style}>
+                  {tr(style)}
+                </option>
               ))}
             </select>
           </label>
           <label className="field">
-            Thickness · {custom.width}px
+            {tr("Thickness · {width}px", { width: custom.width })}
             <input
               type="range"
               min={2}

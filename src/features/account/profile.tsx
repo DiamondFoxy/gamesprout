@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Button, Card, Heading, Status } from "../../components/ui";
@@ -16,7 +17,7 @@ function avatarCanvas() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = avatarSize;
   const drawing = canvas.getContext("2d");
-  if (!drawing) throw Error("This device could not open the image editor.");
+  if (!drawing) throw Error(tr("This device could not open the image editor."));
   drawing.beginPath();
   drawing.arc(avatarSize / 2, avatarSize / 2, avatarSize / 2, 0, 2 * Math.PI);
   drawing.clip();
@@ -27,7 +28,7 @@ async function cropAvatar(file: File, zoom: number) {
     !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
     file.size > 5_000_000
   )
-    throw Error("Choose a PNG, JPG or WebP image up to 5 MB.");
+    throw Error(tr("Choose a PNG, JPG or WebP image up to 5 MB."));
   const picture = await createImageBitmap(file);
   try {
     const { canvas, drawing } = avatarCanvas();
@@ -60,7 +61,7 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
   async function save(event: FormEvent) {
     event.preventDefault();
     if (password !== confirmation) {
-      setError("The passwords don’t match.");
+      setError(tr("The passwords don’t match."));
       return;
     }
     setBusy(true);
@@ -87,10 +88,14 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
     );
   return (
     <Card className="stack">
-      <h2>{recovery ? "Change your temporary password" : "Change password"}</h2>
+      <h2>
+        {recovery
+          ? tr("Change your temporary password")
+          : tr("Change password")}
+      </h2>
       <form className="stack" onSubmit={(event) => void save(event)}>
         <label className="field">
-          Current password
+          {tr("Current password")}
           <input
             type="password"
             required
@@ -100,7 +105,7 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
           />
         </label>
         <label className="field">
-          New password
+          {tr("New password")}
           <input
             type="password"
             required
@@ -112,7 +117,7 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
         </label>
         <PasswordStrength value={password} />
         <label className="field">
-          Confirm password
+          {tr("Confirm password")}
           <input
             type="password"
             required
@@ -122,7 +127,7 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
           />
         </label>
         <Button variant="primary" disabled={busy}>
-          Save password
+          {tr("Save password")}
         </Button>
       </form>
       {error && <Status error>{error}</Status>}
@@ -158,11 +163,13 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
         .then((available) => {
           if (active)
             setAvailability(
-              available ? "Username available." : "Username unavailable.",
+              available
+                ? tr("Username available.")
+                : tr("Username unavailable."),
             );
         })
         .catch(() => {
-          if (active) setAvailability("Could not check the username.");
+          if (active) setAvailability(tr("Could not check the username."));
         });
     }, 300);
     return () => {
@@ -187,20 +194,20 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
       await auth.update(name ?? user.name, image, username || undefined);
       setPhoto(undefined);
       setFile(undefined);
-      setMessage("Profile saved.");
+      setMessage(tr("Profile saved."));
     });
   return (
     <>
       {!embedded && (
-        <Heading title="Profile" subtitle={user.email}>
+        <Heading title={tr("Profile")} subtitle={user.email}>
           <Link className="button" to="/settings?tab=Account">
-            Account settings
+            {tr("Account settings")}
           </Link>
         </Heading>
       )}
       <div className={embedded ? "stack" : "settings-panel stack"}>
         <Card className="stack profile-card">
-          <h2>Profile</h2>
+          <h2>{tr("Profile")}</h2>
           <div
             className={"profile-hero" + (banner ? " with-banner" : "")}
             style={bannerStyle(banner)}
@@ -212,7 +219,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
                   src={avatar}
                   width={400}
                   height={400}
-                  alt="Profile photo"
+                  alt={tr("Profile photo")}
                 />
               ) : (
                 <span className="profile-avatar profile-initials" aria-hidden>
@@ -227,11 +234,11 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
               )}
               <div className="actions">
                 <label className="button">
-                  Change photo
+                  {tr("Change photo")}
                   <input
                     type="file"
                     hidden
-                    aria-label="Change photo"
+                    aria-label={tr("Change photo")}
                     accept="image/png,image/jpeg,image/webp"
                     onChange={(event) => {
                       const image = event.target.files?.[0];
@@ -255,7 +262,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
                     void save("");
                   }}
                 >
-                  Remove
+                  {tr("Remove")}
                 </Button>
               </div>
             </div>
@@ -264,41 +271,49 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
               <span className="muted">
                 {user.username ? "@" + user.username : user.email}
               </span>
-              <div className="actions" aria-label="Roles">
+              <div className="actions" aria-label={tr("Roles")}>
                 <span
                   className={user.role === "admin" ? "badge pro" : "badge free"}
                 >
-                  {user.role === "admin" ? "Admin" : "User"}
+                  {user.role === "admin" ? tr("Admin") : tr("User")}
                 </span>
-                {user.role === "pro" && <span className="badge pro">PRO</span>}
+                {user.role === "pro" && (
+                  <span className="badge pro">{tr("PRO")}</span>
+                )}
                 {user.role === "plus" && (
-                  <span className="badge free">PLUS</span>
+                  <span className="badge free">{tr("PLUS")}</span>
                 )}
               </div>
               <span>
-                Level {level} · {rewards.gems} gems
+                {tr("Level {level} · {gems} gems", {
+                  level,
+                  gems: rewards.gems,
+                })}
               </span>
               {icon && (
                 <span className="row profile-reward-icon">
                   <ProfileIcon item={icon} size={32} label={icon.title} />
-                  <span className="small">{icon.title}</span>
+                  <span className="small">{tr(icon.title)}</span>
                 </span>
               )}
               {earnedBadges.length > 0 && (
-                <div className="badge-shelf compact" aria-label="Course badges">
+                <div
+                  className="badge-shelf compact"
+                  aria-label={tr("Course badges")}
+                >
                   {earnedBadges.map((badge) => (
                     <CourseBadgeIcon key={badge.id} badge={badge} size={32} />
                   ))}
                 </div>
               )}
               <Link className="small" to="/rewards#shop">
-                Change icon, frame or banner
+                {tr("Change icon, frame or banner")}
               </Link>
               <Button
                 aria-expanded={editing}
                 onClick={() => setEditing((open) => !open)}
               >
-                Edit profile
+                {tr("Edit profile")}
               </Button>
             </div>
           </div>
@@ -306,7 +321,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
             <div className="stack profile-edit">
               {file && (
                 <label>
-                  Zoom{" "}
+                  {tr("Zoom")}{" "}
                   <input
                     type="range"
                     min="1"
@@ -355,7 +370,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
               />
               {localAvailable && (
                 <label className="field">
-                  Username
+                  {tr("Username")}
                   <input
                     value={username ?? user.username ?? ""}
                     minLength={3}
@@ -370,7 +385,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
                 </label>
               )}
               <label className="field">
-                Display name
+                {tr("Display name")}
                 <input
                   value={name ?? user.name}
                   onChange={(event) => setName(event.target.value)}
@@ -378,7 +393,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
                 />
               </label>
               <Button variant="primary" onClick={() => void save()}>
-                Save profile
+                {tr("Save profile")}
               </Button>
             </div>
           )}

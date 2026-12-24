@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 003 (24 December 2026)
+
+**Arabic and right-to-left layout**
+
+- Choose العربية in Settings, General, or in the first guide. The choice is kept after a restart.
+- In Arabic: side menu, top bar, search, notifications, updates, Home (both layouts), Settings, profile, More, the guided tour and the AI Assistant, including game ideas.
+- The page, menus, arrows and progress bars run from right to left. Code, file paths and error messages stay left to right.
+- Pages that are not translated stay in English, left to right, and say so in Arabic.
+- Text without a translation falls back to English. A test fails when a translated screen gets new text without Arabic.
+- The app says that a fluent speaker has not checked the Arabic yet.
+- Pictures are in `design/arabic/`.
+
 ## Checkpoint 002 (24 December 2026)
 
 **Fix it in your project** (Fix an error tab, desktop only)

@@ -1,8 +1,10 @@
+import { tr, useLanguage } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import { makeGame, runGame } from "./game";
 
 export default function HomeDemo() {
   const [height, setHeight] = useState(310);
+  const language = useLanguage();
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const scene = canvas.current;
@@ -11,8 +13,8 @@ export default function HomeDemo() {
     game.nodes = game.nodes.map((node) =>
       node.block === "Jump" ? { ...node, value: height } : node,
     );
-    return runGame(scene, game);
-  }, [height]);
+    return runGame(scene, game, undefined, tr);
+  }, [height, language]);
   return (
     <div className="stack">
       <canvas
@@ -21,10 +23,10 @@ export default function HomeDemo() {
         width={400}
         height={220}
         style={{ maxWidth: "100%", height: "auto" }}
-        aria-label="Platformer demo"
+        aria-label={tr("Platformer demo")}
       />
       <label>
-        Try it: change the jump height{" "}
+        {tr("Try it: change the jump height")}{" "}
         <input
           type="range"
           min={140}
@@ -41,7 +43,7 @@ export default function HomeDemo() {
           )
         }
       >
-        Test jump
+        {tr("Test jump")}
       </button>
     </div>
   );

@@ -77,6 +77,15 @@ async function crashCheck() {
       .flatMap((c) => c.pages())
       .find((p) => p.url().includes("tauri.localhost"));
   }
+  // Arabic was chosen in the first run. Go back to English for the next test.
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl", {
+    timeout: 20000,
+  });
+  log("Arabic kept after a restart");
+  await page.evaluate(() => (location.hash = "#/settings?tab=General"));
+  await page.locator('select:has(option[value="ar"])').selectOption("en");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await new Promise((r) => setTimeout(r, 1000));
   await page.evaluate(() =>
     window.__TAURI_INTERNALS__.invoke("ai_start", {
       id: "ultra-lite",
@@ -295,6 +304,30 @@ try {
   );
   await list.scrollIntoViewIfNeeded();
   await page.screenshot({ path: join(shots, "software.png") });
+  // Arabic: the setting turns the window around, and English error text stays.
+  await go("#/settings?tab=General");
+  await page.locator('select:has(option[value="ar"])').selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  for (const [name, hash] of [
+    ["home", "#/"],
+    ["settings", "#/settings"],
+    ["assistant", "#/assistant"],
+    ["fix", "#/assistant?tab=fix"],
+  ]) {
+    await go(hash);
+    await expect(page.locator("main h1").first()).toHaveText(
+      /\p{Script=Arabic}/u,
+    );
+    await new Promise((r) => setTimeout(r, 600));
+    const wide = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    );
+    expect(wide).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: join(shots, "arabic-" + name + ".png") });
+  }
+  log("Arabic: right to left, no sideways scrolling");
   // Close the window as a person would, with a model still loaded.
   expect(servers()).toBe("1");
   await page

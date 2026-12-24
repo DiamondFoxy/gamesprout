@@ -1,3 +1,4 @@
+import { locale, tr } from "../../i18n";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
@@ -155,7 +156,7 @@ export function UpdateBanner({
   }, [available]);
   const controls = available ? (
     <Status>
-      {required ? "Update required" : "Update available"} ·{" "}
+      {required ? tr("Update required") : tr("Update available")} ·{" "}
       {update?.version ??
         verifiedDownload?.version ??
         androidUpdate?.version ??
@@ -184,7 +185,7 @@ export function UpdateBanner({
               .then(
                 () => {
                   setInstalled(true);
-                  setMessage("Update installed. Restart the app.");
+                  setMessage(tr("Update installed. Restart the app."));
                   void invoke("restart_after_update").catch(() => undefined);
                 },
                 (error) => {
@@ -196,7 +197,7 @@ export function UpdateBanner({
               );
           }}
         >
-          {compact && installFailed ? "Retry" : "Install"}
+          {compact && installFailed ? tr("Retry") : tr("Install")}
         </Button>
       )}
       {verifiedDownload && (
@@ -204,18 +205,20 @@ export function UpdateBanner({
           disabled={installing}
           onClick={() => {
             setInstalling(true);
-            setMessage("Downloading and verifying the checksum…");
+            setMessage(tr("Downloading and verifying the checksum…"));
             void invoke<string>("download_verified_release", {
               version: verifiedDownload.version,
             })
-              .then((path) => setMessage("Verified installer saved at " + path))
+              .then((path) =>
+                setMessage(tr("Verified installer saved at {path}", { path })),
+              )
               .catch((error: unknown) => setMessage(String(error)))
               .finally(() => setInstalling(false));
           }}
         >
           {verifiedDownload.kind === "apk"
-            ? "Download verified APK"
-            : "Download verified Debian package"}
+            ? tr("Download verified APK")
+            : tr("Download verified Debian package")}
         </Button>
       )}
       {androidUpdate && !verifiedDownload && (
@@ -226,7 +229,7 @@ export function UpdateBanner({
             )
           }
         >
-          Download APK
+          {tr("Download APK")}
         </Button>
       )}
       {message && <span>{message}</span>}
@@ -234,23 +237,23 @@ export function UpdateBanner({
   ) : null;
   if (!compact) return controls;
   const label = installed
-    ? "Restart to update"
+    ? tr("Restart to update")
     : installFailed
-      ? "Update failed — Retry"
+      ? tr("Update failed — Retry")
       : installing
-        ? "Downloading" + (progress === undefined ? "…" : ` ${progress}%`)
+        ? tr("Downloading") + (progress === undefined ? "…" : ` ${progress}%`)
         : available
-          ? "Update available: v" + available
+          ? tr("Update available: v{version}", { version: available })
           : content && content > currentContent
-            ? "Content update available: " + content
+            ? tr("Content update available: {content}", { content })
             : checkedAt && !checkError
-              ? "Up to date · v" + appConfig.version
-              : "Update";
+              ? tr("Up to date · v{version}", { version: appConfig.version })
+              : tr("Update");
   return (
     <div className="update-control">
       <Button
         variant="quiet"
-        aria-label="Update"
+        aria-label={tr("Update")}
         title={label}
         aria-expanded={open}
         onClick={() => {
@@ -275,17 +278,19 @@ export function UpdateBanner({
         )}
       </Button>
       {open && (
-        <section className="card stack update-panel" aria-label="Updates">
-          <strong>Updates</strong>
+        <section className="card stack update-panel" aria-label={tr("Updates")}>
+          <strong>{tr("Updates")}</strong>
           <p>
-            Current version v{appConfig.version} · Latest version v
-            {available ?? appConfig.version}
+            {tr("Current version v{version} · Latest version v{latest}", {
+              version: appConfig.version,
+              latest: available ?? appConfig.version,
+            })}
           </p>
           <Button
             disabled={installing}
             onClick={() => setCheckCycle((cycle) => cycle + 1)}
           >
-            Check again
+            {tr("Check again")}
           </Button>
           {controls}
           {update?.body && <p>{update.body}</p>}
@@ -296,25 +301,29 @@ export function UpdateBanner({
             <Button
               onClick={() => {
                 void applyPublicContent().then(
-                  () => setMessage("Content updated."),
+                  () => setMessage(tr("Content updated.")),
                   (error: unknown) => setMessage(String(error)),
                 );
               }}
             >
-              Update content to version {content}
+              {tr("Update content to version {content}", { content })}
             </Button>
           ) : null}
           {!available && !(content && content > currentContent) && (
             <p>
               {!checkedAt
-                ? "Checking…"
+                ? tr("Checking…")
                 : checkError
-                  ? "Content update check unavailable."
-                  : "You're up to date"}
+                  ? tr("Content update check unavailable.")
+                  : tr("You're up to date")}
             </p>
           )}
           {checkedAt && (
-            <small>Last checked {checkedAt.toLocaleTimeString()}</small>
+            <small>
+              {tr("Last checked {time}", {
+                time: checkedAt.toLocaleTimeString(locale()),
+              })}
+            </small>
           )}
           {!available && message && <p role="status">{message}</p>}
         </section>

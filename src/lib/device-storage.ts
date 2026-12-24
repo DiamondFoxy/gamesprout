@@ -127,6 +127,8 @@ export const deviceStorage: StateStorage = {
   removeItem: (name) => queue(name, null),
 };
 
-window.addEventListener("pagehide", () => {
-  void flushDeviceStorage().catch(console.error);
-});
+// Unit tests load this file without a browser window.
+if (typeof window !== "undefined")
+  window.addEventListener("pagehide", () => {
+    void flushDeviceStorage().catch(console.error);
+  });

@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -28,7 +29,7 @@ export function HelpLink({ article }: { article: string }) {
   return (
     <Link
       className="button quiet"
-      aria-label="Help with this screen"
+      aria-label={tr("Help with this screen")}
       to={"/help/faq?article=" + encodeURIComponent(article)}
     >
       <CircleHelp size={18} aria-hidden />
@@ -50,28 +51,30 @@ export function Diagnostics() {
   });
   return (
     <Card className="stack">
-      <h2>Diagnostics</h2>
+      <h2>{tr("Diagnostics")}</h2>
       {query.data ? (
         <dl>
-          <dt>Data folder</dt>
+          <dt>{tr("Data folder")}</dt>
           <dd className="help-break">{query.data.path}</dd>
-          <dt>Session storage</dt>
+          <dt>{tr("Session storage")}</dt>
           <dd>{query.data.method}</dd>
-          <dt>Database</dt>
-          <dd>{query.data.databaseOk ? "OK" : "Needs attention"}</dd>
-          <dt>App version</dt>
+          <dt>{tr("Database")}</dt>
+          <dd>{query.data.databaseOk ? tr("OK") : tr("Needs attention")}</dd>
+          <dt>{tr("App version")}</dt>
           <dd>{query.data.details.version}</dd>
-          <dt>Operating system</dt>
+          <dt>{tr("Operating system")}</dt>
           <dd>{query.data.details.os}</dd>
         </dl>
       ) : (
         <p>
           {query.isPending
-            ? "Checking the device…"
-            : "Native diagnostics are available in the installed app."}
+            ? tr("Checking the device…")
+            : tr("Native diagnostics are available in the installed app.")}
         </p>
       )}
-      <Button onClick={() => void query.refetch()}>Refresh diagnostics</Button>
+      <Button onClick={() => void query.refetch()}>
+        {tr("Refresh diagnostics")}
+      </Button>
     </Card>
   );
 }

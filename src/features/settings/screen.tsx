@@ -1,3 +1,4 @@
+import { isLanguage, languages, msg, tr } from "../../i18n";
 import { Diagnostics, HelpLink } from "../help/screen";
 import { hasFeature } from "../pro/plans";
 import { replayGuide } from "../help/first-guide";
@@ -27,12 +28,12 @@ import { NotificationSettings } from "../rewards/notifications";
 const githubReleases =
   "https://github.com/DiamondFoxy/gamesprout-releases/releases/latest";
 const tabs = [
-  "Display",
-  "Appearance",
-  "General",
-  "Account",
-  "Notifications",
-  "About",
+  msg("Display"),
+  msg("Appearance"),
+  msg("General"),
+  msg("Account"),
+  msg("Notifications"),
+  msg("About"),
 ] as const;
 export function SettingsScreen({ role }: { role: Role }) {
   const [params, setParams] = useSearchParams();
@@ -40,10 +41,12 @@ export function SettingsScreen({ role }: { role: Role }) {
   return (
     <>
       <Heading
-        title="Settings"
-        subtitle="Customize your display, appearance, general preferences, and account."
+        title={tr("Settings")}
+        subtitle={tr(
+          "Customize your display, appearance, general preferences, and account.",
+        )}
       />
-      <nav className="bar settings-tabs" aria-label="Settings tabs">
+      <nav className="bar settings-tabs" aria-label={tr("Settings tabs")}>
         {tabs.map((t) => (
           <Button
             className="chip"
@@ -51,7 +54,7 @@ export function SettingsScreen({ role }: { role: Role }) {
             aria-pressed={tab === t}
             onClick={() => setParams({ tab: t })}
           >
-            {t}
+            {tr(t)}
           </Button>
         ))}
       </nav>
@@ -112,7 +115,7 @@ function Display() {
     try {
       await applyWindow(nextMode, nextSize.width, nextSize.height);
       set({ scale: nextScale });
-      setStatus("Display settings applied.");
+      setStatus(tr("Display settings applied."));
     } catch (error) {
       setError(true);
       setStatus(error instanceof Error ? error.message : String(error));
@@ -120,11 +123,11 @@ function Display() {
   }
   return (
     <Card className="stack">
-      <h2>Display &amp; Window Mode</h2>
+      <h2>{tr("Display & Window Mode")}</h2>
       {
         <>
           <label className="field">
-            Resolution Preset
+            {tr("Resolution Preset")}
             <select
               value={preset}
               onChange={(e) => {
@@ -138,19 +141,19 @@ function Display() {
                 setSize({ width, height });
               }}
             >
-              <option value="fit">Fit to window</option>
+              <option value="fit">{tr("Fit to window")}</option>
               {[...new Set(sizes.slice(1))].map((value) => (
                 <option key={value} value={value}>
                   {value}
-                  {value === sizes[0] ? " · Current window" : ""}
+                  {value === sizes[0] ? " " + tr("· Current window") : ""}
                 </option>
               ))}
-              <option value="custom">Custom size</option>
+              <option value="custom">{tr("Custom size")}</option>
             </select>
           </label>
           <div className="split">
             <label className="field small">
-              Custom width (px)
+              {tr("Custom width (px)")}
               <input
                 type="number"
                 min={420}
@@ -162,7 +165,7 @@ function Display() {
               />
             </label>
             <label className="field small">
-              Custom height (px)
+              {tr("Custom height (px)")}
               <input
                 type="number"
                 min={420}
@@ -175,21 +178,21 @@ function Display() {
             </label>
           </div>
           <label className="field">
-            Window Mode
+            {tr("Window Mode")}
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as Mode)}
             >
-              <option>Windowed</option>
-              <option>Fullscreen</option>
-              <option>Borderless</option>
+              <option value="Windowed">{tr("Windowed")}</option>
+              <option value="Fullscreen">{tr("Fullscreen")}</option>
+              <option value="Borderless">{tr("Borderless")}</option>
             </select>
           </label>
         </>
       }
       <label className="field">
         <span className="display-scale-label">
-          <strong>UI Scale: {scale}%</strong>{" "}
+          <strong>{tr("UI Scale: {scale}%", { scale })}</strong>{" "}
           <small className="muted">80% – 150%</small>
         </span>
         <input
@@ -202,7 +205,7 @@ function Display() {
       </label>
       <div className="actions">
         <Button variant="primary" onClick={() => void apply()}>
-          Apply Changes
+          {tr("Apply Changes")}
         </Button>
         <Button
           onClick={() => {
@@ -213,7 +216,7 @@ function Display() {
             void apply("Windowed", initial, 100);
           }}
         >
-          Revert to Defaults
+          {tr("Revert to Defaults")}
         </Button>
       </div>
       {status && <Status error={error}>{status}</Status>}
@@ -257,17 +260,29 @@ function General() {
   }
   return (
     <Card className="stack">
-      <h2>General</h2>
-      <Button onClick={replayGuide}>Replay the guide</Button>
+      <h2>{tr("General")}</h2>
+      <Button onClick={replayGuide}>{tr("Replay the guide")}</Button>
       <label className="field">
-        Language
+        {tr("Language")}
         <select
           value={preferences.language}
           onChange={(e) => set({ language: e.target.value })}
         >
-          <option value="en">English</option>
+          {Object.entries(languages).map(([code, { name }]) => (
+            <option key={code} value={code} lang={code}>
+              {name}
+            </option>
+          ))}
         </select>
       </label>
+      {isLanguage(preferences.language) &&
+        !languages[preferences.language].reviewed && (
+          <p className="small">
+            {tr(
+              "Arabic is new. A fluent speaker has not checked it yet, and lessons are still in English.",
+            )}
+          </p>
+        )}
       {desktop && (
         <>
           <label className="bar">
@@ -281,11 +296,11 @@ function General() {
                   const plugin = await import("@tauri-apps/plugin-autostart");
                   await (enabled ? plugin.enable() : plugin.disable());
                   setStartup(enabled);
-                  setStatus("Startup preference saved.");
+                  setStatus(tr("Startup preference saved."));
                 });
               }}
             />{" "}
-            Launch on startup
+            {tr("Launch on startup")}
           </label>
           <Button
             disabled={busy}
@@ -293,23 +308,29 @@ function General() {
               void run(async () => {
                 if (!(await invoke<boolean>("updater_configured"))) {
                   setStatus(
-                    "This build needs a one-time reinstall from GitHub Releases to enable automatic updates.",
+                    tr(
+                      "This build needs a one-time reinstall from GitHub Releases to enable automatic updates.",
+                    ),
                   );
                   return;
                 }
                 const { check } = await import("@tauri-apps/plugin-updater");
                 const update = await check({ timeout: 15000 });
                 if (!update) {
-                  setStatus("You have the latest version.");
+                  setStatus(tr("You have the latest version."));
                   return;
                 }
                 try {
                   if (
-                    window.confirm("Install update " + update.version + "?")
+                    window.confirm(
+                      tr("Install update {version}?", {
+                        version: update.version,
+                      }),
+                    )
                   ) {
                     let received = 0;
                     let total: number | undefined;
-                    setStatus("Downloading the signed update…");
+                    setStatus(tr("Downloading the signed update…"));
                     await update.downloadAndInstall((event) => {
                       if (event.event === "Started")
                         total = event.data.contentLength;
@@ -317,18 +338,20 @@ function General() {
                         received += event.data.chunkLength;
                         if (total)
                           setStatus(
-                            "Downloading update: " +
-                              Math.min(
+                            tr("Downloading update: {percent}%", {
+                              percent: Math.min(
                                 100,
                                 Math.floor((received / total) * 100),
-                              ) +
-                              "%",
+                              ),
+                            }),
                           );
                       }
                       if (event.event === "Finished")
-                        setStatus("Verifying and installing the update…");
+                        setStatus(tr("Verifying and installing the update…"));
                     });
-                    setStatus("Update installed. Restart the app to apply it.");
+                    setStatus(
+                      tr("Update installed. Restart the app to apply it."),
+                    );
                   }
                 } finally {
                   await update.close().catch(() => undefined);
@@ -336,10 +359,10 @@ function General() {
               })
             }
           >
-            Check for updates
+            {tr("Check for updates")}
           </Button>
           <Button onClick={() => void run(() => openExternal(githubReleases))}>
-            Open GitHub Releases
+            {tr("Open GitHub Releases")}
           </Button>
         </>
       )}
@@ -366,7 +389,7 @@ function LinkedAccounts({ email }: { email: string }) {
   }, []);
   return (
     <Card className="stack">
-      <h2>Linked accounts</h2>
+      <h2>{tr("Linked accounts")}</h2>
       <ul className="linked-accounts">
         {linkable.map(([id, label]) => {
           const linked = providers?.includes(id);
@@ -376,10 +399,10 @@ function LinkedAccounts({ email }: { email: string }) {
                 <strong>{label}</strong>{" "}
                 <span className="muted small">
                   {providers === undefined
-                    ? "Checking…"
+                    ? tr("Checking…")
                     : linked
-                      ? "Linked"
-                      : "Not linked"}
+                      ? tr("Linked")
+                      : tr("Not linked")}
                 </span>
               </span>
               {!linked && (
@@ -398,7 +421,7 @@ function LinkedAccounts({ email }: { email: string }) {
                       .catch((error) => setStatus(error.message))
                   }
                 >
-                  Link {label}
+                  {tr("Link {label}", { label })}
                 </Button>
               )}
             </li>
@@ -406,14 +429,16 @@ function LinkedAccounts({ email }: { email: string }) {
         })}
         <li>
           <span>
-            <strong>Email</strong>{" "}
-            <span className="muted small">{email} · Linked</span>
+            <strong>{tr("Email")}</strong>{" "}
+            <span className="muted small">
+              {tr("{email} · Linked", { email })}
+            </span>
           </span>
         </li>
       </ul>
       {!localAvailable && (
         <p className="muted small">
-          Link Google or GitHub from the installed app.
+          {tr("Link Google or GitHub from the installed app.")}
         </p>
       )}
       {status && <Status error>{status}</Status>}
@@ -432,12 +457,14 @@ function Account() {
   if (!user)
     return (
       <Card className="stack">
-        <h2>Account</h2>
+        <h2>{tr("Account")}</h2>
         <p>
-          Use a local account to keep your progress separate on this device.
+          {tr(
+            "Use a local account to keep your progress separate on this device.",
+          )}
         </p>
         <Link className="button primary" to={signInPath(route)}>
-          Sign in
+          {tr("Sign in")}
         </Link>
       </Card>
     );
@@ -447,31 +474,31 @@ function Account() {
       <LinkedAccounts email={user.email} />
       <PasswordForm />
       <Card className="stack danger-zone">
-        <h2>Sign out and delete</h2>
+        <h2>{tr("Sign out and delete")}</h2>
         <div className="actions">
           <Button
             onClick={() =>
               void auth.signOut().catch((error) => setStatus(error.message))
             }
           >
-            Sign out
+            {tr("Sign out")}
           </Button>
           <Button
             onClick={() =>
               void auth.signOutAll().catch((error) => setStatus(error.message))
             }
           >
-            Sign out of all devices
+            {tr("Sign out of all devices")}
           </Button>
           <Button onClick={() => navigate(signInPath(route, true))}>
-            Switch account
+            {tr("Switch account")}
           </Button>
           <Button
             variant="quiet"
             aria-expanded={deleting}
             onClick={() => setDeleting((open) => !open)}
           >
-            Delete account
+            {tr("Delete account")}
           </Button>
         </div>
         {deleting && (
@@ -486,11 +513,13 @@ function Account() {
             }}
           >
             <p>
-              This permanently removes {user.email} and its progress from this
-              device. It cannot be undone.
+              {tr(
+                "This permanently removes {email} and its progress from this device. It cannot be undone.",
+                { email: user.email },
+              )}
             </p>
             <label className="field">
-              Current password
+              {tr("Current password")}
               <input
                 type="password"
                 autoComplete="current-password"
@@ -499,7 +528,7 @@ function Account() {
               />
             </label>
             <label className="field">
-              Type your email to confirm
+              {tr("Type your email to confirm")}
               <input
                 required
                 value={confirm}
@@ -511,7 +540,7 @@ function Account() {
               disabled={confirm !== user.email}
               className="danger"
             >
-              Delete my account
+              {tr("Delete my account")}
             </Button>
           </form>
         )}
@@ -527,13 +556,17 @@ function About() {
   return (
     <div className="stack">
       <Card>
-        <h2>About</h2>
+        <h2>{tr("About")}</h2>
         <p>
-          Version {appConfig.version} · {platform}
+          {tr("Version {version} · {platform}", {
+            version: appConfig.version,
+            platform,
+          })}
         </p>
         <p>
-          Designed for Windows 10 and 11, Linux, Android, iOS, and modern web
-          browsers.
+          {tr(
+            "Designed for Windows 10 and 11, Linux, Android, iOS, and modern web browsers.",
+          )}
         </p>
       </Card>
       <SignInDiagnostics />

@@ -1,3 +1,4 @@
+import { locale, tr } from "../i18n";
 import { SignInLink } from "./account/signin";
 import { useCourseLock } from "./rewards/earned";
 import { planName } from "./pro/plans";
@@ -59,8 +60,11 @@ export function StudioHome({
     const day = new Date(+week + index * 86400000);
     return {
       key: dateKey(day),
-      letter: ["M", "T", "W", "T", "F", "S", "S"][index],
-      label: day.toLocaleDateString(undefined, {
+      letter: day.toLocaleDateString(locale() ?? "en", {
+        weekday: "narrow",
+        timeZone: "UTC",
+      }),
+      label: day.toLocaleDateString(locale(), {
         weekday: "long",
         timeZone: "UTC",
       }),
@@ -79,14 +83,14 @@ export function StudioHome({
   return (
     <>
       <div className="studio-page-top">
-        <h1>Home</h1>
+        <h1>{tr("Home")}</h1>
         <div className="studio-top-actions">
           <form className="search studio-search" onSubmit={find}>
             <Search size={16} aria-hidden />
             <input
-              aria-label="Search tutorials"
+              aria-label={tr("Search tutorials")}
               type="search"
-              placeholder="Search tutorials…"
+              placeholder={tr("Search tutorials…")}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
@@ -95,55 +99,63 @@ export function StudioHome({
             to={learner ? "/settings?tab=Account" : "/signin"}
             className="studio-plan"
           >
-            {role === "admin" ? "Admin" : planName(role) + " Plan"}
+            {role === "admin"
+              ? tr("Admin")
+              : tr("{role} Plan", { role: tr(planName(role)) })}
           </Link>
         </div>
       </div>
       <div className="studio-welcome">
         <h2>
           {firstName
-            ? "Welcome, " + firstName + "."
-            : "Welcome, game developer."}
+            ? tr("Welcome, {firstName}.", { firstName })
+            : tr("Welcome, game developer.")}
         </h2>
-        <p>Build your first game without writing code.</p>
+        <p>{tr("Build your first game without writing code.")}</p>
         <p>{tagline}</p>
       </div>
       <Card className="stack">
-        <h2>Try it now</h2>
+        <h2>{tr("Try it now")}</h2>
         <Suspense fallback={null}>
           <HomeDemo />
         </Suspense>
         <Link className="button primary" to="/create">
-          Create a game
+          {tr("Create a game")}
         </Link>
       </Card>
-      {isError && <Status error>Learning paths could not be loaded.</Status>}
+      {isError && (
+        <Status error>{tr("Learning paths could not be loaded.")}</Status>
+      )}
       <div className="studio-summary">
         {!widgets.includes("continue") && (
           <Card className="studio-resume">
             <div>
-              <p className="studio-overline">Continue your path</p>
-              <h2>{resume?.title ?? "Build your first game"}</h2>
+              <p className="studio-overline">{tr("Continue your path")}</p>
+              <h2 dir="auto">{resume?.title ?? tr("Build your first game")}</h2>
               {currentPath && resume && (
                 <p>
-                  {currentPath.title} / Lesson{" "}
-                  {currentPath.lessons.indexOf(resume) + 1} of{" "}
-                  {currentPath.lessons.length}
+                  {tr("{title} / Lesson {value} of {length}", {
+                    title: currentPath.title,
+                    value: currentPath.lessons.indexOf(resume) + 1,
+                    length: currentPath.lessons.length,
+                  })}
                 </p>
               )}
-              <p className="studio-detail">
+              <p className="studio-detail" dir="auto">
                 {currentPath?.description ??
-                  "Choose a learning path and start with an exercise you can finish today."}
+                  tr(
+                    "Choose a learning path and start with an exercise you can finish today.",
+                  )}
               </p>
               <Link
                 className="button primary"
                 to={resume ? "/lesson/" + resume.id : "/paths"}
               >
-                {resume ? "Resume lesson" : "Browse learning paths"}{" "}
+                {resume ? tr("Resume lesson") : tr("Browse learning paths")}{" "}
                 <ArrowRight size={16} />
               </Link>
-              <Progress value={percent} label="Learning path progress" />
-              <p className="small">{percent}% complete</p>
+              <Progress value={percent} label={tr("Learning path progress")} />
+              <p className="small">{tr("{percent}% complete", { percent })}</p>
             </div>
             <EditorPhoto
               target={{ scope: "branding", item: "branding", field: "hero" }}
@@ -155,15 +167,15 @@ export function StudioHome({
         )}
         {!widgets.includes("progress") && (
           <Card className="studio-momentum">
-            <h2>Your momentum</h2>
+            <h2>{tr("Your momentum")}</h2>
             <div className="studio-streak">
               <strong>{state.streak}</strong>
-              <span>day streak</span>
+              <span>{tr("day streak")}</span>
             </div>
             <p>
               {state.streak
-                ? "Keep your streak going with a daily check-in."
-                : "Start your streak with a daily check-in."}
+                ? tr("Keep your streak going with a daily check-in.")
+                : tr("Start your streak with a daily check-in.")}
             </p>
             <ol className="studio-week">
               {weekdays.map((day) => (
@@ -175,7 +187,7 @@ export function StudioHome({
                   aria-label={
                     day.label +
                     (state.claims.includes("checkin:" + day.key)
-                      ? ", checked in"
+                      ? tr(", checked in")
                       : "")
                   }
                 >
@@ -184,7 +196,8 @@ export function StudioHome({
               ))}
             </ol>
             <Link to="/rewards" className="studio-link">
-              View rewards · {state.gems} gems <ArrowRight size={15} />
+              {tr("View rewards · {gems} gems", { gems: state.gems })}{" "}
+              <ArrowRight size={15} />
             </Link>
           </Card>
         )}
@@ -192,13 +205,16 @@ export function StudioHome({
       {!widgets.includes("featured") && (
         <>
           <div className="section-title studio-section">
-            <h2>Your next steps</h2>
+            <h2>{tr("Your next steps")}</h2>
             <Link className="studio-link" to="/paths">
-              Browse all learning paths <ArrowRight size={15} />
+              {tr("Browse all learning paths")} <ArrowRight size={15} />
             </Link>
           </div>
           {isPending ? (
-            <div className="skeleton" aria-label="Loading learning paths" />
+            <div
+              className="skeleton"
+              aria-label={tr("Loading learning paths")}
+            />
           ) : (
             <div className="grid studio-next">
               {featured.map((path) => {
@@ -211,25 +227,33 @@ export function StudioHome({
                     <p
                       className={"studio-overline " + (path.pro ? "" : "muted")}
                     >
-                      {path.pro ? "Creator Tier" : "Free"} ·{" "}
-                      {path.lessons.length} lessons
+                      {tr("{value} · {length} lessons", {
+                        value: path.pro ? tr("Creator Tier") : tr("Free"),
+                        length: path.lessons.length,
+                      })}
                     </p>
-                    <h3>{path.title}</h3>
-                    <p className="small">{path.description}</p>
+                    <h3 dir="auto">{path.title}</h3>
+                    <p className="small" dir="auto">
+                      {path.description}
+                    </p>
                     <div className="studio-next-footer">
                       <span>
                         {count
-                          ? count + " completed"
-                          : path.lessons.reduce(
-                              (total, lesson) => total + lesson.duration,
-                              0,
-                            ) + " min"}
+                          ? tr("{count} completed", { count })
+                          : tr("{minutes} min", {
+                              minutes: path.lessons.reduce(
+                                (total, lesson) => total + lesson.duration,
+                                0,
+                              ),
+                            })}
                       </span>
                       <Link
                         className="studio-link"
                         to={allowed ? "/paths/" + path.id : "/pro"}
                       >
-                        {allowed ? "Explore path" : "Unlock with Creator Tier"}
+                        {allowed
+                          ? tr("Explore path")
+                          : tr("Unlock with Creator Tier")}
                         {allowed ? (
                           <ArrowRight size={15} />
                         ) : (
@@ -245,40 +269,48 @@ export function StudioHome({
         </>
       )}
       <Card className="studio-tip">
-        <strong className="studio-overline">Beginner tip</strong>
-        <p>Hover over underlined terms in a lesson for a quick explanation.</p>
+        <strong className="studio-overline">{tr("Beginner tip")}</strong>
+        <p>
+          {tr(
+            "Hover over underlined terms in a lesson for a quick explanation.",
+          )}
+        </p>
       </Card>
       {role === "guest" && !dismissed && (
         <section className="notice card row">
           <div>
-            Create a free account to save progress and sync across devices.{" "}
-            <SignInLink className="text-link">Create account</SignInLink>
+            {tr(
+              "Create a free account to save progress and sync across devices.",
+            )}{" "}
+            <SignInLink className="text-link">
+              {tr("Create account")}
+            </SignInLink>
           </div>
           <Button
             variant="quiet"
-            aria-label="Dismiss account banner"
+            aria-label={tr("Dismiss account banner")}
             onClick={dismiss}
           >
-            Dismiss
+            {tr("Dismiss")}
           </Button>
         </section>
       )}
       {!widgets.includes("quests") && q.length > 0 && (
         <Card className="dashboard-stats">
           <div className="row">
-            <h2>Today’s quests</h2>
+            <h2>{tr("Today’s quests")}</h2>
             <Link className="studio-link" to="/rewards">
-              View rewards <ArrowRight size={15} />
+              {tr("View rewards")} <ArrowRight size={15} />
             </Link>
           </div>
           {q.map((quest) => (
             <div key={quest.id}>
               <p>
-                {quest.title} ({quest.progress}/{quest.target})
+                {tr(quest.title)} ({quest.progress}/{quest.target})
               </p>
               <Progress
                 value={(100 * quest.progress) / quest.target}
-                label={quest.title}
+                label={tr(quest.title)}
               />
             </div>
           ))}

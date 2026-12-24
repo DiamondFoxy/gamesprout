@@ -1,3 +1,4 @@
+import { msg, rtl, tr } from "../i18n";
 import { destinations as helpDestinations } from "../features/help/articles";
 import {
   useEffect,
@@ -11,41 +12,45 @@ import { ChevronRight } from "lucide-react";
 import { useCatalog } from "../features/learning/catalog";
 
 type Destination = { label: string; to: string };
-const settings = ["Display", "Appearance", "General", "Account", "About"].map(
-  (tab) => ({ label: tab, to: "/settings?tab=" + tab }),
-);
+const settings = [
+  msg("Display"),
+  msg("Appearance"),
+  msg("General"),
+  msg("Account"),
+  msg("About"),
+].map((tab) => ({ label: tab, to: "/settings?tab=" + tab }));
 const menus: Record<string, Destination[]> = {
   "/chapters": [
-    { label: "Chapter 1 · Your first 2D game", to: "/chapters/2d" },
-    { label: "Chapter 2 · Your first 3D game", to: "/chapters/3d" },
+    { label: msg("Chapter 1 · Your first 2D game"), to: "/chapters/2d" },
+    { label: msg("Chapter 2 · Your first 3D game"), to: "/chapters/3d" },
   ],
   "/code-lab": [
     { label: "Unity", to: "/code-lab?track=unity" },
     { label: "Unreal", to: "/code-lab?track=unreal" },
     { label: "Godot", to: "/code-lab?track=godot" },
-    { label: "Web Playground", to: "/code-lab?track=web" },
-    { label: "My Code", to: "/my-code" },
+    { label: msg("Web Playground"), to: "/code-lab?track=web" },
+    { label: msg("My Code"), to: "/my-code" },
   ],
   "/assistant": [
-    { label: "Ask a question", to: "/assistant" },
-    { label: "Fix an error", to: "/assistant?tab=fix" },
-    { label: "Game ideas", to: "/assistant?tab=ideas" },
+    { label: msg("Ask a question"), to: "/assistant" },
+    { label: msg("Fix an error"), to: "/assistant?tab=fix" },
+    { label: msg("Game ideas"), to: "/assistant?tab=ideas" },
   ],
   "/rewards": [
-    { label: "Daily check-in", to: "/rewards#daily" },
-    { label: "Quests", to: "/rewards#quests" },
-    { label: "Achievements", to: "/rewards#achievements" },
-    { label: "Gem Shop", to: "/rewards#shop" },
+    { label: msg("Daily check-in"), to: "/rewards#daily" },
+    { label: msg("Quests"), to: "/rewards#quests" },
+    { label: msg("Achievements"), to: "/rewards#achievements" },
+    { label: msg("Gem Shop"), to: "/rewards#shop" },
   ],
   "/settings": settings,
   "/help": helpDestinations.map(([label, to]) => ({ label, to })),
   "/more": [
-    { label: "Code Lab", to: "/code-lab" },
-    { label: "AI Assistant", to: "/assistant" },
-    { label: "Help & Support", to: "/help" },
-    { label: "Review mistakes", to: "/review" },
-    { label: "Glossary", to: "/glossary" },
-    { label: "Engine Connect", to: "/engine" },
+    { label: msg("Code Lab"), to: "/code-lab" },
+    { label: msg("AI Assistant"), to: "/assistant" },
+    { label: msg("Help & Support"), to: "/help" },
+    { label: msg("Review mistakes"), to: "/review" },
+    { label: msg("Glossary"), to: "/glossary" },
+    { label: msg("Engine Connect"), to: "/engine" },
     ...settings,
   ],
 };
@@ -109,7 +114,7 @@ export function NavFlyout({
       if (!bounds) return;
       setPlace({
         top: Math.max(8, Math.min(bounds.top, window.innerHeight - 330)),
-        left: bounds.right,
+        left: rtl() ? window.innerWidth - bounds.left : bounds.right,
         bottom: window.innerHeight - bounds.top + 6,
       });
       setOpen(true);
@@ -129,7 +134,9 @@ export function NavFlyout({
       return;
     }
     if (
-      !["ArrowDown", "ArrowUp", "ArrowRight"].includes(event.key) ||
+      !["ArrowDown", "ArrowUp", rtl() ? "ArrowLeft" : "ArrowRight"].includes(
+        event.key,
+      ) ||
       !destinations.length
     )
       return;
@@ -229,9 +236,9 @@ export function NavFlyout({
           style={
             mobile
               ? { bottom: place.bottom }
-              : { top: place.top, left: place.left }
+              : { top: place.top, insetInlineStart: place.left }
           }
-          aria-label={label + " shortcuts"}
+          aria-label={tr("{label} shortcuts", { label })}
           onPointerEnter={cancel}
           onPointerLeave={(e) => {
             if (e.pointerType === "mouse") close(190);
@@ -240,7 +247,7 @@ export function NavFlyout({
           <strong>{label}</strong>
           {destinations.map((item) => (
             <Link to={item.to} key={item.to} onClick={() => close()}>
-              {item.label}
+              <span dir="auto">{tr(item.label)}</span>
             </Link>
           ))}
         </div>

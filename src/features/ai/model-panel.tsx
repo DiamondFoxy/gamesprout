@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useState } from "react";
 import { useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { Button, Card, Progress, Status } from "../../components/ui";
@@ -34,11 +35,11 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
   if (!localAi)
     return (
       <Card>
-        <h2>Answers from your lessons</h2>
+        <h2>{tr("Answers from your lessons")}</h2>
         <p>
-          This version searches the built-in lessons and error guide. The
-          Windows, Linux and Mac desktop apps can also run a free AI model on
-          the computer itself.
+          {tr(
+            "This version searches the built-in lessons and error guide. The Windows, Linux and Mac desktop apps can also run a free AI model on the computer itself.",
+          )}
         </p>
       </Card>
     );
@@ -47,15 +48,15 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
     return (
       <Status error={status.isError}>
         {status.isError
-          ? "The local AI could not be checked."
-          : "Checking this computer…"}
+          ? tr("The local AI could not be checked.")
+          : tr("Checking this computer…")}
       </Status>
     );
   if (!data.supported)
     return (
       <Card>
-        <h2>Answers from your lessons</h2>
-        <p>The local AI does not support this type of computer yet.</p>
+        <h2>{tr("Answers from your lessons")}</h2>
+        <p>{tr("The local AI does not support this type of computer yet.")}</p>
       </Card>
     );
   const best = recommend(data.models, data.ramTotal);
@@ -80,18 +81,21 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
   return (
     <Card className="stack ai-model">
       <div className="row">
-        <h2>Local AI</h2>
+        <h2>{tr("Local AI")}</h2>
         <span className={"badge " + (data.running ? "free" : "pro")}>
-          {data.running ? "On · " + data.device : "Off"}
+          {data.running
+            ? tr("On · {device}", { device: data.device })
+            : tr("Off")}
         </span>
       </div>
       <p className="small">
-        Runs on this computer. Your questions and files are not sent anywhere.
-        This computer has {Math.round(data.ramTotal / 1024 ** 3)} GB of memory
-        and {data.cores} processor cores.
+        {tr(
+          "Runs on this computer. Your questions and files are not sent anywhere. This computer has {memory} GB of memory and {cores} processor cores.",
+          { memory: Math.round(data.ramTotal / 1024 ** 3), cores: data.cores },
+        )}
       </p>
       <label>
-        Model
+        {tr("Model")}
         <select
           value={model.id}
           disabled={Boolean(busy)}
@@ -99,43 +103,58 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
         >
           {data.models.map((m) => (
             <option key={m.id} value={m.id}>
-              {m.profile} ({m.ram} GB)
-              {m.id === best?.id ? " · recommended" : ""}
-              {m.installed ? " · downloaded" : ""}
+              {tr("{profile} ({ram} GB) {notes}", {
+                profile: tr(m.profile),
+                ram: m.ram,
+                notes: [
+                  m.id === best?.id && tr("· recommended"),
+                  m.installed && tr("· downloaded"),
+                ]
+                  .filter(Boolean)
+                  .join(" "),
+              })}
             </option>
           ))}
         </select>
       </label>
       <p className="small">
-        {model.name}, made for computers with {model.ram} GB of memory or more.
+        {tr("{name}, made for computers with {ram} GB of memory or more.", {
+          name: model.name,
+          ram: model.ram,
+        })}
       </p>
       <label>
-        Run on
+        {tr("Run on")}
         <select
           value={mode}
           disabled={Boolean(busy)}
           onChange={(event) => set({ mode: event.target.value as Mode })}
         >
-          <option value="auto">Automatic</option>
-          <option value="cpu">Processor (CPU)</option>
-          <option value="gpu">Graphics card (GPU)</option>
+          <option value="auto">{tr("Automatic")}</option>
+          <option value="cpu">{tr("Processor (CPU)")}</option>
+          <option value="gpu">{tr("Graphics card (GPU)")}</option>
         </select>
       </label>
       {progress && (
         <div>
           <p className="small" role="status">
-            Downloading {progress.file}: {size(progress.received)} of{" "}
-            {size(progress.total)}
+            {tr("Downloading {file}: {received} of {total}", {
+              file: progress.file,
+              received: size(progress.received),
+              total: size(progress.total),
+            })}
           </p>
           <Progress
             value={(100 * progress.received) / progress.total}
-            label={"Downloading " + progress.file}
+            label={tr("Downloading {file}", { file: progress.file })}
           />
         </div>
       )}
       <div className="actions">
         {busy === "download" ? (
-          <Button onClick={() => void cancelDownload()}>Cancel download</Button>
+          <Button onClick={() => void cancelDownload()}>
+            {tr("Cancel download")}
+          </Button>
         ) : !model.installed || !data.runtimeInstalled ? (
           <Button
             variant="primary"
@@ -144,14 +163,16 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
               void run("download", () => downloadModel(model.id, setProgress))
             }
           >
-            Download {size(model.installed ? data.runtimeSize : total)}
+            {tr("Download {size}", {
+              size: size(model.installed ? data.runtimeSize : total),
+            })}
           </Button>
         ) : running && data.mode === mode ? (
           <Button
             disabled={Boolean(busy)}
             onClick={() => void run("stop", stopAi)}
           >
-            Turn off
+            {tr("Turn off")}
           </Button>
         ) : (
           <Button
@@ -160,10 +181,10 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
             onClick={() => void run("start", () => startAi(model.id, mode))}
           >
             {busy === "start"
-              ? "Loading the model…"
+              ? tr("Loading the model…")
               : data.running
-                ? "Switch to these settings"
-                : "Turn on"}
+                ? tr("Switch to these settings")
+                : tr("Turn on")}
           </Button>
         )}
         {model.installed && busy !== "download" && (
@@ -179,14 +200,16 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
                 void run("remove", () => removeModel(model.id));
             }}
           >
-            Remove model
+            {tr("Remove model")}
           </Button>
         )}
       </div>
       {!model.installed && (
         <p className="small">
-          Files come from GitHub (llama.cpp, MIT licence) and Hugging Face (
-          {model.name}, Apache 2.0). The app checks each one before using it.
+          {tr(
+            "Files come from GitHub (llama.cpp, MIT licence) and Hugging Face ({name}, Apache 2.0). The app checks each one before using it.",
+            { name: model.name },
+          )}
         </p>
       )}
       {error && <Status error>{error}</Status>}

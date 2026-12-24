@@ -1,3 +1,4 @@
+import { msg, rtl, tr } from "../../i18n";
 import { useState } from "react";
 import { Button, Card, Status } from "../../components/ui";
 import { usePreferences } from "../../lib/preferences";
@@ -19,13 +20,13 @@ import {
   type Theme,
 } from "./themes";
 const sections = [
-  "Home",
-  "Tutorials",
-  "Glossary",
-  "Engine Connect",
-  "Rewards",
-  "Creator Tier",
-  "Code Lab",
+  msg("Home"),
+  msg("Tutorials"),
+  msg("Glossary"),
+  msg("Engine Connect"),
+  msg("Rewards"),
+  msg("Creator Tier"),
+  msg("Code Lab"),
 ];
 export function AppearanceControls({
   pro,
@@ -61,14 +62,15 @@ export function AppearanceControls({
       duplicate || !appearance.custom.some((item) => item.id === theme.id)
         ? {
             ...customTheme(theme),
-            name: theme.name + (duplicate ? " copy" : " custom"),
+            name:
+              theme.name + (duplicate ? " " + tr("copy") : " " + tr("custom")),
           }
         : { ...theme },
     );
   }
   function saveTheme() {
     if (!draft || !draft.name.trim()) {
-      inform("Enter a theme name.", true);
+      inform(tr("Enter a theme name."), true);
       return;
     }
     const next = { ...draft, name: draft.name.trim() };
@@ -81,12 +83,12 @@ export function AppearanceControls({
       scheme: "preset",
     });
     setDraft(undefined);
-    inform("Theme saved.");
+    inform(tr("Theme saved."));
   }
   const warning = draft ? failures(draft.colors) : [];
   return (
     <Card className="stack">
-      <h2>Appearance</h2>
+      <h2>{tr("Appearance")}</h2>
       <div className="theme-grid">
         {themes.map((theme) => {
           const allowed = availableTheme(theme, pro, owned);
@@ -118,8 +120,12 @@ export function AppearanceControls({
                 ))}
               </span>
               <span>
-                {theme.name}
-                {allowed ? "" : theme.reward ? " · Rewards" : " · Creator Tier"}
+                {tr(theme.name)}
+                {allowed
+                  ? ""
+                  : theme.reward
+                    ? " " + tr("· Rewards")
+                    : " " + tr("· Creator Tier")}
               </span>
             </Button>
           );
@@ -136,23 +142,23 @@ export function AppearanceControls({
             });
           }}
         />{" "}
-        Studio layout
+        {tr("Studio layout")}
       </label>
       <div className="split">
         <label className="field">
-          Color mode
+          {tr("Color mode")}
           <select
             value={appearance.scheme}
             onChange={(event) => update({ scheme: event.target.value })}
           >
-            <option value="preset">Use theme</option>
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
-            <option value="system">Follow system</option>
+            <option value="preset">{tr("Use theme")}</option>
+            <option value="dark">{tr("Dark")}</option>
+            <option value="light">{tr("Light")}</option>
+            <option value="system">{tr("Follow system")}</option>
           </select>
         </label>
         <label className="field">
-          Text size · {appearance.textSize}%
+          {tr("Text size · {textSize}%", { textSize: appearance.textSize })}
           <input
             type="range"
             min={90}
@@ -166,8 +172,11 @@ export function AppearanceControls({
       </div>
       <fieldset disabled={!pro} className="stack">
         <legend>
-          Creator Tier appearance controls
-          {pro ? "" : " · upgrade to mix themes and pick any colour"}
+          {tr("Creator Tier appearance controls{value}", {
+            value: pro
+              ? ""
+              : " " + tr("· upgrade to mix themes and pick any colour"),
+          })}
         </legend>
         <div className="actions">
           <Button
@@ -179,7 +188,7 @@ export function AppearanceControls({
               )
             }
           >
-            Edit custom theme
+            {tr("Edit custom theme")}
           </Button>
           <Button
             onClick={() =>
@@ -190,18 +199,18 @@ export function AppearanceControls({
                       theme.id === (appearance.selected || defaultTheme),
                   ) ?? presets[0],
                 ),
-                name: "My mix",
+                name: tr("My mix"),
               })
             }
           >
-            Mix themes
+            {tr("Mix themes")}
           </Button>
           <label className="button">
-            Import theme
+            {tr("Import theme")}
             <input
               type="file"
               hidden
-              aria-label="Import theme"
+              aria-label={tr("Import theme")}
               accept=".json,application/json"
               onChange={(event) => {
                 const file = event.target.files?.[0];
@@ -209,13 +218,13 @@ export function AppearanceControls({
                   void (async () => {
                     try {
                       if (file.size > 200_000)
-                        throw Error("The theme file is too large.");
+                        throw Error(tr("The theme file is too large."));
                       setDraft(customTheme(JSON.parse(await file.text())));
                     } catch (error) {
                       inform(
                         error instanceof Error
                           ? error.message
-                          : "Invalid theme file.",
+                          : tr("Invalid theme file."),
                         true,
                       );
                     }
@@ -229,19 +238,23 @@ export function AppearanceControls({
           <div className="row list-item" key={theme.id}>
             <span>{theme.name}</span>
             <div className="bar">
-              <Button onClick={() => edit(theme)}>Rename or edit</Button>
-              <Button onClick={() => edit(theme, true)}>Duplicate</Button>
+              <Button onClick={() => edit(theme)}>
+                {tr("Rename or edit")}
+              </Button>
+              <Button onClick={() => edit(theme, true)}>
+                {tr("Duplicate")}
+              </Button>
               <Button
                 onClick={() =>
                   void saveExport("theme", JSON.stringify(theme, null, 2)).then(
                     (saved) => {
-                      if (saved) inform("Theme saved to a file.");
+                      if (saved) inform(tr("Theme saved to a file."));
                     },
                     (error) => inform(error.message, true),
                   )
                 }
               >
-                Export theme
+                {tr("Export theme")}
               </Button>
               <Button
                 onClick={() =>
@@ -256,7 +269,7 @@ export function AppearanceControls({
                   })
                 }
               >
-                Delete theme
+                {tr("Delete theme")}
               </Button>
             </div>
           </div>
@@ -264,7 +277,7 @@ export function AppearanceControls({
         {draft && (
           <div className="stack">
             <label className="field">
-              Theme name
+              {tr("Theme name")}
               <input
                 maxLength={64}
                 value={draft.name}
@@ -273,15 +286,16 @@ export function AppearanceControls({
                 }
               />
             </label>
-            <h3>Mix and match</h3>
+            <h3>{tr("Mix and match")}</h3>
             <p className="small muted">
-              Take each part from any theme, then fine-tune single colours
-              below.
+              {tr(
+                "Take each part from any theme, then fine-tune single colours below.",
+              )}
             </p>
             <div className="split theme-mixer">
               {slices.map(([slice, label, parts]) => (
                 <label key={slice} className="field">
-                  {label}
+                  {tr(label)}
                   <span className="bar">
                     <span className="theme-samples" aria-hidden>
                       {parts.map((part) => (
@@ -292,7 +306,9 @@ export function AppearanceControls({
                       ))}
                     </span>
                     <select
-                      aria-label={label + " from theme"}
+                      aria-label={tr("{label} from theme", {
+                        label: tr(label),
+                      })}
                       value={sliceSource(draft.colors, slice, themes) ?? ""}
                       onChange={(event) => {
                         const from = themes.find(
@@ -305,7 +321,7 @@ export function AppearanceControls({
                           });
                       }}
                     >
-                      <option value="">Custom colours</option>
+                      <option value="">{tr("Custom colours")}</option>
                       {themes.map((theme) => (
                         <option key={theme.id} value={theme.id}>
                           {theme.name}
@@ -316,11 +332,11 @@ export function AppearanceControls({
                 </label>
               ))}
             </div>
-            <h3>Colours</h3>
+            <h3>{tr("Colours")}</h3>
             <div className="split">
               {channels.map((channel) => (
                 <label key={channel} className="field">
-                  {channel}
+                  {tr(channel)}
                   <input
                     type="color"
                     value={draft.colors[channel]}
@@ -345,28 +361,34 @@ export function AppearanceControls({
                 borderColor: draft.colors.secondary,
               }}
             >
-              Theme preview{" "}
-              <span style={{ color: draft.colors.muted }}>Muted text</span>
+              {tr("Theme preview")}{" "}
+              <span style={{ color: draft.colors.muted }}>
+                {tr("Muted text")}
+              </span>
               <b style={{ background: draft.colors.primary, color: "#fff" }}>
-                Primary
+                {tr("Primary")}
               </b>
             </div>
             <Status error={Boolean(warning.length)}>
               {warning.length
-                ? "WCAG AA contrast warning · " + warning.join(", ")
-                : "Text and muted text meet the 4.5:1 contrast target on the main surfaces."}
+                ? tr("WCAG AA contrast warning · {parts}", {
+                    parts: warning.join(", "),
+                  })
+                : tr(
+                    "Text and muted text meet the 4.5:1 contrast target on the main surfaces.",
+                  )}
             </Status>
             <div className="actions">
               <Button variant="primary" onClick={saveTheme}>
-                Save custom theme
+                {tr("Save custom theme")}
               </Button>
               {admin && (
                 <Button
                   disabled={!editor || !draft.name.trim()}
                   title={
                     editor
-                      ? "Adds this theme for every learner"
-                      : "Turn on edit mode to publish themes"
+                      ? tr("Adds this theme for every learner")
+                      : tr("Turn on edit mode to publish themes")
                   }
                   onClick={() => {
                     if (!editor) return;
@@ -382,61 +404,86 @@ export function AppearanceControls({
                       .then(
                         () =>
                           inform(
-                            "Theme added to the draft. Publish your changes to share it with everyone.",
+                            tr(
+                              "Theme added to the draft. Publish your changes to share it with everyone.",
+                            ),
                           ),
                         (error) => inform(error.message, true),
                       );
                   }}
                 >
-                  Publish for everyone
+                  {tr("Publish for everyone")}
                 </Button>
               )}
-              <Button onClick={() => setDraft(undefined)}>Cancel</Button>
+              <Button onClick={() => setDraft(undefined)}>
+                {tr("Cancel")}
+              </Button>
             </div>
           </div>
         )}
         <div className="split">
           {(
             [
-              ["corner", "Corner roundness", ["sharp", "medium", "round"]],
+              [
+                "corner",
+                msg("Corner roundness"),
+                [msg("sharp"), msg("medium"), msg("round")],
+              ],
               [
                 "font",
-                "Font family",
-                ["Inter", "Poppins", "Segoe UI", "OpenDyslexic", "System"],
+                msg("Font family"),
+                ["Inter", "Poppins", "Segoe UI", "OpenDyslexic", msg("System")],
               ],
               [
                 "density",
-                "Layout density",
-                ["compact", "comfortable", "spacious"],
+                msg("Layout density"),
+                [msg("compact"), msg("comfortable"), msg("spacious")],
               ],
-              ["side", "Sidebar position", ["left", "right"]],
-              ["backgroundMode", "Background", ["solid", "gradient", "image"]],
+              ["side", msg("Sidebar position"), [msg("left"), msg("right")]],
+              [
+                "backgroundMode",
+                msg("Background"),
+                [msg("solid"), msg("gradient"), msg("image")],
+              ],
               [
                 "editorTheme",
-                "Code editor theme",
+                msg("Code editor theme"),
                 ["Dark+", "Monokai", "GitHub Light", "Dracula"],
               ],
-              ["motion", "Animations", ["full", "reduced", "off"]],
+              [
+                "motion",
+                msg("Animations"),
+                [msg("full"), msg("reduced"), msg("off")],
+              ],
             ] as const
           ).map(([field, label, choices]) => (
             <label className="field" key={field}>
-              {label}
+              {tr(label)}
               <select
                 value={appearance[field]}
                 onChange={(event) => update({ [field]: event.target.value })}
               >
                 {choices.map((choice) => (
-                  <option key={choice}>{choice}</option>
+                  <option key={choice} value={choice}>
+                    {tr(
+                      // In Arabic the page is mirrored, so "left" is on the right.
+                      field === "side" && rtl()
+                        ? choice === "left"
+                          ? "right"
+                          : "left"
+                        : choice,
+                    )}
+                  </option>
                 ))}
               </select>
             </label>
           ))}
           {(
             [
-              ["icons", "Sidebar icons only"],
-              ["highContrast", "High contrast"],
-              ["bigTargets", "Bigger click targets"],
-              ["dyslexia", "Dyslexia-friendly type"],
+              ["icons", msg("Sidebar icons only")],
+              ["highContrast", msg("High contrast")],
+              ["bigTargets", msg("Bigger click targets")],
+              ["dyslexia", msg("Dyslexia-friendly type")],
             ] as const
           ).map(([field, label]) => (
             <label className="bar" key={field}>
@@ -445,11 +492,13 @@ export function AppearanceControls({
                 checked={appearance[field]}
                 onChange={(event) => update({ [field]: event.target.checked })}
               />
-              {label}
+              {tr(label)}
             </label>
           ))}
           <label className="field">
-            Code font · {appearance.editorSize}px
+            {tr("Code font · {editorSize}px", {
+              editorSize: appearance.editorSize,
+            })}
             <input
               type="range"
               min={12}
@@ -462,7 +511,7 @@ export function AppearanceControls({
           </label>
           {appearance.backgroundMode === "gradient" && (
             <label className="field">
-              Gradient end color
+              {tr("Gradient end color")}
               <input
                 type="color"
                 value={appearance.gradient}
@@ -473,7 +522,7 @@ export function AppearanceControls({
           {appearance.backgroundMode === "image" && (
             <>
               <label className="field">
-                Background image
+                {tr("Background image")}
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
@@ -488,7 +537,7 @@ export function AppearanceControls({
                 />
               </label>
               <label className="field">
-                Image blur · {appearance.blur}px
+                {tr("Image blur · {blur}px", { blur: appearance.blur })}
                 <input
                   type="range"
                   min={0}
@@ -500,7 +549,7 @@ export function AppearanceControls({
                 />
               </label>
               <label className="field">
-                Image dim · {appearance.dim}%
+                {tr("Image dim · {dim}%", { dim: appearance.dim })}
                 <input
                   type="range"
                   min={0}
@@ -514,7 +563,7 @@ export function AppearanceControls({
             </>
           )}
         </div>
-        <h3>Sidebar items</h3>
+        <h3>{tr("Sidebar items")}</h3>
         {order.map((item, index) => (
           <div key={item} className="row list-item">
             <label>
@@ -529,7 +578,7 @@ export function AppearanceControls({
                   })
                 }
               />{" "}
-              {item}
+              {tr(item)}
             </label>
             <Button
               disabled={!index}
@@ -539,7 +588,7 @@ export function AppearanceControls({
                 update({ order: next });
               }}
             >
-              Move up
+              {tr("Move up")}
             </Button>
           </div>
         ))}
@@ -552,7 +601,7 @@ export function AppearanceControls({
           })
         }
       >
-        Reset to default
+        {tr("Reset to default")}
       </Button>
       {message && <Status error={fault}>{message}</Status>}
     </Card>

@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { Fragment, useState, type ReactNode } from "react";
 import { Button } from "../../components/ui";
 
@@ -20,17 +21,17 @@ export function CodeBlock({ code, label }: { code: string; label?: string }) {
   return (
     <div className="ai-code">
       <div className="row">
-        <small>{label || "code"}</small>
+        <small>{label || tr("code")}</small>
         <Button
           variant="quiet"
           onClick={() =>
             void navigator.clipboard.writeText(code).then(
-              () => setCopied("Copied"),
-              () => setCopied("Select the code to copy it"),
+              () => setCopied(tr("Copied")),
+              () => setCopied(tr("Select the code to copy it")),
             )
           }
         >
-          {copied || "Copy code"}
+          {copied || tr("Copy code")}
         </Button>
       </div>
       <pre tabIndex={0}>

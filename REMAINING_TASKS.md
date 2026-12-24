@@ -1,8 +1,8 @@
 # Remaining tasks
 
-In the suggested order. The first unfinished item is the next task.
+In the suggested order. NEXT_STEPS.md names the exact next task.
 
-1. **Arabic:** move screen text into language files, add Arabic, then right-to-left layout. Have a fluent speaker review it.
+1. **Arabic, second part:** have a fluent speaker review `src/i18n/ar.json`, then translate sign-in, Tutorials, Chapters, Rewards, Create, Code Lab, Glossary, Engine Connect and Help. Lessons come after that. Add Arabic words to the assistant's question filter and lesson search.
 2. **App name:** read it from `src/app.config.ts` in the remaining files.
 3. **Free-resource directory:** open each link, record its licence and the date it was checked.
 4. **Pricing:** Free, Student $1.99, Plus $3.99 and Pro $6.99, editable by admins. Payments stay in demo mode until the owner sets up a provider.

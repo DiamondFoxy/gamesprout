@@ -8,6 +8,15 @@
 - Arabic answers have not been checked.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
+**Arabic**
+
+- A computer wrote the Arabic text. A fluent speaker has not reviewed it.
+- Lessons, sign-in and the pages not listed in COMPLETED_TASKS.md are still in English.
+- The assistant's lessons and question filter are in English. An Arabic question without English game terms often finds nothing or needs the "It's about my game" button.
+- Messages from the account service, the AI engine and the error guide are in English.
+- The "Choose File" button text comes from the web view, so it follows its own language.
+- Course titles, reward names and theme names added online have no Arabic.
+
 **Project fixes**
 
 - The app cannot see unsaved changes in a code editor. Save there first.

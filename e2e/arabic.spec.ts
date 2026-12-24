@@ -1,0 +1,178 @@
+import { expect, test, type Page } from "@playwright/test";
+
+async function open(page: Page, route: string, studio = false) {
+  await page.addInitScript((studio) => {
+    localStorage.setItem("gamedev:first-guide:v1", "done");
+    if (!localStorage.getItem("app-preferences"))
+      localStorage.setItem(
+        "app-preferences",
+        JSON.stringify({
+          state: {
+            preferences: {
+              language: "ar",
+              theme: studio ? "studio" : "dark",
+              scale: 100,
+              density: "comfortable",
+              accent: "#6c5ce7",
+              fontSize: 16,
+              codeTheme: "dark",
+              frame: "none",
+              badge: "",
+              profileIcon: "",
+              banner: "",
+              sidebar: [],
+              widgets: [],
+              surface: "",
+              pinned: [],
+            },
+          },
+          version: 0,
+        }),
+      );
+  }, studio);
+  await page.goto("/#" + route);
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+}
+
+/** Finds text that is cut off, and controls that leave the page sideways. */
+const problems = (page: Page) =>
+  page.evaluate(() => {
+    const found: string[] = [];
+    const width = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth > width + 1)
+      found.push("page scrolls sideways");
+    for (const item of document.querySelectorAll<HTMLElement>(
+      "h1,h2,h3,p,button,a,label,summary,dt,dd,legend,strong,select",
+    )) {
+      if (!item.checkVisibility() || item.closest(".skip")) continue;
+      const box = item.getBoundingClientRect();
+      const name = item.tagName + " " + item.textContent?.trim().slice(0, 40);
+      if (!box.width) continue;
+      if (box.left < -1 || box.right > width + 1)
+        found.push("outside: " + name);
+      const style = getComputedStyle(item);
+      if (item.textContent?.trim() && parseFloat(style.fontSize) < 9)
+        found.push("too small: " + name);
+      if (
+        style.display !== "inline" &&
+        style.overflowX !== "visible" &&
+        item.scrollWidth > item.clientWidth + 1
+      )
+        found.push("cut off: " + name);
+    }
+    return found;
+  });
+
+/** English sentences left in a translated screen, except lesson content. */
+const english = (page: Page) =>
+  page.evaluate(() => {
+    const left: string[] = [];
+    const walker = document.createTreeWalker(document.body, 4);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement!;
+      const text = node.textContent!.trim();
+      if (
+        /[A-Za-z]{3,} [A-Za-z]{2,}/.test(text) &&
+        !/\p{Script=Arabic}/u.test(text) &&
+        parent.checkVisibility() &&
+        !parent.closest('[dir="auto"], [lang="en"], .slot, script, option')
+      )
+        left.push(text.slice(0, 60));
+    }
+    return left;
+  });
+
+const screens = [
+  ["home", "/", "مرحبًا بك في"],
+  ["display settings", "/settings", "الإعدادات"],
+  ["appearance settings", "/settings?tab=Appearance", "الإعدادات"],
+  ["general settings", "/settings?tab=General", "الإعدادات"],
+  ["account settings", "/settings?tab=Account", "الإعدادات"],
+  ["notification settings", "/settings?tab=Notifications", "الإعدادات"],
+  ["about", "/settings?tab=About", "الإعدادات"],
+  ["assistant", "/assistant", "المساعد الذكي"],
+  ["error help", "/assistant?tab=fix", "المساعد الذكي"],
+  ["game ideas", "/assistant?tab=ideas", "المساعد الذكي"],
+  ["more", "/more", "المزيد"],
+] as const;
+for (const [name, route, heading] of screens)
+  test(`Arabic ${name} is translated and fits`, async ({ page }, info) => {
+    await open(page, route);
+    await expect(page.locator("main h1").first()).toContainText(heading);
+    await page.waitForLoadState("networkidle");
+    await page.screenshot({
+      path: info.outputPath(name.replaceAll(" ", "-") + ".png"),
+      fullPage: true,
+    });
+    expect(await problems(page)).toEqual([]);
+    expect(await english(page)).toEqual([]);
+  });
+
+test("Arabic studio home is translated and fits", async ({ page }, info) => {
+  await open(page, "/", true);
+  await expect(page.locator("main h1").first()).toHaveText("الرئيسية");
+  await expect(page.locator(".studio-next h3").first()).toBeVisible();
+  await page.screenshot({
+    path: info.outputPath("studio.png"),
+    fullPage: true,
+  });
+  expect(await problems(page)).toEqual([]);
+  expect(await english(page)).toEqual([]);
+});
+
+test("the language setting changes the page and stays after a reload", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("gamedev:first-guide:v1", "done"),
+  );
+  await page.goto("/#/settings?tab=General");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await page.getByLabel("Language").selectOption("ar");
+  await expect(page.locator("main h1")).toHaveText("الإعدادات");
+  await expect(page.getByText("لم يراجعها متحدث متقن بعد")).toBeVisible();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.getByRole("combobox", { name: /^اللغة/ }).selectOption("en");
+  await expect(page.locator("main h1")).toHaveText("Settings");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test("untranslated pages say so and stay left to right", async ({ page }) => {
+  await open(page, "/glossary");
+  await expect(page.getByText("هذه الصفحة بالإنجليزية")).toBeVisible();
+  await expect(page.locator(".page-language")).toHaveAttribute("dir", "ltr");
+});
+
+test("the menu sits on the right and its panel opens to the left", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name === "phone", "The side menu is for wide screens");
+  await open(page, "/");
+  const menu = page.locator("aside.sidebar");
+  const box = (await menu.boundingBox())!;
+  expect(box.x + box.width).toBeGreaterThan(1400);
+  await menu.getByRole("link", { name: "الإعدادات", exact: true }).focus();
+  await page.keyboard.press("ArrowLeft");
+  const panel = page.locator(".nav-flyout-panel");
+  await expect(panel).toBeVisible();
+  const place = (await panel.boundingBox())!;
+  expect(place.x + place.width).toBeLessThanOrEqual(box.x + 20);
+  await expect(panel.getByRole("link", { name: "العرض" })).toBeFocused();
+});
+
+test("an error log and its place keep their own direction", async ({
+  page,
+}) => {
+  await open(page, "/assistant?tab=fix");
+  await page
+    .getByLabel("الصق رسالة الخطأ")
+    .fill(
+      "NullReferenceException: Object reference not set\nPlayer.Update () (at Assets/Player.cs:8)",
+    );
+  await page.getByRole("button", { name: "اعثر على المشكلة" }).click();
+  const place = page.getByText("Assets/Player.cs:8").last();
+  await expect(place).toHaveCSS("direction", "ltr");
+});

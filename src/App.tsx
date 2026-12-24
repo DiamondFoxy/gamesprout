@@ -1,3 +1,4 @@
+import { applyLanguage, isTranslated, msg, tr, useLanguage } from "./i18n";
 import { InstructionHighlight } from "./features/create/instructions";
 import { useEngineBridge } from "./features/engine/bridge";
 import { hasFeature, planName } from "./features/pro/plans";
@@ -40,7 +41,15 @@ import { Pricing } from "./features/pro/screen";
 import { Rewards } from "./features/rewards/screen";
 import { useRewardWallet } from "./features/rewards/service";
 import { useGrantEarned, useOwnedRewards } from "./features/rewards/earned";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  type ReactNode,
+  useRef,
+  useState,
+} from "react";
 import {
   Link,
   Route,
@@ -145,20 +154,55 @@ function preload(route: string) {
   void preloads[route]?.().catch(console.warn);
 }
 const links = [
-  ["/", "Home", Home, "Your progress and next lesson"],
-  ["/create", "Create", Code, "Build a game with visual scripting"],
-  ["/paths", "Tutorials", Compass, "Browse courses and lessons"],
-  ["/chapters", "Chapters", BookOpen, "Build your first 2D or 3D game"],
-  ["/glossary", "Glossary", BookOpen, "Look up game development terms"],
-  ["/engine", "Engine Connect", Cpu, "Find your installed editors"],
-  ["/rewards", "Rewards", Gift, "Claim rewards and spend gems"],
-  ["/unlocks", "Unlocks", Gem, "See the features earned through learning"],
-  ["/pro", "Creator Tier", Crown, "View plans and Creator Tier features"],
-  ["/settings", "Settings", Settings, "Display, appearance, and account"],
-  ["/code-lab", "Code Lab", Code, "Write and test game scripts"],
-  ["/assistant", "AI Assistant", Bot, "Ask about engines, code and design"],
-  ["/help", "Help & Support", LifeBuoy, "Find advice and report problems"],
-  ["/admin", "Admin", Shield, "Manage content and learners"],
+  ["/", msg("Home"), Home, msg("Your progress and next lesson")],
+  ["/create", msg("Create"), Code, msg("Build a game with visual scripting")],
+  ["/paths", msg("Tutorials"), Compass, msg("Browse courses and lessons")],
+  [
+    "/chapters",
+    msg("Chapters"),
+    BookOpen,
+    msg("Build your first 2D or 3D game"),
+  ],
+  [
+    "/glossary",
+    msg("Glossary"),
+    BookOpen,
+    msg("Look up game development terms"),
+  ],
+  ["/engine", msg("Engine Connect"), Cpu, msg("Find your installed editors")],
+  ["/rewards", msg("Rewards"), Gift, msg("Claim rewards and spend gems")],
+  [
+    "/unlocks",
+    msg("Unlocks"),
+    Gem,
+    msg("See the features earned through learning"),
+  ],
+  [
+    "/pro",
+    msg("Creator Tier"),
+    Crown,
+    msg("View plans and Creator Tier features"),
+  ],
+  [
+    "/settings",
+    msg("Settings"),
+    Settings,
+    msg("Display, appearance, and account"),
+  ],
+  ["/code-lab", msg("Code Lab"), Code, msg("Write and test game scripts")],
+  [
+    "/assistant",
+    msg("AI Assistant"),
+    Bot,
+    msg("Ask about engines, code and design"),
+  ],
+  [
+    "/help",
+    msg("Help & Support"),
+    LifeBuoy,
+    msg("Find advice and report problems"),
+  ],
+  ["/admin", msg("Admin"), Shield, msg("Manage content and learners")],
 ] as const;
 export function App() {
   useSystemUpdateNotice();
@@ -194,6 +238,8 @@ function AppShell({
   toggleEdit: () => void;
 }) {
   const { preferences, set } = usePreferences();
+  const language = useLanguage();
+  useLayoutEffect(() => applyLanguage(language), [language]);
   const user = useSession((state) => state.user);
   const ready = useSession((state) => state.status !== "loading");
   const notice = useSession((state) => state.notice);
@@ -413,7 +459,7 @@ function AppShell({
           document.getElementById("main-content")?.focus();
         }}
       >
-        Skip to content
+        {tr("Skip to content")}
       </a>
       {notice && (
         <div className="auth-notice" role="status">
@@ -442,15 +488,15 @@ function AppShell({
           {name}
         </Link>
         {canPreview && (
-          <div className="view-as bar small" aria-label="Preview role">
-            <span className="muted">View as:</span>
+          <div className="view-as bar small" aria-label={tr("Preview role")}>
+            <span className="muted">{tr("View as:")}</span>
             {(["free", "plus", "pro", "admin"] as const).map((value) => (
               <Button
                 key={value}
                 aria-pressed={visualRole === value}
                 onClick={() => setPreview(value)}
               >
-                {planName(value)}
+                {tr(planName(value))}
               </Button>
             ))}
           </div>
@@ -459,7 +505,7 @@ function AppShell({
           <GlobalSearch />
           {canEdit && (
             <Button variant="quiet" aria-pressed={editing} onClick={toggleEdit}>
-              Edit mode
+              {tr("Edit mode")}
             </Button>
           )}
 
@@ -474,8 +520,8 @@ function AppShell({
               <Link
                 className="button quiet account-avatar"
                 to="/settings?tab=Account"
-                aria-label="Open Settings → Account"
-                title="Settings → Account"
+                aria-label={tr("Open Settings → Account")}
+                title={tr("Settings → Account")}
               >
                 {user.avatar ? (
                   <img className="local-avatar" src={user.avatar} alt="" />
@@ -486,7 +532,7 @@ function AppShell({
               <details className="account-menu">
                 <summary
                   className="button quiet"
-                  aria-label={user.name + " account"}
+                  aria-label={tr("{name} account", { name: user.name })}
                 >
                   <span>{user.name}</span>
                 </summary>
@@ -501,16 +547,16 @@ function AppShell({
                   <span
                     className={role === "free" ? "badge free" : "badge pro"}
                   >
-                    {planName(role)}
+                    {tr(planName(role))}
                   </span>
                   {preferences.badge && owned.pixel > 0 && (
                     <span className="tag">{preferences.badge}</span>
                   )}
                   <Link className="button" to="/settings?tab=Account">
-                    Settings
+                    {tr("Settings")}
                   </Link>
                   <Link className="button" to="/settings?tab=Account">
-                    Profile
+                    {tr("Profile")}
                   </Link>
                   <Link
                     className="button"
@@ -519,7 +565,7 @@ function AppShell({
                       true,
                     )}
                   >
-                    Switch account
+                    {tr("Switch account")}
                   </Link>
                   {user.role === "admin" &&
                     (user.admin_mode ? (
@@ -530,7 +576,7 @@ function AppShell({
                             .catch((error) => authNotice(error.message))
                         }
                       >
-                        Switch to User mode
+                        {tr("Switch to User mode")}
                       </Button>
                     ) : (
                       <Link
@@ -545,7 +591,7 @@ function AppShell({
                           ) + "&adminMode=1"
                         }
                       >
-                        Switch to Admin mode
+                        {tr("Switch to Admin mode")}
                       </Link>
                     ))}
                   <Button
@@ -555,7 +601,7 @@ function AppShell({
                         .catch((error) => authNotice(error.message))
                     }
                   >
-                    Sign out
+                    {tr("Sign out")}
                   </Button>
                 </div>
               </details>
@@ -567,12 +613,12 @@ function AppShell({
                 location.pathname + location.search + location.hash,
               )}
             >
-              Sign in
+              {tr("Sign in")}
             </Link>
           )}
           <Button
             variant="quiet"
-            aria-label="Toggle theme"
+            aria-label={tr("Toggle theme")}
             onClick={() =>
               set({
                 theme: preferences.theme === "light" ? defaults.theme : "light",
@@ -589,21 +635,21 @@ function AppShell({
             <>
               <Button
                 variant="quiet"
-                aria-label="Minimize"
+                aria-label={tr("Minimize")}
                 onClick={() => void getCurrentWindow().minimize()}
               >
                 <Minus size={15} />
               </Button>
               <Button
                 variant="quiet"
-                aria-label="Maximize or restore"
+                aria-label={tr("Maximize or restore")}
                 onClick={() => void getCurrentWindow().toggleMaximize()}
               >
                 <Maximize size={13} />
               </Button>
               <Button
                 variant="quiet"
-                aria-label="Close"
+                aria-label={tr("Close")}
                 onClick={() => void getCurrentWindow().close()}
               >
                 <X size={15} />
@@ -640,20 +686,20 @@ function AppShell({
                   value={settings.branding.name}
                 />
               )}
-              <p className="studio-nav-label">Workspace</p>
+              <p className="studio-nav-label">{tr("Workspace")}</p>
             </>
           )}
-          <nav aria-label="Main navigation">
+          <nav aria-label={tr("Main navigation")}>
             {visibleLinks.map(([path, label, Icon, description]) => (
               <NavFlyout
                 to={path}
-                label={label}
+                label={tr(label)}
                 key={path}
                 onPreview={() => preload(path)}
               >
                 <Icon size={17} />
-                {label}
-                <span className="nav-preview">{description}</span>
+                {tr(label)}
+                <span className="nav-preview">{tr(description)}</span>
               </NavFlyout>
             ))}
           </nav>
@@ -662,10 +708,10 @@ function AppShell({
               <div className="studio-sidebar-spacer" />
               {!paid && (
                 <Card className="studio-sidebar-pro">
-                  <h3>Unlock every learning path</h3>
-                  <p>Advanced projects, videos, and certificates.</p>
+                  <h3>{tr("Unlock every learning path")}</h3>
+                  <p>{tr("Advanced projects, videos, and certificates.")}</p>
                   <Link className="button primary" to="/pro">
-                    Explore Creator Tier
+                    {tr("Explore Creator Tier")}
                   </Link>
                 </Card>
               )}
@@ -673,10 +719,10 @@ function AppShell({
           )}
           <Link className="balance" to="/rewards">
             <span className="bar">
-              <Gem size={15} /> {wallet.gems} Gems
+              <Gem size={15} /> {tr("{gems} Gems", { gems: wallet.gems })}
             </span>
             <span className="bar muted">
-              <Flame size={14} /> {wallet.streak}d
+              <Flame size={14} /> {tr("{streak}d", { streak: wallet.streak })}
             </span>
           </Link>
         </aside>
@@ -693,7 +739,7 @@ function AppShell({
           <div className="study-workspace-content">
             {editing && (
               <div className="bar">
-                <span>App name</span>
+                <span>{tr("App name")}</span>
                 <InlineText
                   target={{
                     scope: "branding",
@@ -714,7 +760,9 @@ function AppShell({
               />
             </div>
             {!online && (
-              <Status>Offline. Progress is saved on this device.</Status>
+              <Status>
+                {tr("Offline. Progress is saved on this device.")}
+              </Status>
             )}
             {settings.app.announcement && (
               <Status>{settings.app.announcement}</Status>
@@ -727,7 +775,7 @@ function AppShell({
               <div
                 className="skeleton"
                 role="status"
-                aria-label="Opening your workspace"
+                aria-label={tr("Opening your workspace")}
               />
             ) : recovery && user ? (
               <div className="form-panel">
@@ -736,7 +784,10 @@ function AppShell({
             ) : settings.app.maintenance &&
               role !== "admin" &&
               location.pathname !== "/signin" ? (
-              <Heading title="Maintenance" subtitle="Check back soon." />
+              <Heading
+                title={tr("Maintenance")}
+                subtitle={tr("Check back soon.")}
+              />
             ) : role !== "admin" &&
               navigation.some(
                 (feature) =>
@@ -744,156 +795,172 @@ function AppShell({
                   (location.pathname === feature.route ||
                     location.pathname.startsWith(feature.route + "/")),
               ) ? (
-              <Heading title="Feature unavailable" />
+              <Heading title={tr("Feature unavailable")} />
             ) : (
               <Suspense
                 fallback={
                   <p role="status" className="muted">
-                    Loading section…
+                    {tr("Loading section…")}
                   </p>
                 }
               >
-                <Routes location={signInOpen ? backgroundRoute : undefined}>
-                  <Route
-                    index
-                    element={
-                      studio ? (
-                        <StudioHome
-                          tagline={settings.branding.tagline}
-                          role={visualRole}
-                          hero={hero}
-                          widgets={paid ? preferences.widgets : []}
+                <Untranslated
+                  path={signInOpen ? backgroundRoute : location.pathname}
+                >
+                  <Routes location={signInOpen ? backgroundRoute : undefined}>
+                    <Route
+                      index
+                      element={
+                        studio ? (
+                          <StudioHome
+                            tagline={tr(settings.branding.tagline)}
+                            role={visualRole}
+                            hero={hero}
+                            widgets={paid ? preferences.widgets : []}
+                          />
+                        ) : (
+                          <HomeScreen
+                            name={name}
+                            tagline={tr(settings.branding.tagline)}
+                            hero={hero}
+                            role={visualRole}
+                            widgets={paid ? preferences.widgets : []}
+                            gems={wallet.gems}
+                            streak={wallet.streak}
+                          />
+                        )
+                      }
+                    />
+                    <Route
+                      path="/create"
+                      element={
+                        <CreateScreen
+                          paid={hasFeature(visualRole, "unlimitedProjects")}
                         />
-                      ) : (
-                        <HomeScreen
-                          name={name}
-                          tagline={settings.branding.tagline}
-                          hero={hero}
-                          role={visualRole}
-                          widgets={paid ? preferences.widgets : []}
-                          gems={wallet.gems}
-                          streak={wallet.streak}
-                        />
-                      )
-                    }
-                  />
-                  <Route
-                    path="/create"
-                    element={
-                      <CreateScreen
-                        paid={hasFeature(visualRole, "unlimitedProjects")}
-                      />
-                    }
-                  />
-                  <Route path="/create/store" element={<CommunityStore />} />
-                  <Route
-                    path="/create/tutorials"
-                    element={<VisualTutorials />}
-                  />
-                  <Route
-                    path="/admin/user-testing"
-                    element={<StudyResults />}
-                  />
-                  <Route
-                    path="/paths"
-                    element={<Paths key={location.search} role={visualRole} />}
-                  />
-                  <Route
-                    path="/paths/:id"
-                    element={<PathDetail role={visualRole} />}
-                  />
-                  <Route
-                    path="/lesson/:id"
-                    element={<LessonPage role={visualRole} />}
-                  />
-                  <Route path="/glossary/:id?" element={<Glossary />} />
-                  <Route
-                    path="/chapters/:course?/:chapter?"
-                    element={<Chapters />}
-                  />
-                  <Route path="/help/*" element={<HelpScreen />} />
-                  <Route
-                    path="/code-lab"
-                    element={<CodeLab role={visualRole} />}
-                  />
-                  <Route path="/assistant" element={<Assistant />} />
-                  <Route path="/my-code" element={<MyCode />} />
-                  <Route path="/review" element={<Mistakes />} />
-                  <Route path="/profile" element={<Profile />} />
-                  <Route
-                    path="/more"
-                    element={
-                      <>
-                        <Heading title="More" />
-                        <Card className="stack">
-                          {visibleLinks
-                            .filter(
-                              ([path]) => path !== "/" && path !== "/paths",
-                            )
-                            .map(([path, label, Icon]) => (
-                              <Link key={path} to={path} className="button">
-                                <Icon size={16} />
-                                {label}
-                              </Link>
-                            ))}
-                          <Link
-                            className="button"
-                            to={
-                              user
-                                ? "/settings?tab=Account"
-                                : signInPath(
-                                    location.pathname +
-                                      location.search +
-                                      location.hash,
-                                  )
-                            }
-                          >
-                            {user ? "Account" : "Sign in"}
-                          </Link>
-                        </Card>
-                      </>
-                    }
-                  />
-                  <Route path="/rewards" element={<Rewards />} />
-                  <Route path="/unlocks" element={<Unlocks />} />
-                  <Route path="/pro" element={<Pricing role={visualRole} />} />
-                  <Route
-                    path="/engine"
-                    element={<EngineConnect role={visualRole} />}
-                  />
-                  <Route
-                    path="/settings"
-                    element={<SettingsScreen role={visualRole} />}
-                  />
-                  <Route
-                    path="/admin"
-                    element={
-                      <>
-                        <LocalAdmin
-                          role={role}
-                          configured={settings.app.navigation}
-                        />
-                      </>
-                    }
-                  />
-                  <Route
-                    path="*"
-                    element={<Heading title="Page not found" />}
-                  />
-                </Routes>
-                {signInOpen && <SignIn />}
+                      }
+                    />
+                    <Route path="/create/store" element={<CommunityStore />} />
+                    <Route
+                      path="/create/tutorials"
+                      element={<VisualTutorials />}
+                    />
+                    <Route
+                      path="/admin/user-testing"
+                      element={<StudyResults />}
+                    />
+                    <Route
+                      path="/paths"
+                      element={
+                        <Paths key={location.search} role={visualRole} />
+                      }
+                    />
+                    <Route
+                      path="/paths/:id"
+                      element={<PathDetail role={visualRole} />}
+                    />
+                    <Route
+                      path="/lesson/:id"
+                      element={<LessonPage role={visualRole} />}
+                    />
+                    <Route path="/glossary/:id?" element={<Glossary />} />
+                    <Route
+                      path="/chapters/:course?/:chapter?"
+                      element={<Chapters />}
+                    />
+                    <Route path="/help/*" element={<HelpScreen />} />
+                    <Route
+                      path="/code-lab"
+                      element={<CodeLab role={visualRole} />}
+                    />
+                    <Route path="/assistant" element={<Assistant />} />
+                    <Route path="/my-code" element={<MyCode />} />
+                    <Route path="/review" element={<Mistakes />} />
+                    <Route path="/profile" element={<Profile />} />
+                    <Route
+                      path="/more"
+                      element={
+                        <>
+                          <Heading title={tr("More")} />
+                          <Card className="stack">
+                            {visibleLinks
+                              .filter(
+                                ([path]) => path !== "/" && path !== "/paths",
+                              )
+                              .map(([path, label, Icon]) => (
+                                <Link key={path} to={path} className="button">
+                                  <Icon size={16} />
+                                  {tr(label)}
+                                </Link>
+                              ))}
+                            <Link
+                              className="button"
+                              to={
+                                user
+                                  ? "/settings?tab=Account"
+                                  : signInPath(
+                                      location.pathname +
+                                        location.search +
+                                        location.hash,
+                                    )
+                              }
+                            >
+                              {user ? tr("Account") : tr("Sign in")}
+                            </Link>
+                          </Card>
+                        </>
+                      }
+                    />
+                    <Route path="/rewards" element={<Rewards />} />
+                    <Route path="/unlocks" element={<Unlocks />} />
+                    <Route
+                      path="/pro"
+                      element={<Pricing role={visualRole} />}
+                    />
+                    <Route
+                      path="/engine"
+                      element={<EngineConnect role={visualRole} />}
+                    />
+                    <Route
+                      path="/settings"
+                      element={<SettingsScreen role={visualRole} />}
+                    />
+                    <Route
+                      path="/admin"
+                      element={
+                        <>
+                          <LocalAdmin
+                            role={role}
+                            configured={settings.app.navigation}
+                          />
+                        </>
+                      }
+                    />
+                    <Route
+                      path="*"
+                      element={<Heading title={tr("Page not found")} />}
+                    />
+                  </Routes>
+                </Untranslated>
+                {signInOpen &&
+                  (language === "en" ? (
+                    <SignIn />
+                  ) : (
+                    <div lang="en" dir="ltr">
+                      <SignIn />
+                    </div>
+                  ))}
               </Suspense>
             )}
           </div>
         </main>
       </div>
-      <nav className="mobile-nav" aria-label="Mobile navigation">
+      <nav className="mobile-nav" aria-label={tr("Mobile navigation")}>
         {[
           links[0],
           links[2],
           links[5],
           links[6],
-          ["/more", "More", Menu] as const,
+          ["/more", msg("More"), Menu] as const,
         ]
           .filter(
             ([path]) =>
@@ -902,17 +969,45 @@ function AppShell({
           .map(([path, label, Icon]) => (
             <NavFlyout
               mobile
-              label={label}
+              label={tr(label)}
               key={path}
               to={path}
               className={path === "/more" && more ? "active" : undefined}
             >
               <Icon size={20} />
-              {label === "Tutorials" ? "Paths" : label}
+              {label === "Tutorials" ? tr("Paths") : tr(label)}
             </NavFlyout>
           ))}
       </nav>
     </MotionConfig>
+  );
+}
+
+/** Screens without a translation keep English text and its direction. */
+function Untranslated({
+  path,
+  children,
+}: {
+  path: string;
+  children: ReactNode;
+}) {
+  const translated =
+    useLanguage() === "en" || isTranslated(path.replace(/[?#].*/, ""));
+  return (
+    <>
+      {!translated && (
+        <p className="small muted">
+          {tr("This page is in English. Only the main screens are translated.")}
+        </p>
+      )}
+      <div
+        className="page-language"
+        lang={translated ? undefined : "en"}
+        dir={translated ? undefined : "ltr"}
+      >
+        {children}
+      </div>
+    </>
   );
 }
 

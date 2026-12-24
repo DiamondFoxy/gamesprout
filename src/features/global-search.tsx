@@ -1,3 +1,4 @@
+import { msg, tr } from "../i18n";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
@@ -34,6 +35,13 @@ const icons = {
   Admin: Settings,
 };
 type Kind = keyof typeof icons;
+void [
+  msg("Paths"),
+  msg("Chapters"),
+  msg("Questions"),
+  msg("Settings"),
+  msg("Admin"),
+];
 type Entry = {
   kind: Kind;
   title: string;
@@ -42,12 +50,12 @@ type Entry = {
   pro?: boolean;
 };
 const filters = [
-  "All",
-  "Lessons",
-  "Steps",
-  "Glossary",
-  "Code Lab",
-  "Help",
+  msg("All"),
+  msg("Lessons"),
+  msg("Steps"),
+  msg("Glossary"),
+  msg("Code Lab"),
+  msg("Help"),
 ] as const;
 const normalize = (s: string) =>
   s
@@ -119,18 +127,19 @@ export function GlobalSearch({ mobile = false }: { mobile?: boolean }) {
       <button
         className="button global-search-trigger"
         type="button"
-        aria-label="Search the app"
+        aria-label={tr("Search the app")}
         onClick={() => {
           dialog.current?.showModal();
           setOpen(true);
         }}
       >
-        <Search size={16} /> <span>Search</span> <kbd>Ctrl / ⌘ K</kbd>
+        <Search size={16} /> <span>{tr("Search")}</span>{" "}
+        <kbd>{"Ctrl / ⌘ K"}</kbd>
       </button>
       <dialog
         ref={dialog}
         className="global-search"
-        aria-label="Search the app"
+        aria-label={tr("Search the app")}
         onClose={() => setOpen(false)}
       >
         {open && <SearchResults close={() => dialog.current?.close()} />}
@@ -215,7 +224,7 @@ function SearchResults({ close }: { close: () => void }) {
       ...["Display", "Appearance", "General", "Account", "About"].map(
         (title): Entry => ({
           kind: "Settings",
-          title,
+          title: tr(title),
           to: "/settings?tab=" + title,
         }),
       ),
@@ -229,9 +238,9 @@ function SearchResults({ close }: { close: () => void }) {
       ),
       {
         kind: "Settings",
-        title: "Update",
+        title: tr("Update"),
         to: "/settings?tab=About&updates=1",
-        detail: "Check for app and content updates",
+        detail: tr("Check for app and content updates"),
       } satisfies Entry,
       ...(role === "admin"
         ? [
@@ -346,13 +355,13 @@ function SearchResults({ close }: { close: () => void }) {
     >
       <input
         autoFocus
-        aria-label="Search lessons, steps and more"
+        aria-label={tr("Search lessons, steps and more")}
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={grouped.length > 0}
         aria-controls={id}
         aria-activedescendant={grouped[active] ? id + "-" + active : undefined}
-        placeholder="Search lessons, steps and more"
+        placeholder={tr("Search lessons, steps and more")}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value.slice(0, 160));
@@ -371,13 +380,13 @@ function SearchResults({ close }: { close: () => void }) {
               setActive(0);
             }}
           >
-            {item}
+            {tr(item)}
           </button>
         ))}
       </div>
       {!trimmed && recent.length > 0 && (
         <div>
-          Recent searches{" "}
+          {tr("Recent searches")}{" "}
           {recent.map((value) => (
             <button
               type="button"
@@ -393,13 +402,13 @@ function SearchResults({ close }: { close: () => void }) {
           ))}
         </div>
       )}
-      {trimmed && !grouped.length && <p role="status">No matches.</p>}
-      <div role="listbox" aria-label="Search results" id={id}>
+      {trimmed && !grouped.length && <p role="status">{tr("No matches.")}</p>}
+      <div role="listbox" aria-label={tr("Search results")} id={id}>
         {grouped.map((entry, i) => {
           const Icon = icons[entry.kind];
           return (
             <div key={entry.to + ":" + i}>
-              {grouped[i - 1]?.kind !== entry.kind && <h3>{entry.kind}</h3>}
+              {grouped[i - 1]?.kind !== entry.kind && <h3>{tr(entry.kind)}</h3>}
               <button
                 type="button"
                 role="option"
@@ -409,15 +418,15 @@ function SearchResults({ close }: { close: () => void }) {
                 onClick={() => select(entry)}
               >
                 <Icon size={16} />{" "}
-                <span>
+                <span dir="auto">
                   <Highlight value={entry.title} query={trimmed} />
                 </span>
                 {entry.pro && !canRead(role, true) && (
-                  <Lock size={14} aria-label="Locked" />
+                  <Lock size={14} aria-label={tr("Locked")} />
                 )}
                 {entry.pro !== undefined && (
                   <small className={entry.pro ? "badge pro" : "badge free"}>
-                    {entry.pro ? "Creator Tier" : "FREE"}
+                    {entry.pro ? tr("Creator Tier") : tr("FREE")}
                   </small>
                 )}
               </button>

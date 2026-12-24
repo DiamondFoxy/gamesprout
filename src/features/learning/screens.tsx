@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { memo } from "react";
 import { useCourseLock } from "../rewards/earned";
 import { CourseUnlock } from "../rewards/course-unlock";
@@ -86,23 +87,23 @@ export const PathCard = memo(function PathCard({
         src={path.cover}
       />
       <div className="row path-meta">
-        <span className="tag">{path.difficulty}</span>
+        <span className="tag">{tr(path.difficulty)}</span>
         <span className="bar">
           <PathBadge path={path} />
           {path.reward ? (
-            <span className="badge pro">Gems</span>
+            <span className="badge pro">{tr("Gems")}</span>
           ) : (
             <Badge pro={path.pro} />
           )}
         </span>
       </div>
-      <h3>
+      <h3 dir="auto">
         <InlineText
           target={{ scope: "paths", item: path.id, field: "title" }}
           value={path.title}
         />
       </h3>
-      <p className="small">
+      <p className="small" dir="auto">
         <InlineText
           target={{ scope: "paths", item: path.id, field: "description" }}
           value={path.description}
@@ -110,19 +111,21 @@ export const PathCard = memo(function PathCard({
       </p>
       {!featured && (
         <div className="row path-footer">
-          <span className="muted small">{path.lessons.length} lessons</span>
+          <span className="muted small">
+            {tr("{count} lessons", { count: path.lessons.length })}
+          </span>
           <Link
             className={allowed && !gemLocked ? "path-open" : "path-lock"}
             to={allowed || gemLocked ? "/paths/" + path.id : "/pro"}
           >
             {gemLocked ? (
-              <Locked>Unlock with gems</Locked>
+              <Locked>{tr("Unlock with gems")}</Locked>
             ) : allowed ? (
               <>
-                Open Path <ChevronRight size={14} />
+                {tr("Open Path")} <ChevronRight size={14} />
               </>
             ) : (
-              <Locked>Learner Plus or Creator Tier</Locked>
+              <Locked>{tr("Learner Plus or Creator Tier")}</Locked>
             )}
           </Link>
         </div>
@@ -130,9 +133,9 @@ export const PathCard = memo(function PathCard({
       {!featured && allowed && !gemLocked && (
         <div className="quick-path-actions">
           {path.lessons[0] && (
-            <Link to={"/lesson/" + path.lessons[0].id}>Continue</Link>
+            <Link to={"/lesson/" + path.lessons[0].id}>{tr("Continue")}</Link>
           )}
-          <Link to={"/paths/" + path.id}>View lessons</Link>
+          <Link to={"/paths/" + path.id}>{tr("View lessons")}</Link>
           <Link
             to={
               "/code-lab?track=" +
@@ -145,7 +148,7 @@ export const PathCard = memo(function PathCard({
                     : "web")
             }
           >
-            Code exercises
+            {tr("Code exercises")}
           </Link>
         </div>
       )}

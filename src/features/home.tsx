@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { useRewards } from "./rewards/service";
 import { useCourseLock } from "./rewards/earned";
 import { SignInLink } from "./account/signin";
@@ -64,23 +65,26 @@ export function HomeScreen({
             />
           </div>
           <div>
-            <h1>Welcome to {name}</h1>
-            <p>Build your first game without writing code.</p>
+            <h1>{tr("Welcome to {name}", { name })}</h1>
+            <p>{tr("Build your first game without writing code.")}</p>
             <p>{tagline}</p>
           </div>
         </div>
         <Link className="button primary" to="/paths">
-          Browse Tutorials
+          {tr("Browse Tutorials")}
         </Link>
       </header>
 
       <Card className="stack mvp-home-demo">
-        <h2>Try it now</h2>
+        <h2>{tr("Try it now")}</h2>
         <InstructionLines
           instruction={{
-            what: "Change the jump height, then make the character jump to see the difference.",
-            where:
+            what: tr(
+              "Change the jump height, then make the character jump to see the difference.",
+            ),
+            where: tr(
               "Home → Try it now. Adjust Try it: change the jump height and press Test jump.",
+            ),
             target: "home-demo",
           }}
         />
@@ -90,18 +94,21 @@ export function HomeScreen({
           </Suspense>
         </div>
         <Link className="button primary" to="/create">
-          Create a game
+          {tr("Create a game")}
         </Link>
         <p>
           <GlossaryText
-            text="Connect a Node in the visual editor. Give your Sprite a Collider so the game detects when it touches the ground."
+            text={tr(
+              "Connect a Node in the visual editor. Give your Sprite a Collider so the game detects when it touches the ground.",
+            )}
             terms={[
               {
                 id: "visual-node",
                 term: "Node",
-                category: "Visual scripting",
-                definition:
+                category: tr("Visual scripting"),
+                definition: tr(
                   "A block that starts an event, checks a condition, or changes the game. Wires connect nodes in the order they run.",
+                ),
                 image: "",
               },
               ...data.glossary.map((term) => {
@@ -120,7 +127,7 @@ export function HomeScreen({
         </p>
         <div>
           <Link className="button primary" to="/lesson/unity-2d-starter-path-1">
-            Start this lesson free →
+            {tr("Start this lesson free →")}
           </Link>
         </div>
       </Card>
@@ -136,29 +143,31 @@ export function HomeScreen({
         <div className="dashboard-stats home-stats">
           <Card className="stat">
             <div className="row">
-              <h3>Overall Learning Progress</h3>
+              <h3>{tr("Overall Learning Progress")}</h3>
               <span className="teal">{percent}%</span>
             </div>
-            <Progress value={percent} label="Overall learning progress" />
+            <Progress value={percent} label={tr("Overall learning progress")} />
             <p className="small">
-              Complete lesson steps to earn gems and unlock certificates.
+              {tr(
+                "Complete lesson steps to earn gems and unlock certificates.",
+              )}
             </p>
           </Card>
           <Card className="stat">
             <h2 className="bar">
               <Flame className="red" size={20} />
-              {streak} Day Streak
+              {tr("{streak} Day Streak", { streak })}
             </h2>
             <p className="small">
-              Claim daily rewards to keep your streak alive.
+              {tr("Claim daily rewards to keep your streak alive.")}
             </p>
           </Card>
           <Card className="stat">
             <h2 className="bar">
               <Gem className="gold" size={20} />
-              {gems} Gems
+              {tr("{gems} Gems", { gems })}
             </h2>
-            <p className="small">Spend gems in the Rewards Shop.</p>
+            <p className="small">{tr("Spend gems in the Rewards Shop.")}</p>
           </Card>
         </div>
       )}
@@ -166,15 +175,15 @@ export function HomeScreen({
         <Card className="resume row">
           <div>
             <div className="bar">
-              <span className="tag">CONTINUE LEARNING</span>
+              <span className="tag">{tr("CONTINUE LEARNING")}</span>
               {resume && <Badge pro={resume.pro} />}
             </div>
-            <h2>
+            <h2 dir="auto">
               {resume
                 ? resume.position + ". " + resume.title
-                : "Choose a learning path"}
+                : tr("Choose a learning path")}
             </h2>
-            <p>
+            <p dir="auto">
               {data?.paths.find((p) => p.id === resume?.path_id)?.description}
             </p>
           </div>
@@ -182,16 +191,16 @@ export function HomeScreen({
             className="button primary"
             to={resume ? "/lesson/" + resume.id : "/paths"}
           >
-            Resume Lesson
+            {tr("Resume Lesson")}
           </Link>
         </Card>
       )}
       {!widgets.includes("featured") && (
         <>
           <div className="section-title">
-            <h2>Featured Tutorials</h2>
+            <h2>{tr("Featured Tutorials")}</h2>
             <Link className="text-link" to="/paths">
-              View all paths
+              {tr("View all paths")}
             </Link>
           </div>
           <div className="grid">
@@ -204,12 +213,14 @@ export function HomeScreen({
       {role === "guest" && !dismissed && (
         <section className="notice card row">
           <div>
-            Create a free account to save progress on this device.{" "}
-            <SignInLink className="text-link">Create account</SignInLink>
+            {tr("Create a free account to save progress on this device.")}{" "}
+            <SignInLink className="text-link">
+              {tr("Create account")}
+            </SignInLink>
           </div>
           <Button
             variant="quiet"
-            aria-label="Dismiss account banner"
+            aria-label={tr("Dismiss account banner")}
             onClick={dismiss}
           >
             <X size={17} />
@@ -219,25 +230,27 @@ export function HomeScreen({
       {!widgets.includes("quests") && (
         <Card className="dashboard-stats">
           <div className="row">
-            <h2>Today's quests</h2>
+            <h2>{tr("Today's quests")}</h2>
             <Link className="text-link" to="/rewards">
-              View rewards
+              {tr("View rewards")}
             </Link>
           </div>
           {quests.length ? (
             quests.map((q) => (
               <div key={q.title}>
                 <p>
-                  {q.title} ({q.progress}/{q.target})
+                  {tr(q.title)} ({q.progress}/{q.target})
                 </p>
                 <Progress
                   value={(100 * q.progress) / q.target}
-                  label={q.title}
+                  label={tr(q.title)}
                 />
               </div>
             ))
           ) : (
-            <p>Complete lessons and knowledge checks to make progress.</p>
+            <p>
+              {tr("Complete lessons and knowledge checks to make progress.")}
+            </p>
           )}
         </Card>
       )}

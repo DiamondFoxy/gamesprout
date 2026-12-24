@@ -1,3 +1,4 @@
+import { language, msg, tr } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -51,9 +52,9 @@ type Entry = {
   ai: boolean;
 };
 const tabs = [
-  ["ask", "Ask a question"],
-  ["fix", "Fix an error"],
-  ["ideas", "Game ideas"],
+  ["ask", msg("Ask a question")],
+  ["fix", msg("Fix an error")],
+  ["ideas", msg("Game ideas")],
 ] as const;
 const maxFile = 200 * 1024;
 
@@ -137,7 +138,7 @@ export default function Assistant() {
       }
       if (scope !== "in")
         return change({
-          text: refusal,
+          text: tr(refusal),
           state: scope === "out" ? "refused" : "unclear",
         });
       if (stopped.current) return change({ state: "stopped" });
@@ -147,15 +148,22 @@ export default function Assistant() {
           state: "done",
           text: hits.length
             ? ""
-            : "The built-in lessons don't cover this. " +
+            : tr("The built-in lessons don't cover this.") +
+              " " +
               (localAi
-                ? "Turn on the local AI for a wider answer, or try different words."
-                : "Try different words, or name the engine part you are using."),
+                ? tr(
+                    "Turn on the local AI for a wider answer, or try different words.",
+                  )
+                : tr(
+                    "Try different words, or name the engine part you are using.",
+                  )),
         });
       if (!hits.length && !options.file && needsSource(running))
         return change({
           state: "done",
-          text: "The built-in lessons and guides don't cover this, and the Ultra Lite model is too small to answer it safely alone. Try different words or a larger model.",
+          text: tr(
+            "The built-in lessons and guides don't cover this, and the Ultra Lite model is too small to answer it safely alone. Try different words or a larger model.",
+          ),
         });
       // Small models add menus and code that do not exist. When a checked guide
       // answers the question, show it as written and offer the model after it.
@@ -222,10 +230,12 @@ export default function Assistant() {
   return (
     <>
       <Heading
-        title="AI Assistant"
-        subtitle="Help with game engines, code, design, art and publishing."
+        title={tr("AI Assistant")}
+        subtitle={tr(
+          "Help with game engines, code, design, art and publishing.",
+        )}
       />
-      <div className="filters" role="group" aria-label="Assistant tools">
+      <div className="filters" role="group" aria-label={tr("Assistant tools")}>
         {tabs.map(([id, label]) => (
           <Button
             type="button"
@@ -234,7 +244,7 @@ export default function Assistant() {
             aria-pressed={tab === id}
             onClick={() => setParams(id === "ask" ? {} : { tab: id })}
           >
-            {label}
+            {tr(label)}
           </Button>
         ))}
       </div>
@@ -276,19 +286,21 @@ export default function Assistant() {
                 lesson={lesson?.title}
               />
             )}
-            {tab === "fix" && busy && <Button onClick={stop}>Stop</Button>}
+            {tab === "fix" && busy && (
+              <Button onClick={stop}>{tr("Stop")}</Button>
+            )}
             {entries.length > 0 && !busy && (
               <div className="actions">
                 <Button variant="quiet" onClick={() => setEntries([])}>
-                  Start a new chat
+                  {tr("Start a new chat")}
                 </Button>
                 <span className="small muted">
-                  Chats are cleared when you leave this page.
+                  {tr("Chats are cleared when you leave this page.")}
                 </span>
               </div>
             )}
           </div>
-          <aside className="stack" aria-label="Assistant settings">
+          <aside className="stack" aria-label={tr("Assistant settings")}>
             <Choices />
             <ModelPanel status={status} />
           </aside>
@@ -302,41 +314,42 @@ function Choices() {
   const settings = useAssistantSettings();
   return (
     <Card className="stack">
-      <h2>Your setup</h2>
+      <h2>{tr("Your setup")}</h2>
       <label>
-        Specialist
+        {tr("Specialist")}
         <select
           value={settings.agent}
           onChange={(event) => settings.set({ agent: event.target.value })}
         >
           {agents.map((agent) => (
             <option key={agent.id} value={agent.id}>
-              {agent.name}
+              {tr(agent.name)}
             </option>
           ))}
         </select>
       </label>
       <label>
-        Engine
+        {tr("Engine")}
         <select
           value={settings.engine}
           onChange={(event) => settings.set({ engine: event.target.value })}
         >
           {assistantEngines.map(([id, name]) => (
             <option key={id} value={id}>
-              {name}
+              {tr(name)}
             </option>
           ))}
         </select>
       </label>
       {settings.engine && !documentedEngines.includes(settings.engine) && (
         <p className="small">
-          The app has no lessons for this engine yet, so check answers against
-          its official manual.
+          {tr(
+            "The app has no lessons for this engine yet, so check answers against its official manual.",
+          )}
         </p>
       )}
       <label>
-        Your level
+        {tr("Your level")}
         <select
           value={settings.level}
           onChange={(event) =>
@@ -344,26 +357,30 @@ function Choices() {
           }
         >
           {levels.map((level) => (
-            <option key={level}>{level}</option>
+            <option key={level} value={level}>
+              {tr(level)}
+            </option>
           ))}
         </select>
       </label>
       {localAi && (
         <label>
-          Answer language
+          {tr("Answer language")}
           <select
             value={settings.language}
             onChange={(event) => settings.set({ language: event.target.value })}
           >
             {[
-              "English",
-              "Arabic",
-              "Spanish",
-              "French",
-              "German",
-              "Turkish",
-            ].map((language) => (
-              <option key={language}>{language}</option>
+              msg("English"),
+              msg("Arabic"),
+              msg("Spanish"),
+              msg("French"),
+              msg("German"),
+              msg("Turkish"),
+            ].map((name) => (
+              <option key={name} value={name}>
+                {tr(name)}
+              </option>
             ))}
           </select>
         </label>
@@ -374,7 +391,7 @@ function Choices() {
 
 const engineName = (id: string) =>
   assistantEngines.find(([key]) => key && key === id)?.[1] ??
-  { visual: "Our Visual Editor", python: "Python" }[id] ??
+  { visual: tr("Our Visual Editor"), python: "Python" }[id] ??
   id;
 const sourceName = ({ title, engine, version }: Hit["chunk"]) =>
   title +
@@ -395,20 +412,24 @@ function Conversation({
 }) {
   if (!entries.length) return null;
   return (
-    <div className="stack" role="log" aria-label="Conversation">
+    <div className="stack" role="log" aria-label={tr("Conversation")}>
       {entries.map((entry) => (
         <article key={entry.id} className="card ai-entry">
           <h3 dir="auto">{entry.question}</h3>
           {entry.guide && (
             <div className="ai-guide">
-              <strong>Guide: {sourceName(entry.guide)}</strong>
+              <strong dir="auto">
+                {tr("Guide: {guide}", { guide: sourceName(entry.guide) })}
+              </strong>
               <AnswerText text={entry.guide.text} />
             </div>
           )}
-          {entry.guide && entry.text && <h4>More from the AI</h4>}
-          {entry.state === "thinking" && <p role="status">Looking it up…</p>}
+          {entry.guide && entry.text && <h4>{tr("More from the AI")}</h4>}
+          {entry.state === "thinking" && (
+            <p role="status">{tr("Looking it up…")}</p>
+          )}
           {entry.state === "writing" && !entry.text && (
-            <p role="status">Thinking…</p>
+            <p role="status">{tr("Thinking…")}</p>
           )}
           {entry.state === "error" ? (
             <Status error>{entry.text}</Status>
@@ -420,15 +441,17 @@ function Conversation({
           {entry.state === "unclear" && again && (
             <div className="actions">
               <Button onClick={() => again(entry, { confirmed: true })}>
-                It&apos;s about my game
+                {tr("It's about my game")}
               </Button>
             </div>
           )}
-          {entry.state === "stopped" && <p className="small">Stopped.</p>}
+          {entry.state === "stopped" && (
+            <p className="small">{tr("Stopped.")}</p>
+          )}
           {entry.guide && !entry.ai && again && (
             <div className="actions">
               <Button onClick={() => again(entry, { explain: true })}>
-                Ask the AI too
+                {tr("Ask the AI too")}
               </Button>
             </div>
           )}
@@ -437,10 +460,10 @@ function Conversation({
             entry.state === "done" &&
             entry.hits.length > 0 && (
               <div className="stack">
-                <p>The closest matches in the lessons and guides:</p>
+                <p>{tr("The closest matches in the lessons and guides:")}</p>
                 {entry.hits.map(({ chunk }) => (
                   <details key={chunk.id} open={chunk === entry.hits[0].chunk}>
-                    <summary>
+                    <summary dir="auto">
                       {chunk.title}
                       {chunk.engine ? " · " + engineName(chunk.engine) : ""}
                     </summary>
@@ -451,7 +474,7 @@ function Conversation({
             )}
           {entry.hits.length > 0 && entry.state !== "error" && (
             <div className="ai-sources">
-              <strong>Lessons and guides used</strong>
+              <strong>{tr("Lessons and guides used")}</strong>
               {entry.hits.map(({ chunk }, index) => (
                 <span key={chunk.id}>
                   [{index + 1}]{" "}
@@ -470,7 +493,7 @@ function Conversation({
                         className="text-link ai-link"
                         onClick={() => void openExternal(chunk.docs!)}
                       >
-                        official manual
+                        {tr("official manual")}
                       </button>
                     </>
                   )}
@@ -481,8 +504,12 @@ function Conversation({
           {entry.ai && entry.state === "done" && (
             <p className="small">
               {entry.hits.length
-                ? "Written by a small AI model. Test code in a copy of your project first."
-                : "No lesson covers this, so this answer comes from the AI model alone. Check it in the official manual."}
+                ? tr(
+                    "Written by a small AI model. Test code in a copy of your project first.",
+                  )
+                : tr(
+                    "No lesson covers this, so this answer comes from the AI model alone. Check it in the official manual.",
+                  )}
             </p>
           )}
         </article>
@@ -525,15 +552,24 @@ function Ask({
         send();
       }}
     >
-      {lesson && <p className="small">About this lesson: {lesson}</p>}
+      {language() === "ar" && (
+        <p className="small">
+          {tr(
+            "The lessons are in English. Use English game terms in your question to find more.",
+          )}
+        </p>
+      )}
+      {lesson && (
+        <p className="small">{tr("About this lesson: {lesson}", { lesson })}</p>
+      )}
       <label>
-        Your question
+        {tr("Your question")}
         <textarea
           rows={3}
-          dir="auto"
+          dir={question ? "auto" : undefined}
           maxLength={4000}
           value={question}
-          placeholder={"For example: " + agent.example}
+          placeholder={tr("For example: {example}", { example: agent.example })}
           onChange={(event) => setQuestion(event.target.value)}
           onKeyDown={(event) => {
             if (
@@ -549,7 +585,7 @@ function Ask({
       </label>
       {localAi && (
         <label className="small">
-          Attach a script (the assistant only reads it)
+          {tr("Attach a script (the assistant only reads it)")}
           <input
             type="file"
             accept=".cs,.cpp,.h,.gd,.lua,.luau,.js,.ts,.py,.gml,.rs,.java,.kt,.swift,.glsl,.hlsl,.shader,.txt,.log,.json"
@@ -559,7 +595,7 @@ function Ask({
               setFile(undefined);
               if (!picked) return;
               if (picked.size > maxFile)
-                return setProblem("Choose a file smaller than 200 KB.");
+                return setProblem(tr("Choose a file smaller than 200 KB."));
               void picked
                 .text()
                 .then((text) => setFile({ name: picked.name, text }));
@@ -570,10 +606,10 @@ function Ask({
       {problem && <Status error>{problem}</Status>}
       <div className="actions">
         {busy ? (
-          <Button onClick={stop}>Stop</Button>
+          <Button onClick={stop}>{tr("Stop")}</Button>
         ) : (
           <Button variant="primary" type="submit" disabled={!question.trim()}>
-            Ask
+            {tr("Ask")}
           </Button>
         )}
         {empty && (
@@ -582,7 +618,7 @@ function Ask({
             disabled={busy}
             onClick={() => void ask(agent.example)}
           >
-            Try: {agent.example}
+            {tr("Try: {example}", { example: agent.example })}
           </Button>
         )}
       </div>
@@ -621,7 +657,7 @@ function FixError({
     <>
       <Card className="stack ai-ask">
         <label>
-          Paste the error message
+          {tr("Paste the error message")}
           <textarea
             rows={5}
             className="ai-mono"
@@ -632,7 +668,7 @@ function FixError({
           />
         </label>
         <label>
-          Paste the script it names (optional)
+          {tr("Paste the script it names (optional)")}
           <textarea
             rows={5}
             className="ai-mono"
@@ -648,32 +684,39 @@ function FixError({
             disabled={!log.trim()}
             onClick={() => setChecked({ log, code })}
           >
-            Find the problem
+            {tr("Find the problem")}
           </Button>
         </div>
       </Card>
       {checked && (
         <Card className="stack">
-          <h2>What we found</h2>
+          <h2>{tr("What we found")}</h2>
           {places.length > 0 && (
             <p>
-              Look here first: <strong>{places[0].file}</strong>, line{" "}
-              <strong>{places[0].line}</strong>
-              {places[0].column ? ", column " + places[0].column : ""}
-              {places.length > 1 &&
-                ". Also named: " +
-                  places
-                    .slice(1)
-                    .map((p) => p.file + ":" + p.line)
-                    .join(", ")}
-              .
+              {tr("Look here first:")}{" "}
+              <strong dir="ltr">
+                {places[0].file}:{places[0].line}
+                {places[0].column ? ":" + places[0].column : ""}
+              </strong>
+              {places.length > 1 && (
+                <>
+                  <br />
+                  {tr("Also named:")}{" "}
+                  <span dir="ltr">
+                    {places
+                      .slice(1)
+                      .map((p) => p.file + ":" + p.line)
+                      .join(", ")}
+                  </span>
+                </>
+              )}
             </p>
           )}
           {lines.length > 0 && (
             <pre
               className="ai-excerpt"
               tabIndex={0}
-              aria-label="Code around the error"
+              aria-label={tr("Code around the error")}
             >
               {lines.map((line) => (
                 <span
@@ -690,7 +733,7 @@ function FixError({
             </pre>
           )}
           {errors.map((error) => (
-            <section key={error.id} className="stack">
+            <section key={error.id} className="stack" lang="en" dir="ltr">
               <h3>{error.title}</h3>
               <p>{error.cause}</p>
               <p>
@@ -705,12 +748,15 @@ function FixError({
           ))}
           {!errors.length && (
             <p>
-              This message is not in the offline error guide.{" "}
-              {running
-                ? "Ask the AI to explain it."
-                : places.length
-                  ? "Start with the line above."
-                  : "Check that you pasted the first red error, including its file and line."}
+              {tr("This message is not in the offline error guide. {value}", {
+                value: running
+                  ? tr("Ask the AI to explain it.")
+                  : places.length
+                    ? tr("Start with the line above.")
+                    : tr(
+                        "Check that you pasted the first red error, including its file and line.",
+                      ),
+              })}
             </p>
           )}
           {running && (
@@ -739,7 +785,7 @@ function FixError({
                   )
                 }
               >
-                Explain with AI
+                {tr("Explain with AI")}
               </Button>
             </div>
           )}
@@ -764,33 +810,35 @@ function Ideas() {
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
   const idea = makeIdea(seed, genre);
   const rows = [
-    ["Main rule", idea.mechanic],
-    ["Character", idea.character],
-    ["First level", idea.level],
-    ["Player's goal", idea.goal],
-    ["Test it first", idea.firstTest],
+    [msg("Main rule"), idea.mechanic],
+    [msg("Character"), idea.character],
+    [msg("First level"), idea.level],
+    [msg("Player's goal"), idea.goal],
+    [msg("Test it first"), idea.firstTest],
   ];
   return (
     <Card className="stack ai-ideas">
       <label>
-        Type of game
+        {tr("Type of game")}
         <select
           value={genre}
           onChange={(event) => setGenre(event.target.value)}
         >
-          <option value="">Surprise me</option>
+          <option value="">{tr("Surprise me")}</option>
           {ideaGenres.map((name) => (
-            <option key={name}>{name}</option>
+            <option key={name} value={name}>
+              {tr(name)}
+            </option>
           ))}
         </select>
       </label>
       <div aria-live="polite" className="stack">
-        <h2>{idea.name}</h2>
+        <h2 dir="auto">{idea.name}</h2>
         <p>{idea.pitch}</p>
         <dl>
           {rows.map(([label, text]) => (
             <div key={label}>
-              <dt>{label}</dt>
+              <dt>{tr(label)}</dt>
               <dd>{text}</dd>
             </div>
           ))}
@@ -801,12 +849,13 @@ function Ideas() {
           variant="primary"
           onClick={() => setSeed(Math.floor(Math.random() * 1e9))}
         >
-          New idea
+          {tr("New idea")}
         </Button>
       </div>
       <p className="small">
-        Names are suggestions only. Search the stores and trademark lists before
-        you use one.
+        {tr(
+          "Names are suggestions only. Search the stores and trademark lists before you use one.",
+        )}
       </p>
     </Card>
   );

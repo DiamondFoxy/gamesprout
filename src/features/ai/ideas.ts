@@ -1,61 +1,62 @@
+import { msg, tr } from "../../i18n";
 /** Offline idea generator: original combinations, repeatable from a seed. */
 const genres = [
-  "platformer",
-  "puzzle game",
-  "top-down shooter",
-  "farming game",
-  "racing game",
-  "tower defense game",
-  "rhythm game",
-  "survival game",
-  "stealth game",
-  "card battler",
-  "fishing game",
-  "delivery game",
+  msg("platformer"),
+  msg("puzzle game"),
+  msg("top-down shooter"),
+  msg("farming game"),
+  msg("racing game"),
+  msg("tower defense game"),
+  msg("rhythm game"),
+  msg("survival game"),
+  msg("stealth game"),
+  msg("card battler"),
+  msg("fishing game"),
+  msg("delivery game"),
 ];
 const twists = [
-  "the level is built from the last run's mistakes",
-  "every jump costs a memory",
-  "sound is the only way to see",
-  "you play the final boss's assistant",
-  "gravity follows the camera",
-  "enemies become your crew when you feed them",
-  "time only moves while you are in the air",
-  "the map shrinks each time you save",
-  "you can only move by throwing things",
-  "each tool works twice, then becomes a pet",
-  "shadows are solid and lights are doors",
-  "you swap bodies with whatever you touch",
+  msg("the level is built from the last run's mistakes"),
+  msg("every jump costs a memory"),
+  msg("sound is the only way to see"),
+  msg("you play the final boss's assistant"),
+  msg("gravity follows the camera"),
+  msg("enemies become your crew when you feed them"),
+  msg("time only moves while you are in the air"),
+  msg("the map shrinks each time you save"),
+  msg("you can only move by throwing things"),
+  msg("each tool works twice, then becomes a pet"),
+  msg("shadows are solid and lights are doors"),
+  msg("you swap bodies with whatever you touch"),
 ];
 const places = [
-  "a lighthouse at the bottom of the sea",
-  "a market that opens only during storms",
-  "a library that rewrites itself",
-  "a tiny town on a whale's back",
-  "an abandoned space station garden",
-  "a clock tower with a forest inside",
-  "a desert where the sand remembers footprints",
-  "a train that never reaches the last stop",
-  "a paper city that fears rain",
-  "a mountain made of old game consoles",
+  msg("a lighthouse at the bottom of the sea"),
+  msg("a market that opens only during storms"),
+  msg("a library that rewrites itself"),
+  msg("a tiny town on a whale's back"),
+  msg("an abandoned space station garden"),
+  msg("a clock tower with a forest inside"),
+  msg("a desert where the sand remembers footprints"),
+  msg("a train that never reaches the last stop"),
+  msg("a paper city that fears rain"),
+  msg("a mountain made of old game consoles"),
 ];
 const heroes = [
-  "a retired map maker",
-  "a nervous repair robot",
-  "a baker with a borrowed sword",
-  "a lost radio signal",
-  "twin foxes who share one shadow",
-  "a trainee ghost",
-  "a courier who can't read maps",
-  "a gardener of glowing moss",
+  msg("a retired map maker"),
+  msg("a nervous repair robot"),
+  msg("a baker with a borrowed sword"),
+  msg("a lost radio signal"),
+  msg("twin foxes who share one shadow"),
+  msg("a trainee ghost"),
+  msg("a courier who can't read maps"),
+  msg("a gardener of glowing moss"),
 ];
 const goals = [
-  "bring the lights back on, one room at a time",
-  "deliver seven letters before sunrise",
-  "win back the town's stolen colours",
-  "find out who keeps resetting the world",
-  "build a home out of what the storm leaves",
-  "teach the last machine to play",
+  msg("bring the lights back on, one room at a time"),
+  msg("deliver seven letters before sunrise"),
+  msg("win back the town's stolen colours"),
+  msg("find out who keeps resetting the world"),
+  msg("build a home out of what the storm leaves"),
+  msg("teach the last machine to play"),
 ];
 const starts = [
   "Lantern",
@@ -86,10 +87,12 @@ const ends = [
   "bloom",
 ];
 const tests = [
-  "Build one room with only the main rule. Is it fun for one minute?",
-  "Ask a friend to play without help. Where do they get stuck?",
-  "Make the first level with squares and circles only.",
-  "Write the three things the player does most, then prototype only those.",
+  msg("Build one room with only the main rule. Is it fun for one minute?"),
+  msg("Ask a friend to play without help. Where do they get stuck?"),
+  msg("Make the first level with squares and circles only."),
+  msg(
+    "Write the three things the player does most, then prototype only those.",
+  ),
 ];
 
 export interface Idea {
@@ -118,14 +121,19 @@ export function makeIdea(seed: number, genre = ""): Idea {
   const place = pick(places);
   const hero = pick(heroes);
   const goal = pick(goals);
+  const upper = (text: string) =>
+    text.replace(/^./, (c) => c.toUpperCase()) + ".";
   return {
     name: `${pick(starts)} ${pick(ends).replace(/^./, (c) => c.toUpperCase())}`,
     genre: kind,
-    pitch: `A ${kind} where ${mechanic}.`,
-    mechanic: mechanic.replace(/^./, (c) => c.toUpperCase()) + ".",
-    character: hero.replace(/^./, (c) => c.toUpperCase()) + ".",
-    level: `Start in ${place}.`,
-    goal: goal.replace(/^./, (c) => c.toUpperCase()) + ".",
-    firstTest: pick(tests),
+    pitch: tr("A {genre} where {twist}.", {
+      genre: tr(kind),
+      twist: tr(mechanic),
+    }),
+    mechanic: upper(tr(mechanic)),
+    character: upper(tr(hero)),
+    level: tr("Start in {place}.", { place: tr(place) }),
+    goal: upper(tr(goal)),
+    firstTest: tr(pick(tests)),
   };
 }

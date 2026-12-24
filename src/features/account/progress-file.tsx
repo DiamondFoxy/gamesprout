@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Button, Status } from "../../components/ui";
@@ -24,17 +25,17 @@ export function ProgressFile({ owner }: { owner?: string }) {
           data: { password },
         });
         if (await saveExport("backup", backup))
-          setNotice("Encrypted backup saved.");
+          setNotice(tr("Encrypted backup saved."));
         setPassword("");
       } else {
         if (!file || file.size > 55_000_000)
-          throw Error("Choose a valid .gdqbackup file.");
+          throw Error(tr("Choose a valid .gdqbackup file."));
         await invoke("local_backup", {
           action,
           data: { password, backup: await file.text() },
         });
         await refreshProfile();
-        setNotice("Progress restored.");
+        setNotice(tr("Progress restored."));
       }
     } catch (error) {
       setFailed(true);
@@ -45,9 +46,9 @@ export function ProgressFile({ owner }: { owner?: string }) {
   }
   return (
     <div className="stack">
-      <h3>Progress backup</h3>
+      <h3>{tr("Progress backup")}</h3>
       <label className="field">
-        Account or backup password
+        {tr("Account or backup password")}
         <input
           type="password"
           autoComplete="off"
@@ -56,7 +57,7 @@ export function ProgressFile({ owner }: { owner?: string }) {
         />
       </label>
       <label className="field">
-        Backup file
+        {tr("Backup file")}
         <input
           type="file"
           accept=".gdqbackup"
@@ -65,20 +66,22 @@ export function ProgressFile({ owner }: { owner?: string }) {
       </label>
       <div className="actions">
         <Button disabled={busy || !password} onClick={() => void run("export")}>
-          Back up my progress
+          {tr("Back up my progress")}
         </Button>
         <Button
           disabled={busy || !password || !file}
           onClick={() => {
             if (
               window.confirm(
-                "Restore progress from this backup and replace the matching data on this device?",
+                tr(
+                  "Restore progress from this backup and replace the matching data on this device?",
+                ),
               )
             )
               void run("restore");
           }}
         >
-          Restore from backup
+          {tr("Restore from backup")}
         </Button>
       </div>
       {notice && <Status error={failed}>{notice}</Status>}

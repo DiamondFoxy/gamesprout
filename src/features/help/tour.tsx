@@ -1,3 +1,4 @@
+import { msg, tr } from "../../i18n";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { create } from "zustand";
@@ -5,44 +6,46 @@ import { Button, Card } from "../../components/ui";
 const stops = [
   [
     "/",
-    "Home",
-    "Check your progress and return to the lesson you last opened.",
+    msg("Home"),
+    msg("Check your progress and return to the lesson you last opened."),
   ],
   [
     "/paths",
-    "Tutorials",
-    "Pick a path by engine or browse Free beginner lessons.",
+    msg("Tutorials"),
+    msg("Pick a path by engine or browse Free beginner lessons."),
   ],
   [
     "/",
-    "Search",
-    "Press Ctrl+K to search tutorials, steps and glossary terms.",
+    msg("Search"),
+    msg("Press Ctrl+K to search tutorials, steps and glossary terms."),
   ],
   [
     "/create",
-    "Create",
-    "Choose the Platformer template and press Play to run your first game.",
+    msg("Create"),
+    msg(
+      "Choose the Platformer template and press Play to run your first game.",
+    ),
   ],
   [
     "/lesson/unity-2d-starter-path-1",
-    "Glossary tooltips",
-    "Hover or focus an underlined glossary word to see its definition.",
+    msg("Glossary tooltips"),
+    msg("Hover or focus an underlined glossary word to see its definition."),
   ],
   [
     "/code-lab",
-    "Code Lab",
-    "Choose a track, edit an exercise, and run its checks.",
+    msg("Code Lab"),
+    msg("Choose a track, edit an exercise, and run its checks."),
   ],
   [
     "/rewards",
-    "Rewards",
-    "Claim a check-in, finish quests, and spend your gems.",
+    msg("Rewards"),
+    msg("Claim a check-in, finish quests, and spend your gems."),
   ],
-  ["/pro", "Creator Tier", "Compare the Free and Creator tiers."],
+  ["/pro", msg("Creator Tier"), msg("Compare the Free and Creator tiers.")],
   [
     "/help",
-    "Help & Support",
-    "Find an answer, save a support ticket, or replay this tour.",
+    msg("Help & Support"),
+    msg("Find an answer, save a support ticket, or replay this tour."),
   ],
 ] as const;
 export const useTour = create<{
@@ -95,9 +98,9 @@ export function HelpTour({ configured }: { configured?: unknown }) {
       const heading =
         document.querySelector(
           stop[1] === "Search"
-            ? '[aria-label="Search the app"]'
+            ? `[aria-label="${tr("Search the app")}"]`
             : stop[1] === "Home"
-              ? '[aria-label="Main navigation"]'
+              ? `[aria-label="${tr("Main navigation")}"]`
               : "main h1",
         ) ?? document.querySelector("main");
       if (!heading) return;
@@ -133,13 +136,16 @@ export function HelpTour({ configured }: { configured?: unknown }) {
       {position && (
         <div className="help-tour-highlight" aria-hidden style={position} />
       )}
-      <aside className="help-tour" aria-label="Guided tour">
+      <aside className="help-tour" aria-label={tr("Guided tour")}>
         <Card className="stack">
           <p className="small">
-            Step {step + 1} of {routeStops.length}
+            {tr("Step {step} of {count}", {
+              step: step + 1,
+              count: routeStops.length,
+            })}
           </p>
-          <h2>{stop[1]}</h2>
-          <p>{stop[2]}</p>
+          <h2>{tr(stop[1])}</h2>
+          <p>{tr(stop[2])}</p>
           <div className="actions">
             <Button
               disabled={step === 0}
@@ -148,7 +154,7 @@ export function HelpTour({ configured }: { configured?: unknown }) {
                 set(step - 1);
               }}
             >
-              Back
+              {tr("Back")}
             </Button>
             <Button
               variant="primary"
@@ -164,13 +170,13 @@ export function HelpTour({ configured }: { configured?: unknown }) {
             >
               {step + 1 === routeStops.length
                 ? destination === "/create"
-                  ? "Start your first project"
+                  ? tr("Start your first project")
                   : destination
-                    ? "Start the first tutorial"
-                    : "Finish"
-                : "Next"}
+                    ? tr("Start the first tutorial")
+                    : tr("Finish")
+                : tr("Next")}
             </Button>
-            <Button onClick={end}>Exit tour</Button>
+            <Button onClick={end}>{tr("Exit tour")}</Button>
           </div>
         </Card>
       </aside>

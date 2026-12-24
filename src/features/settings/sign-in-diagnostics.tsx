@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useCallback, useEffect, useState } from "react";
 import { Button, Card } from "../../components/ui";
 
@@ -103,8 +104,8 @@ export function SignInDiagnostics() {
   ];
   return (
     <Card className="stack">
-      <h2>Sign-in diagnostics</h2>
-      <dl>
+      <h2>{tr("Sign-in diagnostics")}</h2>
+      <dl lang="en" dir="ltr">
         {rows.map(([label, value]) => (
           <div key={label}>
             <dt>
@@ -115,7 +116,7 @@ export function SignInDiagnostics() {
         ))}
       </dl>
       <div className="actions">
-        <Button onClick={() => void check()}>Run checks again</Button>
+        <Button onClick={() => void check()}>{tr("Run checks again")}</Button>
         <Button
           onClick={() => {
             void navigator.clipboard
@@ -123,15 +124,17 @@ export function SignInDiagnostics() {
                 rows.map(([label, value]) => label + " — " + value).join("\n"),
               )
               .then(
-                () => setCopied("Diagnostics copied."),
+                () => setCopied(tr("Diagnostics copied.")),
                 () =>
                   setCopied(
-                    "Clipboard unavailable. You can select and copy the results.",
+                    tr(
+                      "Clipboard unavailable. You can select and copy the results.",
+                    ),
                   ),
               );
           }}
         >
-          Copy diagnostics
+          {tr("Copy diagnostics")}
         </Button>
       </div>
       <p role="status">{copied}</p>

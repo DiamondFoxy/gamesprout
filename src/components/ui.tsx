@@ -1,3 +1,4 @@
+import { msg, tr } from "../i18n";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Image, Lock } from "lucide-react";
 import { cva } from "class-variance-authority";
@@ -32,7 +33,7 @@ export function Card({
 export function Badge({ pro }: { pro: boolean }) {
   return (
     <span className={pro ? "badge pro" : "badge free"}>
-      {pro ? "Creator Tier" : "FREE"}
+      {pro ? tr("Creator Tier") : tr("FREE")}
     </span>
   );
 }
@@ -58,12 +59,15 @@ export function Slot({
       onError={fallbackToWeb(src)}
       alt={
         alt ??
-        {
-          logo: "GameSprout logo",
-          hero_banner: "A teal game character on platforms with gold coins",
-          user_avatar: "Learner avatar",
-        }[name] ??
-        name.replaceAll("_", " ")
+        tr(
+          {
+            logo: msg("GameSprout logo"),
+            hero_banner: msg(
+              "A teal game character on platforms with gold coins",
+            ),
+            user_avatar: msg("Learner avatar"),
+          }[name] ?? name.replaceAll("_", " "),
+        )
       }
     />
   ) : (
@@ -95,7 +99,7 @@ export function Heading({
   );
 }
 export function Locked({
-  children = "Unlock with Creator Tier",
+  children = tr("Unlock with Creator Tier"),
 }: {
   children?: ReactNode;
 }) {
@@ -114,6 +118,7 @@ export function Status({
 }) {
   return (
     <p
+      dir="auto"
       role={error ? "alert" : "status"}
       className={error ? "status error" : "status"}
     >

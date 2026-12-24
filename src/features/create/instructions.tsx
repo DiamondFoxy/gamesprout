@@ -1,3 +1,4 @@
+import { tr } from "../../i18n";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -20,10 +21,10 @@ export function InstructionLines({
   return (
     <div className="stack">
       <p>
-        <strong>What to do:</strong> {instruction.what}
+        <strong>{tr("What to do:")}</strong> {instruction.what}
       </p>
       <p>
-        <strong>Where to go:</strong> {instruction.where}
+        <strong>{tr("Where to go:")}</strong> {instruction.where}
       </p>
       <button
         className="button"
@@ -40,7 +41,7 @@ export function InstructionLines({
           });
         }}
       >
-        Show me
+        {tr("Show me")}
       </button>
     </div>
   );

@@ -1,3 +1,4 @@
+import { locale, tr } from "../../i18n";
 import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Card, Status } from "../../components/ui";
@@ -94,29 +95,29 @@ export function ProjectFix({
 
   return (
     <Card className="stack ai-ask">
-      <h2>Fix it in your project</h2>
+      <h2>{tr("Fix it in your project")}</h2>
       {!root ? (
         <>
           <p>
-            Choose your game&apos;s folder to see the script here and change it.
-            The app only uses code files in that folder. It changes a file only
-            when you select Apply, and it keeps a backup.
+            {tr(
+              "Choose your game's folder to see the script here and change it. The app only uses code files in that folder. It changes a file only when you select Apply, and it keeps a backup.",
+            )}
           </p>
           <div className="actions">
             <Button disabled={busy} onClick={() => void choose()}>
-              Choose project folder
+              {tr("Choose project folder")}
             </Button>
           </div>
         </>
       ) : (
         <>
           <p className="ai-folder">
-            Project folder: <strong>{folder.data!.name}</strong>
+            {tr("Project folder:")} <strong>{folder.data!.name}</strong>
             <small>{root}</small>
           </p>
           <div className="actions">
             <Button disabled={busy} onClick={() => void choose()}>
-              Change folder
+              {tr("Change folder")}
             </Button>
             <Button
               variant="quiet"
@@ -129,26 +130,29 @@ export function ProjectFix({
                 })
               }
             >
-              Stop using this folder
+              {tr("Stop using this folder")}
             </Button>
           </div>
         </>
       )}
       {root && problem && !place && (
         <p>
-          This error does not name a file and line, so there is no script to
-          open.
+          {tr(
+            "This error does not name a file and line, so there is no script to open.",
+          )}
         </p>
       )}
       {root && place && found.data?.length === 0 && (
         <p>
-          {place.file} is not in this folder. Check that you chose the right
-          project.
+          {tr(
+            "{file} is not in this folder. Check that you chose the right project.",
+            { file: place.file },
+          )}
         </p>
       )}
       {root && found.data && found.data.length > 1 && (
         <label>
-          Which file?
+          {tr("Which file?")}
           <select
             value={path}
             disabled={busy}
@@ -187,21 +191,25 @@ export function ProjectFix({
       )}
       {message && <Status error={message.error}>{message.text}</Status>}
       {root && Boolean(changes.data?.length) && (
-        <section className="stack" aria-label="Changes made here">
-          <h3>Changes made here</h3>
+        <section className="stack" aria-label={tr("Changes made here")}>
+          <h3>{tr("Changes made here")}</h3>
           <ul className="ai-changes">
             {changes.data!.map((change) => (
               <li key={change.id}>
                 <span>
                   {change.path}
-                  <small>{new Date(change.time).toLocaleString()}</small>
+                  <small>
+                    {new Date(change.time).toLocaleString(locale())}
+                  </small>
                 </span>
                 {change.undone ? (
-                  <span className="small">Undone</span>
+                  <span className="small">{tr("Undone")}</span>
                 ) : (
                   <Button
                     disabled={busy}
-                    aria-label={"Undo the change to " + change.path}
+                    aria-label={tr("Undo the change to {path}", {
+                      path: change.path,
+                    })}
                     onClick={() =>
                       void run(async () => {
                         await undoChange(change.id);
@@ -210,7 +218,7 @@ export function ProjectFix({
                       })
                     }
                   >
-                    Undo
+                    {tr("Undo")}
                   </Button>
                 )}
               </li>
@@ -269,7 +277,7 @@ function EditFile({
         Math.ceil(section.text.length / 2.5) + 200,
         () => undefined,
       );
-      if (answer.stopped || stopped.current) return setProblem("Stopped.");
+      if (answer.stopped || stopped.current) return setProblem(tr("Stopped."));
       const fix = readFix(answer.text, section);
       if ("error" in fix) setProblem(fix.error);
       else setDraft({ section, text: fix.text });
@@ -283,13 +291,13 @@ function EditFile({
   const changed = draft && draft.text !== draft.section.text;
   const warnings = changed ? checkFix(draft.section.text, draft.text) : [];
   return (
-    <section className="stack" aria-label={"Change " + name}>
+    <section className="stack" aria-label={tr("Change {name}", { name })}>
       <h3>{file.path}</h3>
       {!canFixCode(model.id) && (
         <p>
-          To get a suggested fix, turn on the Standard or Advanced model under
-          Local AI. Smaller models made too many mistakes in our tests. You can
-          still edit the code yourself.
+          {tr(
+            "To get a suggested fix, turn on the Standard or Advanced model under Local AI. Smaller models made too many mistakes in our tests. You can still edit the code yourself.",
+          )}
         </p>
       )}
       <div className="actions">
@@ -299,7 +307,7 @@ function EditFile({
             disabled={busy}
             onClick={() => void suggest()}
           >
-            {draft ? "Suggest another fix" : "Suggest a fix"}
+            {draft ? tr("Suggest another fix") : tr("Suggest a fix")}
           </Button>
         )}
         {!draft && (
@@ -311,7 +319,7 @@ function EditFile({
               setDraft({ section, text: section.text });
             }}
           >
-            Edit it myself
+            {tr("Edit it myself")}
           </Button>
         )}
         {writing && (
@@ -321,16 +329,19 @@ function EditFile({
               void cancelAnswer().catch(() => undefined);
             }}
           >
-            Stop
+            {tr("Stop")}
           </Button>
         )}
       </div>
-      {writing && <Status>Writing a fix…</Status>}
+      {writing && <Status>{tr("Writing a fix…")}</Status>}
       {problem && <Status>{problem}</Status>}
       {draft && (
         <>
           <label>
-            New code for lines {draft.section.from} to {draft.section.to}
+            {tr("New code for lines {from} to {to}", {
+              from: draft.section.from,
+              to: draft.section.to,
+            })}
             <textarea
               className="ai-mono"
               rows={Math.min(
@@ -348,7 +359,9 @@ function EditFile({
           {changed ? (
             <Comparison section={draft.section} text={draft.text} />
           ) : (
-            <p className="small">Change the code above to compare it.</p>
+            <p className="small">
+              {tr("Change the code above to compare it.")}
+            </p>
           )}
           {warnings.map((warning) => (
             <p key={warning} className="ai-warning">
@@ -356,8 +369,9 @@ function EditFile({
             </p>
           ))}
           <p className="small">
-            Read the change before you apply it. Save this file in your editor
-            first.
+            {tr(
+              "Read the change before you apply it. Save this file in your editor first.",
+            )}
           </p>
           <div className="actions">
             <Button
@@ -367,14 +381,14 @@ function EditFile({
                 void apply(replaceSection(file.text, draft.section, draft.text))
               }
             >
-              Apply to {name}
+              {tr("Apply to {name}", { name })}
             </Button>
             <Button
               variant="quiet"
               disabled={busy}
               onClick={() => setDraft(undefined)}
             >
-              Discard
+              {tr("Discard")}
             </Button>
           </div>
         </>
@@ -393,7 +407,7 @@ function Comparison({ section, text }: { section: Section; text: string }) {
   );
   return (
     <div>
-      <h4 id="ai-compare">What changes</h4>
+      <h4 id="ai-compare">{tr("What changes")}</h4>
       <pre className="ai-excerpt" tabIndex={0} aria-labelledby="ai-compare">
         {lines.map((line, index) =>
           near[index] ? (

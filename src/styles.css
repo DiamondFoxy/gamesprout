@@ -133,7 +133,7 @@ button:disabled {
   flex-direction: column;
   justify-content: space-between;
   background: var(--side);
-  border-right: 1px solid var(--border);
+  border-inline-end: 1px solid var(--border);
   padding: 23px 15px 18px;
 }
 .sidebar nav,
@@ -362,7 +362,7 @@ main {
 .skip {
   position: fixed;
   top: 0;
-  left: 10px;
+  inset-inline-start: 10px;
   transform: translateY(-110%);
   z-index: 20;
   background: var(--side);
@@ -427,7 +427,7 @@ th,
 td {
   padding: 10px;
   border-bottom: 1px solid var(--border);
-  text-align: left;
+  text-align: start;
 }
 @media (max-width: 1100px) {
   .grid {
@@ -683,7 +683,7 @@ h2 {
 .term-tooltip {
   display: none;
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   bottom: 100%;
   width: min(230px, 70vw);
   padding: 10px;
@@ -735,8 +735,8 @@ video {
     width: 100%;
   }
   .term-tooltip {
-    left: auto;
-    right: -35px;
+    inset-inline-start: auto;
+    inset-inline-end: -35px;
   }
   .home-hero .slot {
     min-height: 150px;
@@ -753,7 +753,7 @@ video {
 .nav-preview {
   display: none;
   position: absolute;
-  left: calc(100% - 4px);
+  inset-inline-start: calc(100% - 4px);
   z-index: 12;
   padding: 7px 11px;
   white-space: nowrap;
@@ -1105,7 +1105,7 @@ progress::-moz-progress-bar {
   min-width: 0;
 }
 .nav-flyout-indicator {
-  margin-left: auto;
+  margin-inline-start: auto;
   opacity: 0.55;
 }
 .nav-flyout-item:has(.nav-flyout-panel) .nav-preview {
@@ -1500,4 +1500,34 @@ progress::-moz-progress-bar {
   font-size: 0.75rem;
   font-weight: 800;
   background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+/* Right-to-left languages. Code, paths and engine terms keep their own order. */
+.page-language {
+  display: contents;
+}
+[dir="rtl"] *:not(:lang(en), :lang(en) *) {
+  letter-spacing: 0 !important;
+}
+[dir="rtl"]
+  :is(.lucide-arrow-right, .lucide-chevron-right, .lucide-arrow-up-right):not(
+    [dir="ltr"] *
+  ) {
+  transform: scaleX(-1);
+}
+[dir="rtl"] :is(code, pre, kbd, canvas, .slot, input[type="email"]) {
+  direction: ltr;
+}
+[dir="rtl"] textarea.ai-mono {
+  direction: ltr;
+}
+/* English lesson titles start on the same side as the Arabic around them. */
+[dir="rtl"] :is(h2, h3, p)[dir="auto"] {
+  text-align: right;
+}
+[dir="rtl"][data-theme="studio"] .titlebar .brand::after {
+  content: none;
+}
+[dir="rtl"] :is(code, kbd) {
+  unicode-bidi: isolate;
 }
