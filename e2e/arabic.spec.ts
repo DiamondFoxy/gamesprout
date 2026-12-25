@@ -79,6 +79,7 @@ const screens = [
   ["animation", "/animation", "مختبر التحريك"],
   ["sprite sheet", "/animation?tab=sprites", "مختبر التحريك"],
   ["bones", "/animation?tab=bones", "مختبر التحريك"],
+  ["3d", "/animation?tab=3d", "مختبر التحريك"],
   ["cinematics", "/cinematics", "مختبر المشاهد السينمائية"],
   ["plans", "/pro", "الباقات والأسعار"],
   ["more", "/more", "المزيد"],

@@ -123,6 +123,7 @@ async function backupCheck(page, owner) {
     animation: "animation",
     sprites: "animation?tab=sprites",
     bones: "animation?tab=bones",
+    "3d": "animation?tab=3d",
     cinematics: "cinematics",
   };
   const shown = (target) => target.filter({ visible: true });
@@ -192,7 +193,7 @@ async function backupCheck(page, owner) {
     await expect(shown(page.getByText(`Opened “${name}”.`))).toBeVisible();
   }
   page.off("dialog", accept);
-  log("backup: the work of all six lab tabs came back, newer work stayed");
+  log("backup: the work of all seven lab tabs came back, newer work stayed");
   return backup;
 }
 /** Throwaway accounts in this test build's own data. All are deleted. */

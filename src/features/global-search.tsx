@@ -269,6 +269,12 @@ function SearchResults({ close }: { close: () => void }) {
       },
       {
         kind: "Resources",
+        title: tr("3D basics"),
+        detail: tr("Move, turn and scale a box in the Animation Lab"),
+        to: "/animation?tab=3d",
+      },
+      {
+        kind: "Resources",
         title: tr("Cinematics Lab"),
         detail: tr("Plan camera shots for a cutscene"),
         to: "/cinematics",

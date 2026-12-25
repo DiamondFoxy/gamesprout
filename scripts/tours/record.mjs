@@ -26,6 +26,7 @@ const places = {
   joints: "physics?tab=joints",
   sprites: "animation?tab=sprites",
   bones: "animation?tab=bones",
+  "3d": "animation?tab=3d",
 };
 
 const tours = {
@@ -143,6 +144,36 @@ const tours = {
     ]);
     await say("Swap the elbow. Another pose reaches the same place.");
     await click(page.getByRole("button", { name: "Swap the elbow" }));
+  },
+  async "3d"({ page, say, click, slide, dragTo }) {
+    const button = (name) => page.getByRole("button", { name, exact: true });
+    await say("This is a box in 3D. The dashed outline is its target.");
+    await say("Pull the picture to look around the box.");
+    const picture = await page.locator(".space").boundingBox();
+    const at = (x, y) => [
+      picture.x + picture.width * x,
+      picture.y + picture.height * y,
+    ];
+    await dragTo(page.locator(".space"), at(0.8, 0.6));
+    await say("Move the box to the right and up. The shadow shows its height.");
+    await click(button("Corner"));
+    await slide("Position X", 2);
+    await slide("Position Y", 1);
+    await say("Look from above. The box is still too far back.");
+    await click(button("Above"));
+    await slide("Position Z", 1);
+    await say("Turn it by 45 degrees and make it twice as wide. Now it fits.");
+    await click(button("Turn"));
+    await slide("Rotation Y", 45);
+    await click(button("Scale"));
+    await slide("Scale X", 2);
+    await click(button("Corner"));
+    await page.getByText("The box fits the target.").waitFor({ timeout: 1000 });
+    await say(
+      "Choose Unreal Engine 5. The box stays, but Z points up and the numbers change.",
+    );
+    await click(button("Unreal Engine 5").first());
+    await click(button("Move"));
   },
   async cinematics({ page, say, click, slide, scroll }) {
     await say(
@@ -319,6 +350,13 @@ async function record(id) {
       await go(x(Number(old)), y);
       await page.mouse.down();
       await go(x(value), y);
+      // The last pixels, because the handle does not follow exactly.
+      for (let i = 0; i < 40; i++) {
+        const off = value - Number(await slider.inputValue());
+        if (Math.abs(off) < 1e-6) break;
+        at = [at[0] + Math.sign(off), y];
+        await page.mouse.move(...at);
+      }
       await page.mouse.up();
       const got = Number(await slider.inputValue());
       if (Math.abs(got - value) > (max - min) / 20)

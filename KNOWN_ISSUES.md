@@ -205,6 +205,13 @@
 - We found no 2D rope joint in Godot's class list, so the page says that it was not found.
 - The setting names come from the manuals. They were not tried in the engines.
 
+## 3D basics
+
+- The box only turns around the axis that points up. Turning around two or three axes is not explained yet.
+- The position is the middle of the bottom of the box. New cubes in the engines count from their middle. The page says so.
+- The arrows are drawn over the box, as in the engines. The outline of the target is also never hidden.
+- The setting names come from the manuals. They were not tried in the engines.
+
 ## Bones
 
 - The arm has two bones and is flat. It cannot be animated over time, and learners cannot add bones or use their own character.

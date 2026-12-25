@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add 3D basics to the Animation Lab: move, turn and scale a box with the axes of Unity, Unreal or Godot.
 - Fix restoring a progress backup. The app refused good backups with "Invalid backup state." Backups made with older versions work again.
 - Keep lab work that is not in the backup when a backup is restored.
 - Add short videos for sprite sheets, joints and bones, and record the Physics, Animation and Cinematics Labs again.

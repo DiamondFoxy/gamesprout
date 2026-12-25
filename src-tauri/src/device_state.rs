@@ -242,7 +242,7 @@ mod tests {
         assert!(decrypt("example-password", "not a backup").is_err());
     }
 
-    const LABS: [&str; 6] = ["physics", "joints", "animation", "sprites", "bones", "cinematics"];
+    const LABS: [&str; 7] = ["physics", "joints", "animation", "sprites", "bones", "3d", "cinematics"];
     /// The stored value with one work for each lab, named after the lab.
     fn works(labs: &[&str], id: &str) -> String {
         let state: serde_json::Map<_, _> = labs

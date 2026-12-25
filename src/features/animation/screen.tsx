@@ -32,6 +32,7 @@ import {
   type Pose,
 } from "./model";
 import { Bones } from "./bones";
+import { Space } from "./space";
 import { SpriteSheet } from "./sprites";
 import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
@@ -72,6 +73,14 @@ const tabs: readonly LabTab[] = [
     name: msg("Bones"),
     subtitle: msg("Move an arm by turning its bones or by pulling its hand."),
     Part: Bones,
+  },
+  {
+    id: "3d",
+    name: msg("3D basics"),
+    subtitle: msg(
+      "Move, turn and scale a box in 3D, and see which way is up in each engine.",
+    ),
+    Part: Space,
   },
 ];
 

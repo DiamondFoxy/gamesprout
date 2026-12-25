@@ -102,4 +102,7 @@ test("every tab of a lab has its own video, also in Arabic", async ({
   await summary.click();
   await expect(line).toContainText("لهذه الذراع عظمتان");
   await page.screenshot({ path: info.outputPath("bones.png") });
+  await page.getByRole("button", { name: "أساسيات 3D", exact: true }).click();
+  await summary.click();
+  await expect(line).toContainText("هذا صندوق ثلاثي الأبعاد");
 });

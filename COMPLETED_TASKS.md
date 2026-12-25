@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 046 (25 December 2026)
+
+**3D basics in the Animation Lab**
+
+- A fourth tab shows a box in 3D with its three axes and the outline of a target. Learners move, turn and scale it.
+- Learners choose Unity, Unreal or Godot. The box stays where it is, and the axes, numbers, units and the way of a turn change.
+- The camera goes around with the pointer, with sliders, or with four buttons.
+- Three goals, saved work (also in backups), Arabic text, a short video, and the places of the settings in the three engines.
+- The other three Animation Lab videos were recorded again, because the lab has a new tab. The recorder now sets sliders exactly.
+
 ## Checkpoint 045 (25 December 2026)
 
 **Backups bring lab work back**

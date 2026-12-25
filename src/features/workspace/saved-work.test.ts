@@ -69,6 +69,7 @@ it("leaves out broken entries of a restored backup", () => {
     animation: [],
     sprites: [],
     bones: [],
+    "3d": [],
     cinematics: [],
   });
   expect(readWorks(undefined).physics).toEqual([]);

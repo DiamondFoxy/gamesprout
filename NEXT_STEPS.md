@@ -2,17 +2,17 @@
 
 ## Exact next task
 
-Add a 3D basics tab to the Animation Lab, item 4 in REMAINING_TASKS.md. No download is needed.
+Test the labs with touch, item 4 in REMAINING_TASKS.md. All pulling was tested with a mouse only. No download is needed.
 
-1. Show a box in 3D with its X, Y and Z axes. Learners move, turn and scale it with sliders, and turn the camera around it.
-2. Add a switch for Y up (Unity, Godot) and Z up (Unreal), because this confuses beginners. Check both in the official manuals.
-3. Show where position, rotation and scale are in Unity, Unreal and Godot.
-4. Add goals, saved work, Arabic text, a short video and tests. New saved work also needs its name in the Rust list and in the backup check.
+1. Send real touch events in the browser tests at phone size: pull the crate, a keyframe, a bone, the hand and the 3D picture.
+2. Check that one finger can still scroll past each picture, and that the page does not scroll while something is pulled.
+3. Check sliders with a finger, and that a second finger or a call that interrupts does not leave something stuck.
+4. Fix what is wrong and keep the tests.
 
-It is done when a learner can place the box on a target from every side, on desktop and phone size.
+It is done when everything that can be pulled works with a finger, and a test proves it. A real phone still needs the owner.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 046.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 047.
