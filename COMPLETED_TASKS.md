@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 028 (25 December 2026)
+
+**Short videos**
+
+- Physics Lab, Animation Lab, Cinematics Lab and the AI Assistant each have a silent video of 20 to 27 seconds.
+- Subtitles in English and Arabic. The page language is chosen first, and the other one can be chosen in the player.
+- The same words are next to the video as text, so nobody has to play it.
+- Nothing is loaded before the learner opens the video, and it never plays by itself. Together the files add about 3.6 MB to the app.
+- `node scripts/tours/record.mjs` records the videos again from the real app when a screen changes. It measures the time of each subtitle. `node scripts/tours/subtitles.mjs` writes the subtitle files.
+
 ## Checkpoint 027 (25 December 2026)
 
 **Build Your Own Engine**

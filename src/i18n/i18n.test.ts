@@ -19,6 +19,7 @@ import { studioAssets, studioSounds } from "../features/create/assets";
 import { blocks, templates } from "../features/create/game";
 import { software } from "../features/engine/software";
 import * as cinematics from "../features/cinematics/lessons";
+import tours from "../features/workspace/tours.json";
 import ar from "./ar.json";
 import { tr } from ".";
 
@@ -100,6 +101,9 @@ describe("Arabic interface", () => {
         ...cinematics.moves,
         ...cinematics.joins,
       ].flatMap(([, name, about]) => [name, about]),
+      ...Object.values(tours).flatMap((tour) =>
+        tour.cues.map((cue) => cue.text),
+      ),
       ...cinematics.words.flat(),
       ...cinematics.settings.map((item) => item.name),
       ...cinematics.goals.flatMap((item) => [item.name, item.hint]),

@@ -298,6 +298,22 @@ try {
   }
   await go("#/assistant?tab=ideas");
   await page.screenshot({ path: join(shots, "assistant-ideas.png") });
+  for (const id of ["physics", "animation", "cinematics", "assistant"]) {
+    await go("#/" + id);
+    await page.locator(".tour summary").click();
+    const video = page.locator(".tour video");
+    await video.evaluate((element) => element.play());
+    await expect
+      .poll(() =>
+        video.evaluate((element) => ({
+          playing: element.currentTime > 1,
+          subtitles: element.textTracks[0].cues?.length > 0,
+          error: element.error?.message ?? "",
+        })),
+      )
+      .toEqual({ playing: true, subtitles: true, error: "" });
+  }
+  log("video: all four play with subtitles");
   await go("#/engine");
   const list = page.locator(".card", {
     hasText: "Art, audio and coding software",

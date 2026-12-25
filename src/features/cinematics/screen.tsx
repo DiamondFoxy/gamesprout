@@ -27,6 +27,7 @@ import {
   type Shot,
 } from "./model";
 import { Scene } from "./scene";
+import { Tour } from "../workspace/tour";
 import "./cinematics.css";
 
 const nameOf = (
@@ -124,6 +125,7 @@ export default function CinematicsLab() {
           "Put camera shots in order and play them as a short cutscene.",
         )}
       />
+      <Tour id="cinematics" />
       <div className="work-layout">
         <div className="stack work-view">
           <Card className="stack work-room">

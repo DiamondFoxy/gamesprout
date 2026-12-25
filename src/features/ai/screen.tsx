@@ -32,6 +32,7 @@ import {
   needsSource,
   useAssistantSettings,
 } from "./service";
+import { Tour } from "../workspace/tour";
 import "./assistant.css";
 
 type Entry = {
@@ -236,6 +237,7 @@ export default function Assistant() {
           "Help with game engines, code, design, art and publishing.",
         )}
       />
+      <Tour id="assistant" />
       <div className="filters" role="group" aria-label={tr("Assistant tools")}>
         {tabs.map(([id, label]) => (
           <Button

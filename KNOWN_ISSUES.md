@@ -8,6 +8,13 @@
 - Arabic answers were tried with five questions per model on 25 December 2026. Advanced (4B) answered all five sensibly, with small slips in its code. Standard (2B) invented a wrong fix in one answer and mixed parts that do not work together in another. In the Windows app it answered "What is the collider in my game?" with a long, partly wrong list instead of a simple explanation. Compare Arabic answers with the lesson that the app names. The other models were not tried in Arabic.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
+**Short videos**
+
+- The app in the videos is in English, also for Arabic pages. The subtitles and the text are translated.
+- The Arabic subtitles were not reviewed by a fluent speaker.
+- A video can look older than the app after a screen changes. Record it again with `scripts/tours/record.mjs`.
+- Playing was tested in Chromium and in the Windows app, not on macOS, Linux or a real phone.
+
 **Own-engine lessons**
 
 - The course works on Windows only. It was checked with Visual Studio Community 2026. Older versions can have different names or places for some buttons.

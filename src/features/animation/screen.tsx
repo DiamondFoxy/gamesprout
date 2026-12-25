@@ -28,6 +28,7 @@ import {
   type Key,
   type Pose,
 } from "./model";
+import { Tour } from "../workspace/tour";
 import "./animation.css";
 
 function Box({ pose, className }: { pose: Pose; className: string }) {
@@ -118,6 +119,7 @@ export default function AnimationLab() {
           "Set a few poses on the timeline and watch the box move between them.",
         )}
       />
+      <Tour id="animation" />
       <div className="work-layout">
         <div className="stack work-view">
           <Card className="stack work-room">

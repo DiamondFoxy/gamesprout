@@ -25,6 +25,7 @@ import {
   number,
   type Setting,
 } from "../workspace/parts";
+import { Tour } from "../workspace/tour";
 import "./physics.css";
 
 const original = throwCrate(start);
@@ -195,6 +196,7 @@ export default function PhysicsLab() {
           "Change a value and see at once how the crate falls, bounces and slides.",
         )}
       />
+      <Tour id="physics" />
       <div className="work-layout">
         <div className="stack work-view">
           <Room
