@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                         |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
-| Unit tests (Vitest)                   | 426 passed                                                                                     |
-| Rust tests                            | 43 passed                                                                                      |
+| Unit tests (Vitest)                   | 429 passed                                                                                     |
+| Rust tests                            | 46 passed                                                                                      |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                  |
-| Browser tests, desktop and phone size | 518 passed. 3 skipped because they need a live server, 11 because the feature is not on phones |
+| Browser tests, desktop and phone size | 522 passed. 3 skipped because they need a live server, 15 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
 | Lesson structure check                | Pass                                                                                           |
 | Search for the right guide            | 25 of 25                                                                                       |
@@ -21,6 +21,21 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Fixes across several scripts** (checkpoint 033)
+
+Models, with `scripts/benchmark-pair-fixes.mjs`: 8 errors that involve two scripts (5 Unity, 2 Godot, 1 Roblox), 3 tries each. "Not used" means that the app's checks refused the answer.
+
+| Model         | One answer for each script    | One answer for all scripts    |
+| ------------- | ----------------------------- | ----------------------------- |
+| Standard (2B) | 1 right, 16 wrong, 7 not used | 1 right, 5 wrong, 18 not used |
+| Advanced (4B) | 9 right, 12 wrong, 3 not used | 9 right, 5 wrong, 10 not used |
+
+Answers of the Advanced model were read to check the scoring. The answers counted as wrong that were read were really wrong, for example only one of two needed changes.
+
+- Rust: several files change and come back together. Nothing changes when one file is newer, read-only, outside the project, sent twice or held open by another program. A damaged backup stops the whole undo. Undo works after a crash between two files, and for changes saved by older versions.
+- Browser: two scripts are edited, one is left out and included again, both are applied and undone. Nothing is written when one changed meanwhile. A closed or undone edit does not wait unseen. Long scripts, and the refusal in Arabic.
+- Windows app: two scripts of a throwaway project are changed and undone together, checked in the real files.
 
 **Saved assistant chats** (checkpoint 032)
 

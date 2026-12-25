@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 033 (25 December 2026)
+
+**Fixes across several scripts**
+
+- The AI models were measured first on 8 errors that involve two scripts, three times each. The best result was 9 of 24. So the AI still suggests changes for one script only, and the page says why.
+- "Fix it in your project" now offers the other scripts that the error or the open script names. Any other script in the project can be opened too, up to 5 at a time.
+- Each script has its own editor, comparison and checkbox. Long scripts ask for the line, and start at the method that was called.
+- One button applies all selected changes. If one file changed meanwhile, is read-only or is held by another program, no file is changed.
+- One Undo brings all files back. It refuses when one of them has newer work. Changes made by older versions can still be undone.
+- The messages of this page are now in Arabic too. Before, refusals such as "This file is read-only" were in English.
+
 ## Checkpoint 032 (25 December 2026)
 
 **Saved assistant chats**

@@ -99,6 +99,7 @@ pub fn run() {
             project_files::project_current,
             project_files::project_forget,
             project_files::project_find,
+            project_files::project_list,
             project_files::project_open,
             project_files::project_apply,
             project_files::project_undo,

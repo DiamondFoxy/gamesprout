@@ -2,7 +2,8 @@
 //!
 //! The folder is chosen in a system dialog opened here, so the web view cannot
 //! name one itself. Every path is checked again on each call. A copy of the
-//! original is saved and read back before a file is replaced.
+//! original is saved and read back before a file is replaced. Several files
+//! change together or not at all, and one undo brings all of them back.
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -15,6 +16,7 @@ use std::{
 use tauri::{AppHandle, Manager, State};
 
 const MAX_FILE: u64 = 1024 * 1024;
+const MAX_FILES: usize = 5;
 const CODE: &[&str] = &[
     "cs", "gd", "gdshader", "shader", "hlsl", "glsl", "cginc", "cpp", "cc", "c", "h", "hpp", "inl",
     "lua", "luau", "js", "ts", "py", "gml", "rs", "java", "kt",
@@ -41,17 +43,42 @@ pub struct OpenFile {
     text: String,
     sha256: String,
 }
+/// One new version from the editor, with the checksum of the opened file.
+#[derive(Deserialize)]
+pub struct Edit {
+    path: String,
+    text: String,
+    expected: String,
+}
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Version {
+    path: String,
+    before: String,
+    after: String,
+}
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct Change {
     id: String,
     root: String,
-    path: String,
     /// Milliseconds since 1970.
     time: u64,
-    before: String,
-    after: String,
+    /// The first file. Records from before several files were possible have
+    /// only this one.
+    #[serde(flatten)]
+    first: Version,
+    #[serde(default)]
+    more: Vec<Version>,
     undone: bool,
+}
+impl Change {
+    fn versions(&self) -> impl Iterator<Item = &Version> {
+        std::iter::once(&self.first).chain(&self.more)
+    }
+}
+/// The backup of each file in a change, in the same order as its versions.
+fn copy_name(index: usize) -> String {
+    if index == 0 { "original".into() } else { format!("original-{index}") }
 }
 
 fn hash(bytes: &[u8]) -> String {
@@ -128,18 +155,46 @@ fn open_file(root: &Path, relative: &str) -> Result<OpenFile, String> {
     Ok(OpenFile { path: relative.replace('\\', "/"), text, sha256 })
 }
 
-/// Writes next to the file and then swaps, so a crash never leaves half a file.
-fn replace(file: &Path, bytes: &[u8]) -> Result<(), String> {
+/// A new version that waits next to its file.
+struct Ready {
+    file: PathBuf,
+    draft: tempfile::NamedTempFile,
+    old: Vec<u8>,
+}
+fn prepare(file: &Path, new: &[u8], old: Vec<u8>) -> Result<Ready, String> {
     const FAILED: &str = "The file could not be saved. It was not changed.";
     let permissions = fs::metadata(file).map_err(|_| FAILED)?.permissions();
     if permissions.readonly() {
         return Err("This file is read-only. Make it writable in your editor first.".into());
     }
     let mut draft = tempfile::NamedTempFile::new_in(file.parent().ok_or(FAILED)?).map_err(|_| FAILED)?;
-    draft.write_all(bytes).and_then(|()| draft.as_file().sync_all()).map_err(|_| FAILED)?;
+    draft.write_all(new).and_then(|()| draft.as_file().sync_all()).map_err(|_| FAILED)?;
     #[cfg(unix)]
     fs::set_permissions(draft.path(), permissions).map_err(|_| FAILED)?;
-    draft.persist(file).map_err(|_| FAILED)?;
+    Ok(Ready { file: file.to_owned(), draft, old })
+}
+
+const HALF_DONE: &str = "Some files were changed and could not be put back. Close other programs that use them, then select Undo under Changes made here.";
+
+/// Puts all new versions in place. Every draft is complete before the first
+/// swap, so a crash never leaves half a file. When one swap fails, the files
+/// that were already swapped get their old text back.
+fn swap_all(ready: Vec<Ready>) -> Result<(), String> {
+    let mut done: Vec<(PathBuf, Vec<u8>)> = Vec::new();
+    for Ready { file, draft, old } in ready {
+        if draft.persist(&file).is_err() {
+            let restored = done.into_iter().rev().map(|(file, old)| {
+                prepare(&file, &old, Vec::new()).is_ok_and(|back| back.draft.persist(&back.file).is_ok())
+            });
+            // Every file is tried, also after one fails.
+            return Err(if restored.fold(true, |all, one| all && one) {
+                "The file could not be saved. It was not changed."
+            } else {
+                HALF_DONE
+            }.into());
+        }
+        done.push((file, old));
+    }
     Ok(())
 }
 
@@ -152,46 +207,69 @@ fn save_record(backups: &Path, change: &Change) -> Result<(), String> {
     Ok(())
 }
 
-fn apply(root: &Path, backups: &Path, relative: &str, text: &str, expected: &str) -> Result<Change, String> {
+fn apply(root: &Path, backups: &Path, edits: &[Edit]) -> Result<Change, String> {
     const NO_BACKUP: &str = "A backup could not be made, so the file was not changed.";
-    let file = inside(root, relative)?;
-    if text.len() as u64 > MAX_FILE {
-        return Err("The new version is larger than 1 MB.".into());
+    if edits.is_empty() || edits.len() > MAX_FILES {
+        return Err("Change between 1 and 5 files at a time.".into());
     }
-    let original = read_bytes(&file)?;
-    let before = hash(&original);
-    if before != expected {
-        return Err(CHANGED.into());
+    let mut files: Vec<(PathBuf, Vec<u8>)> = Vec::new();
+    let mut versions = Vec::new();
+    for Edit { path, text, expected } in edits {
+        let file = inside(root, path)?;
+        // Compared after links are followed, so two names cannot mean one file.
+        if files.iter().any(|(other, _)| *other == file) {
+            return Err("The same file was sent twice. Nothing was changed.".into());
+        }
+        if text.len() as u64 > MAX_FILE {
+            return Err("The new version is larger than 1 MB.".into());
+        }
+        let original = read_bytes(&file)?;
+        let before = hash(&original);
+        if before != *expected {
+            return Err(CHANGED.into());
+        }
+        let after = hash(text.as_bytes());
+        if after == before {
+            return Err("Nothing changed.".into());
+        }
+        versions.push(Version { path: path.replace('\\', "/"), before, after });
+        files.push((file, original));
     }
-    let after = hash(text.as_bytes());
-    if after == before {
-        return Err("Nothing changed.".into());
-    }
+    let first = versions.remove(0);
     let change = Change {
         id: uuid::Uuid::new_v4().to_string(),
         root: shown(root),
-        path: relative.replace('\\', "/"),
         time: SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |time| time.as_millis() as u64),
-        before,
-        after,
+        first,
+        more: versions,
         undone: false,
     };
     let folder = backups.join(&change.id);
     fs::create_dir_all(&folder).map_err(|_| NO_BACKUP)?;
-    let copy = folder.join("original");
-    let saved = fs::write(&copy, &original).is_ok()
-        && fs::read(&copy).is_ok_and(|bytes| hash(&bytes) == change.before)
-        && save_record(backups, &change).is_ok();
-    // The file is read again last, in case the editor saved it meanwhile.
-    let result = if !saved {
-        Err(NO_BACKUP.into())
-    } else if hash(&read_bytes(&file)?) != change.before {
-        Err(CHANGED.into())
-    } else {
-        replace(&file, text.as_bytes())
+    let work = || {
+        for (index, ((_, original), version)) in files.iter().zip(change.versions()).enumerate() {
+            let copy = folder.join(copy_name(index));
+            if fs::write(&copy, original).is_err() || !fs::read(&copy).is_ok_and(|bytes| hash(&bytes) == version.before) {
+                return Err(NO_BACKUP.to_owned());
+            }
+        }
+        save_record(backups, &change).map_err(|_| NO_BACKUP)?;
+        let ready = files.iter().zip(edits)
+            .map(|((file, old), edit)| prepare(file, edit.text.as_bytes(), old.clone()))
+            .collect::<Result<Vec<_>, _>>()?;
+        // The files are read again last, in case the editor saved one meanwhile.
+        for ((file, _), version) in files.iter().zip(change.versions()) {
+            if hash(&read_bytes(file)?) != version.before {
+                return Err(CHANGED.into());
+            }
+        }
+        swap_all(ready)
     };
-    if let Err(error) = result {
-        let _ = fs::remove_dir_all(&folder);
+    if let Err(error) = work() {
+        // Undo still needs the copies when a file could not be put back.
+        if error != HALF_DONE {
+            let _ = fs::remove_dir_all(&folder);
+        }
         return Err(error);
     }
     Ok(change)
@@ -210,17 +288,27 @@ fn undo(root: &Path, backups: &Path, id: &str) -> Result<Change, String> {
     if change.undone {
         return Err("This change was already undone.".into());
     }
-    let file = inside(root, &change.path)?;
-    if hash(&read_bytes(&file)?) != change.after {
-        return Err("This file changed after the fix, so undo would remove newer work. Nothing was changed.".into());
+    let mut ready = Vec::new();
+    for (index, version) in change.versions().enumerate() {
+        let file = inside(root, &version.path)?;
+        let current = read_bytes(&file)?;
+        let now = hash(&current);
+        // After a crash between two swaps, some files are already the old ones.
+        if now == version.before {
+            continue;
+        }
+        if now != version.after {
+            return Err("This file changed after the fix, so undo would remove newer work. Nothing was changed.".into());
+        }
+        let original = fs::read(backups.join(&change.id).join(copy_name(index))).map_err(|_| "The backup could not be read.")?;
+        if hash(&original) != version.before {
+            return Err("The backup is damaged, so it was not used. Nothing was changed.".into());
+        }
+        ready.push(prepare(&file, &original, current)?);
     }
-    let original = fs::read(backups.join(&change.id).join("original")).map_err(|_| "The backup could not be read.")?;
-    if hash(&original) != change.before {
-        return Err("The backup is damaged, so it was not used. Nothing was changed.".into());
-    }
-    replace(&file, &original)?;
+    swap_all(ready)?;
     change.undone = true;
-    // The file is already restored. A second undo is refused by its checksum.
+    // The files are already restored. A second undo would change nothing.
     let _ = save_record(backups, &change);
     Ok(change)
 }
@@ -247,13 +335,18 @@ fn find(root: &Path, named: &str) -> Vec<String> {
         return vec![named];
     }
     let Some(name) = named.rsplit('/').next().filter(|name| !name.is_empty()).map(str::to_lowercase) else { return vec![] };
+    walk(root, 10, |file| file.rsplit('/').next().is_some_and(|end| end.to_lowercase() == name))
+}
+
+/// Code files in the project that fit, sorted by path.
+fn walk(root: &Path, most: usize, fits: impl Fn(&str) -> bool) -> Vec<String> {
     let mut found = Vec::new();
     let mut folders = vec![(root.to_owned(), 0)];
     let mut seen = 0;
     while let Some((folder, depth)) = folders.pop() {
         for entry in fs::read_dir(folder).into_iter().flatten().flatten() {
             seen += 1;
-            if seen > 50_000 || found.len() == 10 {
+            if seen > 50_000 || found.len() == most {
                 folders.clear();
                 break;
             }
@@ -264,8 +357,11 @@ fn find(root: &Path, named: &str) -> Vec<String> {
             }
             if kind.is_dir() && depth < 16 {
                 folders.push((path, depth + 1));
-            } else if kind.is_file() && is_code(&path) && entry.file_name().to_string_lossy().to_lowercase() == name {
-                found.push(relative.to_string_lossy().replace('\\', "/"));
+            } else if kind.is_file() && is_code(&path) {
+                let relative = relative.to_string_lossy().replace('\\', "/");
+                if fits(&relative) {
+                    found.push(relative);
+                }
             }
         }
     }
@@ -331,15 +427,21 @@ pub async fn project_find(project: State<'_, Project>, name: String) -> Result<V
     let root = picked(&project)?;
     blocking(move || Ok(find(&root, &name))).await
 }
+/// The code files to choose from when an error involves another script.
+#[tauri::command]
+pub async fn project_list(project: State<'_, Project>) -> Result<Vec<String>, String> {
+    let root = picked(&project)?;
+    blocking(move || Ok(walk(&root, 2_000, |_| true))).await
+}
 #[tauri::command]
 pub async fn project_open(project: State<'_, Project>, path: String) -> Result<OpenFile, String> {
     let root = picked(&project)?;
     blocking(move || open_file(&root, &path)).await
 }
 #[tauri::command]
-pub async fn project_apply(app: AppHandle, project: State<'_, Project>, path: String, text: String, expected: String) -> Result<Change, String> {
+pub async fn project_apply(app: AppHandle, project: State<'_, Project>, edits: Vec<Edit>) -> Result<Change, String> {
     let (root, backups) = (picked(&project)?, backups(&app)?);
-    blocking(move || apply(&root, &backups, &path, &text, &expected)).await
+    blocking(move || apply(&root, &backups, &edits)).await
 }
 #[tauri::command]
 pub async fn project_undo(app: AppHandle, project: State<'_, Project>, id: String) -> Result<Change, String> {
@@ -355,6 +457,14 @@ pub async fn project_changes(app: AppHandle, project: State<'_, Project>) -> Res
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn edit(path: &str, text: &str, expected: &str) -> Edit {
+        Edit { path: path.into(), text: text.into(), expected: expected.into() }
+    }
+    /// Most tests change one file.
+    fn apply(root: &Path, backups: &Path, path: &str, text: &str, expected: &str) -> Result<Change, String> {
+        super::apply(root, backups, &[edit(path, text, expected)])
+    }
 
     struct Setup {
         _dir: tempfile::TempDir,
@@ -413,6 +523,7 @@ mod tests {
         assert!(open_file(&s.root, "Assets/Linked/Private.cs").is_err());
         assert!(open_file(&s.root, "Assets/Hooks/hook.py").is_err());
         assert!(find(&s.root, "Private.cs").is_empty());
+        assert_eq!(walk(&s.root, 2_000, |_| true), ["Assets/Player.cs"]);
     }
 
     #[test]
@@ -431,6 +542,101 @@ mod tests {
         assert!(undo(&s.root, &s.backups, &change.id).is_err());
         // No draft files stay in the project.
         assert_eq!(fs::read_dir(s.root.join("Assets")).unwrap().count(), 3);
+    }
+
+    /// Two scripts, opened and with a new version each.
+    fn pair(s: &Setup) -> (PathBuf, PathBuf, Vec<Edit>) {
+        fs::write(s.root.join("Assets/Enemy.cs"), "enemy").unwrap();
+        let edits = vec![
+            edit("Assets/Player.cs", "new player", &hash(b"one\r\ntwo\r\n")),
+            edit("Assets/Enemy.cs", "new enemy", &hash(b"enemy")),
+        ];
+        (s.root.join("Assets/Player.cs"), s.root.join("Assets/Enemy.cs"), edits)
+    }
+    #[test]
+    fn several_files_change_and_come_back_together() {
+        let s = setup();
+        let (player, enemy, edits) = pair(&s);
+        let change = super::apply(&s.root, &s.backups, &edits).unwrap();
+        assert_eq!((fs::read(&player).unwrap(), fs::read(&enemy).unwrap()), (b"new player".to_vec(), b"new enemy".to_vec()));
+        assert_eq!(changes(&s.root, &s.backups)[0].more[0].path, "Assets/Enemy.cs");
+        // Newer work in one file keeps both as they are.
+        fs::write(&enemy, "newer").unwrap();
+        assert!(undo(&s.root, &s.backups, &change.id).unwrap_err().contains("newer work"));
+        assert_eq!((fs::read(&player).unwrap(), fs::read(&enemy).unwrap()), (b"new player".to_vec(), b"newer".to_vec()));
+        fs::write(&enemy, "new enemy").unwrap();
+        // A damaged copy of one file also stops both.
+        let copy = s.backups.join(&change.id).join("original-1");
+        fs::write(&copy, "broken").unwrap();
+        assert!(undo(&s.root, &s.backups, &change.id).unwrap_err().contains("damaged"));
+        assert_eq!(fs::read(&player).unwrap(), b"new player");
+        fs::write(&copy, "enemy").unwrap();
+        // As after a crash between two swaps: one file is already the old one.
+        fs::write(&player, "one\r\ntwo\r\n").unwrap();
+        assert!(undo(&s.root, &s.backups, &change.id).unwrap().undone);
+        assert_eq!((fs::read(&player).unwrap(), fs::read(&enemy).unwrap()), (b"one\r\ntwo\r\n".to_vec(), b"enemy".to_vec()));
+        assert_eq!(fs::read_dir(s.root.join("Assets")).unwrap().count(), 4);
+    }
+
+    #[test]
+    fn writes_all_files_or_none() {
+        let s = setup();
+        let (player, enemy, edits) = pair(&s);
+        let same = || {
+            assert_eq!(fs::read(&player).unwrap(), b"one\r\ntwo\r\n");
+            assert!(changes(&s.root, &s.backups).is_empty());
+            assert_eq!(fs::read_dir(s.root.join("Assets")).unwrap().count(), 4);
+        };
+        let with = |path: &str, text: &str, expected: &str| {
+            let list = [edit(&edits[0].path, &edits[0].text, &edits[0].expected), edit(path, text, expected)];
+            super::apply(&s.root, &s.backups, &list).unwrap_err()
+        };
+        assert_eq!(with("Assets/Enemy.cs", "x", &hash(b"older")), CHANGED);
+        assert!(with("Assets/Enemy.cs", "enemy", &hash(b"enemy")).contains("Nothing changed"));
+        assert!(with("../Secret/Private.cs", "x", &hash(b"private")).contains("inside"));
+        assert!(with("Assets/Player.cs", "x", &edits[0].expected).contains("twice"));
+        same();
+        assert!(super::apply(&s.root, &s.backups, &[]).is_err());
+        let six: Vec<Edit> = (0..6).map(|n| edit(&format!("Assets/{n}.cs"), "x", "")).collect();
+        assert!(super::apply(&s.root, &s.backups, &six).unwrap_err().contains("between 1 and 5"));
+        let normal = fs::metadata(&enemy).unwrap().permissions();
+        let mut locked = normal.clone();
+        locked.set_readonly(true);
+        fs::set_permissions(&enemy, locked).unwrap();
+        assert!(super::apply(&s.root, &s.backups, &edits).unwrap_err().contains("read-only"));
+        fs::set_permissions(&enemy, normal).unwrap();
+        same();
+        // Another program lets this file be read, but not replaced.
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::OpenOptionsExt;
+            let held = fs::OpenOptions::new().read(true).share_mode(1).open(&enemy).unwrap();
+            assert!(super::apply(&s.root, &s.backups, &edits).unwrap_err().contains("not changed"));
+            same();
+            drop(held);
+            let change = super::apply(&s.root, &s.backups, &edits).unwrap();
+            let held = fs::OpenOptions::new().read(true).share_mode(1).open(&enemy).unwrap();
+            assert!(undo(&s.root, &s.backups, &change.id).is_err());
+            assert_eq!(fs::read(&player).unwrap(), b"new player");
+            drop(held);
+            assert!(undo(&s.root, &s.backups, &change.id).is_ok());
+        }
+    }
+
+    #[test]
+    fn undoes_changes_saved_by_older_versions() {
+        let s = setup();
+        let id = uuid::Uuid::new_v4().to_string();
+        let folder = s.backups.join(&id);
+        fs::create_dir_all(&folder).unwrap();
+        fs::write(folder.join("original"), "old").unwrap();
+        fs::write(folder.join("change.json"), serde_json::json!({
+            "id": id, "root": shown(&s.root), "path": "Assets/Player.cs", "time": 1,
+            "before": hash(b"old"), "after": hash(b"one\r\ntwo\r\n"), "undone": false,
+        }).to_string()).unwrap();
+        assert_eq!(changes(&s.root, &s.backups)[0].first.path, "Assets/Player.cs");
+        assert!(undo(&s.root, &s.backups, &id).unwrap().undone);
+        assert_eq!(fs::read(s.root.join("Assets/Player.cs")).unwrap(), b"old");
     }
 
     #[test]

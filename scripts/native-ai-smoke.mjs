@@ -187,6 +187,9 @@ async function accountCheck(page) {
   await page.evaluate(() => (location.hash = "#/assistant"));
   await saved.click();
   await expect(page.getByRole("log")).toContainText("closest matches");
+  // Short questions once had a scrollbar beside them.
+  const title = page.getByRole("log").locator("h3").first();
+  expect(await title.evaluate((e) => e.scrollHeight - e.clientHeight)).toBe(0);
   await account("delete", { current: first.password });
   await expect(page.getByText("Guest chats are never saved.")).toBeVisible();
   log("saved chats: kept after a reload, closed to another account");
@@ -457,6 +460,50 @@ try {
     ]);
     await page.screenshot({ path: join(shots, "project-undone.png") });
     log("undo, and refuse when the file is newer: ok");
+    // An error that involves two scripts, changed by hand and undone together.
+    const helper = join(project, "Assets", "Scripts", "SpeedSource.cs");
+    const old =
+      "public class SpeedSource\r\n{\r\n    float speed = 5;\r\n}\r\n";
+    const using = broken.replace("* 5", "* new SpeedSource().speed");
+    writeFileSync(helper, old);
+    writeFileSync(script, using);
+    await page
+      .getByLabel("Paste the error message")
+      .fill(
+        "Assets/Scripts/PlayerMovement.cs(8,60): error CS0122: 'SpeedSource.speed' is inaccessible due to its protection level",
+      );
+    await page.getByRole("button", { name: "Find the problem" }).click();
+    await page.getByRole("button", { name: "Open SpeedSource.cs" }).click();
+    await page.getByRole("button", { name: "Edit it myself" }).click();
+    await page.getByRole("button", { name: "Edit SpeedSource.cs" }).click();
+    for (const [name, from, to] of [
+      ["PlayerMovement.cs", "Vector2.right", "Vector2.left"],
+      ["SpeedSource.cs", "float speed", "public float speed"],
+    ]) {
+      const box = page
+        .getByRole("region", { name: "Change " + name })
+        .getByLabel(/^New code for lines/);
+      await box.fill((await box.inputValue()).replace(from, to));
+    }
+    const both = page.getByRole("button", {
+      name: "Apply the selected changes (2)",
+    });
+    await both.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: join(shots, "project-two-files.png") });
+    expect(readFileSync(helper, "utf8")).toBe(old);
+    await both.click();
+    await expect(page.getByText(/These files were changed/)).toBeVisible();
+    expect(readFileSync(helper, "utf8")).toBe(
+      old.replace("float", "public float"),
+    );
+    expect(readFileSync(script, "utf8")).toBe(using.replace("right", "left"));
+    await page
+      .getByRole("button", { name: /^Undo the change to .*SpeedSource/ })
+      .click();
+    await expect(page.getByText(/These files are back/)).toBeVisible();
+    expect(readFileSync(helper, "utf8")).toBe(old);
+    expect(readFileSync(script, "utf8")).toBe(using);
+    log("two scripts: changed and undone together");
     const outside = await page.evaluate(() =>
       Promise.all(
         ["../secret.cs", "C:/Windows/win.cs", ".git/a.py"].map((path) =>

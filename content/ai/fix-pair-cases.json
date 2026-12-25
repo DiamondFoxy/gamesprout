@@ -1,0 +1,434 @@
+[
+  {
+    "name": "private method in the other script",
+    "engine": "Unity",
+    "line": 11,
+    "log": "Assets/Bullet.cs(11,20): error CS0122: 'Health.TakeDamage(int)' is inaccessible due to its protection level",
+    "files": [
+      {
+        "path": "Assets/Bullet.cs",
+        "code": [
+          "using UnityEngine;",
+          "",
+          "public class Bullet : MonoBehaviour",
+          "{",
+          "    public int damage = 10;",
+          "",
+          "    void OnCollisionEnter2D(Collision2D other)",
+          "    {",
+          "        Health health = other.gameObject.GetComponent<Health>();",
+          "        if (health != null)",
+          "            health.TakeDamage(damage);",
+          "        Destroy(gameObject);",
+          "    }",
+          "}"
+        ]
+      },
+      {
+        "path": "Assets/Health.cs",
+        "code": [
+          "using UnityEngine;",
+          "",
+          "public class Health : MonoBehaviour",
+          "{",
+          "    public int current = 100;",
+          "",
+          "    void TakeDamage(int amount)",
+          "    {",
+          "        current -= amount;",
+          "        if (current <= 0)",
+          "            Destroy(gameObject);",
+          "    }",
+          "}"
+        ]
+      }
+    ],
+    "pass": [
+      {
+        "1": {
+          "want": ["(public|internal)\\s+void\\s+TakeDamage\\(int"]
+        }
+      }
+    ]
+  },
+  {
+    "name": "singleton never assigned",
+    "engine": "Unity",
+    "line": 8,
+    "log": "NullReferenceException: Object reference not set to an instance of an object\nCoin.OnTriggerEnter2D (UnityEngine.Collider2D other) (at Assets/Coin.cs:8)",
+    "files": [
+      {
+        "path": "Assets/Coin.cs",
+        "code": [
+          "using UnityEngine;",
+          "",
+          "public class Coin : MonoBehaviour",
+          "{",
+          "    void OnTriggerEnter2D(Collider2D other)",
+          "    {",
+          "        if (!other.CompareTag(\"Player\")) return;",
+          "        ScoreManager.instance.AddScore(1);",
+          "        Destroy(gameObject);",
+          "    }",
+          "}"
+        ]
+      },
+      {
+        "path": "Assets/ScoreManager.cs",
+        "code": [
+          "using UnityEngine;",
+          "",
+          "public class ScoreManager : MonoBehaviour",
+          "{",
+          "    public static ScoreManager instance;",
+          "    public int score;",
+          "",
+          "    void Start()",
+          "    {",
+          "        score = 0;",
+          "    }",
+          "",
+          "    public void AddScore(int amount)",
+          "    {",
+          "        score += amount;",
+          "    }",
+          "}"
+        ]
+      }
+    ],
+    "pass": [
+      {
+        "1": {
+          "want": ["\\binstance\\s*=\\s*this"]
+        }
+      }
+    ]
+  },
+  {
+    "name": "event has one more value",
+    "engine": "Unity",
+    "line": 10,
+    "log": "Assets/HealthBar.cs(10,34): error CS0123: No overload for 'UpdateBar' matches delegate 'Action<int, int>'",
+    "files": [
+      {
+        "path": "Assets/HealthBar.cs",
+        "code": [
+          "using UnityEngine;",
+          "",
+          "public class HealthBar : MonoBehaviour",
+          "{",
+          "    public PlayerHealth player;",
+          "    public UnityEngine.UI.Slider slider;",
+          "",
+          "    void OnEnable()",
+          "    {",
+          "        player.HealthChanged += UpdateBar;",
+          "    }",
+          "",
+          "    void OnDisable()",
+          "    {",
+          "        player.HealthChanged -= UpdateBar;",
+          "    }",
+          "",
+          "    void UpdateBar(int current)",
+          "    {",
+          "        slider.value = (float)current / player.maximum;",
+          "    }",
+          "}"
+        ]
+      },
+      {
+        "path": "Assets/PlayerHealth.cs",
+        "code": [
+          "using UnityEngine;",
+          "using System;",
+          "",
+          "public class PlayerHealth : MonoBehaviour",
+          "{",
+          "    public event Action<int, int> HealthChanged;",
+          "    [SerializeField] int maximum = 100;",
+          "    int current = 100;",
+          "",
+          "    public void Damage(int amount)",
+          "    {",
+          "        current -= amount;",
+          "        HealthChanged?.Invoke(current, maximum);",
+          "    }",
+          "}"
+        ]
+      }
+    ],
+    "pass": [
+      {
+        "0": {
+          "want": ["UpdateBar\\(int\\s+\\w+,\\s*int\\s+\\w+\\)"],
+          "avoid": ["player\\.maximum"]
+        }
+      },
+      {
+        "0": {
+          "want": ["UpdateBar\\(int\\s+\\w+,\\s*int\\s+\\w+\\)"]
+        },
+        "1": {
+          "want": ["public\\s+int\\s+maximum"]
+        }
+      }
+    ]
+  },
+  {
+    "name": "new setting used by both scripts",
+    "engine": "Unity",
+    "line": 10,
+    "log": "Assets/Spawner.cs(10,15): error CS1061: 'Enemy' does not contain a definition for 'Setup' and no accessible extension method 'Setup' accepting a first argument of type 'Enemy' could be found\nAssets/Spawner.cs(11,41): error CS0122: 'Enemy.speed' is inaccessible due to its protection level",
+    "files": [
+      {
+        "path": "Assets/Spawner.cs",
+        "code": [
+          "using UnityEngine;",
+          "",
+          "public class Spawner : MonoBehaviour",
+          "{",
+          "    public Enemy prefab;",
+          "",
+          "    public void Spawn(int wave)",
+          "    {",
+          "        Enemy enemy = Instantiate(prefab, transform.position, Quaternion.identity);",
+          "        enemy.Setup(100 + wave * 10);",
+          "        Debug.Log(\"Speed: \" + enemy.speed);",
+          "    }",
+          "}"
+        ]
+      },
+      {
+        "path": "Assets/Enemy.cs",
+        "code": [
+          "using UnityEngine;",
+          "",
+          "public class Enemy : MonoBehaviour",
+          "{",
+          "    int health = 100;",
+          "    float speed = 2f;",
+          "",
+          "    void Update()",
+          "    {",
+          "        transform.Translate(Vector3.left * speed * Time.deltaTime);",
+          "    }",
+          "}"
+        ]
+      }
+    ],
+    "pass": [
+      {
+        "1": {
+          "want": [
+            "public\\s+void\\s+Setup\\(int",
+            "public\\s+float\\s+[sS]peed"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "an error in each script",
+    "engine": "Unity",
+    "line": 9,
+    "log": "Assets/Door.cs(9,22): error CS1061: 'Inventory' does not contain a definition for 'HasKey'\nAssets/Inventory.cs(11,9): error CS0103: The name 'item' does not exist in the current context",
+    "files": [
+      {
+        "path": "Assets/Door.cs",
+        "code": [
+          "using UnityEngine;",
+          "",
+          "public class Door : MonoBehaviour",
+          "{",
+          "    public Inventory inventory;",
+          "",
+          "    void OnTriggerEnter2D(Collider2D other)",
+          "    {",
+          "        if (other.CompareTag(\"Player\") && inventory.HasKey(\"Gold\"))",
+          "            Destroy(gameObject);",
+          "    }",
+          "}"
+        ]
+      },
+      {
+        "path": "Assets/Inventory.cs",
+        "code": [
+          "using UnityEngine;",
+          "using System.Collections.Generic;",
+          "",
+          "public class Inventory : MonoBehaviour",
+          "{",
+          "    List<string> items = new List<string>();",
+          "",
+          "    public bool Has(string name)",
+          "    {",
+          "        return items.Contains(name);",
+          "    }",
+          "",
+          "    public void Add(string name)",
+          "    {",
+          "        item.Add(name);",
+          "    }",
+          "}"
+        ]
+      }
+    ],
+    "pass": [
+      {
+        "0": {
+          "want": ["inventory\\.Has\\("]
+        },
+        "1": {
+          "want": ["\\bitems\\.Add\\(name\\)", "bool Has\\("]
+        }
+      },
+      {
+        "1": {
+          "want": ["\\bitems\\.Add\\(name\\)", "bool HasKey\\("]
+        }
+      }
+    ]
+  },
+  {
+    "name": "signal declared without its value",
+    "engine": "Godot",
+    "line": 6,
+    "log": "E 0:00:03:0112   Error calling from signal 'hit' to callable: 'CharacterBody2D(player.gd)::_on_hit': Method expected 1 arguments, but called with 0.\n   at: res://player.gd:6",
+    "files": [
+      {
+        "path": "player.gd",
+        "code": [
+          "extends CharacterBody2D",
+          "",
+          "var health := 100",
+          "",
+          "func _ready():",
+          "\t$Hurtbox.hit.connect(_on_hit)",
+          "",
+          "func _on_hit(amount):",
+          "\thealth -= amount",
+          "\tif health <= 0:",
+          "\t\tqueue_free()"
+        ]
+      },
+      {
+        "path": "hurtbox.gd",
+        "code": [
+          "extends Area2D",
+          "",
+          "signal hit",
+          "",
+          "@export var damage := 10",
+          "",
+          "func _on_body_entered(body):",
+          "\tif body.is_in_group(\"bullets\"):",
+          "\t\thit.emit()"
+        ]
+      }
+    ],
+    "pass": [
+      {
+        "1": {
+          "want": ["hit\\.emit\\(\\s*\\w+"]
+        }
+      }
+    ]
+  },
+  {
+    "name": "renamed function and variable",
+    "engine": "Godot",
+    "line": 7,
+    "log": "SCRIPT ERROR: Invalid call. Nonexistent function 'add_points' in base 'Node (game.gd)'.\n   at: _on_body_entered (res://coin.gd:7)",
+    "files": [
+      {
+        "path": "coin.gd",
+        "code": [
+          "extends Area2D",
+          "",
+          "@export var value := 5",
+          "",
+          "func _on_body_entered(body):",
+          "\tif body.name == \"Player\":",
+          "\t\tGame.add_points(value)",
+          "\t\tqueue_free()"
+        ]
+      },
+      {
+        "path": "game.gd",
+        "code": [
+          "extends Node",
+          "",
+          "signal score_changed(new_score)",
+          "var score := 0",
+          "",
+          "func add_score(amount):",
+          "\tpoints += amount",
+          "\tscore_changed.emit(score)"
+        ]
+      }
+    ],
+    "pass": [
+      {
+        "0": {
+          "want": ["Game\\.add_score\\("]
+        },
+        "1": {
+          "want": ["\\bscore \\+= amount", "func add_score\\("]
+        }
+      },
+      {
+        "1": {
+          "want": ["\\bscore \\+= amount", "func add_points\\("]
+        }
+      }
+    ]
+  },
+  {
+    "name": "module does not return its table",
+    "engine": "Roblox",
+    "line": 5,
+    "log": "ServerScriptService.Shop:2: Requested module experienced an error while loading\nModule code did not return exactly one value\nServerScriptService.Shop:5: attempt to index nil with 'GetPrice'",
+    "files": [
+      {
+        "path": "Shop.server.lua",
+        "code": [
+          "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")",
+          "local Prices = require(ReplicatedStorage.Prices)",
+          "",
+          "local function buy(player, item)",
+          "\tlocal price = Prices.GetPrice(item)",
+          "\tlocal coins = player.leaderstats.Coins",
+          "\tif coins.Value >= price then",
+          "\t\tcoins.Value -= price",
+          "\tend",
+          "end",
+          "",
+          "ReplicatedStorage.Buy.OnServerEvent:Connect(buy)"
+        ]
+      },
+      {
+        "path": "Prices.lua",
+        "code": [
+          "local Prices = {}",
+          "",
+          "local list = {",
+          "\tSword = 100,",
+          "\tShield = 80,",
+          "}",
+          "",
+          "function Prices.GetPrice(item)",
+          "\treturn list[item] or 0",
+          "end"
+        ]
+      }
+    ],
+    "pass": [
+      {
+        "1": {
+          "want": ["return Prices\\s*$"]
+        }
+      }
+    ]
+  }
+]

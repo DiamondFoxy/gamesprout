@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Change up to five scripts of your project together, compare each one, and undo them in one step. If one cannot be saved, none is changed.
+- Show the messages of "Fix it in your project" in Arabic.
 - Save AI Assistant chats on this device, only when you turn it on. Open, continue, rename and delete them. Attached files and error messages are never saved.
 - Empty the assistant page when another account signs in.
 - Pause an AI model download and continue it later, also after a lost connection or closing the app. The app checks the free disk space first.

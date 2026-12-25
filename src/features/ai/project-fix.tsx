@@ -1,6 +1,13 @@
 import { locale, tr } from "../../i18n";
-import { useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { Button, Card, Status } from "../../components/ui";
 import type { CodePlace, ErrorHelp } from "./errors";
 import {
@@ -17,12 +24,17 @@ import {
   currentProject,
   findInProject,
   forgetProject,
+  listProject,
+  mostFiles,
   openInProject,
   pickProject,
   projectChanges,
   undoChange,
+  type CodeChange,
+  type CodeEdit,
   type ProjectFile,
 } from "./project";
+import { relatedLine, relatedScripts } from "./related";
 import { countUse } from "./settings";
 import { canFixCode, cancelAnswer, chat } from "./service";
 
@@ -35,6 +47,9 @@ const local = {
 } as const;
 const reason = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
+const nameOf = (path: string) => path.split("/").at(-1)!;
+const pathsOf = (change: CodeChange) =>
+  [change, ...(change.more ?? [])].map(({ path }) => path).join(", ");
 type Model = { id: string | null; context: number; engine: string };
 
 /** Lets the learner compare, apply and undo code changes in one folder. */
@@ -51,6 +66,11 @@ export function ProjectFix({
 }) {
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
   const [choice, setChoice] = useState("");
+  /** Other scripts the learner opened for this error. */
+  const [others, setOthers] = useState<{ for: string; paths: string[] }>();
+  /** New versions that are not saved yet, by editor. */
+  const [edits, setEdits] = useState<Record<string, CodeEdit | undefined>>({});
+  const [left, setLeft] = useState<string[]>([]);
   const folder = useQuery({
     queryKey: ["ai-project"],
     queryFn: currentProject,
@@ -77,6 +97,29 @@ export function ProjectFix({
     enabled: Boolean(root && path),
     ...local,
   });
+  const scope = [root, path, problem?.log].join("\n");
+  const added = others?.for === scope ? others.paths : [];
+  const addedFiles = useQueries({
+    queries: added.map((name) => ({
+      queryKey: ["ai-project-file", root, name],
+      queryFn: () => openInProject(name),
+      ...local,
+    })),
+  });
+  const scripts = useQuery({
+    queryKey: ["ai-project-list", root],
+    queryFn: listProject,
+    enabled: Boolean(root && file.data && place),
+    ...local,
+  });
+  // An editor starts again when its file or the error is another one.
+  const editor = (item: ProjectFile) =>
+    [root, item.path, item.sha256, problem?.log].join("\n");
+  const open = [file, ...addedFiles].flatMap(({ data }) => data ?? []);
+  const ready = open.flatMap((item) => {
+    const edit = edits[editor(item)];
+    return edit && !left.includes(editor(item)) ? [edit] : [];
+  });
 
   async function run(task: () => Promise<string | undefined>) {
     setMessage(undefined);
@@ -92,7 +135,48 @@ export function ProjectFix({
       if (await pickProject()) await folder.refetch();
       return undefined;
     });
-  const refresh = () => Promise.all([changes.refetch(), file.refetch()]);
+  const refresh = () =>
+    Promise.all([
+      changes.refetch(),
+      file.refetch(),
+      ...addedFiles.map((item) => item.refetch()),
+    ]);
+  const apply = (list: CodeEdit[]) =>
+    run(async () => {
+      setBusy(true);
+      try {
+        const change = await applyChange(list);
+        await refresh();
+        return tr(
+          list.length > 1
+            ? "These files were changed: {files}. Run your game again to check the fix."
+            : "{files} was changed. Run your game again to check the fix.",
+          { files: pathsOf(change) },
+        );
+      } finally {
+        setBusy(false);
+      }
+    });
+  const common = { model, busy, setBusy };
+  const reported = file.data?.text.split(/\r\n|\r|\n/)[(place?.line ?? 0) - 1];
+  const choices = (scripts.data ?? []).filter(
+    (name) => name !== path && !added.includes(name),
+  );
+  const add = (name: string) =>
+    setOthers({ for: scope, paths: [...added, name] });
+
+  /** Only shown when several scripts are open. */
+  function include(item: ProjectFile) {
+    if (!added.length) return undefined;
+    const key = editor(item);
+    return {
+      on: !left.includes(key),
+      set: (on: boolean) =>
+        setLeft((all) =>
+          on ? all.filter((other) => other !== key) : [...all, key],
+        ),
+    };
+  }
 
   return (
     <Card className="stack ai-ask">
@@ -168,27 +252,143 @@ export function ProjectFix({
       {root && file.isError && <Status error>{reason(file.error)}</Status>}
       {root && file.data && place && problem && (
         <EditFile
-          key={root + file.data.path + file.data.sha256 + problem.log}
+          key={editor(file.data)}
           file={file.data}
           line={place.line}
           log={problem.log}
           help={problem.help}
-          model={model}
-          busy={busy}
-          setBusy={setBusy}
-          apply={(text) =>
-            run(async () => {
-              setBusy(true);
-              try {
-                await applyChange(file.data, text);
-                await refresh();
-                return `${file.data.path} was changed. Run your game again to check the fix.`;
-              } finally {
-                setBusy(false);
-              }
-            })
+          {...common}
+          id={editor(file.data)}
+          store={setEdits}
+          apply={
+            added.length
+              ? undefined
+              : (text) => apply([{ file: file.data, text }])
           }
+          include={include(file.data)}
         />
+      )}
+      {root && file.data && place && problem && (
+        <section className="stack" aria-label={tr("Other scripts")}>
+          <h3>{tr("Other scripts")}</h3>
+          <p>
+            {tr(
+              "The cause can be in another script. Open the scripts that work together. Check that the names match, that methods get the right values, and that what one script uses from another is public.",
+            )}
+          </p>
+          <p className="small">
+            {tr(
+              "Here you make the change yourself. In our tests, the AI models were wrong too often when an error involved two scripts.",
+            )}
+          </p>
+          {scripts.isError && <Status error>{reason(scripts.error)}</Status>}
+          {added.length + 1 < mostFiles ? (
+            <>
+              <div className="actions">
+                {relatedScripts(
+                  choices,
+                  file.data,
+                  place.line,
+                  problem.log,
+                ).map((name) => (
+                  <Button
+                    key={name}
+                    disabled={busy}
+                    title={name}
+                    onClick={() => add(name)}
+                  >
+                    {tr("Open {name}", { name: nameOf(name) })}
+                  </Button>
+                ))}
+              </div>
+              {choices.length > 0 && (
+                <label>
+                  {tr("Open another script")}
+                  <select
+                    value=""
+                    disabled={busy}
+                    onChange={(event) => add(event.target.value)}
+                  >
+                    <option value="" disabled>
+                      {tr("Choose a script")}
+                    </option>
+                    {choices.map((name) => (
+                      <option key={name}>{name}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </>
+          ) : (
+            <p className="small">
+              {tr("You can change up to {count} files at a time.", {
+                count: mostFiles,
+              })}
+            </p>
+          )}
+        </section>
+      )}
+      {root &&
+        problem &&
+        addedFiles.map((item, index) => {
+          const name = added[index];
+          const close = () =>
+            setOthers({
+              for: scope,
+              paths: added.filter((other) => other !== name),
+            });
+          return item.data ? (
+            <EditFile
+              key={editor(item.data)}
+              file={item.data}
+              line={relatedLine(item.data.text, reported ?? "")}
+              log={problem.log}
+              {...common}
+              id={editor(item.data)}
+              store={setEdits}
+              include={include(item.data)}
+              close={close}
+            />
+          ) : item.isError ? (
+            <div key={name} className="stack">
+              <Status error>{reason(item.error)}</Status>
+              <div className="actions">
+                <Button onClick={close}>
+                  {tr("Close {name}", { name: nameOf(name) })}
+                </Button>
+              </div>
+            </div>
+          ) : null;
+        })}
+      {added.length > 0 && file.data && (
+        <section className="stack" aria-label={tr("Apply together")}>
+          <h3>{tr("Apply together")}</h3>
+          <p className="small">
+            {tr(
+              "All selected files are changed together. If one cannot be saved, none is changed. Save these files in your editor first.",
+            )}
+          </p>
+          {ready.length > 0 && (
+            <ul>
+              {ready.map((edit) => (
+                <li key={edit.file.path}>
+                  <bdi>{edit.file.path}</bdi>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="actions">
+            <Button
+              variant="primary"
+              disabled={busy || !ready.length}
+              onClick={() => void apply(ready)}
+            >
+              {tr("Apply the selected changes ({count})", {
+                count: ready.length,
+              })}
+            </Button>
+          </div>
+        </section>
       )}
       {message && <Status error={message.error}>{message.text}</Status>}
       {root && Boolean(changes.data?.length) && (
@@ -198,7 +398,7 @@ export function ProjectFix({
             {changes.data!.map((change) => (
               <li key={change.id}>
                 <span>
-                  {change.path}
+                  {pathsOf(change)}
                   <small>
                     {new Date(change.time).toLocaleString(locale())}
                   </small>
@@ -209,13 +409,18 @@ export function ProjectFix({
                   <Button
                     disabled={busy}
                     aria-label={tr("Undo the change to {path}", {
-                      path: change.path,
+                      path: pathsOf(change),
                     })}
                     onClick={() =>
                       void run(async () => {
                         await undoChange(change.id);
                         await refresh();
-                        return `${change.path} is back to how it was before the change.`;
+                        return tr(
+                          change.more?.length
+                            ? "These files are back to how they were before the change: {files}."
+                            : "{files} is back to how it was before the change.",
+                          { files: pathsOf(change) },
+                        );
                       })
                     }
                   >
@@ -239,7 +444,11 @@ function EditFile({
   model,
   busy,
   setBusy,
+  id,
+  store,
   apply,
+  include,
+  close,
 }: {
   file: ProjectFile;
   line: number;
@@ -248,15 +457,37 @@ function EditFile({
   model: Model;
   busy: boolean;
   setBusy: (busy: boolean) => void;
-  apply: (text: string) => Promise<void>;
+  id: string;
+  /** Where the card keeps the new version of the whole file. */
+  store: Dispatch<SetStateAction<Record<string, CodeEdit | undefined>>>;
+  /** Saves only this file. Left out when several scripts are open. */
+  apply?: (text: string) => Promise<void>;
+  include?: { on: boolean; set: (on: boolean) => void };
+  /** Set for another script that the learner opened. */
+  close?: () => void;
 }) {
-  const [draft, setDraft] = useState<{ section: Section; text: string }>();
+  const [draft, showDraft] = useState<{ section: Section; text: string }>();
+  const [start, setStart] = useState(line);
+  const length = file.text.split(/\r\n|\r|\n/).length;
+  function setDraft(next?: { section: Section; text: string }) {
+    showDraft(next);
+    const text = next && replaceSection(file.text, next.section, next.text);
+    store((all) => ({
+      ...all,
+      [id]: text && text !== file.text ? { file, text } : undefined,
+    }));
+  }
+  // An editor that closes must not leave a change that nobody can see.
+  useEffect(
+    () => () => store((all) => ({ ...all, [id]: undefined })),
+    [store, id],
+  );
   const [writing, setWriting] = useState(false);
   const [problem, setProblem] = useState("");
   const stopped = useRef(false);
   // The model reads the code once and writes it once, so both must fit.
   const room = Math.min(((model.context - 900) / 2) * 3, 5000);
-  const name = file.path.split("/").at(-1);
+  const name = nameOf(file.path);
 
   async function suggest() {
     const section = pickSection(file.text, line, room);
@@ -299,15 +530,27 @@ function EditFile({
   return (
     <section className="stack" aria-label={tr("Change {name}", { name })}>
       <h3>{file.path}</h3>
-      {!canFixCode(model.id) && (
+      {!close && !canFixCode(model.id) && (
         <p>
           {tr(
             "To get a suggested fix, turn on the Standard or Advanced model under Local AI. Smaller models made too many mistakes in our tests. You can still edit the code yourself.",
           )}
         </p>
       )}
+      {close && !draft && length > 90 && (
+        <label>
+          {tr("Line to change (1 to {count})", { count: length })}
+          <input
+            type="number"
+            min={1}
+            max={length}
+            value={start || ""}
+            onChange={(event) => setStart(Number(event.target.value))}
+          />
+        </label>
+      )}
       <div className="actions">
-        {canFixCode(model.id) && (
+        {!close && canFixCode(model.id) && (
           <Button
             variant={draft ? "secondary" : "primary"}
             disabled={busy}
@@ -320,12 +563,17 @@ function EditFile({
           <Button
             disabled={busy}
             onClick={() => {
-              const section = pickSection(file.text, line);
+              const section = pickSection(file.text, start);
               setProblem("");
               setDraft({ section, text: section.text });
             }}
           >
-            {tr("Edit it myself")}
+            {close ? tr("Edit {name}", { name }) : tr("Edit it myself")}
+          </Button>
+        )}
+        {close && (
+          <Button variant="quiet" disabled={busy} onClick={close}>
+            {tr("Close {name}", { name })}
           </Button>
         )}
         {writing && (
@@ -371,24 +619,38 @@ function EditFile({
           )}
           {warnings.map((warning) => (
             <p key={warning} className="ai-warning">
-              {warning}
+              {tr(warning)}
             </p>
           ))}
+          {include && changed && (
+            <label className="bar">
+              <input
+                type="checkbox"
+                checked={include.on}
+                onChange={(event) => include.set(event.target.checked)}
+              />
+              {tr("Include the change to {name}", { name })}
+            </label>
+          )}
           <p className="small">
             {tr(
               "Read the change before you apply it. Save this file in your editor first.",
             )}
           </p>
           <div className="actions">
-            <Button
-              variant="primary"
-              disabled={!changed || busy}
-              onClick={() =>
-                void apply(replaceSection(file.text, draft.section, draft.text))
-              }
-            >
-              {tr("Apply to {name}", { name })}
-            </Button>
+            {apply && (
+              <Button
+                variant="primary"
+                disabled={!changed || busy}
+                onClick={() =>
+                  void apply(
+                    replaceSection(file.text, draft.section, draft.text),
+                  )
+                }
+              >
+                {tr("Apply to {name}", { name })}
+              </Button>
+            )}
             <Button
               variant="quiet"
               disabled={busy}
@@ -404,6 +666,7 @@ function EditFile({
 }
 
 function Comparison({ section, text }: { section: Section; text: string }) {
+  const id = useId();
   const lines = diffLines(section.text, text, section.from);
   // Show changed lines with three lines around them.
   const near = lines.map((_, index) =>
@@ -413,8 +676,8 @@ function Comparison({ section, text }: { section: Section; text: string }) {
   );
   return (
     <div>
-      <h4 id="ai-compare">{tr("What changes")}</h4>
-      <pre className="ai-excerpt" tabIndex={0} aria-labelledby="ai-compare">
+      <h4 id={id}>{tr("What changes")}</h4>
+      <pre className="ai-excerpt" tabIndex={0} aria-labelledby={id}>
         {lines.map((line, index) =>
           near[index] ? (
             <span key={index} className={"ai-diff ai-diff-" + line.kind}>

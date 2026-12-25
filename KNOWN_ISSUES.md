@@ -178,6 +178,13 @@
 - Asking again, or choosing "Ask the AI too", counts as a new question. Game ideas and the first step of "Fix an error" are not counted.
 - Someone with full access to the computer's files could change the settings outside the app.
 
+## Changes to several scripts
+
+- The AI does not suggest changes across scripts. The best model solved 9 of 24 tries, and some wrong answers looked right.
+- The scripts that are offered are found by file name. A class in a file with another name has to be opened from the list. The list shows the first 2,000 code files.
+- If the computer loses power exactly while the files are being swapped, one can be new and another old. Undo puts all of them back.
+- A new script cannot be created here, and scenes, prefabs and settings cannot be changed.
+
 ## Saved assistant chats
 
 - Chats are not encrypted. Someone with full access to this computer's files could read them.
@@ -186,4 +193,3 @@
 - Chats are not in the daily copies or in the account backup file, so they cannot be restored.
 - While an admin has turned the assistant off, saved chats cannot be opened or deleted. They come back when it is turned on.
 - The web version has no accounts on the device, so it cannot save chats.
-- In the Windows app, a tiny scrollbar can show beside a short question in the chat (`.ai-entry h3` in `assistant.css`).
