@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Make lines, shapes and text in the labs easy to see in every colour theme, and the icon of the open page in the side menu.
 - Fix pulling the crate, the bones and the hand on phones. The page took the finger away after a few pixels.
 - Add 3D basics to the Animation Lab: move, turn and scale a box with the axes of Unity, Unreal or Godot.
 - Fix restoring a progress backup. The app refused good backups with "Invalid backup state." Backups made with older versions work again.

@@ -4,25 +4,11 @@ import type { Preferences } from "../../lib/preferences";
 import {
   appearanceDefaults,
   availableTheme,
-  luminance,
   presets,
   publishedThemes,
-  ratio,
-  type Palette,
+  themeStyle,
+  variables,
 } from "./themes";
-const variables: Record<keyof Palette, string> = {
-  primary: "--accent",
-  secondary: "--border",
-  accent: "--free",
-  background: "--bg",
-  sidebar: "--side",
-  cards: "--card",
-  text: "--text",
-  muted: "--muted",
-  success: "--success",
-  warning: "--warning",
-  error: "--danger",
-};
 const fonts: Record<string, string> = {
   Inter: 'Inter, "Segoe UI", sans-serif',
   Poppins: 'Poppins, "Segoe UI", sans-serif',
@@ -76,21 +62,12 @@ export function useThemeRuntime(
       preferences.theme !== "dark" &&
       !(pro && app.highContrast);
     const colors = legacy ? undefined : theme?.colors;
-    for (const [channel, variable] of Object.entries(variables)) {
-      if (colors) style.setProperty(variable, colors[channel as keyof Palette]);
-      else if (!["--accent", "--card"].includes(variable))
-        style.removeProperty(variable);
-    }
-    if (colors) {
-      style.colorScheme =
-        luminance(colors.background) > 0.45 ? "light" : "dark";
-      style.setProperty(
-        "--on-accent",
-        ratio(colors.primary, "#ffffff") >= ratio(colors.primary, "#131320")
-          ? "#ffffff"
-          : "#131320",
-      );
-    } else style.removeProperty("color-scheme");
+    if (colors)
+      for (const [name, value] of Object.entries(themeStyle(colors)))
+        style.setProperty(name, value);
+    else
+      for (const name of [...Object.values(variables), "color-scheme"])
+        if (!["--accent", "--card"].includes(name)) style.removeProperty(name);
     root.dataset.corner = pro ? app.corner : "medium";
     root.dataset.sidebarSide = pro ? app.side : "left";
     root.dataset.sidebarIcons = String(pro && app.icons);

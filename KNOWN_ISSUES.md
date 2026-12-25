@@ -11,13 +11,19 @@
 **Design system**
 
 - The Figma components show the Dark theme only. The free Figma plan allows one theme for variables. The other themes are there as colour styles.
-- The page does not follow the app by itself. Measure and make it again after a design change.
+- The page does not follow the app by itself. Measure and make it again after a design change. The main colours of Ocean Blue, Forest Green and Cyber Neon changed a little in checkpoint 048 and are still the old ones in Figma.
+
+**Colour themes**
+
+- Only the labs were measured in every theme. Other pages can still have weak colours.
+- Your own themes and main colours are not measured. The labs move weak colours towards the text, but a very weak choice can still be hard to see.
+- The thin grid in 3D basics, the see-through copies of the box (onion skin) and the inside of pictures such as the cutscene are not measured.
 
 **Short videos**
 
 - The app in the videos is in English, also for Arabic pages. The subtitles and the text are translated.
 - The Arabic subtitles were not reviewed by a fluent speaker.
-- A video can look older than the app after a screen changes. Record it again with `scripts/tours/record.mjs`.
+- A video can look older than the app after a screen changes. Record it again with `scripts/tours/record.mjs`. Since checkpoint 048 the robot in the bones video has a filled body, and an outline in the app.
 - Playing was tested in Chromium and in the Windows app, not on macOS, Linux or a real phone.
 
 **Own-engine lessons**

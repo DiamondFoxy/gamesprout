@@ -55,6 +55,7 @@ function Limb({
   return (
     <g {...props}>
       <line className="reach" {...line} />
+      <line className="edge" {...line} />
       <line {...line} />
     </g>
   );

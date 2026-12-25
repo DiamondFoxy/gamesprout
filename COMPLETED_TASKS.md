@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 048 (25 December 2026)
+
+**The labs can be read in every theme**
+
+- Floors, timelines, the robot, the 3D axes, the blend ramp and other lines and shapes stand out in all 18 themes and the four older ones.
+- Ocean Blue, Forest Green and Cyber Neon have a slightly darker main colour, so white text on buttons is easier to read. This changes the whole app.
+- The icon of the open page in the side menu can be seen in light and yellow themes.
+- A test measures the contrast of every lab in every theme. It includes new themes by itself.
+
 ## Checkpoint 047 (25 December 2026)
 
 **The labs work with a finger**

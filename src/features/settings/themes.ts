@@ -49,7 +49,7 @@ export const presets: Theme[] = [
     name: "Ocean Blue",
     free: true,
     colors: palette({
-      primary: "#287cbd",
+      primary: "#277abb",
       background: "#13233a",
       sidebar: "#0e1a2d",
       cards: "#1c324c",
@@ -63,7 +63,7 @@ export const presets: Theme[] = [
     name: "Forest Green",
     free: true,
     colors: palette({
-      primary: "#388c5a",
+      primary: "#338553",
       background: "#17271e",
       sidebar: "#101c15",
       cards: "#22382a",
@@ -103,7 +103,7 @@ export const presets: Theme[] = [
     name: "Cyber Neon",
     reward: "neon",
     colors: palette({
-      primary: "#9c49f4",
+      primary: "#9a46f3",
       background: "#1c1234",
       sidebar: "#120a25",
       cards: "#261940",
@@ -337,6 +337,32 @@ export function luminance(hex: string) {
 export function ratio(first: string, second: string) {
   const values = [luminance(first), luminance(second)].sort((a, b) => b - a);
   return (values[0] + 0.05) / (values[1] + 0.05);
+}
+export const variables: Record<keyof Palette, string> = {
+  primary: "--accent",
+  secondary: "--border",
+  accent: "--free",
+  background: "--bg",
+  sidebar: "--side",
+  cards: "--card",
+  text: "--text",
+  muted: "--muted",
+  success: "--success",
+  warning: "--warning",
+  error: "--danger",
+};
+/** The CSS values that show a theme. */
+export function themeStyle(colors: Palette): Record<string, string> {
+  return {
+    ...Object.fromEntries(
+      channels.map((channel) => [variables[channel], colors[channel]]),
+    ),
+    "color-scheme": luminance(colors.background) > 0.45 ? "light" : "dark",
+    "--on-accent":
+      ratio(colors.primary, "#ffffff") >= ratio(colors.primary, "#131320")
+        ? "#ffffff"
+        : "#131320",
+  };
 }
 export function failures(colors: Palette) {
   return ["background", "sidebar", "cards"].flatMap((surface) =>

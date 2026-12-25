@@ -8,7 +8,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Unit tests (Vitest)                   | 491 passed                                                                                                                    |
 | Rust tests                            | 56 passed                                                                                                                     |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
-| Browser tests, desktop and phone size | 600 passed. 3 skipped because they need a live server, 16 because the feature is not on phones, 13 because they need a finger |
+| Browser tests, desktop and phone size | 614 passed. 3 skipped because they need a live server, 16 because the feature is not on phones, 13 because they need a finger |
 | Relay tests                           | 5 passed                                                                                                                      |
 | Lesson structure check                | Pass                                                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                                                      |
@@ -21,6 +21,12 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Colour themes in the labs** (checkpoint 048)
+
+- All seven lab tabs were measured in 18 themes and the four older ones, at desktop and phone size. Text needs 4.5 to 1, lines and shapes 3 to 1.
+- The first run failed in all seven tabs. The weakest were the timeline line (1.2), the floor and the robot (1.3), and the bones in High Contrast (1.2).
+- After the fix everything measured passes. Pictures in Pure Light, Royal Gold and High Contrast were also looked at.
 
 **Touch in the labs** (checkpoint 047)
 
