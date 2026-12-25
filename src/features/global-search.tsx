@@ -20,6 +20,7 @@ import { useSupportConfig } from "./help/service";
 import { localExercises } from "./lab/service";
 import { localQuestions } from "./knowledge/service";
 import { useCatalog } from "./learning/catalog";
+import { inEnglish } from "../components/ui";
 import { indexEntry } from "./learning/structured-content";
 import { canRead } from "./learning/model";
 import { courses } from "./chapters/catalog";
@@ -50,6 +51,8 @@ void [
 type Entry = {
   kind: Kind;
   title: string;
+  /** The course, lesson or exercise it is in. Many steps share a title. */
+  from?: string;
   detail?: string;
   to: string;
   pro?: boolean;
@@ -194,12 +197,14 @@ function SearchResults({ close }: { close: () => void }) {
         {
           kind: "Lessons",
           title: lesson.title,
+          from: lessonPath.get(lesson.path_id)?.title,
           to: "/lesson/" + lesson.id,
           pro: paid(lesson),
         },
         ...lesson.steps.map((step, i): Entry => ({
           kind: "Steps",
           title: step.title,
+          from: lesson.title,
           detail: lesson.title + " · " + step.text,
           to: "/lesson/" + lesson.id + "?step=" + (i + 1),
           pro: paid(lesson),
@@ -261,6 +266,7 @@ function SearchResults({ close }: { close: () => void }) {
         course.topics.map(([title, detail], index): Entry => ({
           kind: "Chapters",
           title,
+          from: course.title,
           detail: course.title + " · " + detail,
           to: "/chapters/" + course.id + "/" + (index + 1),
         })),
@@ -303,6 +309,7 @@ function SearchResults({ close }: { close: () => void }) {
         entries.push({
           kind: "Questions",
           title: question.prompt,
+          from: lesson.title,
           detail: lesson.title,
           to:
             "/lesson/" +
@@ -316,6 +323,7 @@ function SearchResults({ close }: { close: () => void }) {
         entries.push({
           kind: "Questions",
           title: question.prompt,
+          from: exercise.title,
           detail: exercise.title,
           to: "/code-lab?exercise=" + encodeURIComponent(exercise.id),
           pro: exercise.pro,
@@ -356,6 +364,13 @@ function SearchResults({ close }: { close: () => void }) {
   const grouped = [...new Set(matches.map((entry) => entry.kind))].flatMap(
     (kind) => matches.filter((entry) => entry.kind === kind),
   );
+  useEffect(() => {
+    // Row 0 is the start of a new list, where the search field stays in view.
+    if (active)
+      document
+        .getElementById(id + "-" + active)
+        ?.scrollIntoView({ block: "nearest" });
+  }, [active, id]);
   function select(entry: Entry) {
     try {
       localStorage.setItem(
@@ -458,8 +473,18 @@ function SearchResults({ close }: { close: () => void }) {
                 onClick={() => select(entry)}
               >
                 <Icon size={16} />{" "}
-                <span dir="auto">
-                  <Highlight value={entry.title} query={trimmed} />
+                <span className="search-result-text">
+                  <span dir="auto">
+                    <Highlight value={entry.title} query={trimmed} />
+                  </span>
+                  {entry.from && (
+                    <>
+                      {" "}
+                      <small className="muted" {...inEnglish}>
+                        {entry.from}
+                      </small>
+                    </>
+                  )}
                 </span>
                 {entry.pro && !canRead(role, true) && (
                   <Lock size={14} aria-label={tr("Locked")} />

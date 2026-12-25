@@ -1,5 +1,12 @@
 # Completed tasks
 
+## Checkpoint 021 (25 December 2026)
+
+**Clearer results in the top bar search**
+
+- Steps, questions, lessons and chapters show the name of the lesson, exercise or course they belong to. Before, 101 results were called "Try it" and 101 "Review your result".
+- The list follows the arrow keys, and the chosen filter is highlighted.
+
 ## Checkpoint 020 (25 December 2026)
 
 **Admin pages in Arabic, last part**

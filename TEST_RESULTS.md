@@ -8,7 +8,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Unit tests (Vitest)                   | 414 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 387 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
+| Browser tests, desktop and phone size | 393 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -21,6 +21,11 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Top bar search** (checkpoint 021)
+
+- "Try it", "Review your result" and a repeated question were searched in both languages on both sizes. No two results looked the same, and the window stayed inside the screen. The arrow keys were pressed 20 times, and the chosen result stayed in view and opened the right lesson.
+- In the full browser run, only the new arrow key test failed, on both sizes, because of mistakes in the test. After the test was corrected, all search tests passed. The full run was not repeated, because the app did not change.
 
 **Arabic**
 
