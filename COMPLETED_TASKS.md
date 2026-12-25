@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 047 (25 December 2026)
+
+**The labs work with a finger**
+
+- The crate, the bones and the hand can be pulled all the way on a phone. Before, the browser stopped the pull after about 20 pixels to scroll the page, because it ignores `touch-action` on shapes inside a picture.
+- A second finger on the same thing no longer makes it jump.
+- There is more room to take hold of the crate, the bones and the hand. It cannot be seen.
+- One finger scrolls past every picture and past the timeline. Only the things that can be pulled keep the finger.
+
 ## Checkpoint 046 (25 December 2026)
 
 **3D basics in the Animation Lab**

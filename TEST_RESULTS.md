@@ -2,17 +2,17 @@
 
 Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                         |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                           |
-| Unit tests (Vitest)                   | 491 passed                                                                                     |
-| Rust tests                            | 56 passed                                                                                      |
-| Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                            |
-| Browser tests, desktop and phone size | 587 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
-| Relay tests                           | 5 passed                                                                                       |
-| Lesson structure check                | Pass                                                                                           |
-| Search for the right guide            | 25 of 25                                                                                       |
-| Secret scan of the web build          | Nothing found                                                                                  |
+| Check                                 | Result                                                                                                                        |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript, ESLint, Prettier          | Pass                                                                                                                          |
+| Unit tests (Vitest)                   | 491 passed                                                                                                                    |
+| Rust tests                            | 56 passed                                                                                                                     |
+| Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
+| Browser tests, desktop and phone size | 600 passed. 3 skipped because they need a live server, 16 because the feature is not on phones, 13 because they need a finger |
+| Relay tests                           | 5 passed                                                                                                                      |
+| Lesson structure check                | Pass                                                                                                                          |
+| Search for the right guide            | 25 of 25                                                                                                                      |
+| Secret scan of the web build          | Nothing found                                                                                                                 |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Touch in the labs** (checkpoint 047)
+
+- The browser tests at phone size now send touch events. The first run failed: pulling stopped after about 20 pixels, a second finger moved the hand by 22 pixels, and the crate, the bones and the hand were only 19 to 23 pixels wide for a finger.
+- After the fix: the crate, a keyframe, a bone, the hand, the 3D picture and a slider follow the finger. The page scrolls beside them and not while something is pulled. A touch that is interrupted leaves nothing stuck. Everything that is pulled has at least 28 pixels.
+- The Create page uses dragging too, but it has a button for every item. Dragging there was not tested with touch.
+- Not tested: a real phone, the Android app and Safari.
 
 **3D basics** (checkpoint 046)
 

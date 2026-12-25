@@ -11,7 +11,7 @@ const done = (page: Page) =>
   page.locator(".work-goals").getByRole("img", { name: "Done", exact: true });
 /** The middle of the crate, in metres from the hook. */
 const crate = async (page: Page) => {
-  const held = page.locator(".held");
+  const held = page.locator(".crate.yours");
   const [x, y] = await Promise.all(
     ["x", "y"].map(async (side) => Number(await held.getAttribute(side)) + 0.4),
   );
@@ -69,7 +69,7 @@ test("a learner makes a swing and a bouncing spring with the keyboard", async ({
 
 test("the crate can be pulled and let go", async ({ page }, info) => {
   await page.goto("/#/physics?tab=joints");
-  const held = page.locator(".held");
+  const held = page.locator(".crate.yours");
   await page.getByRole("button", { name: "Pause", exact: true }).click();
   await page.getByRole("slider", { name: /^Time/ }).press("Home");
   await held.scrollIntoViewIfNeeded();

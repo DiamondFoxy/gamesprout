@@ -51,7 +51,7 @@ const tours = {
     await scroll(560);
   },
   async joints({ page, say, click, slide, dragTo }) {
-    const crate = page.locator(".held");
+    const crate = page.locator(".crate.yours");
     /** A place in metres from the hook. */
     const from = async (x, y) => {
       const hook = await page.locator(".hook").boundingBox();

@@ -4,6 +4,7 @@ import { Button, Card } from "../../components/ui";
 import { msg, tr } from "../../i18n";
 import { EngineSettings, Goals, Words, number } from "../workspace/parts";
 import { usePlayback } from "../workspace/playback";
+import { usePull } from "../workspace/pull";
 import { LabTabs, type LabTab } from "../workspace/tabs";
 import {
   controls,
@@ -146,9 +147,10 @@ function Keyframes({ shown: visible }: { shown: boolean }) {
     change(
       keys.map((item) => (item.id === key.id ? { ...item, ...values } : item)),
     );
+  const pull = usePull<Key["id"]>();
   function drag(event: PointerEvent<HTMLButtonElement>, item: Key) {
     const box = track.current?.getBoundingClientRect();
-    if (!box || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    if (!box || pull.from(event) !== item.id) return;
     const at = ((event.clientX - box.left) / box.width) * duration;
     if (Math.abs(at - item.time) >= 0.01)
       change(moveKey(keys, item.id, at), item.id);
@@ -235,9 +237,10 @@ function Keyframes({ shown: visible }: { shown: boolean }) {
                     })}
                     onClick={() => choose(item)}
                     onPointerDown={(event) => {
-                      choose(item);
-                      event.currentTarget.setPointerCapture(event.pointerId);
+                      if (pull.take(event, () => item.id)) choose(item);
                     }}
+                    onPointerUp={pull.drop}
+                    onLostPointerCapture={pull.drop}
                     onPointerMove={(event) => drag(event, item)}
                     onKeyDown={(event) => {
                       const step =

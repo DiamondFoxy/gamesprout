@@ -1,7 +1,8 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useState } from "react";
 import { Button, Card } from "../../components/ui";
 import { tr } from "../../i18n";
 import { EngineSettings, Goals, Words, number } from "../workspace/parts";
+import { usePull } from "../workspace/pull";
 import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
 import { wrap } from "./bone-model";
@@ -117,7 +118,7 @@ export function Space() {
   const [tool, setTool] = useState<Tool>("move");
   const [camera, setCamera] = useState(views[0][1]);
   const [reached, setReached] = useState<number[]>([]);
-  const held = useRef<{ x: number; y: number; camera: Camera }>(undefined);
+  const pull = usePull<{ x: number; y: number; camera: Camera }>();
   const { engine } = box;
   const { axes, up, unit, spin } = rules[engine];
   const letter = up.toUpperCase();
@@ -133,7 +134,6 @@ export function Space() {
       ]),
     ]);
   }
-  const drop = () => (held.current = undefined);
   const corners = (shape: typeof target, side: Side) =>
     sides[side].map(([r, u, f]) => project(pointOf(shape, r, u, f), camera));
   /** Straight down from the box, because height is hard to see. */
@@ -185,13 +185,15 @@ export function Space() {
               viewBox={`${-view.width / 2} ${-view.height / 2} ${view.width} ${view.height}`}
               role="img"
               aria-label={tr("A box in 3D and the outline of its target")}
-              onPointerDown={(event: PointerEvent<SVGSVGElement>) => {
-                if (event.button !== 0) return;
-                event.currentTarget.setPointerCapture(event.pointerId);
-                held.current = { x: event.clientX, y: event.clientY, camera };
-              }}
+              onPointerDown={(event) =>
+                pull.take(event, () => ({
+                  x: event.clientX,
+                  y: event.clientY,
+                  camera,
+                }))
+              }
               onPointerMove={(event) => {
-                const from = held.current;
+                const from = pull.from(event);
                 if (!from) return;
                 // The whole width is half a turn.
                 const turn = 180 / event.currentTarget.clientWidth;
@@ -204,8 +206,8 @@ export function Space() {
                   above: Math.min(90, Math.max(0, height)),
                 });
               }}
-              onPointerUp={drop}
-              onLostPointerCapture={drop}
+              onPointerUp={pull.drop}
+              onLostPointerCapture={pull.drop}
             >
               <Floor box={box} camera={camera} />
               <path className="shadow" d={path(shadow)} />

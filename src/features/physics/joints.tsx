@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useMemo, useState, type PointerEvent } from "react";
 import { useReducedMotionConfig } from "framer-motion";
 import { Button, Card } from "../../components/ui";
 import { msg, tr } from "../../i18n";
@@ -10,6 +10,7 @@ import {
   type Setting,
 } from "../workspace/parts";
 import { usePlayback } from "../workspace/playback";
+import { noScroll, usePull } from "../workspace/pull";
 import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
 import {
@@ -79,7 +80,7 @@ export function Joints({ shown }: { shown: boolean }) {
   const [joint, setJoint] = useState(start);
   const [run, setRun] = useState(0);
   const [reached, setReached] = useState<number[]>([]);
-  const held = useRef<Point>(undefined);
+  const pull = usePull<Point>();
   const result = useMemo(() => letGo(joint), [joint]);
   const { time, setTime, playing, setPlaying } = usePlayback(
     seconds,
@@ -120,10 +121,8 @@ export function Joints({ shown }: { shown: boolean }) {
     );
     return { x, y };
   }
-  const drop = () => {
-    if (!held.current) return;
-    held.current = undefined;
-    show(joint);
+  const drop = (event: PointerEvent) => {
+    if (pull.drop(event)) show(joint);
   };
 
   const spring = joint.kind === "spring";
@@ -190,35 +189,41 @@ export function Joints({ shown }: { shown: boolean }) {
               />
               <Line kind={joint.kind} length={joint.length} at={at} />
               <circle className="hook" r={0.14} />
-              <rect
-                className="crate yours held"
-                x={at.x - crate / 2}
-                y={at.y - crate / 2}
-                width={crate}
-                height={crate}
-                rx={0.08}
+              <g
+                ref={noScroll}
+                className="held"
                 onPointerDown={(event) => {
-                  if (event.button !== 0) return;
                   const { x, y } = place(event);
                   // The crate stays under the finger where it was taken.
-                  held.current = { x: at.x - x, y: at.y - y };
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                  show(change(joint, { x: at.x, y: at.y }), true);
+                  if (pull.take(event, () => ({ x: at.x - x, y: at.y - y })))
+                    show(change(joint, { x: at.x, y: at.y }), true);
                 }}
                 onPointerMove={(event) => {
-                  if (!held.current) return;
+                  const from = pull.from(event);
+                  if (!from) return;
                   const { x, y } = place(event);
                   show(
                     change(joint, {
-                      x: x + held.current.x,
-                      y: y + held.current.y,
+                      x: x + from.x,
+                      y: y + from.y,
                     }),
                     true,
                   );
                 }}
                 onPointerUp={drop}
                 onLostPointerCapture={drop}
-              />
+              >
+                {/* It cannot be seen, and makes room for a finger. */}
+                <circle className="reach" cx={at.x} cy={at.y} r={0.75} />
+                <rect
+                  className="crate yours"
+                  x={at.x - crate / 2}
+                  y={at.y - crate / 2}
+                  width={crate}
+                  height={crate}
+                  rx={0.08}
+                />
+              </g>
             </svg>
             <div className="work-play">
               <Button variant="primary" onClick={() => setPlaying(!playing)}>

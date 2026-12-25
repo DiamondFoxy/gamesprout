@@ -1,7 +1,8 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useState, type PointerEvent, type SVGProps } from "react";
 import { Button, Card } from "../../components/ui";
 import { tr } from "../../i18n";
 import { EngineSettings, Goals, Words, number } from "../workspace/parts";
+import { noScroll, usePull } from "../workspace/pull";
 import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
 import {
@@ -44,12 +45,25 @@ function Bone({ from, to }: { from: Point; to: Point }) {
   );
 }
 
+/** The wide line cannot be seen. It makes room for a finger. */
+function Limb({
+  a,
+  b,
+  ...props
+}: { a: Point; b: Point } & SVGProps<SVGGElement>) {
+  const line = { x1: a.x, y1: -a.y, x2: b.x, y2: -b.y };
+  return (
+    <g {...props}>
+      <line className="reach" {...line} />
+      <line {...line} />
+    </g>
+  );
+}
+
 export function Bones() {
   const [arm, setArm] = useState(start);
   const [reached, setReached] = useState<number[]>([]);
-  const held = useRef<{ part: Part; x: number; y: number; angle: number }>(
-    undefined,
-  );
+  const pull = usePull<{ part: Part; x: number; y: number; angle: number }>();
   const { elbow, hand } = forward(arm);
   const pulling = arm.mode === "pull";
   const touching = touches(arm);
@@ -73,18 +87,15 @@ export function Bones() {
     );
     return { x, y: -y };
   }
-  const drop = () => {
-    if (!held.current) return;
-    held.current = undefined;
-    show(arm);
+  const drop = (event: PointerEvent) => {
+    if (pull.drop(event)) show(arm);
   };
   const grab = (part: Part) => ({
+    ref: noScroll,
     onPointerDown: (event: PointerEvent<SVGElement>) => {
-      if (event.button !== 0) return;
       const at = place(event);
-      event.currentTarget.setPointerCapture(event.pointerId);
       // The arm stays under the finger where it was taken.
-      held.current = {
+      pull.take(event, () => ({
         part,
         x: hand.x - at.x,
         y: hand.y - at.y,
@@ -92,10 +103,10 @@ export function Bones() {
           part === "upper"
             ? arm.upper - angle(shoulder, at)
             : arm.lower - angle(elbow, at),
-      };
+      }));
     },
     onPointerMove: (event: PointerEvent<SVGElement>) => {
-      const from = held.current;
+      const from = pull.from(event);
       if (!from) return;
       const at = place(event);
       if (pulling)
@@ -137,20 +148,8 @@ export function Bones() {
                 cy={-ball.y}
                 r={ball.size}
               />
-              <line
-                {...bone("upper")}
-                x1={0}
-                y1={0}
-                x2={elbow.x}
-                y2={-elbow.y}
-              />
-              <line
-                {...bone("lower")}
-                x1={elbow.x}
-                y1={-elbow.y}
-                x2={hand.x}
-                y2={-hand.y}
-              />
+              <Limb a={shoulder} b={elbow} {...bone("upper")} />
+              <Limb a={elbow} b={hand} {...bone("lower")} />
               <Bone from={shoulder} to={elbow} />
               <Bone from={elbow} to={hand} />
               {tooFar(arm) && (
@@ -162,13 +161,10 @@ export function Bones() {
                   y2={-arm.y}
                 />
               )}
-              <circle
-                className="hand held"
-                cx={hand.x}
-                cy={-hand.y}
-                r={0.36}
-                {...grab("hand")}
-              />
+              <g className="held" {...grab("hand")}>
+                <circle className="reach" cx={hand.x} cy={-hand.y} r={0.75} />
+                <circle className="hand" cx={hand.x} cy={-hand.y} r={0.36} />
+              </g>
             </svg>
             <p className="small" role="status">
               {touching
