@@ -1,0 +1,392 @@
+{
+  "id": "enemy-ai-behavior-trees-5-s2",
+  "kind": "tutorial",
+  "title": "Patrol a route: Test and improve",
+  "parent": "enemy-ai-behavior-trees-5",
+  "order": 2,
+  "what": {
+    "goal": "Test your “patrol between points” result and improve one thing.",
+    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
+    "result": "A tested patrol between points result, plus one improvement you noted.",
+    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 10,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Patrol a route: Patrol between points"]
+  },
+  "where": {
+    "visual": {
+      "available": false,
+      "name": "Play",
+      "breadcrumb": [["Create", "Your project", "Play"]],
+      "panel": "Create toolbar",
+      "image": "/learning/where/visual-create-toolbar.svg",
+      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no enemy routes. Closest alternative: place four coins where the patrol points would be and collect them in order yourself. Check that the route is easy to read.",
+      "verified": true
+    },
+    "unity": {
+      "available": true,
+      "name": "Play mode",
+      "breadcrumb": [
+        ["Toolbar", "Play"],
+        ["Window", "General", "Console"]
+      ],
+      "panel": "Toolbar, Game view and Console",
+      "image": "/learning/photo/unity/play-game-console.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "highlight": [
+        {
+          "label": "Toolbar",
+          "box": [0.04, 4.45, 99.92, 3.23]
+        },
+        {
+          "label": "Game view",
+          "box": [18.83, 7.76, 57.42, 50.65]
+        },
+        {
+          "label": "Console",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        }
+      ]
+    },
+    "unreal": {
+      "available": true,
+      "name": "Play In Editor",
+      "breadcrumb": [
+        ["Level Editor toolbar", "Play"],
+        ["Window", "Output Log"]
+      ],
+      "panel": "Level Editor toolbar and Output Log",
+      "image": "/learning/photo/unreal/play-output-log.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Level Editor toolbar",
+          "box": [0, 5.03, 79.77, 3.59]
+        },
+        {
+          "label": "Output Log",
+          "box": [0.39, 63.22, 98.83, 32.69]
+        }
+      ]
+    },
+    "godot": {
+      "available": true,
+      "name": "Run Current Scene",
+      "breadcrumb": [
+        ["Run bar", "Run Current Scene (F6)"],
+        ["Bottom panel", "Output"]
+      ],
+      "panel": "Run bar and Output panel",
+      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+    }
+  },
+  "how": {
+    "visual": {
+      "steps": [
+        {
+          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
+          "where": "Your notes",
+          "image": ""
+        },
+        {
+          "action": "Start a test run with Create ▸ Your project ▸ Play.",
+          "where": "Create ▸ Your project ▸ Play",
+          "image": "",
+          "see": "The game runs and responds to input."
+        },
+        {
+          "action": "Repeat the action from the previous task and watch the result.",
+          "where": "Create toolbar",
+          "image": "",
+          "see": "You can describe how the idea would apply to your project."
+        },
+        {
+          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
+          "where": "Inspector",
+          "image": ""
+        },
+        {
+          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "where": "Create ▸ Your project ▸ Play",
+          "image": ""
+        }
+      ],
+      "check": "You can describe how the idea would apply to your project.",
+      "mistakes": [
+        {
+          "problem": "Skipping the idea.",
+          "fix": "Try it in Unity, Unreal or Godot using their tabs."
+        },
+        {
+          "problem": "You changed several things at once and can’t tell which change helped.",
+          "fix": "Undo back to the working version and change one value per run."
+        }
+      ]
+    },
+    "unity": {
+      "steps": [
+        {
+          "action": "Write one sentence about what you expect to see: The enemy visits points 1, 2, 3 and 4, waits one second at each, then starts again.",
+          "where": "Your notes",
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
+        },
+        {
+          "action": "Start a test run with Toolbar ▸ Play.",
+          "where": "Toolbar ▸ Play",
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "see": "The game runs and responds to input.",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
+        },
+        {
+          "action": "Repeat the action from the previous task and watch the result.",
+          "where": "Toolbar, Game view and Console",
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "see": "The enemy visits points 1, 2, 3 and 4, waits one second at each, then starts again.",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            },
+            {
+              "label": "Game view",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            },
+            {
+              "label": "Console",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            }
+          ]
+        },
+        {
+          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Patrol ▸ Points.",
+          "where": "Inspector ▸ Patrol ▸ Points",
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
+        },
+        {
+          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "where": "Toolbar ▸ Play",
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
+        }
+      ],
+      "check": "The enemy visits points 1, 2, 3 and 4, waits one second at each, then starts again.",
+      "mistakes": [
+        {
+          "problem": "“Index was outside the bounds of the array” appears.",
+          "fix": "The Points list is empty. Drag the four points into it."
+        },
+        {
+          "problem": "There is no Navigation group in Add Component.",
+          "fix": "Install AI Navigation in Window ▸ Package Manager ▸ Unity Registry."
+        },
+        {
+          "problem": "You changed several things at once and can’t tell which change helped.",
+          "fix": "Undo back to the working version and change one value per run."
+        }
+      ]
+    },
+    "unreal": {
+      "steps": [
+        {
+          "action": "Write one sentence about what you expect to see: The enemy visits the four points in order and waits one second at each.",
+          "where": "Your notes",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
+        },
+        {
+          "action": "Start a test run with Level Editor toolbar ▸ Play.",
+          "where": "Level Editor toolbar ▸ Play",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "see": "The game runs and responds to input.",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
+        },
+        {
+          "action": "Repeat the action from the previous task and watch the result.",
+          "where": "Level Editor toolbar and Output Log",
+          "image": "/learning/photo/unreal/play-output-log.jpg",
+          "see": "The enemy visits the four points in order and waits one second at each.",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            },
+            {
+              "label": "Output Log",
+              "box": [0.39, 63.22, 98.83, 32.69]
+            }
+          ]
+        },
+        {
+          "action": "Stop the run and change one value you set in the previous task, in Behavior Tree editor.",
+          "where": "Behavior Tree editor",
+          "image": "/learning/photo/unreal/behavior-tree.jpg",
+          "highlight": [
+            {
+              "label": "Behavior Tree editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
+        },
+        {
+          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "where": "Level Editor toolbar ▸ Play",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
+        }
+      ],
+      "check": "The enemy visits the four points in order and waits one second at each.",
+      "mistakes": [
+        {
+          "problem": "The tree stays on your own task.",
+          "fix": "Every path in the task must end with Finish Execute."
+        },
+        {
+          "problem": "The enemy stands still.",
+          "fix": "Press P. The floor must be green."
+        },
+        {
+          "problem": "You changed several things at once and can’t tell which change helped.",
+          "fix": "Undo back to the working version and change one value per run."
+        }
+      ]
+    },
+    "godot": {
+      "steps": [
+        {
+          "action": "Write one sentence about what you expect to see: The enemy visits the four markers in order and waits one second at each.",
+          "where": "Your notes",
+          "image": ""
+        },
+        {
+          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "",
+          "see": "The game runs and responds to input."
+        },
+        {
+          "action": "Repeat the action from the previous task and watch the result.",
+          "where": "Run bar and Output panel",
+          "image": "",
+          "see": "The enemy visits the four markers in order and waits one second at each."
+        },
+        {
+          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Points.",
+          "where": "Inspector ▸ Points",
+          "image": ""
+        },
+        {
+          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": ""
+        }
+      ],
+      "check": "The enemy visits the four markers in order and waits one second at each.",
+      "mistakes": [
+        {
+          "problem": "The enemy circles a point and never stops.",
+          "fix": "Its feet must be at height 0, or the point is never close enough."
+        },
+        {
+          "problem": "“Out of bounds get index” appears.",
+          "fix": "The Points list is empty. Add the four markers."
+        },
+        {
+          "problem": "You changed several things at once and can’t tell which change helped.",
+          "fix": "Undo back to the working version and change one value per run."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "In Godot, what should you see when “patrol between points” works?",
+      "options": [
+        "The enemy circles a point and never stops.",
+        "You know the top cost on the device.",
+        "The enemy visits the four markers in order and waits one second at each."
+      ],
+      "correct": 2,
+      "explanation": "Expected result: The enemy visits the four markers in order and waits one second at each.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you start a test run?",
+      "options": [
+        "Toolbar ▸ Play",
+        "Create ▸ Your project ▸ Play",
+        "Level Editor toolbar ▸ Play"
+      ],
+      "correct": 0,
+      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
+      "review": 2
+    },
+    {
+      "type": "order",
+      "prompt": "Put the testing routine in order.",
+      "options": [
+        "Write what you expect to see",
+        "Start a test run",
+        "Compare the result with what you expected",
+        "Change one value and run again"
+      ],
+      "correct": 0,
+      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

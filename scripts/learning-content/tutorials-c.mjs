@@ -1,8 +1,8 @@
 // Tutorials: Shaders & VFX, Enemy AI, Multiplayer, Mobile, UI/UX, Optimization, Portfolio.
 const U = "https://docs.unity3d.com/6000.0/Documentation/";
-const UE = (page) =>
+export const UE = (page) =>
   `https://dev.epicgames.com/documentation/en-us/unreal-engine/${page}?application_version=5.4`;
-const G = "https://docs.godotengine.org/en/4.3/";
+export const G = "https://docs.godotengine.org/en/4.3/";
 const addNode = (block) => [
   "Create",
   "Your project",
@@ -25,7 +25,7 @@ const shaderGraph = [
   "URP",
   "Unlit Shader Graph",
 ];
-const noVisual = (what, alt) => ({
+export const noVisual = (what, alt) => ({
   name: what,
   at: [["Create", "Your project", "Play"]],
   panel: "Create toolbar",

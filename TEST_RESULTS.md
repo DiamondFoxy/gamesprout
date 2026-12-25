@@ -2,17 +2,17 @@
 
 Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                                                                  |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                                                                    |
-| Unit tests (Vitest)                   | 416 passed                                                                                                                              |
-| Rust tests                            | 32 passed                                                                                                                               |
-| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                                                           |
-| Browser tests, desktop and phone size | 393 passed, one of them after its test was corrected. 3 skipped because they need a live server, 8 because the feature is not on phones |
-| Relay tests                           | 5 passed                                                                                                                                |
-| Lesson structure check                | Pass                                                                                                                                    |
-| Search for the right guide            | 25 of 25                                                                                                                                |
-| Secret scan of the web build          | Nothing found                                                                                                                           |
+| Check                                 | Result                                                                                        |
+| ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| TypeScript, ESLint, Prettier          | Pass                                                                                          |
+| Unit tests (Vitest)                   | 416 passed                                                                                    |
+| Rust tests                            | 32 passed                                                                                     |
+| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
+| Browser tests, desktop and phone size | 409 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
+| Relay tests                           | 5 passed                                                                                      |
+| Lesson structure check                | Pass                                                                                          |
+| Search for the right guide            | 25 of 25                                                                                      |
+| Secret scan of the web build          | Nothing found                                                                                 |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Game AI lessons** (checkpoint 023)
+
+- Unity 6.3 with AI Navigation 2.0.9, and Godot 4.8. In both: the enemy visited four points in order for several rounds, walked around a wall, reported a closed way, chased a player, gave up three seconds after losing them, and four enemies reached their own places without overlapping.
+- These runs found two mistakes before they reached a lesson. The first Godot script said "No way to the goal" although there was one, and the first chase followed a hidden player.
+- Browser: every new lesson opens in every engine with all its pictures, on both sizes. One lesson was finished and kept its result. A free account cannot open them. Five searches, four of them in Arabic, find them.
+- Not tested: the Unreal steps.
 
 **App name** (checkpoint 022)
 

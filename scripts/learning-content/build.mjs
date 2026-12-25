@@ -59,16 +59,34 @@ const rewardLessons = new Set(
     .filter((lesson) => data.paths.find((p) => p.id === lesson.path_id)?.reward)
     .map((lesson) => lesson.id),
 );
-const isReward = (id) => rewardLessons.has(id.replace(/-s\d+$/, ""));
+// Lessons added in the middle of a course later on get the same treatment, and
+// are numbered after all others, so the older lessons keep their questions.
+const addedLessons = new Set(
+  [5, 6, 7, 8].map((number) => "enemy-ai-behavior-trees-" + number),
+);
+const isLater = (id) => {
+  const lesson = id.replace(/-s\d+$/, "");
+  return rewardLessons.has(lesson) || addedLessons.has(lesson);
+};
+/** Whether a lesson's quiz may use another lesson's text as a wrong answer. */
+const mayQuote = (id, other) =>
+  addedLessons.has(id.replace(/-s\d+$/, "")) ||
+  (!addedLessons.has(other.replace(/-s\d+$/, "")) &&
+    (isLater(id) || !isLater(other)));
+const questionOrder = [
+  ...data.lessons.filter((lesson) => !addedLessons.has(lesson.id)),
+  ...data.lessons.filter((lesson) => addedLessons.has(lesson.id)),
+].map((lesson) => lesson.id);
 // ---------- Tutorials: two tasks per lesson ----------
 const allTutorialSpecs = data.lessons.map((lesson) => ({
   id: lesson.id + "-s1",
   ...(tutorials[lesson.id] ?? missing("tutorial", lesson.id)),
 }));
-data.lessons.forEach((lesson, index) => {
-  const spec = allTutorialSpecs[index];
+data.lessons.forEach((lesson, position) => {
+  const spec = allTutorialSpecs[position];
+  const index = questionOrder.indexOf(lesson.id);
   const path = data.paths.find((item) => item.id === lesson.path_id);
-  const previous = data.lessons[index - 1];
+  const previous = data.lessons[position - 1];
   const prereq =
     spec.pre ??
     (previous && previous.path_id === lesson.path_id
@@ -101,9 +119,7 @@ data.lessons.forEach((lesson, index) => {
         spec.id,
         engineEntries(spec),
         first,
-        isReward(spec.id)
-          ? allTutorialSpecs
-          : allTutorialSpecs.filter((other) => !isReward(other.id)),
+        allTutorialSpecs.filter((other) => mayQuote(spec.id, other.id)),
       ),
       orderQuestion(engineEntries(spec), second),
     ],
@@ -184,7 +200,7 @@ data.lessons.forEach((lesson, index) => {
       (other) =>
         other.id !== spec.id &&
         other[choiceEngine] &&
-        (isReward(spec.id) || !isReward(other.id)),
+        mayQuote(spec.id, other.id),
     )
     .map((other) => other[choiceEngine].check);
   const problem = spec[choiceEngine].mistakes?.[0]?.[0];
@@ -363,7 +379,7 @@ termSpecs.forEach((spec, index) => {
         item.kind !== "glossary" &&
         !item.engines &&
         item.id.endsWith("-s2") === false &&
-        !isReward(item.id),
+        !isLater(item.id),
     )
     .map((item) => ({ item, text: haystack(item) }))
     .filter(({ text }) =>

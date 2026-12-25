@@ -16,7 +16,7 @@ package or plugin, or a detail that could not be confirmed in the documentation 
 Where an engine has no direct equivalent, the tab says so and names the closest alternative
 (`available: false`).
 
-## Still to check in an installed editor (110)
+## Still to check in an installed editor (111)
 
 | Kind     | ID                                   | Item                                                              | Engine      | Location                                                                                                                                   |
 | -------- | ------------------------------------ | ----------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -67,6 +67,7 @@ Where an engine has no direct equivalent, the tab says so and names the closest 
 | tutorial | `enemy-ai-behavior-trees-2-s1`       | Store blackboard clues: Store clues on a blackboard               | Unity 6 LTS | Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script                                                                          |
 | tutorial | `enemy-ai-behavior-trees-2-s1`       | Store blackboard clues: Store clues on a blackboard               | Unreal 5.4+ | Blackboard editor ▸ New Key ▸ Vector then Event Graph ▸ Right-click ▸ Set Blackboard Value as Vector                                       |
 | tutorial | `enemy-ai-behavior-trees-4-s1`       | Tune perception: Tune perception                                  | Unreal 5.4+ | AI Controller ▸ Components ▸ Add ▸ AIPerception then Details panel ▸ AI Perception ▸ Senses Config ▸ AI Sight config                       |
+| tutorial | `enemy-ai-behavior-trees-5-s1`       | Patrol a route: Patrol between points                             | Unreal 5.4+ | Behavior Tree editor ▸ Right-click ▸ Tasks ▸ Move To then Behavior Tree editor ▸ New Task                                                  |
 | tutorial | `game-audio-basics-2-s1`             | Balance the mix: Balance the mix                                  | Unreal 5.4+ | Content Browser ▸ Add ▸ Audio ▸ Classes ▸ Sound Class then Content Browser ▸ Add ▸ Audio ▸ Mix ▸ Sound Class Mix                           |
 | tutorial | `game-audio-basics-3-s1`             | Add variation: Add sound variation                                | Unreal 5.4+ | Content Browser ▸ Add ▸ Audio ▸ Sound Cue then Sound Cue editor ▸ Palette ▸ Random                                                         |
 | tutorial | `game-design-basics-1-s1`            | Core loops: Design a core loop                                    | Unreal 5.4+ | Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube                                                                                  |

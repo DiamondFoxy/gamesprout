@@ -3,6 +3,7 @@
 // `caption` lines are numbered to match them. A step left as null keeps no photo.
 // build.mjs merges this map into the generated items by id.
 import { wherePicture } from "../art/make-where.mjs";
+import mediaAi from "./media-ai.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
@@ -62,6 +63,7 @@ const unrealPlay = photo(
 );
 
 export const media = {
+  ...mediaAi,
   "unity-2d-starter-path-1-s1": {
     what: unity("u5-play"),
     where: { unity: unity("u3b-collider-added") },
@@ -242,8 +244,10 @@ export function withMedia(item) {
   const entry = media[item.id];
   if (!entry) return item;
   if (entry.what) item.what.image = entry.what;
-  for (const [engine, image] of Object.entries(entry.where ?? {}))
-    item.where[engine].image = image;
+  for (const [engine, picture] of Object.entries(entry.where ?? {})) {
+    item.where[engine].image = picture.image ?? picture;
+    if (picture.highlight) item.where[engine].highlight = picture.highlight;
+  }
   for (const [engine, { steps, video }] of Object.entries(entry.how ?? {})) {
     const target = item.how[engine];
     if (steps.length !== target.steps.length)
@@ -254,7 +258,8 @@ export function withMedia(item) {
       if (!shot) return;
       const current = target.steps[index];
       current.image = shot.image;
-      current.caption = shot.caption;
+      if (shot.caption) current.caption = shot.caption;
+      if (shot.highlight) current.highlight = shot.highlight;
       if (shot.more?.length) current.more = shot.more;
     });
     if (video) target.video = video;

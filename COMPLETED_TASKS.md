@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 023 (25 December 2026)
+
+**Longer game AI course**
+
+- "Enemy AI & Behavior Trees" has eight lessons instead of four. New: Patrol a route, Find a path around walls, Chase and give up, and Move as a group.
+- Each lesson covers Unity, Unreal and Godot, with What, Where, How and Questions. Our own editor has no enemy movement, so its tab suggests a small exercise instead.
+- Every Unity and Godot script was run in the real engine before it went into a lesson.
+- 5 new Unity pictures and 15 Godot pictures, the first real Godot pictures in the app. They come from GameSprout's own test projects.
+- Arabic words find the new lessons, and the assistant knows them.
+- The quiz questions of all older lessons stayed the same.
+
 ## Checkpoint 022 (25 December 2026)
 
 **App name in one place**
