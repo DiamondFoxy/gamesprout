@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Save AI Assistant chats on this device, only when you turn it on. Open, continue, rename and delete them. Attached files and error messages are never saved.
+- Empty the assistant page when another account signs in.
 - Pause an AI model download and continue it later, also after a lost connection or closing the app. The app checks the free disk space first.
 - Add an admin section for the AI Assistant: turn it off, choose which AI models may be used, and see daily counts. Questions are never saved.
 - Add a short video to Physics Lab, Animation Lab, Cinematics Lab and the AI Assistant, with English and Arabic subtitles and the same words as text.

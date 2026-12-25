@@ -35,28 +35,12 @@ import {
 import { isTauri } from "@tauri-apps/api/core";
 import { useAppSettings } from "../account/settings-data";
 import { useSession } from "../account/session";
+import { fromSaved, toSaved, chatAction, type Entry } from "./chats";
+import { SavedChats, useChats } from "./saved-chats";
 import { countUse } from "./settings";
 import { Tour } from "../workspace/tour";
 import "./assistant.css";
 
-type Entry = {
-  id: number;
-  question: string;
-  text: string;
-  hits: Hit[];
-  state:
-    | "thinking"
-    | "writing"
-    | "done"
-    | "stopped"
-    | "error"
-    | "refused"
-    | "unclear";
-  /** A checked guide that answers the question, shown word for word. */
-  guide?: Hit["chunk"];
-  /** True when a model wrote the text; false for lesson search. */
-  ai: boolean;
-};
 const tabs = [
   ["ask", msg("Ask a question")],
   ["fix", msg("Fix an error")],
@@ -66,8 +50,11 @@ const maxFile = 200 * 1024;
 
 export default function Assistant() {
   const { enabled } = useAppSettings().data.assistant;
-  const admin = useSession((state) => state.user?.role === "admin");
-  if (enabled) return <AssistantWorkspace />;
+  const user = useSession((state) => state.user);
+  const admin = user?.role === "admin";
+  // A new key empties the page, so the next account never sees this chat.
+  if (enabled)
+    return <AssistantWorkspace key={user?.id ?? "guest"} owner={user?.id} />;
   return (
     <>
       <Heading title={tr("AI Assistant")} />
@@ -93,12 +80,17 @@ export default function Assistant() {
   );
 }
 
-function AssistantWorkspace() {
+function AssistantWorkspace({ owner }: { owner?: string }) {
   const { blockedModels } = useAppSettings().data.assistant;
   const [params, setParams] = useSearchParams();
   const tab = tabs.find(([id]) => id === params.get("tab"))?.[0] ?? "ask";
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState(false);
+  const account = isTauri() ? owner : undefined;
+  const chats = useChats(account);
+  const saving = Boolean(chats.list?.on);
+  const [chatId, setChatId] = useState<string>(() => crypto.randomUUID());
+  const [saveProblem, setSaveProblem] = useState("");
   const status = useQuery({
     // The app unloads a model that an admin blocks, so ask again.
     queryKey: ["ai-status", blockedModels.join()],
@@ -118,6 +110,33 @@ function AssistantWorkspace() {
     },
     [],
   );
+  const savedText = useRef("");
+  const updateChats = chats.update;
+  useEffect(() => {
+    if (busy || !saving || !account) return;
+    const kept = toSaved(entries);
+    const text = chatId + JSON.stringify(kept);
+    if (!kept.length || text === savedText.current) return;
+    savedText.current = text;
+    chatAction(account, "save", {
+      id: chatId,
+      title: kept[0].question.slice(0, 80),
+      entries: kept,
+    }).then(
+      (list) => {
+        setSaveProblem("");
+        updateChats(list);
+      },
+      (error) => setSaveProblem(String(error?.message ?? error)),
+    );
+    // Runs after each finished answer. The list changes with every save.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [entries, busy, saving, account, chatId]);
+  function newChat() {
+    setEntries([]);
+    setChatId(crypto.randomUUID());
+    setSaveProblem("");
+  }
   const lessonEngine = params.get("engine");
   const setSettings = settings.set;
   useEffect(() => {
@@ -134,22 +153,40 @@ function AssistantWorkspace() {
       confirmed?: boolean;
       /** Use the model even when a guide answers the question. */
       explain?: boolean;
+      /** The question holds an error message. */
+      personal?: boolean;
     } = {},
   ) {
     const id = next.current++;
+    // Earlier answers go to the model too, so it can repeat what they used.
+    const personal =
+      Boolean(options.personal || options.file) ||
+      entries
+        .filter((entry) => entry.ai && entry.state === "done")
+        .slice(-4)
+        .some((entry) => entry.personal);
     const change = (values: Partial<Entry>) =>
       setEntries((all) =>
         all.map((entry) => (entry.id === id ? { ...entry, ...values } : entry)),
       );
     setEntries((all) => [
       ...all,
-      { id, question, text: "", hits: [], state: "thinking", ai: false },
+      {
+        id,
+        question,
+        text: "",
+        hits: [],
+        state: "thinking",
+        ai: false,
+        personal,
+        keep: saving,
+      },
     ]);
     setBusy(true);
     stopped.current = false;
     try {
       const running = status.data?.running;
-      const search = await loadKnowledge();
+      const { search } = await loadKnowledge();
       const engine = settings.engine;
       // Follow-ups such as "why?" need the earlier question to search well.
       const topic =
@@ -321,12 +358,17 @@ function AssistantWorkspace() {
             ) : null}
             <Conversation
               entries={entries}
+              saving={saving}
               again={
                 busy
                   ? undefined
                   : (entry, options) => {
                       setEntries((all) => all.filter((e) => e !== entry));
-                      void ask(entry.question, { confirmed: true, ...options });
+                      void ask(entry.question, {
+                        confirmed: true,
+                        personal: entry.personal,
+                        ...options,
+                      });
                     }
               }
             />
@@ -342,24 +384,47 @@ function AssistantWorkspace() {
             {tab === "fix" && busy && (
               <Button onClick={stop}>{tr("Stop")}</Button>
             )}
+            {saveProblem && <Status error>{saveProblem}</Status>}
             {entries.length > 0 && !busy && (
               <div className="actions">
-                <Button variant="quiet" onClick={() => setEntries([])}>
+                <Button variant="quiet" onClick={newChat}>
                   {tr("Start a new chat")}
                 </Button>
                 <span className="small muted">
-                  {tr("Chats are cleared when you leave this page.")}
+                  {saving
+                    ? tr("This chat is saved on this device.")
+                    : tr("Chats are cleared when you leave this page.")}
                 </span>
               </div>
             )}
           </div>
           <aside className="stack" aria-label={tr("Assistant settings")}>
             <Choices />
+            {isTauri() && (
+              <SavedChats
+                owner={account}
+                current={chatId}
+                busy={busy}
+                open={async (id, saved) => {
+                  const { find } = await loadKnowledge();
+                  const opened = fromSaved(saved, find, next.current);
+                  next.current += opened.length;
+                  savedText.current = id + JSON.stringify(toSaved(opened));
+                  setEntries(opened);
+                  setChatId(id);
+                  setSaveProblem("");
+                  setParams({});
+                }}
+                removed={(ids) => {
+                  if (ids.includes(chatId)) newChat();
+                }}
+              />
+            )}
             <ModelPanel status={status} blocked={blockedModels} />
             {isTauri() && (
               <p className="small muted">
                 {tr(
-                  "This device keeps daily counts of questions for its admin. What you ask is never saved.",
+                  "This device keeps daily counts of questions for its admin. The counts never include what you ask.",
                 )}
               </p>
             )}
@@ -461,9 +526,11 @@ const sourceName = ({ title, engine, version }: Hit["chunk"]) =>
 
 function Conversation({
   entries,
+  saving,
   again,
 }: {
   entries: Entry[];
+  saving: boolean;
   /** Replaces an entry by asking the same question with other options. */
   again?: (
     entry: Entry,
@@ -505,6 +572,17 @@ function Conversation({
               </Button>
             </div>
           )}
+          {saving &&
+            (entry.personal || !entry.keep) &&
+            (entry.state === "done" || entry.state === "stopped") && (
+              <p className="small muted">
+                {entry.personal
+                  ? tr(
+                      "Not saved, because it used your file or error message, or an answer about them.",
+                    )
+                  : tr("Not saved, because you asked it before saving was on.")}
+              </p>
+            )}
           {entry.state === "stopped" && (
             <p className="small">{tr("Stopped.")}</p>
           )}
@@ -699,6 +777,7 @@ function FixError({
       file?: { name: string; text: string };
       agent?: string;
       explain?: boolean;
+      personal?: boolean;
     },
   ) => Promise<void>;
   busy: boolean;
@@ -829,6 +908,7 @@ function FixError({
                       checked.log.slice(0, 1500),
                     {
                       agent: "debugging",
+                      personal: true,
                       explain: true,
                       file: checked.code
                         ? {

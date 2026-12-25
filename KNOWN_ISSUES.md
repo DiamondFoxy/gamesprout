@@ -177,3 +177,13 @@
 - The web version has no device storage for accounts, so it has no such settings or counts.
 - Asking again, or choosing "Ask the AI too", counts as a new question. Game ideas and the first step of "Fix an error" are not counted.
 - Someone with full access to the computer's files could change the settings outside the app.
+
+## Saved assistant chats
+
+- Chats are not encrypted. Someone with full access to this computer's files could read them.
+- An admin who resets a learner's password could then sign in as that learner and open the chats.
+- Code or private details that a learner types into the question box are saved with the question. The page asks not to write passwords.
+- Chats are not in the daily copies or in the account backup file, so they cannot be restored.
+- While an admin has turned the assistant off, saved chats cannot be opened or deleted. They come back when it is turned on.
+- The web version has no accounts on the device, so it cannot save chats.
+- In the Windows app, a tiny scrollbar can show beside a short question in the chat (`.ai-entry h3` in `assistant.css`).

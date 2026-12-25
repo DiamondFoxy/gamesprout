@@ -123,10 +123,22 @@ export function createSearch(chunks: Chunk[]) {
   };
 }
 
-let loading: Promise<ReturnType<typeof createSearch>> | undefined;
+let loading:
+  | Promise<{
+      search: ReturnType<typeof createSearch>;
+      find: (id: string) => Chunk | undefined;
+    }>
+  | undefined;
 export function loadKnowledge() {
   loading ??= import("../../../content/ai/knowledge.json")
-    .then((module) => createSearch(module.default as Chunk[]))
+    .then((module) => {
+      const chunks = module.default as Chunk[];
+      const byId = new Map(chunks.map((chunk) => [chunk.id, chunk]));
+      return {
+        search: createSearch(chunks),
+        find: (id: string) => byId.get(id),
+      };
+    })
     .catch((error) => {
       loading = undefined;
       throw error;

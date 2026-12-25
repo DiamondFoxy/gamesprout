@@ -134,7 +134,7 @@ function Usage() {
       <h2>{tr("Usage on this device")}</h2>
       <p>
         {tr(
-          "Numbers only, for the last 90 days. The app never saves what was asked, the answers, files, or who asked. Asking again counts as a new question.",
+          "Numbers only, for the last 90 days. The counts never include what was asked, the answers, files, or who asked. Asking again counts as a new question.",
         )}
       </p>
       {query.isError ? (

@@ -123,7 +123,7 @@ pub fn database(app: &AppHandle) -> Result<Connection, String> {
     let mut db = Connection::open(dir.join("learning.sqlite3")).map_err(failure)?;
     db.busy_timeout(std::time::Duration::from_secs(10))
         .map_err(failure)?;
-    db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;")
+    db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA secure_delete=ON;")
         .map_err(failure)?;
     static INITIALIZED: Mutex<bool> = Mutex::new(false);
     let mut initialized = INITIALIZED.lock().map_err(failure)?;
@@ -209,6 +209,10 @@ fn daily_copy(dir: &Path, backup: &Path, day: i64) -> Result<(), String> {
         source
             .backup(rusqlite::MAIN_DB, &temporary, None)
             .map_err(failure)?;
+        // Chats are private, so a copy that still holds them is not kept.
+        let cleaned = Connection::open(&temporary).map_err(failure).and_then(|copy| crate::ai_chats::leave_out(&copy));
+        if cleaned.is_err() { let _ = std::fs::remove_file(&temporary); }
+        cleaned?;
         std::fs::rename(&temporary, &target).map_err(failure)?;
     }
     let mut files: Vec<_> = std::fs::read_dir(backup)

@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                         |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
-| Unit tests (Vitest)                   | 424 passed                                                                                     |
-| Rust tests                            | 39 passed                                                                                      |
+| Unit tests (Vitest)                   | 426 passed                                                                                     |
+| Rust tests                            | 43 passed                                                                                      |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                  |
-| Browser tests, desktop and phone size | 509 passed. 3 skipped because they need a live server, 10 because the feature is not on phones |
+| Browser tests, desktop and phone size | 518 passed. 3 skipped because they need a live server, 11 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
 | Lesson structure check                | Pass                                                                                           |
 | Search for the right guide            | 25 of 25                                                                                       |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Saved assistant chats** (checkpoint 032)
+
+- Rust: nothing is saved while the setting is off, another account cannot read, rename or delete a chat, deleting an account deletes only its chats, extra fields such as a file are refused, and only the newest 50 stay.
+- Rust: after deleting a chat, its text is not in any database file. The daily copy does not hold it either.
+- Browser: turn on, ask, reload, open, rename, continue, delete, and both answers when turning it off. Attached scripts, error messages and later answers about them are not saved. A second learner, an admin and a guest do not see the chats.
+- Windows app: throwaway accounts for an admin and two learners. One learner saves a chat and opens it after a reload. The admin, the other learner and a guest are refused. All accounts and chats are deleted at the end.
 
 **Model downloads that continue** (checkpoint 031)
 
@@ -35,7 +42,7 @@ In checkpoint 011 this test failed in two of its first four runs. In the failure
 - A guest and a free learner follow the settings and cannot open the admin page. With every model off, lesson search still works.
 - A browser test asks two questions and finds only fixed labels in the counts, and no question text in the browser's storage.
 - Windows app: a blocked model is hidden and refused. A guest cannot read the counts or change the settings. Sending a question as a label is refused. The saved table holds only a day, a label and a number.
-- Not tried by hand in the Windows app with a real admin sign-in.
+- Added in checkpoint 032: in the Windows app, a real admin account turned a model on, saved the change and saw the counts.
 - In the full run, one older search test failed on the phone size. It could read the list before the new results arrived. The test now waits for them. That half of the tests then passed again, and the search tests passed 40 times.
 
 **Design system** (checkpoint 029)

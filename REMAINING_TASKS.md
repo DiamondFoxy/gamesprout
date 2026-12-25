@@ -13,8 +13,8 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 9. **AI on Linux and macOS,** then real 4, 6 and 8 GB computers.
 10. **More Linux packages:** RPM, Flatpak, Snap, AUR and Nix. List each as built only after a real build.
 11. **Admin AI page:** done, for each device. One setting for many devices would need the online accounts.
-12. **Resume interrupted model downloads:** done. **Optional saved chats** are next.
-13. **Larger fixes:** changes across several files, and a permissions page if the assistant ever needs more than one folder.
+12. **Resume interrupted model downloads:** done. **Optional saved chats:** done.
+13. **Larger fixes.** This is next: changes across several files, and a permissions page if the assistant ever needs more than one folder.
 
 Waiting for the owner:
 

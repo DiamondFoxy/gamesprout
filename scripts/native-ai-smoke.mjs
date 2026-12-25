@@ -19,6 +19,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
+import { randomUUID } from "node:crypto";
 import { basename, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { chromium, expect } from "@playwright/test";
@@ -103,6 +104,93 @@ const app = spawn(exe, [], {
     WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=" + port,
   },
 });
+/** Throwaway accounts in this test build's own data. All are deleted. */
+async function accountCheck(page) {
+  const account = (action, data) =>
+    page.evaluate(
+      ([action, data]) =>
+        window.__TAURI_INTERNALS__.invoke("local_account", { action, data }),
+      [action, data],
+    );
+  const chats = (owner, action, data = {}) =>
+    page.evaluate(
+      (args) =>
+        window.__TAURI_INTERNALS__.invoke("ai_chats", args).catch(String),
+      { owner, action, data },
+    );
+  const people = ["admin", "first", "second"].map((name) => ({
+    name,
+    email: name + "-" + randomUUID().slice(0, 8),
+    password: "T1-" + randomUUID(),
+  }));
+  const [admin, first, second] = people;
+  // The first account on a device has to be an admin.
+  admin.id = (await account("setupAdmin", admin)).user.id;
+  await page.evaluate(() => (location.hash = "#/admin?section=AI%20Assistant"));
+  const lite = page.getByLabel(/^Lite · /);
+  await expect(lite).not.toBeChecked();
+  await expect(page.getByRole("row", { name: /^All days/ })).toBeVisible();
+  await lite.click();
+  await expect(lite).toBeChecked();
+  await page.screenshot({ path: join(shots, "assistant-admin.png") });
+  await page.getByRole("button", { name: "Save Changes" }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const { invoke } = window.__TAURI_INTERNALS__;
+        const { content } = await invoke("local_content", { action: "read" });
+        return content.assistant.blockedModels;
+      }),
+    )
+    .toEqual(["standard"]);
+  log("admin page: a real admin changed a model and saw the counts");
+  await account("signout", {});
+  const toggle = page.getByLabel("Save my chats on this device");
+  const saved = page.getByRole("button", {
+    name: "What does a collider do?",
+    exact: true,
+  });
+  first.id = (await account("signup", first)).user.id;
+  await page.evaluate(() => (location.hash = "#/assistant"));
+  await expect(toggle).toBeVisible();
+  await expect(toggle).not.toBeChecked();
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+  await page.getByLabel("Your question").fill("What does a collider do?");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(saved).toBeVisible();
+  await page.screenshot({ path: join(shots, "saved-chats.png") });
+  const [{ id }] = (await chats(first.id, "list")).chats;
+
+  await account("signout", {});
+  await expect(page.getByText("Guest chats are never saved.")).toBeVisible();
+  await expect(page.getByRole("log")).toHaveCount(0);
+  expect(await chats(first.id, "open", { id })).toBe("Sign in to save chats.");
+  await account("signin", { ...admin, admin: true });
+  await expect(toggle).not.toBeChecked();
+  await expect(saved).toHaveCount(0);
+  expect(await chats(admin.id, "open", { id })).toBe(
+    "This chat was not found.",
+  );
+  await account("signout", {});
+  second.id = (await account("signup", second)).user.id;
+  await expect(toggle).not.toBeChecked();
+  await expect(saved).toHaveCount(0);
+  expect(await chats(first.id, "open", { id })).toBe("Account changed.");
+  expect(await chats(second.id, "open", { id })).toBe(
+    "This chat was not found.",
+  );
+  await account("delete", { current: second.password });
+
+  await account("signin", first);
+  await page.reload();
+  await page.evaluate(() => (location.hash = "#/assistant"));
+  await saved.click();
+  await expect(page.getByRole("log")).toContainText("closest matches");
+  await account("delete", { current: first.password });
+  await expect(page.getByText("Guest chats are never saved.")).toBeVisible();
+  log("saved chats: kept after a reload, closed to another account");
+}
 async function crashCheck() {
   setRules({ enabled: true, blockedModels: ["lite", "standard"] });
   const second = spawn(exe, [], {
@@ -154,6 +242,7 @@ async function crashCheck() {
   await expect(names).toHaveCount(2);
   log("admin rules: blocked models are hidden and refused");
   await page.screenshot({ path: join(shots, "assistant-rules.png") });
+  await accountCheck(page);
   await page.evaluate(() =>
     window.__TAURI_INTERNALS__.invoke("ai_start", {
       id: "ultra-lite",
@@ -165,6 +254,15 @@ async function crashCheck() {
   await new Promise((r) => setTimeout(r, 1500));
   console.log("models left after a crash:", servers());
   expect(servers()).toBe("0");
+  // The app keeps its last admin, so remove the test one here.
+  inDatabase((db) =>
+    db.prepare("DELETE FROM users WHERE email LIKE 'admin-________'").run(),
+  );
+  // Deleting the accounts deleted their chats.
+  const left = inDatabase((db) =>
+    db.prepare("SELECT count(*) AS count FROM ai_chats").get(),
+  );
+  expect(left.count).toBe(0);
 }
 const log = (...text) => console.log(...text);
 try {

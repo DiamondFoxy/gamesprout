@@ -219,7 +219,9 @@ test("counts questions as numbers and never keeps the text", async ({
 }, info) => {
   await openApp(page, "admin");
   await page.goto("/#/assistant");
-  await expect(page.getByText("What you ask is never saved.")).toBeVisible();
+  await expect(
+    page.getByText("The counts never include what you ask."),
+  ).toBeVisible();
   const log = page.getByRole("log");
   for (const [question, answer] of [
     ["What does a collider do?", "closest matches"],

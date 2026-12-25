@@ -1,5 +1,19 @@
 # Completed tasks
 
+## Checkpoint 032 (25 December 2026)
+
+**Saved assistant chats**
+
+- A signed-in learner can turn on "Save my chats on this device". It is off at first, and guests cannot save.
+- Saved chats can be opened, continued, renamed and deleted, one or all. Turning the setting off asks whether to delete them too.
+- A chat keeps the questions, the answers and links to lessons. Attached scripts, error messages and answers about them are never saved, and the page marks those answers.
+- Questions asked before saving was turned on are not saved.
+- Each chat belongs to one account. The Windows app only gives chats to the signed-in account, so other accounts, also admins, cannot open them in the app.
+- Up to 50 chats are kept. Then the oldest is deleted.
+- Deleted chats are wiped from the database file. The daily copies of the database leave chats out. Deleting an account deletes its chats.
+- The assistant page is emptied when another account signs in.
+- Everything is in English and Arabic.
+
 ## Checkpoint 031 (25 December 2026)
 
 **Model downloads that continue**
