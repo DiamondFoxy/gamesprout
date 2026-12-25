@@ -42,7 +42,7 @@ const base =
 const platforms = {};
 for (const entry of globSync("**/*", { cwd: root })) {
   const file = entry.replaceAll("\\", "/");
-  if (!/\.(apk|aab|deb|exe|msi|sig|appimage|tar\.gz|zip)$/i.test(file))
+  if (!/\.(apk|aab|deb|rpm|exe|msi|sig|appimage|tar\.gz|zip)$/i.test(file))
     continue;
   if (/-debug\.apk$/i.test(file)) continue;
   const original = basename(file).replace(/[^a-zA-Z0-9._-]+/g, "-");
@@ -100,6 +100,8 @@ for (const [key, file] of Object.entries({
   "windows-portable-x86_64": `app_${version}_x64-standalone.exe`,
   "debian-x86_64": `app_${version}_amd64.deb`,
   "debian-aarch64": `app_${version}_arm64.deb`,
+  "rpm-x86_64": `app_${version}_x86_64.rpm`,
+  "rpm-aarch64": `app_${version}_aarch64.rpm`,
   android: `app_${version}.apk`,
 })) {
   const assetPath = join(output, file);

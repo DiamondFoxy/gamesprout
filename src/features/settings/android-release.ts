@@ -2,7 +2,8 @@ export const androidReleaseApi =
   "https://api.github.com/repos/DiamondFoxy/gamesprout-releases/releases/latest";
 const downloads =
   "https://github.com/DiamondFoxy/gamesprout-releases/releases/download/";
-export function releaseMetadata(data: unknown, kind: "deb" | "apk") {
+export type ReleaseKind = "deb" | "rpm" | "apk";
+export function releaseMetadata(data: unknown, kind: ReleaseKind) {
   if (!data || typeof data !== "object") return undefined;
   const feed = data as Record<string, unknown>;
   const version = feed.version;
@@ -13,10 +14,15 @@ export function releaseMetadata(data: unknown, kind: "deb" | "apk") {
   const names =
     kind === "apk"
       ? { android: `app_${version}.apk` }
-      : {
-          "debian-x86_64": `app_${version}_amd64.deb`,
-          "debian-aarch64": `app_${version}_arm64.deb`,
-        };
+      : kind === "rpm"
+        ? {
+            "rpm-x86_64": `app_${version}_x86_64.rpm`,
+            "rpm-aarch64": `app_${version}_aarch64.rpm`,
+          }
+        : {
+            "debian-x86_64": `app_${version}_amd64.deb`,
+            "debian-aarch64": `app_${version}_arm64.deb`,
+          };
   const valid = Object.entries(names).every(([key, filename]) => {
     const entry = entries[key];
     if (!entry || typeof entry !== "object") return false;

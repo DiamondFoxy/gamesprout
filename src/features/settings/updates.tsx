@@ -20,6 +20,7 @@ import {
   androidReleaseApi,
   releaseMetadata,
   stableRelease,
+  type ReleaseKind,
 } from "./android-release";
 
 export function isNewer(candidate?: string) {
@@ -80,7 +81,7 @@ export function UpdateBanner({
   const [publishedAndroid, setPublishedAndroid] =
     useState<ReturnType<typeof androidRelease>>();
   const [verifiedDownload, setVerifiedDownload] = useState<{
-    kind: "deb" | "apk";
+    kind: ReleaseKind;
     version: string;
     notes?: string;
   }>();
@@ -88,7 +89,7 @@ export function UpdateBanner({
     if (platform === "web" || platform === "ios") return;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 8000);
-    void invoke<"deb" | "apk" | null>("release_download_kind")
+    void invoke<ReleaseKind | null>("release_download_kind")
       .then(async (kind) => {
         if (!kind || controller.signal.aborted) return;
         const metadata = await invoke("fetch_release_metadata")
@@ -101,6 +102,8 @@ export function UpdateBanner({
           );
           return;
         }
+        // Not every release has an RPM, so only the checked list counts.
+        if (kind === "rpm") return;
         const response = await fetch(androidReleaseApi, {
           signal: controller.signal,
         });
@@ -218,7 +221,9 @@ export function UpdateBanner({
         >
           {verifiedDownload.kind === "apk"
             ? tr("Download verified APK")
-            : tr("Download verified Debian package")}
+            : verifiedDownload.kind === "rpm"
+              ? tr("Download verified RPM package")
+              : tr("Download verified Debian package")}
         </Button>
       )}
       {androidUpdate && !verifiedDownload && (

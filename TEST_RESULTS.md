@@ -5,8 +5,8 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                         |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
-| Unit tests (Vitest)                   | 429 passed                                                                                     |
-| Rust tests                            | 46 passed                                                                                      |
+| Unit tests (Vitest)                   | 430 passed                                                                                     |
+| Rust tests                            | 47 passed                                                                                      |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                  |
 | Browser tests, desktop and phone size | 522 passed. 3 skipped because they need a live server, 15 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
@@ -21,6 +21,18 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**RPM package** (checkpoint 034)
+
+On Fedora 44 (Cloud image, checksum compared, security module SELinux on) in a VirtualBox machine with a virtual screen:
+
+- The RPM was built from the project. All 47 Rust tests also passed there.
+- Fedora's installer finds every needed library, also for an empty system. The menu entry is valid.
+- The app starts from the menu entry. Home, AI Assistant, Physics Lab and the update panel were opened and looked at.
+- A test version with the number 0.9.0 did not offer the AppImage, although 0.9.12 is in the public releases.
+- Installing 0.9.12 over it kept the learner's data. Removing the package removed its files and kept the learner's data.
+
+Not tested: a real Fedora computer with a desktop such as GNOME, Wayland, sound, videos, sign-in, the AI engine, ARM, openSUSE, and an update to a newer RPM through the app, because no release has one.
 
 **Fixes across several scripts** (checkpoint 033)
 

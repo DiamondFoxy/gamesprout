@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 034 (25 December 2026)
+
+**RPM package for Fedora**
+
+- `pnpm build:rpm` builds `app_<version>_x86_64.rpm` on Linux. `scripts/build-rpm-fedora.sh` also installs the tools it needs on Fedora 44.
+- The package names the libraries it needs, not Fedora's package names, so that openSUSE can find them too.
+- It has a description and the same menu entry as the Debian package.
+- An RPM install no longer gets the AppImage as its update. It offers an RPM, and only when the release lists RPM files with their checksums.
+- The release scripts can carry RPM files. No release has one yet.
+
 ## Checkpoint 033 (25 December 2026)
 
 **Fixes across several scripts**

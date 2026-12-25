@@ -178,6 +178,13 @@
 - Asking again, or choosing "Ask the AI too", counts as a new question. Game ideas and the first step of "Fix an error" are not counted.
 - Someone with full access to the computer's files could change the settings outside the app.
 
+## RPM package
+
+- No release has an RPM yet. Until then, the update panel of an RPM install shows its own version as the latest one.
+- The package has no licence and no signature, because the owner has to choose both.
+- It needs glibc 2.39 or newer when it is built on Fedora 44.
+- On Linux, the password strength bar shows a small white box, and lists such as "Engine" have a slightly brown background.
+
 ## Changes to several scripts
 
 - The AI does not suggest changes across scripts. The best model solved 9 of 24 tries, and some wrong answers looked right.

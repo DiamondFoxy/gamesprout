@@ -30,13 +30,30 @@ pub async fn fetch_release_metadata() -> Result<Option<serde_json::Value>, Strin
     serde_json::from_slice(&bytes).map(Some).map_err(|_| "Invalid update metadata.".into())
 }
 
+/// The installer that this copy of the app came from, if the app downloads it.
 #[tauri::command]
 pub fn release_download_kind() -> Option<&'static str> {
+    // The build writes the package type into the app itself.
+    #[cfg(target_os = "linux")]
+    if tauri::utils::platform::bundle_type() == Some(tauri::utils::config::BundleType::Rpm) {
+        return Some("rpm");
+    }
     match std::env::consts::OS {
         "android" => Some("apk"),
         "linux" if std::env::var_os("APPIMAGE").is_none() && std::path::Path::new("/usr/bin/apt").exists() => Some("deb"),
         _ => None,
     }
+}
+
+/// The file name in a release. The same names are in release-manifest.mjs.
+fn release_file(kind: Option<&str>, arch: &str, version: &str) -> Option<String> {
+    Some(match (kind?, arch) {
+        ("apk", _) => format!("app_{version}.apk"),
+        ("deb", "x86_64") => format!("app_{version}_amd64.deb"),
+        ("deb", "aarch64") => format!("app_{version}_arm64.deb"),
+        ("rpm", "x86_64" | "aarch64") => format!("app_{version}_{arch}.rpm"),
+        _ => return None,
+    })
 }
 
 #[tauri::command]
@@ -50,12 +67,8 @@ pub async fn download_verified_release(app: tauri::AppHandle, version: String) -
     if requested.as_slice() <= [current.major,current.minor,current.patch].as_slice() {
         return Err("You already have this version or a later one.".into());
     }
-    let name = match (release_download_kind(), std::env::consts::ARCH) {
-        (Some("apk"), _) => format!("app_{version}.apk"),
-        (Some("deb"), "x86_64") => format!("app_{version}_amd64.deb"),
-        (Some("deb"), "aarch64") => format!("app_{version}_arm64.deb"),
-        _ => return Err("This device does not use the Debian or Android download flow.".into()),
-    };
+    let name = release_file(release_download_kind(), std::env::consts::ARCH, &version)
+        .ok_or("This device does not use the Debian, RPM or Android download flow.")?;
     let prefix = format!("{RELEASES}v{version}/");
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(180))
@@ -93,4 +106,24 @@ pub async fn download_verified_release(app: tauri::AppHandle, version: String) -
     file.persist(&target).map_err(|_| "Could not save the verified installer.")?;
     File::open(&target).map_err(|_| "Could not read the verified installer.")?;
     Ok(target.to_string_lossy().into_owned())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::release_file;
+
+    #[test]
+    fn each_package_type_gets_its_own_file() {
+        for (kind, arch, file) in [
+            ("apk", "aarch64", "app_1.2.3.apk"),
+            ("deb", "x86_64", "app_1.2.3_amd64.deb"),
+            ("deb", "aarch64", "app_1.2.3_arm64.deb"),
+            ("rpm", "x86_64", "app_1.2.3_x86_64.rpm"),
+            ("rpm", "aarch64", "app_1.2.3_aarch64.rpm"),
+        ] {
+            assert_eq!(release_file(Some(kind), arch, "1.2.3").as_deref(), Some(file));
+        }
+        assert_eq!(release_file(Some("rpm"), "x86", "1.2.3"), None);
+        assert_eq!(release_file(None, "x86_64", "1.2.3"), None);
+    }
 }

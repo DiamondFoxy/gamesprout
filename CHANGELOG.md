@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an RPM package for Fedora, with its own update download.
+- Give the Linux packages a description.
 - Change up to five scripts of your project together, compare each one, and undo them in one step. If one cannot be saved, none is changed.
 - Show the messages of "Fix it in your project" in Arabic.
 - Save AI Assistant chats on this device, only when you turn it on. Open, continue, rename and delete them. Attached files and error messages are never saved.

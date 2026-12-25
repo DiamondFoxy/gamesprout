@@ -17,6 +17,7 @@ const tauri = "node_modules/@tauri-apps/cli/tauri.js";
 const bundleRoot = resolve("src-tauri/target/release/bundle");
 const releases = [
   "deb",
+  "rpm",
   "appimage",
   "windows",
   "apk-debug",
@@ -198,7 +199,7 @@ function build(goal) {
       throw new Error("Builds that still need attention: " + failed.join(", "));
     return;
   }
-  if ((goal === "deb" || goal === "appimage") && process.platform !== "linux")
+  if (["deb", "rpm", "appimage"].includes(goal) && process.platform !== "linux")
     throw new Error(
       "Run this package build on Linux, or use pnpm build:deb:docker with Docker running.",
     );
@@ -224,6 +225,12 @@ function build(goal) {
     copyWithSignature(
       outputFile("deb/*" + version + "*_" + arch + ".deb"),
       "app_" + version + "_" + arch + ".deb",
+    );
+  } else if (goal === "rpm") {
+    const arch = process.arch === "arm64" ? "aarch64" : "x86_64";
+    copyWithSignature(
+      outputFile("rpm/*" + version + "*." + arch + ".rpm"),
+      "app_" + version + "_" + arch + ".rpm",
     );
   } else
     copyWithSignature(

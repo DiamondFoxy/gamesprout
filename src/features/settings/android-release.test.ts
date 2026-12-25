@@ -45,3 +45,30 @@ it("links only to the signed universal APK name on the stable GitHub release", (
     }),
   ).toBeUndefined();
 });
+
+it("offers an RPM only when the release lists checked RPM files", () => {
+  const version = "0.9.6";
+  const base =
+    "https://github.com/DiamondFoxy/gamesprout-releases/releases/download/v0.9.6/";
+  const entry = (name: string) => ({
+    url: base + name,
+    sha256: "f".repeat(64),
+  });
+  const debian = {
+    "debian-x86_64": entry("app_0.9.6_amd64.deb"),
+    "debian-aarch64": entry("app_0.9.6_arm64.deb"),
+  };
+  const rpm = {
+    "rpm-x86_64": entry("app_0.9.6_x86_64.rpm"),
+    "rpm-aarch64": entry("app_0.9.6_aarch64.rpm"),
+  };
+  // Releases up to 0.9.12 have no RPM.
+  expect(releaseMetadata({ version, downloads: debian }, "rpm")).toBe(
+    undefined,
+  );
+  expect(releaseMetadata({ version, downloads: rpm }, "rpm")).toEqual({
+    version,
+    notes: "",
+  });
+  expect(releaseMetadata({ version, downloads: rpm }, "deb")).toBeUndefined();
+});

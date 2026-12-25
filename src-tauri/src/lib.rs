@@ -32,7 +32,9 @@ fn has_updater_config(config: &tauri::Config) -> bool {
 #[cfg(desktop)]
 #[tauri::command]
 fn updater_configured(app: tauri::AppHandle) -> bool {
-    has_updater_config(app.config())
+    // The update feed has no RPM, so an RPM install would be offered the
+    // AppImage. It uses the checked download in update_download.rs instead.
+    has_updater_config(app.config()) && update_download::release_download_kind() != Some("rpm")
 }
 
 #[cfg(desktop)]
