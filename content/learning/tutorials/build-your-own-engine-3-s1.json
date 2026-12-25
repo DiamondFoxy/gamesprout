@@ -1,0 +1,156 @@
+{
+  "id": "build-your-own-engine-3-s1",
+  "kind": "tutorial",
+  "title": "Draw on a canvas: Draw a moving box",
+  "parent": "build-your-own-engine-3",
+  "order": 1,
+  "what": {
+    "goal": "Draw a green box that slides over a dark background without flickering.",
+    "why": "If you draw straight into the window, the player can see half-finished pictures. So you draw on a hidden canvas first and then copy it in one go.",
+    "result": "A green box that moves to the right and comes back on the left.",
+    "image": "/learning/photo/custom/w3.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Run a steady game loop"]
+  },
+  "engines": ["custom"],
+  "where": {
+    "custom": {
+      "available": true,
+      "name": "main.cpp",
+      "breadcrumb": [["Solution Explorer", "Source Files", "main.cpp"]],
+      "panel": "Solution Explorer",
+      "image": "/learning/photo/custom/m3.jpg",
+      "notes": "x goes to the right and y goes down. The point 0, 0 is the top left corner.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-bitblt",
+      "highlight": [
+        {
+          "label": "main.cpp",
+          "box": [74.33, 50.59, 7.71, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "custom": {
+      "steps": [
+        {
+          "action": "Add this at the end of engine.h. A Box has a place and a size. MakeCanvas makes the hidden canvas.",
+          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
+          "image": "/learning/photo/custom/e3.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#pragma comment(lib, \"gdi32.lib\")\n\nstruct Box { float x, y, w, h; };\n\nHDC canvas;\nint canvasWidth, canvasHeight;\n\nvoid MakeCanvas(int width, int height) {\n    HDC screen = GetDC(window);\n    canvas = CreateCompatibleDC(screen);\n    SelectObject(canvas, CreateCompatibleBitmap(screen, width, height));\n    ReleaseDC(window, screen);\n    canvasWidth = width;\n    canvasHeight = height;\n}"
+          },
+          "highlight": [
+            {
+              "label": "New code",
+              "box": [6.66, 52.94, 59.61, 39.06]
+            },
+            {
+              "label": "engine.h",
+              "box": [74.33, 40, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Add this below it. Clear fills the canvas, DrawBox draws on it, and Show copies it to the window.",
+          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
+          "image": "/learning/photo/custom/e3.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "void DrawBox(Box box, COLORREF color) {\n    RECT area = { int(box.x), int(box.y), int(box.x + box.w), int(box.y + box.h) };\n    HBRUSH brush = CreateSolidBrush(color);\n    FillRect(canvas, &area, brush);\n    DeleteObject(brush);\n}\n\nvoid Clear(COLORREF color) {\n    DrawBox({ 0, 0, float(canvasWidth), float(canvasHeight) }, color);\n}\n\nvoid Show() {\n    HDC screen = GetDC(window);\n    BitBlt(screen, 0, 0, canvasWidth, canvasHeight, canvas, 0, 0, SRCCOPY);\n    ReleaseDC(window, screen);\n}"
+          },
+          "highlight": [
+            {
+              "label": "engine.h",
+              "box": [74.33, 40, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Replace everything in main.cpp with this.",
+          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
+          "image": "/learning/photo/custom/m3.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#include \"engine.h\"\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    MakeCanvas(800, 450);\n    Box player = { 100, 200, 40, 40 };\n    while (running) {\n        ReadMessages();\n        while (NextStep()) {\n            player.x += 2;\n            if (player.x > 800) player.x = -40;\n        }\n        Clear(RGB(24, 26, 48));\n        DrawBox(player, RGB(80, 220, 140));\n        Show();\n        Sleep(1);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "The game",
+              "box": [6.66, 16.71, 59.61, 75.29]
+            },
+            {
+              "label": "main.cpp",
+              "box": [74.33, 50.59, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+F5 to run it.",
+          "where": "Debug ▸ Start Without Debugging",
+          "image": "/learning/photo/custom/w3.jpg",
+          "see": "A green box slides to the right over dark blue.",
+          "caption": ["The box on its way to the right."]
+        }
+      ],
+      "check": "The box moves smoothly and leaves no trail.",
+      "mistakes": [
+        {
+          "problem": "The box leaves a long green trail.",
+          "fix": "Clear is missing. Call it before you draw the box."
+        },
+        {
+          "problem": "The window stays white.",
+          "fix": "Call MakeCanvas after OpenWindow, and Show after drawing."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "order",
+      "prompt": "Put one picture of the game in order.",
+      "options": [
+        "Clear the canvas",
+        "Draw the boxes on the canvas",
+        "Copy the canvas to the window"
+      ],
+      "correct": 0,
+      "explanation": "First wipe, then draw, then show. The player only ever sees finished pictures.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Visual Studio, where do you find main.cpp?",
+      "options": [
+        "Toolbar ▸ Solution Configurations ▸ Release",
+        "Create a new project ▸ Empty Project (C++)",
+        "Solution Explorer ▸ Source Files ▸ main.cpp"
+      ],
+      "correct": 2,
+      "explanation": "Visual Studio: Solution Explorer ▸ Source Files ▸ main.cpp. It is in the Solution Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Visual Studio steps in order.",
+      "options": [
+        "Add this at the end of engine.h. A Box has a place and a size. MakeCanvas makes the hidden canvas.",
+        "Add this below it. Clear fills the canvas, DrawBox draws on it, and Show copies it to the window.",
+        "Replace everything in main.cpp with this.",
+        "Press Ctrl+F5 to run it."
+      ],
+      "correct": 0,
+      "explanation": "In Visual Studio: 1. Add this at the end of engine.h. A Box has a place and a size. MakeCanvas makes the hidden canvas. 2. Add this below it. Clear fills the canvas, DrawBox draws on it, and Show copies it to the window. 3. Replace everything in main.cpp with this. 4. Press Ctrl+F5 to run it.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

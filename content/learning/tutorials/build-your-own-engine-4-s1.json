@@ -1,0 +1,161 @@
+{
+  "id": "build-your-own-engine-4-s1",
+  "kind": "tutorial",
+  "title": "Read the keyboard: Move with the arrow keys",
+  "parent": "build-your-own-engine-4",
+  "order": 1,
+  "what": {
+    "goal": "Let the player move the green box with the arrow keys.",
+    "why": "A game asks “is this key down now?” in every step. That gives smooth movement while the key is held.",
+    "result": "A box that moves in all directions while you hold a key.",
+    "image": "/learning/photo/custom/w4.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Draw on a canvas"]
+  },
+  "engines": ["custom"],
+  "where": {
+    "custom": {
+      "available": true,
+      "name": "Build Solution",
+      "breadcrumb": [["Build", "Build Solution"]],
+      "panel": "Menu bar",
+      "image": "/learning/photo/custom/m4.jpg",
+      "notes": "Build Solution checks your code without starting the game. The shortcut is Ctrl+Shift+B.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getasynckeystate",
+      "highlight": [
+        {
+          "label": "Build",
+          "box": [19.92, 0.71, 2.81, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "custom": {
+      "steps": [
+        {
+          "action": "Add this at the end of engine.h.",
+          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
+          "image": "/learning/photo/custom/e4.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "// True while the key is held down and our window is in front.\nbool KeyDown(int key) {\n    if (GetForegroundWindow() != window) return false;\n    return (GetAsyncKeyState(key) & 0x8000) != 0;\n}"
+          },
+          "highlight": [
+            {
+              "label": "New code",
+              "box": [6.66, 40.24, 59.61, 13.18]
+            },
+            {
+              "label": "engine.h",
+              "box": [74.33, 40, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Replace everything in main.cpp with this.",
+          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
+          "image": "/learning/photo/custom/m4.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#include \"engine.h\"\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    MakeCanvas(800, 450);\n    Box player = { 100, 200, 40, 40 };\n    const float speed = 240;\n    while (running) {\n        ReadMessages();\n        while (NextStep()) {\n            float move = speed * float(stepTime);\n            if (KeyDown(VK_LEFT)) player.x -= move;\n            if (KeyDown(VK_RIGHT)) player.x += move;\n            if (KeyDown(VK_UP)) player.y -= move;\n            if (KeyDown(VK_DOWN)) player.y += move;\n        }\n        Clear(RGB(24, 26, 48));\n        DrawBox(player, RGB(80, 220, 140));\n        Show();\n        Sleep(1);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "The game",
+              "box": [6.66, 16.71, 59.61, 75.29]
+            },
+            {
+              "label": "main.cpp",
+              "box": [74.33, 50.59, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Build the project to check your typing.",
+          "where": "Build ▸ Build Solution",
+          "image": "/learning/photo/custom/m4.jpg",
+          "see": "“Build succeeded” at the bottom of the window.",
+          "highlight": [
+            {
+              "label": "Build",
+              "box": [19.92, 0.71, 2.81, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+F5 to run it.",
+          "where": "Debug ▸ Start Without Debugging",
+          "image": "/learning/photo/custom/w4.jpg",
+          "see": "The box waits for you.",
+          "caption": ["The box after holding the right arrow key."]
+        },
+        {
+          "action": "Hold the arrow keys, also two at the same time.",
+          "where": "Your game",
+          "image": "/learning/photo/custom/w4.jpg",
+          "see": "The box moves, and stops when you let go.",
+          "highlight": [
+            {
+              "label": "Your player",
+              "box": [42.5, 48.02, 5, 8.32]
+            }
+          ]
+        }
+      ],
+      "check": "The box follows the arrow keys and stands still when you press nothing.",
+      "mistakes": [
+        {
+          "problem": "The box moves while you type in another program.",
+          "fix": "The check with GetForegroundWindow is missing in KeyDown."
+        },
+        {
+          "problem": "Nothing moves.",
+          "fix": "Click the game window first. The black text window may be in front."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The speed is 240. How far does the box move in one second?",
+      "options": ["240 pixels", "60 pixels", "4 pixels"],
+      "correct": 0,
+      "explanation": "Each step moves 240 ÷ 60 = 4 pixels, and there are 60 steps in a second.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Visual Studio, where do you find Build Solution?",
+      "options": [
+        "Create a new project ▸ Empty Project (C++)",
+        "Solution Explorer ▸ Header Files ▸ engine.h",
+        "Build ▸ Build Solution"
+      ],
+      "correct": 2,
+      "explanation": "Visual Studio: Build ▸ Build Solution. It is in the Menu bar.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Visual Studio steps in order.",
+      "options": [
+        "Add this at the end of engine.h.",
+        "Replace everything in main.cpp with this.",
+        "Build the project to check your typing.",
+        "Press Ctrl+F5 to run it."
+      ],
+      "correct": 0,
+      "explanation": "In Visual Studio: 1. Add this at the end of engine.h. 2. Replace everything in main.cpp with this. 3. Build the project to check your typing. 4. Press Ctrl+F5 to run it.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

@@ -491,6 +491,19 @@ const blenderViews = [
   [/apply ▸ scale/, B("l2", ["The lid", [424, 230, 450, 200]])],
 ];
 
+/* ---------- Your own engine: Visual Studio, 1426 x 850 ---------- */
+const VS = shots("custom", [1426, 850]);
+const customViews = [
+  [
+    /game window|your game/,
+    shots("custom", [800, 481])("w6", ["Your game", [0, 0, 800, 481]]),
+  ],
+  [/start without|toolbar/, VS("m6", ["Start", [838, 44, 26, 26]])],
+  [/engine\.h/, VS("e2", ["engine.h", [1060, 340, 110, 26]])],
+  [/main\.cpp/, VS("m3", ["main.cpp", [1060, 430, 110, 26]])],
+  [/build/, VS("m4", ["Build", [284, 6, 40, 26]])],
+];
+
 /** The real photo and highlighted panels for an engine's "where" panel. */
 export function wherePhoto(engine, panel) {
   const own = {
@@ -498,6 +511,7 @@ export function wherePhoto(engine, panel) {
     gamemaker: gamemakerViews,
     clickteam: clickteamViews,
     blender: blenderViews,
+    custom: customViews,
   }[engine];
   if (own)
     return own.find(([rule]) => rule.test(panel.toLowerCase()))?.[1] ?? null;
@@ -596,6 +610,7 @@ export const coursePhotos = {
   "gamemaker-starter": photo("gamemaker", "play"),
   "clickteam-fusion-starter": photo("clickteam", "play"),
   "blender-for-games": photo("unity", "crate-open"),
+  "build-your-own-engine": photo("custom", "w6"),
 };
 
 export const chapterPhotos = {

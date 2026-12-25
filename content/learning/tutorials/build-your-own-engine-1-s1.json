@@ -1,0 +1,213 @@
+{
+  "id": "build-your-own-engine-1-s1",
+  "kind": "tutorial",
+  "title": "Open a window: Open your first window",
+  "parent": "build-your-own-engine-1",
+  "order": 1,
+  "what": {
+    "goal": "Make a C++ project with two files and open your own empty window.",
+    "why": "Every game needs a window. Unity and Godot ask Windows for one too; here you do it yourself.",
+    "result": "A window with the title “My engine” that closes cleanly.",
+    "image": "/learning/photo/custom/w1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Windows, and Visual Studio Community with “Desktop development with C++” (free)",
+      "You know what a variable and a function are"
+    ]
+  },
+  "engines": ["custom"],
+  "where": {
+    "custom": {
+      "available": true,
+      "name": "Empty Project",
+      "breadcrumb": [["Create a new project", "Empty Project (C++)"]],
+      "panel": "Create a new project",
+      "image": "/learning/photo/custom/template.jpg",
+      "notes": "engine.h will hold your engine. main.cpp will hold the game that uses it. This course works on Windows only.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/windows/win32/learnwin32/creating-a-window",
+      "highlight": [
+        {
+          "label": "Empty Project",
+          "box": [44.36, 20.1, 51.92, 14.34]
+        }
+      ]
+    }
+  },
+  "how": {
+    "custom": {
+      "steps": [
+        {
+          "action": "Open Visual Studio and choose “Create a new project”. Search for Empty Project, click the one with C++ and press Next.",
+          "where": "Create a new project ▸ Empty Project",
+          "image": "/learning/photo/custom/template.jpg",
+          "highlight": [
+            {
+              "label": "Empty Project",
+              "box": [44.36, 20.1, 51.92, 14.34]
+            },
+            {
+              "label": "Next",
+              "box": [84.76, 93.18, 13.66, 4.37]
+            }
+          ]
+        },
+        {
+          "action": "Name it MyEngine and press Create.",
+          "where": "Configure your new project ▸ Project name",
+          "image": "/learning/photo/custom/config.jpg",
+          "highlight": [
+            {
+              "label": "Project name",
+              "box": [1.69, 24.48, 62.42, 4.55]
+            },
+            {
+              "label": "Create",
+              "box": [84.76, 93.18, 13.66, 4.37]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+Shift+A, type main.cpp and press Add. Do the same again for engine.h.",
+          "where": "Project ▸ Add New Item",
+          "image": "/learning/photo/custom/add.jpg",
+          "see": "Both files are in Solution Explorer.",
+          "highlight": [
+            {
+              "label": "Add New Item",
+              "box": [4.97, 55.28, 31.6, 7.5]
+            },
+            {
+              "label": "Name",
+              "box": [48.65, 63.33, 48.31, 8.61]
+            },
+            {
+              "label": "Add",
+              "box": [60.72, 83.06, 16.93, 8.61]
+            }
+          ]
+        },
+        {
+          "action": "Open engine.h and replace everything in it with this. OnMessage is called when something happens to the window.",
+          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
+          "image": "/learning/photo/custom/e1.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#pragma once\n#define NOMINMAX\n#include <windows.h>\n#pragma comment(lib, \"user32.lib\")\n\nHWND window;\nbool running = true;\n\nLRESULT CALLBACK OnMessage(HWND hwnd, UINT message, WPARAM w, LPARAM l) {\n    if (message == WM_DESTROY) running = false;\n    return DefWindowProcW(hwnd, message, w, l);\n}"
+          },
+          "highlight": [
+            {
+              "label": "New code",
+              "box": [6.66, 16.71, 59.61, 30.12]
+            },
+            {
+              "label": "engine.h",
+              "box": [74.33, 40, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Add this below it. The first function opens the window. The second one reads what Windows has to say, such as “the user closed the window”.",
+          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
+          "image": "/learning/photo/custom/e1.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "void OpenWindow(const wchar_t* title, int width, int height) {\n    WNDCLASSW type = {};\n    type.lpfnWndProc = OnMessage;\n    type.hInstance = GetModuleHandleW(nullptr);\n    type.hCursor = LoadCursorW(nullptr, MAKEINTRESOURCEW(32512));\n    type.lpszClassName = L\"MyEngine\";\n    RegisterClassW(&type);\n\n    // The size is for the inside, so add room for the title bar.\n    DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;\n    RECT size = { 0, 0, width, height };\n    AdjustWindowRect(&size, style, FALSE);\n    window = CreateWindowW(L\"MyEngine\", title, style | WS_VISIBLE,\n        CW_USEDEFAULT, CW_USEDEFAULT,\n        size.right - size.left, size.bottom - size.top,\n        nullptr, nullptr, type.hInstance, nullptr);\n}\n\nvoid ReadMessages() {\n    MSG message;\n    while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {\n        TranslateMessage(&message);\n        DispatchMessageW(&message);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "New code",
+              "box": [6.66, 49.18, 59.61, 42.82]
+            },
+            {
+              "label": "engine.h",
+              "box": [74.33, 40, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Open main.cpp and add this. It is your whole game for now.",
+          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
+          "image": "/learning/photo/custom/m1.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#include \"engine.h\"\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    while (running) {\n        ReadMessages();\n        Sleep(1);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "The game",
+              "box": [6.66, 16.71, 59.61, 75.29]
+            },
+            {
+              "label": "main.cpp",
+              "box": [74.33, 50.59, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+F5 to run it.",
+          "where": "Debug ▸ Start Without Debugging",
+          "image": "/learning/photo/custom/w1.jpg",
+          "see": "An empty white window. A black text window opens too; you can ignore it.",
+          "caption": ["Your own window."]
+        }
+      ],
+      "check": "A window named “My engine” opens, you can move it, and the program ends when you close it.",
+      "mistakes": [
+        {
+          "problem": "Visual Studio says it cannot open engine.h.",
+          "fix": "The file has another name or is in another folder. Add it with Ctrl+Shift+A so it is next to main.cpp."
+        },
+        {
+          "problem": "There is no Empty Project with C++ in the list.",
+          "fix": "Open the Visual Studio Installer, press Modify and tick “Desktop development with C++”."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happens when a program stops reading its messages?",
+      "options": [
+        "Windows says that it is not responding",
+        "The window gets bigger",
+        "The game runs faster"
+      ],
+      "correct": 0,
+      "explanation": "Moving, closing and clicking all arrive as messages. If nobody reads them, the window is stuck.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Visual Studio, where do you find Empty Project?",
+      "options": [
+        "Build ▸ Build Solution",
+        "View ▸ Error List",
+        "Create a new project ▸ Empty Project (C++)"
+      ],
+      "correct": 2,
+      "explanation": "Visual Studio: Create a new project ▸ Empty Project (C++). It is in the Create a new project.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Visual Studio steps in order.",
+      "options": [
+        "Open Visual Studio and choose “Create a new project”. Search for Empty Project, click the one with C++ and press Next.",
+        "Name it MyEngine and press Create.",
+        "Press Ctrl+Shift+A, type main.cpp and press Add. Do the same again for engine.h.",
+        "Open engine.h and replace everything in it with this. OnMessage is called when something happens to the window."
+      ],
+      "correct": 0,
+      "explanation": "In Visual Studio: 1. Open Visual Studio and choose “Create a new project”. Search for Empty Project, click the one with C++ and press Next. 2. Name it MyEngine and press Create. 3. Press Ctrl+Shift+A, type main.cpp and press Add. Do the same again for engine.h. 4. Open engine.h and replace everything in it with this. OnMessage is called when something happens to the window.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

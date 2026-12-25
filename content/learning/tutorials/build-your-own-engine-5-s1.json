@@ -1,0 +1,153 @@
+{
+  "id": "build-your-own-engine-5-s1",
+  "kind": "tutorial",
+  "title": "Stop at walls: Add solid walls",
+  "parent": "build-your-own-engine-5",
+  "order": 1,
+  "what": {
+    "goal": "Put walls in the level and stop the player exactly at their edge.",
+    "why": "This is the smallest version of a physics engine: move, look for an overlap, and push the player back out.",
+    "result": "A small room with two walls that nobody can walk through.",
+    "image": "/learning/photo/custom/w5.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Read the keyboard"]
+  },
+  "engines": ["custom"],
+  "where": {
+    "custom": {
+      "available": true,
+      "name": "Error List",
+      "breadcrumb": [["View", "Error List"]],
+      "panel": "Menu bar",
+      "image": "/learning/photo/custom/m5.jpg",
+      "notes": "If something does not build, open the Error List and start with the first line. The others often come from the same mistake.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/visualstudio/ide/reference/error-list-window",
+      "highlight": [
+        {
+          "label": "View",
+          "box": [9.12, 0.71, 2.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "custom": {
+      "steps": [
+        {
+          "action": "Add this at the end of engine.h. Touching tells you if two boxes overlap. MoveBox moves one box and pushes it out of the walls.",
+          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
+          "image": "/learning/photo/custom/e5.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#include <vector>\n\nbool Touching(Box a, Box b) {\n    return a.x < b.x + b.w && b.x < a.x + a.w &&\n           a.y < b.y + b.h && b.y < a.y + a.h;\n}\n\n// Moves sideways first, then up or down, and stops at every wall.\nvoid MoveBox(Box& box, float dx, float dy, const std::vector<Box>& walls) {\n    box.x += dx;\n    for (const Box& wall : walls)\n        if (Touching(box, wall)) box.x = dx > 0 ? wall.x - box.w : wall.x + wall.w;\n    box.y += dy;\n    for (const Box& wall : walls)\n        if (Touching(box, wall)) box.y = dy > 0 ? wall.y - box.h : wall.y + wall.h;\n}"
+          },
+          "highlight": [
+            {
+              "label": "New code",
+              "box": [6.66, 52.94, 59.61, 39.06]
+            },
+            {
+              "label": "engine.h",
+              "box": [74.33, 40, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Replace everything in main.cpp with this.",
+          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
+          "image": "/learning/photo/custom/m5.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#include \"engine.h\"\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    MakeCanvas(800, 450);\n    Box player = { 100, 200, 40, 40 };\n    const float speed = 240;\n    std::vector<Box> walls = {\n        { 0, 0, 800, 20 }, { 0, 430, 800, 20 },\n        { 0, 0, 20, 450 }, { 780, 0, 20, 450 },\n        { 300, 120, 40, 210 }, { 500, 20, 40, 200 },\n    };\n    while (running) {\n        ReadMessages();\n        while (NextStep()) {\n            float move = speed * float(stepTime);\n            float dx = 0, dy = 0;\n            if (KeyDown(VK_LEFT)) dx -= move;\n            if (KeyDown(VK_RIGHT)) dx += move;\n            if (KeyDown(VK_UP)) dy -= move;\n            if (KeyDown(VK_DOWN)) dy += move;\n            MoveBox(player, dx, dy, walls);\n        }\n        Clear(RGB(24, 26, 48));\n        for (const Box& wall : walls) DrawBox(wall, RGB(90, 96, 150));\n        DrawBox(player, RGB(80, 220, 140));\n        Show();\n        Sleep(1);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "The game",
+              "box": [6.66, 16.71, 59.61, 75.29]
+            },
+            {
+              "label": "main.cpp",
+              "box": [74.33, 50.59, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+F5 to run it.",
+          "where": "Debug ▸ Start Without Debugging",
+          "image": "/learning/photo/custom/w5.jpg",
+          "see": "A room with four outer walls and two walls inside.",
+          "caption": ["The box stops exactly at the wall."]
+        },
+        {
+          "action": "Walk against a wall, and then along it.",
+          "where": "Your game",
+          "image": "/learning/photo/custom/w5.jpg",
+          "see": "The box stops at the edge and still slides along the wall.",
+          "highlight": [
+            {
+              "label": "Your player",
+              "box": [32.5, 48.02, 5, 8.32]
+            }
+          ]
+        }
+      ],
+      "check": "The box never enters a wall, and never gets stuck on one.",
+      "mistakes": [
+        {
+          "problem": "The box jumps to the other side of a wall.",
+          "fix": "Move x and check the walls first. Only then move y and check again."
+        },
+        {
+          "problem": "A fast box goes through a thin wall.",
+          "fix": "One step is longer than the wall is wide. Make the wall thicker or the speed lower."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does MoveBox move x and y one after the other?",
+      "options": [
+        "So it knows which side was hit and can still slide",
+        "So the code runs twice as fast",
+        "So the player cannot move diagonally"
+      ],
+      "correct": 0,
+      "explanation": "If the x move causes the overlap, only x is corrected. The y move goes on, so the box slides along the wall.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Visual Studio, where do you find Error List?",
+      "options": [
+        "Solution Explorer ▸ Header Files ▸ engine.h",
+        "Solution Explorer ▸ Source Files ▸ main.cpp",
+        "View ▸ Error List"
+      ],
+      "correct": 2,
+      "explanation": "Visual Studio: View ▸ Error List. It is in the Menu bar.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Visual Studio steps in order.",
+      "options": [
+        "Add this at the end of engine.h. Touching tells you if two boxes overlap. MoveBox moves one box and pushes it out of the walls.",
+        "Replace everything in main.cpp with this.",
+        "Press Ctrl+F5 to run it.",
+        "Walk against a wall, and then along it."
+      ],
+      "correct": 0,
+      "explanation": "In Visual Studio: 1. Add this at the end of engine.h. Touching tells you if two boxes overlap. MoveBox moves one box and pushes it out of the walls. 2. Replace everything in main.cpp with this. 3. Press Ctrl+F5 to run it. 4. Walk against a wall, and then along it.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

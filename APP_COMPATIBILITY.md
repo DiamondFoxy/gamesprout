@@ -15,13 +15,13 @@
 | GDevelop             | No     | No      | One              | No    | No                       |
 | Phaser and web       | No     | No      | A few            | No    | Not needed               |
 | Construct 3          | No     | No      | General only     | No    | No                       |
-| Your own engine      | No     | No      | Two              | No    | Not needed               |
+| Your own engine      | No     | Yes     | Yes              | No    | Not needed               |
 
 Not supported yet: RPG Maker, CryEngine, O3DE, Defold, Stride, Bevy, Cocos and Source.
 
 ## Creative and coding software
 
-Blender has its own course in the app, checked with Blender 5.3.1.
+Blender has its own course in the app, checked with Blender 5.3.1. The own-engine course uses Visual Studio, checked with Community 2026.
 
 The app looks for these and opens them: Blender, Cascadeur, Blockbench, Krita, GIMP, Inkscape, Aseprite, Audacity, LMMS, REAPER, Figma, Visual Studio Code, Visual Studio, JetBrains Rider and GitHub Desktop.
 

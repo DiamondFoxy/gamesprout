@@ -7,6 +7,7 @@ import mediaAi from "./media-ai.mjs";
 import mediaNet from "./media-net.mjs";
 import mediaSound from "./media-sound.mjs";
 import mediaBlender from "./media-blender.mjs";
+import mediaOwnEngine from "./media-own-engine.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
@@ -70,6 +71,7 @@ export const media = {
   ...mediaNet,
   ...mediaSound,
   ...mediaBlender,
+  ...mediaOwnEngine,
   "unity-2d-starter-path-1-s1": {
     what: unity("u5-play"),
     where: { unity: unity("u3b-collider-added") },
@@ -294,6 +296,7 @@ export function withWhereMaps(item) {
     "gamemaker",
     "clickteam",
     "blender",
+    "custom",
   ]) {
     for (const step of item.how[engine]?.steps ?? []) {
       if (step.image) continue;

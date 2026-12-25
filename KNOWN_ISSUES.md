@@ -8,6 +8,14 @@
 - Arabic answers were tried with five questions per model on 25 December 2026. Advanced (4B) answered all five sensibly, with small slips in its code. Standard (2B) invented a wrong fix in one answer and mixed parts that do not work together in another. In the Windows app it answered "What is the collider in my game?" with a long, partly wrong list instead of a simple explanation. Compare Arabic answers with the lesson that the app names. The other models were not tried in Arabic.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
+**Own-engine lessons**
+
+- The course works on Windows only. It was checked with Visual Studio Community 2026. Older versions can have different names or places for some buttons.
+- The engine is made for learning. It has no pictures, text or gamepad, and it draws with the processor.
+- One sound at a time. A new sound stops the one before it.
+- The shared version (Release) was not tried on a computer without Visual Studio. The lesson names the extra download it may need.
+- Nobody has followed the course by hand yet.
+
 **Blender lessons**
 
 - Checked with Blender 5.3.1. Other versions can have different names or places for some buttons.

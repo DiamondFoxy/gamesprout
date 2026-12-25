@@ -13,13 +13,14 @@
 //   na: "Not built in. Closest alternative: ...",  // marks the feature unavailable
 //   notes: "Extra note",
 // }
-// `engines` on a lesson lists the only engines it covers (Roblox, GameMaker, Clickteam and Blender lessons).
+// `engines` on a lesson lists the only engines it covers (Roblox, GameMaker, Clickteam, Blender and own-engine lessons).
 export const engines = ["visual", "unity", "unreal", "godot"];
 export const enginesOf = (spec) => spec.engines ?? engines;
 export const engineShort = {
   gamemaker: "GameMaker",
   clickteam: "Clickteam",
   blender: "Blender",
+  custom: "Visual Studio",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -30,6 +31,7 @@ export const engineTitle = {
   gamemaker: "GameMaker",
   clickteam: "Clickteam Fusion",
   blender: "Blender",
+  custom: "Visual Studio",
   visual: "our Visual Editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -175,6 +177,15 @@ export const play = {
     v: true,
     docs: "https://docs.clickteam.com/clickteam-fusion/exploring-the-screen/the-run-toolbar/",
     others: ["File ▸ Save", "Workspace ▸ Frame 1"],
+  },
+  // "custom" is the learner's own engine, written in Visual Studio.
+  custom: {
+    name: "Start Without Debugging",
+    at: [["Debug", "Start Without Debugging"]],
+    panel: "Game window",
+    v: true,
+    docs: "https://learn.microsoft.com/en-us/cpp/build/vscpp-step-2-build",
+    others: ["File ▸ Save All", "Build ▸ Clean Solution"],
   },
   // Blender makes models, so "testing" means looking at the result from all sides.
   blender: {

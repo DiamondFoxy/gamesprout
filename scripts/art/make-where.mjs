@@ -268,6 +268,7 @@ if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) {
             "gamemaker",
             "clickteam",
             "blender",
+            "custom",
           ].includes(engine)
         )
           continue;

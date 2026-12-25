@@ -2,18 +2,19 @@
 
 ## Exact next task
 
-Make a "Build your own small engine" course (REMAINING_TASKS.md, item 6). The app has only two text guides about this now.
+Make short videos for the new screens (REMAINING_TASKS.md, item 8). The brief asks for videos with subtitles and transcripts, and the new screens have none.
 
-1. Plan about six short lessons that build one tiny 2D engine in C++ with only Windows functions: Open a window, Keep a steady game loop, Draw a rectangle, Read the keyboard, Stop at walls, and Play a sound.
-2. Write and run the whole program first, in a new folder in `C:\dev\gs-media`. The Visual Studio C++ tools are installed here. Do not download extra libraries.
-3. The course is not about one existing engine. Give it its own tab, like the Blender course (`tutorials-blender.mjs` and `media-blender.mjs` in `scripts/learning-content/`).
-4. Compile the code of every lesson on its own, exactly as a learner would copy it.
-5. Take pictures without personal information. Add the course to `content/paths.txt`, Arabic search words and browser tests. Older quizzes must not change.
+1. Plan four clips of 20 to 40 seconds: Physics Lab, Animation Lab, Cinematics Lab and the AI Assistant.
+2. Look at how the older lesson clips are stored and shown (`how.video` in the lesson files) and use the same player.
+3. Record the real app with a test account that has no personal information. No sound is needed.
+4. Write English and Arabic subtitles (WebVTT) and a text version under each video.
+5. Keep each file small, load it only when the learner presses play, and respect the "reduce motion" setting.
+6. Add browser tests: the video plays, the subtitles can be chosen, and the text version can be read without the video.
 
-It is done when a learner can follow the lessons from an empty file to a window with a player that moves, stops at walls and makes a sound.
+It is done when each of the four screens has a working video with subtitles in both languages and a text version, on desktop and phone size.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 027.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 028.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Build Your Own Engine: a free course of six lessons that writes a tiny 2D engine in C++ and a small coin game that runs on it. It is under Programming in Tutorials.
 - Add Blender for Games: a free course of seven lessons that takes one wooden crate from an empty Blender scene into Unity or Godot, with a painted picture and a lid that opens. Choose Blender in Tutorials, or search for it.
 - Add four free audio lessons: place a sound in the world, fade between two music tracks, pause and mute all sound, and add volume settings that are saved.
 - Add four multiplayer lessons: connect two players, move smoothly over the network, make a lobby, and handle a lost connection.

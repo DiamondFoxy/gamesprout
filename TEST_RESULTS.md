@@ -8,7 +8,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Unit tests (Vitest)                   | 416 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 463 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
+| Browser tests, desktop and phone size | 485 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Own-engine lessons** (checkpoint 027)
+
+- Visual Studio Community 2026 with fresh settings. A new Empty Project was made, both files were added, and all six lessons were built in it without a warning.
+- The code in the finished lesson files was put together the way a learner copies it. It is the same as the tested programs.
+- The real games were played with real key presses: 60 steps a second, about 240 pixels a second, an exact stop at a wall and at the floor, two coins collected, and a clean end when the window closes. The last lesson was also played as a Release build.
+- Holding the window for five seconds paused the game, and it did not race afterwards.
+- Windows accepted and played the sound. Nobody judged it by ear.
+- Browser: all six lessons open with all their pictures and keep their progress for a guest, a free account and an admin, on both sizes. One lesson was finished and kept its result. English and Arabic searches find them.
 
 **Blender lessons** (checkpoint 026)
 

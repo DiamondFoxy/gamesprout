@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 027 (25 December 2026)
+
+**Build Your Own Engine**
+
+- A free course of six lessons: Open a window, Run a steady game loop, Draw on a canvas, Read the keyboard, Stop at walls, and Play a sound.
+- The learner writes two files in C++: `engine.h` is the engine and `main.cpp` is the game. No extra libraries are needed.
+- The code is kept as real C++ files in `scripts/learning-content/own-engine/`. The lessons are made from them, so they show the code that was tested.
+- 22 pictures of Visual Studio and of the running game, taken with fresh settings and without an account.
+- English and Arabic words find the lessons, and the assistant knows them.
+- The quiz questions of all older lessons stayed the same.
+
 ## Checkpoint 026 (25 December 2026)
 
 **Blender for Games**

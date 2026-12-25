@@ -1,0 +1,153 @@
+{
+  "id": "build-your-own-engine-2-s1",
+  "kind": "tutorial",
+  "title": "Run a steady game loop: Count steady steps",
+  "parent": "build-your-own-engine-2",
+  "order": 1,
+  "what": {
+    "goal": "Make the game take exactly 60 steps every second, on any computer.",
+    "why": "A fast computer goes around the loop more often than a slow one. Without a fixed step, the game would run at a different speed on each of them.",
+    "result": "The title of the window counts the seconds.",
+    "image": "/learning/photo/custom/w2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Open a window"]
+  },
+  "engines": ["custom"],
+  "where": {
+    "custom": {
+      "available": true,
+      "name": "engine.h",
+      "breadcrumb": [["Solution Explorer", "Header Files", "engine.h"]],
+      "panel": "Solution Explorer",
+      "image": "/learning/photo/custom/e2.jpg",
+      "notes": "Unity has the same idea: FixedUpdate. In Godot it is _physics_process.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps",
+      "highlight": [
+        {
+          "label": "engine.h",
+          "box": [74.33, 40, 7.71, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "custom": {
+      "steps": [
+        {
+          "action": "Add this at the end of engine.h. NextStep collects the time that has passed and pays it out in small, equal steps.",
+          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
+          "image": "/learning/photo/custom/e2.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "const double stepTime = 1.0 / 60.0;\n\ndouble Now() {\n    LARGE_INTEGER ticks, perSecond;\n    QueryPerformanceCounter(&ticks);\n    QueryPerformanceFrequency(&perSecond);\n    return double(ticks.QuadPart) / double(perSecond.QuadPart);\n}\n\n// True each time the game must move one step: 60 times a second.\nbool NextStep() {\n    static double last = Now();\n    static double waiting = 0;\n    double now = Now();\n    waiting += now - last;\n    last = now;\n    if (waiting > 0.25) waiting = 0.25;\n    if (waiting < stepTime) return false;\n    waiting -= stepTime;\n    return true;\n}"
+          },
+          "highlight": [
+            {
+              "label": "New code",
+              "box": [6.66, 52.94, 59.61, 39.06]
+            },
+            {
+              "label": "engine.h",
+              "box": [74.33, 40, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Replace everything in main.cpp with this.",
+          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
+          "image": "/learning/photo/custom/m2.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#include \"engine.h\"\n#include <string>\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    int steps = 0;\n    while (running) {\n        ReadMessages();\n        while (NextStep()) {\n            steps++;\n            if (steps % 60 == 0) {\n                std::wstring text = L\"Seconds: \" + std::to_wstring(steps / 60);\n                SetWindowTextW(window, text.c_str());\n            }\n        }\n        Sleep(1);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "The game",
+              "box": [6.66, 16.71, 59.61, 75.29]
+            },
+            {
+              "label": "main.cpp",
+              "box": [74.33, 50.59, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+F5 to run it.",
+          "where": "Debug ▸ Start Without Debugging",
+          "image": "/learning/photo/custom/w2.jpg",
+          "see": "The title says Seconds: 1, then Seconds: 2, and so on.",
+          "caption": ["The title counts the seconds."]
+        },
+        {
+          "action": "Hold the title bar with the mouse for five seconds, then let go.",
+          "where": "Your game",
+          "image": "/learning/photo/custom/w2.jpg",
+          "see": "The counting stops and then goes on. The game does not race to catch up.",
+          "highlight": [
+            {
+              "label": "Hold here",
+              "box": [0, 0, 100, 6.44]
+            }
+          ]
+        }
+      ],
+      "check": "The number in the title goes up by one every second.",
+      "mistakes": [
+        {
+          "problem": "The number does not change.",
+          "fix": "Check that ReadMessages and the inner while are both inside while (running)."
+        },
+        {
+          "problem": "After a pause the game jumps far ahead.",
+          "fix": "The line with 0.25 is missing. It throws away waiting time that is too long."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does every step have the same length?",
+      "options": [
+        "So the game runs at the same speed on every computer",
+        "So the window opens faster",
+        "So the game uses less memory"
+      ],
+      "correct": 0,
+      "explanation": "A slow computer takes several steps in one round, and a fast one waits. Both take 60 steps a second.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Visual Studio, where do you find engine.h?",
+      "options": [
+        "View ▸ Error List",
+        "Toolbar ▸ Solution Configurations ▸ Release",
+        "Solution Explorer ▸ Header Files ▸ engine.h"
+      ],
+      "correct": 2,
+      "explanation": "Visual Studio: Solution Explorer ▸ Header Files ▸ engine.h. It is in the Solution Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Visual Studio steps in order.",
+      "options": [
+        "Add this at the end of engine.h. NextStep collects the time that has passed and pays it out in small, equal steps.",
+        "Replace everything in main.cpp with this.",
+        "Press Ctrl+F5 to run it.",
+        "Hold the title bar with the mouse for five seconds, then let go."
+      ],
+      "correct": 0,
+      "explanation": "In Visual Studio: 1. Add this at the end of engine.h. NextStep collects the time that has passed and pays it out in small, equal steps. 2. Replace everything in main.cpp with this. 3. Press Ctrl+F5 to run it. 4. Hold the title bar with the mouse for five seconds, then let go.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

@@ -68,6 +68,7 @@ const longerCourses = [
   ["multiplayer-basics", 5],
   ["game-audio-basics", 4],
   ["blender-for-games", 1],
+  ["build-your-own-engine", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
@@ -177,7 +178,7 @@ data.lessons.forEach((lesson, position) => {
                   .reverse()
                   .find(
                     ([, location]) =>
-                      !/\bPlay\b|Run |Your notes|Phone|Browser|Output window|Save to File|Save Project|File ▸ Save/.test(
+                      !/\bPlay\b|Run |Your notes|Phone|Browser|Output window|Save to File|Save Project|File ▸ Save|Start Without|Build Solution|Your game$/.test(
                         location,
                       ),
                   )?.[1] ?? source.panel;

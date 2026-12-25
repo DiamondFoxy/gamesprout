@@ -1,0 +1,164 @@
+{
+  "id": "build-your-own-engine-6-s1",
+  "kind": "tutorial",
+  "title": "Play a sound: Add coins with a sound",
+  "parent": "build-your-own-engine-6",
+  "order": 1,
+  "what": {
+    "goal": "Collect coins that make a short sound, and make a version you can share.",
+    "why": "A sound is only a long list of numbers. You can calculate them, so you do not need a sound file.",
+    "result": "A small finished game that runs on your own engine.",
+    "image": "/learning/photo/custom/w6.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Stop at walls"]
+  },
+  "engines": ["custom"],
+  "where": {
+    "custom": {
+      "available": true,
+      "name": "Release",
+      "breadcrumb": [["Toolbar", "Solution Configurations", "Release"]],
+      "panel": "Toolbar",
+      "image": "/learning/photo/custom/m6.jpg",
+      "notes": "Debug is for finding mistakes. Release is smaller and faster, and it is the one to share. Other computers may first need the free Visual C++ Redistributable from Microsoft.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/visualstudio/ide/understanding-build-configurations",
+      "highlight": [
+        {
+          "label": "Debug or Release",
+          "box": [27.42, 4.94, 7.36, 3.53]
+        }
+      ]
+    }
+  },
+  "how": {
+    "custom": {
+      "steps": [
+        {
+          "action": "Add this at the end of engine.h. PlayTone writes a small sound into memory and hands it to Windows.",
+          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
+          "image": "/learning/photo/custom/e6.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#include <cmath>\n#include <cstdint>\n#include <cstring>\n#include <mmsystem.h>\n#pragma comment(lib, \"winmm.lib\")\n\nstd::vector<uint8_t> sound;\n\n// Makes a short tone and plays it. The game does not wait for it.\nvoid PlayTone(float pitch, float seconds) {\n    PlaySoundW(nullptr, nullptr, 0);\n    const uint32_t rate = 44100;\n    uint32_t count = uint32_t(rate * seconds);\n    uint32_t bytes = count * 2;\n    WAVEFORMATEX format = { WAVE_FORMAT_PCM, 1, rate, rate * 2, 2, 16, 0 };\n    uint32_t formatSize = 16, total = 36 + bytes;\n\n    sound.assign(44 + bytes, 0);\n    uint8_t* to = sound.data();\n    memcpy(to, \"RIFF\", 4);       memcpy(to + 4, &total, 4);\n    memcpy(to + 8, \"WAVEfmt \", 8); memcpy(to + 16, &formatSize, 4);\n    memcpy(to + 20, &format, 16);\n    memcpy(to + 36, \"data\", 4);  memcpy(to + 40, &bytes, 4);\n\n    for (uint32_t i = 0; i < count; i++) {\n        float fade = 1 - float(i) / count;\n        float wave = std::sin(6.2832f * pitch * i / rate);\n        int16_t value = int16_t(wave * fade * 8000);\n        memcpy(to + 44 + i * 2, &value, 2);\n    }\n    PlaySoundW(LPCWSTR(sound.data()), nullptr, SND_MEMORY | SND_ASYNC);\n}"
+          },
+          "highlight": [
+            {
+              "label": "New code",
+              "box": [6.66, 52.94, 59.61, 39.06]
+            },
+            {
+              "label": "engine.h",
+              "box": [74.33, 40, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Replace everything in main.cpp with this.",
+          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
+          "image": "/learning/photo/custom/m6.jpg",
+          "code": {
+            "lang": "cpp",
+            "text": "#include \"engine.h\"\n#include <string>\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    MakeCanvas(800, 450);\n    Box player = { 100, 200, 40, 40 };\n    const float speed = 240;\n    std::vector<Box> walls = {\n        { 0, 0, 800, 20 }, { 0, 430, 800, 20 },\n        { 0, 0, 20, 450 }, { 780, 0, 20, 450 },\n        { 300, 120, 40, 210 }, { 500, 20, 40, 200 },\n    };\n    std::vector<Box> places = {\n        { 700, 60, 20, 20 }, { 400, 380, 20, 20 }, { 60, 60, 20, 20 },\n    };\n    int score = 0;\n    while (running) {\n        ReadMessages();\n        while (NextStep()) {\n            float move = speed * float(stepTime);\n            float dx = 0, dy = 0;\n            if (KeyDown(VK_LEFT)) dx -= move;\n            if (KeyDown(VK_RIGHT)) dx += move;\n            if (KeyDown(VK_UP)) dy -= move;\n            if (KeyDown(VK_DOWN)) dy += move;\n            MoveBox(player, dx, dy, walls);\n            if (Touching(player, places[score % 3])) {\n                score++;\n                PlayTone(880, 0.15f);\n                std::wstring text = L\"Coins: \" + std::to_wstring(score);\n                SetWindowTextW(window, text.c_str());\n            }\n        }\n        Clear(RGB(24, 26, 48));\n        for (const Box& wall : walls) DrawBox(wall, RGB(90, 96, 150));\n        DrawBox(places[score % 3], RGB(255, 200, 60));\n        DrawBox(player, RGB(80, 220, 140));\n        Show();\n        Sleep(1);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "The game",
+              "box": [6.66, 16.71, 59.61, 75.29]
+            },
+            {
+              "label": "main.cpp",
+              "box": [74.33, 50.59, 7.71, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+F5 to run it.",
+          "where": "Debug ▸ Start Without Debugging",
+          "image": "/learning/photo/custom/w6a.jpg",
+          "see": "A yellow coin at the top right.",
+          "caption": ["The green player, the walls and a yellow coin."]
+        },
+        {
+          "action": "Walk to the coin.",
+          "where": "Your game",
+          "image": "/learning/photo/custom/w6.jpg",
+          "see": "You hear a short tone, the title counts, and the coin jumps to another place.",
+          "caption": ["Two coins collected."]
+        },
+        {
+          "action": "Change Debug to Release and press Ctrl+F5 again.",
+          "where": "Toolbar ▸ Release ▸ Start Without Debugging",
+          "image": "/learning/photo/custom/m6.jpg",
+          "see": "The same game. Your file MyEngine.exe is in the folder x64\\Release.",
+          "highlight": [
+            {
+              "label": "Debug or Release",
+              "box": [27.42, 4.94, 7.36, 3.53]
+            },
+            {
+              "label": "Start",
+              "box": [58.77, 5.18, 1.82, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "Every coin makes a sound and adds one to the title.",
+      "mistakes": [
+        {
+          "problem": "You hear nothing.",
+          "fix": "Check the volume of Windows. Then check that PlayTone is inside the if with Touching."
+        },
+        {
+          "problem": "The game stops for a moment at every coin.",
+          "fix": "SND_ASYNC is missing. Without it the game waits until the sound is over."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the number 880 in PlayTone change?",
+      "options": [
+        "How high the tone is",
+        "How loud the tone is",
+        "How long the tone lasts"
+      ],
+      "correct": 0,
+      "explanation": "It is the pitch: 880 waves in a second. A bigger number sounds higher.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Visual Studio, where do you find Release?",
+      "options": [
+        "Solution Explorer ▸ Source Files ▸ main.cpp",
+        "Build ▸ Build Solution",
+        "Toolbar ▸ Solution Configurations ▸ Release"
+      ],
+      "correct": 2,
+      "explanation": "Visual Studio: Toolbar ▸ Solution Configurations ▸ Release. It is in the Toolbar.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Visual Studio steps in order.",
+      "options": [
+        "Add this at the end of engine.h. PlayTone writes a small sound into memory and hands it to Windows.",
+        "Replace everything in main.cpp with this.",
+        "Press Ctrl+F5 to run it.",
+        "Walk to the coin."
+      ],
+      "correct": 0,
+      "explanation": "In Visual Studio: 1. Add this at the end of engine.h. PlayTone writes a small sound into memory and hands it to Windows. 2. Replace everything in main.cpp with this. 3. Press Ctrl+F5 to run it. 4. Walk to the coin.",
+      "review": 1
+    }
+  ],
+  "links": []
+}
