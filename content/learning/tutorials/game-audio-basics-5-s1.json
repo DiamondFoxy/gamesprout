@@ -1,0 +1,382 @@
+{
+  "id": "game-audio-basics-5-s1",
+  "kind": "tutorial",
+  "title": "Fade between two music tracks: Fade the music",
+  "parent": "game-audio-basics-5",
+  "order": 1,
+  "what": {
+    "goal": "Change from calm music to battle music in two seconds, without a gap or a click.",
+    "why": "Music that stops suddenly breaks the mood. A crossfade turns one track down while the other comes up.",
+    "result": "One key that moves the music smoothly between two tracks.",
+    "image": "/learning/photo/godot/sound-tracks.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Place a sound in the world"]
+  },
+  "where": {
+    "visual": {
+      "available": false,
+      "name": "music fades",
+      "breadcrumb": [["Create", "Your project", "Play"]],
+      "panel": "Create toolbar",
+      "image": "/learning/where/visual-create-toolbar.svg",
+      "notes": "Our editor has no music fades. Closest alternative: write down the places in your game where the music should change, and how fast each change should be.",
+      "verified": true
+    },
+    "unity": {
+      "available": true,
+      "name": "AudioSource.volume",
+      "breadcrumb": [
+        ["Inspector", "Add Component", "Audio Source"],
+        ["Inspector", "Audio Source", "Volume"]
+      ],
+      "panel": "Inspector and Code editor",
+      "image": "/learning/photo/unity/sound-track.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/class-AudioSource.html",
+      "highlight": [
+        {
+          "label": "Audio Source",
+          "box": [76.67, 11.71, 23.19, 43.04]
+        }
+      ]
+    },
+    "unreal": {
+      "available": true,
+      "name": "Fade In and Fade Out",
+      "breadcrumb": [
+        ["Event Graph", "Drag from the Audio component", "Fade In"]
+      ],
+      "panel": "Blueprint editor",
+      "image": "/learning/photo/unreal/event-graph.jpg",
+      "notes": "",
+      "verified": false,
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Audio/Components/Audio/FadeIn?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
+    },
+    "godot": {
+      "available": true,
+      "name": "volume_db",
+      "breadcrumb": [["Inspector", "AudioStreamPlayer", "Volume dB"]],
+      "panel": "Inspector and Script editor",
+      "image": "/learning/photo/godot/sound-tracks.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/4.3/tutorials/audio/audio_streams.html",
+      "highlight": [
+        {
+          "label": "Volume dB",
+          "box": [78.33, 37.24, 20.28, 3.95]
+        }
+      ]
+    }
+  },
+  "how": {
+    "visual": {
+      "steps": [
+        {
+          "action": "Open your project.",
+          "where": "Create ▸ Platformer",
+          "image": ""
+        },
+        {
+          "action": "Apply the alternative described above.",
+          "where": "Inspector",
+          "image": ""
+        },
+        {
+          "action": "Press Play and observe.",
+          "where": "Create toolbar ▸ Play",
+          "image": ""
+        }
+      ],
+      "check": "You can describe how the idea would apply to your project.",
+      "mistakes": [
+        {
+          "problem": "Skipping the idea.",
+          "fix": "Try it in Unity, Unreal or Godot using their tabs."
+        }
+      ]
+    },
+    "unity": {
+      "steps": [
+        {
+          "action": "Create an empty object named Music with two empty children named Calm and Battle.",
+          "where": "Hierarchy ▸ Right-click ▸ Create Empty",
+          "image": "/learning/photo/unity/sound-track.jpg",
+          "highlight": [
+            {
+              "label": "Calm and Battle",
+              "box": [2.08, 10.44, 16.67, 6.33]
+            }
+          ]
+        },
+        {
+          "action": "Give both children an Audio Source with their own music. Turn on Play On Awake and Loop.",
+          "where": "Inspector ▸ Add Component ▸ Audio Source",
+          "image": "/learning/photo/unity/sound-track.jpg",
+          "highlight": [
+            {
+              "label": "Audio Source",
+              "box": [76.67, 11.71, 23.19, 43.04]
+            }
+          ]
+        },
+        {
+          "action": "Create a script named MusicFade and add it to Music.",
+          "where": "Code editor",
+          "image": "/learning/photo/unity/sound-fade.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class MusicFade : MonoBehaviour\n{\n    [SerializeField] AudioSource calm;\n    [SerializeField] AudioSource battle;\n    [SerializeField] float fadeSeconds = 2;\n    bool inBattle;\n    float mix;\n\n    void Update()\n    {\n        if (Keyboard.current.spaceKey.wasPressedThisFrame) inBattle = !inBattle;\n        mix = Mathf.MoveTowards(mix, inBattle ? 1 : 0, Time.deltaTime / fadeSeconds);\n        calm.volume = 1 - mix;\n        battle.volume = mix;\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Music Fade",
+              "box": [76.67, 11.71, 23.19, 11.71]
+            }
+          ]
+        },
+        {
+          "action": "Drag Calm and Battle into the two fields.",
+          "where": "Inspector ▸ Music Fade",
+          "image": "/learning/photo/unity/sound-fade.jpg",
+          "highlight": [
+            {
+              "label": "Calm and Battle",
+              "box": [77.08, 16.77, 22.78, 4.75]
+            }
+          ]
+        },
+        {
+          "action": "Play and press Space. Press it again in the middle of a fade.",
+          "where": "Toolbar ▸ Play",
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
+        }
+      ],
+      "check": "The music changes in two seconds. A second press turns the fade around without a jump.",
+      "mistakes": [
+        {
+          "problem": "Both tracks play at full volume.",
+          "fix": "Drag Calm and Battle into the fields of Music Fade."
+        },
+        {
+          "problem": "The new track starts in the middle.",
+          "fix": "That is on purpose: both tracks run together, so they stay in time. Use tracks of the same length."
+        }
+      ]
+    },
+    "unreal": {
+      "steps": [
+        {
+          "action": "Make an Actor Blueprint named BP_Music with two Audio components named Calm and Battle.",
+          "where": "Blueprint editor ▸ Components ▸ Add ▸ Audio",
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
+        },
+        {
+          "action": "Choose a looping sound for each. Turn off Auto Activate for Battle.",
+          "where": "Details panel ▸ Activation ▸ Auto Activate",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
+        },
+        {
+          "action": "Fade one out and the other in.",
+          "where": "Event Graph",
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "code": {
+            "lang": "blueprint",
+            "text": "Custom Event StartBattle\n  → Calm: Fade Out (Fade Out Duration 2.0, Fade Volume Level 0.0)\n  → Battle: Fade In (Fade in Duration 2.0, Fade Volume Level 1.0)\nCustom Event EndBattle\n  → Battle: Fade Out (2.0, 0.0)\n  → Calm: Fade In (2.0, 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
+        },
+        {
+          "action": "Put BP_Music in the level and call StartBattle when the fight starts.",
+          "where": "Event Graph",
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
+        },
+        {
+          "action": "Play and start a fight.",
+          "where": "Level Editor toolbar ▸ Play",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
+        }
+      ],
+      "check": "The calm music fades out while the battle music fades in.",
+      "mistakes": [
+        {
+          "problem": "The calm music starts from the beginning after a fight.",
+          "fix": "Fade Out to 0 stops a sound. Use Adjust Volume with 0.01 to keep it running."
+        }
+      ]
+    },
+    "godot": {
+      "steps": [
+        {
+          "action": "Click the WAV in the FileSystem dock. Set Loop Mode to Forward and press Reimport.",
+          "where": "Import dock ▸ Loop Mode ▸ Forward",
+          "image": ""
+        },
+        {
+          "action": "Add a Node named Music with two AudioStreamPlayers named Calm and Battle.",
+          "where": "Scene dock ▸ + ▸ AudioStreamPlayer",
+          "image": "/learning/photo/godot/sound-tracks.jpg",
+          "highlight": [
+            {
+              "label": "The nodes",
+              "box": [0.56, 18.16, 21.11, 10.79]
+            }
+          ]
+        },
+        {
+          "action": "Give each its own track in Stream and turn on Autoplay for both.",
+          "where": "Inspector ▸ AudioStreamPlayer ▸ Autoplay",
+          "image": "/learning/photo/godot/sound-tracks.jpg",
+          "highlight": [
+            {
+              "label": "Stream",
+              "box": [78.33, 27.63, 20.28, 8.95]
+            },
+            {
+              "label": "Autoplay",
+              "box": [78.33, 51.18, 20.28, 3.68]
+            }
+          ]
+        },
+        {
+          "action": "Attach this script to Music.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/sound-music-script.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Node\n\n@export var fade_seconds := 2.0\nvar battle := false\nvar mix := 0.0\n\nfunc _process(delta):\n\tif Input.is_action_just_pressed(\"ui_accept\"): battle = not battle\n\tmix = move_toward(mix, 1.0 if battle else 0.0, delta / fade_seconds)\n\t$Calm.volume_db = linear_to_db(1 - mix)\n\t$Battle.volume_db = linear_to_db(mix)"
+          },
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [38.89, 17.24, 38.61, 69.47]
+            }
+          ]
+        },
+        {
+          "action": "Run and press Space. Press it again in the middle of a fade.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": ""
+        }
+      ],
+      "check": "The music changes in two seconds. A second press turns the fade around without a jump.",
+      "mistakes": [
+        {
+          "problem": "The fade is silent for a long time and then jumps up.",
+          "fix": "Decibels are not a straight line. Fade a number from 0 to 1 and use linear_to_db, as the script does."
+        },
+        {
+          "problem": "The new track starts in the middle.",
+          "fix": "That is on purpose: both tracks run together, so they stay in time. Use tracks of the same length."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happens to the two tracks in the middle of a crossfade?",
+      "options": [
+        "Both play at about half volume",
+        "Both are silent",
+        "Both play at full volume"
+      ],
+      "correct": 0,
+      "explanation": "One track goes down while the other comes up, so in the middle they meet at about half.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unreal, where do you find Fade In and Fade Out?",
+      "options": [
+        "Content Browser ▸ Add ▸ Miscellaneous ▸ Curve",
+        "Event Graph ▸ Right-click ▸ Delay",
+        "Event Graph ▸ Drag from the Audio component ▸ Fade In"
+      ],
+      "correct": 2,
+      "explanation": "Unreal: Event Graph ▸ Drag from the Audio component ▸ Fade In. It is in the Blueprint editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Create an empty object named Music with two empty children named Calm and Battle.",
+        "Give both children an Audio Source with their own music. Turn on Play On Awake and Loop.",
+        "Create a script named MusicFade and add it to Music.",
+        "Drag Calm and Battle into the two fields."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Create an empty object named Music with two empty children named Calm and Battle. 2. Give both children an Audio Source with their own music. Turn on Play On Awake and Loop. 3. Create a script named MusicFade and add it to Music. 4. Drag Calm and Battle into the two fields.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

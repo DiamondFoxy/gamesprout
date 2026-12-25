@@ -8,6 +8,13 @@
 - Arabic answers were tried with five questions per model on 25 December 2026. Advanced (4B) answered all five sensibly, with small slips in its code. Standard (2B) invented a wrong fix in one answer and mixed parts that do not work together in another. In the Windows app it answered "What is the collider in my game?" with a long, partly wrong list instead of a simple explanation. Compare Arabic answers with the lesson that the app names. The other models were not tried in Arabic.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
+**Audio lessons**
+
+- The Unreal steps follow Epic's 5.4 documentation. They were not run in Unreal.
+- The Unity and Godot sound was measured by a program. Nobody has listened to it on speakers or headphones.
+- In the test project the Unity mixer and its exposed names were made by a script. The menu steps for exposing a volume follow Unity's names and were not clicked through.
+- With the two-second fade the total volume dips or rises a little in the middle, because the two tracks are different.
+
 **Multiplayer lessons**
 
 - The Unreal steps follow Epic's documentation. Unreal is not installed here, so nobody has built them. They are marked "Check in your version".

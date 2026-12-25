@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add four free audio lessons: place a sound in the world, fade between two music tracks, pause and mute all sound, and add volume settings that are saved.
 - Add four multiplayer lessons: connect two players, move smoothly over the network, make a lobby, and handle a lost connection.
 - Wrap long code names in lessons on phones.
 - Add four game AI lessons: patrol a route, find a path around walls, chase and give up, and move as a group.

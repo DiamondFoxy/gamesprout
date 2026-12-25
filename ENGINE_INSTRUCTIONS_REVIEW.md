@@ -16,7 +16,7 @@ package or plugin, or a detail that could not be confirmed in the documentation 
 Where an engine has no direct equivalent, the tab says so and names the closest alternative
 (`available: false`).
 
-## Still to check in an installed editor (115)
+## Still to check in an installed editor (119)
 
 | Kind     | ID                                   | Item                                                              | Engine      | Location                                                                                                                                   |
 | -------- | ------------------------------------ | ----------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -70,6 +70,10 @@ Where an engine has no direct equivalent, the tab says so and names the closest 
 | tutorial | `enemy-ai-behavior-trees-5-s1`       | Patrol a route: Patrol between points                             | Unreal 5.4+ | Behavior Tree editor ▸ Right-click ▸ Tasks ▸ Move To then Behavior Tree editor ▸ New Task                                                  |
 | tutorial | `game-audio-basics-2-s1`             | Balance the mix: Balance the mix                                  | Unreal 5.4+ | Content Browser ▸ Add ▸ Audio ▸ Classes ▸ Sound Class then Content Browser ▸ Add ▸ Audio ▸ Mix ▸ Sound Class Mix                           |
 | tutorial | `game-audio-basics-3-s1`             | Add variation: Add sound variation                                | Unreal 5.4+ | Content Browser ▸ Add ▸ Audio ▸ Sound Cue then Sound Cue editor ▸ Palette ▸ Random                                                         |
+| tutorial | `game-audio-basics-4-s1`             | Place a sound in the world: Give a sound a place                  | Unreal 5.4+ | Content Browser ▸ Add ▸ Audio ▸ Sound Attenuation                                                                                          |
+| tutorial | `game-audio-basics-5-s1`             | Fade between two music tracks: Fade the music                     | Unreal 5.4+ | Event Graph ▸ Drag from the Audio component ▸ Fade In                                                                                      |
+| tutorial | `game-audio-basics-6-s1`             | Pause and mute all sound: Pause and mute                          | Unreal 5.4+ | Event Graph ▸ Right-click ▸ Set Game Paused                                                                                                |
+| tutorial | `game-audio-basics-7-s1`             | Add volume settings that are saved: Save the volume               | Unreal 5.4+ | Event Graph ▸ Right-click ▸ Set Sound Mix Class Override                                                                                   |
 | tutorial | `game-design-basics-1-s1`            | Core loops: Design a core loop                                    | Unreal 5.4+ | Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube                                                                                  |
 | tutorial | `game-design-basics-3-s1`            | Playtest a prototype: Run a playtest                              | Unity 6 LTS | File ▸ Build Profiles then File ▸ Build And Run                                                                                            |
 | tutorial | `godot-4-fundamentals-1-s1`          | Build a node tree: Build a node tree                              | Unreal 5.4+ | Content Browser ▸ Add ▸ Blueprint Class ▸ Pawn then Components ▸ Add                                                                       |

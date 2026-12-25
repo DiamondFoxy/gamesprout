@@ -2,7 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import { signInAs } from "./sign-in";
 import { openArabic } from "./open-arabic";
 
-// Courses that got lessons 5 to 8 later on.
+// Courses that got more lessons later on, with the goals of those lessons.
+// The audio course had three lessons before. The other courses had four.
+const firstNew = (course: string) => (course === "game-audio-basics" ? 4 : 5);
 const courses = {
   "enemy-ai-behavior-trees": [
     "Make an enemy walk between four points in order and wait one second at each.",
@@ -16,6 +18,12 @@ const courses = {
     "Show who has joined and start the match when everyone is ready.",
     "Show a message and go back to the menu when a player leaves",
   ],
+  "game-audio-basics": [
+    "Put a campfire sound in your level that gets quieter",
+    "Change from calm music to battle music in two seconds, without a gap",
+    "Pause the game sounds while the music keeps playing",
+    "Give the player a slider for music and one for effects",
+  ],
 };
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
@@ -27,7 +35,7 @@ for (const [course, goals] of Object.entries(courses))
     test.setTimeout(90_000);
     await signInAs(page, "pro");
     for (const [index, goal] of goals.entries()) {
-      await page.goto(`/#/lesson/${course}-${index + 5}?step=1`);
+      await page.goto(`/#/lesson/${course}-${index + firstNew(course)}?step=1`);
       await expect(page.getByText(goal).first()).toBeVisible();
       for (const engine of [/Our Visual/, /Unity/, /Unreal/, /Godot/]) {
         const tab = page
@@ -58,7 +66,11 @@ for (const [course, goals] of Object.entries(courses))
         expect(wide, goal).toBeLessThanOrEqual(0);
         await page.screenshot({
           path: info.outputPath(
-            index + 5 + "-" + engine.source.replace(" ", "") + ".png",
+            index +
+              firstNew(course) +
+              "-" +
+              engine.source.replace(" ", "") +
+              ".png",
           ),
           fullPage: true,
         });
@@ -79,12 +91,19 @@ for (const { course, steps, answer, place } of [
     answer: "This same computer",
     place: /MultiplayerSpawner$/,
   },
+  {
+    course: "game-audio-basics",
+    steps: 5,
+    answer: "To the left of the camera",
+    place: /AudioStreamPlayer3D$/,
+  },
 ]) {
   test(`${course}: a learner finishes a new lesson and keeps the pass`, async ({
     page,
   }) => {
-    await signInAs(page, "pro");
-    await page.goto(`/#/lesson/${course}-5?step=1`);
+    const free = course === "game-audio-basics";
+    await signInAs(page, free ? "free" : "pro");
+    await page.goto(`/#/lesson/${course}-${firstNew(course)}?step=1`);
     await page
       .getByRole("group", { name: "Engine" })
       .getByRole("button", { name: /Godot/ })
@@ -99,6 +118,16 @@ for (const { course, steps, answer, place } of [
     await page.reload();
     await expect(menu(page)).toContainText("Complete ✓");
   });
+
+  if (course === "game-audio-basics") {
+    test(`${course}: stays open without an account`, async ({ page }) => {
+      for (const lesson of [1, 4, 7]) {
+        await page.goto(`/#/lesson/${course}-${lesson}?step=1`);
+        await expect(page.locator(".task-steps").first()).toBeVisible();
+      }
+    });
+    continue;
+  }
 
   test(`${course}: a free account cannot open the new lessons`, async ({
     page,
@@ -122,6 +151,11 @@ for (const [words, title] of [
   ["حركة سلسة", "Move smoothly over the network"],
   ["لوبي", "Make a lobby"],
   ["انقطاع الاتصال", "Handle a lost connection"],
+  ["fade between music", "Fade between two music tracks"],
+  ["مكان الصوت", "Place a sound in the world"],
+  ["انتقال الموسيقى", "Fade between two music tracks"],
+  ["كتم الصوت", "Pause and mute all sound"],
+  ["مستوى الصوت", "Add volume settings that are saved"],
 ])
   test("search finds “" + title + "” with: " + words, async ({ page }) => {
     if (/[a-z]/.test(words)) await page.goto("/#/");

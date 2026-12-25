@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 025 (25 December 2026)
+
+**Longer audio course**
+
+- "Game Audio Basics" has seven lessons instead of three. New: Place a sound in the world, Fade between two music tracks, Pause and mute all sound, and Add volume settings that are saved.
+- The course stays free, also without an account.
+- Each lesson covers Unity, Unreal and Godot, with What, Where, How and Questions. Our own editor cannot do these things yet, so its tab suggests a small exercise instead.
+- Every Unity and Godot script was run in the real engine, and the sound that came out was measured.
+- 7 new Unity pictures and 11 Godot pictures from GameSprout's own test projects. The test sounds are plain tones made by a script.
+- Arabic words find the new lessons, and the assistant knows them.
+- The quiz questions of all older lessons stayed the same.
+
 ## Checkpoint 024 (25 December 2026)
 
 **Longer multiplayer course**

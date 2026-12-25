@@ -1,0 +1,350 @@
+{
+  "id": "game-audio-basics-6-s1",
+  "kind": "tutorial",
+  "title": "Pause and mute all sound: Pause and mute",
+  "parent": "game-audio-basics-6",
+  "order": 1,
+  "what": {
+    "goal": "Pause the game sounds while the music keeps playing, and add a key that mutes everything.",
+    "why": "An engine that keeps roaring on the pause screen feels broken. And many players need to silence a game quickly.",
+    "result": "P pauses the game and its sounds. M mutes everything.",
+    "image": "/learning/photo/godot/sound-pause.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Fade between two music tracks"]
+  },
+  "where": {
+    "visual": {
+      "available": false,
+      "name": "pausing sounds",
+      "breadcrumb": [["Create", "Your project", "Play"]],
+      "panel": "Create toolbar",
+      "image": "/learning/where/visual-create-toolbar.svg",
+      "notes": "Our editor has no pausing sounds. Closest alternative: make two lists: sounds that should stop on the pause screen, and sounds that should go on.",
+      "verified": true
+    },
+    "unity": {
+      "available": true,
+      "name": "AudioListener.pause",
+      "breadcrumb": [["Code editor", "AudioListener.pause"]],
+      "panel": "Code editor and Inspector",
+      "image": "/learning/photo/unity/sound-pause.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AudioListener-pause.html",
+      "highlight": [
+        {
+          "label": "Pause Sound",
+          "box": [76.67, 11.71, 23.19, 7.91]
+        }
+      ]
+    },
+    "unreal": {
+      "available": true,
+      "name": "Set Game Paused",
+      "breadcrumb": [["Event Graph", "Right-click", "Set Game Paused"]],
+      "panel": "Event Graph and Sound Class",
+      "image": "/learning/photo/unreal/event-graph.jpg",
+      "notes": "",
+      "verified": false,
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Game/SetGamePaused?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
+    },
+    "godot": {
+      "available": true,
+      "name": "Process Mode",
+      "breadcrumb": [["Inspector", "Node", "Process", "Mode"]],
+      "panel": "Inspector and Script editor",
+      "image": "/learning/photo/godot/sound-pause.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/pausing_games.html",
+      "highlight": [
+        {
+          "label": "Process Mode",
+          "box": [78.33, 87.76, 20.28, 3.95]
+        }
+      ]
+    }
+  },
+  "how": {
+    "visual": {
+      "steps": [
+        {
+          "action": "Open your project.",
+          "where": "Create ▸ Platformer",
+          "image": ""
+        },
+        {
+          "action": "Apply the alternative described above.",
+          "where": "Inspector",
+          "image": ""
+        },
+        {
+          "action": "Press Play and observe.",
+          "where": "Create toolbar ▸ Play",
+          "image": ""
+        }
+      ],
+      "check": "You can describe how the idea would apply to your project.",
+      "mistakes": [
+        {
+          "problem": "Skipping the idea.",
+          "fix": "Try it in Unity, Unreal or Godot using their tabs."
+        }
+      ]
+    },
+    "unity": {
+      "steps": [
+        {
+          "action": "Add two objects with a looping Audio Source: Music, and Engine for a sound of the game.",
+          "where": "Inspector ▸ Add Component ▸ Audio Source",
+          "image": "/learning/photo/unity/sound-pause.jpg",
+          "highlight": [
+            {
+              "label": "Music and Engine",
+              "box": [2.08, 11.71, 16.67, 4.11]
+            }
+          ]
+        },
+        {
+          "action": "Create a script named PauseSound and add it to an empty object named Pause.",
+          "where": "Code editor",
+          "image": "/learning/photo/unity/sound-pause.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class PauseSound : MonoBehaviour\n{\n    [SerializeField] AudioSource music;\n\n    void Start() => music.ignoreListenerPause = true;\n\n    void Update()\n    {\n        if (Keyboard.current.pKey.wasPressedThisFrame)\n        {\n            AudioListener.pause = !AudioListener.pause;\n            Time.timeScale = AudioListener.pause ? 0 : 1;\n        }\n        if (Keyboard.current.mKey.wasPressedThisFrame)\n            AudioListener.volume = AudioListener.volume > 0 ? 0 : 1;\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Pause Sound",
+              "box": [76.67, 11.71, 23.19, 7.91]
+            }
+          ]
+        },
+        {
+          "action": "Drag Music into the Music field.",
+          "where": "Inspector ▸ Pause Sound ▸ Music",
+          "image": "/learning/photo/unity/sound-pause.jpg",
+          "highlight": [
+            {
+              "label": "Music",
+              "box": [77.08, 16.77, 22.78, 2.22]
+            }
+          ]
+        },
+        {
+          "action": "Play. Press P twice, then M twice.",
+          "where": "Toolbar ▸ Play",
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
+        }
+      ],
+      "check": "With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
+      "mistakes": [
+        {
+          "problem": "The music stops too.",
+          "fix": "Drag Music into the field. The script sets ignoreListenerPause for it."
+        },
+        {
+          "problem": "The next scene starts silent or frozen.",
+          "fix": "AudioListener.pause, AudioListener.volume and Time.timeScale stay as they are. Set them back before you load a scene."
+        }
+      ]
+    },
+    "unreal": {
+      "steps": [
+        {
+          "action": "Open the Sound Class of your music and turn on Is UISound. Sounds of this class go on while the game is paused.",
+          "where": "Content Browser ▸ SC_Music ▸ Details panel",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
+        },
+        {
+          "action": "In the Player Controller, pause and continue with P. Turn on Execute when Paused for the key.",
+          "where": "Event Graph",
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "code": {
+            "lang": "blueprint",
+            "text": "Keyboard Event P (Execute when Paused ✓)\n  → Flip Flop\n      A → Set Game Paused (✓)\n      B → Set Game Paused (✗)"
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
+        },
+        {
+          "action": "Mute with M by setting the volume of your main Sound Class to 0.",
+          "where": "Event Graph",
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "code": {
+            "lang": "blueprint",
+            "text": "Event BeginPlay → Push Sound Mix Modifier (Mix_Settings)\nKeyboard Event M (Execute when Paused ✓)\n  → Flip Flop\n      A → Set Sound Mix Class Override (Mix_Settings, SC_Main, Volume 0.0)\n      B → Set Sound Mix Class Override (Mix_Settings, SC_Main, Volume 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
+        },
+        {
+          "action": "Play and press P and M.",
+          "where": "Level Editor toolbar ▸ Play",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
+        }
+      ],
+      "check": "P stops the game sounds but not the music. M silences everything.",
+      "mistakes": [
+        {
+          "problem": "P does not continue the game.",
+          "fix": "Turn on Execute when Paused for the key."
+        },
+        {
+          "problem": "M does not mute the music.",
+          "fix": "SC_Music must be a child of SC_Main."
+        }
+      ]
+    },
+    "godot": {
+      "steps": [
+        {
+          "action": "Add two AudioStreamPlayers with a looping sound and Autoplay: Music, and Engine for a sound of the game.",
+          "where": "Scene dock ▸ + ▸ AudioStreamPlayer",
+          "image": "/learning/photo/godot/sound-pause.jpg",
+          "highlight": [
+            {
+              "label": "Music and Engine",
+              "box": [0.56, 21.71, 21.11, 7.11]
+            }
+          ]
+        },
+        {
+          "action": "Set Process Mode of Music to Always, so it goes on while the game is paused.",
+          "where": "Inspector ▸ Node ▸ Process ▸ Mode",
+          "image": "/learning/photo/godot/sound-pause.jpg",
+          "highlight": [
+            {
+              "label": "Process Mode",
+              "box": [78.33, 87.76, 20.28, 3.95]
+            }
+          ]
+        },
+        {
+          "action": "Add a Node named Pause, also with Process Mode Always, and attach this script.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/sound-pause-script.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Node\n\nfunc _unhandled_key_input(event):\n\tif not event.pressed or event.echo: return\n\tif event.keycode == KEY_P:\n\t\tget_tree().paused = not get_tree().paused\n\telif event.keycode == KEY_M:\n\t\tAudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0))"
+          },
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [38.89, 17.24, 38.61, 69.47]
+            }
+          ]
+        },
+        {
+          "action": "Run. Press P twice, then M twice.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": ""
+        }
+      ],
+      "check": "With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
+      "mistakes": [
+        {
+          "problem": "P pauses the game but does not continue it.",
+          "fix": "The Pause node must have Process Mode Always. Otherwise it is paused too."
+        },
+        {
+          "problem": "The music stops too.",
+          "fix": "Set Process Mode of Music to Always."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the difference between pausing and muting a sound?",
+      "options": [
+        "A paused sound stops and continues later. A muted sound plays on, but you cannot hear it",
+        "There is no difference",
+        "A muted sound starts again from the beginning"
+      ],
+      "correct": 0,
+      "explanation": "Mute only turns the volume to nothing. Pause stops the sound at its place.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find AudioListener.pause?",
+      "options": [
+        "Project ▸ Scripts",
+        "File ▸ Build Profiles ▸ Web ▸ Build",
+        "Code editor ▸ AudioListener.pause"
+      ],
+      "correct": 2,
+      "explanation": "Unity: Code editor ▸ AudioListener.pause. It is in the Code editor and Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add two AudioStreamPlayers with a looping sound and Autoplay: Music, and Engine for a sound of the game.",
+        "Set Process Mode of Music to Always, so it goes on while the game is paused.",
+        "Add a Node named Pause, also with Process Mode Always, and attach this script.",
+        "Run. Press P twice, then M twice."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add two AudioStreamPlayers with a looping sound and Autoplay: Music, and Engine for a sound of the game. 2. Set Process Mode of Music to Always, so it goes on while the game is paused. 3. Add a Node named Pause, also with Process Mode Always, and attach this script. 4. Run. Press P twice, then M twice.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

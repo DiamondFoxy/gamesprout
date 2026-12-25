@@ -62,12 +62,19 @@ const rewardLessons = new Set(
 // Courses that got lessons 5 to 8 later on, oldest first. Add new ones at the
 // end. Those lessons are numbered after all others, and a quiz only uses text
 // from its own group or an older one, so the older quizzes do not change.
-const longerCourses = ["enemy-ai-behavior-trees", "multiplayer-basics"];
+// Each course with the number of its first new lesson.
+const longerCourses = [
+  ["enemy-ai-behavior-trees", 5],
+  ["multiplayer-basics", 5],
+  ["game-audio-basics", 4],
+];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
   const [, course, number] = lesson.match(/^(.*)-(\d+)$/) ?? [];
-  if (Number(number) > 4 && longerCourses.includes(course))
-    return 2 + longerCourses.indexOf(course);
+  const longer = longerCourses.findIndex(
+    ([id, first]) => id === course && Number(number) >= first,
+  );
+  if (longer >= 0) return 2 + longer;
   return rewardLessons.has(lesson) ? 1 : 0;
 };
 const isLater = (id) => group(id) > 0;
