@@ -1,4 +1,5 @@
 import vocabulary from "../../../content/ai/vocabulary.json" with { type: "json" };
+import { arabicSubject, normalize } from "./arabic";
 
 /**
  * Decides whether a question belongs in a game development assistant.
@@ -30,8 +31,8 @@ function hasGameWord(text: string) {
       known.has(word.replace(/(?:ed|ing)$/, "e")),
   );
 }
-const arabicGame =
-  /لعب|ألعاب|العاب|يونيتي|انريل|أنريل|غودوت|روبلوكس|برمج|كود|سكربت|سكريبت|مجسم|تحريك|رسوم متحركة|شخصية|تصادم|لاعب/;
+const arabicFollowUp =
+  /^(?:و?(?:لماذا|ليش|ليه|كيف|شلون|ماذا|ما|هل)|اشرح|وضح|اعطني|عطني|ارني|اكمل|كمل|تابع|استمر|المزيد|مثال|اقصر|ابسط|مره اخري|نعم|لا|طيب|شكرا|لم افهم|ما فهمت)(?=\s|[؟?.!،]|$)/;
 const elsewhere =
   /\b(recipes?|cook(?:ing)?|bak(?:e|ing)|weather|forecast|president|prime minister|elections?|politic\w*|capital (?:city )?of|stocks?|invest\w*|crypto\w*|bitcoin|mortgage|taxes|diagnos\w*|symptoms?|medicine|medication|doctor|diet|lose weight|horoscope|relationship|dating|girlfriend|boyfriend|religio\w*|bible|quran|homework essay|translate this letter|cover letter|resume|cv|flights?|hotel|vacation|football score|celebrity|poem|lawsuit|legal advice)\b/i;
 const followUp =
@@ -40,14 +41,21 @@ const followUp =
 export function classify(question: string, inConversation = false): Scope {
   const text = question.trim();
   if (!text) return "unclear";
-  if (game.test(text) || arabicGame.test(text)) return "in";
-  if (elsewhere.test(text)) return "out";
+  const arabic = arabicSubject(text);
+  if (game.test(text) || arabic === "game") return "in";
+  if (elsewhere.test(text) || arabic === "elsewhere") return "out";
   if (
+    arabic === "craft" ||
     hasGameWord(text) ||
     craft.test(text) ||
     /[{};]\s*$|\w+\(.*\)/m.test(text)
   )
     return "in";
-  if (inConversation && text.length < 90 && followUp.test(text)) return "in";
+  if (
+    inConversation &&
+    text.length < 90 &&
+    (followUp.test(text) || arabicFollowUp.test(normalize(text)))
+  )
+    return "in";
   return "unclear";
 }

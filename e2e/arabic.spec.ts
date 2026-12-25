@@ -87,7 +87,7 @@ const english = (page: Page) =>
         !/\p{Script=Arabic}/u.test(text) &&
         parent.checkVisibility() &&
         !parent.closest(
-          '[dir="auto"], [lang="en"], .slot, pre, script, option, .react-flow__attribution',
+          '[dir="auto"], [lang="en"], .slot, pre, script, option, .react-flow__attribution, .ai-text[dir="ltr"]',
         )
       )
         left.push(text.slice(0, 60));
@@ -618,4 +618,24 @@ test("the Arabic engine plugin explains what it adds", async ({
   await expect(page.locator("main .status").first()).toContainText(
     "فك ضغط الأداة المساعدة",
   );
+});
+
+test("the assistant finds lessons for an Arabic question", async ({
+  page,
+}, info) => {
+  await open(page, "/assistant");
+  const ask = async (question: string) => {
+    await page.getByLabel("سؤالك").fill(question);
+    await page.keyboard.press("Enter");
+  };
+  const log = page.getByRole("log");
+  await ask("ما هو المصادم؟");
+  await expect(
+    log.getByRole("link", { name: /Collider/ }).first(),
+  ).toBeVisible();
+  await expect(log.locator(".ai-text").first()).toHaveCSS("direction", "ltr");
+  await translated(page, info.outputPath("assistant-answer.png"));
+  await ask("أعطني وصفة كبسة");
+  await expect(log).toContainText("أنا متخصص");
+  await page.screenshot({ path: info.outputPath("assistant-refused.png") });
 });

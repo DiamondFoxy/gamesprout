@@ -1,6 +1,7 @@
 import { tr } from "../../i18n";
 import { Fragment, useState, type ReactNode } from "react";
 import { Button } from "../../components/ui";
+import { isArabic } from "./arabic";
 
 /** `code` and **bold** inside a line. Everything else stays plain text. */
 function inline(text: string): ReactNode[] {
@@ -43,7 +44,8 @@ export function CodeBlock({ code, label }: { code: string; label?: string }) {
 /** Shows model text without ever treating it as HTML. */
 export function AnswerText({ text }: { text: string }) {
   return (
-    <div className="ai-text">
+    // English lessons read from left to right on an Arabic page, and back.
+    <div className="ai-text" dir={isArabic(text) ? "rtl" : "ltr"}>
       {text.split(/(```[\s\S]*?(?:```|$))/g).map((part, index) => {
         if (part.startsWith("```")) {
           const [, label, code] =

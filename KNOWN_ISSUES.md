@@ -5,7 +5,7 @@
 - Small models make mistakes. They can invent menus and code, even when given a correct guide. This is why checked guides are shown first and the AI is optional.
 - The gaming filter is not perfect. On 25 new game questions it accepted 9 straight away; the rest need the "It's about my game" button. It blocked all 25 new questions on other subjects. Some words from that test were added later, so it no longer counts as unseen.
 - "Only answers about games" is a filter in the app. The models themselves are general models.
-- Arabic answers have not been checked.
+- Arabic answers were tried with five questions per model on 25 December 2026. Advanced (4B) answered all five sensibly, with small slips in its code. Standard (2B) invented a wrong fix in one answer and mixed parts that do not work together in another. In the Windows app it answered "What is the collider in my game?" with a long, partly wrong list instead of a simple explanation. Compare Arabic answers with the lesson that the app names. The other models were not tried in Arabic.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
 **Arabic**
@@ -17,7 +17,7 @@
 - A project keeps the name and the texts it was made with when the language changes. In the "And / Or" node, OR must be typed in English.
 - In Code Lab, exercise names, instructions, hints, the comments in the starting code, the editor's right-click menu and JavaScript error messages are in English.
 - Arabic help articles use the English button names for the admin tools, because those pages are still in English.
-- The assistant's lessons and question filter are in English. An Arabic question without English game terms often finds nothing or needs the "It's about my game" button.
+- The assistant's lessons are in English. It knows about 500 Arabic game words and phrases. A question with other words can still find nothing or need the "It's about my game" button. The search in Tutorials, the glossary and the top bar does not use these words yet.
 - Messages from the AI engine and the error guide are in English. So are a few account messages with changing parts, and messages from Google and GitHub.
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.

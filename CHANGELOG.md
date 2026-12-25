@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The AI Assistant understands common Arabic game words, so Arabic questions find lessons.
+- Fix English lesson text in the assistant running right to left on Arabic pages.
+- Give "Turn off" and "Stop" different names in Arabic.
 - Add Arabic for Engine Connect and Create, including the nodes, the visual scripting tutorials and exported web games.
 - Fix the Create page being wider than a phone screen.
 - Fix the Browse button in Engine Connect splitting its text beside a long path.

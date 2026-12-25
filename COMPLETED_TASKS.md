@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 016 (25 December 2026)
+
+**Arabic questions for the AI Assistant**
+
+- The question filter and the lesson search understand common Arabic game words, with prefixes, endings, vowel marks and some Gulf words. The list is `content/ai/arabic.json`.
+- Arabic questions about other subjects, such as cooking, health or money, are refused.
+- Short Arabic follow-ups, such as "لماذا؟", work inside a conversation.
+- English lesson text on an Arabic page now reads from left to right, and Arabic answers read from right to left on an English page.
+
 ## Checkpoint 015 (25 December 2026)
 
 **Arabic, fifth part: Engine Connect and Create**

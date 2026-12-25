@@ -2,17 +2,17 @@
 
 Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                        |
-| ------------------------------------- | --------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                          |
-| Unit tests (Vitest)                   | 196 passed                                                                                    |
-| Rust tests                            | 32 passed                                                                                     |
-| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 349 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
-| Relay tests                           | 5 passed                                                                                      |
-| Lesson structure check                | Pass                                                                                          |
-| Search for the right guide            | 25 of 25                                                                                      |
-| Secret scan of the web build          | Nothing found                                                                                 |
+| Check                                 | Result                                                                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| TypeScript, ESLint, Prettier          | Pass                                                                                                                     |
+| Unit tests (Vitest)                   | 367 passed                                                                                                               |
+| Rust tests                            | 32 passed                                                                                                                |
+| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                                            |
+| Browser tests, desktop and phone size | 350 passed, 1 failed once (see below). 3 skipped because they need a live server, 6 because the feature is not on phones |
+| Relay tests                           | 5 passed                                                                                                                 |
+| Lesson structure check                | Pass                                                                                                                     |
+| Search for the right guide            | 25 of 25                                                                                                                 |
+| Secret scan of the web build          | Nothing found                                                                                                            |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -31,6 +31,9 @@ In checkpoint 011 this test failed in two of its first four runs. In the failure
 - A lesson, a chapter section and a glossary term were finished with all questions answered, the daily reward was claimed, a profile icon was used, and the glossary was filtered. A glossary word in a lesson opens inside the screen on a phone.
 - In Code Lab, a script failed the checks, was corrected, passed, was explained, saved, renamed and deleted. A hint was refused without enough gems. A wrong lesson answer appeared on the mistakes page. Sending a script to an engine was not tried in Arabic.
 - In Create, a node was added, connected and explained, a coin was collected, sounds were searched, and the exported game opened without errors with Arabic text.
+- Checkpoint 016: in the full browser run, only the new assistant test failed, on both sizes. It showed that English lesson text ran right to left. After the fix, the full run was repeated and that test passed. One picture test for Pro users on desktop failed once, because two Unity pictures did not load. Both files are in the build, and 16 repeats of the picture tests passed. The cause is not known.
+- In the real Windows app, an Arabic question found the lesson and the Standard (2B) model answered in Arabic. An earlier run of this check passed although its picture showed the Home page, so the check now also makes sure that the question and answer are still on screen.
+- Arabic questions: 60 game questions, 55 about other subjects and 53 searches are now permanent tests. On 20 game questions that were written before the last fixes and not used for them, 19 were accepted. All 15 questions about other subjects were kept out, and 11 of 15 searches gave the expected result. The computer that wrote the word list also wrote these questions, so real learners may get lower results.
 - In Engine Connect, the plugin's explanation was read and its ZIP was downloaded. Opening a project and installing a plugin into one were not tried in Arabic.
 - Checkpoint 012: one older picture test failed once in a full run while the computer was busy. It then passed 32 times out of 32.
 - Real Windows app: Home, Tutorials, Help, Rewards, Glossary, Chapters, Code Lab, My Code, Review mistakes, Engine Connect, Create, Settings, Free Resources, Plans, Physics Lab, Animation Lab, Cinematics Lab and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.

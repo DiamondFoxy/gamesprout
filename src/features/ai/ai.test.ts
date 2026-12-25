@@ -6,8 +6,10 @@ import { excerpt, findPlaces, knownErrors } from "./errors";
 import { makeIdea } from "./ideas";
 import { createSearch, type Chunk } from "./knowledge";
 import { buildMessages, tokens } from "./prompt";
+import { arabicSubject, toEnglish } from "./arabic";
 import { classify } from "./scope";
 import { recommend, type LocalModel } from "./service";
+import arabicCases from "../../../content/ai/arabic-cases.json";
 import searchCases from "../../../content/ai/search-cases.json";
 import scopeCases from "../../../content/ai/scope-cases.json";
 
@@ -46,6 +48,49 @@ describe("knowledge search", () => {
     for (const chunk of pack)
       if (chunk.kind !== "guide")
         expect(chunk.to).toMatch(/^\/(glossary|lesson|chapters|assistant)/);
+  });
+});
+
+describe("Arabic questions", () => {
+  const search = createSearch(pack as Chunk[]);
+  const find = (query: string, engine = "") =>
+    search(toEnglish(query), engine, 3).map((hit) => hit.chunk.id);
+  // As in the app: an unclear question with a close lesson is about games.
+  const allowed = (query: string) =>
+    classify(query) === "in" ||
+    (classify(query) === "unclear" && find(query).length > 0);
+  test.each(arabicCases.in)("allows: %s", (q) => expect(allowed(q)).toBe(true));
+  test.each(arabicCases.out)("does not answer: %s", (q) =>
+    expect(allowed(q)).toBe(false),
+  );
+  test.each(arabicCases.search as [string, string, string][])(
+    "finds a lesson: %s",
+    (query, engine, expected) => {
+      const ids = find(query, engine);
+      if (expected)
+        expect(ids.some((id) => id.startsWith(expected))).toBe(true);
+      else expect(ids).toEqual([]);
+    },
+  );
+  test("reads prefixes, endings, vowel marks and longer phrases", () => {
+    expect(toEnglish("وبالكود")).toBe("code");
+    expect(toEnglish("للعبتي")).toBe("game");
+    expect(toEnglish("لُعْبَة")).toBe("game");
+    expect(toEnglish("قفزة مزدوجة")).toBe("double jump");
+    expect(toEnglish("move my player")).toBe("move my player");
+    expect(toEnglish("كيف أستخدم Rigidbody2D؟")).toContain("Rigidbody2D");
+  });
+  test("does not confuse a main menu with a president", () => {
+    expect(arabicSubject("القائمة الرئيسية")).toBeUndefined();
+    expect(arabicSubject("رئيس الوزراء")).toBe("elsewhere");
+    // A game about another subject is still a game.
+    expect(classify("لعبة طبخ")).toBe("in");
+  });
+  test("short Arabic follow-ups only count inside a conversation", () => {
+    expect(classify("لماذا؟")).toBe("unclear");
+    expect(classify("لماذا؟", true)).toBe("in");
+    expect(classify("أعطني مثالًا", true)).toBe("in");
+    expect(classify("ما هي عاصمة فرنسا؟", true)).toBe("out");
   });
 });
 

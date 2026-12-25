@@ -16,6 +16,7 @@ import {
 } from "./agents";
 import { excerpt, findPlaces, knownErrors } from "./errors";
 import { ideaGenres, makeIdea } from "./ideas";
+import { toEnglish } from "./arabic";
 import { loadKnowledge, type Hit } from "./knowledge";
 import { ModelPanel } from "./model-panel";
 import { ProjectFix } from "./project-fix";
@@ -122,7 +123,7 @@ export default function Assistant() {
           : "") +
         question;
       const hits = search(
-        topic.slice(0, 1500),
+        toEnglish(topic.slice(0, 1500)),
         engine,
         3,
         knownErrors(question).map((error) => "error:" + error.id),
@@ -483,7 +484,7 @@ function Conversation({
                       {sourceName(chunk)}
                     </Link>
                   ) : (
-                    sourceName(chunk)
+                    <bdi dir="auto">{sourceName(chunk)}</bdi>
                   )}
                   {chunk.docs && (
                     <>
@@ -555,7 +556,7 @@ function Ask({
       {language() === "ar" && (
         <p className="small">
           {tr(
-            "The lessons are in English. Use English game terms in your question to find more.",
+            "The lessons are in English. If an Arabic question finds nothing, try English game terms.",
           )}
         </p>
       )}

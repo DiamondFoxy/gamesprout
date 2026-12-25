@@ -128,9 +128,17 @@ try {
     page.evaluate((h) => {
       location.hash = h;
     }, hash);
+  // A run that stopped early may have left the app in Arabic.
+  if ((await page.locator("html").getAttribute("dir")) === "rtl") {
+    await go("#/settings?tab=General");
+    await page.locator('select:has(option[value="ar"])').selectOption("en");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  }
   await go("#/assistant");
   const model = page.getByLabel("Model");
   await expect(page.getByRole("heading", { name: "Local AI" })).toBeVisible();
+  // An earlier run may have left the answers in Arabic.
+  await page.getByLabel("Answer language").selectOption("English");
   log("models:", (await model.locator("option").allInnerTexts()).join(" | "));
   await model.selectOption("ultra-lite");
   const download = page.getByRole("button", { name: /^Download / });
@@ -345,6 +353,22 @@ try {
     await page.screenshot({ path: join(shots, "arabic-" + name + ".png") });
   }
   log("Arabic: right to left, no sideways scrolling");
+  // An Arabic question finds the lesson and gets an Arabic answer.
+  await go("#/assistant");
+  await page.getByLabel("لغة الإجابة").selectOption("Arabic");
+  await page.getByLabel("سؤالك").fill("ما هو المصادم في لعبتي؟");
+  await page.getByRole("button", { name: "اسأل", exact: true }).click();
+  const arabicLog = page.getByRole("log");
+  await expect(arabicLog).toContainText("Collider", { timeout: 30000 });
+  await expect(arabicLog.locator('.ai-text[dir="rtl"]').last()).toContainText(
+    /\p{Script=Arabic}{3}/u,
+    { timeout: 60000 },
+  );
+  const stopArabic = page.getByRole("button", { name: "إيقاف", exact: true });
+  await expect(stopArabic).toHaveCount(0, { timeout: 60000 });
+  await expect(arabicLog).toContainText("ما هو المصادم");
+  await page.screenshot({ path: join(shots, "arabic-answer.png") });
+  log("Arabic question: lesson found and answered in Arabic");
   // Close the window as a person would, with a model still loaded.
   expect(servers()).toBe("1");
   await page
