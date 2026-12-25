@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 042 (25 December 2026)
+
+**Camera blends in the Cinematics Lab**
+
+- A shot can now change to the next one with a cut, a fade or a blend. A blend moves the camera from the first shot to the place where the next one starts.
+- Learners set the blend time and choose a speed: ease in and out, or linear. A ramp on the timeline shows the blend.
+- A blend uses the end of its shot, so the cutscene keeps its length. It cannot be longer than the shot.
+- One more goal, Arabic text, and the places of the settings in Unity, Unreal and Godot. Cutscenes that were saved before still open.
+
 ## Checkpoint 041 (25 December 2026)
 
 **Joints in the Physics Lab**

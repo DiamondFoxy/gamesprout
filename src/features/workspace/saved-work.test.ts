@@ -26,6 +26,13 @@ it("opens what each lab saved, without a change", () => {
   );
 });
 
+it("opens cutscenes that were saved before blends", () => {
+  const old = shots.map(({ subject, size, move, length, join }) => ({
+    ...{ subject, size, move, length, join },
+  }));
+  expect(readShots(copy(old))).toEqual(shots);
+});
+
 it("refuses damaged work", () => {
   for (const data of [null, undefined, 3, "x", [], {}, [null], { keys: [1] }]) {
     expect(readValues(data)).toBeUndefined();
@@ -47,6 +54,8 @@ it("refuses damaged work", () => {
     expect(readAnimation({ ...animation, ...part })).toBeUndefined();
   expect(readShots([{ ...shots[0], length: 1e9 }])).toBeUndefined();
   expect(readShots([{ ...shots[0], subject: "dragon" }])).toBeUndefined();
+  expect(readShots([{ ...shots[0], blend: 0 }])).toBeUndefined();
+  expect(readShots([{ ...shots[0], pace: "toString" }])).toBeUndefined();
   expect(readShots(Array(7).fill(shots[0]))).toBeUndefined();
 });
 

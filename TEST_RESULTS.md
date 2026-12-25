@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                         |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
-| Unit tests (Vitest)                   | 463 passed                                                                                     |
+| Unit tests (Vitest)                   | 470 passed                                                                                     |
 | Rust tests                            | 50 passed                                                                                      |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                            |
-| Browser tests, desktop and phone size | 557 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
+| Browser tests, desktop and phone size | 561 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
 | Lesson structure check                | Pass                                                                                           |
 | Search for the right guide            | 25 of 25                                                                                       |
@@ -21,6 +21,12 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Camera blends** (checkpoint 042)
+
+- Unit tests: the camera never jumps for many mixes of two shots, a blend is never longer than its shot, the mountains always reach the edges, and cutscenes saved before blends still open.
+- Browser tests, desktop and phone size: turn a cut into a blend with the keyboard, compare the largest jump of the picture before and after, reach the goal, and Arabic.
+- Not tested: the same blend in Unity, Unreal or Godot.
 
 **Joints in the Physics Lab** (checkpoint 041)
 

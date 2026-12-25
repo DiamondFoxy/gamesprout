@@ -9,6 +9,7 @@ import {
   goals,
   joins,
   moves,
+  paces,
   readShots,
   settings,
   sizes,
@@ -18,6 +19,10 @@ import {
 import {
   addShot,
   at,
+  blendOf,
+  blends,
+  cameraAt,
+  cameraNow,
   lengths,
   maxShots,
   moveShot,
@@ -94,7 +99,8 @@ export default function CinematicsLab() {
   );
   const shot = shots[index];
 
-  function update(next: readonly Shot[], id = shot.id) {
+  /** `blend` shows the middle of the blend instead of the start of the shot. */
+  function update(next: readonly Shot[], id = shot.id, blend = false) {
     setShots(next);
     setChosen(id);
     setReached((old) => [
@@ -104,20 +110,23 @@ export default function CinematicsLab() {
       ]),
     ]);
     // While it is paused, show the start of the shot that is being changed.
-    if (!playing)
-      setTime(
-        startOf(
-          next,
-          next.findIndex((item) => item.id === id),
-        ),
-      );
+    if (playing) return;
+    const place = next.findIndex((item) => item.id === id);
+    const mixed = blend ? blendOf(next, place) : 0;
+    setTime(
+      mixed ? startOf(next, place + 1) - mixed / 2 : startOf(next, place),
+    );
   }
-  const set = (values: Partial<Shot>) =>
+  const set = (values: Partial<Shot>, blend = false) =>
     update(
       shots.map((item) =>
         item.id === shot.id ? { ...item, ...values } : item,
       ),
+      shot.id,
+      blend,
     );
+  const longest = Math.min(blends.max, shot.length);
+  const mixed = blendOf(shots, index);
 
   return (
     <>
@@ -132,8 +141,7 @@ export default function CinematicsLab() {
         <div className="stack work-view">
           <Card className="stack work-room">
             <Scene
-              shot={showing}
-              part={now.part}
+              camera={cameraNow(shots, time)}
               black={now.black}
               label={tr("Shot {n}: {about}", {
                 n: now.index + 1,
@@ -148,6 +156,13 @@ export default function CinematicsLab() {
                   style={{ flexGrow: item.length }}
                 >
                   {i + 1}
+                  {blendOf(shots, i) > 0 && (
+                    <b
+                      style={{
+                        width: (blendOf(shots, i) / item.length) * 100 + "%",
+                      }}
+                    />
+                  )}
                 </span>
               ))}
               <i style={{ left: (time / length) * 100 + "%" }} />
@@ -189,7 +204,7 @@ export default function CinematicsLab() {
                       if (!playing) setTime(startOf(shots, i));
                     }}
                   >
-                    <Scene shot={item} part={0.5} />
+                    <Scene camera={cameraAt(item, 0.5)} />
                     <strong>
                       {tr("Shot {n}", { n: i + 1 })} ·{" "}
                       {tr("{n} s", { n: number(item.length) })}
@@ -237,12 +252,46 @@ export default function CinematicsLab() {
             />
           </label>
           {index < shots.length - 1 ? (
-            <Choose
-              name={tr("Change to the next shot")}
-              list={joins}
-              value={shot.join}
-              change={(join) => set({ join })}
-            />
+            <>
+              <Choose
+                name={tr("Change to the next shot")}
+                list={joins}
+                value={shot.join}
+                change={(join) => set({ join }, true)}
+              />
+              {mixed > 0 && (
+                <>
+                  <label className="field">
+                    <span>
+                      <strong>{tr("Blend time")}</strong>{" "}
+                      {tr("{n} s", { n: number(mixed) })}
+                    </span>
+                    <input
+                      type="range"
+                      aria-label={tr("Blend time")}
+                      aria-describedby="blend-about"
+                      {...blends}
+                      max={longest}
+                      value={mixed}
+                      onChange={(event) =>
+                        set({ blend: Number(event.target.value) }, true)
+                      }
+                    />
+                  </label>
+                  <p className="small" id="blend-about">
+                    {tr(
+                      "The blend uses the end of this shot, so it cannot be longer than the shot.",
+                    )}
+                  </p>
+                  <Choose
+                    name={tr("Speed of the blend")}
+                    list={paces}
+                    value={shot.pace}
+                    change={(pace) => set({ pace }, true)}
+                  />
+                </>
+              )}
+            </>
           ) : (
             <p className="small">
               {tr("This is the last shot, so nothing comes after it.")}

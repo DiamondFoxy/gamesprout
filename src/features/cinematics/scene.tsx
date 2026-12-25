@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cameraAt, picture, things, type Shot, type Thing } from "./model";
+import { picture, things, type Camera, type Thing } from "./model";
 
 /** Drawn in metres, with the feet at 0 and up as negative. */
 const drawings: Record<Thing, ReactNode> = {
@@ -63,17 +63,15 @@ const drawings: Record<Thing, ReactNode> = {
 
 /** The picture that the camera sees, 16 wide and 9 high. */
 export function Scene({
-  shot,
-  part,
+  camera,
   black = 0,
   label,
 }: {
-  shot: Shot;
-  part: number;
+  camera: Camera;
   black?: number;
   label?: string;
 }) {
-  const placed = picture(cameraAt(shot, part)).sort(
+  const placed = picture(camera).sort(
     (a, b) => things[b.thing].z - things[a.thing].z,
   );
   return (

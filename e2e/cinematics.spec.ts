@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openArabic } from "./open-arabic";
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() =>
@@ -157,4 +158,69 @@ test("the picture stays in view while a shot changes", async ({
   });
   await button.click();
   await page.screenshot({ path: info.outputPath("changing.png") });
+});
+
+test("a hard cut becomes a smooth camera move", async ({ page }, info) => {
+  const monster = async () => {
+    const at = await page
+      .locator('.work-room [data-thing="monster"]')
+      .getAttribute("transform");
+    return Number(at!.match(/translate\(([^ ]+)/)![1]);
+  };
+  const places = async () => {
+    const all: number[] = [];
+    for (let at = 1; at <= 3.0001; at += 0.25) {
+      await time(page).fill(at.toFixed(2));
+      all.push(await monster());
+    }
+    return all;
+  };
+  const jump = (all: number[]) =>
+    Math.max(...all.slice(1).map((now, i) => Math.abs(now - all[i])));
+  const cut = jump(await places());
+  await cards(page).first().click();
+  await pick(page, "Change to the next shot", "Blend").press("Enter");
+  // While it is paused, the page shows the middle of the blend.
+  await expect(time(page)).toHaveValue("2.5");
+  const blend = page.getByRole("slider", { name: "Blend time" });
+  await expect(blend).toHaveValue("1");
+  await expect(goal(page, "Blend from one shot")).toHaveCount(0);
+  // The ramp on the timeline is really visible and covers a third.
+  const ramp = page.locator(".shot-bar b");
+  await expect(ramp).toHaveCount(1);
+  await expect(ramp).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await blend.press("End");
+  await expect(blend).toHaveValue("3");
+  await expect(goal(page, "Blend from one shot")).toBeVisible();
+  await page.screenshot({ path: info.outputPath("blend.png"), fullPage: true });
+  expect(jump(await places())).toBeLessThan(cut / 2);
+  await expect(page.locator(".work-room .black")).toHaveCount(0);
+
+  // The blend cannot be longer than its shot.
+  await cards(page).first().click();
+  await page.getByRole("slider", { name: "Shot length" }).press("Home");
+  await expect(blend).toHaveValue("1");
+  await expect(blend).toHaveAttribute("max", "1");
+  await pick(page, "Speed of the blend", "Linear").click();
+  await expect(pick(page, "Speed of the blend", "Linear")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await cards(page).last().click();
+  await expect(blend).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("blends work in Arabic too", async ({ page }, info) => {
+  // The page is already open, and only a new one reads the language.
+  await page.goto("about:blank");
+  await openArabic(page, "/cinematics");
+  await page.getByRole("button", { name: "مزج", exact: true }).click();
+  await expect(page.getByRole("slider", { name: "زمن المزج" })).toBeVisible();
+  await expect(page.getByText("سرعة المزج")).toBeVisible();
+  await page.screenshot({ path: info.outputPath("blend-ar.png") });
 });

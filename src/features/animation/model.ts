@@ -14,7 +14,7 @@ export const start: readonly Key[] = [
   { id: 3, time: 2, x: 10.5, y: 0, turn: 180, size: 1, ease: "linear" },
 ];
 
-const curves: Record<Ease, (part: number) => number> = {
+export const curves: Record<Ease, (part: number) => number> = {
   linear: (t) => t,
   in: (t) => t * t,
   out: (t) => 1 - (1 - t) * (1 - t),

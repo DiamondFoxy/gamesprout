@@ -1,8 +1,12 @@
+import { curves } from "../animation/model";
+
 /** A cutscene made of camera shots, played one after the other. */
 export type Subject = "hero" | "monster" | "tower";
 export type Size = "wide" | "medium" | "close";
 export type Move = "still" | "pan" | "dolly" | "zoom";
-export type Join = "cut" | "fade";
+export type Join = "cut" | "fade" | "blend";
+/** How the speed of a blend changes. */
+export type Pace = "linear" | "both";
 export type Shot = {
   id: number;
   subject: Subject;
@@ -12,10 +16,15 @@ export type Shot = {
   length: number;
   /** How this shot changes to the next one. */
   join: Join;
+  /** Seconds of a blend. It uses the end of this shot. */
+  blend: number;
+  pace: Pace;
 };
 
 export const maxShots = 6;
 export const lengths = { min: 1, max: 6, step: 0.5 };
+export const blends = { min: 0.5, max: 3, step: 0.5 };
+export const blendStart = { blend: 1, pace: "both" } as const;
 export const start: readonly Shot[] = [
   {
     id: 1,
@@ -24,6 +33,7 @@ export const start: readonly Shot[] = [
     move: "still",
     length: 3,
     join: "cut",
+    ...blendStart,
   },
   {
     id: 2,
@@ -32,6 +42,7 @@ export const start: readonly Shot[] = [
     move: "pan",
     length: 2,
     join: "fade",
+    ...blendStart,
   },
   {
     id: 3,
@@ -40,6 +51,7 @@ export const start: readonly Shot[] = [
     move: "dolly",
     length: 3,
     join: "cut",
+    ...blendStart,
   },
 ];
 
@@ -130,6 +142,34 @@ export function at(shots: readonly Shot[], time: number) {
     index,
     part: inside / length,
     black: Math.max(0, out, back),
+  };
+}
+
+/** The seconds that a shot really blends. It cannot blend longer than it is. */
+export const blendOf = (shots: readonly Shot[], index: number) =>
+  shots[index].join === "blend" && index < shots.length - 1
+    ? Math.min(shots[index].blend, shots[index].length)
+    : 0;
+
+/**
+ * The camera at a time. While two shots blend, the camera moves from the first
+ * one, which goes on moving, to the place where the next one starts.
+ */
+export function cameraNow(shots: readonly Shot[], time: number): Camera {
+  const { index, part } = at(shots, time);
+  const from = cameraAt(shots[index], part);
+  const blend = blendOf(shots, index);
+  const left = shots[index].length * (1 - part);
+  if (!blend || left >= blend) return from;
+  const to = cameraAt(shots[index + 1], 0);
+  const much = curves[shots[index].pace](1 - left / blend);
+  const mix = (key: keyof Camera) => from[key] + (to[key] - from[key]) * much;
+  return {
+    x: mix("x"),
+    y: mix("y"),
+    z: mix("z"),
+    lens: mix("lens"),
+    turn: mix("turn"),
   };
 }
 

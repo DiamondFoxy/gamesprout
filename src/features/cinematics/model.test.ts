@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { goals } from "./lessons";
 import {
   addShot,
   at,
+  blendOf,
   cameraAt,
+  cameraNow,
   maxShots,
   moveShot,
   picture,
@@ -96,6 +99,86 @@ describe("sequence", () => {
   });
   it("does not fade after the last shot", () => {
     expect(at([shot({ join: "fade" })], 3).black).toBe(0);
+  });
+});
+
+describe("blend", () => {
+  const two = (change: Partial<Shot> = {}, next: Partial<Shot> = {}) => [
+    shot({ join: "blend", ...change }),
+    shot({ id: 2, subject: "monster", size: "medium", ...next }),
+  ];
+  const kinds = {
+    subjects: ["hero", "monster", "tower"] as Subject[],
+    sizes: ["wide", "medium", "close"] as Size[],
+    moves: ["still", "pan", "dolly", "zoom"] as Move[],
+  };
+  it("never jumps, whatever the two shots are", () => {
+    for (const subject of kinds.subjects)
+      for (const move of kinds.moves)
+        for (const toSize of kinds.sizes)
+          for (const toMove of kinds.moves)
+            for (const pace of ["linear", "both"] as const) {
+              const shots = two(
+                { subject, move, pace },
+                { size: toSize, move: toMove },
+              );
+              for (const time of [2, 3]) {
+                const before = cameraNow(shots, time - 1e-5);
+                const after = cameraNow(shots, time + 1e-5);
+                for (const key of ["x", "y", "z", "lens", "turn"] as const)
+                  expect(after[key]).toBeCloseTo(before[key], 2);
+              }
+            }
+  });
+  it("is halfway in the middle, and slower at its ends when it eases", () => {
+    const x = (pace: Shot["pace"], time: number) =>
+      cameraNow(two({ pace }), time).x;
+    const far = things.monster.x;
+    expect(x("both", 2)).toBe(0);
+    expect(x("both", 2.5)).toBeCloseTo(far / 2);
+    expect(x("linear", 2.5)).toBeCloseTo(far / 2);
+    expect(x("linear", 2.1)).toBeCloseTo(far / 10);
+    expect(x("both", 2.1)).toBeLessThan(far / 20);
+  });
+  it("changes no times, and a cut or fade still jumps", () => {
+    expect(total(two())).toBe(6);
+    expect(at(two(), 2.9).black).toBe(0);
+    for (const join of ["cut", "fade"] as const)
+      expect(cameraNow(two({ join }), 2.99).x).toBe(0);
+  });
+  it("is never longer than its shot, and the last shot has none", () => {
+    const shots = two({ blend: 3, length: 1 }, { join: "blend" });
+    expect(blendOf(shots, 0)).toBe(1);
+    expect(blendOf(shots, 1)).toBe(0);
+    expect(cameraNow(shots, 0).x).toBe(0);
+    expect(cameraNow(shots, 4)).toEqual(cameraAt(shots[1], 1));
+  });
+  it("never shows the end of the mountains", () => {
+    const half = 850 * 1.5 - 5;
+    for (const subject of kinds.subjects)
+      for (const size of kinds.sizes)
+        for (const to of kinds.subjects)
+          for (const toSize of kinds.sizes)
+            for (const time of [2.25, 2.5, 2.75]) {
+              const shots = two(
+                { subject, size, move: "zoom" },
+                { subject: to, size: toSize, move: "pan" },
+              );
+              const { x, scale } = picture(cameraNow(shots, time)).find(
+                (item) => item.thing === "mountains",
+              )!;
+              expect(x - half * scale).toBeLessThan(-1.78);
+              expect(x + half * scale).toBeGreaterThan(1.78);
+            }
+  });
+  it("reaches its goal only between two different shots", () => {
+    const done = (shots: readonly Shot[]) => goals[3].done(shots);
+    expect(done(start)).toBe(false);
+    expect(done(two({ blend: 1 }))).toBe(false);
+    expect(done(two({ blend: 1.5 }))).toBe(true);
+    expect(done([shot({ join: "blend", blend: 2 }), shot({ id: 2 })])).toBe(
+      false,
+    );
   });
 });
 

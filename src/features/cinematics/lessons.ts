@@ -2,11 +2,16 @@ import { msg } from "../../i18n";
 import type { Engine, Setting } from "../workspace/parts";
 import { isNumber } from "../workspace/saved-work";
 import {
+  blendOf,
+  blendStart,
+  blends,
+  cameraAt,
   lengths,
   maxShots,
   total,
   type Join,
   type Move,
+  type Pace,
   type Shot,
   type Size,
   type Subject,
@@ -62,6 +67,26 @@ export const joins: Choice<Join> = [
       "Goes dark, then shows the next shot. Good when time or place changes.",
     ),
   ],
+  [
+    "blend",
+    msg("Blend"),
+    msg(
+      "The camera moves smoothly to the next shot. Good when both shots are close together.",
+    ),
+  ],
+];
+
+export const paces: Choice<Pace> = [
+  [
+    "both",
+    msg("Ease in and out"),
+    msg("Starts and ends slowly, like a real camera."),
+  ],
+  [
+    "linear",
+    msg("Linear"),
+    msg("The same speed all the way. Good for machines."),
+  ],
 ];
 
 export const words: readonly (readonly [string, string])[] = [
@@ -73,6 +98,12 @@ export const words: readonly (readonly [string, string])[] = [
   [
     msg("Storyboard"),
     msg("One small picture for each shot. It helps you plan before you build."),
+  ],
+  [
+    msg("Blend"),
+    msg(
+      "One camera turns into the next, so nobody sees a cut. A fade mixes with black instead.",
+    ),
   ],
   [
     msg("Dolly or zoom"),
@@ -100,6 +131,24 @@ export const settings: readonly Setting[] = [
         "Window > Sequencing > Timeline > Cinemachine Track > Cinemachine Shot clips",
       unreal: "Sequencer > Add Track (+) > Camera Cut Track > Add Camera (+)",
       godot: "Camera3D > Current, with a keyframe in an AnimationPlayer",
+    },
+  },
+  {
+    name: msg("Blend"),
+    where: {
+      unity: "Cinemachine Track > overlap two Cinemachine Shot clips",
+      unreal:
+        "Right-click the Camera Cut Track > Can Blend, then overlap two sections",
+      godot:
+        "One Camera3D > Position, Rotation and Fov, with keyframes in an AnimationPlayer",
+    },
+  },
+  {
+    name: msg("Blend time"),
+    where: {
+      unity: "Timeline window > length of the overlap",
+      unreal: "Camera Cut Track > length of the overlap",
+      godot: "Animation panel > time between the two keyframes",
     },
   },
   {
@@ -167,28 +216,49 @@ export const goals: readonly {
           ),
       ),
   },
+  {
+    name: msg("Blend from one shot to a different one in 1.5 seconds or more."),
+    hint: msg("Choose Blend for the change to the next shot, then its time."),
+    done: (shots) =>
+      shots.some(
+        (shot, i) =>
+          blendOf(shots, i) >= 1.5 &&
+          JSON.stringify(cameraAt(shot, 1)) !==
+            JSON.stringify(cameraAt(shots[i + 1], 0)),
+      ),
+  },
 ];
 
 export function readShots(data: unknown): readonly Shot[] | undefined {
   if (!Array.isArray(data) || !data.length || data.length > maxShots) return;
   const has = (list: readonly (readonly string[])[], id: string) =>
     list.some((item) => item[0] === id);
-  const good = (data as (Shot | null)[]).every(
+  // Cutscenes from before blends do not have these two values.
+  const shots = (data as (Shot | null)[]).map(
+    (shot) => shot && { ...blendStart, ...shot },
+  );
+  const good = shots.every(
     (shot) =>
       shot &&
       has(subjects, shot.subject) &&
       has(sizes, shot.size) &&
       has(moves, shot.move) &&
       has(joins, shot.join) &&
-      isNumber(shot.length, lengths.min, lengths.max),
+      has(paces, shot.pace) &&
+      isNumber(shot.length, lengths.min, lengths.max) &&
+      isNumber(shot.blend, blends.min, blends.max),
   );
   if (!good) return;
-  return (data as Shot[]).map(({ subject, size, move, length, join }, i) => ({
-    id: i + 1,
-    subject,
-    size,
-    move,
-    length,
-    join,
-  }));
+  return (shots as Shot[]).map(
+    ({ subject, size, move, length, join, blend, pace }, i) => ({
+      id: i + 1,
+      subject,
+      size,
+      move,
+      length,
+      join,
+      blend,
+      pace,
+    }),
+  );
 }

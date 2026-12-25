@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Blend from one camera shot to the next in the Cinematics Lab, with a blend time and two speeds.
 - Add joints to the Physics Lab: hang the crate from a rope, a spring or a rod, pull it and let it go.
 - Open your own picture as a sprite sheet, with a border and gaps between the cells. It stays on your device.
 - Add sprite sheets to the Animation Lab: find the grid, choose the frames and play a walk.
