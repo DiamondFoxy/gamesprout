@@ -5,7 +5,7 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 1. **Arabic, last part:** have a fluent speaker review `src/i18n/ar.json`. Then translate the lessons, one course at a time.
 2. **Free resources, upkeep:** check the licences again every six months. `pnpm content:check` lists the ones that are due.
 3. **Pricing, second part:** regional prices, real payments (web and app stores), and optional online AI with your own key. The owner must choose a payment provider first.
-4. **Interactive workspaces:** Physics, Animation and Cinematics Labs are done. Joints, 3D, bones, sprite sheets, camera blends and saving your work could be added later.
+4. **Interactive workspaces:** Physics, Animation and Cinematics Labs are done, and they save your work. Joints, 3D, bones, sprite sheets and camera blends could be added later.
 5. **More engine courses:** Roblox, GameMaker and Clickteam are done. Other engines need to be installed here first, so the lessons can be checked.
 6. **Longer courses:** the game AI, multiplayer, audio, Blender and own-engine courses are done. Unreal steps in the longer courses still need a test in Unreal.
 7. **Figma design system:** done. Components in the other themes need a paid Figma plan or a copy for each theme.

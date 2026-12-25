@@ -21,6 +21,7 @@ pub const STATE_KEYS: &[&str] = &[
     "guest-rewards",
     "knowledge-device",
     "lab-device",
+    "lab-work",
     "app-preferences",
     "last-route",
     "help-checklist",
@@ -504,7 +505,7 @@ fn merge_guest(tx: &rusqlite::Transaction<'_>, id: &str) -> Result<(), String> {
 }
 
 fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<String, String> {
-    if !matches!(key, "guest-learning" | "guest-rewards" | "lab-device" | "knowledge-device") {
+    if !matches!(key, "guest-learning" | "guest-rewards" | "lab-device" | "lab-work" | "knowledge-device") {
         return Ok(existing.to_owned());
     }
     let mut saved: Value = serde_json::from_str(existing).map_err(failure)?;
@@ -547,6 +548,9 @@ fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<String,
             for name in ["attempts", "drafts", "hints"] { keep_missing(&mut account[name], &guest[name]); }
             append_unique(&mut account["snippets"], &guest["snippets"], |a,b| a["id"] == b["id"]);
         }
+        "lab-work" => for lab in ["physics", "animation", "cinematics"] {
+            append_unique(&mut account[lab], &guest[lab], |a,b| a["id"] == b["id"]);
+        },
         "knowledge-device" => keep_missing(&mut account["local"], &guest["local"]),
         _ => {}
     }
@@ -1053,6 +1057,18 @@ mod tests {
             .query_row("SELECT count(*) FROM app_state", [], |row| row.get(0))
             .unwrap();
         assert_eq!((others, guests), (0, 0));
+    }
+    #[test]
+    fn saved_lab_work_of_a_guest_joins_the_work_of_the_account() {
+        let merged = merge_profile_value(
+            "lab-work",
+            r#"{"state":{"physics":[{"id":"a","name":"Mine"}],"animation":[]},"version":0}"#,
+            r#"{"state":{"physics":[{"id":"a","name":"Old copy"},{"id":"b","name":"Moon"}],"cinematics":[{"id":"c","name":"Intro"}]},"version":0}"#,
+        ).unwrap();
+        let merged: Value = serde_json::from_str(&merged).unwrap();
+        assert_eq!(merged["state"]["physics"], json!([{"id":"a","name":"Mine"},{"id":"b","name":"Moon"}]));
+        assert_eq!(merged["state"]["animation"], json!([]));
+        assert_eq!(merged["state"]["cinematics"][0]["name"], "Intro");
     }
     #[test]
     fn legacy_hash_table_is_removed_without_losing_registration_preferences() {

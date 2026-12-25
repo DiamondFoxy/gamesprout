@@ -1,6 +1,14 @@
 import { msg } from "../../i18n";
 import type { Engine, Setting } from "../workspace/parts";
-import type { Ease, Key, Pose } from "./model";
+import { isNumber } from "../workspace/saved-work";
+import {
+  duration,
+  gap,
+  maxKeys,
+  type Ease,
+  type Key,
+  type Pose,
+} from "./model";
 
 export const engines: readonly (readonly [Engine, string])[] = [
   ["unity", "Unity 6"],
@@ -169,3 +177,44 @@ export const goals: readonly {
     },
   },
 ];
+
+export type Saved = {
+  keys: readonly Key[];
+  loop: boolean;
+  onion: boolean;
+  rate: number;
+};
+export function readAnimation(data: unknown): Saved | undefined {
+  const { keys, loop, onion, rate } = (data ?? {}) as Partial<Saved>;
+  if (
+    !Array.isArray(keys) ||
+    keys.length < 2 ||
+    keys.length > maxKeys ||
+    typeof loop !== "boolean" ||
+    typeof onion !== "boolean" ||
+    !rates.some((item) => item === rate)
+  )
+    return;
+  const good = (keys as (Key | null)[]).every(
+    (key, i) =>
+      key &&
+      isNumber(key.time, i ? keys[i - 1].time + gap : 0, duration) &&
+      controls.every((pose) => isNumber(key[pose.key], pose.min, pose.max)) &&
+      easings.some(([ease]) => ease === key.ease),
+  );
+  if (!good) return;
+  return {
+    keys: (keys as Key[]).map(({ time, x, y, turn, size, ease }, i) => ({
+      id: i + 1,
+      time,
+      x,
+      y,
+      turn,
+      size,
+      ease,
+    })),
+    loop,
+    onion,
+    rate: rate!,
+  };
+}

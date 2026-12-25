@@ -80,7 +80,13 @@ export async function loadDeviceProfile(id: string | null) {
     loadError = error;
   }
   try {
-    await Promise.all([...hydrators].map((read) => read()));
+    // A page that opens meanwhile adds its own store, which is read as well.
+    const done = new Set<() => Promise<void>>();
+    while (done.size < hydrators.size) {
+      const next = [...hydrators].filter((read) => !done.has(read));
+      for (const read of next) done.add(read);
+      await Promise.all(next.map((read) => read()));
+    }
   } finally {
     hydrating = false;
   }

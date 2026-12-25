@@ -150,7 +150,23 @@ async function accountCheck(page) {
     name: "What does a collider do?",
     exact: true,
   });
+  // A guest saves a crate, and it moves into the account made after that.
+  const lab = () => page.evaluate(() => (location.hash = "#/physics"));
+  const crate = page.getByRole("button", { name: "Open Moon crate" });
+  const noCrate = async () => {
+    await lab();
+    await expect(page.getByLabel("Name of your work")).toBeVisible();
+    await expect(crate).toHaveCount(0);
+  };
+  await noCrate();
+  await page.getByRole("button", { name: "Moon", exact: true }).click();
+  await page.getByLabel("Name of your work").fill("Moon crate");
+  await page.getByRole("button", { name: "Save as new" }).click();
+  await expect(page.getByText("Saved “Moon crate”.")).toBeVisible();
   first.id = (await account("signup", first)).user.id;
+  await expect(page.locator(".saved-work")).toContainText("only your account");
+  await expect(crate).toBeVisible();
+  await page.screenshot({ path: join(shots, "saved-work.png") });
   await page.evaluate(() => (location.hash = "#/assistant"));
   await expect(toggle).toBeVisible();
   await expect(toggle).not.toBeChecked();
@@ -166,6 +182,8 @@ async function accountCheck(page) {
   await expect(page.getByText("Guest chats are never saved.")).toBeVisible();
   await expect(page.getByRole("log")).toHaveCount(0);
   expect(await chats(first.id, "open", { id })).toBe("Sign in to save chats.");
+  await noCrate();
+  await page.evaluate(() => (location.hash = "#/assistant"));
   await account("signin", { ...admin, admin: true });
   await expect(toggle).not.toBeChecked();
   await expect(saved).toHaveCount(0);
@@ -180,10 +198,17 @@ async function accountCheck(page) {
   expect(await chats(second.id, "open", { id })).toBe(
     "This chat was not found.",
   );
+  await noCrate();
   await account("delete", { current: second.password });
 
   await account("signin", first);
   await page.reload();
+  await lab();
+  await crate.click();
+  await expect(
+    page.getByRole("slider", { name: "Gravity", exact: true }),
+  ).toHaveValue("1.62");
+  log("saved lab work: moved from guest to account, closed to others");
   await page.evaluate(() => (location.hash = "#/assistant"));
   await saved.click();
   await expect(page.getByRole("log")).toContainText("closest matches");

@@ -1,6 +1,9 @@
 import { msg } from "../../i18n";
 import type { Engine, Setting } from "../workspace/parts";
+import { isNumber } from "../workspace/saved-work";
 import {
+  lengths,
+  maxShots,
   total,
   type Join,
   type Move,
@@ -165,3 +168,27 @@ export const goals: readonly {
       ),
   },
 ];
+
+export function readShots(data: unknown): readonly Shot[] | undefined {
+  if (!Array.isArray(data) || !data.length || data.length > maxShots) return;
+  const has = (list: readonly (readonly string[])[], id: string) =>
+    list.some((item) => item[0] === id);
+  const good = (data as (Shot | null)[]).every(
+    (shot) =>
+      shot &&
+      has(subjects, shot.subject) &&
+      has(sizes, shot.size) &&
+      has(moves, shot.move) &&
+      has(joins, shot.join) &&
+      isNumber(shot.length, lengths.min, lengths.max),
+  );
+  if (!good) return;
+  return (data as Shot[]).map(({ subject, size, move, length, join }, i) => ({
+    id: i + 1,
+    subject,
+    size,
+    move,
+    length,
+    join,
+  }));
+}

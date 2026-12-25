@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 038 (25 December 2026)
+
+**Saved work in the labs**
+
+- The Physics, Animation and Cinematics Labs save up to 20 setups each, by name, in English and Arabic. The code is in `src/features/workspace/saved-work.ts` and `saved-work-card.tsx`.
+- Each account has its own list. Work saved by a guest moves into the account that the guest creates.
+- Saved work is part of the encrypted backup. Damaged data is refused when it is opened.
+
 ## Checkpoint 037 (25 December 2026)
 
 **.deb with the local AI**

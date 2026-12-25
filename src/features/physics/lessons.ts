@@ -1,5 +1,6 @@
 import { msg } from "../../i18n";
 import type { Engine, Setting } from "../workspace/parts";
+import { isNumber } from "../workspace/saved-work";
 import type { Throw, Values } from "./model";
 
 export const engines: readonly (readonly [Engine, string])[] = [
@@ -136,3 +137,11 @@ export const goals: readonly {
       values.bounce >= 0.5 && result.stopped !== null && result.stopped < 2,
   },
 ];
+
+export function readValues(data: unknown): Values | undefined {
+  const saved = (data ?? {}) as Values;
+  if (!controls.every(({ key, min, max }) => isNumber(saved[key], min, max)))
+    return;
+  const { gravity, mass, bounce, friction } = saved;
+  return { gravity, mass, bounce, friction };
+}

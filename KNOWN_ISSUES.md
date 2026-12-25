@@ -197,6 +197,14 @@
 - If the computer loses power exactly while the files are being swapped, one can be new and another old. Undo puts all of them back.
 - A new script cannot be created here, and scenes, prefabs and settings cannot be changed.
 
+## Saved work in the labs
+
+- It stays on one device. To move it, use the encrypted backup.
+- All guests on a device share one list. The card says so.
+- Reached goals are not saved.
+- Two open web tabs can overwrite each other's list. The last one to save wins.
+- App versions before this one refuse a backup that contains saved lab work.
+
 ## Saved assistant chats
 
 - Chats are not encrypted. Someone with full access to this computer's files could read them.

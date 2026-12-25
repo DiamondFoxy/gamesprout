@@ -9,6 +9,7 @@ import {
   goals,
   joins,
   moves,
+  readShots,
   settings,
   sizes,
   subjects,
@@ -27,6 +28,7 @@ import {
   type Shot,
 } from "./model";
 import { Scene } from "./scene";
+import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
 import "./cinematics.css";
 
@@ -290,6 +292,17 @@ export default function CinematicsLab() {
           </div>
         </Card>
       </div>
+      <SavedWork
+        lab="cinematics"
+        current={shots}
+        start={start}
+        read={readShots}
+        open={(next) => {
+          setPlaying(false);
+          update(next, next[0].id);
+          setTime(0);
+        }}
+      />
       <Goals goals={goals} reached={reached} />
       <Words words={words} />
       <EngineSettings

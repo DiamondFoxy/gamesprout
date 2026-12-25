@@ -9,6 +9,7 @@ import {
   goals,
   material,
   places,
+  readValues,
 } from "./lessons";
 import {
   frameRate,
@@ -25,6 +26,7 @@ import {
   number,
   type Setting,
 } from "../workspace/parts";
+import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
 import "./physics.css";
 
@@ -264,6 +266,13 @@ export default function PhysicsLab() {
           </div>
         </Card>
       </div>
+      <SavedWork
+        lab="physics"
+        current={values}
+        start={start}
+        read={readValues}
+        open={change}
+      />
       <Goals goals={goals} reached={reached} />
       <EngineSettings
         engines={engines}

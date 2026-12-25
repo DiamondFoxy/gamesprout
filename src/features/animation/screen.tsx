@@ -10,6 +10,8 @@ import {
   engines,
   goals,
   rates,
+  readAnimation,
+  type Saved,
   settings,
   words,
 } from "./lessons";
@@ -28,6 +30,7 @@ import {
   type Key,
   type Pose,
 } from "./model";
+import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
 import "./animation.css";
 
@@ -43,6 +46,8 @@ function Box({ pose, className }: { pose: Pose; className: string }) {
     </g>
   );
 }
+
+const original: Saved = { keys: start, loop: true, onion: true, rate: 24 };
 
 export default function AnimationLab() {
   const reduced = useReducedMotionConfig();
@@ -109,6 +114,18 @@ export default function AnimationLab() {
     setKeys(next);
     check(next, loop);
     setTime(added.time);
+  }
+
+  const saved: Saved = { keys, loop, onion, rate };
+  function open(next: Saved) {
+    setPlaying(false);
+    setKeys(next.keys);
+    setChosen(next.keys[0].id);
+    setLoop(next.loop);
+    setOnion(next.onion);
+    setRate(next.rate);
+    check(next.keys, next.loop);
+    setTime(next.keys[0].time);
   }
 
   return (
@@ -349,6 +366,13 @@ export default function AnimationLab() {
           </div>
         </Card>
       </div>
+      <SavedWork
+        lab="animation"
+        current={saved}
+        start={original}
+        read={readAnimation}
+        open={open}
+      />
       <Goals goals={goals} reached={reached} />
       <Words words={words} />
       <EngineSettings

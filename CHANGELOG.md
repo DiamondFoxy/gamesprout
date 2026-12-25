@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Save your work in the Physics, Animation and Cinematics Labs, and open, change, rename or delete it later.
 - Fix the AI Assistant page sliding sideways on Linux when a model has a long name in the list.
 - Fix programs and web pages opened from the AppImage getting the AppImage's own library, Python and theme settings, which could break them. The local AI is started without them too.
 - Stop the local AI on Linux when the app crashes or is ended by force. It used to stay in memory.
