@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 044 (25 December 2026)
+
+**New lab videos**
+
+- Sprite sheets, joints and bones each have a short video on their own tab, with English and Arabic subtitles and the same words as text.
+- The Physics, Animation and Cinematics videos were recorded again. They show the new tabs, and the Cinematics video shows a blend.
+- The recorder scrolls to each control, and stops when a slider or the crate does not end where it should.
+
 ## Checkpoint 043 (25 December 2026)
 
 **Bones in the Animation Lab**

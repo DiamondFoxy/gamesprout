@@ -544,10 +544,13 @@ try {
   }
   await go("#/assistant?tab=ideas");
   await page.screenshot({ path: join(shots, "assistant-ideas.png") });
-  for (const id of ["physics", "animation", "cinematics", "assistant"]) {
-    await go("#/" + id);
-    await page.locator(".tour summary").click();
-    const video = page.locator(".tour video");
+  const tours = JSON.parse(
+    readFileSync("src/features/workspace/tours.json", "utf8"),
+  );
+  for (const { path } of Object.values(tours)) {
+    await go("#/" + path);
+    await page.locator(".tour summary:visible").click();
+    const video = page.locator(".tour video:visible");
     await video.evaluate((element) => element.play());
     await expect
       .poll(() =>
@@ -559,7 +562,7 @@ try {
       )
       .toEqual({ playing: true, subtitles: true, error: "" });
   }
-  log("video: all four play with subtitles");
+  log("videos:", Object.keys(tours).length, "play with subtitles");
   await go("#/engine");
   const list = page.locator(".card", {
     hasText: "Art, audio and coding software",

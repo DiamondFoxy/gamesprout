@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                         |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
-| Unit tests (Vitest)                   | 478 passed                                                                                     |
+| Unit tests (Vitest)                   | 481 passed                                                                                     |
 | Rust tests                            | 50 passed                                                                                      |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                            |
-| Browser tests, desktop and phone size | 569 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
+| Browser tests, desktop and phone size | 577 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
 | Lesson structure check                | Pass                                                                                           |
 | Search for the right guide            | 25 of 25                                                                                       |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**New lab videos** (checkpoint 044)
+
+- Six videos were recorded and looked at from start to end, one picture every 2 seconds. No names, folders or accounts are in them.
+- The first recordings were wrong in places: the mouse missed the moving crate and controls below the window. The recorder now stops when this happens.
+- All seven videos play with both subtitle languages in the browser, on desktop and phone size, and in the Windows app.
+- Not tested: a real phone, macOS and Linux. A fluent speaker has not read the Arabic subtitles.
 
 **Bones** (checkpoint 043)
 

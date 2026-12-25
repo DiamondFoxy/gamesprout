@@ -5,6 +5,7 @@ import { tr } from "../../i18n";
 import { EngineSettings, Goals, Words, number } from "../workspace/parts";
 import { usePlayback } from "../workspace/playback";
 import { SavedWork } from "../workspace/saved-work-card";
+import { Tour } from "../workspace/tour";
 import { engines } from "./lessons";
 import { kinds, openPicture } from "./open-picture";
 import { goals, readClip, settings, words } from "./sprite-lessons";
@@ -157,6 +158,7 @@ export function SpriteSheet({ shown }: { shown: boolean }) {
 
   return (
     <>
+      <Tour id="sprites" />
       <div className="work-layout">
         <div className="stack work-view">
           <Card className="stack work-room sprite-room">

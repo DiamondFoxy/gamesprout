@@ -9,7 +9,7 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 5. **More engine courses:** Roblox, GameMaker and Clickteam are done. Other engines need to be installed here first, so the lessons can be checked.
 6. **Longer courses:** the game AI, multiplayer, audio, Blender and own-engine courses are done. Unreal steps in the longer courses still need a test in Unreal.
 7. **Figma design system:** done. Components in the other themes need a paid Figma plan or a copy for each theme.
-8. **Videos:** the first four are done. They do not show sprite sheets, joints, camera blends and bones yet. Other screens, spoken words and an Arabic recording could be added later.
+8. **Videos:** done for every tab of the labs and for the AI Assistant. Other screens, spoken words and an Arabic recording could be added later.
 9. **AI on Linux:** done with the RPM and the AppImage on Fedora, and with the .deb on Ubuntu 24.04. A graphics card, macOS and real computers with little memory remain.
 10. **More Linux packages:** the RPM is done for Fedora 44 (64-bit Intel and AMD). The rest needs the owner, see PACKAGING.md: Flatpak, Snap, AUR and Nix. List each as built only after a real build.
 11. **Admin AI page:** done, for each device. One setting for many devices would need the online accounts.

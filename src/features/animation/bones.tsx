@@ -3,6 +3,7 @@ import { Button, Card } from "../../components/ui";
 import { tr } from "../../i18n";
 import { EngineSettings, Goals, Words, number } from "../workspace/parts";
 import { SavedWork } from "../workspace/saved-work-card";
+import { Tour } from "../workspace/tour";
 import {
   boneControls,
   boneGoals,
@@ -112,6 +113,7 @@ export function Bones() {
 
   return (
     <>
+      <Tour id="bones" />
       <div className="work-layout">
         <div className="stack work-view">
           <Card className="stack work-room">

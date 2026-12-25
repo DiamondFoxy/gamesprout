@@ -11,6 +11,7 @@ import {
 } from "../workspace/parts";
 import { usePlayback } from "../workspace/playback";
 import { SavedWork } from "../workspace/saved-work-card";
+import { Tour } from "../workspace/tour";
 import {
   jointControls,
   jointGoals,
@@ -171,6 +172,7 @@ export function Joints({ shown }: { shown: boolean }) {
 
   return (
     <>
+      <Tour id="joints" />
       <div className="work-layout">
         <div className="stack work-view">
           <Card className="stack work-room">

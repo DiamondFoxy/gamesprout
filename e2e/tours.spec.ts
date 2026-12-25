@@ -12,7 +12,7 @@ const subtitles = (page: Page) =>
     })),
   );
 
-for (const [id, { cues, seconds }] of Object.entries(tours))
+for (const [id, { path, cues, seconds }] of Object.entries(tours))
   test(`${id}: the video loads only when it is opened, plays, and can be read`, async ({
     page,
   }, info) => {
@@ -20,7 +20,7 @@ for (const [id, { cues, seconds }] of Object.entries(tours))
     page.on("request", (request) => {
       if (request.url().includes("/tours/")) loaded.push(request.url());
     });
-    await page.goto("/#/" + id);
+    await page.goto("/#/" + path);
     const summary = page.locator(".tour summary");
     await expect(summary).toContainText(
       `Watch a short video (${Math.round(seconds)} seconds)`,
@@ -86,4 +86,20 @@ test("Arabic pages start with Arabic subtitles and Arabic text", async ({
     .toEqual(["disabled", "showing", "اختر القمر"]);
   await page.waitForTimeout(800);
   await page.screenshot({ path: info.outputPath("arabic.png") });
+});
+
+test("every tab of a lab has its own video, also in Arabic", async ({
+  page,
+}, info) => {
+  await openArabic(page, "/animation");
+  const summary = page.locator(".tour summary").filter({ visible: true });
+  const line = page.locator(".tour li").filter({ visible: true }).first();
+  await summary.click();
+  await expect(line).toContainText("ثلاث وضعيات");
+  await page.getByRole("button", { name: "العظام", exact: true }).click();
+  await expect(summary).toHaveCount(1);
+  await expect(line).toHaveCount(0);
+  await summary.click();
+  await expect(line).toContainText("لهذه الذراع عظمتان");
+  await page.screenshot({ path: info.outputPath("bones.png") });
 });

@@ -1,6 +1,6 @@
 // Records the short videos of the app with Playwright and ffmpeg:
 //   pnpm build && pnpm preview --host 127.0.0.1 --port 1420
-//   node scripts/tours/record.mjs [physics animation cinematics assistant]
+//   node scripts/tours/record.mjs [physics joints sprites …]
 // The start of every subtitle is measured while recording, so words and picture match.
 // It writes public/tours/<id>.webm, .mp4 and .jpg and src/features/workspace/tours.json.
 // Run node scripts/tours/subtitles.mjs afterwards.
@@ -20,6 +20,13 @@ const data = "src/features/workspace/tours.json";
 const out = "public/tours";
 // Only the page itself is kept, without the menu and the top bar.
 const crop = { x: 188, y: 43, width: 960, height: 640 };
+
+/** Videos of a tab, when the address is not the name of the video. */
+const places = {
+  joints: "physics?tab=joints",
+  sprites: "animation?tab=sprites",
+  bones: "animation?tab=bones",
+};
 
 const tours = {
   async physics({ page, say, click, slide, scroll }) {
@@ -42,6 +49,45 @@ const tours = {
     );
     await scroll(560);
   },
+  async joints({ page, say, click, slide, dragTo }) {
+    const crate = page.locator(".held");
+    /** A place in metres from the hook. */
+    const from = async (x, y) => {
+      const hook = await page.locator(".hook").boundingBox();
+      const metre = (await crate.boundingBox()).width / 0.8;
+      return [
+        hook.x + hook.width / 2 + x * metre,
+        hook.y + hook.height / 2 + y * metre,
+      ];
+    };
+    const pull = async (x, y) => {
+      await page.waitForTimeout(500);
+      // The crate has to wait at its start, or the mouse would miss it.
+      await page.getByRole("slider", { name: /^Time/ }).press("Home");
+      await dragTo(crate, await from(x, y));
+      const side = page.getByRole("slider", { name: "Sideways", exact: true });
+      if (Math.abs(Number(await side.inputValue()) - x) > 0.2)
+        throw Error("The crate was not pulled");
+    };
+    await say("The crate hangs from a rope. It swings from side to side.");
+    await say("Pull the crate to the side and let it go. It swings farther.");
+    await pull(1.8, 0.8);
+    await page.waitForTimeout(2500);
+    await say("A longer rope swings more slowly.");
+    await slide("Length", 3);
+    await page.waitForTimeout(2500);
+    await say("Choose Spring and pull the crate down. Now it bounces.");
+    await click(page.getByRole("button", { name: "Spring", exact: true }));
+    await pull(0, 5.2);
+    await page.waitForTimeout(2500);
+    await say("Raise Damping. The bouncing dies out sooner.");
+    await slide("Damping", 4);
+    await page.waitForTimeout(3000);
+    await say("A rod always keeps the same distance.");
+    await click(page.getByRole("button", { name: "Rod", exact: true }));
+    await pull(-2.6, 1.4);
+    await page.waitForTimeout(2000);
+  },
   async animation({ page, say, click, slide, choose, drag }) {
     await say(
       "The box moves between three poses. Each diamond on the timeline is a keyframe.",
@@ -59,7 +105,46 @@ const tours = {
       page.getByRole("button", { name: "6 frames a second" }).first(),
     );
   },
-  async cinematics({ page, say, click, scroll }) {
+  async sprites({ page, say, point, slide }) {
+    await say(
+      "This sheet holds many small pictures. The grid is wrong, so the character is cut.",
+    );
+    await say("Count six characters across and set 6 columns.");
+    await slide("Columns", 6);
+    await say("There are three rows. Now each cell holds one character.");
+    await slide("Rows", 3);
+    await say("The walk is the second row, from frame 7 to frame 12.");
+    await slide("Last frame", 12);
+    await slide("First frame", 7);
+    await say("Show more frames a second, and the walk becomes a run.");
+    await slide("Frames a second", 14);
+    await page.waitForTimeout(1500);
+    await say(
+      "You can also open your own sprite sheet. It stays on your device.",
+    );
+    await point(
+      page.getByRole("button", { name: "Open your own sprite sheet" }),
+    );
+  },
+  async bones({ page, say, click, slide, dragTo }) {
+    await say("This arm has two bones. The ball is the place to reach.");
+    await say("Turn the upper arm. The lower arm goes with it.");
+    await slide("Upper arm", -3);
+    await say("Then turn the lower arm until the hand touches the ball.");
+    await slide("Lower arm", 84);
+    await say("There is a faster way. Choose Pull the hand.");
+    await click(page.getByRole("button", { name: "Reset values" }));
+    await click(page.getByRole("button", { name: "Pull the hand" }));
+    await say("Drag the hand to the ball. The computer turns both bones.");
+    const ball = await page.locator(".ball").boundingBox();
+    await dragTo(page.locator("circle.hand"), [
+      ball.x + ball.width / 2,
+      ball.y + ball.height / 2,
+    ]);
+    await say("Swap the elbow. Another pose reaches the same place.");
+    await click(page.getByRole("button", { name: "Swap the elbow" }));
+  },
+  async cinematics({ page, say, click, slide, scroll }) {
     await say(
       "This cutscene has three camera shots. It plays from left to right.",
     );
@@ -72,10 +157,14 @@ const tours = {
     await say("Dolly moves the camera closer during the shot.");
     await click(page.getByRole("button", { name: "Dolly", exact: true }));
     await say("Fade goes dark before the next shot.");
-    await scroll(110);
     await click(page.getByRole("button", { name: "Fade", exact: true }));
+    await say(
+      "Blend moves the camera smoothly to the next shot instead. The ramp shows how long it takes.",
+    );
+    await click(page.getByRole("button", { name: "Blend", exact: true }));
+    await slide("Blend time", 2);
     await say("Play the cutscene again to see your changes.");
-    await scroll(-110);
+    await page.getByRole("slider", { name: /^Time/ }).press("Home");
     await click(page.getByRole("button", { name: /^Play/ }));
     await page.waitForTimeout(6000);
   },
@@ -141,7 +230,7 @@ async function record(id) {
     });
   });
   const page = await context.newPage();
-  await page.goto(`http://127.0.0.1:1420/#/${id}`);
+  await page.goto(`http://127.0.0.1:1420/#/${places[id] ?? id}`);
   await page.getByRole("heading", { level: 1 }).waitFor();
   await page.waitForTimeout(3200);
   let at = [640, 420];
@@ -176,8 +265,26 @@ async function record(id) {
     }
     at = [x, y];
   };
-  const middle = async (target) => {
+  const scroll = async (down) => {
+    for (let i = 0; i < 25; i++) {
+      await page.mouse.wheel(0, down / 25);
+      await page.waitForTimeout(16);
+    }
+    await page.waitForTimeout(250);
+  };
+  /** Scrolls until a control can be seen. The mouse cannot reach it before. */
+  const seen = async (target) => {
     const box = await target.boundingBox();
+    if (box.y + box.height > 660) await scroll(box.y + box.height - 640);
+    else if (box.y < 60) await scroll(box.y - 200);
+    else return box;
+    const now = await target.boundingBox();
+    if (now.y + now.height > 683 || now.y < 43)
+      throw Error(`${id}: ${target} cannot be seen`);
+    return now;
+  };
+  const middle = async (target) => {
+    const box = await seen(target);
     return [box.x + box.width / 2, box.y + box.height / 2];
   };
   const press = async () => {
@@ -201,7 +308,7 @@ async function record(id) {
     async slide(name, value) {
       const slider = page.getByRole("slider", { name, exact: true });
       const [box, min, max, old] = await Promise.all([
-        slider.boundingBox(),
+        seen(slider),
         slider.getAttribute("min"),
         slider.getAttribute("max"),
         slider.inputValue(),
@@ -213,12 +320,24 @@ async function record(id) {
       await page.mouse.down();
       await go(x(value), y);
       await page.mouse.up();
+      const got = Number(await slider.inputValue());
+      if (Math.abs(got - value) > (max - min) / 20)
+        throw Error(`${id}: ${name} is ${got} and not ${value}`);
     },
-    async drag(target, right) {
+    async point(target) {
+      await go(...(await middle(target)));
+    },
+    async drag(target, right, down = 0) {
       const [x, y] = await middle(target);
       await go(x, y);
       await page.mouse.down();
-      await go(x + right, y);
+      await go(x + right, y + down);
+      await page.mouse.up();
+    },
+    async dragTo(target, place) {
+      await go(...(await middle(target)));
+      await page.mouse.down();
+      await go(...place);
       await page.mouse.up();
     },
     async choose(target, value) {
@@ -231,13 +350,7 @@ async function record(id) {
       await press();
       await page.keyboard.type(text, { delay: 45 });
     },
-    async scroll(down) {
-      for (let i = 0; i < 25; i++) {
-        await page.mouse.wheel(0, down / 25);
-        await page.waitForTimeout(16);
-      }
-      await page.waitForTimeout(250);
-    },
+    scroll,
   };
   await tours[id](tools);
   await page.waitForTimeout(Math.max(900, (ready - now()) * 1000 + 600));
@@ -294,7 +407,7 @@ function encode({ id, folder, frames, seconds, cues }) {
   make("-vf", picture, "-frames:v", "1", "-q:v", "5", `${file}.jpg`);
   rmSync(folder, { recursive: true });
   console.log(id, seconds + " s", frames.length + " frames");
-  return { seconds, cues };
+  return { path: places[id] ?? id, seconds, cues };
 }
 
 const recorded = await Promise.all(names.map(record));

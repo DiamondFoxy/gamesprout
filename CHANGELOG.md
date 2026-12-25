@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add short videos for sprite sheets, joints and bones, and record the Physics, Animation and Cinematics Labs again.
 - Add bones to the Animation Lab: turn the bones of an arm, or pull its hand and let the bones follow.
 - Blend from one camera shot to the next in the Cinematics Lab, with a blend time and two speeds.
 - Add joints to the Physics Lab: hang the crate from a rope, a spring or a rod, pull it and let it go.
