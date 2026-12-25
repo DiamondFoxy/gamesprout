@@ -1,20 +1,21 @@
 import { useState } from "react";
+import { msg, tr } from "../../i18n";
 import { Button, Card, Status } from "../../components/ui";
 import { useInlineEditor } from "./inline";
 export type Feature = { route: string; hidden: boolean };
 export const editorRoutes = [
-  ["/paths", "Tutorials"],
-  ["/glossary", "Glossary"],
-  ["/engine", "Engine Connect"],
-  ["/rewards", "Rewards"],
-  ["/rewards#shop", "Gem Shop"],
-  ["/pro", "Plans"],
-  ["/code-lab", "Code Lab"],
-  ["/assistant", "AI Assistant"],
-  ["/physics", "Physics Lab"],
-  ["/animation", "Animation Lab"],
-  ["/cinematics", "Cinematics Lab"],
-  ["/resources", "Free Resources"],
+  ["/paths", msg("Tutorials")],
+  ["/glossary", msg("Glossary")],
+  ["/engine", msg("Engine Connect")],
+  ["/rewards", msg("Rewards")],
+  ["/rewards#shop", msg("Gem Shop")],
+  ["/pro", msg("Plans")],
+  ["/code-lab", msg("Code Lab")],
+  ["/assistant", msg("AI Assistant")],
+  ["/physics", msg("Physics Lab")],
+  ["/animation", msg("Animation Lab")],
+  ["/cinematics", msg("Cinematics Lab")],
+  ["/resources", msg("Free Resources")],
 ] as const;
 export function FeatureSettings({
   configured = [],
@@ -41,7 +42,7 @@ export function FeatureSettings({
   if (!editor || editor.preview) return null;
   return (
     <Card className="stack">
-      <h2>Feature visibility and order</h2>
+      <h2>{tr("Feature visibility and order")}</h2>
       {routes.map((item, i) => (
         <div className="bar" key={item.route}>
           <label>
@@ -56,7 +57,10 @@ export function FeatureSettings({
                 )
               }
             />{" "}
-            {editorRoutes.find(([route]) => route === item.route)?.[1]}
+            {tr(
+              editorRoutes.find(([route]) => route === item.route)?.[1] ??
+                item.route,
+            )}
           </label>
           <Button
             disabled={!i}
@@ -69,7 +73,7 @@ export function FeatureSettings({
               save(reordered);
             }}
           >
-            Move up
+            {tr("Move up")}
           </Button>
         </div>
       ))}

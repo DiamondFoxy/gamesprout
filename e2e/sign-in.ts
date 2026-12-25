@@ -80,6 +80,19 @@ export async function signInAs(page: Page, role: Role) {
             if (action === "adminUsers") return people;
             if (action === "adminRole")
               throw "Another admin must change your role.";
+            if (action === "adminEnrollmentStatus") return { enabled: false };
+            if (action === "adminAudit")
+              return [
+                ["Created user", "learner@example.com"],
+                ["Reset password", "learner@example.com"],
+                ["publish", "Content workspace"],
+              ].map(([what, subject], id) => ({
+                id,
+                actor: user.email,
+                action: what,
+                subject,
+                at: 1766600000,
+              }));
             if (action === "adminReset")
               return { temporary: "TEMP-1234", recoveryCode: "TEST-CODE-1234" };
             if (action === "adminStats")

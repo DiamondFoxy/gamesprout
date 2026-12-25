@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { msg, tr } from "../../i18n";
 import { Button, Card, Status } from "../../components/ui";
 import { authNotice } from "../account/session";
 import {
@@ -19,9 +20,9 @@ import {
 import { InlinePhoto, useInlineEditor } from "./inline";
 
 const kindLabel: Record<ItemKind, string> = {
-  tutorial: "Tutorial tasks",
-  chapter: "Chapter steps",
-  glossary: "Glossary terms",
+  tutorial: msg("Tutorial tasks"),
+  chapter: msg("Chapter steps"),
+  glossary: msg("Glossary terms"),
 };
 const questionTypes: QuestionType[] = [
   "choice",
@@ -30,6 +31,46 @@ const questionTypes: QuestionType[] = [
   "order",
   "spot",
 ];
+const typeLabel: Record<QuestionType, string> = {
+  choice: msg("choice"),
+  truefalse: msg("truefalse"),
+  location: msg("location"),
+  order: msg("order"),
+  spot: msg("spot"),
+};
+void [
+  msg("① missing goal/definition"),
+  msg("① missing why it matters"),
+  msg("① missing result"),
+  msg("② missing {engine} tab"),
+  msg("② {engine} is unavailable without a note"),
+  msg("② {engine} has no location breadcrumb"),
+  msg("② {engine} has no panel name"),
+  msg("③ missing {engine} tab"),
+  msg("③ {engine} needs {range} steps"),
+  msg("③ {engine} step without action or location"),
+  msg("③ {engine} has no check"),
+  msg("③ {engine} has no mistakes"),
+  msg("④ needs {count} questions"),
+  msg("④ needs a location question"),
+  msg("④ malformed question: {prompt}"),
+];
+/** `itemProblems` writes English. This finds the text and its values again. */
+export function problemLabel(problem: string) {
+  const [, prompt] = /^④ malformed question: (.*)$/s.exec(problem) ?? [];
+  if (prompt !== undefined)
+    return tr("④ malformed question: {prompt}", { prompt });
+  const engine = Object.keys(engineNames).find((id) =>
+    problem.split(" ").includes(id),
+  ) as EngineId | undefined;
+  const range = /\d+–\d+/.exec(problem)?.[0];
+  const count = /needs (\d+) questions/.exec(problem)?.[1];
+  let text = problem;
+  if (engine) text = text.replace(engine, "{engine}");
+  if (range) text = text.replace(range, "{range}");
+  if (count) text = text.replace(count, "{count}");
+  return tr(text, { engine: engine && tr(engineNames[engine]), range, count });
+}
 const splitChips = (line: string) =>
   line
     .split(/\s*(?:▸|>)\s*/)
@@ -102,7 +143,11 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
       next.questions[index] = { ...next.questions[index], ...patch };
     });
   const engineTabs = (
-    <div className="task-engines" role="group" aria-label="Engine to edit">
+    <div
+      className="task-engines"
+      role="group"
+      aria-label={tr("Engine to edit")}
+    >
       {engines.map((value) => (
         <button
           type="button"
@@ -111,30 +156,33 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
           aria-pressed={engine === value}
           onClick={() => setEngine(value)}
         >
-          {engineNames[value]}
+          <bdi>{tr(engineNames[value])}</bdi>
         </button>
       ))}
     </div>
   );
   return (
     <Card className="stack learning-editor">
-      <h2>Structured learning content</h2>
+      <h2>{tr("Structured learning content")}</h2>
       <p className="muted small">
-        Every {kinds.map((kind) => kindLabel[kind].toLowerCase()).join(", ")}{" "}
-        item uses the same four sections. Save a draft here, then use Save
-        Changes to publish it. Published content reaches learners through
-        content updates.
+        {kinds.map((kind) => tr(kindLabel[kind])).join(" · ")}
+        {". "}
+        {tr(
+          "Every item uses the same four sections. Save a draft here, then use Save Changes to publish it. Published content reaches learners through content updates.",
+        )}
       </p>
       <div className="row">
-        <Field label="Find an item">
+        <Field label={tr("Find an item")}>
           <input
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
-            placeholder="Search by title or ID"
+            placeholder={tr("Search by title or ID")}
           />
         </Field>
-        <Field label="Item">
+        <Field label={tr("Item")}>
           <select
+            // Item names are English; this keeps their start visible.
+            dir="ltr"
             value={id}
             onChange={(event) => {
               setId(event.target.value);
@@ -142,7 +190,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
             }}
           >
             {kinds.map((kind) => (
-              <optgroup key={kind} label={kindLabel[kind]}>
+              <optgroup key={kind} label={tr(kindLabel[kind])}>
                 {shown
                   .filter((entry) => entry.kind === kind)
                   .map((entry) => (
@@ -156,10 +204,10 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
         </Field>
       </div>
       {!draft ? (
-        <div className="skeleton" aria-label="Loading item" />
+        <div className="skeleton" aria-label={tr("Loading item")} />
       ) : (
         <>
-          <Field label="Title">
+          <Field label={tr("Title")}>
             <input
               value={draft.title}
               onChange={(event) =>
@@ -169,8 +217,8 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
               }
             />
           </Field>
-          <div className="task-engines" role="group" aria-label="Section">
-            {["① What", "② Where", "③ How", "④ Questions"].map(
+          <div className="task-engines" role="group" aria-label={tr("Section")}>
+            {[tr("① What"), tr("② Where"), tr("③ How"), tr("④ Questions")].map(
               (label, index) => (
                 <button
                   type="button"
@@ -189,8 +237,8 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
               <Field
                 label={
                   draft.kind === "glossary"
-                    ? "Definition"
-                    : "Goal (one sentence)"
+                    ? tr("Definition")
+                    : tr("Goal (one sentence)")
                 }
               >
                 <textarea
@@ -202,7 +250,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                   }
                 />
               </Field>
-              <Field label="Why it matters">
+              <Field label={tr("Why it matters")}>
                 <textarea
                   value={draft.what.why}
                   onChange={(event) =>
@@ -214,7 +262,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
               </Field>
               {draft.kind !== "glossary" && (
                 <>
-                  <Field label="End result">
+                  <Field label={tr("End result")}>
                     <textarea
                       value={draft.what.result}
                       onChange={(event) =>
@@ -225,7 +273,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                     />
                   </Field>
                   <div className="row">
-                    <Field label="Difficulty">
+                    <Field label={tr("Difficulty")}>
                       <input
                         value={draft.what.difficulty}
                         onChange={(event) =>
@@ -235,7 +283,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                         }
                       />
                     </Field>
-                    <Field label="Minutes">
+                    <Field label={tr("Minutes")}>
                       <input
                         type="number"
                         min={1}
@@ -247,7 +295,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                         }
                       />
                     </Field>
-                    <Field label="XP">
+                    <Field label={tr("XP")}>
                       <input
                         type="number"
                         min={0}
@@ -259,7 +307,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                         }
                       />
                     </Field>
-                    <Field label="Gems">
+                    <Field label={tr("Gems")}>
                       <input
                         type="number"
                         min={0}
@@ -272,7 +320,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                       />
                     </Field>
                   </div>
-                  <Field label="Prerequisites (comma separated)">
+                  <Field label={tr("Prerequisites (comma separated)")}>
                     <input
                       value={draft.what.prerequisites.join(", ")}
                       onChange={(event) =>
@@ -310,9 +358,11 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                     })
                   }
                 />
-                {engineNames[engine]} has this feature
+                {tr("{engine} has this feature", {
+                  engine: tr(engineNames[engine]),
+                })}
               </label>
-              <Field label="Name in this engine">
+              <Field label={tr("Name in this engine")}>
                 <input
                   value={where.name}
                   onChange={(event) =>
@@ -322,7 +372,11 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                   }
                 />
               </Field>
-              <Field label="Breadcrumbs (one trail per line, chips separated by ▸ or >)">
+              <Field
+                label={tr(
+                  "Breadcrumbs (one trail per line, chips separated by ▸ or >)",
+                )}
+              >
                 <textarea
                   rows={3}
                   value={trailsText(where.breadcrumb)}
@@ -335,7 +389,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                   }
                 />
               </Field>
-              <Field label="Panel name (highlighted in the screenshot)">
+              <Field label={tr("Panel name (highlighted in the screenshot)")}>
                 <input
                   value={where.panel}
                   onChange={(event) =>
@@ -348,8 +402,8 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
               <Field
                 label={
                   where.available
-                    ? "Notes"
-                    : "Not available: closest alternative (required)"
+                    ? tr("Notes")
+                    : tr("Not available: closest alternative (required)")
                 }
               >
                 <textarea
@@ -361,7 +415,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                   }
                 />
               </Field>
-              <Field label="Official documentation link">
+              <Field label={tr("Official documentation link")}>
                 <input
                   type="url"
                   value={where.docs ?? ""}
@@ -382,8 +436,9 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                     })
                   }
                 />
-                Location checked against the official docs (otherwise learners
-                see “⚠ Check in your version”)
+                {tr(
+                  "Location checked against the official docs (otherwise learners see “⚠ Check in your version”)",
+                )}
               </label>
               <InlinePhoto
                 target={{
@@ -401,7 +456,9 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
               <ol className="stack">
                 {how.steps.map((step, index) => (
                   <li key={index} className="stack">
-                    <Field label={"Step " + (index + 1) + ": action"}>
+                    <Field
+                      label={tr("Step {number}: action", { number: index + 1 })}
+                    >
                       <input
                         value={step.action}
                         onChange={(event) =>
@@ -409,7 +466,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                         }
                       />
                     </Field>
-                    <Field label="Location (chips separated by ▸)">
+                    <Field label={tr("Location (chips separated by ▸)")}>
                       <input
                         value={step.where}
                         onChange={(event) =>
@@ -419,7 +476,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                         }
                       />
                     </Field>
-                    <Field label="✓ You should now see… (optional)">
+                    <Field label={tr("✓ You should now see… (optional)")}>
                       <input
                         value={step.see ?? ""}
                         onChange={(event) =>
@@ -429,7 +486,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                         }
                       />
                     </Field>
-                    <Field label="Code or nodes (optional)">
+                    <Field label={tr("Code or nodes (optional)")}>
                       <textarea
                         value={step.code?.text ?? ""}
                         onChange={(event) =>
@@ -473,7 +530,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                           })
                         }
                       >
-                        Remove step
+                        {tr("Remove step")}
                       </Button>
                     </div>
                   </li>
@@ -486,9 +543,9 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                   })
                 }
               >
-                Add step
+                {tr("Add step")}
               </Button>
-              <Field label="Check it worked">
+              <Field label={tr("Check it worked")}>
                 <input
                   value={how.check}
                   onChange={(event) =>
@@ -498,7 +555,9 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                   }
                 />
               </Field>
-              <Field label="Common mistakes (one per line: problem → fix)">
+              <Field
+                label={tr("Common mistakes (one per line: problem → fix)")}
+              >
                 <textarea
                   rows={3}
                   value={how.mistakes
@@ -523,9 +582,11 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
             <div className="stack">
               {draft.questions.map((question, index) => (
                 <fieldset key={index} className="stack card">
-                  <legend>Question {index + 1}</legend>
+                  <legend>
+                    {tr("Question {number}", { number: index + 1 })}
+                  </legend>
                   <div className="row">
-                    <Field label="Type">
+                    <Field label={tr("Type")}>
                       <select
                         value={question.type}
                         onChange={(event) =>
@@ -535,11 +596,13 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                         }
                       >
                         {questionTypes.map((type) => (
-                          <option key={type}>{type}</option>
+                          <option key={type} value={type}>
+                            {tr(typeLabel[type])}
+                          </option>
                         ))}
                       </select>
                     </Field>
-                    <Field label="Correct option (1-based)">
+                    <Field label={tr("Correct option (1-based)")}>
                       <input
                         type="number"
                         min={1}
@@ -553,7 +616,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                         }
                       />
                     </Field>
-                    <Field label="Review step (0 = section ②)">
+                    <Field label={tr("Review step (0 = section ②)")}>
                       <input
                         type="number"
                         min={0}
@@ -566,7 +629,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                       />
                     </Field>
                   </div>
-                  <Field label="Prompt">
+                  <Field label={tr("Prompt")}>
                     <input
                       value={question.prompt}
                       onChange={(event) =>
@@ -577,8 +640,8 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                   <Field
                     label={
                       question.type === "order"
-                        ? "Steps in the correct order (one per line)"
-                        : "Options (one per line)"
+                        ? tr("Steps in the correct order (one per line)")
+                        : tr("Options (one per line)")
                     }
                   >
                     <textarea
@@ -591,7 +654,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                       }
                     />
                   </Field>
-                  <Field label="Explanation">
+                  <Field label={tr("Explanation")}>
                     <textarea
                       value={question.explanation}
                       onChange={(event) =>
@@ -605,14 +668,15 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
           )}
           {problems.length > 0 ? (
             <Status error>
-              Fix before saving: {problems.slice(0, 6).join(" · ")}
+              {tr("Fix before saving:")}{" "}
+              {problems.slice(0, 6).map(problemLabel).join(" · ")}
             </Status>
           ) : (
-            <Status>All four sections are complete.</Status>
+            <Status>{tr("All four sections are complete.")}</Status>
           )}
           <div className="actions">
             <Button onClick={() => setDraft(item && structuredClone(item))}>
-              Discard changes
+              {tr("Discard changes")}
             </Button>
             <Button
               variant="primary"
@@ -624,12 +688,14 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                     draft,
                   )
                   .then(() =>
-                    authNotice("Draft saved. Use Save Changes to publish."),
+                    authNotice(
+                      msg("Draft saved. Use Save Changes to publish."),
+                    ),
                   )
                   .catch((error) => authNotice(error.message))
               }
             >
-              Save draft
+              {tr("Save draft")}
             </Button>
           </div>
         </>

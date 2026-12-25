@@ -95,7 +95,7 @@ const english = (page: Page) =>
         !/\p{Script=Arabic}/u.test(text) &&
         parent.checkVisibility() &&
         !parent.closest(
-          '[dir="auto"], [lang="en"], .slot, pre, script, option, .react-flow__attribution, .ai-text[dir="ltr"]',
+          '[dir="auto"], [lang="en"], .slot, pre, script, option, textarea, .react-flow__attribution, .ai-text[dir="ltr"]',
         )
       )
         left.push(text.slice(0, 60));
@@ -752,7 +752,7 @@ test("admin sections without Arabic say so and stay left to right", async ({
   page,
 }) => {
   await signInAs(page, "admin");
-  await open(page, "/admin?section=Content");
+  await open(page, "/admin?section=Support");
   await expect(page.locator("main h1")).toHaveText("لوحة الإدارة");
   await expect(page.getByText("هذه الصفحة بالإنجليزية")).toBeVisible();
   await expect(page.locator(".admin-content .page-language")).toHaveAttribute(
@@ -799,3 +799,74 @@ for (const lang of ["ar", "en"])
       }
     },
   );
+
+for (const [section, name] of [
+  ["Content", "content"],
+  ["Glossary", "glossary"],
+  ["Code Lab", "code-lab"],
+  ["Media Library", "media"],
+  ["Rewards & Shop", "rewards"],
+  ["Appearance", "appearance"],
+  ["App Settings", "app-settings"],
+])
+  test(
+    "Arabic admin section is translated and fits: " + section,
+    async ({ page }, info) => {
+      await signInAs(page, "admin");
+      await open(page, "/admin?section=" + encodeURIComponent(section));
+      await expect(page.locator(".admin-content h2").first()).toHaveText(
+        /\p{Script=Arabic}/u,
+      );
+      await expect(page.locator(".admin-content .skeleton")).toHaveCount(0);
+      await expect(page.getByText("هذه الصفحة بالإنجليزية")).toHaveCount(0);
+      await translated(page, info.outputPath("admin-" + name + ".png"));
+    },
+  );
+test("Arabic admin content editor saves a draft and explains mistakes", async ({
+  page,
+}, info) => {
+  await signInAs(page, "admin");
+  await open(page, "/admin?section=Content");
+  const form = page.locator(".admin-content form");
+  for (const name of ["الدروس", "الأسئلة", "المسارات"]) {
+    await page
+      .locator(".admin-content")
+      .getByRole("button", { name, exact: true })
+      .click();
+    await page.locator(".admin-records button").first().click();
+    await translated(page, info.outputPath("records.png"));
+  }
+  await form.getByLabel("الترتيب").fill("-1");
+  await form.getByRole("button", { name: "حفظ المسودة" }).click();
+  await expect(page.locator(".auth-notice")).toContainText("أدخل رقمًا صالحًا");
+  await form.getByLabel("الترتيب").fill("2");
+  await form.getByRole("button", { name: "حفظ المسودة" }).click();
+  await expect(
+    page.getByText("تم حفظ المسودة. استخدم «حفظ التغييرات» لنشرها."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "حفظ التغييرات" }),
+  ).toBeEnabled();
+});
+test("Arabic admin lesson editor shows its four sections", async ({
+  page,
+}, info) => {
+  await signInAs(page, "admin");
+  await open(page, "/admin?section=Content");
+  const editor = page.locator(".learning-editor");
+  for (const [index, name] of ["ماذا", "أين", "كيف", "الأسئلة"].entries()) {
+    await editor
+      .getByRole("button", { name: new RegExp(name) })
+      .first()
+      .click();
+    await editor.scrollIntoViewIfNeeded();
+    await translated(page, info.outputPath("editor-" + (index + 1) + ".png"));
+  }
+  await expect(editor.getByText("الأقسام الأربعة مكتملة.")).toBeVisible();
+  await editor.getByLabel("نص السؤال").first().fill("");
+  await expect(editor.getByRole("alert")).toContainText("سؤال غير مكتمل");
+  await editor.getByRole("button", { name: /كيف/ }).first().click();
+  await editor.getByLabel("التحقق من النجاح").fill("");
+  await expect(editor.getByRole("alert")).toContainText("لا توجد طريقة تحقق");
+  await translated(page, info.outputPath("editor-problem.png"));
+});

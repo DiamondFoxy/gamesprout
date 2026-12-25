@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Arabic for the admin sections Content, Glossary, Code Lab, Media Library, Rewards & Shop, Appearance and App Settings.
+- Fix the admin Content and Glossary pages being wider than the screen, and highlight the chosen list and record.
 - Add Arabic for the admin Dashboard, Users and the edit bar.
 - Fix "View as" covering the search button in the top bar for admins. It is hidden in windows narrower than about 1,020 pixels.
 - Highlight the chosen admin section, and fix the spacing of the activity chart and the user list.

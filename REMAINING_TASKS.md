@@ -2,7 +2,7 @@
 
 In the suggested order. NEXT_STEPS.md names the exact next task.
 
-1. **Arabic, sixth part:** have a fluent speaker review `src/i18n/ar.json`, then translate the other admin sections: Content, Glossary, Code Lab, Media Library, Rewards & Shop, Plans & Pricing, Appearance, Support, App Settings and User Testing. Use the Arabic button names in the Arabic help articles. Lessons come after that. In the top bar search, show the lesson name next to steps that share a title, such as "Try it".
+1. **Arabic, sixth part:** have a fluent speaker review `src/i18n/ar.json`, then translate the last admin sections: Plans & Pricing, Support and User Testing. Use the Arabic button names in the Arabic help articles. Lessons come after that. In the top bar search, show the lesson name next to steps that share a title, such as "Try it".
 2. **App name:** read it from `src/app.config.ts` in the remaining files.
 3. **Free resources, upkeep:** check the licences again every six months. `pnpm content:check` lists the ones that are due.
 4. **Pricing, second part:** regional prices, real payments (web and app stores), and optional online AI with your own key. The owner must choose a payment provider first.

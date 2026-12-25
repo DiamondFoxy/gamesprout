@@ -254,6 +254,34 @@
 .admin-content {
   min-width: 0;
 }
+.admin-content .actions button[aria-pressed="true"],
+.admin-records button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* Long course names must not stretch the page. */
+.admin-content .stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.admin-content :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+}
+.learning-editor .row {
+  flex-wrap: wrap;
+  align-items: end;
+}
+.learning-editor .row .field {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+.learning-editor fieldset {
+  min-width: 0;
+}
+/* English content keeps its own direction, also on an Arabic page. */
+.admin-content :is(input:not([type="number"]), textarea) {
+  unicode-bidi: plaintext;
+}
 .admin-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

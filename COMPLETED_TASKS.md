@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 019 (25 December 2026)
+
+**Admin pages in Arabic, second part**
+
+- Content, Glossary, Code Lab and Media Library are in Arabic, with the lesson editor, its four sections, its messages and the list of things to fix before saving.
+- Rewards & Shop, Appearance and App Settings are in Arabic too, because they use the same editor. App Settings includes the feature list, backups, admin self-registration and the audit log.
+- Fixed in both languages: long lesson names made the Content and Glossary pages wider than the screen, and the chosen list and record were not highlighted.
+
 ## Checkpoint 018 (25 December 2026)
 
 **Admin pages in Arabic, first part**

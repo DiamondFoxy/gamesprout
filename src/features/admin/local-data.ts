@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
+import { msg } from "../../i18n";
 import { usePublicContent } from "../settings/public-content";
 
 export type Pack = Record<string, Record<string, unknown>>;
@@ -14,7 +15,9 @@ export function contentAction<T>(action: string, value?: unknown) {
   return invoke<T>("local_content", { action, value }).catch(
     (error: unknown) => {
       throw new Error(
-        typeof error === "string" ? error : "Could not update local content.",
+        typeof error === "string"
+          ? error
+          : msg("Could not update local content."),
       );
     },
   );
@@ -93,7 +96,7 @@ export async function resizePhoto(file: File, size: string) {
     !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
     file.size > 12_000_000
   )
-    throw Error("Choose a PNG, JPEG, or WebP smaller than 12 MB.");
+    throw Error(msg("Choose a PNG, JPEG, or WebP smaller than 12 MB."));
   const image = await createImageBitmap(file);
   try {
     const [width, height] = size.split("×").map(Number);
@@ -106,7 +109,7 @@ export async function resizePhoto(file: File, size: string) {
     canvas.width = Math.max(1, Math.round(image.width * scale));
     canvas.height = Math.max(1, Math.round(image.height * scale));
     const ctx = canvas.getContext("2d");
-    if (!ctx) throw Error("The image could not be resized.");
+    if (!ctx) throw Error(msg("The image could not be resized."));
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
     return canvas.toDataURL("image/webp", 0.85);
   } finally {
@@ -123,7 +126,7 @@ export async function saveExport(
       return await invoke<boolean>("save_local_export", { kind, body });
     } catch (error) {
       throw new Error(
-        typeof error === "string" ? error : "Could not save the file.",
+        typeof error === "string" ? error : msg("Could not save the file."),
       );
     }
   }

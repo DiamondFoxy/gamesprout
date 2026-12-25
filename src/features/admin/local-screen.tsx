@@ -27,6 +27,7 @@ import { useCatalog } from "../learning/catalog";
 import type { Role } from "../learning/model";
 import { defaultRewards } from "../rewards/service";
 import { FeatureSettings } from "./feature-settings";
+import { auditLabel, fieldLabel, sectionLabel } from "./labels";
 import { LearningEditor } from "./learning-editor";
 import { InlinePhoto, useInlineEditor, type Target } from "./inline";
 import { resizePhoto, saveExport, useContent, type Pack } from "./local-data";
@@ -174,17 +175,15 @@ export function LocalAdmin({
             <Dashboard />
           ) : tab === "Users" ? (
             <Users />
-          ) : (
+          ) : tab === "Support" || tab === "Plans & Pricing" ? (
             // These sections are still in English.
             <PageLanguage translated={english}>
               <div className="stack">
-                {tab === "Support" ? (
-                  <SupportAdmin />
-                ) : (
-                  <WorkspaceTab key={tab} tab={tab} configured={configured} />
-                )}
+                {tab === "Support" ? <SupportAdmin /> : <PlansEditor />}
               </div>
             </PageLanguage>
+          ) : (
+            <WorkspaceTab key={tab} tab={tab} configured={configured} />
           )}
         </div>
       </div>
@@ -232,9 +231,7 @@ function WorkspaceTab({
   };
   return (
     <>
-      {tab === "Plans & Pricing" ? (
-        <PlansEditor />
-      ) : tab === "Media Library" ? (
+      {tab === "Media Library" ? (
         <Media collections={collections} />
       ) : (
         <DraftEditor sections={options[tab] ?? []} collections={collections} />
@@ -246,11 +243,11 @@ function WorkspaceTab({
           <AdminSelfRegistration />
           <FeatureSettings configured={configured} />
           <Card className="stack">
-            <h2>Version and backups</h2>
-            <p>App version {version.version}</p>
+            <h2>{tr("Version and backups")}</h2>
+            <p>{tr("App version {version}", { version: version.version })}</p>
             <div className="actions">
               <Link className="button" to="/settings?tab=Account">
-                Account backup and restore
+                {tr("Account backup and restore")}
               </Link>
               <Button
                 onClick={() =>
@@ -259,15 +256,15 @@ function WorkspaceTab({
                     JSON.stringify({ version: 1, content: published }, null, 2),
                   )
                     .then((saved) => {
-                      if (saved) authNotice("Content pack exported.");
+                      if (saved) authNotice(msg("Content pack exported."));
                     })
                     .catch((error) => authNotice(error.message))
                 }
               >
-                Export content pack
+                {tr("Export content pack")}
               </Button>
               <label className="button">
-                Import content pack
+                {tr("Import content pack")}
                 <input
                   type="file"
                   accept=".json,application/json"
@@ -279,11 +276,11 @@ function WorkspaceTab({
                     void (async () => {
                       if (file.size > 16000000)
                         throw Error(
-                          "Choose a content pack smaller than 16 MB.",
+                          msg("Choose a content pack smaller than 16 MB."),
                         );
                       const pack = JSON.parse(await file.text());
                       if (pack.version !== 1)
-                        throw Error("Unsupported content pack.");
+                        throw Error(msg("Unsupported content pack."));
                       await editor.replace(pack.content);
                     })().catch((error) => authNotice(error.message));
                   }}
@@ -320,8 +317,8 @@ function AdminSelfRegistration() {
       void cache.invalidateQueries({ queryKey: ["admin-audit"] });
       authNotice(
         saved.enabled
-          ? "Admin self-registration enabled."
-          : "Admin self-registration turned off.",
+          ? msg("Admin self-registration enabled.")
+          : msg("Admin self-registration turned off."),
       );
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));
@@ -332,7 +329,7 @@ function AdminSelfRegistration() {
 
   return (
     <Card className="stack">
-      <h2>Admin self-registration</h2>
+      <h2>{tr("Admin self-registration")}</h2>
       <label className="bar">
         <input
           type="checkbox"
@@ -342,12 +339,14 @@ function AdminSelfRegistration() {
           onChange={(event) => void change(event.target.checked)}
           aria-describedby="admin-enrollment-help"
         />
-        Allow anyone to become admin
+        {tr("Allow anyone to become admin")}
       </label>
       <p className="muted" id="admin-enrollment-help">
         {policy.data?.enabled
-          ? "Anyone using this installation can create an admin account or promote their own account."
-          : "Only existing admins can add or promote admins."}
+          ? tr(
+              "Anyone using this installation can create an admin account or promote their own account.",
+            )
+          : tr("Only existing admins can add or promote admins.")}
       </p>
       {(message || policy.error) && (
         <Status error>{message || policy.error?.message}</Status>
@@ -395,20 +394,24 @@ function DraftEditor({
   const commit = (pack: Pack) =>
     void editor
       .replace(pack)
-      .then(() => authNotice("Draft saved. Use Save Changes to publish."))
+      .then(() => authNotice(msg("Draft saved. Use Save Changes to publish.")))
       .catch((error) => authNotice(error.message));
   function save(event: FormEvent) {
     event.preventDefault();
     try {
       if (grouped && !/^[a-z0-9-]{1,140}$/.test(selected))
         throw Error(
-          "Enter a lowercase record ID using letters, numbers and hyphens.",
+          msg(
+            "Enter a lowercase record ID using letters, numbers and hyphens.",
+          ),
         );
       const values = { ...current };
       for (const [key, input] of Object.entries(fields)) {
         if (typeof current[key] === "number") {
           if (!Number.isFinite(Number(input)) || Number(input) < 0)
-            throw Error("Enter a valid number for " + key + ".");
+            throw Error(
+              tr("Enter a valid number for {name}.", { name: fieldLabel(key) }),
+            );
           values[key] = Number(input);
         } else if (typeof current[key] === "object")
           values[key] = JSON.parse(String(input));
@@ -456,8 +459,10 @@ function DraftEditor({
     <Card className="stack">
       <h2>
         {sections.length > 1
-          ? "Learning content"
-          : section[0].toUpperCase() + section.slice(1)}
+          ? sections.includes("branding")
+            ? tr("Appearance")
+            : tr("Learning content")
+          : sectionLabel(section)}
       </h2>
       {sections.length > 1 && (
         <div className="actions">
@@ -471,13 +476,13 @@ function DraftEditor({
                 setFields({});
               }}
             >
-              {key[0].toUpperCase() + key.slice(1)}
+              {sectionLabel(key)}
             </Button>
           ))}
         </div>
       )}
       {grouped && (
-        <div className="admin-records" aria-label="Saved items">
+        <div className="admin-records" aria-label={tr("Saved items")}>
           {items.map((id) => (
             <Button
               className="quiet"
@@ -492,11 +497,13 @@ function DraftEditor({
                 setFields({});
               }}
             >
-              {String(
-                (rowFor(id) as RecordFields).title ??
-                  (rowFor(id) as RecordFields).term ??
-                  id,
-              ) || id}
+              <span {...inEnglish}>
+                {String(
+                  (rowFor(id) as RecordFields).title ??
+                    (rowFor(id) as RecordFields).term ??
+                    id,
+                ) || id}
+              </span>
             </Button>
           ))}
         </div>
@@ -504,7 +511,7 @@ function DraftEditor({
       <form key={section + selected} className="stack" onSubmit={save}>
         {grouped && (
           <label className="field">
-            Record ID
+            {tr("Record ID")}
             <input
               value={selected}
               pattern="[a-z0-9-]{1,140}"
@@ -517,7 +524,7 @@ function DraftEditor({
           </label>
         )}
         {renderFields.map(([key, value]) => {
-          const fieldName = key.replace(/([A-Z])/g, " $1").replaceAll("_", " ");
+          const fieldName = fieldLabel(key);
           const onChange = (value: unknown) =>
             setFields((old) => ({ ...old, [key]: value }));
           if (photoKeys[key] && (!grouped || selected))
@@ -543,9 +550,9 @@ function DraftEditor({
                   onChange={(event) => onChange(event.target.checked)}
                 />{" "}
                 {key === "pro"
-                  ? "Paid only (Plus and Pro)"
+                  ? tr("Paid only (Plus and Pro)")
                   : key === "unlockProForEveryone"
-                    ? "Unlock Pro for everyone (testing)"
+                    ? tr("Unlock Pro for everyone (testing)")
                     : fieldName}
               </label>
             );
@@ -570,6 +577,12 @@ function DraftEditor({
               {multiline ? (
                 <textarea
                   rows={typeof value === "object" ? 5 : 3}
+                  dir={
+                    typeof value === "object" ||
+                    ["starter", "solution"].includes(key)
+                      ? "ltr"
+                      : undefined
+                  }
                   value={text}
                   onChange={(event) => onChange(event.target.value)}
                 />
@@ -584,12 +597,12 @@ function DraftEditor({
           );
         })}
         <div className="actions">
-          <Button variant="primary">Save draft</Button>
+          <Button variant="primary">{tr("Save draft")}</Button>
           {grouped && items.includes(selected) && (
             <Button
               type="button"
               onClick={() => {
-                if (window.confirm("Remove this record when published?")) {
+                if (window.confirm(tr("Remove this record when published?"))) {
                   commit({
                     ...editor.content,
                     [section]: { ...scope, [selected]: { _remove: true } },
@@ -599,7 +612,7 @@ function DraftEditor({
                 }
               }}
             >
-              Remove
+              {tr("Remove")}
             </Button>
           )}
         </div>
@@ -621,7 +634,7 @@ function Media({ collections }: { collections: Collections }) {
     ...["logo", "icon", "hero"].map((field, index) => ({
       target: { scope: "branding", item: "branding", field },
       size: ["240×60", "256×256", "1200×600"][index],
-      label: "Branding · " + field,
+      label: sectionLabel("branding") + " · " + fieldLabel(field),
       source: String(
         editor.content.branding?.[field] ?? flat.branding[field] ?? "",
       ),
@@ -659,9 +672,9 @@ function Media({ collections }: { collections: Collections }) {
   );
   return (
     <Card className="stack">
-      <h2>Media Library</h2>
+      <h2>{tr("Media Library")}</h2>
       <label className="field">
-        Search image slots
+        {tr("Search image slots")}
         <input
           type="search"
           value={search}
@@ -671,15 +684,24 @@ function Media({ collections }: { collections: Collections }) {
           }}
         />
       </label>
-      {filtered.length === 0 && <Status>No matching image slots.</Status>}
+      {filtered.length === 0 && (
+        <Status>{tr("No matching image slots.")}</Status>
+      )}
       <div className="grid">
         {filtered
           .slice(page * 12, page * 12 + 12)
           .map(({ target, size, label, source }) => (
             <Card key={JSON.stringify(target)} className="stack">
               <Slot name={target.field} size={size} src={source} />
-              <h3>{label}</h3>
-              <span className="muted small">{size}</span>
+              <h3
+                dir="auto"
+                lang={target.scope === "branding" ? undefined : "en"}
+              >
+                {label}
+              </h3>
+              <span className="muted small">
+                <bdi dir="ltr">{size}</bdi>
+              </span>
               <div className="actions">
                 <InlinePhoto target={target} size={size} />
                 <Button
@@ -690,7 +712,7 @@ function Media({ collections }: { collections: Collections }) {
                       .catch((error) => authNotice(error.message))
                   }
                 >
-                  Delete image
+                  {tr("Delete image")}
                 </Button>
               </div>
             </Card>
@@ -698,17 +720,17 @@ function Media({ collections }: { collections: Collections }) {
       </div>
       <div className="actions">
         <Button disabled={page === 0} onClick={() => setPage(page - 1)}>
-          Previous
+          {tr("Previous")}
         </Button>
-        <span>{filtered.length} image slots</span>
+        <span>{tr("{count} image slots", { count: filtered.length })}</span>
         <Button
           disabled={(page + 1) * 12 >= filtered.length}
           onClick={() => setPage(page + 1)}
         >
-          Next
+          {tr("Next")}
         </Button>
       </div>
-      <h3>Rewards Shop images</h3>
+      <h3>{tr("Rewards Shop images")}</h3>
       <div className="grid">
         {(Array.isArray(rewards.shop) ? rewards.shop : [])
           .filter((item) =>
@@ -732,9 +754,9 @@ function Media({ collections }: { collections: Collections }) {
                   size="320×180"
                   src={item.image}
                 />
-                <h3>{item.title}</h3>
+                <h3 {...inEnglish}>{item.title}</h3>
                 <label className="button">
-                  Replace image
+                  {tr("Replace image")}
                   <input
                     type="file"
                     accept="image/png,image/jpeg,image/webp"
@@ -755,7 +777,7 @@ function Media({ collections }: { collections: Collections }) {
                     void update("").catch((error) => authNotice(error.message))
                   }
                 >
-                  Delete image
+                  {tr("Delete image")}
                 </Button>
               </Card>
             );
@@ -1150,25 +1172,29 @@ function Audit() {
   });
   return (
     <Card className="stack">
-      <h2>Admin audit log</h2>
+      <h2>{tr("Admin audit log")}</h2>
       {query.error && <Status error>{query.error.message}</Status>}
       <div className="admin-scroll">
         <table className="admin-table">
           <thead>
             <tr>
-              <th>When</th>
-              <th>Who</th>
-              <th>Action</th>
-              <th>Subject</th>
+              <th>{tr("When")}</th>
+              <th>{tr("Who")}</th>
+              <th>{tr("Action")}</th>
+              <th>{tr("Subject")}</th>
             </tr>
           </thead>
           <tbody>
             {query.data?.map((row) => (
               <tr key={row.id}>
-                <td>{new Date(row.at * 1000).toLocaleString()}</td>
-                <td>{row.actor}</td>
-                <td>{row.action}</td>
-                <td>{row.subject}</td>
+                <td>{new Date(row.at * 1000).toLocaleString(locale())}</td>
+                <td>
+                  <bdi dir="auto">{row.actor}</bdi>
+                </td>
+                <td>{auditLabel(row.action)}</td>
+                <td>
+                  <bdi dir="auto">{auditLabel(row.subject)}</bdi>
+                </td>
               </tr>
             ))}
           </tbody>
