@@ -1,0 +1,373 @@
+{
+  "id": "multiplayer-basics-5-s1",
+  "kind": "tutorial",
+  "title": "Connect two players: Host and join",
+  "parent": "multiplayer-basics-5",
+  "order": 1,
+  "what": {
+    "goal": "Start a game in one window and join it from a second window, with one player object for each.",
+    "why": "Every online game starts here. One copy of the game hosts, and the others connect to its address.",
+    "result": "Two windows that both show two players.",
+    "image": "/learning/photo/godot/network-play.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Validate a match"]
+  },
+  "where": {
+    "visual": {
+      "available": false,
+      "name": "network play",
+      "breadcrumb": [["Create", "Your project", "Play"]],
+      "panel": "Create toolbar",
+      "image": "/learning/where/visual-create-toolbar.svg",
+      "notes": "Our editor has no network play. Closest alternative: make a level with two start places that are far enough apart. Write down who would start at each one.",
+      "verified": true
+    },
+    "unity": {
+      "available": true,
+      "name": "Network Manager",
+      "breadcrumb": [
+        ["Inspector", "Add Component", "Netcode", "Network Manager"]
+      ],
+      "panel": "Inspector and Code editor",
+      "image": "/learning/photo/unity/netcode-manager.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/tutorials/get-started-with-ngo.html",
+      "highlight": [
+        {
+          "label": "Network Manager",
+          "box": [76.67, 12.04, 23.18, 65.55]
+        }
+      ]
+    },
+    "unreal": {
+      "available": true,
+      "name": "Open Level (by Name)",
+      "breadcrumb": [["Event Graph", "Right-click", "Open Level (by Name)"]],
+      "panel": "Level Blueprint",
+      "image": "/learning/photo/unreal/level-crate.jpg",
+      "notes": "",
+      "verified": false,
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Game/OpenLevel_byName?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Level viewport",
+          "box": [0, 8.91, 79.77, 56.47]
+        },
+        {
+          "label": "Outliner",
+          "box": [79.88, 8.76, 20.12, 25.14]
+        }
+      ]
+    },
+    "godot": {
+      "available": true,
+      "name": "MultiplayerSpawner",
+      "breadcrumb": [["Scene dock", "+", "MultiplayerSpawner"]],
+      "panel": "Scene dock and Script editor",
+      "image": "/learning/photo/godot/net-spawner.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/4.3/tutorials/networking/high_level_multiplayer.html",
+      "highlight": [
+        {
+          "label": "MultiplayerSpawner",
+          "box": [78.33, 27.24, 20.83, 12.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "visual": {
+      "steps": [
+        {
+          "action": "Open your project.",
+          "where": "Create ▸ Platformer",
+          "image": ""
+        },
+        {
+          "action": "Apply the alternative described above.",
+          "where": "Inspector",
+          "image": ""
+        },
+        {
+          "action": "Press Play and observe.",
+          "where": "Create toolbar ▸ Play",
+          "image": ""
+        }
+      ],
+      "check": "You can describe how the idea would apply to your project.",
+      "mistakes": [
+        {
+          "problem": "Skipping the idea.",
+          "fix": "Try it in Unity, Unreal or Godot using their tabs."
+        }
+      ]
+    },
+    "unity": {
+      "steps": [
+        {
+          "action": "Install Netcode for GameObjects.",
+          "where": "Window ▸ Package Manager ▸ Unity Registry ▸ Netcode for GameObjects",
+          "image": "/learning/photo/unity/package-manager.jpg",
+          "highlight": [
+            {
+              "label": "Package Manager",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
+        },
+        {
+          "action": "Add an empty object named NetworkManager. Give it a Network Manager and choose Unity Transport under Select transport.",
+          "where": "Inspector ▸ Add Component ▸ Netcode ▸ Network Manager",
+          "image": "/learning/photo/unity/netcode-manager.jpg",
+          "highlight": [
+            {
+              "label": "Network Manager",
+              "box": [76.67, 12.04, 23.18, 65.55]
+            }
+          ]
+        },
+        {
+          "action": "Add a Capsule named Player with a Network Object. Drag it into the Project window to make a prefab, then delete it from the scene.",
+          "where": "Inspector ▸ Add Component ▸ Netcode ▸ Network Object",
+          "image": "/learning/photo/unity/netcode-player.jpg",
+          "highlight": [
+            {
+              "label": "Network Object",
+              "box": [76.67, 25.31, 23.18, 27.09]
+            }
+          ]
+        },
+        {
+          "action": "Drag the Player prefab into Default Player Prefab.",
+          "where": "Inspector ▸ Network Manager ▸ Default Player Prefab",
+          "image": "/learning/photo/unity/netcode-manager.jpg",
+          "highlight": [
+            {
+              "label": "Default Player Prefab",
+              "box": [76.67, 58.64, 23.18, 2.45]
+            }
+          ]
+        },
+        {
+          "action": "Create a script named ConnectMenu and add it to the NetworkManager object.",
+          "where": "Code editor",
+          "image": "/learning/photo/unity/netcode-manager.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using Unity.Netcode;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class ConnectMenu : MonoBehaviour\n{\n    NetworkManager network;\n\n    void Start() => network = GetComponent<NetworkManager>();\n\n    void Update()\n    {\n        if (network.IsListening) return;\n        if (Keyboard.current.hKey.wasPressedThisFrame) network.StartHost();\n        else if (Keyboard.current.jKey.wasPressedThisFrame) network.StartClient();\n    }\n\n    void OnGUI()\n    {\n        var text = \"H = host, J = join\";\n        if (network.IsHost) text = \"Hosting\";\n        else if (network.IsConnectedClient) text = \"Connected\";\n        else if (network.IsListening) text = \"Joining\";\n        GUI.Label(new Rect(10, 10, 300, 30), text);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Connect Menu",
+              "box": [76.67, 81.27, 23.18, 4.91]
+            }
+          ]
+        },
+        {
+          "action": "Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other.",
+          "where": "File ▸ Build And Run",
+          "image": "/learning/photo/unity/network-play.jpg",
+          "caption": [
+            "Left: the host. Right: the player who joined. They stand apart after the next lesson."
+          ]
+        }
+      ],
+      "check": "One window says “Hosting” and the other “Connected”. Both players start in the same place, so you see one capsule. The Hierarchy lists two. The next lesson moves them apart.",
+      "mistakes": [
+        {
+          "problem": "The second window stays on “Joining”.",
+          "fix": "Press H in the other window first. Both copies must be built from the same project."
+        },
+        {
+          "problem": "The Hierarchy shows no players.",
+          "fix": "Default Player Prefab is empty, or the prefab has no Network Object."
+        }
+      ]
+    },
+    "unreal": {
+      "steps": [
+        {
+          "action": "Start from the Third Person template and add a second Player Start.",
+          "where": "Place Actors ▸ search “Player Start”",
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
+          "highlight": [
+            {
+              "label": "Place Actors",
+              "box": [0, 8.91, 18.44, 56.47]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
+        },
+        {
+          "action": "Make an empty level named Menu.",
+          "where": "File ▸ New Level ▸ Empty Level",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
+        },
+        {
+          "action": "In its Level Blueprint, press H to host and J to join.",
+          "where": "Toolbar ▸ Blueprints ▸ Open Level Blueprint",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "code": {
+            "lang": "blueprint",
+            "text": "Keyboard Event H\n  → Open Level (by Name) (Level Name = ThirdPersonMap, Options = listen)\nKeyboard Event J\n  → Open Level (by Name) (Level Name = 127.0.0.1)"
+          },
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
+        },
+        {
+          "action": "Set Number of Players to 2 and play. Press H in one window, then J in the other.",
+          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play Standalone",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
+        }
+      ],
+      "check": "Both windows show two characters.",
+      "mistakes": [
+        {
+          "problem": "The second player gets their own empty game.",
+          "fix": "The host must open the level with the option “listen”."
+        }
+      ]
+    },
+    "godot": {
+      "steps": [
+        {
+          "action": "Make a scene player.tscn with one Sprite2D named Player and the picture icon.svg. Attach this script.",
+          "where": "Scene ▸ New Scene",
+          "image": "",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Sprite2D\n\nfunc _ready():\n\tposition = Vector2(200 + 180 * get_index(), 300)"
+          }
+        },
+        {
+          "action": "Make a scene main.tscn: a Node named Main with a Node2D named Players, a MultiplayerSpawner, a VBoxContainer named Menu with the Buttons Host and Join, and a Label named Status.",
+          "where": "Scene dock ▸ +",
+          "image": "/learning/photo/godot/net-spawner.jpg",
+          "highlight": [
+            {
+              "label": "The nodes of Main",
+              "box": [0.56, 18.16, 21.11, 24.47]
+            }
+          ]
+        },
+        {
+          "action": "Set Spawn Path of the MultiplayerSpawner to Players. Add player.tscn to Auto Spawn List.",
+          "where": "Inspector ▸ MultiplayerSpawner ▸ Auto Spawn List",
+          "image": "/learning/photo/godot/net-spawner.jpg",
+          "highlight": [
+            {
+              "label": "MultiplayerSpawner",
+              "box": [78.33, 27.24, 20.83, 12.89]
+            }
+          ]
+        },
+        {
+          "action": "Attach this script to Main.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/net-script.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Node\n\nconst PORT := 7000\nconst PLAYER := preload(\"res://player.tscn\")\n\nfunc _ready():\n\t$Menu/Host.pressed.connect(host)\n\t$Menu/Join.pressed.connect(join)\n\tmultiplayer.peer_connected.connect(add_player)\n\tmultiplayer.peer_disconnected.connect(remove_player)\n\tmultiplayer.connected_to_server.connect(func(): $Status.text = \"Connected\")\n\nfunc host():\n\tvar peer := ENetMultiplayerPeer.new()\n\tif peer.create_server(PORT, 3) != OK:\n\t\t$Status.text = \"Port 7000 is already in use\"\n\t\treturn\n\tmultiplayer.multiplayer_peer = peer\n\t$Status.text = \"Hosting\"\n\t$Menu.hide()\n\tadd_player(1)\n\nfunc join():\n\tvar peer := ENetMultiplayerPeer.new()\n\tpeer.create_client(\"127.0.0.1\", PORT)\n\tmultiplayer.multiplayer_peer = peer\n\t$Status.text = \"Joining\"\n\t$Menu.hide()\n\nfunc add_player(id: int):\n\tif not multiplayer.is_server(): return\n\tvar player := PLAYER.instantiate()\n\tplayer.name = str(id)\n\t$Players.add_child(player)\n\nfunc remove_player(id: int):\n\tif multiplayer.is_server() and $Players.has_node(str(id)):\n\t\t$Players.get_node(str(id)).queue_free()"
+          },
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [38.89, 17.24, 38.61, 69.47]
+            }
+          ]
+        },
+        {
+          "action": "Turn on two instances and run. Press Host in one window and Join in the other.",
+          "where": "Debug ▸ Customize Run Instances… ▸ Enable Multiple Instances",
+          "image": "/learning/photo/godot/network-play.jpg",
+          "caption": ["Left: the host. Right: the player who joined."]
+        }
+      ],
+      "check": "Both windows show two players next to each other.",
+      "mistakes": [
+        {
+          "problem": "“Port 7000 is already in use” appears.",
+          "fix": "You pressed Host in both windows. Press Join in the second one."
+        },
+        {
+          "problem": "The second window says “Connected” but shows no players.",
+          "fix": "Add player.tscn to Auto Spawn List and set Spawn Path to Players."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The second window joins 127.0.0.1. What does that address mean?",
+      "options": [
+        "This same computer",
+        "The fastest server nearby",
+        "Every computer in the world"
+      ],
+      "correct": 0,
+      "explanation": "127.0.0.1 always means “this computer”. To join another computer, you use its address instead.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find MultiplayerSpawner?",
+      "options": [
+        "Inspector ▸ Script ▸ New Script",
+        "Scene dock ▸ + ▸ MultiplayerSpawner",
+        "Script editor"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene dock ▸ + ▸ MultiplayerSpawner. It is in the Scene dock and Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unreal steps in order.",
+      "options": [
+        "Start from the Third Person template and add a second Player Start.",
+        "Make an empty level named Menu.",
+        "In its Level Blueprint, press H to host and J to join.",
+        "Set Number of Players to 2 and play. Press H in one window, then J in the other."
+      ],
+      "correct": 0,
+      "explanation": "In Unreal: 1. Start from the Third Person template and add a second Player Start. 2. Make an empty level named Menu. 3. In its Level Blueprint, press H to host and J to join. 4. Set Number of Players to 2 and play. Press H in one window, then J in the other.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

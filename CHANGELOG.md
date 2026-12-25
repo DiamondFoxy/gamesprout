@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add four multiplayer lessons: connect two players, move smoothly over the network, make a lobby, and handle a lost connection.
+- Wrap long code names in lessons on phones.
 - Add four game AI lessons: patrol a route, find a path around walls, chase and give up, and move as a group.
 - Read the app name from one place, `productName` in `package.json`.
 - Show the lesson or course under each result in the top bar search, keep the chosen result in view when using the arrow keys, and highlight the chosen filter.

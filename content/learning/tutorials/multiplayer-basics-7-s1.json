@@ -1,0 +1,371 @@
+{
+  "id": "multiplayer-basics-7-s1",
+  "kind": "tutorial",
+  "title": "Make a lobby: Make a lobby",
+  "parent": "multiplayer-basics-7",
+  "order": 1,
+  "what": {
+    "goal": "Show who has joined and start the match when everyone is ready.",
+    "why": "Players connect at different times. A lobby lets them wait for each other, so nobody misses the start.",
+    "result": "A waiting room that starts the match by itself when all players are ready.",
+    "image": "/learning/photo/godot/lobby-play.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Move smoothly over the network"]
+  },
+  "where": {
+    "visual": {
+      "available": false,
+      "name": "network play",
+      "breadcrumb": [["Create", "Your project", "Play"]],
+      "panel": "Create toolbar",
+      "image": "/learning/where/visual-create-toolbar.svg",
+      "notes": "Our editor has no network play. Closest alternative: draw a waiting room on paper: a list of players, who is ready, and one button.",
+      "verified": true
+    },
+    "unity": {
+      "available": true,
+      "name": "NetworkSceneManager",
+      "breadcrumb": [["Code editor", "NetworkManager.SceneManager.LoadScene"]],
+      "panel": "Code editor and Build Profiles",
+      "image": "/learning/photo/unity/build-profiles.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/basics/scenemanagement/using-networkscenemanager.html",
+      "highlight": [
+        {
+          "label": "Build Profiles",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
+    },
+    "unreal": {
+      "available": true,
+      "name": "Player State",
+      "breadcrumb": [
+        ["Content Browser", "Right-click", "Blueprint Class", "Player State"]
+      ],
+      "panel": "Blueprint editor",
+      "image": "/learning/photo/unreal/event-graph.jpg",
+      "notes": "",
+      "verified": false,
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
+    },
+    "godot": {
+      "available": true,
+      "name": "@rpc",
+      "breadcrumb": [["Script editor"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/net-lobby-script.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/4.3/tutorials/networking/high_level_multiplayer.html#remote-procedure-calls",
+      "highlight": [
+        {
+          "label": "Script editor",
+          "box": [38.89, 17.24, 38.61, 69.47]
+        }
+      ]
+    }
+  },
+  "how": {
+    "visual": {
+      "steps": [
+        {
+          "action": "Open your project.",
+          "where": "Create ▸ Platformer",
+          "image": ""
+        },
+        {
+          "action": "Apply the alternative described above.",
+          "where": "Inspector",
+          "image": ""
+        },
+        {
+          "action": "Press Play and observe.",
+          "where": "Create toolbar ▸ Play",
+          "image": ""
+        }
+      ],
+      "check": "You can describe how the idea would apply to your project.",
+      "mistakes": [
+        {
+          "problem": "Skipping the idea.",
+          "fix": "Try it in Unity, Unreal or Godot using their tabs."
+        }
+      ]
+    },
+    "unity": {
+      "steps": [
+        {
+          "action": "Save your scene as Lobby. Save a second copy as Game and delete the NetworkManager object from the copy.",
+          "where": "File ▸ Save As…",
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
+        },
+        {
+          "action": "Add both scenes to the list, with Lobby first.",
+          "where": "File ▸ Build Profiles ▸ Scene List ▸ Add Open Scenes",
+          "image": "/learning/photo/unity/build-profiles.jpg",
+          "highlight": [
+            {
+              "label": "Build Profiles",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
+        },
+        {
+          "action": "In the Lobby scene, add an empty object named Lobby with a Network Object.",
+          "where": "Inspector ▸ Add Component ▸ Netcode ▸ Network Object",
+          "image": "/learning/photo/unity/netcode-lobby.jpg",
+          "highlight": [
+            {
+              "label": "Network Object",
+              "box": [76.67, 19.96, 23.18, 27.42]
+            }
+          ]
+        },
+        {
+          "action": "Create a script named Lobby and add it to that object.",
+          "where": "Code editor",
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Collections.Generic;\nusing Unity.Netcode;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\nusing UnityEngine.SceneManagement;\n\npublic class Lobby : NetworkBehaviour\n{\n    readonly HashSet<ulong> ready = new();\n    readonly NetworkVariable<int> readyCount = new();\n    readonly NetworkVariable<int> playerCount = new();\n    bool isReady;\n\n    void Update()\n    {\n        if (!IsSpawned) return;\n        if (Keyboard.current.rKey.wasPressedThisFrame)\n        {\n            isReady = !isReady;\n            ReadyRpc(isReady);\n        }\n        if (!IsServer) return;\n        ready.IntersectWith(NetworkManager.ConnectedClientsIds);\n        readyCount.Value = ready.Count;\n        playerCount.Value = NetworkManager.ConnectedClientsIds.Count;\n        if (playerCount.Value < 2 || readyCount.Value < playerCount.Value) return;\n        enabled = false;\n        NetworkManager.SceneManager.LoadScene(\"Game\", LoadSceneMode.Single);\n    }\n\n    [Rpc(SendTo.Server)]\n    void ReadyRpc(bool on, RpcParams info = default)\n    {\n        if (on) ready.Add(info.Receive.SenderClientId);\n        else ready.Remove(info.Receive.SenderClientId);\n    }\n\n    void OnGUI()\n    {\n        if (!IsSpawned) return;\n        var text = $\"{readyCount.Value} of {playerCount.Value} ready. R = ready\";\n        GUI.Label(new Rect(10, 40, 300, 30), text);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
+        },
+        {
+          "action": "Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other.",
+          "where": "File ▸ Build And Run",
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
+        },
+        {
+          "action": "Press R in both windows.",
+          "where": "Game view",
+          "image": "/learning/photo/unity/lobby-play.jpg",
+          "caption": ["One of two players is ready."]
+        }
+      ],
+      "check": "Both windows count the ready players. When both are ready, both windows load the Game scene.",
+      "mistakes": [
+        {
+          "problem": "The Game scene does not load.",
+          "fix": "Add it to the Scene List in Build Profiles."
+        },
+        {
+          "problem": "The lobby text never appears.",
+          "fix": "The Lobby object needs a Network Object."
+        }
+      ]
+    },
+    "unreal": {
+      "steps": [
+        {
+          "action": "Make a Player State Blueprint with a Boolean named IsReady. Set its Replication to Replicated.",
+          "where": "Content Browser ▸ Right-click ▸ Blueprint Class ▸ Player State",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
+        },
+        {
+          "action": "Add a custom event Server_SetReady that sets IsReady. Set it to Run on Server and Reliable.",
+          "where": "Details panel ▸ Graph ▸ Replicates ▸ Run on Server",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
+        },
+        {
+          "action": "Make a Game Mode for the lobby level and choose your Player State in it. Check once a second if everyone is ready.",
+          "where": "Class Defaults ▸ Player State Class",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "code": {
+            "lang": "blueprint",
+            "text": "Event BeginPlay → Set Timer by Event (1.0, Looping ✓)\nTimer event\n  → Get Game State → Player Array → at least 2, and every IsReady is true?\n  → Branch\n      True → Execute Console Command (servertravel ThirdPersonMap)"
+          },
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
+        },
+        {
+          "action": "In the Player Controller, call Server_SetReady when the player presses R.",
+          "where": "Event Graph ▸ Right-click ▸ Keyboard Events ▸ R",
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
+        },
+        {
+          "action": "Play with 2 players and press R in both windows.",
+          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play As Listen Server",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
+        }
+      ],
+      "check": "The match level opens in both windows when both are ready.",
+      "mistakes": [
+        {
+          "problem": "Only the host changes level.",
+          "fix": "Use servertravel. Open Level moves only one player."
+        }
+      ]
+    },
+    "godot": {
+      "steps": [
+        {
+          "action": "Add a VBoxContainer named Lobby to Main. Put a Label named List and a CheckButton named Ready in it. Hide the Lobby.",
+          "where": "Scene dock ▸ +",
+          "image": "/learning/photo/godot/net-lobby.jpg",
+          "highlight": [
+            {
+              "label": "Scene dock",
+              "box": [0.56, 18.16, 21.11, 34.47]
+            }
+          ]
+        },
+        {
+          "action": "Replace the script of Main with this one.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/net-lobby-script.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Node\n\nconst PORT := 7000\nconst PLAYER := preload(\"res://player.tscn\")\nvar lobby := {}\n\nfunc _ready():\n\t$Menu/Host.pressed.connect(host)\n\t$Menu/Join.pressed.connect(join)\n\t$Lobby/Ready.toggled.connect(func(on): set_ready.rpc_id(1, on))\n\tmultiplayer.peer_connected.connect(enter)\n\tmultiplayer.peer_disconnected.connect(leave)\n\nfunc host():\n\tvar peer := ENetMultiplayerPeer.new()\n\tif peer.create_server(PORT, 3) != OK:\n\t\t$Status.text = \"Port 7000 is already in use\"\n\t\treturn\n\tmultiplayer.multiplayer_peer = peer\n\topen_lobby()\n\tenter(1)\n\nfunc join():\n\tvar peer := ENetMultiplayerPeer.new()\n\tpeer.create_client(\"127.0.0.1\", PORT)\n\tmultiplayer.multiplayer_peer = peer\n\topen_lobby()\n\nfunc open_lobby():\n\t$Status.text = \"\"\n\t$Menu.hide()\n\t$Lobby.show()\n\nfunc enter(id: int):\n\tif not multiplayer.is_server(): return\n\tlobby[id] = false\n\tshow_lobby.rpc(lobby)\n\nfunc leave(id: int):\n\tif not multiplayer.is_server(): return\n\tlobby.erase(id)\n\tif $Players.has_node(str(id)): $Players.get_node(str(id)).queue_free()\n\tshow_lobby.rpc(lobby)\n\n@rpc(\"any_peer\", \"call_local\", \"reliable\")\nfunc set_ready(on: bool):\n\tif not multiplayer.is_server(): return\n\tlobby[multiplayer.get_remote_sender_id()] = on\n\tshow_lobby.rpc(lobby)\n\tif lobby.size() >= 2 and not lobby.values().has(false):\n\t\tmultiplayer.multiplayer_peer.refuse_new_connections = true\n\t\tstart_game.rpc()\n\t\tfor id in lobby: add_player(id)\n\n@rpc(\"authority\", \"call_local\", \"reliable\")\nfunc show_lobby(players: Dictionary):\n\t$Lobby/List.text = \"\"\n\tfor id in players:\n\t\t$Lobby/List.text += \"Player %d: %s\\n\" % [id, \"ready\" if players[id] else \"waiting\"]\n\n@rpc(\"authority\", \"call_local\", \"reliable\")\nfunc start_game():\n\t$Lobby.hide()\n\nfunc add_player(id: int):\n\tvar player := PLAYER.instantiate()\n\tplayer.name = str(id)\n\t$Players.add_child(player)"
+          },
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [38.89, 17.24, 38.61, 69.47]
+            }
+          ]
+        },
+        {
+          "action": "Run two instances. Host in one and join in the other.",
+          "where": "Debug ▸ Customize Run Instances… ▸ Enable Multiple Instances",
+          "image": ""
+        },
+        {
+          "action": "Turn on Ready in both windows.",
+          "where": "Game window",
+          "image": "/learning/photo/godot/lobby-play.jpg",
+          "caption": ["The host is ready. The other player is still waiting."]
+        }
+      ],
+      "check": "Both windows show the same list. When both are ready, the lobby closes and both players appear.",
+      "mistakes": [
+        {
+          "problem": "“Node not found: Lobby/List” appears.",
+          "fix": "The names in the scene must match the script: Lobby, List and Ready."
+        },
+        {
+          "problem": "A friend cannot join after the start.",
+          "fix": "That is on purpose: refuse_new_connections closes the door when the match starts."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who decides that the match starts?",
+      "options": [
+        "The host, after every player says they are ready",
+        "The first player who presses Ready",
+        "Each player for themselves"
+      ],
+      "correct": 0,
+      "explanation": "One place must decide. If every player started alone, some would play while others still wait.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find NetworkSceneManager?",
+      "options": [
+        "Window ▸ General ▸ Test Runner",
+        "Project ▸ Select image",
+        "Code editor ▸ NetworkManager.SceneManager.LoadScene"
+      ],
+      "correct": 2,
+      "explanation": "Unity: Code editor ▸ NetworkManager.SceneManager.LoadScene. It is in the Code editor and Build Profiles.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add a VBoxContainer named Lobby to Main. Put a Label named List and a CheckButton named Ready in it. Hide the Lobby.",
+        "Replace the script of Main with this one.",
+        "Run two instances. Host in one and join in the other.",
+        "Turn on Ready in both windows."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add a VBoxContainer named Lobby to Main. Put a Label named List and a CheckButton named Ready in it. Hide the Lobby. 2. Replace the script of Main with this one. 3. Run two instances. Host in one and join in the other. 4. Turn on Ready in both windows.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

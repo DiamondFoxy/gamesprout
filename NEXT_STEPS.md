@@ -2,17 +2,18 @@
 
 ## Exact next task
 
-Make the multiplayer course longer (REMAINING_TASKS.md, item 6). "Multiplayer Basics" (`multiplayer-basics`) has four lessons: Establish authority, Replicate state, Test latency and Validate a match.
+Make the audio course longer (REMAINING_TASKS.md, item 6). "Game Audio Basics" has three lessons: Record a sound, Balance the mix, and Add variation.
 
-1. Add four lessons: Connect two players, Move smoothly over the network, Make a lobby, and Handle a lost connection. Copy the way `tutorials-ai.mjs` and `media-ai.mjs` in `scripts/learning-content/` are made.
-2. Run every script in the real engine first, with two copies of the game on this computer. Godot 4.8 and Unity 6.3 are installed; the test projects are in `C:\dev\gs-media`. Unity needs the Netcode for GameObjects package, which is a download: ask the owner first.
-3. Add the new lesson ids to `addedLessons` in `scripts/learning-content/build.mjs`, so older quizzes do not change.
-4. Add pictures, Arabic search words and a browser test like `e2e/game-ai.spec.ts`. Run `pnpm seed`, `pnpm content:build` and `pnpm content:check`.
+1. Add four lessons: Place a sound in the world, Fade between two music tracks, Pause and mute all sound, and Add volume settings that are saved. Copy the way `tutorials-net.mjs` and `media-net.mjs` in `scripts/learning-content/` are made.
+2. Add `|free` at the end of the course line in `content/paths.txt`. Courses with four or more lessons need a paid plan without it, and this course is open to everyone now. Keep it open unless the owner decides something else.
+3. Add the course to `longerCourses` in `scripts/learning-content/build.mjs`. That rule counts from lesson 5, but here the new lessons start at 4, so extend it first. Older quizzes must not change.
+4. Run every script in the real engine first. Godot 4.8 and Unity 6.3 are installed; the test projects are in `C:\dev\gs-media`. Sounds must be made by us, not taken from others.
+5. Add pictures, Arabic search words and the course to `e2e/longer-courses.spec.ts`. Run `pnpm seed`, `pnpm content:build` and `pnpm content:check`.
 
-It is done when the course has eight complete lessons that open on desktop and phone size.
+It is done when the course has seven complete lessons that open on desktop and phone size.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 024.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 025.

@@ -59,24 +59,24 @@ const rewardLessons = new Set(
     .filter((lesson) => data.paths.find((p) => p.id === lesson.path_id)?.reward)
     .map((lesson) => lesson.id),
 );
-// Lessons added in the middle of a course later on get the same treatment, and
-// are numbered after all others, so the older lessons keep their questions.
-const addedLessons = new Set(
-  [5, 6, 7, 8].map((number) => "enemy-ai-behavior-trees-" + number),
-);
-const isLater = (id) => {
+// Courses that got lessons 5 to 8 later on, oldest first. Add new ones at the
+// end. Those lessons are numbered after all others, and a quiz only uses text
+// from its own group or an older one, so the older quizzes do not change.
+const longerCourses = ["enemy-ai-behavior-trees", "multiplayer-basics"];
+const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
-  return rewardLessons.has(lesson) || addedLessons.has(lesson);
+  const [, course, number] = lesson.match(/^(.*)-(\d+)$/) ?? [];
+  if (Number(number) > 4 && longerCourses.includes(course))
+    return 2 + longerCourses.indexOf(course);
+  return rewardLessons.has(lesson) ? 1 : 0;
 };
+const isLater = (id) => group(id) > 0;
 /** Whether a lesson's quiz may use another lesson's text as a wrong answer. */
-const mayQuote = (id, other) =>
-  addedLessons.has(id.replace(/-s\d+$/, "")) ||
-  (!addedLessons.has(other.replace(/-s\d+$/, "")) &&
-    (isLater(id) || !isLater(other)));
-const questionOrder = [
-  ...data.lessons.filter((lesson) => !addedLessons.has(lesson.id)),
-  ...data.lessons.filter((lesson) => addedLessons.has(lesson.id)),
-].map((lesson) => lesson.id);
+const mayQuote = (id, other) => group(id) >= group(other);
+const later = (lesson) => Math.max(group(lesson.id), 1);
+const questionOrder = data.lessons
+  .toSorted((one, other) => later(one) - later(other))
+  .map((lesson) => lesson.id);
 // ---------- Tutorials: two tasks per lesson ----------
 const allTutorialSpecs = data.lessons.map((lesson) => ({
   id: lesson.id + "-s1",

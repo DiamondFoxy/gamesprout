@@ -16,7 +16,7 @@ package or plugin, or a detail that could not be confirmed in the documentation 
 Where an engine has no direct equivalent, the tab says so and names the closest alternative
 (`available: false`).
 
-## Still to check in an installed editor (111)
+## Still to check in an installed editor (115)
 
 | Kind     | ID                                   | Item                                                              | Engine      | Location                                                                                                                                   |
 | -------- | ------------------------------------ | ----------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -97,6 +97,10 @@ Where an engine has no direct equivalent, the tab says so and names the closest 
 | tutorial | `multiplayer-basics-2-s1`            | Replicate state: Replicate state                                  | Unity 6 LTS | Inspector ▸ Add Component ▸ NetworkObject then Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script                           |
 | tutorial | `multiplayer-basics-3-s1`            | Test latency: Test with latency                                   | Unity 6 LTS | Inspector ▸ Unity Transport ▸ Debug Simulator then Window ▸ Multiplayer ▸ Multiplayer Tools                                                |
 | tutorial | `multiplayer-basics-4-s1`            | Validate a match: Validate a match                                | Unity 6 LTS | Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script                                                                          |
+| tutorial | `multiplayer-basics-5-s1`            | Connect two players: Host and join                                | Unreal 5.4+ | Event Graph ▸ Right-click ▸ Open Level (by Name)                                                                                           |
+| tutorial | `multiplayer-basics-6-s1`            | Move smoothly over the network: Smooth out movement               | Unreal 5.4+ | Details panel ▸ Replication ▸ Replicate Movement                                                                                           |
+| tutorial | `multiplayer-basics-7-s1`            | Make a lobby: Make a lobby                                        | Unreal 5.4+ | Content Browser ▸ Right-click ▸ Blueprint Class ▸ Player State                                                                             |
+| tutorial | `multiplayer-basics-8-s1`            | Handle a lost connection: Survive a lost connection               | Unreal 5.4+ | Game Instance ▸ Event Graph ▸ Right-click ▸ Event NetworkError                                                                             |
 | tutorial | `optimization-performance-2-s1`      | Find the bottleneck: Find the bottleneck                          | Unreal 5.4+ | Viewport ▸ Console (`) ▸ stat unit then Viewport ▸ Console (`) ▸ ProfileGPU                                                                |
 | tutorial | `optimization-performance-3-s1`      | Reduce allocations: Reduce allocations                            | Unreal 5.4+ | Event Graph ▸ Right-click ▸ Set Actor Hidden In Game                                                                                       |
 | tutorial | `optimization-performance-4-s1`      | Document a regression: Document a regression                      | Unity 6 LTS | Window ▸ Analysis ▸ Profile Analyzer                                                                                                       |

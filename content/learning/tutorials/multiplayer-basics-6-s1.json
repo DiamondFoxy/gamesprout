@@ -1,0 +1,357 @@
+{
+  "id": "multiplayer-basics-6-s1",
+  "kind": "tutorial",
+  "title": "Move smoothly over the network: Smooth out movement",
+  "parent": "multiplayer-basics-6",
+  "order": 1,
+  "what": {
+    "goal": "Send a player’s position a few times a second and make it look smooth in the other window.",
+    "why": "Sending a position for every frame wastes data, and sending it less often makes players jump. So games send a few positions and fill in the way between them. This is called interpolation.",
+    "result": "A player that glides in the other window instead of jumping.",
+    "image": "/learning/photo/godot/network-play.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Connect two players"]
+  },
+  "where": {
+    "visual": {
+      "available": false,
+      "name": "network play",
+      "breadcrumb": [["Create", "Your project", "Play"]],
+      "panel": "Create toolbar",
+      "image": "/learning/where/visual-create-toolbar.svg",
+      "notes": "Our editor has no network play. Closest alternative: move a platform in five separate jumps, then slowly in one go. Compare how the two look.",
+      "verified": true
+    },
+    "unity": {
+      "available": true,
+      "name": "Network Transform",
+      "breadcrumb": [
+        ["Inspector", "Add Component", "Netcode", "Network Transform"]
+      ],
+      "panel": "Inspector and Code editor",
+      "image": "/learning/photo/unity/netcode-transform.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/components/helper/networktransform.html",
+      "highlight": [
+        {
+          "label": "Network Transform",
+          "box": [76.67, 27.87, 23.18, 71.35]
+        }
+      ]
+    },
+    "unreal": {
+      "available": true,
+      "name": "Replicate Movement",
+      "breadcrumb": [["Details panel", "Replication", "Replicate Movement"]],
+      "panel": "Class Defaults and Editor Preferences",
+      "image": "/learning/photo/unreal/editor-preferences.jpg",
+      "notes": "",
+      "verified": false,
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Editor Preferences",
+          "box": [17.38, 17.24, 64.77, 61.06]
+        }
+      ]
+    },
+    "godot": {
+      "available": true,
+      "name": "MultiplayerSynchronizer",
+      "breadcrumb": [["Scene dock", "+", "MultiplayerSynchronizer"]],
+      "panel": "Script editor and Replication panel",
+      "image": "/learning/photo/godot/net-sync.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/4.3/classes/class_multiplayersynchronizer.html",
+      "highlight": [
+        {
+          "label": "Replication Interval",
+          "box": [78.33, 31.84, 20.83, 3.95]
+        }
+      ]
+    }
+  },
+  "how": {
+    "visual": {
+      "steps": [
+        {
+          "action": "Open your project.",
+          "where": "Create ▸ Platformer",
+          "image": ""
+        },
+        {
+          "action": "Apply the alternative described above.",
+          "where": "Inspector",
+          "image": ""
+        },
+        {
+          "action": "Press Play and observe.",
+          "where": "Create toolbar ▸ Play",
+          "image": ""
+        }
+      ],
+      "check": "You can describe how the idea would apply to your project.",
+      "mistakes": [
+        {
+          "problem": "Skipping the idea.",
+          "fix": "Try it in Unity, Unreal or Godot using their tabs."
+        }
+      ]
+    },
+    "unity": {
+      "steps": [
+        {
+          "action": "Open the Player prefab and add a Network Transform.",
+          "where": "Inspector ▸ Add Component ▸ Netcode ▸ Network Transform",
+          "image": "/learning/photo/unity/netcode-transform.jpg",
+          "highlight": [
+            {
+              "label": "Network Transform",
+              "box": [76.67, 27.87, 23.18, 71.35]
+            }
+          ]
+        },
+        {
+          "action": "Set Authority Mode to Owner, so each player moves their own capsule. Check that Interpolate is on.",
+          "where": "Inspector ▸ Network Transform ▸ Authority Mode",
+          "image": "/learning/photo/unity/netcode-transform.jpg",
+          "highlight": [
+            {
+              "label": "Authority Mode",
+              "box": [76.67, 42.36, 23.18, 2.68]
+            }
+          ]
+        },
+        {
+          "action": "Create a script named PlayerMove and add it to the prefab.",
+          "where": "Code editor",
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using Unity.Netcode;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class PlayerMove : NetworkBehaviour\n{\n    [SerializeField] float speed = 5;\n\n    public override void OnNetworkSpawn()\n    {\n        if (IsOwner) transform.position = new Vector3(OwnerClientId * 2, 1, 0);\n    }\n\n    void Update()\n    {\n        if (!IsOwner) return;\n        var keys = Keyboard.current;\n        var way = Vector3.zero;\n        if (keys.aKey.isPressed) way.x -= 1;\n        if (keys.dKey.isPressed) way.x += 1;\n        if (keys.sKey.isPressed) way.z -= 1;\n        if (keys.wKey.isPressed) way.z += 1;\n        transform.position += way * speed * Time.deltaTime;\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
+        },
+        {
+          "action": "Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other.",
+          "where": "File ▸ Build And Run",
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
+        },
+        {
+          "action": "Move with W, A, S and D in one window and watch the other. Then turn off Interpolate and compare.",
+          "where": "Inspector ▸ Network Transform ▸ Interpolate",
+          "image": "/learning/photo/unity/netcode-transform.jpg",
+          "highlight": [
+            {
+              "label": "Interpolate",
+              "box": [76.67, 70.57, 23.18, 2.45]
+            }
+          ]
+        }
+      ],
+      "check": "The capsule glides in the other window. Without Interpolate it moves in small jumps.",
+      "mistakes": [
+        {
+          "problem": "The player who joined cannot move.",
+          "fix": "Set Authority Mode to Owner. With Server, only the host may move objects."
+        },
+        {
+          "problem": "One key moves both players.",
+          "fix": "Keep the line “if (!IsOwner) return;”."
+        }
+      ]
+    },
+    "unreal": {
+      "steps": [
+        {
+          "action": "Use a Character. Its Character Movement component already sends and smooths movement.",
+          "where": "Content Browser ▸ BP_ThirdPersonCharacter",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
+        },
+        {
+          "action": "Check that Replicates and Replicate Movement are on.",
+          "where": "Class Defaults ▸ Details panel ▸ Replication",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
+        },
+        {
+          "action": "Turn on Network Emulation with the Average profile.",
+          "where": "Edit ▸ Editor Preferences ▸ Level Editor ▸ Play ▸ Multiplayer Options",
+          "image": "/learning/photo/unreal/editor-preferences.jpg",
+          "highlight": [
+            {
+              "label": "Editor Preferences",
+              "box": [17.38, 17.24, 64.77, 61.06]
+            }
+          ]
+        },
+        {
+          "action": "Play with 2 players and walk in one window. Then try the Bad profile and compare.",
+          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play As Listen Server",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
+        }
+      ],
+      "check": "The other character walks smoothly with the Average profile.",
+      "mistakes": [
+        {
+          "problem": "Your character snaps back.",
+          "fix": "Move it with Add Movement Input. The server corrects a position that you set yourself on the client."
+        }
+      ]
+    },
+    "godot": {
+      "steps": [
+        {
+          "action": "Replace the script of player.tscn with this one.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/net-player-script.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Sprite2D\n\n@export var speed := 300.0\n@export var sent_position := Vector2.ZERO\n\nfunc _enter_tree():\n\tset_multiplayer_authority(name.to_int())\n\nfunc _ready():\n\tposition = Vector2(200 + 180 * get_index(), 300)\n\tsent_position = position\n\nfunc _process(delta):\n\tif is_multiplayer_authority():\n\t\tposition += Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\") * speed * delta\n\t\tsent_position = position\n\telse:\n\t\tposition = position.lerp(sent_position, 1 - exp(-15 * delta))"
+          },
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [38.89, 17.24, 38.61, 69.47]
+            }
+          ]
+        },
+        {
+          "action": "Add a MultiplayerSynchronizer to Player. Set Replication Interval to 0.1, so it sends ten times a second.",
+          "where": "Inspector ▸ MultiplayerSynchronizer ▸ Replication Interval",
+          "image": "/learning/photo/godot/net-sync.jpg",
+          "highlight": [
+            {
+              "label": "Replication Interval",
+              "box": [78.33, 31.84, 20.83, 3.95]
+            }
+          ]
+        },
+        {
+          "action": "Add the property sent_position. Leave Spawn on and Replicate on Always.",
+          "where": "Bottom panel ▸ Replication ▸ Add property to sync…",
+          "image": "/learning/photo/godot/net-sync.jpg",
+          "highlight": [
+            {
+              "label": "Replication panel",
+              "box": [22.64, 63.03, 55, 15.66]
+            }
+          ]
+        },
+        {
+          "action": "Run two instances. Move with the arrow keys in one window and watch the other.",
+          "where": "Debug ▸ Customize Run Instances… ▸ Enable Multiple Instances",
+          "image": "/learning/photo/godot/network-play.jpg",
+          "caption": [
+            "The right player moved in its own window. The left window shows it too."
+          ]
+        },
+        {
+          "action": "Change the last line to “position = sent_position” and compare. Then change it back.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/net-player-script.jpg",
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [38.89, 17.24, 38.61, 69.47]
+            }
+          ]
+        }
+      ],
+      "check": "The player glides in the other window. With the changed line it jumps ten times a second.",
+      "mistakes": [
+        {
+          "problem": "One key moves both players.",
+          "fix": "The player’s name must be the number of its owner. network.gd sets it before add_child."
+        },
+        {
+          "problem": "The other player never moves.",
+          "fix": "Add sent_position, not position, in the Replication panel."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A game sends positions ten times a second. What fills the frames in between?",
+      "options": [
+        "Interpolation: moving smoothly towards the newest position",
+        "A faster internet connection",
+        "A second server"
+      ],
+      "correct": 0,
+      "explanation": "The game draws about 60 frames a second but gets ten positions. Interpolation draws the way between them.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unreal, where do you find Replicate Movement?",
+      "options": [
+        "Event Graph ▸ Right-click ▸ Branch",
+        "Details panel ▸ Replication ▸ Replicate Movement",
+        "My Blueprint ▸ Functions ▸ +"
+      ],
+      "correct": 1,
+      "explanation": "Unreal: Details panel ▸ Replication ▸ Replicate Movement. It is in the Class Defaults and Editor Preferences.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Open the Player prefab and add a Network Transform.",
+        "Set Authority Mode to Owner, so each player moves their own capsule. Check that Interpolate is on.",
+        "Create a script named PlayerMove and add it to the prefab.",
+        "Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Open the Player prefab and add a Network Transform. 2. Set Authority Mode to Owner, so each player moves their own capsule. Check that Interpolate is on. 3. Create a script named PlayerMove and add it to the prefab. 4. Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

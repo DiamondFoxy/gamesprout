@@ -1,0 +1,379 @@
+{
+  "id": "multiplayer-basics-8-s1",
+  "kind": "tutorial",
+  "title": "Handle a lost connection: Survive a lost connection",
+  "parent": "multiplayer-basics-8",
+  "order": 1,
+  "what": {
+    "goal": "Show a message and go back to the menu when a player leaves, the host closes the game, or nobody answers.",
+    "why": "Connections break all the time. Without a message, the game just freezes and the player does not know why.",
+    "result": "A clear message, a clean menu, and the choice to host or join again.",
+    "image": "/learning/photo/godot/lost-play.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Make a lobby"]
+  },
+  "where": {
+    "visual": {
+      "available": false,
+      "name": "network play",
+      "breadcrumb": [["Create", "Your project", "Play"]],
+      "panel": "Create toolbar",
+      "image": "/learning/where/visual-create-toolbar.svg",
+      "notes": "Our editor has no network play. Closest alternative: write three short messages for: you left, the host left, and no host was found.",
+      "verified": true
+    },
+    "unity": {
+      "available": true,
+      "name": "OnClientStopped",
+      "breadcrumb": [["Code editor", "NetworkManager.OnClientStopped"]],
+      "panel": "Code editor and Inspector",
+      "image": "/learning/photo/unity/netcode-manager.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/components/core/networkmanager.html",
+      "highlight": [
+        {
+          "label": "Lost Connection",
+          "box": [76.67, 87.07, 23.18, 2.45]
+        }
+      ]
+    },
+    "unreal": {
+      "available": true,
+      "name": "Event NetworkError",
+      "breadcrumb": [
+        ["Game Instance", "Event Graph", "Right-click", "Event NetworkError"]
+      ],
+      "panel": "Game Instance Blueprint",
+      "image": "/learning/photo/unreal/level-crate.jpg",
+      "notes": "",
+      "verified": false,
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/UGameInstance?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Level viewport",
+          "box": [0, 8.91, 79.77, 56.47]
+        },
+        {
+          "label": "Outliner",
+          "box": [79.88, 8.76, 20.12, 25.14]
+        }
+      ]
+    },
+    "godot": {
+      "available": true,
+      "name": "server_disconnected",
+      "breadcrumb": [["Script editor"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/net-connection-script.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/4.3/classes/class_multiplayerapi.html",
+      "highlight": [
+        {
+          "label": "Script editor",
+          "box": [38.89, 17.24, 38.61, 69.47]
+        }
+      ]
+    }
+  },
+  "how": {
+    "visual": {
+      "steps": [
+        {
+          "action": "Open your project.",
+          "where": "Create ▸ Platformer",
+          "image": ""
+        },
+        {
+          "action": "Apply the alternative described above.",
+          "where": "Inspector",
+          "image": ""
+        },
+        {
+          "action": "Press Play and observe.",
+          "where": "Create toolbar ▸ Play",
+          "image": ""
+        }
+      ],
+      "check": "You can describe how the idea would apply to your project.",
+      "mistakes": [
+        {
+          "problem": "Skipping the idea.",
+          "fix": "Try it in Unity, Unreal or Godot using their tabs."
+        }
+      ]
+    },
+    "unity": {
+      "steps": [
+        {
+          "action": "Create a script named LostConnection and add it to the NetworkManager object, below Network Manager.",
+          "where": "Code editor",
+          "image": "/learning/photo/unity/netcode-manager.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using Unity.Netcode;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\nusing UnityEngine.SceneManagement;\n\npublic class LostConnection : MonoBehaviour\n{\n    NetworkManager network;\n    string message = \"\";\n\n    void Start()\n    {\n        network = GetComponent<NetworkManager>();\n        // The first scene has a second copy when we come back to it.\n        if (NetworkManager.Singleton != network) Destroy(gameObject);\n        else network.OnClientStopped += Stopped;\n    }\n\n    void Update()\n    {\n        if (network.IsListening && Keyboard.current.lKey.wasPressedThisFrame)\n            network.Shutdown();\n    }\n\n    void Stopped(bool wasHost)\n    {\n        message = wasHost ? \"You closed the game\" : \"The connection ended\";\n        SceneManager.LoadScene(0);\n    }\n\n    void OnGUI()\n    {\n        var text = network.IsListening ? \"L = leave\" : message;\n        GUI.Label(new Rect(10, 70, 300, 30), text);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Lost Connection",
+              "box": [76.67, 87.07, 23.18, 2.45]
+            }
+          ]
+        },
+        {
+          "action": "Set Max Connect Attempts to 5. A game without a host then gives up after about 5 seconds instead of a minute.",
+          "where": "Inspector ▸ Unity Transport ▸ Max Connect Attempts",
+          "image": "/learning/photo/unity/netcode-transport.jpg",
+          "highlight": [
+            {
+              "label": "Max Connect Attempts",
+              "box": [76.67, 31.1, 23.18, 2.45]
+            }
+          ]
+        },
+        {
+          "action": "Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other.",
+          "where": "File ▸ Build And Run",
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
+        },
+        {
+          "action": "Press L in the host window. Then host and join again.",
+          "where": "Game view",
+          "image": "/learning/photo/unity/lost-play.jpg",
+          "caption": ["Both games are back in the first scene."]
+        },
+        {
+          "action": "Close both games. Start one and press J, with no host running.",
+          "where": "Game view",
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            },
+            {
+              "label": "Game view",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            },
+            {
+              "label": "Console",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            }
+          ]
+        }
+      ],
+      "check": "Each time you are back in the first scene with a message, and H and J work again.",
+      "mistakes": [
+        {
+          "problem": "After coming back, players do not appear.",
+          "fix": "There are two Network Managers. Keep the lines in Awake that remove the second one."
+        },
+        {
+          "problem": "When the host crashes, the other player waits.",
+          "fix": "That is normal. The game cannot know at once, so it waits for Disconnect Timeout: 30 seconds unless you change it."
+        }
+      ]
+    },
+    "unreal": {
+      "steps": [
+        {
+          "action": "Make a Game Instance Blueprint with a Text named Message, and choose it in the project settings.",
+          "where": "Edit ▸ Project Settings ▸ Maps & Modes ▸ Game Instance Class",
+          "image": "/learning/photo/unreal/project-settings.jpg",
+          "highlight": [
+            {
+              "label": "Project Settings",
+              "box": [17.38, 17.24, 64.77, 61.06]
+            }
+          ]
+        },
+        {
+          "action": "Store a message when the network fails, then open the menu.",
+          "where": "Event Graph",
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "code": {
+            "lang": "blueprint",
+            "text": "Event NetworkError\n  → Set Message (“The connection ended”)\n  → Open Level (by Name) (Menu)"
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
+        },
+        {
+          "action": "In the Menu level, show the message.",
+          "where": "Level Blueprint",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "code": {
+            "lang": "blueprint",
+            "text": "Event BeginPlay → Get Game Instance → Cast to BP_GameInstance\n  → Print String (Message)"
+          },
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
+        },
+        {
+          "action": "In the Game Mode, print a line in Event OnLogout, so the host sees who left.",
+          "where": "Event Graph ▸ Right-click ▸ Event OnLogout",
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
+        },
+        {
+          "action": "Play with 2 players and close the host window.",
+          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play Standalone",
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
+        }
+      ],
+      "check": "The other window goes back to the menu and shows the message.",
+      "mistakes": [
+        {
+          "problem": "The message is empty.",
+          "fix": "Keep it in the Game Instance. Everything in a level is gone when a new level opens."
+        }
+      ]
+    },
+    "godot": {
+      "steps": [
+        {
+          "action": "Open the main.tscn from “Connect two players”, with network.gd. Add a Button named Leave and a Node named Connection to Main.",
+          "where": "Scene dock ▸ +",
+          "image": "/learning/photo/godot/net-connection.jpg",
+          "highlight": [
+            {
+              "label": "Leave and Connection",
+              "box": [0.56, 42.63, 21.11, 7.37]
+            }
+          ]
+        },
+        {
+          "action": "Attach this script to Connection.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/net-connection-script.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Node\n\nfunc _ready():\n\t$\"../Leave\".pressed.connect(func(): stop(\"You left the game\"))\n\tmultiplayer.connection_failed.connect(stop.bind(\"No host found\"))\n\tmultiplayer.server_disconnected.connect(stop.bind(\"The host left the game\"))\n\nfunc stop(message: String):\n\tmultiplayer.multiplayer_peer.close()\n\tmultiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()\n\tfor player in $\"../Players\".get_children(): player.queue_free()\n\t$\"../Status\".text = message\n\t$\"../Menu\".show()"
+          },
+          "highlight": [
+            {
+              "label": "Script editor",
+              "box": [38.89, 17.24, 38.61, 69.47]
+            }
+          ]
+        },
+        {
+          "action": "Run two instances, host and join. Press Leave in the host window.",
+          "where": "Debug ▸ Customize Run Instances… ▸ Enable Multiple Instances",
+          "image": "/learning/photo/godot/lost-play.jpg",
+          "caption": [
+            "The host pressed Leave. Both windows are back at the menu."
+          ]
+        },
+        {
+          "action": "Host and join again. Now press Leave in the other window.",
+          "where": "Game window",
+          "image": ""
+        },
+        {
+          "action": "Close both. Run one instance and press Join, with no host.",
+          "where": "Run bar ▸ Run Project (F5)",
+          "image": ""
+        }
+      ],
+      "check": "Each time you see a message and the menu, and you can host or join again.",
+      "mistakes": [
+        {
+          "problem": "“No host found” takes half a minute.",
+          "fix": "That is how long Godot keeps trying. Start your own Timer and call stop() if you want to give up sooner."
+        },
+        {
+          "problem": "When the host crashes, the other player waits a few seconds.",
+          "fix": "That is normal. A crashed game cannot say goodbye, so the other side has to notice the silence."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the game notice a crashed host later than a host who presses Leave?",
+      "options": [
+        "A crashed game cannot send a goodbye, so the others wait for an answer",
+        "Crashed games use a slower port",
+        "The game first saves the match"
+      ],
+      "correct": 0,
+      "explanation": "Leaving sends a message at once. After a crash there is only silence, and the game waits a while before it gives up.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find OnClientStopped?",
+      "options": [
+        "Project ▸ Select image",
+        "Code editor ▸ NetworkManager.OnClientStopped",
+        "Hierarchy ▸ Main Camera"
+      ],
+      "correct": 1,
+      "explanation": "Unity: Code editor ▸ NetworkManager.OnClientStopped. It is in the Code editor and Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open the main.tscn from “Connect two players”, with network.gd. Add a Button named Leave and a Node named Connection to Main.",
+        "Attach this script to Connection.",
+        "Run two instances, host and join. Press Leave in the host window.",
+        "Host and join again. Now press Leave in the other window."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open the main.tscn from “Connect two players”, with network.gd. Add a Button named Leave and a Node named Connection to Main. 2. Attach this script to Connection. 3. Run two instances, host and join. Press Leave in the host window. 4. Host and join again. Now press Leave in the other window.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

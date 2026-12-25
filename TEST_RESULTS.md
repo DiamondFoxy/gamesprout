@@ -8,7 +8,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Unit tests (Vitest)                   | 416 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 409 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
+| Browser tests, desktop and phone size | 423 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Multiplayer lessons** (checkpoint 024)
+
+- Unity 6.3 with Netcode for GameObjects 2.7.0, as built Windows games, and Godot 4.8. Two copies each, and three plus a late one for the Godot lobby. In both engines: host and join, movement, a lobby where a player changes their mind, leaving as host and as guest, hosting and joining again, a crashed host, and joining without a host.
+- Movement in the other window over one second: with smoothing 84 small steps in Godot and 117 in Unity, without it 9 and 31 jumps.
+- These runs found two mistakes in the first Unity script for a lost connection. Hosting a second time did not work, and the first fix removed the network manager at the start.
+- Browser: every new lesson opens in every engine with all its pictures, on both sizes. This found the page that was too wide on a phone. One lesson was finished and kept its result. A free account cannot open them. English and Arabic searches find them.
+- Not tested: the Unreal steps, two computers, and the internet.
 
 **Game AI lessons** (checkpoint 023)
 

@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 024 (25 December 2026)
+
+**Longer multiplayer course**
+
+- "Multiplayer Basics" has eight lessons instead of four. New: Connect two players, Move smoothly over the network, Make a lobby, and Handle a lost connection.
+- Each lesson covers Unity, Unreal and Godot, with What, Where, How and Questions. Our own editor has no network play, so its tab suggests a small exercise instead.
+- Every Unity and Godot script was run with two or more copies of a test game on one computer.
+- 8 new Unity pictures and 11 Godot pictures from GameSprout's own test projects. The play pictures show two copies of the game next to each other.
+- Arabic words find the new lessons, and the assistant knows them.
+- Long code names in menu paths and quiz answers now wrap, so they no longer make a phone page too wide.
+- The quiz questions of all older lessons stayed the same.
+
 ## Checkpoint 023 (25 December 2026)
 
 **Longer game AI course**

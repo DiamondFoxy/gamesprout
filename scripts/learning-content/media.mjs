@@ -4,6 +4,7 @@
 // build.mjs merges this map into the generated items by id.
 import { wherePicture } from "../art/make-where.mjs";
 import mediaAi from "./media-ai.mjs";
+import mediaNet from "./media-net.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
@@ -64,6 +65,7 @@ const unrealPlay = photo(
 
 export const media = {
   ...mediaAi,
+  ...mediaNet,
   "unity-2d-starter-path-1-s1": {
     what: unity("u5-play"),
     where: { unity: unity("u3b-collider-added") },

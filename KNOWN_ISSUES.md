@@ -8,6 +8,14 @@
 - Arabic answers were tried with five questions per model on 25 December 2026. Advanced (4B) answered all five sensibly, with small slips in its code. Standard (2B) invented a wrong fix in one answer and mixed parts that do not work together in another. In the Windows app it answered "What is the collider in my game?" with a long, partly wrong list instead of a simple explanation. Compare Arabic answers with the lesson that the app names. The other models were not tried in Arabic.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
+**Multiplayer lessons**
+
+- The Unreal steps follow Epic's documentation. Unreal is not installed here, so nobody has built them. They are marked "Check in your version".
+- The scripts ran in Unity 6.3 with Netcode for GameObjects 2.7.0, and in Godot 4.8. Older or newer versions were not tried.
+- All tests used copies of the game on one computer. Nobody has tried two computers or the internet, and the lessons do not explain how to open a router or use a relay service.
+- After the host crashes, the other player waited 7 seconds in Godot and 30 seconds in Unity. Joining without a host gave up after 32 seconds in Godot. The lessons say so.
+- The scripts ran in scenes made by a program. Nobody has followed the steps by hand yet.
+
 **Game AI lessons**
 
 - The Unreal steps follow Epic's documentation. Unreal is not installed here, so nobody has built them. The patrol lesson is marked "Check in your version".

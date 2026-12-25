@@ -1,25 +1,10 @@
 // Pictures for the second half of Enemy AI & Behavior Trees. Unity 6.3 and
 // Godot 4.8, taken in GameSprout's own test scenes. Boxes are in pixels of
 // each picture and are stored as percentages.
-const sizes = { unity: [2045, 897], godot: [1440, 760] };
-const shot =
-  (engine) =>
-  (name, ...boxes) => ({
-    image: `/learning/photo/${engine}/${name}.jpg`,
-    highlight: boxes.map(([label, box]) => ({
-      label,
-      box: box.map(
-        (value, side) =>
-          Math.round((value / sizes[engine][side % 2]) * 10000) / 100,
-      ),
-    })),
-  });
-const u = shot("unity");
-const g = shot("godot");
-const result = (name, caption) => ({
-  image: `/learning/photo/godot/${name}.jpg`,
-  caption: [caption],
-});
+import { result, shots } from "./shots.mjs";
+
+const u = shots("unity", [2045, 897]);
+const g = shots("godot", [1440, 760]);
 
 const bake = u(
   "navmesh-surface",
@@ -59,7 +44,11 @@ export default {
           g("timer", ["Four markers", [15, 182, 182, 135]]),
           code("patrol-script"),
           g("patrol", ["Points", [1245, 131, 182, 18]]),
-          result("patrol-play", "The enemy walks to the first yellow point."),
+          result(
+            "godot",
+            "patrol-play",
+            "The enemy walks to the first yellow point.",
+          ),
         ],
       },
     },
@@ -84,7 +73,11 @@ export default {
           bakeGodot,
           g("bake", ["Goal and Enemy", [15, 255, 182, 118]]),
           code("goal-script"),
-          result("path-play", "The enemy goes around the end of the wall."),
+          result(
+            "godot",
+            "path-play",
+            "The enemy goes around the end of the wall.",
+          ),
           bakeGodot,
         ],
       },
@@ -109,6 +102,7 @@ export default {
           code("chase-script"),
           g("chase", ["Points and Player", [1245, 131, 182, 40]]),
           result(
+            "godot",
             "chase-play",
             "The enemy sees the player and leaves its route.",
           ),
@@ -141,6 +135,7 @@ export default {
           g("squad", ["Squad and its enemies", [15, 237, 182, 154]]),
           code("squad-script"),
           result(
+            "godot",
             "squad-play",
             "Each enemy has its own place around the target.",
           ),
