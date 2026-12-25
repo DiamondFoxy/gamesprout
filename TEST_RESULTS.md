@@ -22,6 +22,11 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
 
+**Design system** (checkpoint 029)
+
+- 65 pieces of the two example screens were compared with their size in the app. 63 match within 1.5 pixels. The two others are Arabic texts, where Figma and the browser use different fonts.
+- The Figma script ran several times without leaving double styles, variables or pages.
+
 **Short videos** (checkpoint 028)
 
 - On all four screens and both sizes: nothing is loaded before the video is opened, it can be opened with the keyboard, it does not start by itself, it plays, and both subtitle languages load. The text is there without playing.

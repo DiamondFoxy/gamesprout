@@ -2,21 +2,19 @@
 
 ## Exact next task
 
-Make the Figma design system (REMAINING_TASKS.md, item 7). The design file has screens, but no shared components.
+Make the admin page for the AI (REMAINING_TASKS.md, item 11). Admins can edit content, plans and users, but not the assistant.
 
-1. Ask the owner to be signed in to Figma. Never handle the password.
-2. Read the real values from the app first: the colours in `src/styles.css`, the text sizes, the spacing and the corner sizes.
-3. In the GameSprout design file, add a page "Design system" with colour styles for dark and light, text styles, and spacing.
-4. Add components for buttons, chips, cards, inputs, the lesson step and the short video, each with its states.
-5. Show one screen in English and in Arabic that uses only these components.
-6. Compare the result with the real app, and write the differences down. Change nothing else in the owner's Figma account and publish nothing.
+1. Read how the other admin sections are made in `src/features/admin/screen.tsx`, and how the model list works in `src/features/ai/model-panel.tsx`.
+2. Add an admin section "AI Assistant": turn the assistant on or off, and choose which of the four models learners may download. The settings use the same draft and publish steps as the other sections.
+3. The assistant follows the published settings, also without an internet connection (the last known settings).
+4. Show usage as numbers only: questions asked, answers from lessons, refused questions and errors, per day. Never store the text of a question. Say this on the page and in the privacy text.
+5. Only admins can change the settings. Check it in the database rules too, not only on the screen.
+6. Arabic for all new text. Browser tests for a guest, a learner and an admin, on desktop and phone size.
 
-It is done when the page exists, every component has its states, and the values match the app.
-
-If Figma is not available, do the admin AI page instead (REMAINING_TASKS.md, item 11).
+It is done when an admin can turn a model off and a learner no longer sees it, and when a test shows that no question text is saved.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 029.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 030.

@@ -5,6 +5,7 @@ import hooks from "eslint-plugin-react-hooks";
 export default [
   {
     ignores: [
+      "design/design-system/figma-plugin",
       "dist/**",
       ".toolchain/**",
       "src-tauri/**",

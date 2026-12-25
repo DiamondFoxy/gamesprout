@@ -8,6 +8,11 @@
 - Arabic answers were tried with five questions per model on 25 December 2026. Advanced (4B) answered all five sensibly, with small slips in its code. Standard (2B) invented a wrong fix in one answer and mixed parts that do not work together in another. In the Windows app it answered "What is the collider in my game?" with a long, partly wrong list instead of a simple explanation. Compare Arabic answers with the lesson that the app names. The other models were not tried in Arabic.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
+**Design system**
+
+- The Figma components show the Dark theme only. The free Figma plan allows one theme for variables. The other themes are there as colour styles.
+- The page does not follow the app by itself. Measure and make it again after a design change.
+
 **Short videos**
 
 - The app in the videos is in English, also for Arabic pages. The subtitles and the text are translated.

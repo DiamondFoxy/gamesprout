@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 029 (25 December 2026)
+
+**Design system in Figma**
+
+- The Figma file has a second page, "Design system", with real styles, variables and 10 components with their states. Page 1 was not changed.
+- All values were measured in the running app, in all four themes.
+- The AI Assistant page is shown in English and Arabic, made from the components.
+- The page is made by a small local plugin, which was removed from Figma afterwards. See [design/design-system/README.md](design/design-system/README.md).
+
 ## Checkpoint 028 (25 December 2026)
 
 **Short videos**
