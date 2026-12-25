@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add Arabic for the admin Dashboard, Users and the edit bar.
+- Fix "View as" covering the search button in the top bar for admins. It is hidden in windows narrower than about 1,020 pixels.
+- Highlight the chosen admin section, and fix the spacing of the activity chart and the user list.
 - Arabic game words find lessons and terms in Tutorials, the glossary and the top bar search.
 - The AI Assistant understands common Arabic game words, so Arabic questions find lessons.
 - Fix English lesson text in the assistant running right to left on Arabic pages.

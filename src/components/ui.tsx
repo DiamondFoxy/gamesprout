@@ -138,3 +138,29 @@ export function Status({
 export function Progress({ value, label }: { value: number; label: string }) {
   return <progress value={Math.min(100, value)} max={100} aria-label={label} />;
 }
+
+/** Text without a translation keeps the English reading direction. */
+export function PageLanguage({
+  translated,
+  children,
+}: {
+  translated: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <>
+      {!translated && (
+        <p className="small muted">
+          {tr("This page is in English. Only the main screens are translated.")}
+        </p>
+      )}
+      <div
+        className="page-language"
+        lang={translated ? undefined : "en"}
+        dir={translated ? undefined : "ltr"}
+      >
+        {children}
+      </div>
+    </>
+  );
+}

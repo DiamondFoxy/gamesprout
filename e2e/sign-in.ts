@@ -47,6 +47,8 @@ export async function signInAs(page: Page, role: Role) {
             localStorage.setItem("test-profile", JSON.stringify(saved));
             return null;
           }
+          if (command === "local_content" && args.action === "editor")
+            return { content: {}, draft: false, revision: 1, history: [] };
           if (command !== "local_account") return null;
           const action = String(args.action);
           if (role === "guest") {
@@ -61,6 +63,35 @@ export async function signInAs(page: Page, role: Role) {
           if (action === "bootstrap") return { user, needsAdmin: false };
           if (action === "session") return user;
           if (action === "accounts") return [user];
+          if (role === "admin") {
+            const people = [
+              { ...user, progress: 3, last_login: 1766600000, locked: false },
+              {
+                ...user,
+                id: "second",
+                name: "Sample Learner",
+                email: "learner@example.com",
+                role: "free",
+                progress: 12,
+                last_login: 0,
+                locked: true,
+              },
+            ];
+            if (action === "adminUsers") return people;
+            if (action === "adminRole")
+              throw "Another admin must change your role.";
+            if (action === "adminReset")
+              return { temporary: "TEMP-1234", recoveryCode: "TEST-CODE-1234" };
+            if (action === "adminStats")
+              return {
+                users: 2,
+                pro: 1,
+                today: 4,
+                gems: 1250,
+                days: { "2026-12-24": 3, "2026-12-25": 4 },
+                lessons: { "unity-2d-starter-path-1": 5 },
+              };
+          }
           if (action === "linkedAccounts") return { providers: [] };
           return null;
         },

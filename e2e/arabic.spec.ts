@@ -32,6 +32,14 @@ async function open(page: Page, route: string, studio = false) {
           version: 0,
         }),
       );
+    // A signed-in account keeps its settings in its own profile.
+    if (!localStorage.getItem("test-profile"))
+      localStorage.setItem(
+        "test-profile",
+        JSON.stringify({
+          "app-preferences": localStorage.getItem("app-preferences"),
+        }),
+      );
   }, studio);
   await page.goto("/#" + route);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
@@ -699,3 +707,95 @@ test("English searches do not load the Arabic word list", async ({ page }) => {
   );
   expect(lists).toHaveLength(1);
 });
+
+test("Arabic admin Dashboard and Users are translated and work", async ({
+  page,
+}, info) => {
+  await signInAs(page, "admin");
+  await open(page, "/admin");
+  await expect(page.locator("main h1")).toHaveText("لوحة الإدارة");
+  await expect(page.getByText("الدروس المكتملة اليوم")).toBeVisible();
+  await expect(page.locator(".admin-chart-line").first()).toContainText(
+    "ديسمبر",
+  );
+  await translated(page, info.outputPath("admin-dashboard.png"));
+
+  await page.getByRole("button", { name: "المستخدمون", exact: true }).click();
+  const rows = page.locator(".admin-table tbody tr");
+  await expect(rows).toHaveCount(2);
+  await translated(page, info.outputPath("admin-users.png"));
+  await page.getByLabel("البحث في المستخدمين").fill("learner@");
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText("مقفل");
+  await expect(rows).toContainText("لم يحدث بعد");
+
+  // The question before a reset, its result and an error are in Arabic too.
+  let asked = "";
+  page.on("dialog", (dialog) => {
+    asked = dialog.message();
+    void dialog.accept();
+  });
+  await rows.getByRole("button", { name: "إعادة تعيين كلمة المرور" }).click();
+  await expect(page.getByText("TEMP-1234")).toBeVisible();
+  expect(asked).toMatch(/كلمة مرور مؤقتة.*Sample Learner/);
+  await translated(page, info.outputPath("admin-reset.png"));
+  await rows.getByRole("combobox").selectOption("pro");
+  await expect(page.getByText("يجب أن يغيّر دورك مسؤول آخر.")).toBeVisible();
+
+  await page.getByRole("button", { name: "إضافة مستخدم" }).click();
+  await expect(page.getByLabel("كلمة المرور")).toBeVisible();
+  await translated(page, info.outputPath("admin-add-user.png"));
+  await page.getByLabel("البحث في المستخدمين").fill("zzzz");
+  await expect(page.getByText("لا يوجد مستخدمون مطابقون.")).toBeVisible();
+});
+test("admin sections without Arabic say so and stay left to right", async ({
+  page,
+}) => {
+  await signInAs(page, "admin");
+  await open(page, "/admin?section=Content");
+  await expect(page.locator("main h1")).toHaveText("لوحة الإدارة");
+  await expect(page.getByText("هذه الصفحة بالإنجليزية")).toBeVisible();
+  await expect(page.locator(".admin-content .page-language")).toHaveAttribute(
+    "dir",
+    "ltr",
+  );
+});
+
+for (const lang of ["ar", "en"])
+  test(
+    "the admin top bar has no overlapping parts in " + lang,
+    async ({ page }, info) => {
+      test.skip(
+        info.project.name === "phone",
+        "The top bar is for wide screens",
+      );
+      await signInAs(page, "admin");
+      await open(page, "/admin");
+      if (lang === "en") {
+        await page.goto("/#/settings?tab=General");
+        await page.locator('select:has(option[value="ar"])').selectOption("en");
+        await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+      }
+      for (const width of [1920, 1440, 1400, 1280, 1240, 1100, 1024, 900]) {
+        await page.setViewportSize({ width, height: 800 });
+        const bad = await page.evaluate(() => {
+          const parts = [".brand", ".view-as", ".titlebar > .bar:last-child"]
+            .map((name) => document.querySelector(name)!)
+            .filter((part) => part.checkVisibility())
+            .map((part) => part.getBoundingClientRect())
+            .sort((a, b) => a.left - b.left);
+          const over = parts.some(
+            (part, i) => i && part.left < parts[i - 1].right,
+          );
+          const out = parts[0].left < 0 || parts.at(-1)!.right > innerWidth + 1;
+          return over || out
+            ? parts.map((part) => [
+                Math.round(part.left),
+                Math.round(part.right),
+              ])
+            : [];
+        });
+        expect(bad, "at " + width).toEqual([]);
+      }
+    },
+  );

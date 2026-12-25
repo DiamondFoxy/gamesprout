@@ -8,9 +8,8 @@
   justify-content: space-between;
 }
 .titlebar .view-as {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  flex-shrink: 0;
+  margin-inline: auto;
   padding: 3px 7px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -25,6 +24,29 @@
 .titlebar .view-as button:not([aria-pressed="true"]) {
   background: transparent;
   border-color: transparent;
+}
+/* Admins have more in this bar, so less important parts make room. */
+@media (max-width: 1420px) {
+  .titlebar:has(.view-as)
+    :is(.view-as .muted, .global-search-trigger :is(span, kbd)) {
+    display: none;
+  }
+}
+@media (max-width: 1240px) {
+  .titlebar:has(.view-as) .brand label {
+    display: none;
+  }
+  .titlebar:has(.view-as) .account-menu summary span {
+    max-width: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1020px) {
+  .titlebar .view-as {
+    display: none;
+  }
 }
 .account-menu,
 .account-menu summary {
@@ -225,6 +247,10 @@
 .admin-tabs button {
   justify-content: flex-start;
 }
+.admin-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
 .admin-content {
   min-width: 0;
 }
@@ -237,6 +263,9 @@
   display: block;
   margin-top: 8px;
   font-size: 1.75rem;
+}
+.admin-content .split .card {
+  align-content: start;
 }
 .admin-chart-line {
   display: grid;
@@ -261,6 +290,10 @@
   padding: 10px;
   border-bottom: 1px solid var(--border);
   text-align: start;
+}
+.admin-table .actions {
+  min-width: 230px;
+  margin-top: 0;
 }
 .admin-table td .local-avatar {
   width: 26px;

@@ -7,6 +7,7 @@ import {
 } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ImagePlus, Pencil } from "lucide-react";
+import { locale, msg, tr } from "../../i18n";
 import { Button, Card, Status } from "../../components/ui";
 import {
   contentAction,
@@ -67,7 +68,7 @@ export function InlineText({
         (editing !== undefined ? (
           <span className="bar inline-input">
             <input
-              aria-label={"Draft " + target.field}
+              aria-label={tr("Draft {name}", { name: target.field })}
               value={editing}
               onClick={(event) => event.preventDefault()}
               onChange={(event) => setEditing(event.target.value)}
@@ -83,7 +84,7 @@ export function InlineText({
                     !Number.isFinite(next) ||
                     Number(next) < 0)
                 ) {
-                  editor.report("Enter a valid amount.");
+                  editor.report(msg("Enter a valid amount."));
                   return;
                 }
                 void editor.save(target, next).then(
@@ -92,7 +93,7 @@ export function InlineText({
                 );
               }}
             >
-              Save draft
+              {tr("Save draft")}
             </Button>
             <Button
               type="button"
@@ -101,14 +102,14 @@ export function InlineText({
                 setEditing(undefined);
               }}
             >
-              Cancel
+              {tr("Cancel")}
             </Button>
           </span>
         ) : (
           <Button
             type="button"
             variant="quiet"
-            aria-label={"Edit " + target.field}
+            aria-label={tr("Edit {name}", { name: target.field })}
             onClick={(event) => {
               event.preventDefault();
               setEditing(
@@ -132,9 +133,9 @@ export function InlinePhoto({
   const editor = useInlineEditor();
   return editor && !editor.preview ? (
     <label className="button quiet">
-      <ImagePlus size={14} aria-hidden /> Replace photo
+      <ImagePlus size={14} aria-hidden /> {tr("Replace photo")}
       <input
-        aria-label={"Replace " + target.field + " photo"}
+        aria-label={tr("Replace {name} photo", { name: target.field })}
         type="file"
         accept="image/png,image/jpeg,image/webp"
         hidden
@@ -201,7 +202,7 @@ export function InlineEditor({
       draft: true,
       content: next,
     }));
-    setMessage("Draft saved.");
+    setMessage(msg("Draft saved."));
   }
   async function save(target: Target, value: unknown) {
     const latest = cache.getQueryData<DraftVersion>(key)?.content ?? content;
@@ -239,7 +240,8 @@ export function InlineEditor({
               save,
               replace,
               report: setMessage,
-              publish: () => run("publish", "Changes saved on this device."),
+              publish: () =>
+                run("publish", msg("Changes saved on this device.")),
               togglePreview: () => setPreview(!preview),
               dirty: Boolean(query.data?.draft),
             }
@@ -247,40 +249,47 @@ export function InlineEditor({
       }
     >
       {owner && (showToolbar || (preview && !active)) && (
-        <section className="editor-toolbar" aria-label="Edit mode">
+        <section className="editor-toolbar" aria-label={tr("Edit mode")}>
           <Card className="stack">
             <div className="bar">
-              <strong>{preview ? "Private draft preview" : "Edit mode"}</strong>
+              <strong>
+                {preview ? tr("Private draft preview") : tr("Edit mode")}
+              </strong>
               <Button
                 aria-pressed={preview}
                 disabled={!query.data?.draft}
                 onClick={() => setPreview(!preview)}
               >
-                Preview
+                {tr("Preview")}
               </Button>
               <Button
                 variant="primary"
                 disabled={busy || !query.data?.draft}
-                onClick={() => void run("publish", "Published on this device.")}
+                onClick={() =>
+                  void run("publish", msg("Published on this device."))
+                }
               >
-                Publish
+                {tr("Publish")}
               </Button>
               <Button
                 disabled={busy || !query.data?.draft}
-                onClick={() => void run("discard", "Draft changes undone.")}
+                onClick={() =>
+                  void run("discard", msg("Draft changes undone."))
+                }
               >
-                Undo draft
+                {tr("Undo draft")}
               </Button>
               <label>
-                History{" "}
+                {tr("History")}{" "}
                 <select
                   value={restore}
                   onChange={(event) => setRestore(event.target.value)}
                 >
-                  <option value="">Select a version</option>
+                  <option value="">{tr("Select a version")}</option>
                   {query.data?.history.map((row) => (
                     <option key={row.id} value={row.id}>
-                      #{row.id} · {new Date(row.at * 1000).toLocaleString()}
+                      #{row.id} ·{" "}
+                      {new Date(row.at * 1000).toLocaleString(locale())}
                     </option>
                   ))}
                 </select>
@@ -290,13 +299,17 @@ export function InlineEditor({
                 onClick={() => {
                   if (
                     window.confirm(
-                      "Restore this earlier version on this device?",
+                      tr("Restore this earlier version on this device?"),
                     )
                   )
-                    void run("restore", "Version restored.", Number(restore));
+                    void run(
+                      "restore",
+                      msg("Version restored."),
+                      Number(restore),
+                    );
                 }}
               >
-                Restore version
+                {tr("Restore version")}
               </Button>
             </div>
             {message && <Status>{message}</Status>}
@@ -306,7 +319,7 @@ export function InlineEditor({
       )}
       {owner && !showToolbar && message && (
         <div className="auth-notice" role="status">
-          {message}
+          {tr(message)}
         </div>
       )}
       {children}

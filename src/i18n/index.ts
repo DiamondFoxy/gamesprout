@@ -83,6 +83,8 @@ export const isTranslated = (path: string) =>
     "/pro",
     "/more",
     "/profile",
+    // Its sections that are still in English say so themselves.
+    "/admin",
   ].includes(path);
 
 /** Sets the page language, which also sets the reading direction. */

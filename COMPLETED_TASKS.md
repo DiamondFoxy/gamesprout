@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 018 (25 December 2026)
+
+**Admin pages in Arabic, first part**
+
+- The admin page frame, Dashboard, Users and the edit bar are in Arabic, with their questions, messages and dates.
+- Admin sections that are still in English say so and keep the English reading direction.
+- Layout fixes in both languages: "View as" no longer covers the search button in the top bar, the chosen admin section is highlighted, activity rows stay together, and user rows on phones are no longer very tall.
+
 ## Checkpoint 017 (25 December 2026)
 
 **Arabic words in the other searches**

@@ -2,7 +2,16 @@ import { useState, type FormEvent } from "react";
 import { planName } from "../pro/plans";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
-import { Button, Card, Heading, Slot, Status } from "../../components/ui";
+import { language, locale, msg, tr, useLanguage } from "../../i18n";
+import {
+  Button,
+  Card,
+  Heading,
+  PageLanguage,
+  Slot,
+  Status,
+  inEnglish,
+} from "../../components/ui";
 import {
   localAction,
   type AdminEnrollmentStatus,
@@ -24,18 +33,19 @@ import { resizePhoto, saveExport, useContent, type Pack } from "./local-data";
 import version from "../../../package.json";
 
 const tabs = [
-  "Dashboard",
-  "Users",
-  "Content",
-  "Glossary",
-  "Code Lab",
-  "Media Library",
-  "Rewards & Shop",
-  "Plans & Pricing",
-  "Appearance",
-  "Support",
-  "App Settings",
+  msg("Dashboard"),
+  msg("Users"),
+  msg("Content"),
+  msg("Glossary"),
+  msg("Code Lab"),
+  msg("Media Library"),
+  msg("Rewards & Shop"),
+  msg("Plans & Pricing"),
+  msg("Appearance"),
+  msg("Support"),
+  msg("App Settings"),
 ] as const;
+const roles = ["free", "plus", "pro", "admin"] as const;
 type Tab = (typeof tabs)[number];
 type RecordFields = Record<string, unknown>;
 type Collections = Record<string, RecordFields[]>;
@@ -95,6 +105,7 @@ export function LocalAdmin({
   configured: typeof localSettings.app.navigation;
 }) {
   const user = useSession((state) => state.user);
+  const english = useLanguage() === "en";
   const editor = useInlineEditor();
   const [params, setParams] = useSearchParams();
   const tab =
@@ -102,7 +113,10 @@ export function LocalAdmin({
   if (role !== "admin")
     return (
       <>
-        <Heading title="Admin" subtitle="Administrator access required." />
+        <Heading
+          title={tr("Admin")}
+          subtitle={tr("Administrator access required.")}
+        />
         <Link
           className="button"
           to={
@@ -111,45 +125,47 @@ export function LocalAdmin({
               : "/signin?tab=admin" + (user ? "&switch=1" : "")
           }
         >
-          Sign in as Admin
+          {tr("Sign in as Admin")}
         </Link>
       </>
     );
   return (
     <div className="admin-workspace">
       <Heading
-        title="Admin Panel"
-        subtitle="Manage learning content, accounts, and appearance on this device."
+        title={tr("Admin Panel")}
+        subtitle={tr(
+          "Manage learning content, accounts, and appearance on this device.",
+        )}
       >
         <div className="actions">
           <a className="button" href="#/admin/user-testing">
-            User Testing
+            {tr("User Testing")}
           </a>
           <Button
             aria-pressed={editor?.preview}
             disabled={!editor?.dirty}
             onClick={editor?.togglePreview}
           >
-            Preview
+            {tr("Preview")}
           </Button>
           <Button
             variant="primary"
             disabled={!editor?.dirty}
             onClick={() => void editor?.publish()}
           >
-            Save Changes
+            {tr("Save Changes")}
           </Button>
         </div>
       </Heading>
       <div className="admin-layout">
-        <nav className="admin-tabs" aria-label="Admin sections">
+        <nav className="admin-tabs" aria-label={tr("Admin sections")}>
           {tabs.map((name) => (
             <Button
               key={name}
               aria-pressed={tab === name}
               onClick={() => setParams({ section: name })}
             >
-              {name}
+              {tr(name)}
             </Button>
           ))}
         </nav>
@@ -158,10 +174,17 @@ export function LocalAdmin({
             <Dashboard />
           ) : tab === "Users" ? (
             <Users />
-          ) : tab === "Support" ? (
-            <SupportAdmin />
           ) : (
-            <WorkspaceTab key={tab} tab={tab} configured={configured} />
+            // These sections are still in English.
+            <PageLanguage translated={english}>
+              <div className="stack">
+                {tab === "Support" ? (
+                  <SupportAdmin />
+                ) : (
+                  <WorkspaceTab key={tab} tab={tab} configured={configured} />
+                )}
+              </div>
+            </PageLanguage>
           )}
         </div>
       </div>
@@ -778,7 +801,7 @@ function Users() {
       setSelected(undefined);
       await cache.invalidateQueries({ queryKey: ["admin-local-users"] });
       void cache.invalidateQueries({ queryKey: ["admin-stats"] });
-      authNotice("Account change saved.");
+      authNotice(msg("Account change saved."));
     } catch (error) {
       authNotice(error instanceof Error ? error.message : String(error));
     } finally {
@@ -788,29 +811,31 @@ function Users() {
   return (
     <Card className="stack">
       <div className="row">
-        <h2>Users</h2>
+        <h2>{tr("Users")}</h2>
         <Button variant="primary" onClick={() => setSelected(null)}>
-          Add user
+          {tr("Add user")}
         </Button>
       </div>
       <div className="actions">
         <input
           type="search"
-          aria-label="Search users"
-          placeholder="Name or email"
+          aria-label={tr("Search users")}
+          placeholder={tr("Name or email")}
+          dir={search ? "auto" : undefined}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
         <select
-          aria-label="Filter by role"
+          aria-label={tr("Filter by role")}
           value={role}
           onChange={(event) => setRole(event.target.value)}
         >
-          <option value="">All roles</option>
-          <option value="free">Free</option>
-          <option value="plus">Plus</option>
-          <option value="pro">Pro</option>
-          <option value="admin">Admin</option>
+          <option value="">{tr("All roles")}</option>
+          {roles.map((value) => (
+            <option key={value} value={value}>
+              {tr(planName(value))}
+            </option>
+          ))}
         </select>
       </div>
       {selected !== undefined && (
@@ -825,20 +850,22 @@ function Users() {
             });
           }}
         >
-          <h3>{selected ? "Edit user" : "Add user"}</h3>
+          <h3>{selected ? tr("Edit user") : tr("Add user")}</h3>
           <label className="field">
-            Name
+            {tr("Name")}
             <input
               name="name"
+              dir="auto"
               required
               maxLength={100}
               defaultValue={selected?.name}
             />
           </label>
           <label className="field">
-            Email or username
+            {tr("Email or username")}
             <input
               name="email"
+              dir="auto"
               required
               maxLength={254}
               defaultValue={selected?.email}
@@ -846,7 +873,7 @@ function Users() {
           </label>
           {!selected && (
             <label className="field">
-              Password
+              {tr("Password")}
               <input
                 name="password"
                 type="password"
@@ -859,21 +886,22 @@ function Users() {
           )}
           {!selected && (
             <label className="field">
-              Role
+              {tr("Role")}
               <select name="role">
-                <option value="free">Free</option>
-                <option value="plus">Plus</option>
-                <option value="pro">Pro</option>
-                <option value="admin">Admin</option>
+                {roles.map((value) => (
+                  <option key={value} value={value}>
+                    {tr(planName(value))}
+                  </option>
+                ))}
               </select>
             </label>
           )}
           <div className="actions">
             <Button disabled={busy} variant="primary">
-              Save user
+              {tr("Save user")}
             </Button>
             <Button type="button" onClick={() => setSelected(undefined)}>
-              Cancel
+              {tr("Cancel")}
             </Button>
           </div>
         </form>
@@ -882,11 +910,11 @@ function Users() {
         <Status>
           {credentials.temporary && (
             <>
-              Temporary password{" "}
+              {tr("Temporary password")}{" "}
               <code className="selectable">{credentials.temporary}</code> ·{" "}
             </>
           )}
-          Recovery code{" "}
+          {tr("Recovery code")}{" "}
           <code className="selectable">{credentials.recoveryCode}</code>
         </Status>
       )}
@@ -896,13 +924,13 @@ function Users() {
           <thead>
             <tr>
               {[
-                "User",
-                "Email",
-                "Role",
-                "Plan",
-                "Last sign-in",
-                "Lessons completed",
-                "Actions",
+                tr("User"),
+                tr("Email"),
+                tr("Role"),
+                tr("Plan"),
+                tr("Last sign-in"),
+                tr("Lessons completed"),
+                tr("Actions"),
               ].map((title) => (
                 <th scope="col" key={title}>
                   {title}
@@ -922,14 +950,16 @@ function Users() {
                       className="local-avatar"
                     />
                   )}
-                  {user.name}
-                  {user.locked && " (Locked)"}
+                  <bdi dir="auto">{user.name}</bdi>
+                  {user.locked && " (" + tr("Locked") + ")"}
                 </td>
-                <td>{user.email}</td>
+                <td>
+                  <bdi dir="auto">{user.email}</bdi>
+                </td>
                 <td>
                   <select
                     value={user.role}
-                    aria-label={"Role for " + user.email}
+                    aria-label={tr("Role for {name}", { name: user.email })}
                     disabled={busy || owner === user.id}
                     onChange={(event) =>
                       void run("adminRole", {
@@ -938,36 +968,39 @@ function Users() {
                       })
                     }
                   >
-                    <option value="free">Free</option>
-                    <option value="plus">Plus</option>
-                    <option value="pro">Pro</option>
-                    <option value="admin">Admin</option>
+                    {roles.map((value) => (
+                      <option key={value} value={value}>
+                        {tr(planName(value))}
+                      </option>
+                    ))}
                   </select>
                 </td>
-                <td>{planName(user.role)}</td>
+                <td>{tr(planName(user.role))}</td>
                 <td>
                   {user.last_login
-                    ? new Date(user.last_login * 1000).toLocaleString()
-                    : "Never"}
+                    ? new Date(user.last_login * 1000).toLocaleString(locale())
+                    : tr("Never")}
                 </td>
                 <td>{user.progress}</td>
                 <td>
                   <div className="actions">
                     <Button disabled={busy} onClick={() => setSelected(user)}>
-                      Edit
+                      {tr("Edit")}
                     </Button>
                     <Button
                       disabled={busy || user.id === owner}
                       onClick={() => {
                         if (
                           window.confirm(
-                            "Issue a temporary password for " + user.name + "?",
+                            tr("Issue a temporary password for {name}?", {
+                              name: user.name,
+                            }),
                           )
                         )
                           void run("adminReset", { id: user.id });
                       }}
                     >
-                      Reset password
+                      {tr("Reset password")}
                     </Button>
                     <Button
                       disabled={busy || user.id === owner}
@@ -978,22 +1011,22 @@ function Users() {
                         })
                       }
                     >
-                      {user.locked ? "Unlock" : "Lock"}
+                      {user.locked ? tr("Unlock user") : tr("Lock user")}
                     </Button>
                     <Button
                       disabled={busy || user.id === owner}
                       onClick={() => {
                         if (
                           window.confirm(
-                            "Delete " +
-                              user.name +
-                              " and their local progress?",
+                            tr("Delete {name} and their local progress?", {
+                              name: user.name,
+                            }),
                           )
                         )
                           void run("adminDelete", { id: user.id });
                       }}
                     >
-                      Delete
+                      {tr("Delete")}
                     </Button>
                   </div>
                 </td>
@@ -1002,7 +1035,9 @@ function Users() {
           </tbody>
         </table>
       </div>
-      {!query.isPending && !users.length && <Status>No users match.</Status>}
+      {!query.isPending && !users.length && (
+        <Status>{tr("No users match.")}</Status>
+      )}
     </Card>
   );
 }
@@ -1022,7 +1057,7 @@ function Dashboard() {
   });
   const catalog = useCatalog().data;
   if (query.error) return <Status error>{query.error.message}</Status>;
-  if (!query.data) return <Status>Loading dashboard…</Status>;
+  if (!query.data) return <Status>{tr("Loading dashboard…")}</Status>;
   const { users, pro, today, gems, days, lessons } = query.data;
   const totals = catalog.paths.map(
     (path) =>
@@ -1038,39 +1073,58 @@ function Dashboard() {
     <>
       <div className="admin-stats">
         {[
-          ["Users", users],
-          ["Pro users", pro],
-          ["Lessons completed today", today],
-          ["Gems earned", gems],
+          [tr("Users"), users] as const,
+          [tr("Pro users"), pro] as const,
+          [tr("Lessons completed today"), today] as const,
+          [tr("Gems earned"), gems] as const,
         ].map(([label, value]) => (
           <Card key={label}>
             <h3>{label}</h3>
-            <strong>{value}</strong>
+            <strong>{value.toLocaleString(locale())}</strong>
           </Card>
         ))}
       </div>
       <div className="split">
-        <Chart title="Daily activity" data={Object.entries(days).slice(-14)} />
-        <Chart title="Completions per path" data={totals} />
+        <Chart
+          title={tr("Daily activity")}
+          data={Object.entries(days)
+            .slice(-14)
+            .map(([day, count]) => [dayName(day), count] as const)}
+        />
+        <Chart title={tr("Completions per path")} data={totals} english />
       </div>
     </>
   );
 }
+/** English keeps the short form, such as 2026-12-25. */
+function dayName(day: string) {
+  if (day === "Unknown") return tr("Unknown");
+  if (language() === "en") return day;
+  return new Date(day + "T00:00:00Z").toLocaleDateString(locale(), {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+}
 function Chart({
   title,
   data,
+  english = false,
 }: {
   title: string;
+  english?: boolean;
   data: ReadonlyArray<readonly [string, number]>;
 }) {
   const max = Math.max(1, ...data.map(([, value]) => value));
   return (
     <Card className="stack">
       <h2>{title}</h2>
-      {!data.length && <p className="muted">No completions recorded yet.</p>}
+      {!data.length && (
+        <p className="muted">{tr("No completions recorded yet.")}</p>
+      )}
       {data.map(([label, value]) => (
         <div key={label} className="admin-chart-line">
-          <span>{label}</span>
+          <span {...(english ? inEnglish : {})}>{label}</span>
           <meter min={0} max={max} value={value} aria-label={label} />
           <strong>{value}</strong>
         </div>

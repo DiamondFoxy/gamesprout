@@ -81,7 +81,14 @@ import {
   UserRound,
 } from "lucide-react";
 import { MotionConfig } from "framer-motion";
-import { Button, Card, Heading, Slot, Status } from "./components/ui";
+import {
+  Button,
+  Card,
+  Heading,
+  PageLanguage,
+  Slot,
+  Status,
+} from "./components/ui";
 import { usePreferences } from "./lib/preferences";
 import { HomeScreen } from "./features/home";
 import {
@@ -1030,22 +1037,7 @@ function Untranslated({
 }) {
   const translated =
     useLanguage() === "en" || isTranslated(path.replace(/[?#].*/, ""));
-  return (
-    <>
-      {!translated && (
-        <p className="small muted">
-          {tr("This page is in English. Only the main screens are translated.")}
-        </p>
-      )}
-      <div
-        className="page-language"
-        lang={translated ? undefined : "en"}
-        dir={translated ? undefined : "ltr"}
-      >
-        {children}
-      </div>
-    </>
-  );
+  return <PageLanguage translated={translated}>{children}</PageLanguage>;
 }
 
 function accentText(hex: string) {

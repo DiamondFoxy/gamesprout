@@ -286,7 +286,8 @@ function SearchResults({ close }: { close: () => void }) {
             "App Settings",
           ].map((title): Entry => ({
             kind: "Admin",
-            title,
+            title: tr(title),
+            detail: title,
             to: "/admin?section=" + encodeURIComponent(title),
           }))
         : []),
