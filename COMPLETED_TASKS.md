@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 039 (25 December 2026)
+
+**Sprite sheets in the Animation Lab**
+
+- A second tab cuts a sheet into frames by columns and rows, and plays the frames between a first and a last one. A wrong grid cuts through the character.
+- The character is our own. The code in `src/features/animation/sprite-model.ts` draws its 18 frames: standing, walking and jumping.
+- Three goals, saved work, Arabic text, and the places of the settings in Unity, Unreal and Godot.
+
 ## Checkpoint 038 (25 December 2026)
 
 **Saved work in the labs**

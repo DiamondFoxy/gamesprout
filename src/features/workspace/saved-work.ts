@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { msg } from "../../i18n";
 import { deviceStorage, registerProfileStore } from "../../lib/device-storage";
 
-export const labs = ["physics", "animation", "cinematics"] as const;
+export const labs = ["physics", "animation", "sprites", "cinematics"] as const;
 export type Lab = (typeof labs)[number];
 /** `data` is checked by the lab when it is opened. */
 export type Work = { id: string; name: string; at: number; data: unknown };
@@ -11,7 +11,8 @@ type Works = Record<Lab, Work[]>;
 
 export const mostWork = 20;
 export const longestName = 60;
-const empty: Works = { physics: [], animation: [], cinematics: [] };
+const each = <T>(value: (lab: Lab) => T) =>
+  Object.fromEntries(labs.map((lab) => [lab, value(lab)])) as Record<Lab, T>;
 
 /** Stored for one account, or for the guest, and part of its backup. */
 export const useSavedWork = create<
@@ -19,7 +20,7 @@ export const useSavedWork = create<
 >()(
   persist(
     (set) => ({
-      ...empty,
+      ...each((): Work[] => []),
       ready: false,
       put: (lab, list) => set({ [lab]: list }),
     }),
@@ -27,11 +28,7 @@ export const useSavedWork = create<
       name: "lab-work",
       storage: createJSONStorage(() => deviceStorage),
       skipHydration: true,
-      partialize: ({ physics, animation, cinematics }) => ({
-        physics,
-        animation,
-        cinematics,
-      }),
+      partialize: (state) => each((lab) => state[lab]),
       merge: (saved, state) => ({ ...state, ...readWorks(saved) }),
     },
   ),
@@ -55,11 +52,7 @@ export function readWorks(saved: unknown): Works {
         Number.isFinite(work.at) &&
         "data" in work,
     );
-  return {
-    physics: read(lists.physics),
-    animation: read(lists.animation),
-    cinematics: read(lists.cinematics),
-  };
+  return each((lab) => read(lists[lab]));
 }
 
 /** The name to use, or the reason why it cannot be used. */

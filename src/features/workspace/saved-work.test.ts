@@ -54,7 +54,7 @@ it("leaves out broken entries of a restored backup", () => {
   const good = { id: "a", name: "Moon", at: 1, data: values };
   expect(
     readWorks({ physics: [good, null, { id: 3 }, 7], animation: "no" }),
-  ).toEqual({ physics: [good], animation: [], cinematics: [] });
+  ).toEqual({ physics: [good], animation: [], sprites: [], cinematics: [] });
   expect(readWorks(undefined).physics).toEqual([]);
 });
 

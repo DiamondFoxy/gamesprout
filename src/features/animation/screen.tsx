@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useReducedMotionConfig } from "framer-motion";
 import { Button, Card, Heading } from "../../components/ui";
-import { tr } from "../../i18n";
+import { msg, tr } from "../../i18n";
 import { EngineSettings, Goals, Words, number } from "../workspace/parts";
 import { usePlayback } from "../workspace/playback";
 import {
@@ -30,6 +31,7 @@ import {
   type Key,
   type Pose,
 } from "./model";
+import { SpriteSheet } from "./sprites";
 import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
 import "./animation.css";
@@ -49,7 +51,56 @@ function Box({ pose, className }: { pose: Pose; className: string }) {
 
 const original: Saved = { keys: start, loop: true, onion: true, rate: 24 };
 
+const tabs = [
+  ["keyframes", msg("Keyframes")],
+  ["sprites", msg("Sprite sheet")],
+] as const;
+
 export default function AnimationLab() {
+  const [params, setParams] = useSearchParams();
+  const tab = tabs.find(([id]) => id === params.get("tab"))?.[0] ?? tabs[0][0];
+  // A part that was opened stays, so changing the tab does not lose work.
+  const [visited, setVisited] = useState<readonly string[]>([tab]);
+  if (!visited.includes(tab)) setVisited([...visited, tab]);
+  return (
+    <>
+      <Heading
+        title={tr("Animation Lab")}
+        subtitle={
+          tab === "sprites"
+            ? tr("Cut one picture into frames and play them as an animation.")
+            : tr(
+                "Set a few poses on the timeline and watch the box move between them.",
+              )
+        }
+      />
+      <div className="filters" role="group" aria-label={tr("Animation tools")}>
+        {tabs.map(([id, name]) => (
+          <Button
+            className="chip"
+            key={id}
+            aria-pressed={tab === id}
+            onClick={() => setParams(id === "keyframes" ? {} : { tab: id })}
+          >
+            {tr(name)}
+          </Button>
+        ))}
+      </div>
+      {tabs.map(([id]) => {
+        const Part = id === "sprites" ? SpriteSheet : Keyframes;
+        return (
+          visited.includes(id) && (
+            <div key={id} hidden={tab !== id}>
+              <Part shown={tab === id} />
+            </div>
+          )
+        );
+      })}
+    </>
+  );
+}
+
+function Keyframes({ shown: visible }: { shown: boolean }) {
   const reduced = useReducedMotionConfig();
   const [keys, setKeys] = useState<readonly Key[]>(start);
   const [chosen, setChosen] = useState(start[1].id);
@@ -59,6 +110,9 @@ export default function AnimationLab() {
     loop,
     !reduced,
   );
+  useEffect(() => {
+    if (!visible) setPlaying(false);
+  }, [visible, setPlaying]);
   const [onion, setOnion] = useState(true);
   const [rate, setRate] = useState<number>(24);
   const [reached, setReached] = useState<number[]>([]);
@@ -130,12 +184,6 @@ export default function AnimationLab() {
 
   return (
     <>
-      <Heading
-        title={tr("Animation Lab")}
-        subtitle={tr(
-          "Set a few poses on the timeline and watch the box move between them.",
-        )}
-      />
       <Tour id="animation" />
       <div className="work-layout">
         <div className="stack work-view">

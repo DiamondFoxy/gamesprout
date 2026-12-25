@@ -197,6 +197,12 @@
 - If the computer loses power exactly while the files are being swapped, one can be new and another old. Undo puts all of them back.
 - A new script cannot be created here, and scenes, prefabs and settings cannot be changed.
 
+## Sprite sheets
+
+- The grid starts at the corner and has no space between the cells. Real sheets can have a border and gaps.
+- Unity's manual does not say how to make a clip from the cut pictures, so the page says that it was not found.
+- The setting names come from the manuals. They were not tried in the engines.
+
 ## Saved work in the labs
 
 - It stays on one device. To move it, use the encrypted backup.

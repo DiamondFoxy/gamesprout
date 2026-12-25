@@ -251,6 +251,12 @@ function SearchResults({ close }: { close: () => void }) {
       },
       {
         kind: "Resources",
+        title: tr("Sprite sheet"),
+        detail: tr("Cut a picture into frames in the Animation Lab"),
+        to: "/animation?tab=sprites",
+      },
+      {
+        kind: "Resources",
         title: tr("Cinematics Lab"),
         detail: tr("Plan camera shots for a cutscene"),
         to: "/cinematics",
