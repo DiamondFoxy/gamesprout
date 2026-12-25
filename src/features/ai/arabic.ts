@@ -58,7 +58,7 @@ for (const phrase of dictionary.elsewhere) add("elsewhere", "", phrase);
 for (const word of dictionary.stop) add("stop", "", word);
 
 /** Splits Arabic text into known words and phrases, and what is left. */
-function read(text: string) {
+export function read(text: string) {
   const words = split(text);
   const found: { kind?: Kind; english: string }[] = [];
   for (let at = 0; at < words.length;) {

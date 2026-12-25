@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Arabic game words find lessons and terms in Tutorials, the glossary and the top bar search.
 - The AI Assistant understands common Arabic game words, so Arabic questions find lessons.
 - Fix English lesson text in the assistant running right to left on Arabic pages.
 - Give "Turn off" and "Stop" different names in Arabic.

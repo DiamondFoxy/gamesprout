@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 017 (25 December 2026)
+
+**Arabic words in the other searches**
+
+- Arabic game words find English courses in Tutorials, terms in the glossary, and lessons, steps, chapters and exercises in the top bar search.
+- Every glossary term and course title has at least one Arabic word. The list has about 600 words and phrases.
+- The word list loads only when Arabic is typed. English searches work as before.
+
 ## Checkpoint 016 (25 December 2026)
 
 **Arabic questions for the AI Assistant**

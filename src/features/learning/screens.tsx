@@ -1,5 +1,6 @@
 import { rtl, tr } from "../../i18n";
 import { memo } from "react";
+import { useArabicSearch } from "../arabic-search";
 import { useCourseLock } from "../rewards/earned";
 import { CourseUnlock } from "../rewards/course-unlock";
 import { courseBadges } from "../rewards/collection";
@@ -165,15 +166,16 @@ export function Paths({ role }: { role: Role }) {
   const [category, setCategory] = useState(categories[0]);
   const [expanded, setExpanded] = useState(false);
   const catalog = useCatalog();
+  const arabic = useArabicSearch(search);
   const matches =
-    catalog.data?.paths.filter(
-      (p) =>
-        (category === categories[0] || p.category === category) &&
-        [p.title, p.description, p.category]
-          .join(" ")
-          .toLowerCase()
-          .includes(search.toLowerCase()),
-    ) ?? [];
+    catalog.data?.paths.filter((p) => {
+      if (category !== categories[0] && p.category !== category) return false;
+      const text = [p.title, p.description, p.category].join(" ");
+      return (
+        text.toLowerCase().includes(search.toLowerCase()) ||
+        Boolean(arabic.match?.(text + " " + tr(p.category)))
+      );
+    }) ?? [];
   const overview = category === categories[0] && !search;
   const shown = overview && !expanded ? matches.slice(0, 6) : matches;
   return (
@@ -205,7 +207,7 @@ export function Paths({ role }: { role: Role }) {
           </Button>
         ))}
       </div>
-      {catalog.isPending ? (
+      {catalog.isPending || arabic.loading ? (
         <div className="skeleton" aria-label={tr("Loading paths")} />
       ) : catalog.isError ? (
         <Status error>{tr("Could not load the learning paths.")}</Status>
@@ -554,14 +556,22 @@ function GlossaryList() {
   const claims = useRewardWallet().claims;
   const terms = data?.glossary ?? [];
   const groups = ["All", ...new Set(terms.map((t) => t.category))];
-  const filtered = terms.filter(
-    (t) =>
-      (category === "All" || t.category === category) &&
-      [t.term, t.definition, indexEntry(t.id)?.search ?? ""]
-        .join(" ")
-        .toLowerCase()
-        .includes(search.toLowerCase()),
-  );
+  const arabic = useArabicSearch(search);
+  const filtered = terms
+    .filter((t) => {
+      if (category !== "All" && t.category !== category) return false;
+      const text = [t.term, t.definition, indexEntry(t.id)?.search ?? ""].join(
+        " ",
+      );
+      return (
+        text.toLowerCase().includes(search.toLowerCase()) ||
+        Boolean(arabic.match?.(text + " " + tr(t.category)))
+      );
+    })
+    // The term itself comes before terms that only mention it.
+    .sort((a, b) =>
+      arabic.match ? arabic.match(b.term) - arabic.match(a.term) : 0,
+    );
   const learned = terms.filter((t) => claims.includes("glossary:" + t.id));
   return (
     <>
@@ -602,7 +612,7 @@ function GlossaryList() {
           </Button>
         ))}
       </div>
-      {isPending ? (
+      {isPending || arabic.loading ? (
         <div className="skeleton" aria-label={tr("Loading glossary")} />
       ) : isError ? (
         <Status error>{tr("Could not load glossary.")}</Status>

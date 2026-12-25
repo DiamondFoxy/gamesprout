@@ -639,3 +639,63 @@ test("the assistant finds lessons for an Arabic question", async ({
   await expect(log).toContainText("أنا متخصص");
   await page.screenshot({ path: info.outputPath("assistant-refused.png") });
 });
+
+test("Arabic words find English courses, terms and lessons", async ({
+  page,
+}, info) => {
+  await open(page, "/glossary");
+  await page
+    .getByRole("searchbox", { name: "البحث في المصطلحات" })
+    .fill("المصادم");
+  const terms = page.locator(".glossary-grid h3");
+  await expect(terms.first()).toHaveText("Collider");
+  await translated(page, info.outputPath("search-glossary.png"));
+
+  await page.goto("/#/paths");
+  await page
+    .getByRole("searchbox", { name: "البحث في الدروس" })
+    .fill("قتال الزعيم");
+  await expect(
+    page.getByRole("heading", { name: "Boss Battle Design" }),
+  ).toBeVisible();
+  await translated(page, info.outputPath("search-tutorials.png"));
+
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog", { name: "ابحث في التطبيق" });
+  await dialog.getByRole("combobox").fill("المصادم");
+  const results = dialog.getByRole("option");
+  await expect(
+    results.filter({ hasText: /^\s*Collider\s*$/ }).first(),
+  ).toBeVisible();
+  await page.screenshot({ path: info.outputPath("search-top.png") });
+  await dialog.getByRole("combobox").fill("وصفة كبسة");
+  await expect(results).toHaveCount(0);
+  await expect(dialog.getByRole("status")).toBeVisible();
+  // Pages that are already in Arabic are still found by their own words.
+  await dialog.getByRole("combobox").fill("مختبر الفيزياء");
+  await expect(results.first()).toContainText("مختبر الفيزياء");
+  await dialog.getByRole("combobox").fill("المصادم");
+  await results
+    .filter({ hasText: /^\s*Collider\s*$/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/glossary\/collider/);
+});
+test("English searches do not load the Arabic word list", async ({ page }) => {
+  const lists: string[] = [];
+  page.on("request", (request) => {
+    if (/arabic-match/.test(request.url())) lists.push(request.url());
+  });
+  await open(page, "/glossary");
+  const search = page.getByRole("searchbox", { name: "البحث في المصطلحات" });
+  await search.fill("collider");
+  await expect(page.locator(".glossary-grid h3").first()).toHaveText(
+    "Collider",
+  );
+  expect(lists).toEqual([]);
+  await search.fill("مصادم");
+  await expect(page.locator(".glossary-grid h3").first()).toHaveText(
+    "Collider",
+  );
+  expect(lists).toHaveLength(1);
+});

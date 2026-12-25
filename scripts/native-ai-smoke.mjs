@@ -353,6 +353,16 @@ try {
     await page.screenshot({ path: join(shots, "arabic-" + name + ".png") });
   }
   log("Arabic: right to left, no sideways scrolling");
+  // Arabic words find English glossary terms.
+  await go("#/glossary");
+  await page.locator(".glossary-search input").fill("المصادم");
+  const card = page.locator(".glossary-grid .card").first();
+  await expect(card.locator("h3")).toHaveText("Collider");
+  await expect
+    .poll(() => card.locator("img").evaluate((img) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  await page.screenshot({ path: join(shots, "arabic-search.png") });
+  log("Arabic search: glossary term found");
   // An Arabic question finds the lesson and gets an Arabic answer.
   await go("#/assistant");
   await page.getByLabel("لغة الإجابة").selectOption("Arabic");

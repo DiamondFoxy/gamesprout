@@ -12,6 +12,7 @@ import {
   Settings,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useArabicSearch } from "./arabic-search";
 import { useContent, mergeRows } from "./admin/local-data";
 import { useEntitlementRole } from "./pro/entitlement";
 import { articles } from "./help/articles";
@@ -322,23 +323,31 @@ function SearchResults({ close }: { close: () => void }) {
     return entries.map((entry) => ({
       entry,
       title: normalize(entry.title),
+      text: entry.title + " " + (entry.detail ?? ""),
       tokens: [...new Set(words(entry.title + " " + (entry.detail ?? "")))],
     }));
   }, [data, help, role, published?.exercises, published?.questions]);
   const trimmed = query.trim();
   const terms = words(trimmed);
+  const arabic = useArabicSearch(trimmed);
   const matches =
     trimmed && terms.length
       ? index
           .filter(
-            ({ entry, tokens }) =>
+            ({ entry, tokens, text }) =>
               (filter === "All" || entry.kind === filter) &&
-              terms.every((word) => tokens.some((token) => fuzzy(word, token))),
+              (terms.every((word) =>
+                tokens.some((token) => fuzzy(word, token)),
+              ) ||
+                Boolean(arabic.match?.(text))),
           )
           .sort(
             (a, b) =>
               Number(b.title.includes(normalize(trimmed))) -
-              Number(a.title.includes(normalize(trimmed))),
+                Number(a.title.includes(normalize(trimmed))) ||
+              (arabic.match
+                ? arabic.match(b.entry.title) - arabic.match(a.entry.title)
+                : 0),
           )
           .slice(0, 32)
           .map(({ entry }) => entry)
@@ -430,7 +439,9 @@ function SearchResults({ close }: { close: () => void }) {
           ))}
         </div>
       )}
-      {trimmed && !grouped.length && <p role="status">{tr("No matches.")}</p>}
+      {trimmed && !grouped.length && !arabic.loading && (
+        <p role="status">{tr("No matches.")}</p>
+      )}
       <div role="listbox" aria-label={tr("Search results")} id={id}>
         {grouped.map((entry, i) => {
           const Icon = icons[entry.kind];

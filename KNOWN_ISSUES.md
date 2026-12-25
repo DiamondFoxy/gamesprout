@@ -17,7 +17,7 @@
 - A project keeps the name and the texts it was made with when the language changes. In the "And / Or" node, OR must be typed in English.
 - In Code Lab, exercise names, instructions, hints, the comments in the starting code, the editor's right-click menu and JavaScript error messages are in English.
 - Arabic help articles use the English button names for the admin tools, because those pages are still in English.
-- The assistant's lessons are in English. It knows about 500 Arabic game words and phrases. A question with other words can still find nothing or need the "It's about my game" button. The search in Tutorials, the glossary and the top bar does not use these words yet.
+- The assistant's lessons are in English. It knows about 600 Arabic game words and phrases. A question with other words can still find nothing or need the "It's about my game" button. The searches in Tutorials, the glossary and the top bar use the same list. There, every word must fit, so a long question often finds less than a single word.
 - Messages from the AI engine and the error guide are in English. So are a few account messages with changing parts, and messages from Google and GitHub.
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
