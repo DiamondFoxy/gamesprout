@@ -17,6 +17,7 @@ import {
   type LocalUser,
 } from "../account/provider";
 import { authNotice, useSession } from "../account/session";
+import { AssistantAdmin } from "./assistant-admin";
 import { PlansEditor } from "./plans-editor";
 import { localSettings } from "../account/settings-data";
 import { SupportAdmin } from "../help/admin";
@@ -41,6 +42,7 @@ const tabs = [
   msg("Media Library"),
   msg("Rewards & Shop"),
   msg("Plans & Pricing"),
+  msg("AI Assistant"),
   msg("Appearance"),
   msg("Support"),
   msg("App Settings"),
@@ -177,6 +179,8 @@ export function LocalAdmin({
             <SupportAdmin />
           ) : tab === "Plans & Pricing" ? (
             <PlansEditor />
+          ) : tab === "AI Assistant" ? (
+            <AssistantAdmin />
           ) : (
             <WorkspaceTab key={tab} tab={tab} configured={configured} />
           )}

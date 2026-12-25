@@ -30,6 +30,10 @@ pub struct Model {
     size: u64,
     sha256: &'static str,
 }
+#[cfg(test)]
+impl Model {
+    pub fn id(&self) -> &'static str { self.id }
+}
 pub const MODELS: &[Model] = &[
     Model { id: "ultra-lite", name: "Qwen3.5 0.8B", profile: "Ultra Lite", ram: 4, context: 3072,
         file: "Qwen3.5-0.8B-Q4_K_M.gguf", size: 532_517_120,
@@ -372,6 +376,20 @@ fn unpack(archive: &Path, target: &Path) -> Result<(), String> {
     fs::rename(temporary.keep(), target).map_err(|_| "Could not install the AI engine.".to_owned())
 }
 
+/// An admin can turn the assistant off or block a model on this device.
+fn allowed(app: &tauri::AppHandle, id: &str) -> Result<(), String> {
+    let rules = crate::local_content::published_assistant_rules(app)?;
+    if !rules.enabled { return Err("An admin turned off the AI Assistant.".into()); }
+    if rules.blocked.iter().any(|blocked| blocked == id) { return Err("An admin turned off this model.".into()); }
+    Ok(())
+}
+/// Unloads a running model that the published rules no longer allow.
+pub fn follow_rules(app: &tauri::AppHandle) {
+    let ai = app.state::<Ai>();
+    let running = ai.server.lock().ok().and_then(|server| server.as_ref().map(|server| server.model));
+    if running.is_some_and(|id| allowed(app, id).is_err()) { ai.stop(); }
+}
+
 #[tauri::command]
 pub async fn ai_status(app: tauri::AppHandle, ai: State<'_, Ai>) -> Result<Status, String> {
     let dir = folder(&app)?;
@@ -399,6 +417,7 @@ pub async fn ai_status(app: tauri::AppHandle, ai: State<'_, Ai>) -> Result<Statu
 pub async fn ai_download(app: tauri::AppHandle, ai: State<'_, Ai>, id: String, on_progress: Channel<Progress>) -> Result<(), String> {
     let _busy = Busy::begin(&ai.downloading, "A download is already running.")?;
     ai.cancel_download.store(false, Ordering::SeqCst);
+    allowed(&app, &id)?;
     let dir = folder(&app)?;
     let model = model(&id)?;
     if server_program(&dir).is_none() {
@@ -426,6 +445,7 @@ pub fn ai_cancel_download(ai: State<'_, Ai>) { ai.cancel_download.store(true, Or
 #[tauri::command]
 pub async fn ai_start(app: tauri::AppHandle, ai: State<'_, Ai>, id: String, mode: Mode) -> Result<(), String> {
     let _busy = Busy::begin(&ai.starting, "The AI is already starting.")?;
+    allowed(&app, &id)?;
     // Unload first so two models never share the memory.
     ai.server.lock().map_err(|_| "The AI is unavailable.")?.take();
     let dir = folder(&app)?;
@@ -442,13 +462,14 @@ pub fn ai_stop(ai: State<'_, Ai>) { ai.turn.fetch_add(1, Ordering::SeqCst); if l
 pub fn ai_cancel(ai: State<'_, Ai>) { ai.turn.fetch_add(1, Ordering::SeqCst); }
 
 #[tauri::command]
-pub async fn ai_chat(ai: State<'_, Ai>, messages: Vec<Message>, max_tokens: u32, on_text: Channel<String>) -> Result<Answer, String> {
+pub async fn ai_chat(app: tauri::AppHandle, ai: State<'_, Ai>, messages: Vec<Message>, max_tokens: u32, on_text: Channel<String>) -> Result<Answer, String> {
     let turn = ai.turn.fetch_add(1, Ordering::SeqCst) + 1;
-    let (port, key) = {
+    let (port, key, id) = {
         let server = ai.server.lock().map_err(|_| "The AI is unavailable.")?;
         let server = server.as_ref().ok_or("Start the AI first.")?;
-        (server.port, server.key.clone())
+        (server.port, server.key.clone(), server.model)
     };
+    allowed(&app, id)?;
     stream_answer(port, &key, &messages, max_tokens.clamp(1, 2048), || ai.turn.load(Ordering::SeqCst) == turn, |text| {
         let _ = on_text.send(text.to_owned());
     }).await

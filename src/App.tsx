@@ -422,6 +422,7 @@ function AppShell({
     .filter(
       ([path]) =>
         (path !== "/admin" || role === "admin") &&
+        (path !== "/assistant" || settings.assistant.enabled) &&
         (!paid ||
           !menuNames(preferences.appearance?.hidden).includes(
             links.find((item) => item[0] === path)?.[1] ?? "",

@@ -27,10 +27,13 @@ const { lessons } = JSON.parse(
 ) as { lessons: { id: string; title: string }[] };
 
 /** Text of every result, and how far the search window is too wide. */
-async function results(page: Page, query: string) {
+async function results(page: Page, query: string, title = query) {
   const dialog = page.locator("dialog[open]");
   await dialog.getByRole("combobox").fill(query);
-  await expect(dialog.getByRole("option").first()).toBeVisible();
+  // The results of the last search stay until the new ones are ready.
+  await expect(
+    dialog.getByRole("option").filter({ hasText: title }).nth(5),
+  ).toBeAttached();
   return dialog.evaluate((node) => ({
     texts: [...node.querySelectorAll<HTMLElement>("[role=option]")].map(
       (option) => option.innerText.replace(/\s+/g, " ").trim(),
@@ -51,7 +54,7 @@ for (const language of ["en", "ar"])
         ["Review your result", "Review your result"],
         ["Which action belongs in this exercise", "Which action belongs"],
       ]) {
-        const { texts, tooWide, outside } = await results(page, query);
+        const { texts, tooWide, outside } = await results(page, query, title);
         expect(
           texts.filter((text) => text.includes(title)).length,
         ).toBeGreaterThan(5);

@@ -169,3 +169,10 @@
 **Content**
 
 - 110 engine menu locations in the older lessons are still marked "Check in your version".
+
+## Admin page for the AI
+
+- The settings and counts belong to one device. An admin cannot change or see other devices from here.
+- The web version has no device storage for accounts, so it has no such settings or counts.
+- Asking again, or choosing "Ask the AI too", counts as a new question. Game ideas and the first step of "Fix an error" are not counted.
+- Someone with full access to the computer's files could change the settings outside the app.

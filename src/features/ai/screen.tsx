@@ -32,6 +32,10 @@ import {
   needsSource,
   useAssistantSettings,
 } from "./service";
+import { isTauri } from "@tauri-apps/api/core";
+import { useAppSettings } from "../account/settings-data";
+import { useSession } from "../account/session";
+import { countUse } from "./settings";
 import { Tour } from "../workspace/tour";
 import "./assistant.css";
 
@@ -61,12 +65,43 @@ const tabs = [
 const maxFile = 200 * 1024;
 
 export default function Assistant() {
+  const { enabled } = useAppSettings().data.assistant;
+  const admin = useSession((state) => state.user?.role === "admin");
+  if (enabled) return <AssistantWorkspace />;
+  return (
+    <>
+      <Heading title={tr("AI Assistant")} />
+      <Card className="stack">
+        <h2>{tr("The AI Assistant is turned off")}</h2>
+        <p>
+          {tr(
+            "An admin turned it off on this device. Lessons, the glossary and search still work.",
+          )}
+        </p>
+        <div className="actions">
+          <Link className="button" to="/paths">
+            {tr("Open the lessons")}
+          </Link>
+          {admin && (
+            <Link className="button" to="/admin?section=AI%20Assistant">
+              {tr("Change the setting")}
+            </Link>
+          )}
+        </div>
+      </Card>
+    </>
+  );
+}
+
+function AssistantWorkspace() {
+  const { blockedModels } = useAppSettings().data.assistant;
   const [params, setParams] = useSearchParams();
   const tab = tabs.find(([id]) => id === params.get("tab"))?.[0] ?? "ask";
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState(false);
   const status = useQuery({
-    queryKey: ["ai-status"],
+    // The app unloads a model that an admin blocks, so ask again.
+    queryKey: ["ai-status", blockedModels.join()],
     queryFn: aiStatus,
     enabled: localAi,
     networkMode: "always",
@@ -136,16 +171,23 @@ export default function Assistant() {
       let scope = listed === "unclear" && hits.length ? "in" : listed;
       if (scope === "unclear" && canJudgeScope(running)) {
         if (await modelSaysGaming(question)) scope = "in";
-        if (stopped.current) return change({ state: "stopped" });
+        if (stopped.current) {
+          countUse("stopped");
+          return change({ state: "stopped" });
+        }
       }
-      if (scope !== "in")
-        return change({
-          text: tr(refusal),
-          state: scope === "out" ? "refused" : "unclear",
-        });
-      if (stopped.current) return change({ state: "stopped" });
+      if (scope !== "in") {
+        const state = scope === "out" ? "refused" : "unclear";
+        countUse(state);
+        return change({ text: tr(refusal), state });
+      }
+      if (stopped.current) {
+        countUse("stopped");
+        return change({ state: "stopped" });
+      }
       change({ hits });
-      if (!running)
+      if (!running) {
+        countUse(hits.length ? "lessons" : "missing");
         return change({
           state: "done",
           text: hits.length
@@ -160,13 +202,16 @@ export default function Assistant() {
                     "Try different words, or name the engine part you are using.",
                   )),
         });
-      if (!hits.length && !options.file && needsSource(running))
+      }
+      if (!hits.length && !options.file && needsSource(running)) {
+        countUse("missing");
         return change({
           state: "done",
           text: tr(
             "The built-in lessons and guides don't cover this, and the Ultra Lite model is too small to answer it safely alone. Try different words or a larger model.",
           ),
         });
+      }
       // Small models add menus and code that do not exist. When a checked guide
       // answers the question, show it as written and offer the model after it.
       const top = hits[0]?.chunk;
@@ -179,8 +224,10 @@ export default function Assistant() {
         !options.explain &&
         settings.language === "English" &&
         !entries.some((entry) => entry.guide === guide)
-      )
+      ) {
+        countUse("lessons");
         return change({ state: "done", guide });
+      }
       const context = status.data!.context ?? 2048;
       const history: Message[] = entries
         .filter((entry) => entry.ai && entry.state === "done")
@@ -210,11 +257,14 @@ export default function Assistant() {
         text += piece;
         change({ text });
       });
+      if (answer.stopped) countUse("stopped");
+      else countUse("model", running);
       change({
         text: answer.text || text,
         state: answer.stopped ? "stopped" : "done",
       });
     } catch (error) {
+      countUse("error");
       change({
         state: "error",
         text: error instanceof Error ? error.message : String(error),
@@ -305,7 +355,14 @@ export default function Assistant() {
           </div>
           <aside className="stack" aria-label={tr("Assistant settings")}>
             <Choices />
-            <ModelPanel status={status} />
+            <ModelPanel status={status} blocked={blockedModels} />
+            {isTauri() && (
+              <p className="small muted">
+                {tr(
+                  "This device keeps daily counts of questions for its admin. What you ask is never saved.",
+                )}
+              </p>
+            )}
           </aside>
         </div>
       )}

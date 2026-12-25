@@ -37,6 +37,7 @@ fn validate(value: &Value) -> Result<(), String> {
             "exercises",
             "rewards",
             "themes",
+            "assistant",
         ]
         .contains(&key.as_str())
             || !items.is_object()
@@ -44,7 +45,46 @@ fn validate(value: &Value) -> Result<(), String> {
             return Err("Unsupported content section.".into());
         }
     }
+    if let Some(saved) = map.get("assistant") {
+        assistant_rules(saved)?;
+    }
     Ok(())
+}
+
+/// What an admin allows the assistant to do on this device.
+#[derive(Debug, PartialEq)]
+pub struct AssistantRules {
+    pub enabled: bool,
+    pub blocked: Vec<String>,
+}
+fn assistant_rules(saved: &Value) -> Result<AssistantRules, String> {
+    let wrong = || "Check the AI Assistant settings.".to_owned();
+    let enabled = match saved.get("enabled") {
+        None => true,
+        Some(value) => value.as_bool().ok_or_else(wrong)?,
+    };
+    let blocked = match saved.get("blockedModels") {
+        None => Vec::new(),
+        Some(value) => value
+            .as_array()
+            .filter(|list| list.len() <= 20)
+            .and_then(|list| {
+                list.iter()
+                    .map(|id| id.as_str().filter(|id| !id.is_empty() && id.len() <= 40).map(str::to_owned))
+                    .collect::<Option<Vec<_>>>()
+            })
+            .ok_or_else(wrong)?,
+    };
+    Ok(AssistantRules { enabled, blocked })
+}
+/// The published rules. They are kept on this device, so they also work offline.
+#[cfg(desktop)]
+pub fn published_assistant_rules(app: &AppHandle) -> Result<AssistantRules, String> {
+    let live: String = database(app)?
+        .query_row("SELECT published FROM local_content WHERE id=1", [], |row| row.get(0))
+        .map_err(failure)?;
+    let live: Value = serde_json::from_str(&live).map_err(failure)?;
+    assistant_rules(&live["assistant"])
 }
 #[tauri::command]
 pub async fn local_content(
@@ -103,6 +143,26 @@ pub async fn local_content(
         };
         if action!="editor" { crate::local_accounts::audit(&tx,&actor,&action,"Content workspace")?; }
         tx.commit().map_err(failure)?;
+        #[cfg(desktop)]
+        if action=="publish" || action=="restore" { crate::ai::follow_rules(&app); }
         Ok(result)
     }).await.map_err(failure)?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn assistant_settings_are_checked_before_they_are_saved() {
+        assert_eq!(assistant_rules(&Value::Null).unwrap(), AssistantRules { enabled: true, blocked: vec![] });
+        let saved = json!({"assistant":{"enabled":false,"blockedModels":["advanced"]}});
+        validate(&saved).unwrap();
+        assert_eq!(
+            assistant_rules(&saved["assistant"]).unwrap(),
+            AssistantRules { enabled: false, blocked: vec!["advanced".into()] }
+        );
+        for wrong in [json!({"enabled":"no"}), json!({"blockedModels":"advanced"}), json!({"blockedModels":[4]}), json!({"blockedModels":[""]})] {
+            assert!(validate(&json!({"assistant":wrong})).is_err());
+        }
+    }
 }

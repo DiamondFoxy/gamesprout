@@ -23,6 +23,7 @@ import {
   undoChange,
   type ProjectFile,
 } from "./project";
+import { countUse } from "./settings";
 import { canFixCode, cancelAnswer, chat } from "./service";
 
 const local = {
@@ -277,11 +278,16 @@ function EditFile({
         Math.ceil(section.text.length / 2.5) + 200,
         () => undefined,
       );
-      if (answer.stopped || stopped.current) return setProblem(tr("Stopped."));
+      if (answer.stopped || stopped.current) {
+        countUse("stopped");
+        return setProblem(tr("Stopped."));
+      }
+      if (model.id) countUse("model", model.id);
       const fix = readFix(answer.text, section);
       if ("error" in fix) setProblem(fix.error);
       else setDraft({ section, text: fix.text });
     } catch (error) {
+      countUse("error");
       setProblem(reason(error));
     } finally {
       setWriting(false);

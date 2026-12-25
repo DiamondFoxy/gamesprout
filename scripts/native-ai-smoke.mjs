@@ -15,6 +15,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { chromium, expect } from "@playwright/test";
 
 const [exe, shots, extra] = process.argv.slice(2);
@@ -40,6 +41,33 @@ const servers = () =>
     { encoding: "utf8" },
   ).trim();
 const port = 19291;
+/** Opens this test build's own database, while the app is closed. */
+function inDatabase(work) {
+  const db = new DatabaseSync(
+    join(
+      process.env.APPDATA,
+      "com.gamedev.learning.ai-smoke",
+      "learning.sqlite3",
+    ),
+  );
+  try {
+    return work(db);
+  } finally {
+    db.close();
+  }
+}
+/** Publishes assistant settings as an admin would have done earlier. */
+function setRules(rules) {
+  inDatabase((db) => {
+    const { published } = db
+      .prepare("SELECT published FROM local_content WHERE id=1")
+      .get();
+    const content = { ...JSON.parse(published), assistant: rules };
+    db.prepare("UPDATE local_content SET published=? WHERE id=1").run(
+      JSON.stringify(content),
+    );
+  });
+}
 // A throwaway project with one mistake. Debug builds use it instead of asking.
 const project = mkdtempSync(join(tmpdir(), "ai-smoke-project-"));
 const script = join(project, "Assets", "Scripts", "PlayerMovement.cs");
@@ -59,6 +87,7 @@ const app = spawn(exe, [], {
   },
 });
 async function crashCheck() {
+  setRules({ enabled: true, blockedModels: ["lite", "standard"] });
   const second = spawn(exe, [], {
     stdio: "ignore",
     env: {
@@ -86,6 +115,28 @@ async function crashCheck() {
   await page.locator('select:has(option[value="ar"])').selectOption("en");
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   await new Promise((r) => setTimeout(r, 1000));
+  // The app itself refuses, not only the screen.
+  const refused = await page.evaluate(() => {
+    const { invoke } = window.__TAURI_INTERNALS__;
+    const said = (promise) => promise.then(() => "allowed", String);
+    return Promise.all([
+      said(invoke("ai_start", { id: "standard", mode: "cpu" })),
+      said(invoke("ai_usage", { action: "read" })),
+      said(invoke("ai_usage", { action: "record", kind: "How do I jump?" })),
+      said(invoke("local_content", { action: "draft", value: {} })),
+    ]);
+  });
+  expect(refused).toEqual([
+    "An admin turned off this model.",
+    "Administrator access required.",
+    "Unknown usage label.",
+    "Administrator access required.",
+  ]);
+  await page.evaluate(() => (location.hash = "#/assistant"));
+  const names = page.getByLabel("Model").locator("option");
+  await expect(names).toHaveCount(2);
+  log("admin rules: blocked models are hidden and refused");
+  await page.screenshot({ path: join(shots, "assistant-rules.png") });
   await page.evaluate(() =>
     window.__TAURI_INTERNALS__.invoke("ai_start", {
       id: "ultra-lite",
@@ -408,8 +459,24 @@ try {
     await new Promise((r) => setTimeout(r, 500));
   log("app closed:", app.exitCode, "models still running:", servers());
   expect(servers()).toBe("0");
+  const counts = inDatabase((db) =>
+    db.prepare("SELECT * FROM ai_usage ORDER BY day, kind").all(),
+  );
+  log("usage saved:", JSON.stringify(counts));
+  expect(counts.length).toBeGreaterThan(2);
+  for (const row of counts) {
+    expect(Object.keys(row)).toEqual(["day", "kind", "count"]);
+    expect(row.kind).toMatch(
+      /^(lessons|ultra-lite|lite|standard|advanced|missing|unclear|refused|stopped|error)$/,
+    );
+  }
   // Kill a second run while its model is loaded, as a crash would.
-  await crashCheck();
+  try {
+    await crashCheck();
+  } finally {
+    // The next run starts without rules.
+    setRules({});
+  }
   log("PASS");
 } finally {
   if (app.exitCode === null) app.kill();

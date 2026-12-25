@@ -12,6 +12,7 @@ mod software;
 mod local_accounts;
 mod local_sessions;
 mod local_support;
+mod ai_usage;
 mod local_content;
 mod local_export;
 mod update_download;
@@ -91,6 +92,7 @@ pub fn run() {
             ai::ai_cancel,
             ai::ai_chat,
             ai::ai_remove,
+            ai_usage::ai_usage,
             project_files::project_pick,
             project_files::project_current,
             project_files::project_forget,
@@ -134,6 +136,7 @@ pub fn run() {
             device_state::local_state_read,
             device_state::local_state_write,
             local_accounts::local_account,
+            ai_usage::ai_usage,
             local_support::local_support,
             local_content::local_content,
             device_state::local_backup,

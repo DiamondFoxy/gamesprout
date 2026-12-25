@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 030 (25 December 2026)
+
+**Admin page for the AI**
+
+- Admin has a new section, "AI Assistant". An admin can turn the assistant off, or turn off single AI models, on this device.
+- The settings use the same draft, Save Changes and history steps as the other sections. They are kept on the device, so they work offline.
+- The Windows app checks the rules itself: a model that is turned off cannot be downloaded, started or asked, and a running one is unloaded when the change is saved.
+- When the assistant is off, its menu item and its links in lessons and Create are hidden, and its page says why.
+- Usage is shown as numbers per day: questions, answers from lessons, answers by a model, not covered, refused, stopped or unclear, and errors. Counts are kept for 90 days, and an admin can clear them.
+- The app only accepts ten fixed labels for a count, so the text of a question cannot be saved. The assistant page tells learners about the counts.
+- Everything is in English and Arabic.
+
 ## Checkpoint 029 (25 December 2026)
 
 **Design system in Figma**

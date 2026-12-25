@@ -1,6 +1,7 @@
 import type { Feature } from "../admin/feature-settings";
 import { appConfig } from "../../app.config";
 import { useContent } from "../admin/local-data";
+import { assistantRules } from "../ai/settings";
 import { defaultPlans, planSettings } from "../pro/plans";
 import guideCopy from "../help/guide.strings.json";
 export function formatPrice(value: number, currency: string) {
@@ -36,6 +37,7 @@ export const localSettings = {
     defaultTheme: "midnight-purple",
   },
   pricing: defaultPlans,
+  assistant: assistantRules(),
 };
 export function useAppSettings() {
   const data = useContent();
@@ -74,6 +76,7 @@ export function useAppSettings() {
           : [],
       },
       pricing: planSettings(content?.pricing),
+      assistant: assistantRules(content?.assistant),
     },
   };
 }

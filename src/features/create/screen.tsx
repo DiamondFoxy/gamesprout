@@ -19,7 +19,7 @@ import type { Block, Game } from "./game";
 import { studioAssets, studioSounds, synthesize } from "./assets";
 import { diagnose, generateSprite, nodeHelp } from "./companion";
 import { recordStudyAction } from "./study-model";
-import { formatPrice } from "../account/settings-data";
+import { formatPrice, useAppSettings } from "../account/settings-data";
 import { useEarnedUnlocks } from "../rewards/unlocks";
 import { useOwnedRewards } from "../rewards/earned";
 import { rewardPackAssets } from "./assets";
@@ -187,6 +187,7 @@ function ProjectStudio({
   storageKey: string;
   paid: boolean;
 }) {
+  const assistantOn = useAppSettings().data.assistant.enabled;
   const [projects, setProjects] = useState<Game[]>(() => {
     try {
       return JSON.parse(localStorage.getItem(storageKey) ?? "[]");
@@ -776,10 +777,12 @@ function ProjectStudio({
             </label>
           )}
           <h2>{tr("Offline assistant")}</h2>
-          <p className="muted">
-            {tr("For more help, ask the")}{" "}
-            <Link to="/assistant">{tr("AI Assistant")}</Link>.
-          </p>
+          {assistantOn && (
+            <p className="muted">
+              {tr("For more help, ask the")}{" "}
+              <Link to="/assistant">{tr("AI Assistant")}</Link>.
+            </p>
+          )}
           {selected?.block === "Change Scene" && (
             <label>
               {tr("Destination scene")}

@@ -103,4 +103,5 @@ void [
   msg("photo"),
   msg("Admin registration"),
   msg("Content workspace"),
+  msg("Cleared AI usage counts"),
 ];

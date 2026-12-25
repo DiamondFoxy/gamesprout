@@ -31,7 +31,14 @@ type Editor = {
   dirty: boolean;
 };
 const Context = createContext<Editor | null>(null);
-const settings = new Set(["branding", "app", "pricing", "rewards", "themes"]);
+const settings = new Set([
+  "branding",
+  "app",
+  "pricing",
+  "rewards",
+  "themes",
+  "assistant",
+]);
 export const useInlineEditor = () => useContext(Context);
 function patch(content: Pack, target: Target): Record<string, unknown> {
   const part = content[target.scope] ?? {};

@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                        |
 | ------------------------------------- | --------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                          |
-| Unit tests (Vitest)                   | 421 passed                                                                                    |
-| Rust tests                            | 32 passed                                                                                     |
+| Unit tests (Vitest)                   | 424 passed                                                                                    |
+| Rust tests                            | 35 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 495 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
+| Browser tests, desktop and phone size | 507 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Admin page for the AI** (checkpoint 030)
+
+- An admin turns a model off and then the whole assistant. Nothing changes before Save Changes, and the change shows afterwards.
+- A guest and a free learner follow the settings and cannot open the admin page. With every model off, lesson search still works.
+- A browser test asks two questions and finds only fixed labels in the counts, and no question text in the browser's storage.
+- Windows app: a blocked model is hidden and refused. A guest cannot read the counts or change the settings. Sending a question as a label is refused. The saved table holds only a day, a label and a number.
+- Not tried by hand in the Windows app with a real admin sign-in.
+- In the full run, one older search test failed on the phone size. It could read the list before the new results arrived. The test now waits for them. That half of the tests then passed again, and the search tests passed 40 times.
 
 **Design system** (checkpoint 029)
 

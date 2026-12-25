@@ -24,6 +24,7 @@ import lua from "highlight.js/lib/languages/lua";
 import python from "highlight.js/lib/languages/python";
 import { Button, Progress, Slot, inEnglish } from "../../components/ui";
 import { EditorPhoto } from "../admin/editor-fields";
+import { useAppSettings } from "../account/settings-data";
 import { useInlineEditor } from "../admin/inline";
 import { fallbackToWeb, localPicture } from "../../lib/picture";
 import {
@@ -436,6 +437,7 @@ export function TaskPage({
   engineMenu?: boolean;
 }) {
   const glossary = item.kind === "glossary";
+  const assistantOn = useAppSettings().data.assistant.enabled;
   const engine = useItemEngine(item);
   const engines = enginesOf(item);
   useEffect(() => {
@@ -574,16 +576,18 @@ export function TaskPage({
             );
           })}
         </ol>
-        <Link
-          className="text-link task-ask"
-          to={
-            "/assistant?item=" +
-            encodeURIComponent(item.id) +
-            (engine === "visual" ? "" : "&engine=" + engine)
-          }
-        >
-          {tr("Ask the AI Assistant")}
-        </Link>
+        {assistantOn && (
+          <Link
+            className="text-link task-ask"
+            to={
+              "/assistant?item=" +
+              encodeURIComponent(item.id) +
+              (engine === "visual" ? "" : "&engine=" + engine)
+            }
+          >
+            {tr("Ask the AI Assistant")}
+          </Link>
+        )}
         {aside}
       </nav>
       <div className="task-body">

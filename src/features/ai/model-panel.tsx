@@ -21,7 +21,14 @@ const size = (bytes: number) =>
     ? (bytes / 1e9).toFixed(1) + " GB"
     : Math.round(bytes / 1e6) + " MB";
 
-export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
+export function ModelPanel({
+  status,
+  blocked,
+}: {
+  status: UseQueryResult<AiStatus>;
+  /** Models an admin turned off on this device. */
+  blocked: string[];
+}) {
   const client = useQueryClient();
   const { mode, set } = useAssistantSettings();
   const [chosen, setChosen] = useState("");
@@ -59,11 +66,15 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
         <p>{tr("The local AI does not support this type of computer yet.")}</p>
       </Card>
     );
-  const best = recommend(data.models, data.ramTotal);
-  const model: LocalModel =
-    data.models.find((m) => m.id === (chosen || data.running || best?.id)) ??
-    data.models[0];
-  const running = data.running === model.id;
+  const models = data.models.filter((m) => !blocked.includes(m.id));
+  const leftovers = data.models.filter(
+    (m) => m.installed && blocked.includes(m.id),
+  );
+  const best = recommend(models, data.ramTotal);
+  const model: LocalModel | undefined =
+    models.find((m) => m.id === (chosen || data.running || best?.id)) ??
+    models[0];
+  const running = data.running === model?.id;
   async function run(label: string, task: () => Promise<unknown>) {
     setBusy(label);
     setError("");
@@ -77,6 +88,44 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
       await client.invalidateQueries({ queryKey: ["ai-status"] });
     }
   }
+  const remove = (item: LocalModel) => {
+    if (
+      window.confirm(
+        tr(
+          "Remove {name} from this computer? You can download it again later.",
+          { name: item.name },
+        ),
+      )
+    )
+      void run("remove", () => removeModel(item.id));
+  };
+  const blockedFiles = leftovers.map((item) => (
+    <div key={item.id} className="stack">
+      <p className="small">
+        {tr("An admin turned off the {name} model. Its files are still here.", {
+          name: tr(item.profile),
+        })}
+      </p>
+      <div className="actions">
+        <Button disabled={Boolean(busy)} onClick={() => remove(item)}>
+          {tr("Remove {name}", { name: item.name })}
+        </Button>
+      </div>
+    </div>
+  ));
+  if (!model)
+    return (
+      <Card className="stack ai-model">
+        <h2>{tr("Answers from your lessons")}</h2>
+        <p>
+          {tr(
+            "An admin turned off the local AI models on this device. The assistant still searches the lessons and guides.",
+          )}
+        </p>
+        {blockedFiles}
+        {error && <Status error>{error}</Status>}
+      </Card>
+    );
   const total = model.size + (data.runtimeInstalled ? 0 : data.runtimeSize);
   return (
     <Card className="stack ai-model">
@@ -101,7 +150,7 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
           disabled={Boolean(busy)}
           onChange={(event) => setChosen(event.target.value)}
         >
-          {data.models.map((m) => (
+          {models.map((m) => (
             <option key={m.id} value={m.id}>
               {tr("{profile} ({ram} GB) {notes}", {
                 profile: tr(m.profile),
@@ -191,14 +240,7 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
           <Button
             variant="quiet"
             disabled={Boolean(busy)}
-            onClick={() => {
-              if (
-                window.confirm(
-                  `Remove ${model.name} from this computer? You can download it again later.`,
-                )
-              )
-                void run("remove", () => removeModel(model.id));
-            }}
+            onClick={() => remove(model)}
           >
             {tr("Remove model")}
           </Button>
@@ -212,6 +254,7 @@ export function ModelPanel({ status }: { status: UseQueryResult<AiStatus> }) {
           )}
         </p>
       )}
+      {blockedFiles}
       {error && <Status error>{error}</Status>}
     </Card>
   );

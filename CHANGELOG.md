@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add an admin section for the AI Assistant: turn it off, choose which AI models may be used, and see daily counts. Questions are never saved.
 - Add a short video to Physics Lab, Animation Lab, Cinematics Lab and the AI Assistant, with English and Arabic subtitles and the same words as text.
 - Add Build Your Own Engine: a free course of six lessons that writes a tiny 2D engine in C++ and a small coin game that runs on it. It is under Programming in Tutorials.
 - Add Blender for Games: a free course of seven lessons that takes one wooden crate from an empty Blender scene into Unity or Godot, with a painted picture and a lid that opens. Choose Blender in Tutorials, or search for it.
