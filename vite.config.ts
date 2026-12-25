@@ -4,6 +4,9 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+const { productName } = JSON.parse(readFileSync("package.json", "utf8")) as {
+  productName: string;
+};
 export default defineConfig(({ mode }) => ({
   base: mode === "standalone" ? "./" : process.env.MVP_BASE_PATH || "/",
   build:
@@ -25,6 +28,11 @@ export default defineConfig(({ mode }) => ({
     ),
   },
   plugins: [
+    {
+      name: "app-name",
+      transformIndexHtml: (html: string) =>
+        html.replaceAll("%APP_NAME%", productName),
+    },
     ...(mode === "standalone"
       ? [
           {
@@ -113,8 +121,8 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       injectRegister: null,
       manifest: {
-        name: "GameSprout",
-        short_name: "GameSprout",
+        name: productName,
+        short_name: productName,
         theme_color: "#181825",
         background_color: "#1e1e2e",
         display: "standalone",

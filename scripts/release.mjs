@@ -92,7 +92,13 @@ execFileSync(
 );
 if (git("diff", "--cached", "--name-only"))
   git("commit", "-m", "Release " + tag);
-git("tag", "-a", tag, "-m", "GameSprout " + tag);
+git(
+  "tag",
+  "-a",
+  tag,
+  "-m",
+  JSON.parse(readFileSync("package.json", "utf8")).productName + " " + tag,
+);
 git(
   "push",
   "--atomic",

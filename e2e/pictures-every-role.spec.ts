@@ -22,6 +22,9 @@ async function expectAllPictures(page: Page, where: string, minimum: number) {
     const pictures = [
       ...document.querySelectorAll<HTMLImageElement>("main img"),
     ];
+    // Word tooltips load after the lesson. Their pictures are hidden, so the
+    // browser would not fetch the ones added since the first line.
+    for (const image of pictures) image.loading = "eager";
     // decode() settles once a picture has loaded or failed, but can wait for
     // ever on one the page replaces, so each picture gets 15 seconds. A picture
     // that is still on the page and empty after that is reported below.

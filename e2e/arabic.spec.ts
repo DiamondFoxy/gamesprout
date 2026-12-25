@@ -47,7 +47,8 @@ const english = (page: Page) =>
     while (walker.nextNode()) {
       const node = walker.currentNode;
       const parent = node.parentElement!;
-      const text = node.textContent!.trim();
+      // The page title is the app name, which can have two words.
+      const text = node.textContent!.replaceAll(document.title, "").trim();
       if (
         /[A-Za-z]{3,} [A-Za-z]{2,}/.test(text) &&
         !/\p{Script=Arabic}/u.test(text) &&

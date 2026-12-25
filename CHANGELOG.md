@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Read the app name from one place, `productName` in `package.json`.
 - Show the lesson or course under each result in the top bar search, keep the chosen result in view when using the arrow keys, and highlight the chosen filter.
 - Add Arabic for the admin sections Plans & Pricing, Support and User Testing, and for the user-testing panel. Every screen now has Arabic.
 - Record the app language with each user-testing session.

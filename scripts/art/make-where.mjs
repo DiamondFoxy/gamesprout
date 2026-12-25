@@ -11,6 +11,8 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 
+const { productName } = JSON.parse(readFileSync("package.json", "utf8"));
+
 const OUT = "public/learning/where";
 const LIME = "#B8F15A";
 const W = 1000;
@@ -31,7 +33,7 @@ export const wherePicture = (engine, panel) =>
 // Each editor: its title, tint and regions [x, y, w, h, label, keywords].
 const editors = {
   visual: {
-    title: "GameSprout · Our Visual Editor",
+    title: productName + " · Our Visual Editor",
     tint: "#8B7CFF",
     regions: [
       [

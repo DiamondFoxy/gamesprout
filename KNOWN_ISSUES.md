@@ -8,6 +8,11 @@
 - Arabic answers were tried with five questions per model on 25 December 2026. Advanced (4B) answered all five sensibly, with small slips in its code. Standard (2B) invented a wrong fix in one answer and mixed parts that do not work together in another. In the Windows app it answered "What is the collider in my game?" with a long, partly wrong list instead of a simple explanation. Compare Arabic answers with the lesson that the app names. The other models were not tried in Arabic.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
+**App name**
+
+- After a new name, the Windows update hook (`src-tauri/windows/hooks.nsh`) must also be told the old name. Without this, an update installs a second copy. The command `node scripts/app-name.mjs` says so.
+- An admin can also change the shown name in Appearance. Help texts, the engine plugins and the installers keep the name from `package.json`.
+
 **Arabic**
 
 - A computer wrote the Arabic text. A fluent speaker has not reviewed it.

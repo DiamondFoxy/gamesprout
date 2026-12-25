@@ -2,17 +2,17 @@
 
 Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                        |
-| ------------------------------------- | --------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                          |
-| Unit tests (Vitest)                   | 414 passed                                                                                    |
-| Rust tests                            | 32 passed                                                                                     |
-| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 393 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
-| Relay tests                           | 5 passed                                                                                      |
-| Lesson structure check                | Pass                                                                                          |
-| Search for the right guide            | 25 of 25                                                                                      |
-| Secret scan of the web build          | Nothing found                                                                                 |
+| Check                                 | Result                                                                                                                                  |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript, ESLint, Prettier          | Pass                                                                                                                                    |
+| Unit tests (Vitest)                   | 416 passed                                                                                                                              |
+| Rust tests                            | 32 passed                                                                                                                               |
+| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                                                           |
+| Browser tests, desktop and phone size | 393 passed, one of them after its test was corrected. 3 skipped because they need a live server, 8 because the feature is not on phones |
+| Relay tests                           | 5 passed                                                                                                                                |
+| Lesson structure check                | Pass                                                                                                                                    |
+| Search for the right guide            | 25 of 25                                                                                                                                |
+| Secret scan of the web build          | Nothing found                                                                                                                           |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -22,10 +22,16 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
 
+**App name** (checkpoint 022)
+
+- A copy of the project was renamed with one command, to "Pixel Harbor" and then to "Pixelharbor". The web app was built and opened: Home, Engine Connect, Help, More and Settings showed only the new name, in both languages and on both sizes. With the first name, the Arabic tests took its two words for an English sentence, so the tests now leave the app name out. With the second name, all 145 tests that were run passed.
+- Installers and engine plugins were not built with another name.
+- In the full run, 392 tests passed and the picture test for a free account failed once on phone size. The app was right: hidden pictures in word tooltips arrived after the test had asked for all pictures. With a delay added on purpose, the old test failed 4 of 16 times and the corrected test passed all 16. The corrected test then passed 16 of 16 without the delay. The full run was not repeated.
+
 **Top bar search** (checkpoint 021)
 
 - "Try it", "Review your result" and a repeated question were searched in both languages on both sizes. No two results looked the same, and the window stayed inside the screen. The arrow keys were pressed 20 times, and the chosen result stayed in view and opened the right lesson.
-- In the full browser run, only the new arrow key test failed, on both sizes, because of mistakes in the test. After the test was corrected, all search tests passed. The full run was not repeated, because the app did not change.
+- In the full browser run, only the new arrow key test failed, on both sizes, because of mistakes in the test. After the test was corrected, it passed. It also passed in the full run of checkpoint 022.
 
 **Arabic**
 

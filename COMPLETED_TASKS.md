@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 022 (25 December 2026)
+
+**App name in one place**
+
+- The name is `productName` in `package.json`. Every screen, the browser tab, the installable web app and the release scripts read it from there. Texts use `{app}`.
+- Installers, Rust and the engine plugins cannot read it. `node scripts/app-name.mjs "New Name"` changes their copies in one step and lists what is left to do by hand.
+- A unit test fails if the name is written in `src/` again or if one of these files has another name.
+- Internal names did not change, so saved progress and installed plugins keep working.
+
 ## Checkpoint 021 (25 December 2026)
 
 **Clearer results in the top bar search**

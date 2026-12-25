@@ -62,7 +62,7 @@ export function Slot({
         alt ??
         tr(
           {
-            logo: msg("GameSprout logo"),
+            logo: msg("{app} logo"),
             hero_banner: msg(
               "A teal game character on platforms with gold coins",
             ),

@@ -1,3 +1,4 @@
+import { appConfig } from "../app.config";
 import { usePreferences } from "../lib/preferences";
 import ar from "./ar.json";
 
@@ -36,17 +37,22 @@ export const locale = () => languages[language()].locale;
 /** Marks text in a list for translation; pass it to `tr` where it is shown. */
 export const msg = <T extends string>(text: T): T => text;
 
-/** Translates text for the interface. `{name}` is replaced by `values.name`. */
+/**
+ * Translates text for the interface. `{name}` is replaced by `values.name`, and
+ * `{app}` by the name of the app.
+ */
 export function tr(
   text: string,
   values?: Record<string, string | number | null | undefined>,
 ): string {
   const table = texts[language()];
   const found = Object.hasOwn(table, text) ? table[text] : text;
-  if (!values) return found;
   return found.replace(/\{(\w+)\}/g, (whole, name: string) => {
-    if (!Object.hasOwn(values, name)) return whole;
-    const value = String(values[name] ?? "");
+    let value: string;
+    if (values && Object.hasOwn(values, name))
+      value = String(values[name] ?? "");
+    else if (name === "app") value = appConfig.name;
+    else return whole;
     // Keeps names, paths and code in their own order inside Arabic text.
     return rtl() && /[A-Za-z]/.test(value) ? `\u2068${value}\u2069` : value;
   });

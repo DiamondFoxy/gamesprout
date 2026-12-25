@@ -44,7 +44,7 @@ const pluginInfo: Record<
       "Choose your Unity project folder (the one with Assets and ProjectSettings)",
     ),
     open: msg(
-      "Open the project in Unity. The GameSprout window opens by itself; you can also use Window → GameSprout.",
+      "Open the project in Unity. The {app} window opens by itself; you can also use Window → {app}.",
     ),
   },
   unreal: {
@@ -53,7 +53,7 @@ const pluginInfo: Record<
       "Choose your Unreal project folder (the one with the .uproject file)",
     ),
     open: msg(
-      "Open the project in Unreal and choose Yes when it asks to build the plugin. Then use Window → GameSprout.",
+      "Open the project in Unreal and choose Yes when it asks to build the plugin. Then use Window → {app}.",
     ),
     note: msg(
       "Unreal builds the plugin the first time you open the project. This needs Visual Studio 2022 with the “Game development with C++” workload.",
