@@ -2,6 +2,12 @@ let instance;
 let worker;
 let timeout;
 const message = document.getElementById("message");
+// The app sends these again in its own language.
+const texts = {
+  help: "Click the canvas, then use ← → ↑. On touch, tap a side.",
+  failed: "The script could not run.",
+  slow: "The preview stopped a script that ran too long.",
+};
 const defaults = {
   player: { speed: 130, jump: 390, size: 26, color: "#6c5ce7" },
   world: { gravity: 700, background: "#1e1e2e", ground: "#00cec9" },
@@ -97,20 +103,16 @@ function run(code) {
       message.textContent = String(event.data.error).slice(0, 220);
       return;
     }
-    message.textContent =
-      "Click the canvas, then use ← → ↑. On touch, tap a side.";
+    message.textContent = texts.help;
     render(event.data?.game);
   };
   current.onerror = (event) => {
     finish();
-    message.textContent = (event.message || "The script could not run.").slice(
-      0,
-      220,
-    );
+    message.textContent = (event.message || texts.failed).slice(0, 220);
   };
   timeout = setTimeout(() => {
     finish();
-    message.textContent = "The preview stopped a script that ran too long.";
+    message.textContent = texts.slow;
   }, 1500);
 }
 
@@ -122,10 +124,12 @@ window.addEventListener("message", (event) => {
     event.data.code.length > 30000
   )
     return;
+  for (const name in texts)
+    if (typeof event.data.texts?.[name] === "string")
+      texts[name] = event.data.texts[name];
   run(event.data.code);
 });
 if (window.Phaser) {
   render(defaults);
-  message.textContent =
-    "Click the canvas, then use ← → ↑. On touch, tap a side.";
+  message.textContent = texts.help;
 } else message.textContent = "The Phaser renderer could not load.";

@@ -127,6 +127,11 @@ const screens = [
   ["chapters", "/chapters", "الفصول"],
   ["chapter", "/chapters/2d", "الفصل"],
   ["paid lesson", "/lesson/2d-game-art-animation-1", "درس متقدم"],
+  ["code lab", "/code-lab", "مختبر الأكواد"],
+  ["unreal code lab", "/code-lab?track=unreal", "مختبر الأكواد"],
+  ["paid exercise", "/code-lab?exercise=unity-8", "مختبر الأكواد"],
+  ["empty my code", "/my-code", "أكوادي"],
+  ["empty mistakes", "/review", "مراجعة الأخطاء"],
   ["missing lesson", "/lesson/not-a-lesson", "الدرس غير موجود"],
 ] as const;
 for (const [name, route, heading] of screens)
@@ -345,6 +350,91 @@ test("a word in a lesson explains itself in Arabic", async ({ page }, info) => {
   await translated(page, info.outputPath("tip.png"));
 });
 
+test("an Arabic Code Lab exercise can be checked, explained and saved", async ({
+  page,
+}, info) => {
+  await open(page, "/code-lab?track=web");
+  const press = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  const editor = page.getByRole("textbox", { name: "محرر الأكواد" });
+  await expect(page.locator(".lab-editor")).toHaveCSS("direction", "ltr");
+  await press("شغّل الفحوصات");
+  const results = page.getByRole("list", { name: "نتائج فحص الكود" });
+  await expect(results).toContainText("لم ينجح");
+  await expect(results).toContainText("يحتوي على");
+  await expect(
+    page.getByRole("button", { name: /^اعرض الحل · المحاولات: \u2068?1/ }),
+  ).toBeDisabled();
+  await page
+    .getByRole("button", { name: /^التلميح/ })
+    .first()
+    .click();
+  await expect(page.locator(".lab-workspace .status")).toContainText(
+    "لا تكفي جواهرك",
+  );
+  await editor.press("Control+a");
+  await page.keyboard.insertText("game.player.speed = 160;");
+  await press("شغّل الفحوصات");
+  await expect(results).not.toContainText("لم ينجح");
+  await press("اشرح الكود");
+  await expect(
+    page.getByText("يحدد قيمة يمكن للتعليمات اللاحقة قراءتها."),
+  ).toBeVisible();
+  const preview = page.frameLocator(".lab-canvas");
+  await expect(preview.locator("canvas")).toBeVisible();
+  await expect(preview.locator("#message")).toContainText("انقر على لوحة");
+  await press("احفظ في أكوادي");
+  await expect(page.getByText("تم الحفظ في أكوادي.")).toBeVisible();
+  await page.screenshot({ path: info.outputPath("lab.png"), fullPage: true });
+  expect(await problems(page)).toEqual([]);
+  expect(await english(page)).toEqual([]);
+
+  await page.locator("main").getByRole("link", { name: "أكوادي" }).click();
+  await press("إعادة التسمية");
+  await translated(page, info.outputPath("rename.png"));
+  await page.getByLabel("اسم المقطع").fill("تجربتي");
+  await press("احفظ الاسم");
+  await expect(page.getByRole("heading", { name: "تجربتي" })).toBeVisible();
+  await expect(page.getByText("تمت إعادة تسمية المقطع.")).toBeVisible();
+  await translated(page, info.outputPath("my-code.png"));
+  let question = "";
+  page.once("dialog", (dialog) => {
+    question = dialog.message();
+    void dialog.accept();
+  });
+  await press("احذف المقطع");
+  await expect(page.getByText(/^احفظ نصًا برمجيًا من مختبر/)).toBeVisible();
+  expect(question).toBe("هل تريد حذف هذا المقطع المحفوظ؟");
+});
+
+test("a wrong answer appears on the Arabic mistakes page", async ({
+  page,
+}, info) => {
+  await open(page, "/lesson/unity-2d-starter-path-1");
+  const card = page.locator(".knowledge-card").first();
+  await card
+    .getByRole("radio", { name: "Add a separate mechanic first" })
+    .check();
+  await card.getByRole("button", { name: "تحقق من الإجابة" }).click();
+  await expect(card.getByText(/إجابة غير صحيحة/)).toBeVisible();
+  await page.getByRole("link", { name: "مراجعة الأخطاء" }).first().click();
+  await expect(page.locator("main h1")).toHaveText("مراجعة الأخطاء");
+  await expect(
+    page.getByText("تحتاج إلى تدريب", { exact: false }).last(),
+  ).toBeVisible();
+  await page.screenshot({
+    path: info.outputPath("review.png"),
+    fullPage: true,
+  });
+  expect(await problems(page)).toEqual([]);
+  expect(await english(page)).toEqual([]);
+  await page
+    .locator("main")
+    .getByRole("link", { name: "راجع", exact: true })
+    .click();
+  await expect(page.locator("main h1")).toContainText("Setting Up");
+});
+
 test("Arabic glossary categories filter the list", async ({ page }) => {
   await open(page, "/glossary");
   await page.getByRole("button", { name: "الصوت", exact: true }).click();
@@ -384,7 +474,7 @@ test("the language setting changes the page and stays after a reload", async ({
 });
 
 test("untranslated pages say so and stay left to right", async ({ page }) => {
-  await open(page, "/code-lab");
+  await open(page, "/engine");
   await expect(page.getByText("هذه الصفحة بالإنجليزية")).toBeVisible();
   await expect(page.locator(".page-language")).toHaveAttribute("dir", "ltr");
 });

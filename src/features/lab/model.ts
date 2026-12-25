@@ -1,3 +1,5 @@
+import { msg, tr } from "../../i18n";
+
 export type Track = "unity" | "unreal" | "godot" | "web";
 export type Language =
   "csharp" | "cpp" | "blueprint" | "gdscript" | "javascript";
@@ -23,22 +25,27 @@ export const tracks: Record<Track, string> = {
   unity: "Unity",
   unreal: "Unreal",
   godot: "Godot",
-  web: "Web Playground",
+  web: msg("Web Playground"),
 };
 export const languages: Record<Language, string> = {
   csharp: "C#",
   cpp: "C++",
-  blueprint: "Blueprint node plan",
+  blueprint: msg("Blueprint node plan"),
   gdscript: "GDScript",
   javascript: "JavaScript",
 };
 export function checkCode(rules: Rule[], source: string): Result[] {
   if (source.length > 30000)
-    throw new Error("Keep the script under 30,000 characters.");
+    throw new Error(msg("Keep the script under 30,000 characters."));
   return rules.map(({ label, token }) => ({
     label,
     passed: Boolean(token) && source.includes(token),
   }));
+}
+/** Check names are "Contains " and then the code to look for. */
+export function checkLabel(label: string) {
+  const code = /^Contains (.+)$/.exec(label)?.[1];
+  return code ? tr("Contains {code}", { code }) : label;
 }
 export function fileName(language: Language) {
   return (

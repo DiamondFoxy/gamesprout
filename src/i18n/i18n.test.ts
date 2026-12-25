@@ -129,6 +129,8 @@ describe("Arabic interface", () => {
       "src/features/help/service.ts",
       "src/features/rewards/service.ts",
       "src/features/rewards/model.ts",
+      "src/features/lab/service.ts",
+      "src-tauri/src/engines/lab.rs",
     ].flatMap((file) =>
       [
         ...readFileSync(file, "utf8").matchAll(/"([A-Z][^"{}\n]{8,}[.!?])"/g),

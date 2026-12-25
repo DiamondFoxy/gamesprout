@@ -194,60 +194,73 @@ export function Mistakes() {
       )?.title ??
       null,
   }));
+  // Exercises have no course, so they are grouped under Code Lab.
+  const name = (label: string) =>
+    label === "Code Lab" ? tr(label) : <bdi lang="en">{label}</bdi>;
   const mistakes = rows.filter((row) => !row.first_try_correct);
   return (
     <>
       <Heading
-        title="Review mistakes"
-        subtitle="See where you need more practice and revisit the original lesson."
+        title={tr("Review mistakes")}
+        subtitle={tr(
+          "See where you need more practice and revisit the original lesson.",
+        )}
       />
-      {review.error && <Status error>{review.error.message}</Status>}
+      {review.error && <Status error>{tr(review.error.message)}</Status>}
       {review.loading ? (
-        <div className="skeleton" aria-label="Loading your results" />
+        <div className="skeleton" aria-label={tr("Loading your results")} />
       ) : rows.length === 0 ? (
-        <Status>Answer a knowledge check to see your accuracy here.</Status>
+        <Status>
+          {tr("Answer a knowledge check to see your accuracy here.")}
+        </Status>
       ) : (
         <>
           <div className="split">
             <Card>
-              <h2>First-try accuracy by path</h2>
+              <h2>{tr("First-try accuracy by path")}</h2>
               {scores(rows, "path").map((group) => (
                 <div className="list-item" key={group.label}>
                   <p>
-                    {group.label} · {group.percent}%
+                    {name(group.label)} · {group.percent}%
                   </p>
                   <Progress
                     value={group.percent}
-                    label={group.label + " accuracy"}
+                    label={tr("{name} accuracy", { name: group.label })}
                   />
                 </div>
               ))}
             </Card>
             <Card>
-              <h2>Topics to practise</h2>
+              <h2>{tr("Topics to practise")}</h2>
               {scores(rows, "topic").map((group) => (
                 <div className="list-item" key={group.label}>
                   <p>
-                    {group.label} · {group.correct}/{group.total}
+                    <bdi lang="en">{group.label}</bdi> ·{" "}
+                    {tr("{count} of {total}", {
+                      count: group.correct,
+                      total: group.total,
+                    })}
                   </p>
                   <Progress
                     value={group.percent}
-                    label={group.label + " accuracy"}
+                    label={tr("{name} accuracy", { name: group.label })}
                   />
                 </div>
               ))}
             </Card>
           </div>
           <Card className="dashboard-stats">
-            <h2>Questions to revisit</h2>
+            <h2>{tr("Questions to revisit")}</h2>
             {mistakes.length ? (
               mistakes.map((row) => (
                 <div className="list-item row" key={row.question_id}>
                   <div>
-                    <h3>{row.prompt}</h3>
+                    <h3 {...inEnglish}>{row.prompt}</h3>
                     <p>
-                      {row.attempts} attempts ·{" "}
-                      {row.correct ? "Passed on retry" : "Practice needed"}
+                      {tr("Attempts: {count}", { count: row.attempts })} ·{" "}
+                      {row.correct
+                        ? tr("Passed on retry")
+                        : tr("Practice needed")}
                     </p>
                   </div>
                   <Link
@@ -259,12 +272,12 @@ export function Mistakes() {
                           encodeURIComponent(row.lab_id ?? "")
                     }
                   >
-                    Review
+                    {tr("Review")}
                   </Link>
                 </div>
               ))
             ) : (
-              <p>No missed questions yet.</p>
+              <p>{tr("No missed questions yet.")}</p>
             )}
           </Card>
         </>

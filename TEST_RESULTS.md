@@ -8,7 +8,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Unit tests (Vitest)                   | 196 passed                                                                                    |
 | Rust tests                            | 32 passed                                                                                     |
 | Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 323 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
+| Browser tests, desktop and phone size | 337 passed. 3 skipped because they need a live server, 6 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                      |
 | Lesson structure check                | Pass                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                      |
@@ -24,14 +24,14 @@ In checkpoint 011 this test failed in two of its first four runs. In the failure
 
 **Arabic**
 
-- 36 screens on desktop and phone size, and each step of signing in, creating an account and recovering one: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
+- 41 screens on desktop and phone size, and each step of signing in, creating an account and recovering one: no sideways scrolling, no cut-off text, no text that is too small, and no English sentences outside lesson titles, sample questions and technical reports.
 - The language can be changed and is kept after a reload. The menu panel opens to the left. Error text stays left to right.
 - Tested with a stand-in for the account service: a wrong password, two different passwords, and a recovery code that stays until it is saved. Real accounts were not used in Arabic.
 - Saving, copying and opening a support ticket, the course filter and search, and Help search in Arabic and English.
 - A lesson, a chapter section and a glossary term were finished with all questions answered, the daily reward was claimed, a profile icon was used, and the glossary was filtered. A glossary word in a lesson opens inside the screen on a phone.
-- In the full browser run, one older test failed on both screen sizes because it expected "0 / 3" and the page now says "0 of 3". The test was corrected and passed; the full run was not repeated after that.
+- In Code Lab, a script failed the checks, was corrected, passed, was explained, saved, renamed and deleted. A hint was refused without enough gems. A wrong lesson answer appeared on the mistakes page. Sending a script to an engine was not tried in Arabic.
 - Checkpoint 012: one older picture test failed once in a full run while the computer was busy. It then passed 32 times out of 32.
-- Real Windows app: Home, Tutorials, Help, Rewards, Glossary, Chapters, Settings, Free Resources, Plans, Physics Lab, Animation Lab, Cinematics Lab and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.
+- Real Windows app: Home, Tutorials, Help, Rewards, Glossary, Chapters, Code Lab, My Code, Review mistakes, Settings, Free Resources, Plans, Physics Lab, Animation Lab, Cinematics Lab and the assistant in Arabic without sideways scrolling, and Arabic kept after a restart.
 
 **Free Resources**
 

@@ -1,27 +1,37 @@
+import { msg } from "../../i18n";
+
 const patterns: [RegExp, string][] = [
-  [/^(\/\/|#\s)/, "Adds a note for the reader."],
-  [/^#include\b|^(import|using|from)\b/, "Brings library code into this file."],
+  [/^(\/\/|#\s)/, msg("Adds a note for the reader.")],
+  [
+    /^#include\b|^(import|using|from)\b/,
+    msg("Brings library code into this file."),
+  ],
   [
     /^(for|while)\b/,
-    "Repeats the following instructions while the loop condition allows it.",
+    msg(
+      "Repeats the following instructions while the loop condition allows it.",
+    ),
   ],
   [
     /^(if|else if|elif)\b/,
-    "Runs the next instructions only when the condition is true.",
+    msg("Runs the next instructions only when the condition is true."),
   ],
-  [/^(return)\b/, "Ends this function and hands a result back to its caller."],
+  [
+    /^(return)\b/,
+    msg("Ends this function and hands a result back to its caller."),
+  ],
   [
     /(?:print\s*\(|Console\.Write(?:Line)?\s*\(|std::cout\b|console\.log\s*\()/,
-    "Writes a message or value to the console.",
+    msg("Writes a message or value to the console."),
   ],
   [
     /^[\w.[\]]+\s*[+\-*/]=/,
-    "Changes an existing value using its current value.",
+    msg("Changes an existing value using its current value."),
   ],
-  [/=(?!=)/, "Sets a value that later instructions can read."],
+  [/=(?!=)/, msg("Sets a value that later instructions can read.")],
   [
     /^[\w.]+\s*\(/,
-    "Calls an existing function using the values in parentheses.",
+    msg("Calls an existing function using the values in parentheses."),
   ],
 ];
 
@@ -37,7 +47,7 @@ export function explainLines(source: string) {
           line: index + 1,
           text:
             patterns.find(([pattern]) => pattern.test(line))?.[1] ??
-            "This line is outside the offline explanation rules.",
+            msg("This line is outside the offline explanation rules."),
         },
       ];
     });

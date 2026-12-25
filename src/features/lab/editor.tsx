@@ -1,3 +1,4 @@
+import { msg, tr } from "../../i18n";
 import { usePreferences } from "../../lib/preferences";
 import { hasFeature } from "../pro/plans";
 import { useEntitlementRole } from "../pro/entitlement";
@@ -10,7 +11,7 @@ import "monaco-editor/esm/vs/basic-languages/csharp/csharp.contribution.js";
 import "monaco-editor/esm/vs/basic-languages/cpp/cpp.contribution.js";
 import "monaco-editor/esm/vs/basic-languages/javascript/javascript.contribution.js";
 import type { Term } from "../learning/model";
-import type { Language, Result, Track } from "./model";
+import { checkLabel, type Language, type Result, type Track } from "./model";
 
 self.MonacoEnvironment = {
   getWorker(_id, label) {
@@ -45,29 +46,32 @@ monaco.languages.setMonarchTokensProvider("blueprint", {
 });
 const apis: Record<Track, Record<string, string>> = {
   unity: {
-    Rigidbody2D: "Unity component that applies 2D physics to a GameObject.",
-    FixedUpdate: "Runs on a fixed timer for physics updates.",
-    GetComponent: "Gets a component on the same GameObject.",
-    Vector2: "A vector with x and y coordinates.",
+    Rigidbody2D: msg(
+      "Unity component that applies 2D physics to a GameObject.",
+    ),
+    FixedUpdate: msg("Runs on a fixed timer for physics updates."),
+    GetComponent: msg("Gets a component on the same GameObject."),
+    Vector2: msg("A vector with x and y coordinates."),
   },
   unreal: {
-    BeginPlay: "Runs when an actor enters play.",
-    AddMovementInput: "Adds movement input in a world-space direction.",
-    FVector: "A three-dimensional vector.",
-    UE_LOG: "Writes a message to Unreal’s output log.",
+    BeginPlay: msg("Runs when an actor enters play."),
+    AddMovementInput: msg("Adds movement input in a world-space direction."),
+    FVector: msg("A three-dimensional vector."),
+    UE_LOG: msg("Writes a message to Unreal’s output log."),
   },
   godot: {
-    CharacterBody2D: "A 2D physics body controlled by script.",
-    move_and_slide:
+    CharacterBody2D: msg("A 2D physics body controlled by script."),
+    move_and_slide: msg(
       "Moves the CharacterBody2D using its velocity and slides on collisions.",
-    queue_free: "Deletes the node safely at the end of the frame.",
-    get_vector: "Combines four input actions into a directional Vector2.",
+    ),
+    queue_free: msg("Deletes the node safely at the end of the frame."),
+    get_vector: msg("Combines four input actions into a directional Vector2."),
   },
   web: {
-    game: "Object with player and world settings for the preview.",
-    speed: "Movement speed in pixels per second.",
-    jump: "Upward velocity for a jump.",
-    gravity: "Vertical acceleration pulling the character down.",
+    game: msg("Object with player and world settings for the preview."),
+    speed: msg("Movement speed in pixels per second."),
+    jump: msg("Upward velocity for a jump."),
+    gravity: msg("Vertical acceleration pulling the character down."),
   },
 };
 monaco.editor.defineTheme("lab-dark", {
@@ -139,7 +143,7 @@ export default function LabEditor({
       fontSize: 14,
       wordWrap: "on",
       scrollBeyondLastLine: false,
-      ariaLabel: "Code editor",
+      ariaLabel: tr("Code editor"),
     });
     const subscription = model.onDidChangeContent(() =>
       handler.current(model.getValue()),
@@ -186,7 +190,7 @@ export default function LabEditor({
             kind: monaco.languages.CompletionItemKind.Function,
             insertText: key,
             range,
-            documentation,
+            documentation: tr(documentation),
           })),
         };
       },
@@ -198,7 +202,8 @@ export default function LabEditor({
         if (!word) return null;
         const definition =
           terms.find((term) => term.term.toLowerCase() === word.toLowerCase())
-            ?.definition ?? known[word];
+            ?.definition ??
+          (known[word] && tr(known[word]));
         return definition ? { contents: [{ value: definition }] } : null;
       },
     });
@@ -221,10 +226,10 @@ export default function LabEditor({
           startColumn: 1,
           endLineNumber: 1,
           endColumn: Math.max(2, model.getLineMaxColumn(1)),
-          message: check.label,
+          message: checkLabel(check.label),
           severity: monaco.MarkerSeverity.Warning,
         })),
     );
   }, [code, checks]);
-  return <div className="lab-editor" ref={element} />;
+  return <div className="lab-editor" dir="ltr" ref={element} />;
 }

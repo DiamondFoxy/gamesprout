@@ -324,6 +324,9 @@ try {
     ["rewards", "#/rewards"],
     ["glossary", "#/glossary"],
     ["chapters", "#/chapters"],
+    ["code-lab", "#/code-lab"],
+    ["my-code", "#/my-code"],
+    ["review", "#/review"],
   ]) {
     await go(hash);
     await expect(page.locator("main h1").first()).toHaveText(

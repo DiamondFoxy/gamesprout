@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 014 (25 December 2026)
+
+**Arabic, fourth part: Code Lab, My Code and the mistakes page**
+
+- In Arabic, right to left: Code Lab for Unity, Unreal, Godot and the web, the check results, the code explanation, the instruction on the live game, My Code and Review mistakes.
+- Code stays left to right. Exercise names, instructions and hints stay in English.
+- Messages from saving a script and sending it to an engine are in Arabic. The help articles use the Arabic button names.
+- Fixed in every language: stray dots at the edge of the cards on the mistakes page.
+- Pictures are in `design/arabic/`.
+
 ## Checkpoint 013 (25 December 2026)
 
 **Arabic, third part: Rewards, Glossary, Chapters and lesson pages**

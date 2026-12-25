@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add Arabic for Code Lab, My Code and Review mistakes. Exercises are still in English.
+- Remove stray dots from the Review mistakes page.
 - Add Arabic for Rewards, Unlocks, the glossary, the chapters, and the buttons and headings on lesson pages. The lessons are still in English.
 - Add Arabic for sign-in, Tutorials and Help, including the help articles and account messages.
 - Fix the one-time recovery code disappearing after creating an account in Arabic.
