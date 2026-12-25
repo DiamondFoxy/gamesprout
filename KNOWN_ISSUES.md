@@ -205,6 +205,12 @@
 - We found no 2D rope joint in Godot's class list, so the page says that it was not found.
 - The setting names come from the manuals. They were not tried in the engines.
 
+## Bones
+
+- The arm has two bones and is flat. It cannot be animated over time, and learners cannot add bones or use their own character.
+- Unity's manual page does not explain Flip. The name comes from the class list of the same package.
+- The setting names come from the manuals. They were not tried in the engines.
+
 ## Sprite sheets
 
 - The border is the same on all sides, and the gap is the same across and down. Sheets with other spacing, or with frames of different sizes, cannot be cut.

@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 043 (25 December 2026)
+
+**Bones in the Animation Lab**
+
+- A third tab shows a robot with an arm of two bones. Learners turn each bone (FK), or pull the hand and the bones follow (IK).
+- Both work in the picture and with sliders. Changing between them does not move the arm.
+- The page says how far the hand is from the ball, and when a place is too far. The elbow can bend to both sides.
+- Three goals, saved work, Arabic text, and the places of the settings in Unity, Unreal and Godot.
+
 ## Checkpoint 042 (25 December 2026)
 
 **Camera blends in the Cinematics Lab**

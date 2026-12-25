@@ -78,6 +78,7 @@ const screens = [
   ["joints", "/physics?tab=joints", "مختبر الفيزياء"],
   ["animation", "/animation", "مختبر التحريك"],
   ["sprite sheet", "/animation?tab=sprites", "مختبر التحريك"],
+  ["bones", "/animation?tab=bones", "مختبر التحريك"],
   ["cinematics", "/cinematics", "مختبر المشاهد السينمائية"],
   ["plans", "/pro", "الباقات والأسعار"],
   ["more", "/more", "المزيد"],

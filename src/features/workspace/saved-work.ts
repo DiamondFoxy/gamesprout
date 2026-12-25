@@ -8,6 +8,7 @@ export const labs = [
   "joints",
   "animation",
   "sprites",
+  "bones",
   "cinematics",
 ] as const;
 export type Lab = (typeof labs)[number];

@@ -31,6 +31,7 @@ import {
   type Key,
   type Pose,
 } from "./model";
+import { Bones } from "./bones";
 import { SpriteSheet } from "./sprites";
 import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
@@ -65,6 +66,12 @@ const tabs: readonly LabTab[] = [
     name: msg("Sprite sheet"),
     subtitle: msg("Cut one picture into frames and play them as an animation."),
     Part: SpriteSheet,
+  },
+  {
+    id: "bones",
+    name: msg("Bones"),
+    subtitle: msg("Move an arm by turning its bones or by pulling its hand."),
+    Part: Bones,
   },
 ];
 

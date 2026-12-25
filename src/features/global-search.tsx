@@ -263,6 +263,12 @@ function SearchResults({ close }: { close: () => void }) {
       },
       {
         kind: "Resources",
+        title: tr("Bones"),
+        detail: tr("Move an arm with bones, FK and IK in the Animation Lab"),
+        to: "/animation?tab=bones",
+      },
+      {
+        kind: "Resources",
         title: tr("Cinematics Lab"),
         detail: tr("Plan camera shots for a cutscene"),
         to: "/cinematics",
