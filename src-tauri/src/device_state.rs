@@ -1,4 +1,6 @@
-use crate::local_accounts::{active, database, failure, field, verifies, STATE_KEYS};
+use crate::local_accounts::{
+    active, database, failure, field, merge_profile_value, verifies, STATE_KEYS,
+};
 use argon2::Argon2;
 use base64::{engine::general_purpose::STANDARD, Engine};
 use chacha20poly1305::{
@@ -6,7 +8,7 @@ use chacha20poly1305::{
     ChaCha20Poly1305, KeyInit,
 };
 use rand_core::{OsRng, RngCore};
-use rusqlite::{params, OptionalExtension};
+use rusqlite::{params, Connection, OptionalExtension};
 use serde_json::{json, Value};
 use tauri::AppHandle;
 
@@ -158,6 +160,47 @@ fn decrypt(password: &str, backup: &str) -> Result<Vec<u8>, String> {
         )
         .map_err(|_| "Wrong backup password or a damaged file.".into())
 }
+/// The lab work of the backup, and the work that only this device has. Without
+/// this, restoring an older backup would delete everything saved after it.
+fn with_newer_work(backup: String, device: Option<String>) -> Result<String, String> {
+    let usable = |text: &str| {
+        serde_json::from_str::<Value>(text).is_ok_and(|saved| saved["state"].is_object())
+    };
+    if !usable(&backup) {
+        return Err("Invalid backup state.".into());
+    }
+    match device {
+        Some(device) if usable(&device) => merge_profile_value("lab-work", &backup, &device),
+        _ => Ok(backup),
+    }
+}
+/// Replaces the account's data with the backup, or changes nothing at all.
+fn restore(db: &mut Connection, id: &str, bytes: &[u8]) -> Result<(), String> {
+    let state: std::collections::BTreeMap<String, String> =
+        serde_json::from_slice(bytes).map_err(|_| "Invalid backup contents.")?;
+    let tx = db.transaction().map_err(failure)?;
+    for (name, mut value) in state {
+        validate(&name).map_err(|_| {
+            "This backup is from a newer version of the app. Update the app, then try again."
+        })?;
+        // The last open page is plain text and not JSON, and it is not progress.
+        if name == "last-route" {
+            continue;
+        }
+        if value.len() > 8_000_000 || serde_json::from_str::<Value>(&value).is_err() {
+            return Err("Invalid backup state.".into());
+        }
+        if name == "lab-work" {
+            let device = tx
+                .query_row("SELECT value FROM learner_state WHERE user_id=?1 AND name=?2", [id, &name], |row| row.get(0))
+                .optional()
+                .map_err(failure)?;
+            value = with_newer_work(value, device)?;
+        }
+        tx.execute("INSERT INTO learner_state(user_id,name,value) VALUES(?1,?2,?3) ON CONFLICT(user_id,name) DO UPDATE SET value=excluded.value", params![id, name, value]).map_err(failure)?;
+    }
+    tx.commit().map_err(failure)
+}
 #[tauri::command]
 pub async fn local_backup(app: AppHandle, action: String, data: Value) -> Result<Value, String> {
     tauri::async_runtime::spawn_blocking(move || {
@@ -175,14 +218,7 @@ pub async fn local_backup(app: AppHandle, action: String, data: Value) -> Result
             }
             "restore" => {
                 let bytes=decrypt(password,field(&data,"backup")?)?;
-                let state:std::collections::BTreeMap<String,String>=serde_json::from_slice(&bytes).map_err(|_|"Invalid backup contents.")?;
-                let tx=db.transaction().map_err(failure)?;
-                for (name,value) in state {
-                    validate(&name)?;
-                    if value.len()>8_000_000 || serde_json::from_str::<Value>(&value).is_err() {return Err("Invalid backup state.".into());}
-                    tx.execute("INSERT INTO learner_state(user_id,name,value) VALUES(?1,?2,?3) ON CONFLICT(user_id,name) DO UPDATE SET value=excluded.value",params![id,name,value]).map_err(failure)?;
-                }
-                tx.commit().map_err(failure)?;
+                restore(&mut db,&id,&bytes)?;
                 Ok(Value::Null)
             }
             _=>Err("Unknown backup action.".into())
@@ -202,5 +238,104 @@ mod tests {
             b"private snippets"
         );
         assert!(decrypt("wrong-password", &backup).is_err());
+        assert!(decrypt("example-password", &backup[..backup.len() - 8]).is_err());
+        assert!(decrypt("example-password", "not a backup").is_err());
+    }
+
+    const LABS: [&str; 6] = ["physics", "joints", "animation", "sprites", "bones", "cinematics"];
+    /// The stored value with one work for each lab, named after the lab.
+    fn works(labs: &[&str], id: &str) -> String {
+        let state: serde_json::Map<_, _> = labs
+            .iter()
+            .map(|lab| (lab.to_string(), json!([{"id":id,"name":format!("{lab} {id}"),"at":1,"data":{}}])))
+            .collect();
+        json!({"state":state,"version":0}).to_string()
+    }
+    fn account() -> (tempfile::TempDir, Connection) {
+        let folder = tempfile::tempdir().unwrap();
+        let db = Connection::open(folder.path().join("test.sqlite3")).unwrap();
+        db.execute_batch("CREATE TABLE learner_state(user_id TEXT,name TEXT,value TEXT,PRIMARY KEY(user_id,name))").unwrap();
+        (folder, db)
+    }
+    fn put(db: &Connection, name: &str, value: &str) {
+        db.execute("INSERT OR REPLACE INTO learner_state VALUES('me',?1,?2)", [name, value]).unwrap();
+    }
+    fn get(db: &Connection, name: &str) -> String {
+        db.query_row("SELECT value FROM learner_state WHERE user_id='me' AND name=?1", [name], |row| row.get(0)).unwrap()
+    }
+    fn names(db: &Connection, lab: &str) -> Vec<String> {
+        let saved: Value = serde_json::from_str(&get(db, "lab-work")).unwrap();
+        saved["state"][lab].as_array().into_iter().flatten()
+            .map(|work| work["name"].as_str().unwrap().to_owned()).collect()
+    }
+    fn backup(entries: Value) -> Vec<u8> {
+        serde_json::to_vec(&entries).unwrap()
+    }
+
+    #[test]
+    fn a_backup_brings_the_work_of_every_lab_back_and_keeps_newer_work() {
+        let (_folder, mut db) = account();
+        put(&db, "lab-work", &works(&LABS, "new"));
+        let file = backup(json!({"lab-work": works(&LABS, "old")}));
+        restore(&mut db, "me", &file).unwrap();
+        for lab in LABS {
+            assert_eq!(names(&db, lab), [format!("{lab} old"), format!("{lab} new")]);
+        }
+        // A second time changes nothing.
+        let once = get(&db, "lab-work");
+        restore(&mut db, "me", &file).unwrap();
+        assert_eq!(get(&db, "lab-work"), once);
+    }
+    #[test]
+    fn the_last_open_page_does_not_stop_a_backup() {
+        let (_folder, mut db) = account();
+        put(&db, "last-route", "/settings?tab=Account");
+        restore(&mut db, "me", &backup(json!({"lab-work": works(&LABS, "old"), "last-route": "/physics"}))).unwrap();
+        assert_eq!(names(&db, "joints"), ["joints old"]);
+        assert_eq!(get(&db, "last-route"), "/settings?tab=Account");
+    }
+    #[test]
+    fn a_backup_puts_changed_work_back() {
+        let (_folder, mut db) = account();
+        put(&db, "lab-work", r#"{"state":{"bones":[{"id":"a","name":"Changed"}]}}"#);
+        restore(&mut db, "me", &backup(json!({"lab-work": r#"{"state":{"bones":[{"id":"a","name":"First"}]}}"#}))).unwrap();
+        assert_eq!(names(&db, "bones"), ["First"]);
+    }
+    #[test]
+    fn older_backups_do_not_remove_lab_work() {
+        let (_folder, mut db) = account();
+        put(&db, "lab-work", &works(&LABS, "new"));
+        restore(&mut db, "me", &backup(json!({"guest-learning": "{}"}))).unwrap();
+        assert_eq!(names(&db, "bones"), ["bones new"]);
+        restore(&mut db, "me", &backup(json!({"lab-work": works(&LABS[..1], "old")}))).unwrap();
+        assert_eq!(names(&db, "physics"), ["physics old", "physics new"]);
+        for lab in &LABS[1..] {
+            assert_eq!(names(&db, lab), [format!("{lab} new")]);
+        }
+    }
+    #[test]
+    fn a_damaged_backup_changes_nothing() {
+        for bad in ["5", "[]", "{}", r#"{"state":7}"#, "not json"] {
+            let (_folder, mut db) = account();
+            put(&db, "guest-learning", "{}");
+            put(&db, "lab-work", &works(&LABS, "new"));
+            // The first entry is fine, so it was already written when the second one fails.
+            let file = backup(json!({"guest-learning": r#"{"state":{}}"#, "lab-work": bad}));
+            assert_eq!(restore(&mut db, "me", &file).unwrap_err(), "Invalid backup state.", "{bad}");
+            assert_eq!(get(&db, "guest-learning"), "{}");
+            assert_eq!(names(&db, "bones"), ["bones new"]);
+        }
+        let (_folder, mut db) = account();
+        assert!(restore(&mut db, "me", b"[1]").is_err());
+        // Broken data on the device must not stop a good backup.
+        put(&db, "lab-work", "5");
+        restore(&mut db, "me", &backup(json!({"lab-work": works(&LABS, "old")}))).unwrap();
+        assert_eq!(names(&db, "sprites"), ["sprites old"]);
+    }
+    #[test]
+    fn a_backup_from_a_newer_app_says_what_to_do() {
+        let (_folder, mut db) = account();
+        let error = restore(&mut db, "me", &backup(json!({"future": "{}"}))).unwrap_err();
+        assert!(error.contains("newer version"), "{error}");
     }
 }

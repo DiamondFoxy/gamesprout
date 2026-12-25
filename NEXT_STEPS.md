@@ -2,17 +2,17 @@
 
 ## Exact next task
 
-Test that a backup brings saved lab work back. No download is needed.
+Add a 3D basics tab to the Animation Lab, item 4 in REMAINING_TASKS.md. No download is needed.
 
-1. Find out what a backup holds, and if the saved work of every lab tab is in it.
-2. Save work in each lab tab, make a backup, delete the work, and restore it. Do this as a guest and with a local account.
-3. Try a backup from before the labs, and a damaged one. No other work may be lost.
-4. Fix what is wrong, and add tests for the browser and the Windows app.
+1. Show a box in 3D with its X, Y and Z axes. Learners move, turn and scale it with sliders, and turn the camera around it.
+2. Add a switch for Y up (Unity, Godot) and Z up (Unreal), because this confuses beginners. Check both in the official manuals.
+3. Show where position, rotation and scale are in Unity, Unreal and Godot.
+4. Add goals, saved work, Arabic text, a short video and tests. New saved work also needs its name in the Rust list and in the backup check.
 
-It is done when every kind of saved lab work comes back from a backup, and a test proves it.
+It is done when a learner can place the box on a target from every side, on desktop and phone size.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 045.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 046.

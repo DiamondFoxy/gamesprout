@@ -51,7 +51,7 @@ export const articles: Article[] = [
     id: "restore",
     category: "Progress & backups",
     title: "Restore progress on a different device",
-    body: "Sign into the destination account, select the .gdqbackup file, and enter the password that protected the file. Restore replaces matching data in the destination account.",
+    body: "Sign into the destination account, select the .gdqbackup file, and enter the password that protected the file. Restore replaces matching data in the destination account. Saved lab work that is not in the backup stays.",
   },
   {
     id: "after-uninstall",

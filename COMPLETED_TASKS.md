@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 045 (25 December 2026)
+
+**Backups bring lab work back**
+
+- Restoring a progress backup works. Before, the app refused almost every real backup, because the last open page is stored as plain text.
+- Lab work that is not in the backup stays. Before, a restore would have removed everything saved after the backup.
+- A backup from a newer app version now says to update the app. All backup errors have Arabic text.
+- The Windows app check saves work in all six lab tabs, makes a backup, deletes the work and restores it, also in a second account.
+
 ## Checkpoint 044 (25 December 2026)
 
 **New lab videos**

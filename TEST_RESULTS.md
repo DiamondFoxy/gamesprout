@@ -6,7 +6,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
 | Unit tests (Vitest)                   | 481 passed                                                                                     |
-| Rust tests                            | 50 passed                                                                                      |
+| Rust tests                            | 56 passed                                                                                      |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                            |
 | Browser tests, desktop and phone size | 577 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Backups with lab work** (checkpoint 045)
+
+- The first try in the Windows app failed: a good backup was refused with "Invalid backup state." The new Rust tests had not shown it, because their backups had no last open page.
+- Windows app, after the fix: work in all six lab tabs was backed up, deleted and restored, and each one opens. An arm saved after the backup stayed. The same file works in a second account.
+- A wrong password, a file that is cut off and a file that is not a backup change nothing.
+- Rust: backups from before the labs or with only some labs remove nothing, damaged lab data stops the whole restore, and damaged data on the device does not stop a good backup.
+- Not tested: a backup file from a released version, the save window for the file, and restoring on Linux and Android.
 
 **New lab videos** (checkpoint 044)
 
@@ -65,7 +73,7 @@ In checkpoint 011 this test failed in two of its first four runs. In the failure
 - Browser tests, desktop and phone size: save, open, change, rename and delete a setup, all three labs, separate lists for two accounts and a guest, a full device, and Arabic.
 - Real Windows app: a guest saved a crate, and it moved into the new account. A guest, an admin and a second account did not see it. It opened again after a reload.
 
-Not tested: the Linux and Android apps with this change, and restoring a backup with saved lab work.
+Not tested: the Linux and Android apps with this change, and restoring a backup with saved lab work (done in checkpoint 045).
 
 **.deb with the local AI** (checkpoint 037)
 

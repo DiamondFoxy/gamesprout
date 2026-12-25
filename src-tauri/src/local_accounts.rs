@@ -504,7 +504,8 @@ fn merge_guest(tx: &rusqlite::Transaction<'_>, id: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<String, String> {
+/// Adds what only `guest` has. The value of the account wins.
+pub fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<String, String> {
     if !matches!(key, "guest-learning" | "guest-rewards" | "lab-device" | "lab-work" | "knowledge-device") {
         return Ok(existing.to_owned());
     }

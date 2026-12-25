@@ -104,6 +104,97 @@ const app = spawn(exe, [], {
     WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=" + port,
   },
 });
+/** Chooses a backup file in Settings, as a learner does. */
+async function restoreFile(page, backup, password) {
+  await page.evaluate(() => (location.hash = "#/settings?tab=Account"));
+  await page.getByLabel("Account or backup password").fill(password);
+  await page.getByLabel("Backup file").setInputFiles({
+    name: "test.gdqbackup",
+    mimeType: "application/octet-stream",
+    buffer: Buffer.from(backup),
+  });
+  await page.getByRole("button", { name: "Restore from backup" }).click();
+}
+/** Work of every lab tab: saved, backed up, deleted and brought back. */
+async function backupCheck(page, owner) {
+  const places = {
+    physics: "physics",
+    joints: "physics?tab=joints",
+    animation: "animation",
+    sprites: "animation?tab=sprites",
+    bones: "animation?tab=bones",
+    cinematics: "cinematics",
+  };
+  const shown = (target) => target.filter({ visible: true });
+  const open = async (id) => {
+    await page.evaluate((to) => (location.hash = "#/" + to), places[id]);
+    await expect(shown(page.getByLabel("Name of your work"))).toHaveCount(1);
+  };
+  const save = async (id, name) => {
+    await open(id);
+    await shown(page.getByLabel("Name of your work")).fill(name);
+    await shown(page.getByRole("button", { name: "Save as new" })).click();
+    await expect(shown(page.getByText(`Saved “${name}”.`))).toBeVisible();
+  };
+  const works = () =>
+    page.evaluate(async (owner) => {
+      const { invoke } = window.__TAURI_INTERNALS__;
+      const all = await invoke("local_profile_snapshot", { owner });
+      return JSON.parse(all["lab-work"]).state;
+    }, owner.id);
+  const accept = (dialog) => dialog.accept();
+  page.on("dialog", accept);
+  for (const id of Object.keys(places)) await save(id, "Kept " + id);
+  const before = await works();
+  // The save window of Windows cannot be used by a test, so ask for the text.
+  const backup = await page.evaluate(
+    (password) =>
+      window.__TAURI_INTERNALS__.invoke("local_backup", {
+        action: "export",
+        data: { password },
+      }),
+    owner.password,
+  );
+  for (const id of Object.keys(places)) {
+    await open(id);
+    await shown(
+      page.getByRole("button", { name: "Delete Kept " + id, exact: true }),
+    ).click();
+    await expect(shown(page.getByText(`Deleted “Kept ${id}”.`))).toBeVisible();
+  }
+  await save("bones", "Newer arm");
+  const after = await works();
+  expect(after.bones).toHaveLength(1);
+  for (const [file, password] of [
+    [backup, owner.password + "x"],
+    [backup.slice(0, -40), owner.password],
+    ["not a backup", owner.password],
+  ]) {
+    await restoreFile(page, file, password);
+    await expect(page.locator(".status.error")).toHaveText(
+      /^(Wrong backup password or a damaged file|Invalid backup format)\.$/,
+    );
+    expect(await works()).toEqual(after);
+  }
+  await restoreFile(page, backup, owner.password);
+  await expect(page.getByText("Progress restored.")).toBeVisible();
+  await page.screenshot({ path: join(shots, "backup.png") });
+  expect(await works()).toEqual({
+    ...before,
+    bones: [...before.bones, ...after.bones],
+  });
+  for (const id of Object.keys(places)) {
+    await open(id);
+    const name = "Kept " + id;
+    await shown(
+      page.getByRole("button", { name: "Open " + name, exact: true }),
+    ).click();
+    await expect(shown(page.getByText(`Opened “${name}”.`))).toBeVisible();
+  }
+  page.off("dialog", accept);
+  log("backup: the work of all six lab tabs came back, newer work stayed");
+  return backup;
+}
 /** Throwaway accounts in this test build's own data. All are deleted. */
 async function accountCheck(page) {
   const account = (action, data) =>
@@ -167,6 +258,7 @@ async function accountCheck(page) {
   await expect(page.locator(".saved-work")).toContainText("only your account");
   await expect(crate).toBeVisible();
   await page.screenshot({ path: join(shots, "saved-work.png") });
+  const backup = await backupCheck(page, first);
   await page.evaluate(() => (location.hash = "#/assistant"));
   await expect(toggle).toBeVisible();
   await expect(toggle).not.toBeChecked();
@@ -199,6 +291,11 @@ async function accountCheck(page) {
     "This chat was not found.",
   );
   await noCrate();
+  // The file also works in another account, with the password that made it.
+  await restoreFile(page, backup, first.password);
+  await expect(page.getByText("Progress restored.")).toBeVisible();
+  await lab();
+  await expect(crate).toBeVisible();
   await account("delete", { current: second.password });
 
   await account("signin", first);

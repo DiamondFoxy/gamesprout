@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix restoring a progress backup. The app refused good backups with "Invalid backup state." Backups made with older versions work again.
+- Keep lab work that is not in the backup when a backup is restored.
 - Add short videos for sprite sheets, joints and bones, and record the Physics, Animation and Cinematics Labs again.
 - Add bones to the Animation Lab: turn the bones of an arm, or pull its hand and let the bones follow.
 - Blend from one camera shot to the next in the Cinematics Lab, with a blend time and two speeds.

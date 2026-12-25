@@ -74,7 +74,7 @@ export function ProgressFile({ owner }: { owner?: string }) {
             if (
               window.confirm(
                 tr(
-                  "Restore progress from this backup and replace the matching data on this device?",
+                  "Restore progress from this backup and replace the matching data on this device? Lab work that is not in the backup stays.",
                 ),
               )
             )

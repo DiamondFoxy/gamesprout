@@ -220,7 +220,9 @@
 
 ## Saved work in the labs
 
-- It stays on one device. To move it, use the encrypted backup.
+- It stays on one device. To move it, use the encrypted backup. Guests cannot make one: they need an account first, which takes their work along.
+- Released versions before this fix refuse almost every backup with "Invalid backup state." The files are good. Restore them with a version that has the fix.
+- Restoring puts work from the backup back as it was, also when it was changed later. Two works can then have the same name.
 - All guests on a device share one list. The card says so.
 - Reached goals are not saved.
 - Two open web tabs can overwrite each other's list. The last one to save wins.
