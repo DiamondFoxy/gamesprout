@@ -5,7 +5,15 @@ import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { Button, Card, Heading, Locked, Status } from "../../components/ui";
+import {
+  Button,
+  Card,
+  Heading,
+  inEnglish,
+  Locked,
+  Status,
+} from "../../components/ui";
+import { locale, msg, tr } from "../../i18n";
 import type { Role } from "../learning/model";
 import { hasFeature } from "../pro/plans";
 import {
@@ -32,16 +40,36 @@ const pluginInfo: Record<
 > = {
   unity: {
     folder: "Assets/GameDevLearningHelper",
-    pick: "Choose your Unity project folder (the one with Assets and ProjectSettings)",
-    open: "Open the project in Unity. The GameSprout window opens by itself; you can also use Window → GameSprout.",
+    pick: msg(
+      "Choose your Unity project folder (the one with Assets and ProjectSettings)",
+    ),
+    open: msg(
+      "Open the project in Unity. The GameSprout window opens by itself; you can also use Window → GameSprout.",
+    ),
   },
   unreal: {
     folder: "Plugins/GameDevLearningHelper",
-    pick: "Choose your Unreal project folder (the one with the .uproject file)",
-    open: "Open the project in Unreal and choose Yes when it asks to build the plugin. Then use Window → GameSprout.",
-    note: "Unreal builds the plugin the first time you open the project. This needs Visual Studio 2022 with the “Game development with C++” workload.",
+    pick: msg(
+      "Choose your Unreal project folder (the one with the .uproject file)",
+    ),
+    open: msg(
+      "Open the project in Unreal and choose Yes when it asks to build the plugin. Then use Window → GameSprout.",
+    ),
+    note: msg(
+      "Unreal builds the plugin the first time you open the project. This needs Visual Studio 2022 with the “Game development with C++” workload.",
+    ),
   },
 };
+/** Messages from the desktop app that contain a file name or a reason. */
+function engineError(text: string) {
+  const start = /^Could not start the editor: ([\s\S]*)$/.exec(text);
+  if (start)
+    return tr("Could not start the editor: {reason}", { reason: start[1] });
+  const choose = /^Choose an installed (.+) executable\.$/.exec(text);
+  if (choose)
+    return tr("Choose an installed {name} executable.", { name: choose[1] });
+  return tr(text);
+}
 export const useEngines = create<{
   saved: Partial<Record<Engine, Editor>>;
   recent: Project[];
@@ -108,7 +136,9 @@ export function EngineConnect({ role }: { role: Role }) {
       await task();
     } catch (error) {
       setFailed(true);
-      setMessage(error instanceof Error ? error.message : String(error));
+      setMessage(
+        engineError(error instanceof Error ? error.message : String(error)),
+      );
     } finally {
       setBusy(false);
     }
@@ -117,7 +147,7 @@ export function EngineConnect({ role }: { role: Role }) {
     return run(async () => {
       const path = await open({
         multiple: false,
-        title: "Choose " + engines[engine] + " executable",
+        title: tr("Choose {name} executable", { name: engines[engine] }),
       });
       if (path) save(await invoke<Editor>("validate_engine", { engine, path }));
     });
@@ -128,11 +158,15 @@ export function EngineConnect({ role }: { role: Role }) {
         engine !== "unreal"
           ? {
               directory: true,
-              title: "Choose the " + engines[engine] + " project folder",
+              title: tr("Choose the {name} project folder", {
+                name: engines[engine],
+              }),
             }
           : {
-              title: "Choose the Unreal project file",
-              filters: [{ name: "Unreal Project", extensions: ["uproject"] }],
+              title: tr("Choose the Unreal project file"),
+              filters: [
+                { name: tr("Unreal Project"), extensions: ["uproject"] },
+              ],
             },
       );
       if (path) setProjectChoice({ path, engine, opened: "" });
@@ -144,7 +178,7 @@ export function EngineConnect({ role }: { role: Role }) {
       (e) => e.engine === projectChoice.engine,
     );
     if (!editor) {
-      setMessage("Connect the editor first.");
+      setMessage(tr("Connect the editor first."));
       setFailed(true);
       return;
     }
@@ -156,7 +190,7 @@ export function EngineConnect({ role }: { role: Role }) {
       });
       opened(editor.engine, projectChoice.path);
       setProjectChoice(null);
-      setMessage(engines[editor.engine] + " started.");
+      setMessage(tr("{name} started.", { name: engines[editor.engine] }));
     });
   }
   function download(engine: Engine, kind: "starter" | "helper") {
@@ -167,19 +201,19 @@ export function EngineConnect({ role }: { role: Role }) {
               directory: true,
               title:
                 engine === "godot"
-                  ? "Choose the project to install the helper in"
-                  : pluginInfo[engine].pick,
+                  ? tr("Choose the project to install the helper in")
+                  : tr(pluginInfo[engine].pick),
             })
           : null;
       if (kind === "helper" && desktop && !project) return;
       const response = await fetch(
         import.meta.env.BASE_URL + "engine/" + engine + "-" + kind + ".zip",
       );
-      if (!response.ok) throw new Error("Could not download the file.");
+      if (!response.ok) throw new Error(tr("Could not download the file."));
       if (project) {
         const bytes = new Uint8Array(await response.arrayBuffer());
         if (bytes.length > 5 * 1024 * 1024)
-          throw new Error("The helper exceeds 5 MB.");
+          throw new Error(tr("The helper exceeds 5 MB."));
         await invoke("install_helper", {
           engine,
           project,
@@ -187,24 +221,28 @@ export function EngineConnect({ role }: { role: Role }) {
         });
         if (engine === "godot") {
           setMessage(
-            "Helper installed. Enable it in Project Settings → Plugins.",
+            tr("Helper installed. Enable it in Project Settings → Plugins."),
           );
           return;
         }
         installed(engine, project);
         setConfirm(null);
-        setMessage("Plugin installed. " + pluginInfo[engine].open);
+        setMessage(tr("Plugin installed.") + " " + tr(pluginInfo[engine].open));
         return;
       }
       downloadBlob(await response.blob(), engine + "-" + kind + ".zip");
       setMessage(
         kind === "helper"
           ? engine === "unity"
-            ? "Extract the helper archive into the Assets folder in Unity."
+            ? tr("Extract the helper archive into the Assets folder in Unity.")
             : engine === "godot"
-              ? "Extract the helper into the Godot addons folder, then enable it in Project Settings."
-              : "Extract the helper into the Plugins directory of your Unreal project, then reopen the project."
-          : "Starter project downloaded.",
+              ? tr(
+                  "Extract the helper into the Godot addons folder, then enable it in Project Settings.",
+                )
+              : tr(
+                  "Extract the helper into the Plugins directory of your Unreal project, then reopen the project.",
+                )
+          : tr("Starter project downloaded."),
       );
     });
   }
@@ -214,27 +252,32 @@ export function EngineConnect({ role }: { role: Role }) {
       <Card key={engine}>
         <div className="row">
           <div>
-            <h2>{engines[engine]}</h2>
+            <h2 {...inEnglish}>{engines[engine]}</h2>
             <p className="small">
-              {editor?.version ??
-                (detected.isFetching
-                  ? "Checking installations…"
-                  : "No editor detected")}
+              {editor
+                ? tr(editor.version)
+                : detected.isFetching
+                  ? tr("Checking installations…")
+                  : tr("No editor detected")}
             </p>
           </div>
           <span className={"badge " + (editor ? "free" : "danger")}>
-            {editor ? "Connected" : "Not Found"}
+            {editor ? tr("Connected") : tr("Not found")}
           </span>
         </div>
         <div className="row engine-path">
-          <code>
-            {editor?.path ?? "Choose your editor executable to connect."}
-          </code>
+          {editor ? (
+            <code>{editor.path}</code>
+          ) : (
+            <span className="small muted">
+              {tr("Choose your editor executable to connect.")}
+            </span>
+          )}
           <Button
             disabled={!desktop || busy}
             onClick={() => void browse(engine)}
           >
-            Browse
+            {tr("Browse")}
           </Button>
         </div>
         <div className="actions">
@@ -243,18 +286,18 @@ export function EngineConnect({ role }: { role: Role }) {
             disabled={!desktop || !editor || busy}
             onClick={() => void pickProject(engine)}
           >
-            Open in Engine
+            {tr("Open in Engine")}
           </Button>
           {pro ? (
             <Button
               disabled={busy}
               onClick={() => void download(engine, "starter")}
             >
-              Download Starter
+              {tr("Download Starter")}
             </Button>
           ) : (
             <Link className="button" to="/pro">
-              <Locked>Download Starter (Pro)</Locked>
+              <Locked>{tr("Download Starter (Pro)")}</Locked>
             </Link>
           )}
           {engine === "godot" &&
@@ -263,11 +306,11 @@ export function EngineConnect({ role }: { role: Role }) {
                 disabled={busy}
                 onClick={() => void download(engine, "helper")}
               >
-                Install Helper Plugin
+                {tr("Install Helper Plugin")}
               </Button>
             ) : (
               <Link className="button" to="/pro">
-                <Locked>Install Helper Plugin</Locked>
+                <Locked>{tr("Install Helper Plugin")}</Locked>
               </Link>
             ))}
         </div>
@@ -278,53 +321,66 @@ export function EngineConnect({ role }: { role: Role }) {
     const client = connectedClient(clients, engine);
     const project = plugins[engine];
     const info = pluginInfo[engine];
+    const adds = tr(
+      "Adds the folder {folder} to the project you choose. Nothing else in the project changes.",
+    ).split("{folder}");
     return (
       <Card key={engine} className="stack plugin-card">
         <div className="row">
-          <h3>{engines[engine]} plugin</h3>
+          <h3>{tr("{name} plugin", { name: engines[engine] })}</h3>
           <span
             className={"badge " + (client ? "free" : project ? "" : "danger")}
           >
             {client
-              ? "Connected"
+              ? tr("Connected")
               : project
-                ? "Installed · waiting"
-                : "Not installed"}
+                ? tr("Installed · waiting")
+                : tr("Not installed")}
           </span>
         </div>
         <p className="small">
-          Shows your level, gems, progress and the current task’s steps inside{" "}
-          {engine === "unity" ? "Unity" : "Unreal Engine 5"}. Tick a step there
-          and it ticks here too.
+          {tr(
+            "Shows your level, gems, progress and the current task’s steps inside {name}. Tick a step there and it ticks here too.",
+            { name: engine === "unity" ? "Unity" : "Unreal Engine 5" },
+          )}
         </p>
         {client && (
           <p className="small">
-            Connected to <strong>{client.project || "a project"}</strong>
+            {tr("Connected to")}{" "}
+            <strong dir="auto">{client.project || tr("a project")}</strong>
           </p>
         )}
         {!client && project && (
           <p className="small muted">
-            Installed in {project}. {info.open}
+            {tr("Installed in {folder}.", { folder: project })} {tr(info.open)}
           </p>
         )}
         {confirm === engine ? (
           <div
             className="stack plugin-confirm"
             role="group"
-            aria-label={"Install the " + engines[engine] + " plugin"}
+            aria-label={tr("Install the {name} plugin", {
+              name: engines[engine],
+            })}
           >
-            <strong>Install the {engines[engine]} plugin?</strong>
+            <strong>
+              {tr("Install the {name} plugin?", { name: engines[engine] })}
+            </strong>
             <ul className="small">
               <li>
-                Adds the folder <code>{info.folder}</code> to the project you
-                choose. Nothing else in the project changes.
+                {adds[0]}
+                <code>{info.folder}</code>
+                {adds[1]}
               </li>
               <li>
-                Connects only to this app on this computer. Nothing is sent to
-                the internet.
+                {tr(
+                  "Connects only to this app on this computer. Nothing is sent to the internet.",
+                )}
               </li>
-              <li>You can remove it at any time by deleting that folder.</li>
-              {info.note && <li>{info.note}</li>}
+              <li>
+                {tr("You can remove it at any time by deleting that folder.")}
+              </li>
+              {info.note && <li>{tr(info.note)}</li>}
             </ul>
             <div className="actions">
               <Button
@@ -332,7 +388,7 @@ export function EngineConnect({ role }: { role: Role }) {
                 disabled={busy || !desktop}
                 onClick={() => void download(engine, "helper")}
               >
-                Choose project and install
+                {tr("Choose project and install")}
               </Button>
               <Button
                 disabled={busy}
@@ -346,33 +402,36 @@ export function EngineConnect({ role }: { role: Role }) {
                           "-helper.zip",
                       );
                       if (!response.ok)
-                        throw new Error("Could not download the file.");
+                        throw new Error(tr("Could not download the file."));
                       downloadBlob(
                         await response.blob(),
                         engine + "-plugin.zip",
                       );
                       setConfirm(null);
                       setMessage(
-                        "Plugin downloaded. Unzip it into " +
-                          info.folder.split("/")[0] +
-                          " in your project.",
+                        tr(
+                          "Plugin downloaded. Unzip it into {folder} in your project.",
+                          { folder: info.folder.split("/")[0] },
+                        ),
                       );
                     });
                   } else void download(engine, "helper");
                 }}
               >
-                Download ZIP instead
+                {tr("Download ZIP instead")}
               </Button>
-              <Button onClick={() => setConfirm(null)}>Cancel</Button>
+              <Button onClick={() => setConfirm(null)}>{tr("Cancel")}</Button>
             </div>
           </div>
         ) : pluginAllowed ? (
           <Button disabled={busy} onClick={() => setConfirm(engine)}>
-            {project ? "Install in another project…" : "Install plugin…"}
+            {project
+              ? tr("Install in another project…")
+              : tr("Install plugin…")}
           </Button>
         ) : (
           <Link className="button" to="/pro">
-            <Locked>Plus or Pro</Locked>
+            <Locked>{tr("Plus or Pro")}</Locked>
           </Link>
         )}
       </Card>
@@ -381,13 +440,15 @@ export function EngineConnect({ role }: { role: Role }) {
   return (
     <>
       <Heading
-        title="Engine Connect"
-        subtitle="Connect Unity, Unreal Engine, and Godot to open local projects and use editor helpers."
+        title={tr("Engine Connect")}
+        subtitle={tr(
+          "Connect Unity, Unreal Engine, and Godot to open local projects and use editor helpers.",
+        )}
       />
       {!desktop && (
         <div className="row engine-platform">
           <span className="bar">
-            Connect editors in the Windows or Linux app.
+            {tr("Connect editors in the Windows or Linux app.")}
           </span>
           <Button
             onClick={() =>
@@ -397,17 +458,20 @@ export function EngineConnect({ role }: { role: Role }) {
                 const web = base.startsWith("http") ? base : "";
                 await openExternal(
                   "mailto:?subject=" +
-                    encodeURIComponent("Open Engine Connect on my computer") +
+                    encodeURIComponent(
+                      tr("Open Engine Connect on my computer"),
+                    ) +
                     "&body=" +
                     encodeURIComponent(
-                      "Open Engine Connect in the desktop app. " +
+                      tr("Open Engine Connect in the desktop app.") +
+                        " " +
                         (web ? web + "/#/engine" : ""),
                     ),
                 );
               })
             }
           >
-            Send to my computer
+            {tr("Send to my computer")}
           </Button>
         </div>
       )}
@@ -417,11 +481,11 @@ export function EngineConnect({ role }: { role: Role }) {
             onClick={() => void detected.refetch()}
             disabled={detected.isFetching}
           >
-            Scan for editors
+            {tr("Scan for editors")}
           </Button>
           {detected.isError && (
             <Status error>
-              Editor detection failed. Try browsing to the executable.
+              {tr("Editor detection failed. Try browsing to the executable.")}
             </Status>
           )}
         </div>
@@ -431,30 +495,32 @@ export function EngineConnect({ role }: { role: Role }) {
         {renderEditor("unity")}
         {renderEditor("unreal")}
       </div>
-      <h2>Editor plugins</h2>
+      <h2>{tr("Editor plugins")}</h2>
       <div className="split">{pluginEngines.map(renderPlugin)}</div>
       {projectChoice && (
         <Card className="dashboard-stats">
-          <h2>Open local project</h2>
-          <p>{projectChoice.path}</p>
+          <h2>{tr("Open local project")}</h2>
+          <p dir="auto">{projectChoice.path}</p>
           <div className="actions">
             <Button variant="primary" disabled={busy} onClick={start}>
-              Open project
+              {tr("Open project")}
             </Button>
-            <Button onClick={() => setProjectChoice(null)}>Cancel</Button>
+            <Button onClick={() => setProjectChoice(null)}>
+              {tr("Cancel")}
+            </Button>
           </div>
         </Card>
       )}
       <Card className="dashboard-stats">
-        <h2>Recent Starter Projects</h2>
+        <h2>{tr("Recent Starter Projects")}</h2>
         {recent.length ? (
           recent.map((project) => (
             <div className="row list-item" key={project.path}>
               <div>
-                <h3>{project.path.split(/[\\/]/).at(-1)}</h3>
+                <h3 dir="auto">{project.path.split(/[\\/]/).at(-1)}</h3>
                 <p className="small">
-                  {project.path} ·{" "}
-                  {new Date(project.opened).toLocaleDateString()}
+                  <bdi {...inEnglish}>{project.path}</bdi> ·{" "}
+                  {new Date(project.opened).toLocaleDateString(locale())}
                 </p>
               </div>
               <Button
@@ -472,7 +538,7 @@ export function EngineConnect({ role }: { role: Role }) {
             </div>
           ))
         ) : (
-          <p>Projects you open from here will appear in this list.</p>
+          <p>{tr("Projects you open from here will appear in this list.")}</p>
         )}
       </Card>
       <CreativeSoftware />

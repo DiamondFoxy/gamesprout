@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 015 (25 December 2026)
+
+**Arabic, fifth part: Engine Connect and Create**
+
+- In Arabic, right to left: Engine Connect with its plugins, software list and messages, and Create with all 28 nodes, their explanations, assets, sounds, the offline assistant, the visual scripting tutorials and the community store.
+- The node graph, the game scene and the movement buttons stay left to right, so the Left button is on the left.
+- A game exported while the app is in Arabic shows its built-in texts in Arabic.
+- Fixed in every language: the Create page was wider than a phone screen because of the file picker.
+- Pictures are in `design/arabic/`.
+
 ## Checkpoint 014 (25 December 2026)
 
 **Arabic, fourth part: Code Lab, My Code and the mistakes page**

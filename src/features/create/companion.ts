@@ -1,53 +1,78 @@
+import { msg, tr } from "../../i18n";
 import type { Block, Game } from "./game";
 
 export const nodeHelp: Record<Block, string> = {
-  "On Start": "Runs its connected actions once when the game starts.",
-  "On Key Pressed":
+  "On Start": msg("Runs its connected actions once when the game starts."),
+  "On Key Pressed": msg(
     "Runs connected actions when a key is pressed. Move also reads held arrow keys.",
-  "On Collision":
+  ),
+  "On Collision": msg(
     "Runs when the player touches a collectible. Connect it to Add Score to award points.",
-  "Every X Seconds":
+  ),
+  "Every X Seconds": msg(
     "Runs its wires on a repeating schedule. Set the value in seconds.",
-  "On Click": "Runs its actions when the scene is clicked or tapped.",
-  Move: "Moves the player with the arrow keys. Set the value in pixels per second.",
-  Jump: "Pushes the grounded player upward. Connect it to On Key Pressed, then use Space.",
-  "Add Score": "Adds the value to the current score whenever the node runs.",
-  Gravity: "Applies downward acceleration. Use zero to turn gravity off.",
-  Collider:
+  ),
+  "On Click": msg("Runs its actions when the scene is clicked or tapped."),
+  Move: msg(
+    "Moves the player with the arrow keys. Set the value in pixels per second.",
+  ),
+  Jump: msg(
+    "Pushes the grounded player upward. Connect it to On Key Pressed, then use Space.",
+  ),
+  "Add Score": msg(
+    "Adds the value to the current score whenever the node runs.",
+  ),
+  Gravity: msg("Applies downward acceleration. Use zero to turn gravity off."),
+  Collider: msg(
     "Use 1 to detect collectible collisions or 0 to turn detection off.",
-  "Show Text": "Shows the text from the inspector on screen.",
-  "Set Velocity": "Sets vertical speed. Negative values move up.",
-  Spawn:
+  ),
+  "Show Text": msg("Shows the text from the inspector on screen."),
+  "Set Velocity": msg("Sets vertical speed. Negative values move up."),
+  Spawn: msg(
     "Places a collectible at the horizontal position specified by the value.",
-  Destroy: "Removes the first remaining collectible.",
-  "Play Sound":
+  ),
+  Destroy: msg("Removes the first remaining collectible."),
+  "Play Sound": msg(
     "Plays a short synthesized square-wave sound. The value is its pitch in hertz.",
-  "Change Scene":
+  ),
+  "Change Scene": msg(
     "Loads the scene selected in the inspector. Each scene has its own objects and node graph.",
-  If: "Runs the next node only when the incoming value is nonzero.",
-  Compare:
+  ),
+  If: msg("Runs the next node only when the incoming value is nonzero."),
+  Compare: msg(
     "Outputs 1 when the incoming value is at least the inspector value, otherwise 0.",
-  "And / Or":
+  ),
+  "And / Or": msg(
     "Combines the incoming value with the inspector value. Enter OR to use either input; the default is AND.",
-  Random: "Outputs a random whole number from zero up to the value, exclusive.",
-  "Get Variable": "Reads the named variable. An unset variable returns zero.",
-  "Set Variable":
+  ),
+  Random: msg(
+    "Outputs a random whole number from zero up to the value, exclusive.",
+  ),
+  "Get Variable": msg(
+    "Reads the named variable. An unset variable returns zero.",
+  ),
+  "Set Variable": msg(
     "Stores the inspector value under the name in the text field.",
-  Timer: "Waits the specified seconds once, then runs the next node.",
-  Bounce: "Sets ground rebound strength. Use a value from 0 to 1.",
-  "Score Label": "Shows the score for a nonzero value, or hides it for zero.",
-  "Health Bar": "Draws a health bar, with a value from 0 to 100.",
-  Button:
+  ),
+  Timer: msg("Waits the specified seconds once, then runs the next node."),
+  Bounce: msg("Sets ground rebound strength. Use a value from 0 to 1."),
+  "Score Label": msg(
+    "Shows the score for a nonzero value, or hides it for zero.",
+  ),
+  "Health Bar": msg("Draws a health bar, with a value from 0 to 100."),
+  Button: msg(
     "Shows an Action button in the scene. Its output runs when the button is clicked.",
-  "Game Over Screen":
+  ),
+  "Game Over Screen": msg(
     "Stops player movement and displays the game-over message.",
+  ),
 };
 
 export function diagnose(game: Game) {
   const findings: string[] = [];
   if (!game.nodes.some((node) => node.block === "On Start"))
     findings.push(
-      "There is no On Start node. Add one to configure starting values.",
+      tr("There is no On Start node. Add one to configure starting values."),
     );
   if (
     game.nodes.some(
@@ -56,17 +81,21 @@ export function diagnose(game: Game) {
         !game.wires.some((wire) => wire.target === node.id),
     )
   )
-    findings.push("Connect the Move node to On Key Pressed.");
+    findings.push(tr("Connect the Move node to On Key Pressed."));
   if (
     game.nodes.some((node) => node.block === "On Collision") &&
     !game.coins.some((asset) => asset.kind !== "Tile")
   )
     findings.push(
-      "Place a coin or gem in the scene to trigger On Collision. Also check that any Collider node is enabled.",
+      tr(
+        "Place a coin or gem in the scene to trigger On Collision. Also check that any Collider node is enabled.",
+      ),
     );
   return (
     findings.join(" ") ||
-    "The graph has no obvious wiring problems. Press Play and focus the scene to test input."
+    tr(
+      "The graph has no obvious wiring problems. Press Play and focus the scene to test input.",
+    )
   );
 }
 

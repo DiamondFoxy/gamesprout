@@ -306,7 +306,7 @@ export function runGame(
           score += target.value;
           break;
         case "Show Text":
-          message = target.text || "Event fired";
+          message = target.text || text("Event fired");
           break;
         case "Set Velocity":
           velocity = target.value;
@@ -388,7 +388,7 @@ export function runGame(
           continue;
         case "Game Over Screen":
           gameOver = true;
-          message = target.text || "Game over";
+          message = target.text || text("Game over");
           break;
       }
       execute(next, delta, key, output, seen);

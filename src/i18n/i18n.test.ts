@@ -15,6 +15,9 @@ import { resources } from "../features/resources/list";
 import { comparison, defaultPlans } from "../features/pro/plans";
 import { controls, goals, places } from "../features/physics/lessons";
 import * as animation from "../features/animation/lessons";
+import { studioAssets, studioSounds } from "../features/create/assets";
+import { blocks, templates } from "../features/create/game";
+import { software } from "../features/engine/software";
 import * as cinematics from "../features/cinematics/lessons";
 import ar from "./ar.json";
 import { tr } from ".";
@@ -111,6 +114,12 @@ describe("Arabic interface", () => {
       ...comparison.map(([name]) => name),
       ...Object.values(defaultPlans).filter(Array.isArray).flat(),
       ...resources.flatMap((item) => [item.about, item.note ?? "All"]),
+      ...[...blocks, ...templates],
+      ...studioAssets.map((asset) => asset.name),
+      ...studioSounds.flatMap(([name, category]) => [name, category]),
+      ...software.map((tool) => tool.transfer),
+      ...["Detected installation", "Manually selected"],
+      ...["up", "down", "left", "right"],
       ...slices.map(([, label]) => label),
       ...frameStyles,
       ...(["guest", "free", "plus", "pro", "admin"] as const).map(planName),
@@ -131,6 +140,9 @@ describe("Arabic interface", () => {
       "src/features/rewards/model.ts",
       "src/features/lab/service.ts",
       "src-tauri/src/engines/lab.rs",
+      "src-tauri/src/engines.rs",
+      "src-tauri/src/engines/helper.rs",
+      "src-tauri/src/software.rs",
     ].flatMap((file) =>
       [
         ...readFileSync(file, "utf8").matchAll(/"([A-Z][^"{}\n]{8,}[.!?])"/g),

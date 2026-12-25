@@ -327,6 +327,9 @@ try {
     ["code-lab", "#/code-lab"],
     ["my-code", "#/my-code"],
     ["review", "#/review"],
+    ["engine", "#/engine"],
+    ["create", "#/create"],
+    ["visual-tutorials", "#/create/tutorials"],
   ]) {
     await go(hash);
     await expect(page.locator("main h1").first()).toHaveText(

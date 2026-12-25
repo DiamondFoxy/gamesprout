@@ -23,7 +23,21 @@ import { formatPrice } from "../account/settings-data";
 import { useEarnedUnlocks } from "../rewards/unlocks";
 import { useOwnedRewards } from "../rewards/earned";
 import { rewardPackAssets } from "./assets";
+import { language, msg, tr, useLanguage } from "../../i18n";
 import "./studio.css";
+
+/** Scenes keep the name the learner gave them; only the first has a default. */
+const sceneLabel = (name: string) => (name === "Main" ? tr("Main") : name);
+const assetLabel = (name: string) =>
+  language() === "en" ? name.toLowerCase() : tr(name);
+const gameTexts = [
+  msg("Score:"),
+  msg("Action"),
+  msg("Click to score"),
+  msg("Arrow keys to move"),
+  msg("Event fired"),
+  msg("Game over"),
+];
 
 function download(name: string, file: Blob) {
   const url = URL.createObjectURL(file);
@@ -41,12 +55,18 @@ export function GamePreview({
   game: Game;
   playing: boolean;
 }) {
+  const language = useLanguage();
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    return runGame(canvas, playing ? game : { ...game, wires: [] });
-  }, [game, playing]);
+    return runGame(
+      canvas,
+      playing ? game : { ...game, wires: [] },
+      undefined,
+      tr,
+    );
+  }, [game, playing, language]);
   const sendKey = (type: string, key: string) =>
     ref.current?.dispatchEvent(new KeyboardEvent(type, { key }));
   return (
@@ -56,22 +76,23 @@ export function GamePreview({
         width={400}
         height={220}
         tabIndex={0}
-        aria-label="Game scene"
+        aria-label={tr("Game scene")}
         data-guide-target="scene"
       />
       {playing && game.template !== "Clicker" && (
-        <div className="studio-tools">
+        // The arrows keep their places on screen in every language.
+        <div className="studio-tools" dir="ltr">
           {(game.template === "Platformer"
             ? [
-                ["Left", "ArrowLeft"],
-                ["Right", "ArrowRight"],
-                ["Jump", " "],
+                [msg("Left"), "ArrowLeft"],
+                [msg("Right"), "ArrowRight"],
+                [msg("Jump"), " "],
               ]
             : [
-                ["Left", "ArrowLeft"],
-                ["Right", "ArrowRight"],
-                ["Up", "ArrowUp"],
-                ["Down", "ArrowDown"],
+                [msg("Left"), "ArrowLeft"],
+                [msg("Right"), "ArrowRight"],
+                [msg("Up"), "ArrowUp"],
+                [msg("Down"), "ArrowDown"],
               ]
           ).map(([label, key]) => (
             <button
@@ -84,7 +105,7 @@ export function GamePreview({
               }}
               onLostPointerCapture={() => sendKey("keyup", key)}
             >
-              {label}
+              {tr(label)}
             </button>
           ))}
         </div>
@@ -108,49 +129,53 @@ export function CommunityStore() {
   const [message, setMessage] = useState("");
   const listings = [
     {
-      name: "Forest tiles",
+      name: msg("Forest tiles"),
       price: 1.25,
-      description: "Ground colors for a woodland level.",
+      description: msg("Ground colors for a woodland level."),
     },
     {
-      name: "Treasure icons",
+      name: msg("Treasure icons"),
       price: 0.75,
-      description: "Coins and gems for pickups and rewards.",
+      description: msg("Coins and gems for pickups and rewards."),
     },
     {
-      name: "Arcade gems",
+      name: msg("Arcade gems"),
       price: 1.5,
-      description: "Bright pickups for a score challenge.",
+      description: msg("Bright pickups for a score challenge."),
     },
   ];
   return (
     <div className="stack">
       <header className="page-heading">
         <div>
-          <h1>Community store</h1>
-          <p>Demo marketplace · purchases are simulated.</p>
+          <h1>{tr("Community store")}</h1>
+          <p>{tr("Demo marketplace · purchases are simulated.")}</p>
         </div>
       </header>
-      <p>Creators earn 85%, platform fee 15%.</p>
+      <p>{tr("Creators earn 85%, platform fee 15%.")}</p>
       <div className="studio-tools">
         {listings.map((listing) => (
           <article className="card stack" key={listing.name}>
-            <h2>{listing.name}</h2>
-            <p>{listing.description}</p>
+            <h2>{tr(listing.name)}</h2>
+            <p>{tr(listing.description)}</p>
             <button
               className="button"
               onClick={() =>
-                setMessage("Demo purchase completed for " + listing.name + ".")
+                setMessage(
+                  tr("Demo purchase completed for {name}.", {
+                    name: tr(listing.name),
+                  }),
+                )
               }
             >
-              Demo purchase (no payment taken) ·{" "}
+              {tr("Demo purchase (no payment taken)")} ·{" "}
               {formatPrice(listing.price, "BHD")}
             </button>
           </article>
         ))}
       </div>
       <p role="status">{message}</p>
-      <Link to="/create">Back to Create</Link>
+      <Link to="/create">{tr("Back to Create")}</Link>
     </div>
   );
 }
@@ -200,7 +225,7 @@ function ProjectStudio({
     try {
       localStorage.setItem(storageKey, JSON.stringify(projects));
     } catch {
-      setMessage("Your browser could not save these projects.");
+      setMessage(tr("Your browser could not save these projects."));
     }
   }, [projects, storageKey]);
 
@@ -235,13 +260,13 @@ function ProjectStudio({
       <div className="stack">
         <header className="page-heading">
           <div>
-            <h1>Create</h1>
-            <p>Build your first game without writing code.</p>
+            <h1>{tr("Create")}</h1>
+            <p>{tr("Build your first game without writing code.")}</p>
           </div>
         </header>
-        <h2>New project</h2>
-        <Link to="/create/tutorials">Visual scripting tutorials</Link>
-        <Link to="/create/store">Community store</Link>
+        <h2>{tr("New project")}</h2>
+        <Link to="/create/tutorials">{tr("Visual scripting tutorials")}</Link>
+        <Link to="/create/store">{tr("Community store")}</Link>
         <div className="studio-tools">
           {templates.map((template) => (
             <button
@@ -256,26 +281,27 @@ function ProjectStudio({
               }
               disabled={atLimit}
               onClick={() => {
-                const project = makeGame(template);
+                const project = { ...makeGame(template), name: tr(template) };
                 add(project);
                 if (template === "Platformer")
                   recordStudyAction("create", project.id);
               }}
             >
-              {template}
+              {tr(template)}
             </button>
           ))}
         </div>
         {atLimit && (
           <p>
             {unlocks.extraProject
-              ? "You’ve unlocked a third project slot."
-              : "Free includes two projects."}{" "}
-            <Link to="/pro">See the Pro plan</Link> for unlimited projects.
+              ? tr("You’ve unlocked a third project slot.")
+              : tr("Free includes two projects.")}{" "}
+            <Link to="/pro">{tr("See the Pro plan")}</Link>{" "}
+            {tr("for unlimited projects.")}
           </p>
         )}
-        <label>
-          Import project{" "}
+        <label className="studio-import">
+          {tr("Import project")}{" "}
           <input
             type="file"
             accept=".gdproj"
@@ -289,16 +315,17 @@ function ProjectStudio({
                 if (!validProject(data)) throw Error();
                 add({ ...data, id: crypto.randomUUID() });
               } catch {
-                setMessage("Choose a valid .gdproj file under 1 MB.");
+                setMessage(tr("Choose a valid .gdproj file under 1 MB."));
               }
             }}
           />
         </label>
-        <h2>Your projects</h2>
+        <h2>{tr("Your projects")}</h2>
         <div className="studio-tools">
           {projects.map((project) => (
             <button
               className="button"
+              dir="auto"
               key={project.id}
               onClick={() => open(project.id)}
             >
@@ -336,7 +363,7 @@ function ProjectStudio({
           option.name.toLowerCase() === name.toLowerCase(),
       )
     ) {
-      setMessage("Enter a unique scene name.");
+      setMessage(tr("Enter a unique scene name."));
       return;
     }
     if (addScene) {
@@ -374,7 +401,7 @@ function ProjectStudio({
           : node,
       ),
     });
-    setMessage(sound[0] + " assigned to Play Sound.");
+    setMessage(tr("{name} assigned to Play Sound.", { name: tr(sound[0]) }));
   };
   const placeAsset = (
     asset: { kind: "Coin" | "Gem" | "Tile"; color: string },
@@ -390,7 +417,9 @@ function ProjectStudio({
   const connect = (wire: { source: string; target: string }) => {
     if (!validWire(game, wire)) {
       setMessage(
-        "Connect a node output to a logic or action input. Duplicate links and loops are invalid.",
+        tr(
+          "Connect a node output to a logic or action input. Duplicate links and loops are invalid.",
+        ),
       );
       return;
     }
@@ -407,27 +436,29 @@ function ProjectStudio({
     <div className="stack">
       <header className="page-heading">
         <div>
-          <h1>{game.name}</h1>
-          <p>Connect an event to an action to change how your game plays.</p>
+          <h1 dir="auto">{game.name}</h1>
+          <p>
+            {tr("Connect an event to an action to change how your game plays.")}
+          </p>
         </div>
       </header>
       <div className="studio-tools">
         <label>
-          Active scene{" "}
+          {tr("Active scene")}{" "}
           <select
-            aria-label="Active scene"
+            aria-label={tr("Active scene")}
             value={scene.id}
             onChange={(event) => switchTo(event.target.value)}
           >
             {sceneOptions.map((option) => (
               <option key={option.id} value={option.id}>
-                {option.name}
+                {sceneLabel(option.name)}
               </option>
             ))}
           </select>
         </label>
         <label>
-          Scene name{" "}
+          {tr("Scene name")}{" "}
           <input
             value={sceneName}
             maxLength={50}
@@ -435,10 +466,10 @@ function ProjectStudio({
           />
         </label>
         <button className="button" onClick={() => changeSceneName(true)}>
-          Add scene
+          {tr("Add scene")}
         </button>
         <button className="button" onClick={() => changeSceneName(false)}>
-          Rename scene
+          {tr("Rename scene")}
         </button>
         <button
           className="button"
@@ -453,12 +484,12 @@ function ProjectStudio({
             edit(selectScene(game, remaining[0], remaining));
           }}
         >
-          Delete scene
+          {tr("Delete scene")}
         </button>
       </div>
       <div className="studio-tools">
         <button className="button" onClick={() => open("")}>
-          Projects
+          {tr("Projects")}
         </button>
         <button
           className="button primary"
@@ -469,7 +500,7 @@ function ProjectStudio({
           }}
           data-guide-target="play"
         >
-          {playing ? "Stop" : "Play"}
+          {playing ? tr("Stop") : tr("Play")}
         </button>
         <button
           className="button"
@@ -480,7 +511,7 @@ function ProjectStudio({
             setFuture([game, ...future]);
           }}
         >
-          Undo
+          {tr("Undo")}
         </button>
         <button
           className="button"
@@ -491,7 +522,7 @@ function ProjectStudio({
             setPast([...past, game]);
           }}
         >
-          Redo
+          {tr("Redo")}
         </button>
         <button
           className="button"
@@ -499,20 +530,30 @@ function ProjectStudio({
             download("game.gdproj", new Blob([JSON.stringify(game)]))
           }
         >
-          Export project
+          {tr("Export project")}
         </button>
         <button
           className="button"
           onClick={() => {
             const data = JSON.stringify(game).replaceAll("<", "\\u003c");
             const html =
-              '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>My game</title><canvas width="400" height="220" tabindex="0" style="max-width:100%" aria-label="Game scene"></canvas><script>(' +
+              '<!doctype html><html lang="' +
+              language() +
+              '"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' +
+              tr("My game") +
+              '</title><canvas width="400" height="220" tabindex="0" style="max-width:100%" aria-label="' +
+              tr("Game scene") +
+              '"></canvas><script>(' +
               runGame.toString() +
               ')(document.querySelector("canvas"),' +
               data +
               ",(" +
               synthesize.toString() +
-              "));</script>";
+              "),(text)=>(" +
+              JSON.stringify(
+                Object.fromEntries(gameTexts.map((text) => [text, tr(text)])),
+              ) +
+              ")[text]??text);</script>";
             const bytes = zipSync({ "index.html": strToU8(html) });
             download(
               "game-web.zip",
@@ -522,54 +563,56 @@ function ProjectStudio({
           }}
           data-guide-target="export"
         >
-          Export to Web
+          {tr("Export to Web")}
         </button>
         {paid ? (
           <button
             className="button"
             onClick={() =>
               setMessage(
-                "Desktop and mobile export preview: export to Web, extract the ZIP, and package the HTML with a platform wrapper.",
+                tr(
+                  "Desktop and mobile export preview: export to Web, extract the ZIP, and package the HTML with a platform wrapper.",
+                ),
               )
             }
           >
-            PC / Mobile export · Preview: available in Pro
+            {tr("PC / Mobile export · Preview: available in Pro")}
           </button>
         ) : (
           <Link className="button" to="/pro">
-            PC / Mobile export · Preview: available in Pro
+            {tr("PC / Mobile export · Preview: available in Pro")}
           </Link>
         )}
       </div>
       <div className="studio-workspace">
         <aside className="card stack">
-          <h2>Assets</h2>
+          <h2>{tr("Assets")}</h2>
           <div className="studio-tools">
-            {(["Visuals", "Sounds"] as const).map((tab) => (
+            {([msg("Visuals"), msg("Sounds")] as const).map((tab) => (
               <button
                 className="button"
                 key={tab}
                 aria-pressed={assetTab === tab}
                 onClick={() => setAssetTab(tab)}
               >
-                {tab}
+                {tr(tab)}
               </button>
             ))}
           </div>
-          <small>Royalty-free for your games</small>
+          <small>{tr("Royalty-free for your games")}</small>
           {assetTab === "Sounds" ? (
             <>
               <label>
-                Search sounds{" "}
+                {tr("Search sounds")}{" "}
                 <input
                   value={soundQuery}
                   onChange={(event) => setSoundQuery(event.target.value)}
                 />
               </label>
               <label>
-                Sound category{" "}
+                {tr("Sound category")}{" "}
                 <select
-                  aria-label="Sound category"
+                  aria-label={tr("Sound category")}
                   value={soundCategory}
                   onChange={(event) => setSoundCategory(event.target.value)}
                 >
@@ -577,7 +620,9 @@ function ProjectStudio({
                     "All categories",
                     ...new Set(sounds.map((entry) => entry[1])),
                   ].map((category) => (
-                    <option key={category}>{category}</option>
+                    <option key={category} value={category}>
+                      {tr(category)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -585,7 +630,9 @@ function ProjectStudio({
                 {sounds
                   .filter(
                     ([name, category]) =>
-                      name.toLowerCase().includes(soundQuery.toLowerCase()) &&
+                      [name, tr(name)].some((text) =>
+                        text.toLowerCase().includes(soundQuery.toLowerCase()),
+                      ) &&
                       (soundCategory === "All categories" ||
                         category === soundCategory),
                   )
@@ -602,7 +649,7 @@ function ProjectStudio({
                       }
                     >
                       <small>
-                        {name} · {category}
+                        {tr(name)} · {tr(category)}
                       </small>
                       <button
                         className="button"
@@ -610,21 +657,22 @@ function ProjectStudio({
                           try {
                             previewAudio.current ??= new AudioContext();
                             void synthesize(previewAudio.current, notes).catch(
-                              () => setMessage("Audio preview is unavailable."),
+                              () =>
+                                setMessage(tr("Audio preview is unavailable.")),
                             );
                           } catch {
-                            setMessage("Audio preview is unavailable.");
+                            setMessage(tr("Audio preview is unavailable."));
                           }
                         }}
                       >
-                        Preview {name}
+                        {tr("Preview {name}", { name: tr(name) })}
                       </button>
                       {selected?.block === "Play Sound" && (
                         <button
                           className="button"
                           onClick={() => assignSound(selected.id, name)}
                         >
-                          Assign {name}
+                          {tr("Assign {name}", { name: tr(name) })}
                         </button>
                       )}
                     </div>
@@ -657,10 +705,10 @@ function ProjectStudio({
                   <span aria-hidden="true" style={{ color: asset.color }}>
                     ◆{" "}
                   </span>
-                  Add {asset.name.toLowerCase()}
+                  {tr("Add {name}", { name: assetLabel(asset.name) })}
                   {"reward" in asset && (
-                    <span className="badge free" title={asset.reward}>
-                      Reward
+                    <span className="badge free" title={tr(asset.reward)}>
+                      {tr("Reward")}
                     </span>
                   )}
                 </button>
@@ -669,7 +717,7 @@ function ProjectStudio({
           )}
         </aside>
         <section
-          aria-label="Scene preview"
+          aria-label={tr("Scene preview")}
           className="studio-preview"
           onDragOver={(event) => {
             if (
@@ -696,9 +744,9 @@ function ProjectStudio({
           <GamePreview game={game} playing={playing} />
         </section>
         <aside className="card stack">
-          <h2>Inspector</h2>
+          <h2>{tr("Inspector")}</h2>
           <label>
-            Project name{" "}
+            {tr("Project name")}{" "}
             <input
               value={game.name}
               maxLength={80}
@@ -708,8 +756,8 @@ function ProjectStudio({
           {selected && (
             <label>
               {selected.block === "Jump"
-                ? "Jump height"
-                : selected.block + " value"}
+                ? tr("Jump height")
+                : tr("{name} value", { name: tr(selected.block) })}
               <input
                 type="number"
                 value={selected.value}
@@ -727,15 +775,16 @@ function ProjectStudio({
               />
             </label>
           )}
-          <h2>Offline assistant</h2>
+          <h2>{tr("Offline assistant")}</h2>
           <p className="muted">
-            For more help, ask the <Link to="/assistant">AI Assistant</Link>.
+            {tr("For more help, ask the")}{" "}
+            <Link to="/assistant">{tr("AI Assistant")}</Link>.
           </p>
           {selected?.block === "Change Scene" && (
             <label>
-              Destination scene
+              {tr("Destination scene")}
               <select
-                aria-label="Destination scene"
+                aria-label={tr("Destination scene")}
                 value={selected.text ?? ""}
                 onChange={(event) =>
                   edit({
@@ -748,10 +797,10 @@ function ProjectStudio({
                   })
                 }
               >
-                <option value="">Choose a scene</option>
+                <option value="">{tr("Choose a scene")}</option>
                 {sceneOptions.map((option) => (
                   <option key={option.id} value={option.id}>
-                    {option.name}
+                    {sceneLabel(option.name)}
                   </option>
                 ))}
               </select>
@@ -766,7 +815,7 @@ function ProjectStudio({
               "And / Or",
             ].includes(selected.block) && (
               <label>
-                Node text or name{" "}
+                {tr("Node text or name")}{" "}
                 <input
                   value={selected.text ?? ""}
                   maxLength={60}
@@ -786,9 +835,9 @@ function ProjectStudio({
           <button
             className="button"
             disabled={!selected}
-            onClick={() => selected && setMessage(nodeHelp[selected.block])}
+            onClick={() => selected && setMessage(tr(nodeHelp[selected.block]))}
           >
-            Explain this node
+            {tr("Explain this node")}
           </button>
           <button
             className="button"
@@ -798,43 +847,49 @@ function ProjectStudio({
             }}
             data-guide-target="diagnose"
           >
-            Why doesn't my game work?
+            {tr("Why doesn't my game work?")}
           </button>
           <button
             className="button"
             onClick={() => {
               edit({ ...game, sprite: generateSprite() });
               setMessage(
-                "Generated a new pixel-art player sprite for this project.",
+                tr("Generated a new pixel-art player sprite for this project."),
               );
             }}
           >
-            Generate placeholder sprite
+            {tr("Generate placeholder sprite")}
           </button>
           <button
             className="button"
             onClick={() =>
               setMessage(
                 game.template === "Clicker"
-                  ? "Shopkeeper: “Keep trying. Every click brings us closer to opening the shop.”"
-                  : "Guide: “A few coins fell near the path. Collect them and check whether your score changes.”",
+                  ? tr(
+                      "Shopkeeper: “Keep trying. Every click brings us closer to opening the shop.”",
+                    )
+                  : tr(
+                      "Guide: “A few coins fell near the path. Collect them and check whether your score changes.”",
+                    ),
               )
             }
           >
-            Write NPC dialogue
+            {tr("Write NPC dialogue")}
           </button>
         </aside>
       </div>
       <div className="studio-tools">
         <label>
-          Node{" "}
+          {tr("Node")}{" "}
           <select
-            aria-label="Node"
+            aria-label={tr("Node")}
             value={block}
             onChange={(event) => setBlock(event.target.value as Block)}
           >
             {blocks.map((name) => (
-              <option key={name}>{name}</option>
+              <option key={name} value={name}>
+                {tr(name)}
+              </option>
             ))}
           </select>
         </label>
@@ -858,7 +913,7 @@ function ProjectStudio({
             setSelection(id);
           }}
         >
-          Add node
+          {tr("Add node")}
         </button>
         <button
           className="button"
@@ -874,19 +929,19 @@ function ProjectStudio({
             })
           }
         >
-          Remove selected node
+          {tr("Remove selected node")}
         </button>
       </div>
       <div className="studio-tools">
         <label>
-          From node{" "}
+          {tr("From node")}{" "}
           <select
-            aria-label="From node"
+            aria-label={tr("From node")}
             data-guide-target="wire"
             value={wireSource}
             onChange={(event) => setWireSource(event.target.value)}
           >
-            <option value="">Choose output</option>
+            <option value="">{tr("Choose output")}</option>
             {game.nodes
               .filter(
                 (node) =>
@@ -896,24 +951,30 @@ function ProjectStudio({
               )
               .map((node, index) => (
                 <option value={node.id} key={node.id}>
-                  {node.block} (output {index + 1})
+                  {tr("{name} (output {n})", {
+                    name: tr(node.block),
+                    n: index + 1,
+                  })}
                 </option>
               ))}
           </select>
         </label>
         <label>
-          To node{" "}
+          {tr("To node")}{" "}
           <select
-            aria-label="To node"
+            aria-label={tr("To node")}
             value={wireTarget}
             onChange={(event) => setWireTarget(event.target.value)}
           >
-            <option value="">Choose input</option>
+            <option value="">{tr("Choose input")}</option>
             {game.nodes
               .filter((node) => !events.includes(node.block))
               .map((node, index) => (
                 <option value={node.id} key={node.id}>
-                  {node.block} (input {index + 1})
+                  {tr("{name} (input {n})", {
+                    name: tr(node.block),
+                    n: index + 1,
+                  })}
                 </option>
               ))}
           </select>
@@ -923,14 +984,36 @@ function ProjectStudio({
           disabled={!wireSource || !wireTarget}
           onClick={() => connect({ source: wireSource, target: wireTarget })}
         >
-          Connect nodes
+          {tr("Connect nodes")}
         </button>
       </div>
       <p role="status">{message}</p>
-      <div className="studio-graph" aria-label="Node graph">
+      <div className="studio-graph" dir="ltr" aria-label={tr("Node graph")}>
         <ReactFlow
           key={game.id + ":" + scene.id}
           colorMode="dark"
+          ariaLabelConfig={{
+            "node.a11yDescription.default": tr(
+              "Press Enter or Space to select a node. Press Delete to remove it and Escape to cancel.",
+            ),
+            "node.a11yDescription.keyboardDisabled": tr(
+              "Press Enter or Space to select a node. You can then use the arrow keys to move the node around. Press Delete to remove it and Escape to cancel.",
+            ),
+            "node.a11yDescription.ariaLiveMessage": ({ direction, x, y }) =>
+              tr("Moved the selected node {way}. New position: {x}, {y}", {
+                way: tr(direction),
+                x,
+                y,
+              }),
+            "edge.a11yDescription.default": tr(
+              "Press Enter or Space to select a wire. Press Delete to remove it or Escape to cancel.",
+            ),
+            "controls.ariaLabel": tr("Graph controls"),
+            "controls.zoomIn.ariaLabel": tr("Zoom in"),
+            "controls.zoomOut.ariaLabel": tr("Zoom out"),
+            "controls.fitView.ariaLabel": tr("Fit view"),
+            "controls.interactive.ariaLabel": tr("Lock or unlock the graph"),
+          }}
           nodes={game.nodes.map((node) => ({
             id: node.id,
             type: events.includes(node.block)
@@ -972,15 +1055,15 @@ function ProjectStudio({
                     }
                   }}
                 >
-                  {node.block}
-                  <span role="tooltip">
+                  {tr(node.block)}
+                  <span role="tooltip" dir="auto">
                     {node.block === "On Collision" && (
                       <img
-                        alt="Collider diagram"
+                        alt={tr("Collider diagram")}
                         src={import.meta.env.BASE_URL + "collider.svg"}
                       />
                     )}
-                    {nodeHelp[node.block]}
+                    {tr(nodeHelp[node.block])}
                   </span>
                 </span>
               ),
@@ -1005,7 +1088,9 @@ function ProjectStudio({
           onConnectEnd={(_, state) => {
             if (state.toHandle && !state.isValid)
               setMessage(
-                "Connect an output to a logic or action input. Duplicate links and loops are invalid.",
+                tr(
+                  "Connect a node output to a logic or action input. Duplicate links and loops are invalid.",
+                ),
               );
           }}
           onEdgesDelete={(edges) =>

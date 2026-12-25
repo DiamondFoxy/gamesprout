@@ -12,7 +12,9 @@
 
 - A computer wrote the Arabic text. A fluent speaker has not reviewed it.
 - Lesson text, questions, chapter sections, glossary definitions, bonus lessons and "Try it in the app" button names are in English on Arabic pages. Longer English paragraphs line up on the right, which is harder to read.
-- Create, Engine Connect and the admin pages are still in English.
+- The admin pages and the user-testing panel are still in English. The panel uses the English button names of Create.
+- The GameSprout windows inside Unity, Unreal and Godot are in English.
+- A project keeps the name and the texts it was made with when the language changes. In the "And / Or" node, OR must be typed in English.
 - In Code Lab, exercise names, instructions, hints, the comments in the starting code, the editor's right-click menu and JavaScript error messages are in English.
 - Arabic help articles use the English button names for the admin tools, because those pages are still in English.
 - The assistant's lessons and question filter are in English. An Arabic question without English game terms often finds nothing or needs the "It's about my game" button.

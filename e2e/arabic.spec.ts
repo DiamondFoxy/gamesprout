@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { strFromU8, unzipSync } from "fflate";
 import { signInAs } from "./sign-in";
 
 async function open(page: Page, route: string, studio = false) {
@@ -85,7 +86,9 @@ const english = (page: Page) =>
         /[A-Za-z]{3,} [A-Za-z]{2,}/.test(text) &&
         !/\p{Script=Arabic}/u.test(text) &&
         parent.checkVisibility() &&
-        !parent.closest('[dir="auto"], [lang="en"], .slot, pre, script, option')
+        !parent.closest(
+          '[dir="auto"], [lang="en"], .slot, pre, script, option, .react-flow__attribution',
+        )
       )
         left.push(text.slice(0, 60));
     }
@@ -120,6 +123,10 @@ const screens = [
   ["bug report", "/help/bug?task=Test", "المساعدة والدعم"],
   ["keyboard shortcuts", "/help/shortcuts", "المساعدة والدعم"],
   ["help about", "/help/about", "المساعدة والدعم"],
+  ["engine connect", "/engine", "ربط المحركات"],
+  ["create", "/create", "إنشاء"],
+  ["community store", "/create/store", "متجر المجتمع"],
+  ["visual tutorials", "/create/tutorials", "دروس البرمجة المرئية"],
   ["rewards", "/rewards", "المكافآت ومتجر الجواهر"],
   ["unlocks", "/unlocks", "الميزات المفتوحة"],
   ["glossary", "/glossary", "مصطلحات تطوير الألعاب"],
@@ -474,7 +481,7 @@ test("the language setting changes the page and stays after a reload", async ({
 });
 
 test("untranslated pages say so and stay left to right", async ({ page }) => {
-  await open(page, "/engine");
+  await open(page, "/admin/user-testing");
   await expect(page.getByText("هذه الصفحة بالإنجليزية")).toBeVisible();
   await expect(page.locator(".page-language")).toHaveAttribute("dir", "ltr");
 });
@@ -522,4 +529,93 @@ test("licence names line up with the other facts", async ({ page }) => {
     }),
   );
   expect(Math.max(...edges) - Math.min(...edges)).toBeLessThanOrEqual(3);
+});
+
+test("a game can be built, played and exported in Arabic", async ({
+  page,
+}, info) => {
+  await open(page, "/create");
+  await page.getByRole("button", { name: "لعبة منصات", exact: true }).click();
+  await expect(page.locator("main h1")).toHaveText("لعبة منصات");
+  await translated(page, info.outputPath("studio.png"));
+  await page.screenshot({
+    path: info.outputPath("studio-full.png"),
+    fullPage: true,
+  });
+  const graph = page.getByLabel("مخطط العقد");
+  await expect(graph).toHaveCSS("direction", "ltr");
+  await expect(
+    graph.locator(".react-flow__node").filter({ hasText: /^عند التصادم/ }),
+  ).toBeVisible();
+  await page.getByLabel("العقدة", { exact: true }).selectOption("Add Score");
+  await page.getByRole("button", { name: "أضف عقدة", exact: true }).click();
+  await page
+    .getByLabel("من عقدة")
+    .selectOption({ label: "عند التصادم (مخرج 4)" });
+  await page
+    .getByLabel("إلى عقدة")
+    .selectOption({ label: "إضافة نقاط (مدخل 5)" });
+  await page.getByRole("button", { name: "وصّل العقد" }).click();
+  await page.getByRole("button", { name: "اشرح هذه العقدة" }).click();
+  await expect(page.locator("main").getByRole("status")).toContainText(
+    "تضيف القيمة إلى النقاط",
+  );
+  await page.getByRole("button", { name: "تشغيل", exact: true }).click();
+  // Left stays on the left, so the buttons match the way the player moves.
+  const left = page.getByRole("button", { name: "يسار", exact: true });
+  const right = page.getByRole("button", { name: "يمين", exact: true });
+  expect((await left.boundingBox())!.x).toBeLessThan(
+    (await right.boundingBox())!.x,
+  );
+  const scene = page.getByLabel("مشهد اللعبة", { exact: true });
+  await scene.focus();
+  await page.keyboard.down("ArrowRight");
+  await expect(scene).toHaveAttribute("data-score", /^[1-9]/);
+  await page.keyboard.up("ArrowRight");
+  await scene.screenshot({ path: info.outputPath("scene.png") });
+  await page.getByRole("button", { name: "أصوات", exact: true }).click();
+  await page.getByLabel("ابحث في الأصوات").fill("عملة");
+  await expect(
+    page.getByRole("button", { name: "استمع إلى عملة" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "لماذا لا تعمل لعبتي؟" }).click();
+  await translated(page, info.outputPath("sounds.png"));
+  const waiting = page.waitForEvent("download");
+  await page.getByRole("button", { name: "صدّر للويب" }).click();
+  const files = unzipSync(readFileSync(await (await waiting).path()));
+  const html = strFromU8(files["index.html"]);
+  expect(html).toContain('<html lang="ar">');
+  const game = await page.context().newPage();
+  const errors: string[] = [];
+  game.on("pageerror", (error) => errors.push(error.message));
+  await game.setContent(html);
+  await expect(game.locator("canvas")).toHaveAttribute("data-score", "0");
+  await expect(game).toHaveTitle("لعبتي");
+  await game.screenshot({ path: info.outputPath("exported.png") });
+  expect(errors).toEqual([]);
+  await game.close();
+  await page.reload();
+  await page.getByRole("button", { name: "لعبة منصات" }).last().click();
+  await expect(page.getByLabel("اسم المشروع")).toHaveValue("لعبة منصات");
+});
+
+test("the Arabic engine plugin explains what it adds", async ({
+  page,
+}, info) => {
+  await open(page, "/pro");
+  await page.getByRole("button", { name: /بلس.*تجريبي|تجريبي.*بلس/ }).click();
+  await page.goto("/#/engine");
+  const unreal = page.locator(".plugin-card").filter({ hasText: "Unreal" });
+  await unreal.getByRole("button", { name: "ثبّت الإضافة…" }).click();
+  await expect(unreal.getByRole("group")).toContainText(
+    "Plugins/GameDevLearningHelper",
+  );
+  await unreal.scrollIntoViewIfNeeded();
+  await translated(page, info.outputPath("plugin.png"));
+  const waiting = page.waitForEvent("download");
+  await unreal.getByRole("button", { name: "نزّل ملف ZIP بدلًا من ذلك" }).click();
+  expect((await waiting).suggestedFilename()).toBe("unreal-helper.zip");
+  await expect(page.locator("main .status").first()).toContainText(
+    "فك ضغط الأداة المساعدة",
+  );
 });

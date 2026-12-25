@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add Arabic for Engine Connect and Create, including the nodes, the visual scripting tutorials and exported web games.
+- Fix the Create page being wider than a phone screen.
+- Fix the Browse button in Engine Connect splitting its text beside a long path.
 - Add Arabic for Code Lab, My Code and Review mistakes. Exercises are still in English.
 - Remove stray dots from the Review mistakes page.
 - Add Arabic for Rewards, Unlocks, the glossary, the chapters, and the buttons and headings on lesson pages. The lessons are still in English.

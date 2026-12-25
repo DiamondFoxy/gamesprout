@@ -1,36 +1,45 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { msg, tr } from "../../i18n";
 import { Card, Heading, Status } from "../../components/ui";
 import { InstructionLines } from "./instructions";
 
 const directions = [
   [
-    ["Sidebar → Create → Platformer.", "platformer"],
+    [msg("Sidebar → Create → Platformer."), "platformer"],
     [
-      "Create → Platformer → Node graph → Jump. Increase Jump height in Inspector.",
+      msg(
+        "Create → Platformer → Node graph → Jump. Increase Jump height in Inspector.",
+      ),
       "jump",
     ],
     [
-      "Create → Platformer → Play → Game scene. Press Space or use Jump.",
+      msg("Create → Platformer → Play → Game scene. Press Space or use Jump."),
       "play",
     ],
   ],
   [
-    ["Sidebar → Create → Top-down collector.", "collector"],
-    ["Create → Top-down collector → Assets → Add coin.", "coin"],
+    [msg("Sidebar → Create → Top-down collector."), "collector"],
+    [msg("Create → Top-down collector → Assets → Add coin."), "coin"],
     [
-      "Create → Top-down collector → From node and To node → Connect nodes. Press Play and use the arrows.",
+      msg(
+        "Create → Top-down collector → From node and To node → Connect nodes. Press Play and use the arrows.",
+      ),
       "wire",
     ],
   ],
   [
-    ["Sidebar → Create → Clicker → Play.", "clicker"],
+    [msg("Sidebar → Create → Clicker → Play."), "clicker"],
     [
-      "Create → Clicker → Game scene. Select Add Score in the Node graph to adjust its value.",
+      msg(
+        "Create → Clicker → Game scene. Select Add Score in the Node graph to adjust its value.",
+      ),
       "score",
     ],
     [
-      "Create → Clicker → Export to Web. Extract the ZIP and open index.html.",
+      msg(
+        "Create → Clicker → Export to Web. Extract the ZIP and open index.html.",
+      ),
       "export",
     ],
   ],
@@ -38,36 +47,47 @@ const directions = [
 
 const tutorials = [
   {
-    title: "Make the player jump higher",
+    title: msg("Make the player jump higher"),
     steps: [
-      "Open Create and choose Platformer.",
-      "Select the Jump node and increase Jump height in the inspector.",
-      "Press Play, focus the scene and press Space. Compare the jump with the earlier height.",
+      msg("Open Create and choose Platformer."),
+      msg("Select the Jump node and increase Jump height in the inspector."),
+      msg(
+        "Press Play, focus the scene and press Space. Compare the jump with the earlier height.",
+      ),
     ],
-    question: "Which node changes how high the player jumps?",
-    choices: ["Add Score", "Jump", "On Collision"],
+    question: msg("Which node changes how high the player jumps?"),
+    choices: [msg("Add Score"), msg("Jump"), msg("On Collision")],
     answer: 1,
   },
   {
-    title: "Score points when you collect a coin",
+    title: msg("Score points when you collect a coin"),
     steps: [
-      "Open the Top-down collector template.",
-      "Add a coin from Assets. Find On Collision and Add Score in the graph.",
-      "Connect On Collision to Add Score, then press Play and move the player into the coin.",
+      msg("Open the Top-down collector template."),
+      msg(
+        "Add a coin from Assets. Find On Collision and Add Score in the graph.",
+      ),
+      msg(
+        "Connect On Collision to Add Score, then press Play and move the player into the coin.",
+      ),
     ],
-    question:
+    question: msg(
       "Which event should trigger Add Score when the player touches a coin?",
-    choices: ["On Collision", "On Start", "On Click"],
+    ),
+    choices: [msg("On Collision"), msg("On Start"), msg("On Click")],
     answer: 0,
   },
   {
-    title: "Export a clicker game to the Web",
+    title: msg("Export a clicker game to the Web"),
     steps: [
-      "Open the Clicker template and press Play.",
-      "Click the scene and check whether the score increases. Change Add Score to award more points per click.",
-      "Choose Export to Web, extract the ZIP, and open index.html in a browser.",
+      msg("Open the Clicker template and press Play."),
+      msg(
+        "Click the scene and check whether the score increases. Change Add Score to award more points per click.",
+      ),
+      msg(
+        "Choose Export to Web, extract the ZIP, and open index.html in a browser.",
+      ),
     ],
-    question: "Which file starts the exported game?",
+    question: msg("Which file starts the exported game?"),
     choices: ["settings.json", "game.gdproj", "index.html"],
     answer: 2,
   },
@@ -79,22 +99,22 @@ export default function VisualTutorials() {
   return (
     <div className="stack">
       <Heading
-        title="Visual scripting tutorials"
-        subtitle="Build, test, and share your first no-code game."
+        title={tr("Visual scripting tutorials")}
+        subtitle={tr("Build, test, and share your first no-code game.")}
       />
       <Link className="button primary" to="/create">
-        Open Create
+        {tr("Open Create")}
       </Link>
       {tutorials.map((tutorial, tutorialIndex) => (
         <Card key={tutorial.title} className="stack">
-          <h2>{tutorial.title}</h2>
+          <h2>{tr(tutorial.title)}</h2>
           <ol>
             {tutorial.steps.map((step, index) => (
               <li key={step}>
                 <InstructionLines
                   instruction={{
-                    what: step,
-                    where: directions[tutorialIndex][index][0],
+                    what: tr(step),
+                    where: tr(directions[tutorialIndex][index][0]),
                     route: "/create",
                     target: directions[tutorialIndex][index][1],
                   }}
@@ -104,14 +124,15 @@ export default function VisualTutorials() {
           </ol>
           <InstructionLines
             instruction={{
-              what: "Pick the answer that matches what you just tried.",
-              where:
+              what: tr("Pick the answer that matches what you just tried."),
+              where: tr(
                 "Create → Visual scripting tutorials → this tutorial. Pick an answer and press Check answer.",
+              ),
               target: "quiz-" + tutorialIndex,
             }}
           />
           <fieldset tabIndex={-1} data-guide-target={"quiz-" + tutorialIndex}>
-            <legend>{tutorial.question}</legend>
+            <legend>{tr(tutorial.question)}</legend>
             {tutorial.choices.map((choice, index) => (
               <label key={choice} className="bar">
                 <input
@@ -129,7 +150,7 @@ export default function VisualTutorials() {
                     }));
                   }}
                 />{" "}
-                {choice}
+                {tr(choice)}
               </label>
             ))}
           </fieldset>
@@ -140,13 +161,13 @@ export default function VisualTutorials() {
               setChecked((current) => ({ ...current, [tutorial.title]: true }))
             }
           >
-            Check answer
+            {tr("Check answer")}
           </button>
           {checked[tutorial.title] && (
             <Status>
               {choices[tutorial.title] === tutorial.answer
-                ? "Correct."
-                : "Try again after reviewing the steps."}
+                ? tr("Correct.")
+                : tr("Try again after reviewing the steps.")}
             </Status>
           )}
         </Card>

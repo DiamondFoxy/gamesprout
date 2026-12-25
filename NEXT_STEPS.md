@@ -2,18 +2,19 @@
 
 ## Exact next task
 
-Translate Engine Connect into Arabic (REMAINING_TASKS.md, item 1), then Create. After that, only the admin pages and the lessons themselves are in English.
+Add Arabic words to the assistant's question filter and the lesson search (REMAINING_TASKS.md, item 1), so that an Arabic question about games finds lessons without English words in it.
 
-1. Wrap each visible text in `tr()` (or `msg()` for text outside a component) and add its Arabic to `src/i18n/ar.json`. The tests report any text without Arabic. Add the page to `isTranslated` in `src/i18n/index.ts` and to the list in `e2e/arabic.spec.ts`.
-2. The test "untranslated pages say so" uses `/engine`. Change it to a page that is still in English.
-3. Add the message files from `src-tauri/src/engines/` to the message test in `src/i18n/i18n.test.ts`. `lab.rs` is already there.
-4. Keep file paths, code, engine names and menu paths left to right. In Create, keep the game scene and the node graph left to right.
-5. Check each screen in Arabic on desktop and phone size, and Engine Connect in the real Windows app: no sideways scrolling, no cut-off text, no English sentences outside the lessons.
+1. The question filter is in `src/features/ai/scope.ts`. Add Arabic game words next to the English ones. Keep refusing questions that are not about games.
+2. Lesson search uses English lesson text. Map common Arabic game words to their English search words before searching.
+3. Add tests with Arabic questions about games and about other subjects, and check that the English results stay the same.
+4. Ask a few Arabic questions in the real Windows app with a local model, and write down what the answers were like.
 
-It is done when Engine Connect and Create are in Arabic and the tests check them on desktop and phone size.
+It is done when common Arabic game questions pass the filter and find lessons, other questions are still refused, and the tests check both.
+
+After that, translate the admin pages. The test "untranslated pages say so" uses `/admin/user-testing`; change or remove it when no English page is left.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 015.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 016.
