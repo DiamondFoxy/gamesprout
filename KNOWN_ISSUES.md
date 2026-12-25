@@ -156,8 +156,9 @@
 **Local AI engine**
 
 - Tested on one Windows PC with 127 GB of memory. The 4, 6, 8 and 12 GB sizes are based on measured memory use, not on real computers of that size.
-- Linux and macOS downloads are listed in the code but have not been run. An AppImage may pass library paths that stop the engine from starting.
-- On Linux and macOS a crash of the app can leave `llama-server` running.
+- On Linux it was tested with the RPM on Fedora 44, with the Ultra Lite model on the processor. The other models, a graphics card on Linux, ARM and the .deb were not tried. An AppImage may pass library paths that stop the engine from starting.
+- The macOS download is listed in the code but has not been run. On macOS a crash of the app can leave `llama-server` running.
+- On Linux, an open list is drawn in the desktop's own colors.
 - Web and phone versions have lesson search only.
 - After a lost connection, the learner has to choose Continue. The app does not try again by itself.
 - Before continuing, the app reads the part that is already there. This takes a few seconds for a large model.
@@ -183,7 +184,6 @@
 - No release has an RPM yet. Until then, the update panel of an RPM install shows its own version as the latest one.
 - The package has no licence and no signature, because the owner has to choose both.
 - It needs glibc 2.39 or newer when it is built on Fedora 44.
-- On Linux, the password strength bar shows a small white box, and lists such as "Engine" have a slightly brown background.
 
 ## Changes to several scripts
 

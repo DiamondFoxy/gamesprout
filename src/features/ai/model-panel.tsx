@@ -72,9 +72,15 @@ export function ModelPanel({
     (m) => (m.installed || m.partial > 0) && blocked.includes(m.id),
   );
   const best = recommend(models, data.ramTotal);
+  // Someone who already has a model should not be asked for another download.
+  const ready = recommend(
+    models.filter((m) => m.installed),
+    data.ramTotal,
+  );
   const model: LocalModel | undefined =
-    models.find((m) => m.id === (chosen || data.running || best?.id)) ??
-    models[0];
+    models.find(
+      (m) => m.id === (chosen || data.running || ready?.id || best?.id),
+    ) ?? models[0];
   const running = data.running === model?.id;
   async function run(label: string, task: () => Promise<unknown>) {
     setBusy(label);

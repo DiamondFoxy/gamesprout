@@ -75,6 +75,9 @@ pub struct Server {
     context: u32,
     mode: Mode,
     device: String,
+    /// Ends the thread that the AI process is tied to, once it has stopped.
+    #[cfg(target_os = "linux")]
+    _keeper: std::sync::mpsc::Sender<()>,
 }
 impl Drop for Server {
     fn drop(&mut self) {
@@ -203,8 +206,36 @@ fn tie_to_app(child: &Child) {
         AssignProcessToJobObject(job, child.as_raw_handle() as _);
     }
 }
-#[cfg(not(windows))]
-fn tie_to_app(_child: &Child) {}
+/// Starts the AI process so that Linux ends it when the app crashes or is
+/// killed. Linux watches the thread that starts a process, not the whole app,
+/// so that thread has to stay for as long as the server is used.
+#[cfg(target_os = "linux")]
+fn spawn_tied(mut command: Command) -> std::io::Result<(Child, std::sync::mpsc::Sender<()>)> {
+    use std::os::unix::process::CommandExt;
+    let app = std::process::id();
+    // SAFETY: only calls that are allowed between fork and exec.
+    unsafe {
+        command.pre_exec(move || {
+            if libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGKILL) != 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            // The app may have ended before the line above.
+            if libc::getppid() as u32 != app {
+                return Err(std::io::Error::from_raw_os_error(libc::ESRCH));
+            }
+            Ok(())
+        });
+    }
+    let (started, child) = std::sync::mpsc::channel();
+    let (keeper, end) = std::sync::mpsc::channel();
+    std::thread::Builder::new().name("ai-keeper".into()).spawn(move || {
+        if started.send(command.spawn()).is_ok() {
+            let _ = end.recv();
+        }
+    })?;
+    let child = child.recv().map_err(std::io::Error::other)??;
+    Ok((child, keeper))
+}
 
 /// Picks one graphics card from llama.cpp's device list. A separate card is
 /// used automatically; graphics built into the processor only on request.
@@ -264,9 +295,16 @@ pub fn start_server(dir: &Path, id: &str, mode: Mode) -> Result<Server, String> 
         // The key travels in the environment so other users can't read it.
         .env("LLAMA_API_KEY", &key)
         .stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    #[cfg(target_os = "linux")]
+    let (child, _keeper) = spawn_tied(command).map_err(|_| "The AI engine could not start.")?;
+    #[cfg(not(target_os = "linux"))]
     let child = hidden(&mut command).spawn().map_err(|_| "The AI engine could not start.")?;
+    #[cfg(windows)]
     tie_to_app(&child);
-    Ok(Server { child, port, key, model: model.id, context, mode, device: device.map_or("CPU".into(), |(_, name)| name) })
+    Ok(Server {
+        #[cfg(target_os = "linux")]
+        _keeper,
+        child, port, key, model: model.id, context, mode, device: device.map_or("CPU".into(), |(_, name)| name) })
 }
 
 pub async fn wait_ready(server: &mut Server) -> Result<(), String> {
@@ -595,6 +633,20 @@ mod tests {
         assert_eq!(delta(b"data: {\"choices\":[{\"delta\":{\"content\":\"Hi\"}}]}\n").as_deref(), Some("Hi"));
         assert!(delta(b"data: [DONE]\n").is_none());
         assert!(delta(b": keep-alive\n").is_none());
+    }
+    /// A thread that starts the AI and ends must not take the AI with it.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn linux_keeps_the_ai_until_its_server_is_dropped() {
+        let mut command = Command::new("sleep");
+        command.arg("30");
+        let (mut child, keeper) = std::thread::spawn(move || spawn_tied(command).unwrap()).join().unwrap();
+        std::thread::sleep(Duration::from_millis(300));
+        assert!(child.try_wait().unwrap().is_none());
+        // The end of the keeper thread stands for the end of the app.
+        drop(keeper);
+        std::thread::sleep(Duration::from_millis(300));
+        assert!(!child.wait().unwrap().success());
     }
     #[test]
     fn every_download_is_pinned_and_checked() {

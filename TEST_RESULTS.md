@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                         |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
-| Unit tests (Vitest)                   | 430 passed                                                                                     |
+| Unit tests (Vitest)                   | 431 passed                                                                                     |
 | Rust tests                            | 47 passed                                                                                      |
-| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                  |
-| Browser tests, desktop and phone size | 522 passed. 3 skipped because they need a live server, 15 because the feature is not on phones |
+| Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                            |
+| Browser tests, desktop and phone size | 523 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
 | Lesson structure check                | Pass                                                                                           |
 | Search for the right guide            | 25 of 25                                                                                       |
@@ -22,6 +22,28 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
 
+**Local AI on Linux** (checkpoint 035)
+
+In the Fedora 44 machine from checkpoint 034, with 6 processor cores and no graphics card. The app was the installed RPM, used with mouse and keyboard.
+
+| Memory | Model that the app recommended | Memory used by the AI | Still free |
+| ------ | ------------------------------ | --------------------- | ---------- |
+| 4 GB   | Ultra Lite                     | 1.0 GB                | 2.8 GB     |
+| 6 GB   | Lite                           | 1.9 GB                | 4.3 GB     |
+| 8 GB   | Standard                       | 2.0 GB                | 6.5 GB     |
+| 12 GB  | Advanced (not run)             |                       |            |
+
+"Still free" counts memory that Linux can take back from its file cache, where part of the model also is. No swap was used and no program was ended for lack of memory.
+
+- Ultra Lite was downloaded in the app, with its checksum. Lite and Standard were copied from the test PC.
+- Each of the three models wrote an answer. Ultra Lite also showed guides and refused an off-topic question.
+- Stop ended an answer, and the AI did no more work after it.
+- After closing the window, no AI process was left.
+- Before the fix, ending the app by force left the AI running with 0.9 GB. After the fix nothing was left, also in the middle of an answer.
+- All 48 Rust tests passed there. One of them exists only on Linux.
+
+Not tested: Advanced on Linux, a graphics card on Linux, ARM, the AppImage and the .deb with the AI, and a real computer with little memory.
+
 **RPM package** (checkpoint 034)
 
 On Fedora 44 (Cloud image, checksum compared, security module SELinux on) in a VirtualBox machine with a virtual screen:
@@ -32,7 +54,7 @@ On Fedora 44 (Cloud image, checksum compared, security module SELinux on) in a V
 - A test version with the number 0.9.0 did not offer the AppImage, although 0.9.12 is in the public releases.
 - Installing 0.9.12 over it kept the learner's data. Removing the package removed its files and kept the learner's data.
 
-Not tested: a real Fedora computer with a desktop such as GNOME, Wayland, sound, videos, sign-in, the AI engine, ARM, openSUSE, and an update to a newer RPM through the app, because no release has one.
+Not tested: a real Fedora computer with a desktop such as GNOME, Wayland, sound, videos, sign-in, ARM, openSUSE, and an update to a newer RPM through the app, because no release has one.
 
 **Fixes across several scripts** (checkpoint 033)
 
@@ -224,7 +246,7 @@ Answers of the Advanced model were read to check the scoring. The answers counte
 - The Arabic wording, by a fluent speaker.
 - Arabic on Linux, macOS or a real phone, or with the app's custom fonts and right-hand side menu.
 
-- The AI engine on Linux, macOS or computers with 12 GB of memory or less.
+- The AI engine on macOS, or on a real computer with 12 GB of memory or less. A virtual machine with 4, 6 and 8 GB was used.
 - An installer containing this work. Only a debug build was made.
 - The assistant on a real Android phone. Only a phone-sized browser window was used.
 - Opening each of the 18 programs. The test checks that they are found.

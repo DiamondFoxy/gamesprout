@@ -126,6 +126,23 @@ export const assistantEngines = [
   ["web", "Phaser / web"],
   ["custom", "My own engine"],
 ] as const;
+/** The engine that a question names, when it names exactly one. */
+export function namedEngine(question: string) {
+  const named = [
+    "unity",
+    "unreal",
+    "godot",
+    "roblox",
+    "gamemaker",
+    "clickteam",
+    "gdevelop",
+  ].filter((name) =>
+    new RegExp(`\\b${name.replace("gamemaker", "game ?maker")}\\b`, "i").test(
+      question,
+    ),
+  );
+  return named.length === 1 ? named[0] : "";
+}
 /** Engines with lessons in the knowledge pack. */
 export const documentedEngines = [
   "unity",

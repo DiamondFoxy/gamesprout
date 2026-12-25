@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import guide from "../../../content/ai/errors.json";
 import pack from "../../../content/ai/knowledge.json";
-import { agents, agentById } from "./agents";
+import { agents, agentById, namedEngine } from "./agents";
 import { excerpt, findPlaces, knownErrors } from "./errors";
 import { makeIdea } from "./ideas";
 import { createSearch, type Chunk } from "./knowledge";
@@ -171,6 +171,19 @@ describe("prompt", () => {
 test("there are 18 specialists with unique ids and in-scope examples", () => {
   expect(new Set(agents.map((a) => a.id)).size).toBe(18);
   for (const agent of agents) expect(classify(agent.example)).toBe("in");
+});
+test("uses the engine that a question names", () => {
+  expect(namedEngine("How do I jump in Unity?")).toBe("unity");
+  expect(namedEngine("Make a room in Game Maker")).toBe("gamemaker");
+  expect(namedEngine("Unity or Godot for a first game?")).toBe("");
+  expect(namedEngine("Import a model from Blender")).toBe("");
+  expect(namedEngine(toEnglish("كيف أحرك اللاعب في يونيتي"))).toBe("unity");
+  const search = createSearch(pack as Chunk[]);
+  const question =
+    "Write a script that moves my player left and right in Unity";
+  expect(search(question, namedEngine(question), 3)[0].chunk.engine).toBe(
+    "unity",
+  );
 });
 test("recommends a model that fits the computer's memory", () => {
   const models = [4, 6, 8, 12].map(

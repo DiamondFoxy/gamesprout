@@ -1,5 +1,22 @@
 # Completed tasks
 
+## Checkpoint 035 (25 December 2026)
+
+**Local AI on Linux**
+
+- The AI engine and three of the four models ran in the installed app on Fedora 44, with 4, 6 and 8 GB of memory.
+- If the app crashes or is ended by force, Linux now ends the AI process too.
+- The Linux packages suggest Vulkan, which the AI needs to use a graphics card.
+
+**Assistant**
+
+- After a restart the panel shows the model that is already downloaded, not a larger recommended one.
+- When no engine is chosen and the question names one, such as "in Unity", guides for that engine are used.
+
+**Look on Linux**
+
+- Lists and the password strength bar have the app's colors. The strength bar and the admin charts now look the same on every system.
+
 ## Checkpoint 034 (25 December 2026)
 
 **RPM package for Fedora**
@@ -367,7 +384,7 @@
 - Download with progress and cancel. Size and SHA-256 are checked before use.
 - Uses the graphics card or the processor, and only loads one model at a time.
 - Shortens its memory, or refuses to start, when the computer is low on free memory.
-- On Windows the AI process also ends if the app crashes.
+- On Windows and Linux the AI process also ends if the app crashes.
 
 **Offline knowledge pack**
 

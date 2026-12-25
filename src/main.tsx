@@ -15,6 +15,13 @@ import "./appearance.css";
 import "./help.css";
 import "./reference.css";
 import { App } from "./App";
+// The Linux app draws form fields with the desktop's own style. See styles.css.
+if (
+  isTauri() &&
+  /Linux/.test(navigator.userAgent) &&
+  !/Chrome|Android/.test(navigator.userAgent)
+)
+  document.documentElement.dataset.webview = "webkitgtk";
 if (
   !isTauri() &&
   import.meta.env.PROD &&

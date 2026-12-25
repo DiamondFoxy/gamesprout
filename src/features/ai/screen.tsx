@@ -12,6 +12,7 @@ import {
   assistantEngines,
   documentedEngines,
   levels,
+  namedEngine,
   type Level,
 } from "./agents";
 import { excerpt, findPlaces, knownErrors } from "./errors";
@@ -187,7 +188,6 @@ function AssistantWorkspace({ owner }: { owner?: string }) {
     try {
       const running = status.data?.running;
       const { search } = await loadKnowledge();
-      const engine = settings.engine;
       // Follow-ups such as "why?" need the earlier question to search well.
       const topic =
         (lesson ? lesson.title + " " : "") +
@@ -195,8 +195,10 @@ function AssistantWorkspace({ owner }: { owner?: string }) {
           ? entries.at(-1)!.question + " "
           : "") +
         question;
+      const words = toEnglish(topic.slice(0, 1500));
+      const engine = settings.engine || namedEngine(words);
       const hits = search(
-        toEnglish(topic.slice(0, 1500)),
+        words,
         engine,
         3,
         knownErrors(question).map((error) => "error:" + error.id),

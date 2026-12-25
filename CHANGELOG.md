@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Stop the local AI on Linux when the app crashes or is ended by force. It used to stay in memory.
+- Choose the AI model you already have, instead of offering a larger download after each start.
+- Show guides for the engine that a question names, such as "in Unity", when no engine is chosen.
+- Give lists and the password strength bar the app's own colors on Linux.
+- Let the Linux packages suggest Vulkan, which the local AI needs for a graphics card.
 - Add an RPM package for Fedora, with its own update download.
 - Give the Linux packages a description.
 - Change up to five scripts of your project together, compare each one, and undo them in one step. If one cannot be saved, none is changed.

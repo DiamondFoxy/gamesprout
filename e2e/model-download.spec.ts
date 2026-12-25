@@ -50,6 +50,17 @@ async function openApp(page: Page, partial: number, installed = false) {
                     installed: state.installed,
                     partial: state.partial,
                   },
+                  {
+                    id: "advanced",
+                    name: "Larger test model",
+                    profile: "Advanced",
+                    // Only the last test has a computer that fits this one.
+                    ram: state.installed ? 12 : 24,
+                    context: 8192,
+                    size: 3e9,
+                    installed: false,
+                    partial: 0,
+                  },
                 ],
                 running: null,
                 context: null,
@@ -142,4 +153,19 @@ test("an unfinished download from last time continues in Arabic", async ({
   await page.locator(".ai-model").screenshot({
     path: info.outputPath("download-ar.png"),
   });
+});
+
+test("a downloaded model is chosen before a larger recommended one", async ({
+  page,
+}) => {
+  desktopOnly();
+  await openApp(page, 0, true);
+  await page.goto("/#/assistant");
+  await expect(page.getByRole("button", { name: "Turn on" })).toBeVisible();
+  const model = page.getByLabel("Model");
+  await expect(model).toHaveValue("standard");
+  await model.selectOption("advanced");
+  await expect(
+    page.getByRole("button", { name: "Download 3.0 GB" }),
+  ).toBeVisible();
 });
