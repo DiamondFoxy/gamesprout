@@ -83,6 +83,7 @@ export const presets: Theme[] = [
       secondary: "#77504c",
       accent: "#ffb079",
       muted: "#dfbeb9",
+      error: "#ff9090",
     }),
   },
   {
@@ -228,6 +229,7 @@ export const presets: Theme[] = [
       accent: "#88c0d0",
       text: "#eceff4",
       muted: "#d8dee9",
+      error: "#ff9090",
     }),
   },
   {
@@ -243,7 +245,7 @@ export const presets: Theme[] = [
       text: "#f8f8f2",
       muted: "#c2c7e4",
       success: "#50fa7b",
-      error: "#ff5555",
+      error: "#ff9090",
     }),
   },
   {
@@ -338,7 +340,7 @@ export function ratio(first: string, second: string) {
   const values = [luminance(first), luminance(second)].sort((a, b) => b - a);
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
-export const variables: Record<keyof Palette, string> = {
+const variables: Record<keyof Palette, string> = {
   primary: "--accent",
   secondary: "--border",
   accent: "--free",
@@ -353,16 +355,26 @@ export const variables: Record<keyof Palette, string> = {
 };
 /** The CSS values that show a theme. */
 export function themeStyle(colors: Palette): Record<string, string> {
+  const light = luminance(colors.background) > 0.45;
+  // Palettes have no gold of their own. The usual one is too pale on white.
+  const gold = light ? "#8a5100" : "#fdcb6e";
   return {
     ...Object.fromEntries(
       channels.map((channel) => [variables[channel], colors[channel]]),
     ),
-    "color-scheme": luminance(colors.background) > 0.45 ? "light" : "dark",
-    "--on-accent":
-      ratio(colors.primary, "#ffffff") >= ratio(colors.primary, "#131320")
-        ? "#ffffff"
-        : "#131320",
+    "color-scheme": light ? "light" : "dark",
+    "--pro": gold,
+    "--on-accent": inkOn([colors.primary]),
+    "--on-free": inkOn([colors.accent]),
+    "--on-pro": inkOn([gold]),
   };
+}
+/** White or dark, whichever is easier to see on all of these colours. */
+export function inkOn(colors: string[]) {
+  const [white, dark] = ["#ffffff", "#131320"].map((ink) =>
+    Math.min(...colors.map((color) => ratio(color, ink))),
+  );
+  return white >= dark ? "#ffffff" : "#131320";
 }
 export function failures(colors: Palette) {
   return ["background", "sidebar", "cards"].flatMap((surface) =>

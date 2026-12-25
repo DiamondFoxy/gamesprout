@@ -7,7 +7,7 @@ import {
   presets,
   publishedThemes,
   themeStyle,
-  variables,
+  midnight,
 } from "./themes";
 const fonts: Record<string, string> = {
   Inter: 'Inter, "Segoe UI", sans-serif',
@@ -66,8 +66,10 @@ export function useThemeRuntime(
       for (const [name, value] of Object.entries(themeStyle(colors)))
         style.setProperty(name, value);
     else
-      for (const name of [...Object.values(variables), "color-scheme"])
-        if (!["--accent", "--card"].includes(name)) style.removeProperty(name);
+      for (const name of Object.keys(themeStyle(midnight)))
+        // The app sets these from the main colour and the surface.
+        if (!["--accent", "--on-accent", "--card"].includes(name))
+          style.removeProperty(name);
     root.dataset.corner = pro ? app.corner : "medium";
     root.dataset.sidebarSide = pro ? app.side : "left";
     root.dataset.sidebarIcons = String(pro && app.icons);

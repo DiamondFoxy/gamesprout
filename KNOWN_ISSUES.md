@@ -11,11 +11,11 @@
 **Design system**
 
 - The Figma components show the Dark theme only. The free Figma plan allows one theme for variables. The other themes are there as colour styles.
-- The page does not follow the app by itself. Measure and make it again after a design change. The main colours of Ocean Blue, Forest Green and Cyber Neon changed a little in checkpoint 048 and are still the old ones in Figma.
+- The page does not follow the app by itself. Measure and make it again after a design change. The main colours of Ocean Blue, Forest Green and Cyber Neon changed a little in checkpoint 048 and are still the old ones in Figma. So are the red of Sunset Orange, Nord and Dracula, and the new gold and label colours from checkpoint 049.
 
 **Colour themes**
 
-- Only the labs were measured in every theme. Other pages can still have weak colours.
+- The labs and 23 main pages were measured in every theme, as a guest. Admin pages, pages of a signed-in account, and windows that open on top were not.
 - Your own themes and main colours are not measured. The labs move weak colours towards the text, but a very weak choice can still be hard to see.
 - The thin grid in 3D basics, the see-through copies of the box (onion skin) and the inside of pictures such as the cutscene are not measured.
 

@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 049 (25 December 2026)
+
+**The main pages can be read in every theme**
+
+- Numbers, links and other text in the main colour are moved towards the text colour, so they stand out in every theme.
+- Light themes have a darker gold for gems, streaks and the Plus and Pro labels.
+- Labels choose white or dark text by themselves. "Earn only" in Rewards was almost invisible, and has its own background now.
+- Profile icons have a dark symbol, because white was hard to see on their bright colours.
+- Empty progress bars can be seen in light themes.
+- The theme test covers 23 more pages.
+
 ## Checkpoint 048 (25 December 2026)
 
 **The labs can be read in every theme**

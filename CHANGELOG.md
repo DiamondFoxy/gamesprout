@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Make text, badges and icons on the main pages easy to read in every colour theme.
 - Make lines, shapes and text in the labs easy to see in every colour theme, and the icon of the open page in the side menu.
 - Fix pulling the crate, the bones and the hand on phones. The page took the finger away after a few pixels.
 - Add 3D basics to the Animation Lab: move, turn and scale a box with the axes of Unity, Unreal or Godot.

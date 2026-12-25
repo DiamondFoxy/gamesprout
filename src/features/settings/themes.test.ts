@@ -3,9 +3,11 @@ import {
   availableTheme,
   customTheme,
   failures,
+  inkOn,
   midnight,
   presets,
   ratio,
+  themeStyle,
 } from "./themes";
 it("offers four Free presets and separate gem-shop themes", () => {
   expect(presets.filter((theme) => theme.free)).toHaveLength(4);
@@ -39,4 +41,21 @@ it("mixes theme slices and finds where each slice came from", async () => {
   expect(
     sliceSource({ ...mixed, text: "#123456" }, "text", presets),
   ).toBeUndefined();
+});
+
+it("chooses colours that can be read on each other", () => {
+  expect(inkOn(["#5341cb"])).toBe("#ffffff");
+  expect(inkOn(["#fdcb6e", "#ff7675"])).toBe("#131320");
+  for (const { id, colors } of presets) {
+    expect(failures(colors), id).toEqual([]);
+    const style = themeStyle(colors);
+    for (const name of ["pro", "free"])
+      expect(
+        ratio(style["--" + name], style["--on-" + name]),
+        `${name} badge in ${id}`,
+      ).toBeGreaterThan(4.5);
+    expect(ratio(style["--accent"], style["--on-accent"]), id).toBeGreaterThan(
+      4.5,
+    );
+  }
 });

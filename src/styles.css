@@ -11,6 +11,10 @@
   --on-accent: #fff;
   --free: #00cec9;
   --pro: #fdcb6e;
+  --on-free: #151521;
+  --on-pro: #151521;
+  /* The accent is made for buttons. As text it needs more contrast. */
+  --accent-text: color-mix(in srgb, var(--accent) 45%, var(--text));
   --danger: #ff6b6b;
   --sidebar: 238px;
   font-family: Inter, "Segoe UI", sans-serif;
@@ -334,13 +338,16 @@ main {
   padding: 3px 7px;
   font-size: 0.65rem;
   font-weight: 700;
-  color: #151521;
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 12%, var(--card));
   line-height: 1.3;
 }
 .badge.free {
+  color: var(--on-free);
   background: var(--free);
 }
 .badge.pro {
+  color: var(--on-pro);
   background: var(--pro);
 }
 .bar,
@@ -780,12 +787,8 @@ video {
 :root[data-theme="light"] {
   --free: #00736c;
   --pro: #8a5100;
-}
-:root[data-theme="light"] .badge.free {
-  background: #00cec9;
-}
-:root[data-theme="light"] .badge.pro {
-  background: #fdcb6e;
+  --on-free: #fff;
+  --on-pro: #fff;
 }
 @media (max-width: 767px) {
   main {
@@ -1090,11 +1093,11 @@ progress {
   appearance: none;
   border: 0;
   border-radius: 10px;
-  background: var(--side);
+  background: color-mix(in srgb, var(--text) 14%, var(--side));
   overflow: hidden;
 }
 progress::-webkit-progress-bar {
-  background: var(--side);
+  background: transparent;
   border-radius: 10px;
 }
 progress::-webkit-progress-value {
@@ -1190,7 +1193,7 @@ progress::-moz-progress-bar {
 }
 .nav-flyout-indicator {
   margin-inline-start: auto;
-  opacity: 0.55;
+  opacity: 0.8;
 }
 .nav-flyout-item:has(.nav-flyout-panel) .nav-preview {
   display: none;
@@ -1380,7 +1383,7 @@ progress::-moz-progress-bar {
   width: 110px;
   text-align: center;
 }
-.badge-tile.locked {
+.badge-tile.locked .course-badge {
   opacity: 0.7;
 }
 .profile-hero.with-banner {
@@ -1528,7 +1531,7 @@ progress::-moz-progress-bar {
   align-content: center;
   gap: 8px;
   color: #fff;
-  background: linear-gradient(135deg, #6c5ce7, #00cec9);
+  background: linear-gradient(135deg, #6c5ce7, #007f7b);
   font-weight: 600;
 }
 /* Chapters */
@@ -1583,7 +1586,7 @@ progress::-moz-progress-bar {
   border-radius: 50%;
   font-size: 0.75rem;
   font-weight: 800;
-  background: color-mix(in srgb, currentColor 16%, transparent);
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 
 /* Right-to-left languages. Code, paths and engine terms keep their own order. */

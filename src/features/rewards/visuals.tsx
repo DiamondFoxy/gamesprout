@@ -16,7 +16,7 @@ import {
   WandSparkles,
   type LucideIcon,
 } from "lucide-react";
-import { presets } from "../settings/themes";
+import { inkOn, presets } from "../settings/themes";
 import type { ShopItem } from "./model";
 import type { CourseBadge } from "./collection";
 
@@ -55,7 +55,12 @@ export function ProfileIcon({
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      style={{ width: size, height: size, background: gradient(item.colors) }}
+      style={{
+        width: size,
+        height: size,
+        color: item.colors && inkOn(item.colors),
+        background: gradient(item.colors),
+      }}
     >
       <Glyph size={Math.round(size * 0.5)} />
     </span>
