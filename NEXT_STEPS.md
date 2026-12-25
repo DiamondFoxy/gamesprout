@@ -2,17 +2,16 @@
 
 ## Exact next task
 
-Test the .deb with the local AI on Ubuntu 24.04. It is the last Linux file in the releases that was not tried with the AI.
+Let learners save their work in the Physics, Animation and Cinematics Labs, item 4 in REMAINING_TASKS.md. No download is needed.
 
-1. An Ubuntu test machine is needed. Ask the owner before the download, and name the file and its size. Drive E is almost full, so check the space first.
-2. Build the .deb there with `pnpm build:deb`, install it with `apt`, and start it from the menu entry.
-3. Turn on Ultra Lite, ask, stop, close, and end the app by force. No `llama-server` may stay behind.
-4. Build the AppImage there too and start it on Fedora. Ubuntu 24.04 has glibc 2.39. The build for releases uses an older system.
+1. Look at how each lab keeps its settings now, and at how Create and the saved chats store their data on the device.
+2. Save the current setup by name for the signed-in account, open it again, rename it and delete it. Guests keep their work only until they leave.
+3. Add Arabic text, and tests on desktop and phone size.
 
-It is done when TEST_RESULTS.md says whether the AI started, answered and stopped in the .deb.
+It is done when a saved setup is still there after a restart, and accounts on the same device cannot see each other's work.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 037.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 038.

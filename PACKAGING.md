@@ -4,7 +4,7 @@
 
 | Package          | State                                                                             |
 | ---------------- | --------------------------------------------------------------------------------- |
-| .deb             | In releases. Starts on Ubuntu 24.04 since 0.9.9                                   |
+| .deb             | In releases. A new build was tested with the local AI on Ubuntu 24.04             |
 | AppImage         | In releases. A new build was tested with the local AI on Fedora 44                |
 | RPM, 64-bit PC   | Tested on Fedora 44, not in a release yet                                         |
 | RPM, ARM         | Not built                                                                         |

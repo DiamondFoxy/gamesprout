@@ -22,6 +22,18 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
 
+**.deb with the local AI** (checkpoint 037)
+
+Built on Ubuntu 24.04. Installed with `apt` on a second, clean Ubuntu 24.04 with 4 GB of memory, 4 processor cores, no graphics card and a virtual screen.
+
+- `apt` installed the web engine, GTK and the suggested packages. No library was missing, and the app started from its menu entry.
+- The app recommended Ultra Lite, downloaded it and checked it. The AI used 0.9 GB.
+- The AI wrote an answer and stopped when asked. After closing the window, and after ending the app by force in the middle of an answer, no AI process was left.
+- The AI Assistant page was 46 pixels too wide, because of a long model name. After the fix, 20 pages in both reading directions had the right width in Ubuntu's web engine, with long choices put in every list.
+- All 50 Rust tests passed there.
+
+Not tested: a real screen and graphics card, Wayland, Debian 12, ARM, an update from an older .deb, and the .deb from the release build, which is made on Debian 12.
+
 **AppImage with the local AI** (checkpoint 036)
 
 Built and run on the Fedora 44 machine, with 8 GB of memory, a virtual screen and the Ultra Lite model on the processor.
@@ -54,7 +66,7 @@ In the Fedora 44 machine from checkpoint 034, with 6 processor cores and no grap
 - Before the fix, ending the app by force left the AI running with 0.9 GB. After the fix nothing was left, also in the middle of an answer.
 - All 48 Rust tests passed there. One of them exists only on Linux.
 
-Not tested: Advanced on Linux, a graphics card on Linux, ARM, the .deb with the AI, and a real computer with little memory.
+Not tested: Advanced on Linux, a graphics card on Linux, ARM, and a real computer with little memory.
 
 **RPM package** (checkpoint 034)
 

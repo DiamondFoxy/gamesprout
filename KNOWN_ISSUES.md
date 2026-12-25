@@ -156,7 +156,7 @@
 **Local AI engine**
 
 - Tested on one Windows PC with 127 GB of memory. The 4, 6, 8 and 12 GB sizes are based on measured memory use, not on real computers of that size.
-- On Linux it was tested with the RPM and the AppImage on Fedora 44, on the processor. The Advanced model, a graphics card on Linux, ARM and the .deb were not tried.
+- On Linux it was tested with the RPM and the AppImage on Fedora 44 and with the .deb on Ubuntu 24.04, on the processor. The Advanced model, a graphics card on Linux and ARM were not tried.
 - The macOS download is listed in the code but has not been run. On macOS a crash of the app can leave `llama-server` running.
 - On Linux, an open list is drawn in the desktop's own colors.
 - Web and phone versions have lesson search only.

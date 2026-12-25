@@ -1,6 +1,6 @@
 # Progress
 
-Work on the "AI-powered game development learning platform" brief. Last updated 25 December 2026, checkpoint 036.
+Work on the "AI-powered game development learning platform" brief. Last updated 25 December 2026, checkpoint 037.
 
 This is a large brief that needs several sessions. The first session added the local AI assistant and set up the checkpoints. The app was already at version 0.9.12 with lessons, chapters, a glossary, rewards, accounts, an admin panel and Unity, Unreal and Godot plugins.
 

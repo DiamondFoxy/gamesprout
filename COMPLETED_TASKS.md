@@ -1,5 +1,12 @@
 # Completed tasks
 
+## Checkpoint 037 (25 December 2026)
+
+**.deb with the local AI**
+
+- The .deb was built on Ubuntu 24.04 and installed on a second, clean Ubuntu 24.04 without developer packages. The local AI downloads, starts, answers and stops in it.
+- The AI Assistant page no longer slides sideways on Linux.
+
 ## Checkpoint 036 (25 December 2026)
 
 **AppImage with the local AI**
