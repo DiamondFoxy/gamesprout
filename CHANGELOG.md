@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Open your own picture as a sprite sheet, with a border and gaps between the cells. It stays on your device.
 - Add sprite sheets to the Animation Lab: find the grid, choose the frames and play a walk.
 - Save your work in the Physics, Animation and Cinematics Labs, and open, change, rename or delete it later.
 - Fix the AI Assistant page sliding sideways on Linux when a model has a long name in the list.

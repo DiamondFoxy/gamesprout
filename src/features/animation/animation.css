@@ -82,10 +82,20 @@
   height: 100%;
   min-height: 0;
 }
+.work-room .sprite-sheet {
+  aspect-ratio: 2;
+}
+.sprite-pictures .pixels {
+  image-rendering: pixelated;
+}
+.sprite-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .sprite-pictures .cell {
   fill: none;
   stroke: var(--muted);
-  stroke-width: 0.4;
+  stroke-width: calc(0.4px * var(--unit));
 }
 .sprite-pictures g:not(.used) .cell {
   fill: var(--card);
@@ -93,10 +103,16 @@
 }
 .sprite-pictures .now {
   stroke: var(--text);
-  stroke-width: 1.2;
+  stroke-width: calc(1.2px * var(--unit));
 }
 .sprite-pictures text {
-  font-size: 6px;
+  /* Arabic pages would start the number at the other side. */
+  direction: ltr;
+  font-size: calc(6px * var(--unit));
+  /* An outline keeps it readable on a bright picture. */
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: calc(1.5px * var(--unit));
   fill: var(--text);
 }
 @media (max-width: 767px) {

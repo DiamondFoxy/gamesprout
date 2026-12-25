@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 040 (25 December 2026)
+
+**Your own pictures as sprite sheets**
+
+- The Sprite sheet tab opens a PNG, WebP or JPG from the device. The page checks the first bytes of the file, not its name, and refuses files over 10 MB and pictures over 4096 pixels.
+- Two new values, border and gap, for a learner's own picture. A cell never gets smaller than one pixel.
+- The picture is never uploaded or stored. Saved work holds the grid, the file name and the size, and asks for the file again.
+- The last frame now follows the grid while the clip uses the whole sheet.
+
 ## Checkpoint 039 (25 December 2026)
 
 **Sprite sheets in the Animation Lab**

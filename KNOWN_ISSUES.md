@@ -199,7 +199,8 @@
 
 ## Sprite sheets
 
-- The grid starts at the corner and has no space between the cells. Real sheets can have a border and gaps.
+- The border is the same on all sides, and the gap is the same across and down. Sheets with other spacing, or with frames of different sizes, cannot be cut.
+- Your own picture has to be opened again after the app restarts, because it is not saved.
 - Unity's manual does not say how to make a clip from the cut pictures, so the page says that it was not found.
 - The setting names come from the manuals. They were not tried in the engines.
 

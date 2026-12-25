@@ -1,7 +1,14 @@
 import { msg } from "../../i18n";
 import type { Setting } from "../workspace/parts";
 import { isNumber } from "../workspace/saved-work";
-import { limits, rightGrid, total, walk, type Clip } from "./sprite-model";
+import {
+  fits,
+  limitsFor,
+  rightGrid,
+  total,
+  walk,
+  type Clip,
+} from "./sprite-model";
 
 export const words: readonly (readonly [string, string])[] = [
   [
@@ -37,6 +44,14 @@ export const settings: readonly Setting[] = [
       unreal:
         "Right-click the texture > Sprite Actions > Extract Sprites > Sprite Extract Mode > Grid > Cell Width",
       godot: "SpriteFrames panel > Add frames from a Sprite Sheet",
+    },
+  },
+  {
+    name: msg("Border and gap"),
+    where: {
+      unity: "Sprite Editor > Slice > Offset and Padding",
+      unreal:
+        "Extract Sprites > Grid > Margin X, Margin Y, Spacing X, Spacing Y",
     },
   },
   {
@@ -80,18 +95,36 @@ export const goals: readonly {
   },
 ];
 
+/** The largest picture that every device can show without trouble. */
+export const largest = 4096;
 export function readClip(data: unknown): Clip | undefined {
-  const saved = (data ?? {}) as Clip;
+  // The first saved sheets had no border and gap.
+  const {
+    columns,
+    rows,
+    border = 0,
+    gap = 0,
+    first,
+    last,
+    rate,
+    own,
+  } = (data ?? {}) as Clip;
   const whole = (value: unknown, min: number, max: number) =>
     Number.isInteger(value) && isNumber(value, min, max);
-  const { columns, rows, first, last, rate } = saved;
   if (
-    !whole(columns, limits.columns.min, limits.columns.max) ||
-    !whole(rows, limits.rows.min, limits.rows.max) ||
-    !whole(rate, limits.rate.min, limits.rate.max) ||
-    !whole(last, 1, total(saved)) ||
-    !whole(first, 1, last)
+    own !== undefined &&
+    (typeof own?.name !== "string" ||
+      own.name.length > 255 ||
+      !whole(own.width, 1, largest) ||
+      !whole(own.height, 1, largest))
   )
     return;
-  return { columns, rows, first, last, rate };
+  const limits = limitsFor(own);
+  const clip: Clip = { columns, rows, border, gap, first, last, rate };
+  if (own) clip.own = { name: own.name, width: own.width, height: own.height };
+  for (const key of ["columns", "rows", "border", "gap", "rate"] as const)
+    if (!whole(clip[key], limits[key].min, limits[key].max)) return;
+  if (!fits(clip) || !whole(last, 1, total(clip)) || !whole(first, 1, last))
+    return;
+  return clip;
 }

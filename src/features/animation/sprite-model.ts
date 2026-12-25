@@ -1,44 +1,86 @@
-/** A sprite sheet of our own, cut into frames by a grid that can be wrong. */
-export type Grid = { columns: number; rows: number };
+/** A sprite sheet, cut into frames by a grid that can be wrong. */
+export type Size = { width: number; height: number };
+/** A picture of the learner. Only its name and size are ever saved. */
+export type Own = Size & { name: string };
+export type Grid = {
+  columns: number;
+  rows: number;
+  /** Empty pixels around the whole sheet, and between the cells. */
+  border: number;
+  gap: number;
+  /** Without a picture, the grid is for the sheet that is drawn below. */
+  own?: Own;
+};
 /** Frames are counted from 1, from left to right and then down. */
 export type Clip = Grid & { first: number; last: number; rate: number };
 
-export const sheet = { width: 192, height: 96, columns: 6, rows: 3 };
-export const limits = {
-  columns: { min: 1, max: 8 },
-  rows: { min: 1, max: 4 },
-  rate: { min: 1, max: 24 },
+export const sheet = {
+  width: 192,
+  height: 96,
+  columns: 6,
+  rows: 3,
+  border: 0,
+  gap: 0,
 };
+export const limitsFor = (own?: Own) => ({
+  columns: { min: 1, max: own ? Math.min(32, own.width) : 8 },
+  rows: { min: 1, max: own ? Math.min(32, own.height) : 4 },
+  border: { min: 0, max: own ? 64 : 0 },
+  gap: { min: 0, max: own ? 64 : 0 },
+  rate: { min: 1, max: 24 },
+});
 export const walk = { first: 7, last: 12 };
 /** Wrong on purpose. Finding the right grid is the first goal. */
 export const start: Clip = {
   columns: 4,
   rows: 2,
+  border: 0,
+  gap: 0,
   first: 1,
   last: 8,
   rate: 8,
 };
+/** A new picture begins as one large cell. */
+export const startOwn = (own: Own): Clip => ({
+  ...start,
+  columns: 1,
+  rows: 1,
+  last: 1,
+  own,
+});
 
 export const total = ({ columns, rows }: Grid) => columns * rows;
-export const rightGrid = ({ columns, rows }: Grid) =>
-  columns === sheet.columns && rows === sheet.rows;
+export const sizeOf = ({ own }: Grid): Size => own ?? sheet;
+export const rightGrid = ({ columns, rows, own }: Grid) =>
+  !own && columns === sheet.columns && rows === sheet.rows;
 
 /** Where a frame is in the sheet, in pixels. */
-export function cell({ columns, rows }: Grid, frame: number) {
-  const width = sheet.width / columns;
-  const height = sheet.height / rows;
+export function cell(grid: Grid, frame: number) {
+  const { columns, rows, border, gap } = grid;
+  const size = sizeOf(grid);
+  const width = (size.width - 2 * border - gap * (columns - 1)) / columns;
+  const height = (size.height - 2 * border - gap * (rows - 1)) / rows;
   return {
-    x: ((frame - 1) % columns) * width,
-    y: Math.floor((frame - 1) / columns) * height,
+    x: border + ((frame - 1) % columns) * (width + gap),
+    y: border + Math.floor((frame - 1) / columns) * (height + gap),
     width,
     height,
   };
+}
+/** Every cell needs at least one pixel. */
+export function fits(grid: Grid) {
+  const { width, height } = cell(grid, 1);
+  return width >= 1 && height >= 1;
 }
 
 /** Changes a clip and keeps its frames inside the grid and in order. */
 export function change(clip: Clip, values: Partial<Clip>): Clip {
   const next = { ...clip, ...values };
+  while (!fits(next) && next.gap > 0) next.gap--;
+  while (!fits(next) && next.border > 0) next.border--;
   const most = total(next);
+  // A clip that used the whole sheet still does with another grid.
+  if (clip.last === total(clip) && values.last === undefined) next.last = most;
   // The value that was moved wins, and the other one follows it.
   if (values.first !== undefined) next.last = Math.max(next.last, next.first);
   next.last = Math.min(next.last, most);

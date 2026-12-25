@@ -5,10 +5,10 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                         |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
-| Unit tests (Vitest)                   | 442 passed                                                                                     |
+| Unit tests (Vitest)                   | 446 passed                                                                                     |
 | Rust tests                            | 50 passed                                                                                      |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                            |
-| Browser tests, desktop and phone size | 541 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
+| Browser tests, desktop and phone size | 547 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
 | Lesson structure check                | Pass                                                                                           |
 | Search for the right guide            | 25 of 25                                                                                       |
@@ -21,6 +21,12 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Your own pictures as sprite sheets** (checkpoint 040)
+
+- Unit tests: cells with a border and gaps, no cell under one pixel, file types by their first bytes, damaged saved work, and sheets saved before borders existed.
+- Browser tests, desktop and phone size: cut a picture made by the test, check the color on the screen, save, open the file again, and see that nothing is uploaded. Wrong, damaged, too wide and too large files give a message. PNG, WebP and JPG open. Arabic too.
+- Not tested: a real sheet drawn by an artist, and the file chooser inside the Windows, Linux and Android apps.
 
 **Sprite sheets** (checkpoint 039)
 
