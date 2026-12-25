@@ -14,6 +14,7 @@ const engines = {
   roblox: "",
   gamemaker: "LTS 2026",
   clickteam: "2.5",
+  blender: "5.3",
 };
 const route = (item) => {
   if (item.kind === "glossary") return "/glossary/" + item.id;

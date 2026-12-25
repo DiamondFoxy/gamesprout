@@ -13,12 +13,13 @@
 //   na: "Not built in. Closest alternative: ...",  // marks the feature unavailable
 //   notes: "Extra note",
 // }
-// `engines` on a lesson lists the only engines it covers (Roblox, GameMaker and Clickteam lessons).
+// `engines` on a lesson lists the only engines it covers (Roblox, GameMaker, Clickteam and Blender lessons).
 export const engines = ["visual", "unity", "unreal", "godot"];
 export const enginesOf = (spec) => spec.engines ?? engines;
 export const engineShort = {
   gamemaker: "GameMaker",
   clickteam: "Clickteam",
+  blender: "Blender",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -28,6 +29,7 @@ export const engineShort = {
 export const engineTitle = {
   gamemaker: "GameMaker",
   clickteam: "Clickteam Fusion",
+  blender: "Blender",
   visual: "our Visual Editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -173,6 +175,25 @@ export const play = {
     v: true,
     docs: "https://docs.clickteam.com/clickteam-fusion/exploring-the-screen/the-run-toolbar/",
     others: ["File ▸ Save", "Workspace ▸ Frame 1"],
+  },
+  // Blender makes models, so "testing" means looking at the result from all sides.
+  blender: {
+    name: "Turn the view",
+    at: [["3D Viewport", "Middle mouse button"]],
+    panel: "3D Viewport",
+    v: true,
+    docs: "https://docs.blender.org/manual/en/latest/editors/3dview/navigate/navigation.html",
+    others: ["File ▸ Save", "Object ▸ Apply ▸ All Transforms"],
+    words: {
+      start:
+        "Hold the middle mouse button in the 3D Viewport and look at your work from every side.",
+      see: "You can see the front, the back and the top.",
+      stop: "Change",
+      again:
+        "Look at it from every side again and write down what changed. Keep the version that looks better.",
+      prompt: "how do you look at your model from every side?",
+      routine: "Look at your model from every side",
+    },
   },
   visual: {
     name: "Play",

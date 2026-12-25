@@ -138,8 +138,10 @@ export const PathCard = memo(function PathCard({
             <Link to={"/lesson/" + path.lessons[0].id}>{tr("Continue")}</Link>
           )}
           <Link to={"/paths/" + path.id}>{tr("View lessons")}</Link>
-          {/* Code Lab has no Roblox, GameMaker or Clickteam exercises. */}
-          {!["Roblox", "GameMaker", "Clickteam"].includes(path.category) && (
+          {/* Code Lab has no Roblox, GameMaker, Clickteam or Blender exercises. */}
+          {!["Roblox", "GameMaker", "Clickteam", "Blender"].includes(
+            path.category,
+          ) && (
             <Link
               to={
                 "/code-lab?track=" +

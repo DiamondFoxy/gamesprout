@@ -1,0 +1,184 @@
+{
+  "id": "blender-for-games-3-s1",
+  "kind": "tutorial",
+  "title": "Make a lid with a hinge: Add a lid with a hinge",
+  "parent": "blender-for-games-3",
+  "order": 1,
+  "what": {
+    "goal": "Make a lid as its own object that turns around the back edge of the crate.",
+    "why": "A part that moves must be its own object, and it turns around its origin. For a lid the origin belongs on the hinge.",
+    "result": "A lid that sits on the crate and opens around its back edge.",
+    "image": "/learning/photo/blender/l7.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Model a crate"]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Set Origin",
+      "breadcrumb": [
+        ["3D Viewport", "Object", "Set Origin", "Origin to 3D Cursor"]
+      ],
+      "panel": "3D Viewport and Sidebar",
+      "image": "/learning/photo/blender/l5.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/scene_layout/object/origin.html",
+      "highlight": [
+        {
+          "label": "The lid and its origin",
+          "box": [26.5, 23.96, 28.13, 20.83]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Press Shift+A and choose Mesh, then Cube. Press F2 and name it Lid.",
+          "where": "Add ▸ Mesh ▸ Cube",
+          "image": "/learning/photo/blender/l0.jpg",
+          "highlight": [
+            {
+              "label": "Mesh",
+              "box": [28.75, 38.75, 15.31, 2.4]
+            }
+          ]
+        },
+        {
+          "action": "Press N. Set Dimensions to 1.1, 1.1 and 0.1, and Location Z to 1.05.",
+          "where": "Sidebar ▸ Item",
+          "image": "/learning/photo/blender/l2.jpg",
+          "see": "A flat lid on top of the crate.",
+          "highlight": [
+            {
+              "label": "Location Z",
+              "box": [58.13, 25.1, 16.38, 2.71]
+            },
+            {
+              "label": "Dimensions",
+              "box": [58.13, 58.13, 20.94, 8.75]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+A and choose Scale.",
+          "where": "Object ▸ Apply ▸ Scale",
+          "image": "/learning/photo/blender/l2.jpg",
+          "highlight": [
+            {
+              "label": "The lid",
+              "box": [26.5, 23.96, 28.13, 20.83]
+            }
+          ]
+        },
+        {
+          "action": "Open the View tab. Set the location of the 3D Cursor to X 0, Y 0.55 and Z 1.",
+          "where": "Sidebar ▸ View ▸ 3D Cursor",
+          "image": "/learning/photo/blender/l4.jpg",
+          "see": "The small red and white circle is at the back edge of the lid.",
+          "highlight": [
+            {
+              "label": "View tab",
+              "box": [80.25, 25, 1.75, 6.04]
+            },
+            {
+              "label": "3D Cursor",
+              "box": [58.13, 64.79, 20.63, 8.75]
+            }
+          ]
+        },
+        {
+          "action": "Move the origin of the lid to that place.",
+          "where": "Object ▸ Set Origin ▸ Origin to 3D Cursor",
+          "image": "/learning/photo/blender/l5.jpg",
+          "see": "In the Item tab, Location is now 0, 0.55 and 1.",
+          "highlight": [
+            {
+              "label": "Location",
+              "box": [58.13, 19.38, 16.38, 8.75]
+            }
+          ]
+        },
+        {
+          "action": "Click the lid, then Shift+click the crate. Press Ctrl+P and choose Object.",
+          "where": "Object ▸ Parent ▸ Object",
+          "image": "/learning/photo/blender/l6menu.jpg",
+          "see": "In the Outliner the lid is now inside the crate.",
+          "highlight": [
+            {
+              "label": "Object",
+              "box": [19.06, 50.73, 22.5, 2.5]
+            }
+          ]
+        },
+        {
+          "action": "Select only the lid. Set Rotation X to -110 to test the hinge, then set it back to 0 and save.",
+          "where": "Sidebar ▸ Item ▸ Rotation",
+          "image": "/learning/photo/blender/l7.jpg",
+          "see": "The lid opens to the back and closes again.",
+          "highlight": [
+            {
+              "label": "Rotation X",
+              "box": [58.13, 31.25, 16.38, 2.71]
+            }
+          ]
+        }
+      ],
+      "check": "The lid turns around the back edge of the crate, and moves along when you move the crate.",
+      "mistakes": [
+        {
+          "problem": "The lid turns around its middle.",
+          "fix": "The origin is still in the middle. Set the 3D Cursor and use Origin to 3D Cursor again."
+        },
+        {
+          "problem": "The crate moves with the lid, and not the other way around.",
+          "fix": "Click the lid first and the crate last. The last one becomes the parent."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Around which point does an object turn?",
+      "options": ["Its origin", "The camera", "The corner you clicked last"],
+      "correct": 0,
+      "explanation": "The origin is the small orange dot. That is why a door or lid needs it on the hinge.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Set Origin?",
+      "options": [
+        "3D Viewport ▸ Object ▸ Set Origin ▸ Origin to 3D Cursor",
+        "3D Viewport ▸ Tab ▸ Edit Mode",
+        "Properties ▸ Material ▸ Surface ▸ Base Color"
+      ],
+      "correct": 0,
+      "explanation": "Blender: 3D Viewport ▸ Object ▸ Set Origin ▸ Origin to 3D Cursor. It is in the 3D Viewport and Sidebar.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Press Shift+A and choose Mesh, then Cube. Press F2 and name it Lid.",
+        "Press N. Set Dimensions to 1.1, 1.1 and 0.1, and Location Z to 1.05.",
+        "Press Ctrl+A and choose Scale.",
+        "Open the View tab. Set the location of the 3D Cursor to X 0, Y 0.55 and Z 1."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Press Shift+A and choose Mesh, then Cube. Press F2 and name it Lid. 2. Press N. Set Dimensions to 1.1, 1.1 and 0.1, and Location Z to 1.05. 3. Press Ctrl+A and choose Scale. 4. Open the View tab. Set the location of the 3D Cursor to X 0, Y 0.55 and Z 1.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

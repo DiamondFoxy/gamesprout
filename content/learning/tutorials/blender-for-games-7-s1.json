@@ -1,0 +1,166 @@
+{
+  "id": "blender-for-games-7-s1",
+  "kind": "tutorial",
+  "title": "Export to your engine: Put it in your game",
+  "parent": "blender-for-games-7",
+  "order": 1,
+  "what": {
+    "goal": "Export the crate and open it in Unity or Godot, with its picture and its animation.",
+    "why": "Engines do not all read the same file. Godot likes glTF and Unity reads FBX. A few settings decide whether size and picture arrive.",
+    "result": "Your own crate in a game scene, with a lid that opens.",
+    "image": "/learning/photo/unity/crate-open.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Animate a lid"]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Export",
+      "breadcrumb": [["File", "Export"]],
+      "panel": "File menu and export window",
+      "image": "/learning/photo/blender/filemenu.jpg",
+      "notes": "Do step 2 and 3 for Unity, or step 4 and 5 for Godot. For Unreal, use the FBX file and drag it into the Content Browser. We tested Unity 6.3 and Godot 4.8, but not Unreal.",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/files/import_export/fbx.html",
+      "highlight": [
+        {
+          "label": "Export",
+          "box": [1, 51.04, 16.38, 2.92]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Go to frame 1. Click the crate, then Shift+click the lid.",
+          "where": "Layout tab ▸ 3D Viewport",
+          "image": "/learning/photo/blender/e1.jpg",
+          "highlight": [
+            {
+              "label": "Crate and lid",
+              "box": [82.38, 6.25, 17.37, 14.58]
+            }
+          ]
+        },
+        {
+          "action": "Unity: choose FBX. Set Path Mode to Copy, turn on Selected Objects and set Apply Scalings to FBX All. Save it as crate.fbx in the Assets folder of your project.",
+          "where": "File ▸ Export ▸ FBX",
+          "image": "/learning/photo/blender/export.jpg",
+          "see": "The crate is in the Project window of Unity.",
+          "highlight": [
+            {
+              "label": "Path Mode",
+              "box": [35.83, 6.67, 30.42, 4.5]
+            },
+            {
+              "label": "Selected Objects",
+              "box": [46.25, 25.5, 20, 4.33]
+            },
+            {
+              "label": "Apply Scalings",
+              "box": [34.38, 90.17, 31.88, 4.5]
+            }
+          ]
+        },
+        {
+          "action": "Unity: drag crate into the scene. Open the small arrow next to it in the Project window, drag Lid|Open onto the crate in the Hierarchy and press Play.",
+          "where": "Unity ▸ Project ▸ Assets",
+          "image": "/learning/photo/unity/crate-open.jpg",
+          "see": "Unity adds an Animator, and the lid opens.",
+          "caption": ["The crate in Unity with its lid open."]
+        },
+        {
+          "action": "Godot: choose glTF 2.0. Open Include and turn on Selected Objects. Save it as crate.glb in the folder of your project.",
+          "where": "File ▸ Export ▸ glTF 2.0",
+          "image": "/learning/photo/blender/filemenu.jpg",
+          "see": "The crate is in the FileSystem dock of Godot.",
+          "highlight": [
+            {
+              "label": "Export",
+              "box": [1, 51.04, 16.38, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Godot: drag crate.glb into a 3D scene. Right-click it and turn on Editable Children. Select AnimationPlayer and play Open.",
+          "where": "Godot ▸ Animation panel",
+          "image": "/learning/photo/godot/crate-animation.jpg",
+          "see": "The lid opens.",
+          "highlight": [
+            {
+              "label": "AnimationPlayer",
+              "box": [3.61, 32.11, 17.36, 3.68]
+            },
+            {
+              "label": "Play",
+              "box": [32.92, 54.21, 2.22, 4.21]
+            },
+            {
+              "label": "Open",
+              "box": [49.72, 54.21, 11.11, 4.21]
+            }
+          ]
+        }
+      ],
+      "check": "The crate is one metre wide in your engine, shows your planks, and its lid opens.",
+      "mistakes": [
+        {
+          "problem": "The crate has no planks in Unity.",
+          "fix": "Save the picture with Image ▸ Save As in Blender. Then export again with Path Mode on Copy."
+        },
+        {
+          "problem": "A camera and a light came along.",
+          "fix": "Turn on Selected Objects in the export window."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do you turn on Selected Objects?",
+      "options": [
+        "So the camera and the light of Blender stay out of your game",
+        "So the file has better colours",
+        "So the lid stays closed"
+      ],
+      "correct": 0,
+      "explanation": "Every new Blender file has a camera and a light. Your game has its own.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Export?",
+      "options": [
+        "3D Viewport ▸ Object ▸ Animation ▸ Insert Keyframe",
+        "File ▸ Export",
+        "Layout tab ▸ 3D Viewport"
+      ],
+      "correct": 1,
+      "explanation": "Blender: File ▸ Export. It is in the File menu and export window.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Go to frame 1. Click the crate, then Shift+click the lid.",
+        "Unity: choose FBX. Set Path Mode to Copy, turn on Selected Objects and set Apply Scalings to FBX All. Save it as crate.fbx in the Assets folder of your project.",
+        "Unity: drag crate into the scene. Open the small arrow next to it in the Project window, drag Lid|Open onto the crate in the Hierarchy and press Play.",
+        "Godot: choose glTF 2.0. Open Include and turn on Selected Objects. Save it as crate.glb in the folder of your project."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Go to frame 1. Click the crate, then Shift+click the lid. 2. Unity: choose FBX. Set Path Mode to Copy, turn on Selected Objects and set Apply Scalings to FBX All. Save it as crate.fbx in the Assets folder of your project. 3. Unity: drag crate into the scene. Open the small arrow next to it in the Project window, drag Lid|Open onto the crate in the Hierarchy and press Play. 4. Godot: choose glTF 2.0. Open Include and turn on Selected Objects. Save it as crate.glb in the folder of your project.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

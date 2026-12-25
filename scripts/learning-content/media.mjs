@@ -6,6 +6,7 @@ import { wherePicture } from "../art/make-where.mjs";
 import mediaAi from "./media-ai.mjs";
 import mediaNet from "./media-net.mjs";
 import mediaSound from "./media-sound.mjs";
+import mediaBlender from "./media-blender.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
@@ -68,6 +69,7 @@ export const media = {
   ...mediaAi,
   ...mediaNet,
   ...mediaSound,
+  ...mediaBlender,
   "unity-2d-starter-path-1-s1": {
     what: unity("u5-play"),
     where: { unity: unity("u3b-collider-added") },
@@ -283,7 +285,7 @@ export function withWhereMaps(item) {
       if (real.highlight.length) where.highlight = real.highlight;
     } else where.image = wherePicture(engine, where.panel);
   }
-  // ③ steps: each Unity, Unreal, Roblox, GameMaker and Clickteam step shows the real editor with the
+  // ③ steps: each Unity, Unreal, Roblox, GameMaker, Clickteam and Blender step shows the real editor with the
   // panel from its location ("Inspector ▸ Add Component") outlined.
   for (const engine of [
     "unity",
@@ -291,6 +293,7 @@ export function withWhereMaps(item) {
     "roblox",
     "gamemaker",
     "clickteam",
+    "blender",
   ]) {
     for (const step of item.how[engine]?.steps ?? []) {
       if (step.image) continue;

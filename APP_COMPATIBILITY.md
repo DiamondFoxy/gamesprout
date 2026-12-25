@@ -21,6 +21,8 @@ Not supported yet: RPG Maker, CryEngine, O3DE, Defold, Stride, Bevy, Cocos and S
 
 ## Creative and coding software
 
+Blender has its own course in the app, checked with Blender 5.3.1.
+
 The app looks for these and opens them: Blender, Cascadeur, Blockbench, Krita, GIMP, Inkscape, Aseprite, Audacity, LMMS, REAPER, Figma, Visual Studio Code, Visual Studio, JetBrains Rider and GitHub Desktop.
 
 Found on the test PC: Blender, Cascadeur, Audacity, Figma, Visual Studio Code, Visual Studio and GitHub Desktop. The others have not been tested with a real installation.

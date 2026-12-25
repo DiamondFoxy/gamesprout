@@ -8,6 +8,13 @@
 - Arabic answers were tried with five questions per model on 25 December 2026. Advanced (4B) answered all five sensibly, with small slips in its code. Standard (2B) invented a wrong fix in one answer and mixed parts that do not work together in another. In the Windows app it answered "What is the collider in my game?" with a long, partly wrong list instead of a simple explanation. Compare Arabic answers with the lesson that the app names. The other models were not tried in Arabic.
 - A suggested fix can be wrong. Standard fixed 6 of 8 short test scripts and Advanced fixed 8 of 8. Longer scripts have not been measured. Read each change before you apply it.
 
+**Blender lessons**
+
+- Checked with Blender 5.3.1. Other versions can have different names or places for some buttons.
+- The exported crate was tested in Unity and Godot. Bringing it into Unreal was not tested, and the lesson says so.
+- The lessons use number pad keys and a middle mouse button. The first lesson explains how to turn the view without them, but this was not tried on a laptop.
+- Nobody has followed the course by hand yet.
+
 **Audio lessons**
 
 - The Unreal steps follow Epic's 5.4 documentation. They were not run in Unreal.

@@ -55,6 +55,7 @@ export const categories = [
   "Roblox",
   "GameMaker",
   "Clickteam",
+  "Blender",
   "Game Design",
   "Art",
   "Audio",

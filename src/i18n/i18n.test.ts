@@ -79,7 +79,7 @@ describe("Arabic interface", () => {
       ...categories.filter(
         (name) =>
           !["Unity", "Unreal", "Godot"].includes(name) &&
-          !["Roblox", "GameMaker", "Clickteam"].includes(name),
+          !["Roblox", "GameMaker", "Clickteam", "Blender"].includes(name),
       ),
       ...channels,
       ...rewards.quests.map((item) => item.title),

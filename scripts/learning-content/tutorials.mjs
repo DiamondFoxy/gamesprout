@@ -7,6 +7,7 @@ import sound from "./tutorials-sound.mjs";
 import d from "./tutorials-d.mjs";
 import gamemaker from "./tutorials-gamemaker.mjs";
 import clickteam from "./tutorials-clickteam.mjs";
+import blender from "./tutorials-blender.mjs";
 import roblox from "./tutorials-roblox.mjs";
 
 export const tutorials = {
@@ -20,4 +21,5 @@ export const tutorials = {
   ...roblox,
   ...gamemaker,
   ...clickteam,
+  ...blender,
 };

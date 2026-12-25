@@ -504,6 +504,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                                         roblox: "luau",
                                         gamemaker: "gml",
                                         clickteam: "events",
+                                        blender: "text",
                                       } as const
                                     )[engine],
                                   text: event.target.value,

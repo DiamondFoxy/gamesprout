@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 026 (25 December 2026)
+
+**Blender for Games**
+
+- A free course of seven lessons: Move around in Blender, Model a crate, Make a lid with a hinge, Colour your model, Unwrap and paint, Animate a lid, and Export to your engine.
+- The lessons are only for Blender, like the Roblox course is only for Roblox. Tutorials has a Blender category.
+- Every modelling step was done in Blender 5.3.1 with factory settings. The finished crate was opened in Unity and Godot, with its size, picture and animation.
+- 33 Blender pictures, one from Unity and one from Godot, all from GameSprout's own test files.
+- English and Arabic words find the lessons, and the assistant knows them.
+- The quiz questions of all older lessons stayed the same.
+
 ## Checkpoint 025 (25 December 2026)
 
 **Longer audio course**

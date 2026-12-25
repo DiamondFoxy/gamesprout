@@ -5,12 +5,13 @@
  * admin edits or by the public content feed.
  */
 export const engineIds = ["visual", "unity", "unreal", "godot"] as const;
-/** Roblox Studio, GameMaker and Clickteam Fusion have their own lessons; the shared lessons don't cover them. */
+/** Roblox Studio, GameMaker, Clickteam Fusion and Blender have their own lessons; the shared lessons don't cover them. */
 export type EngineId =
-  (typeof engineIds)[number] | "roblox" | "gamemaker" | "clickteam";
+  (typeof engineIds)[number] | "roblox" | "gamemaker" | "clickteam" | "blender";
 export const engineNames: Record<EngineId, string> = {
   gamemaker: "GameMaker",
   clickteam: "Clickteam Fusion",
+  blender: "Blender",
   visual: "Our Visual Editor",
   unity: "Unity 6 LTS",
   unreal: "Unreal 5.4+",
@@ -20,6 +21,7 @@ export const engineNames: Record<EngineId, string> = {
 export const engineShort: Record<EngineId, string> = {
   gamemaker: "GameMaker",
   clickteam: "Clickteam",
+  blender: "Blender",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
