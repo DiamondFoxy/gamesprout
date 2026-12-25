@@ -2,12 +2,11 @@ import { useState, type FormEvent } from "react";
 import { planName } from "../pro/plans";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
-import { language, locale, msg, tr, useLanguage } from "../../i18n";
+import { language, locale, msg, tr } from "../../i18n";
 import {
   Button,
   Card,
   Heading,
-  PageLanguage,
   Slot,
   Status,
   inEnglish,
@@ -106,7 +105,6 @@ export function LocalAdmin({
   configured: typeof localSettings.app.navigation;
 }) {
   const user = useSession((state) => state.user);
-  const english = useLanguage() === "en";
   const editor = useInlineEditor();
   const [params, setParams] = useSearchParams();
   const tab =
@@ -175,13 +173,10 @@ export function LocalAdmin({
             <Dashboard />
           ) : tab === "Users" ? (
             <Users />
-          ) : tab === "Support" || tab === "Plans & Pricing" ? (
-            // These sections are still in English.
-            <PageLanguage translated={english}>
-              <div className="stack">
-                {tab === "Support" ? <SupportAdmin /> : <PlansEditor />}
-              </div>
-            </PageLanguage>
+          ) : tab === "Support" ? (
+            <SupportAdmin />
+          ) : tab === "Plans & Pricing" ? (
+            <PlansEditor />
           ) : (
             <WorkspaceTab key={tab} tab={tab} configured={configured} />
           )}

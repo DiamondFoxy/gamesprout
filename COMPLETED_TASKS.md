@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 020 (25 December 2026)
+
+**Admin pages in Arabic, last part**
+
+- Plans & Pricing, Support and User Testing are in Arabic, and so is the testing panel with its six tasks and final questions. The task directions use the Arabic button names of Create.
+- Every screen now has Arabic, so the notice "This page is in English" and its page list were removed.
+- Each testing session now records the app language, in the JSON and the CSV. Older sessions still open and count as English.
+- The Arabic help article about publishing admin edits uses the Arabic button names.
+- Fixed in both languages: the User Testing page was wider than a phone screen, and broken text in the FAQ editor gave a technical error.
+
 ## Checkpoint 019 (25 December 2026)
 
 **Admin pages in Arabic, second part**

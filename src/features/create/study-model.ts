@@ -1,49 +1,66 @@
+import { language, msg } from "../../i18n";
+
 export const tasks = [
-  "Create a project from the Platformer template and press Play.",
-  "Increase the player’s jump height.",
-  "Add a coin and connect On Collision to Add Score.",
-  "Ask the companion why your game doesn't work.",
-  "Export the game to Web.",
-  "Find the Pro plan and its monthly price.",
+  msg("Create a project from the Platformer template and press Play."),
+  msg("Increase the player’s jump height."),
+  msg("Add a coin and connect On Collision to Add Score."),
+  msg("Ask the companion why your game doesn't work."),
+  msg("Export the game to Web."),
+  msg("Find the Pro plan and its monthly price."),
 ] as const;
 
 export const taskDirections = [
-  ["Sidebar → Create → Platformer, then press Play.", "platformer"],
+  [msg("Sidebar → Create → Platformer, then press Play."), "platformer"],
   [
-    "Sidebar → Create → your Platformer → Node graph → Jump. Increase Jump height in Inspector.",
+    msg(
+      "Sidebar → Create → your Platformer → Node graph → Jump. Increase Jump height in Inspector.",
+    ),
     "jump",
   ],
   [
-    "Sidebar → Create → your Platformer → Assets → Add coin. Use From node and To node, then press Connect nodes.",
+    msg(
+      "Sidebar → Create → your Platformer → Assets → Add coin. Use From node and To node, then press Connect nodes.",
+    ),
     "wire",
   ],
   [
-    "Sidebar → Create → your Platformer → Offline assistant → Why doesn't my game work?",
+    msg(
+      "Sidebar → Create → your Platformer → Offline assistant → Why doesn't my game work?",
+    ),
     "diagnose",
   ],
-  ["Sidebar → Create → your project → Export to Web.", "export"],
-  ["Sidebar → Plans → Monthly. Read the price on the Pro card.", "monthly"],
+  [msg("Sidebar → Create → your project → Export to Web."), "export"],
+  [
+    msg("Sidebar → Plans → Monthly. Read the price on the Pro card."),
+    "monthly",
+  ],
 ] as const;
 
 export const susItems = [
-  "I think that I would like to use this system frequently.",
-  "I found the system unnecessarily complex.",
-  "I thought the system was easy to use.",
-  "I think that I would need the support of a technical person to be able to use this system.",
-  "I found the various functions in this system were well integrated.",
-  "I thought there was too much inconsistency in this system.",
-  "I would imagine that most people would learn to use this system very quickly.",
-  "I found the system very cumbersome to use.",
-  "I felt very confident using the system.",
-  "I needed to learn a lot of things before I could get going with this system.",
+  msg("I think that I would like to use this system frequently."),
+  msg("I found the system unnecessarily complex."),
+  msg("I thought the system was easy to use."),
+  msg(
+    "I think that I would need the support of a technical person to be able to use this system.",
+  ),
+  msg("I found the various functions in this system were well integrated."),
+  msg("I thought there was too much inconsistency in this system."),
+  msg(
+    "I would imagine that most people would learn to use this system very quickly.",
+  ),
+  msg("I found the system very cumbersome to use."),
+  msg("I felt very confident using the system."),
+  msg(
+    "I needed to learn a lot of things before I could get going with this system.",
+  ),
 ] as const;
 
 export const feedbackFields = [
-  "Liked",
-  "Confusing",
-  "Missing",
-  "Would use",
-  "Would pay the Pro price",
+  msg("Liked"),
+  msg("Confusing"),
+  msg("Missing"),
+  msg("Would use"),
+  msg("Would pay the Pro price"),
 ] as const;
 export type StudyTask = {
   seconds: number;
@@ -63,7 +80,10 @@ export type StudyRecord = {
   sus: number[];
   nps: number;
   feedback: string[];
+  /** The app language. Older records have none; they were in English. */
+  language?: "en" | "ar";
 };
+export const studyLanguage = () => language();
 
 const storageKey = "gamedev:stage6:records";
 export const studyEvent = "gamedev:stage6:action";
@@ -106,6 +126,7 @@ export function validStudyRecord(input: unknown): input is StudyRecord {
     ["New to game development", "Some experience", "Experienced"].includes(
       record.experience,
     ) &&
+    (record.language === undefined || ["en", "ar"].includes(record.language)) &&
     Array.isArray(record.tasks) &&
     record.tasks.length === tasks.length &&
     record.tasks.every(

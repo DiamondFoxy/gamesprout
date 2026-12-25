@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add Arabic for the admin sections Plans & Pricing, Support and User Testing, and for the user-testing panel. Every screen now has Arabic.
+- Record the app language with each user-testing session.
+- Fix the User Testing page being wider than a phone screen, and explain broken text in the FAQ editor.
 - Add Arabic for the admin sections Content, Glossary, Code Lab, Media Library, Rewards & Shop, Appearance and App Settings.
 - Fix the admin Content and Glossary pages being wider than the screen, and highlight the chosen list and record.
 - Add Arabic for the admin Dashboard, Users and the edit bar.

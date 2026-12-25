@@ -488,12 +488,6 @@ test("the language setting changes the page and stays after a reload", async ({
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
 });
 
-test("untranslated pages say so and stay left to right", async ({ page }) => {
-  await open(page, "/admin/user-testing");
-  await expect(page.getByText("هذه الصفحة بالإنجليزية")).toBeVisible();
-  await expect(page.locator(".page-language")).toHaveAttribute("dir", "ltr");
-});
-
 test("the menu sits on the right and its panel opens to the left", async ({
   page,
 }, info) => {
@@ -748,19 +742,6 @@ test("Arabic admin Dashboard and Users are translated and work", async ({
   await page.getByLabel("البحث في المستخدمين").fill("zzzz");
   await expect(page.getByText("لا يوجد مستخدمون مطابقون.")).toBeVisible();
 });
-test("admin sections without Arabic say so and stay left to right", async ({
-  page,
-}) => {
-  await signInAs(page, "admin");
-  await open(page, "/admin?section=Support");
-  await expect(page.locator("main h1")).toHaveText("لوحة الإدارة");
-  await expect(page.getByText("هذه الصفحة بالإنجليزية")).toBeVisible();
-  await expect(page.locator(".admin-content .page-language")).toHaveAttribute(
-    "dir",
-    "ltr",
-  );
-});
-
 for (const lang of ["ar", "en"])
   test(
     "the admin top bar has no overlapping parts in " + lang,
@@ -807,6 +788,8 @@ for (const [section, name] of [
   ["Media Library", "media"],
   ["Rewards & Shop", "rewards"],
   ["Appearance", "appearance"],
+  ["Plans & Pricing", "plans"],
+  ["Support", "support"],
   ["App Settings", "app-settings"],
 ])
   test(
@@ -869,4 +852,163 @@ test("Arabic admin lesson editor shows its four sections", async ({
   await editor.getByLabel("التحقق من النجاح").fill("");
   await expect(editor.getByRole("alert")).toContainText("لا توجد طريقة تحقق");
   await translated(page, info.outputPath("editor-problem.png"));
+});
+test("Arabic plan prices explain mistakes and save a draft", async ({
+  page,
+}, info) => {
+  await signInAs(page, "admin");
+  await open(page, "/admin?section=Plans%20%26%20Pricing");
+  const save = page.getByRole("button", { name: "حفظ المسودة" });
+  const price = page.getByLabel("سعر باقة برو في الشهر");
+  await price.fill("-2");
+  await save.click();
+  await expect(page.locator(".admin-content").getByRole("alert")).toHaveText(
+    "سعر باقة برو في الشهر: أدخل رقمًا من 0 إلى 100000.",
+  );
+  await translated(page, info.outputPath("plans-problem.png"));
+  await price.fill("5.49");
+  await save.click();
+  await expect(
+    page.getByText("تم حفظ المسودة. استخدم «حفظ التغييرات» لنشرها."),
+  ).toBeVisible();
+});
+test("Arabic support settings and a ticket reply work", async ({
+  page,
+}, info) => {
+  await signInAs(page, "admin");
+  await open(page, "/admin?section=Support");
+  const admin = page.locator(".admin-content");
+  const save = admin.getByRole("button", { name: "حفظ إعدادات الدعم" });
+  await admin.getByText("تعديل مقالات الأسئلة الشائعة").click();
+  const articles = admin.getByLabel("سجلات المقالات (JSON)");
+  const original = await articles.inputValue();
+  await articles.fill("[{");
+  await save.click();
+  await expect(admin.getByRole("alert")).toContainText("بصيغة JSON صالحة");
+  await articles.fill(original);
+  await admin.getByLabel("البريد الإلكتروني للدعم").fill("not-an-email");
+  await save.click();
+  await expect(admin.getByRole("alert")).toContainText("بريدًا إلكترونيًا صالحًا");
+  await admin.getByLabel("البريد الإلكتروني للدعم").fill("help@example.com");
+  await save.click();
+  await expect(admin.getByText("تم حفظ إعدادات الدعم.")).toBeVisible();
+  await admin.getByText("تعديل مقالات الأسئلة الشائعة").click();
+  await admin.getByText("محفوظ على الجهاز").click();
+  await admin.getByRole("button", { name: "الرد على الطلب" }).click();
+  await admin
+    .getByLabel("الرد", { exact: true })
+    .fill("حدّث التطبيق ثم أعد المحاولة.");
+  await admin.getByRole("button", { name: "حفظ الرد" }).click();
+  await expect(admin.getByText("تم حفظ الرد على هذا الجهاز.")).toBeVisible();
+  await admin.locator("details[open]").last().scrollIntoViewIfNeeded();
+  await translated(page, info.outputPath("support-ticket.png"));
+});
+test("Arabic user testing results are translated and import sessions", async ({
+  page,
+}, info) => {
+  await signInAs(page, "admin");
+  await open(page, "/admin/user-testing");
+  await page.getByRole("button", { name: "عرض البيانات التجريبية" }).click();
+  await expect(page.getByRole("cell", { name: "4 من 6" })).toBeVisible();
+  const file = page.getByLabel("استيراد النتائج");
+  const upload = (value: unknown) =>
+    file.setInputFiles({
+      name: "results.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(value)),
+    });
+  await upload([{}]);
+  await expect(page.getByText(/^اختر ملف JSON صالحًا/)).toBeVisible();
+  const session = {
+    id: "33333333-3333-4333-8333-333333333333",
+    demo: false,
+    consent: true,
+    tester: "SAMPLE",
+    experience: "Experienced",
+    tasks: Array.from({ length: 6 }, () => ({
+      seconds: 5,
+      clicks: 3,
+      success: true,
+      difficulty: 2,
+      comment: "",
+    })),
+    sus: Array(10).fill(3),
+    nps: 8,
+    feedback: Array(5).fill(""),
+  };
+  await upload([{ ...session, language: "fr" }]);
+  await expect(page.getByText(/^اختر ملف JSON صالحًا/)).toBeVisible();
+  await upload([session]);
+  await expect(page.getByText("تم استيراد الجلسات")).toBeVisible();
+  await expect(page.getByText("المهام المكتملة: 6 من 6")).toBeVisible();
+  await translated(page, info.outputPath("user-testing.png"));
+});
+test("an Arabic tester finishes all six tasks", async ({ page }, info) => {
+  await open(page, "/");
+  await page.goto("/?test=1#/");
+  const panel = page.locator(".study-panel");
+  await panel.getByLabel("أوافق على المشاركة.").check();
+  await panel.getByLabel("رمز المختبِر").fill("SAMPLE");
+  await panel.getByLabel("الخبرة").selectOption("لدي بعض الخبرة");
+  await translated(page, info.outputPath("study-start.png"));
+  await panel.getByRole("button", { name: "ابدأ الاختبار" }).click();
+  // Each name in the directions is the name on the button.
+  const press = async (name: string) => {
+    await expect(panel).toContainText(name);
+    await page
+      .locator(".study-workspace-content")
+      .getByRole("button", { name, exact: true })
+      .first()
+      .click();
+  };
+  const next = async () => {
+    await expect(panel.getByText("تم اكتشاف إنجاز المهمة.")).toBeVisible();
+    await panel.getByRole("button", { name: "المهمة التالية" }).click();
+  };
+  await translated(page, info.outputPath("study-task.png"));
+  await panel.getByRole("link", { name: "افتح الإنشاء" }).click();
+  await press("لعبة منصات");
+  await press("تشغيل");
+  await next();
+  await page.locator(".studio-node-help").filter({ hasText: /^قفز/ }).click();
+  await page.getByLabel("ارتفاع القفزة").fill("440");
+  await next();
+  await press("أضف عملة");
+  await page
+    .getByLabel("العقدة", { exact: true })
+    .selectOption({ label: "إضافة نقاط" });
+  await page.getByRole("button", { name: "أضف عقدة", exact: true }).click();
+  const pick = async (name: string, node: string) => {
+    const list = page.getByLabel(name);
+    const option = list.locator("option").filter({ hasText: node }).last();
+    await list.selectOption((await option.getAttribute("value"))!);
+  };
+  await pick("من عقدة", "عند التصادم");
+  await pick("إلى عقدة", "إضافة نقاط");
+  await press("وصّل العقد");
+  await next();
+  await press("لماذا لا تعمل لعبتي؟");
+  await next();
+  await press("صدّر للويب");
+  await next();
+  await panel.getByRole("link", { name: "افتح مقارنة الباقات" }).click();
+  await page.locator(".pro-plan h2").scrollIntoViewIfNeeded();
+  await next();
+  await translated(page, info.outputPath("study-questions.png"));
+  for (const answer of await panel.locator("select[name^=sus]").all())
+    await answer.selectOption("3");
+  await panel.getByLabel(/^ما مدى احتمال/).fill("8");
+  await panel.getByRole("button", { name: "إنهاء الجلسة" }).click();
+  await expect(panel.getByText("تم حفظ جلستك على هذا الجهاز.")).toBeVisible();
+  const [record] = await page.evaluate(
+    () =>
+      JSON.parse(localStorage.getItem("gamedev:stage6:records")!) as Record<
+        string,
+        unknown
+      >[],
+  );
+  expect(record).toMatchObject({
+    experience: "Some experience",
+    language: "ar",
+  });
 });

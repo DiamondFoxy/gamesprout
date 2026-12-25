@@ -52,41 +52,6 @@ export function tr(
   });
 }
 
-/** Screens with translated text. Other screens stay English, left to right. */
-export const isTranslated = (path: string) =>
-  path.startsWith("/paths/") ||
-  path.startsWith("/help/") ||
-  path.startsWith("/lesson/") ||
-  path.startsWith("/chapters/") ||
-  path.startsWith("/glossary/") ||
-  [
-    "/paths",
-    "/help",
-    "/rewards",
-    "/unlocks",
-    "/chapters",
-    "/glossary",
-    "/code-lab",
-    "/my-code",
-    "/review",
-    "/engine",
-    "/create",
-    "/create/store",
-    "/create/tutorials",
-    "/",
-    "/settings",
-    "/assistant",
-    "/resources",
-    "/physics",
-    "/animation",
-    "/cinematics",
-    "/pro",
-    "/more",
-    "/profile",
-    // Its sections that are still in English say so themselves.
-    "/admin",
-  ].includes(path);
-
 /** Sets the page language, which also sets the reading direction. */
 export function applyLanguage(code: Language) {
   document.documentElement.lang = code;

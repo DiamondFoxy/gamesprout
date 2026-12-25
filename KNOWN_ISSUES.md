@@ -12,13 +12,12 @@
 
 - A computer wrote the Arabic text. A fluent speaker has not reviewed it.
 - Lesson text, questions, chapter sections, glossary definitions, bonus lessons and "Try it in the app" button names are in English on Arabic pages. Longer English paragraphs line up on the right, which is harder to read.
-- The user-testing panel is still in English. The panel uses the English button names of Create.
+- The ten usability (SUS) statements in the user-testing panel are our own Arabic translation, not a tested Arabic version. Compare Arabic and English scores with care. The report file is in English and does not separate the languages.
 - The GameSprout windows inside Unity, Unreal and Godot are in English.
 - A project keeps the name and the texts it was made with when the language changes. In the "And / Or" node, OR must be typed in English.
 - In Code Lab, exercise names, instructions, hints, the comments in the starting code, the editor's right-click menu and JavaScript error messages are in English.
-- In the admin area, Support, Plans & Pricing and the User Testing pages are still in English.
+- The plan features in Admin → Plans & Pricing are edited in English. The Plans page shows the built-in ones in Arabic.
 - Rewards, the guide tour and a few other admin settings are edited as raw data (JSON) with English names inside.
-- Arabic help articles use the English button names for the admin tools, also for the ones that are now in Arabic.
 - The assistant's lessons are in English. It knows about 600 Arabic game words and phrases. A question with other words can still find nothing or need the "It's about my game" button. The searches in Tutorials, the glossary and the top bar use the same list. There, every word must fit, so a long question often finds less than a single word.
 - Messages from the AI engine and the error guide are in English. So are a few account messages with changing parts, and messages from Google and GitHub.
 - The "Choose File" button text comes from the web view, so it follows its own language.

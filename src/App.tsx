@@ -1,4 +1,4 @@
-import { applyLanguage, isTranslated, msg, tr, useLanguage } from "./i18n";
+import { applyLanguage, msg, tr, useLanguage } from "./i18n";
 import { InstructionHighlight } from "./features/create/instructions";
 import { useEngineBridge } from "./features/engine/bridge";
 import { hasFeature, planName } from "./features/pro/plans";
@@ -47,7 +47,6 @@ import {
   Suspense,
   useEffect,
   useLayoutEffect,
-  type ReactNode,
   useRef,
   useState,
 } from "react";
@@ -81,14 +80,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { MotionConfig } from "framer-motion";
-import {
-  Button,
-  Card,
-  Heading,
-  PageLanguage,
-  Slot,
-  Status,
-} from "./components/ui";
+import { Button, Card, Heading, Slot, Status } from "./components/ui";
 import { usePreferences } from "./lib/preferences";
 import { HomeScreen } from "./features/home";
 import {
@@ -851,147 +843,138 @@ function AppShell({
                   </p>
                 }
               >
-                <Untranslated
-                  path={signInOpen ? backgroundRoute : location.pathname}
-                >
-                  <Routes location={signInOpen ? backgroundRoute : undefined}>
-                    <Route
-                      index
-                      element={
-                        studio ? (
-                          <StudioHome
-                            tagline={tr(settings.branding.tagline)}
-                            role={visualRole}
-                            hero={hero}
-                            widgets={paid ? preferences.widgets : []}
-                          />
-                        ) : (
-                          <HomeScreen
-                            name={name}
-                            tagline={tr(settings.branding.tagline)}
-                            hero={hero}
-                            role={visualRole}
-                            widgets={paid ? preferences.widgets : []}
-                            gems={wallet.gems}
-                            streak={wallet.streak}
-                          />
-                        )
-                      }
-                    />
-                    <Route
-                      path="/create"
-                      element={
-                        <CreateScreen
-                          paid={hasFeature(visualRole, "unlimitedProjects")}
+                <Routes location={signInOpen ? backgroundRoute : undefined}>
+                  <Route
+                    index
+                    element={
+                      studio ? (
+                        <StudioHome
+                          tagline={tr(settings.branding.tagline)}
+                          role={visualRole}
+                          hero={hero}
+                          widgets={paid ? preferences.widgets : []}
                         />
-                      }
-                    />
-                    <Route path="/create/store" element={<CommunityStore />} />
-                    <Route
-                      path="/create/tutorials"
-                      element={<VisualTutorials />}
-                    />
-                    <Route
-                      path="/admin/user-testing"
-                      element={<StudyResults />}
-                    />
-                    <Route
-                      path="/paths"
-                      element={
-                        <Paths key={location.search} role={visualRole} />
-                      }
-                    />
-                    <Route
-                      path="/paths/:id"
-                      element={<PathDetail role={visualRole} />}
-                    />
-                    <Route
-                      path="/lesson/:id"
-                      element={<LessonPage role={visualRole} />}
-                    />
-                    <Route path="/glossary/:id?" element={<Glossary />} />
-                    <Route
-                      path="/chapters/:course?/:chapter?"
-                      element={<Chapters />}
-                    />
-                    <Route path="/help/*" element={<HelpScreen />} />
-                    <Route
-                      path="/code-lab"
-                      element={<CodeLab role={visualRole} />}
-                    />
-                    <Route path="/assistant" element={<Assistant />} />
-                    <Route path="/physics" element={<PhysicsLab />} />
-                    <Route path="/animation" element={<AnimationLab />} />
-                    <Route path="/cinematics" element={<CinematicsLab />} />
-                    <Route path="/resources" element={<FreeResources />} />
-                    <Route path="/my-code" element={<MyCode />} />
-                    <Route path="/review" element={<Mistakes />} />
-                    <Route path="/profile" element={<Profile />} />
-                    <Route
-                      path="/more"
-                      element={
-                        <>
-                          <Heading title={tr("More")} />
-                          <Card className="stack">
-                            {visibleLinks
-                              .filter(
-                                ([path]) => path !== "/" && path !== "/paths",
-                              )
-                              .map(([path, label, Icon]) => (
-                                <Link key={path} to={path} className="button">
-                                  <Icon size={16} />
-                                  {tr(label)}
-                                </Link>
-                              ))}
-                            <Link
-                              className="button"
-                              to={
-                                user
-                                  ? "/settings?tab=Account"
-                                  : signInPath(
-                                      location.pathname +
-                                        location.search +
-                                        location.hash,
-                                    )
-                              }
-                            >
-                              {user ? tr("Account") : tr("Sign in")}
-                            </Link>
-                          </Card>
-                        </>
-                      }
-                    />
-                    <Route path="/rewards" element={<Rewards />} />
-                    <Route path="/unlocks" element={<Unlocks />} />
-                    <Route
-                      path="/pro"
-                      element={<Pricing role={visualRole} />}
-                    />
-                    <Route
-                      path="/engine"
-                      element={<EngineConnect role={visualRole} />}
-                    />
-                    <Route
-                      path="/settings"
-                      element={<SettingsScreen role={visualRole} />}
-                    />
-                    <Route
-                      path="/admin"
-                      element={
-                        <>
-                          <LocalAdmin
-                            role={role}
-                            configured={settings.app.navigation}
-                          />
-                        </>
-                      }
-                    />
-                    <Route
-                      path="*"
-                      element={<Heading title={tr("Page not found")} />}
-                    />
-                  </Routes>
-                </Untranslated>
+                      ) : (
+                        <HomeScreen
+                          name={name}
+                          tagline={tr(settings.branding.tagline)}
+                          hero={hero}
+                          role={visualRole}
+                          widgets={paid ? preferences.widgets : []}
+                          gems={wallet.gems}
+                          streak={wallet.streak}
+                        />
+                      )
+                    }
+                  />
+                  <Route
+                    path="/create"
+                    element={
+                      <CreateScreen
+                        paid={hasFeature(visualRole, "unlimitedProjects")}
+                      />
+                    }
+                  />
+                  <Route path="/create/store" element={<CommunityStore />} />
+                  <Route
+                    path="/create/tutorials"
+                    element={<VisualTutorials />}
+                  />
+                  <Route
+                    path="/admin/user-testing"
+                    element={<StudyResults />}
+                  />
+                  <Route
+                    path="/paths"
+                    element={<Paths key={location.search} role={visualRole} />}
+                  />
+                  <Route
+                    path="/paths/:id"
+                    element={<PathDetail role={visualRole} />}
+                  />
+                  <Route
+                    path="/lesson/:id"
+                    element={<LessonPage role={visualRole} />}
+                  />
+                  <Route path="/glossary/:id?" element={<Glossary />} />
+                  <Route
+                    path="/chapters/:course?/:chapter?"
+                    element={<Chapters />}
+                  />
+                  <Route path="/help/*" element={<HelpScreen />} />
+                  <Route
+                    path="/code-lab"
+                    element={<CodeLab role={visualRole} />}
+                  />
+                  <Route path="/assistant" element={<Assistant />} />
+                  <Route path="/physics" element={<PhysicsLab />} />
+                  <Route path="/animation" element={<AnimationLab />} />
+                  <Route path="/cinematics" element={<CinematicsLab />} />
+                  <Route path="/resources" element={<FreeResources />} />
+                  <Route path="/my-code" element={<MyCode />} />
+                  <Route path="/review" element={<Mistakes />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route
+                    path="/more"
+                    element={
+                      <>
+                        <Heading title={tr("More")} />
+                        <Card className="stack">
+                          {visibleLinks
+                            .filter(
+                              ([path]) => path !== "/" && path !== "/paths",
+                            )
+                            .map(([path, label, Icon]) => (
+                              <Link key={path} to={path} className="button">
+                                <Icon size={16} />
+                                {tr(label)}
+                              </Link>
+                            ))}
+                          <Link
+                            className="button"
+                            to={
+                              user
+                                ? "/settings?tab=Account"
+                                : signInPath(
+                                    location.pathname +
+                                      location.search +
+                                      location.hash,
+                                  )
+                            }
+                          >
+                            {user ? tr("Account") : tr("Sign in")}
+                          </Link>
+                        </Card>
+                      </>
+                    }
+                  />
+                  <Route path="/rewards" element={<Rewards />} />
+                  <Route path="/unlocks" element={<Unlocks />} />
+                  <Route path="/pro" element={<Pricing role={visualRole} />} />
+                  <Route
+                    path="/engine"
+                    element={<EngineConnect role={visualRole} />}
+                  />
+                  <Route
+                    path="/settings"
+                    element={<SettingsScreen role={visualRole} />}
+                  />
+                  <Route
+                    path="/admin"
+                    element={
+                      <>
+                        <LocalAdmin
+                          role={role}
+                          configured={settings.app.navigation}
+                        />
+                      </>
+                    }
+                  />
+                  <Route
+                    path="*"
+                    element={<Heading title={tr("Page not found")} />}
+                  />
+                </Routes>
                 {signInOpen && <SignIn />}
               </Suspense>
             )}
@@ -1025,19 +1008,6 @@ function AppShell({
       </nav>
     </MotionConfig>
   );
-}
-
-/** Screens without a translation keep English text and its direction. */
-function Untranslated({
-  path,
-  children,
-}: {
-  path: string;
-  children: ReactNode;
-}) {
-  const translated =
-    useLanguage() === "en" || isTranslated(path.replace(/[?#].*/, ""));
-  return <PageLanguage translated={translated}>{children}</PageLanguage>;
 }
 
 function accentText(hex: string) {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { msg, tr } from "../../i18n";
 import { Card, Heading, Status } from "../../components/ui";
 import { InstructionLines } from "./instructions";
 import { useSession } from "../account/session";
@@ -10,6 +11,7 @@ import {
   loadStudyRecords,
   saveStudyRecords,
   scoreSus,
+  studyLanguage,
   studyEvent,
   susItems,
   tasks,
@@ -19,13 +21,17 @@ import {
   type StudyTask,
 } from "./study-model";
 
-const levels = ["New to game development", "Some experience", "Experienced"];
+const levels = [
+  msg("New to game development"),
+  msg("Some experience"),
+  msg("Experienced"),
+];
 const scale = [1, 2, 3, 4, 5];
 
 export function StudyPanel() {
   const [started, setStarted] = useState(false);
   const [tester, setTester] = useState("");
-  const [experience, setExperience] = useState(levels[0]);
+  const [experience, setExperience] = useState<string>(levels[0]);
   const [demo, setDemo] = useState(false);
   const [measurements, setMeasurements] = useState<StudyTask[]>([]);
   const [complete, setComplete] = useState(false);
@@ -115,6 +121,7 @@ export function StudyPanel() {
       id: crypto.randomUUID(),
       demo: false,
       consent: true,
+      language: studyLanguage(),
       tester,
       experience,
       tasks: measurements,
@@ -125,7 +132,7 @@ export function StudyPanel() {
       ),
     };
     if (!validStudyRecord(record)) {
-      setError("Review the required questionnaire answers.");
+      setError(msg("Review the required questionnaire answers."));
       return;
     }
     try {
@@ -133,12 +140,12 @@ export function StudyPanel() {
       setSaved(record);
       setFinished(true);
     } catch {
-      setError("The browser could not save your responses.");
+      setError(msg("The browser could not save your responses."));
     }
   };
   return (
     <Card className="stack study-panel">
-      <h2>MVP user testing</h2>
+      <h2>{tr("MVP user testing")}</h2>
       {!started ? (
         <form
           className="stack"
@@ -148,15 +155,15 @@ export function StudyPanel() {
           }}
         >
           <p>
-            The project team can review the task measurements and answers you
-            choose to share. Use a tester code and avoid personal details in
-            comments.
+            {tr(
+              "The project team can review the task measurements and answers you choose to share. Use a tester code and avoid personal details in comments.",
+            )}
           </p>
           <label className="bar">
-            <input type="checkbox" required /> I consent to take part.
+            <input type="checkbox" required /> {tr("I consent to take part.")}
           </label>
           <label>
-            Tester code{" "}
+            {tr("Tester code")}{" "}
             <input
               value={tester}
               onChange={(event) => setTester(event.target.value)}
@@ -166,13 +173,15 @@ export function StudyPanel() {
             />
           </label>
           <label>
-            Experience{" "}
+            {tr("Experience")}{" "}
             <select
               value={experience}
               onChange={(event) => setExperience(event.target.value)}
             >
               {levels.map((level) => (
-                <option key={level}>{level}</option>
+                <option key={level} value={level}>
+                  {tr(level)}
+                </option>
               ))}
             </select>
           </label>
@@ -182,16 +191,16 @@ export function StudyPanel() {
               checked={demo}
               onChange={(event) => setDemo(event.target.checked)}
             />{" "}
-            Demo mode (excluded from reports)
+            {tr("Demo mode (excluded from reports)")}
           </label>
-          <button className="button primary">Start testing</button>
+          <button className="button primary">{tr("Start testing")}</button>
         </form>
       ) : finished ? (
         <>
           <Status>
             {demo
-              ? "Demo complete. No results were stored."
-              : "Your session is saved on this device."}
+              ? tr("Demo complete. No results were stored.")
+              : tr("Your session is saved on this device.")}
           </Status>
           {saved && (
             <button
@@ -204,19 +213,23 @@ export function StudyPanel() {
                 )
               }
             >
-              Send results (download JSON to share)
+              {tr("Send results (download JSON to share)")}
             </button>
           )}
         </>
       ) : step < tasks.length ? (
         <>
           <p>
-            {demo && "Demo · "}Task {step + 1} of {tasks.length}
+            {demo && tr("Demo") + " · "}
+            {tr("Task {number} of {count}", {
+              number: step + 1,
+              count: tasks.length,
+            })}
           </p>
           <InstructionLines
             instruction={{
-              what: tasks[step],
-              where: taskDirections[step][0],
+              what: tr(tasks[step]),
+              where: tr(taskDirections[step][0]),
               target: taskDirections[step][1],
               route: step === 5 ? "/pro" : "/create",
             }}
@@ -224,11 +237,11 @@ export function StudyPanel() {
               if (!demo) usedShowMe.current = true;
             }}
           />
-          {step === 0 && <Link to="/create">Open Create</Link>}
-          {step === 5 && <Link to="/pro">Open plan comparison</Link>}
-          {complete && <Status>Task detected.</Status>}
+          {step === 0 && <Link to="/create">{tr("Open Create")}</Link>}
+          {step === 5 && <Link to="/pro">{tr("Open plan comparison")}</Link>}
+          {complete && <Status>{tr("Task detected.")}</Status>}
           <label>
-            Difficulty (1 easy, 5 hard){" "}
+            {tr("Difficulty (1 easy, 5 hard)")}{" "}
             <select
               value={difficulty}
               onChange={(event) => setDifficulty(Number(event.target.value))}
@@ -239,7 +252,7 @@ export function StudyPanel() {
             </select>
           </label>
           <label>
-            Comment{" "}
+            {tr("Comment")}{" "}
             <textarea
               value={comment}
               maxLength={2000}
@@ -247,21 +260,22 @@ export function StudyPanel() {
             />
           </label>
           <button className="button" onClick={() => next(complete)}>
-            {complete ? "Next task" : "Continue without completing"}
+            {complete ? tr("Next task") : tr("Continue without completing")}
           </button>
         </>
       ) : (
         <form className="stack" onSubmit={submit}>
-          <h3>Final questionnaire</h3>
+          <h3>{tr("Final questionnaire")}</h3>
           <p>
-            For each statement, 1 means strongly disagree and 5 means strongly
-            agree.
+            {tr(
+              "For each statement, 1 means strongly disagree and 5 means strongly agree.",
+            )}
           </p>
           {susItems.map((item, index) => (
             <label key={item}>
-              {item}
+              {tr(item)}
               <select name={"sus" + index} required defaultValue="">
-                <option value="">Choose</option>
+                <option value="">{tr("Choose")}</option>
                 {scale.map((value) => (
                   <option key={value}>{value}</option>
                 ))}
@@ -269,16 +283,16 @@ export function StudyPanel() {
             </label>
           ))}
           <label>
-            How likely are you to recommend this app? (0–10){" "}
+            {tr("How likely are you to recommend this app? (0–10)")}{" "}
             <input name="nps" type="number" min={0} max={10} required />
           </label>
           {feedbackFields.map((field, index) => (
             <label key={field}>
-              {field}
+              {tr(field)}
               <textarea name={"feedback" + index} maxLength={2000} />
             </label>
           ))}
-          <button className="button primary">Finish session</button>
+          <button className="button primary">{tr("Finish session")}</button>
         </form>
       )}
       {error && <Status error>{error}</Status>}
@@ -303,48 +317,58 @@ export function StudyResults() {
   const [message, setMessage] = useState("");
   if (role !== "admin")
     return (
-      <Heading title="User testing" subtitle="Administrator access required." />
+      <Heading
+        title={tr("User testing")}
+        subtitle={tr("Administrator access required.")}
+      />
     );
   return (
-    <Card className="stack">
-      <Heading title="User testing results" />
+    <Card className="stack study-results">
+      <Heading title={tr("User testing results")} />
       <button
         className="button"
         aria-pressed={query.get("demo") === "1"}
         onClick={() => setQuery(query.get("demo") === "1" ? {} : { demo: "1" })}
       >
-        {query.get("demo") === "1" ? "Hide demo data" : "Show demo data"}
+        {query.get("demo") === "1"
+          ? tr("Hide demo data")
+          : tr("Show demo data")}
       </button>
       {query.get("demo") === "1" && (
-        <section className="stack" aria-label="Demo data">
-          <h3>Demo data</h3>
+        <section className="stack" aria-label={tr("Demo data")}>
+          <h3>{tr("Demo data")}</h3>
           <p>
-            Illustrative dashboard preview. Excluded from exports, reports and
-            participant counts.
+            {tr(
+              "Illustrative dashboard preview. Excluded from exports, reports and participant counts.",
+            )}
           </p>
           <table>
             <thead>
               <tr>
-                <th scope="col">Example metric</th>
-                <th scope="col">Sample display</th>
+                <th scope="col">{tr("Example metric")}</th>
+                <th scope="col">{tr("Sample display")}</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Task completion</th>
-                <td>4 of 6</td>
+                <th scope="row">{tr("Task completion")}</th>
+                <td>{tr("{done} of {count}", { done: 4, count: 6 })}</td>
               </tr>
               <tr>
-                <th scope="row">Usability score</th>
-                <td>75 / 100</td>
+                <th scope="row">{tr("Usability score")}</th>
+                <td>
+                  <bdi dir="ltr">75 / 100</bdi>
+                </td>
               </tr>
             </tbody>
           </table>
         </section>
       )}
       <p>
-        {records.length} consented sessions. A report needs five distinct tester
-        codes.
+        {tr(
+          "{count} consented sessions. A report needs five distinct tester codes.",
+          { count: records.length },
+        )}
       </p>
       <div className="studio-tools">
         <button
@@ -358,7 +382,7 @@ export function StudyResults() {
             )
           }
         >
-          Download report (Markdown)
+          {tr("Download report (Markdown)")}
         </button>
         <button
           className="button"
@@ -371,15 +395,18 @@ export function StudyResults() {
             )
           }
         >
-          Download report (Word)
+          {tr("Download report (Word)")}
         </button>
       </div>
       <ul>
         {records.map((record) => (
           <li key={record.id}>
-            {record.tester} · SUS {scoreSus(record.sus)} ·{" "}
-            {record.tasks.filter((task) => task.success).length}/{tasks.length}{" "}
-            tasks
+            <bdi dir="ltr">{record.tester}</bdi> ·{" "}
+            <bdi dir="ltr">SUS {scoreSus(record.sus)}</bdi> ·{" "}
+            {tr("{done}/{count} tasks", {
+              done: record.tasks.filter((task) => task.success).length,
+              count: tasks.length,
+            })}
           </li>
         ))}
       </ul>
@@ -393,7 +420,7 @@ export function StudyResults() {
           )
         }
       >
-        Export JSON
+        {tr("Export JSON")}
       </button>
       <button
         className="button"
@@ -411,6 +438,7 @@ export function StudyResults() {
               "SUS",
               "NPS rating",
               ...feedbackFields,
+              "Language",
             ],
             ...records.flatMap((record) =>
               record.tasks.map((task, index) => [
@@ -425,6 +453,7 @@ export function StudyResults() {
                 scoreSus(record.sus),
                 record.nps,
                 ...record.feedback,
+                record.language ?? "en",
               ]),
             ),
           ];
@@ -435,10 +464,10 @@ export function StudyResults() {
           );
         }}
       >
-        Export CSV
+        {tr("Export CSV")}
       </button>
       <label>
-        Import results{" "}
+        {tr("Import results")}{" "}
         <input
           type="file"
           accept=".json,application/json"
@@ -455,10 +484,12 @@ export function StudyResults() {
               )
                 throw new Error();
               setRecords(saveStudyRecords(data));
-              setMessage("Imported consented sessions.");
+              setMessage(msg("Imported consented sessions."));
             } catch {
               setMessage(
-                "Choose a valid JSON export of consented sessions under 2 MB.",
+                msg(
+                  "Choose a valid JSON export of consented sessions under 2 MB.",
+                ),
               );
             }
             event.target.value = "";

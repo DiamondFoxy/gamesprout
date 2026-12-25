@@ -49,6 +49,23 @@ export async function signInAs(page: Page, role: Role) {
           }
           if (command === "local_content" && args.action === "editor")
             return { content: {}, draft: false, revision: 1, history: [] };
+          if (command === "local_support" && args.action === "all")
+            return [
+              {
+                id: "GDQ-TEST",
+                at: 1766600000,
+                status: "Saved locally",
+                payload: {
+                  name: "Sample Learner",
+                  email: "learner@example.com",
+                  topic: "Saving progress",
+                  message: "My lesson was not saved.",
+                  diagnostics: "App version: 0.9.12",
+                },
+                answer: "",
+              },
+            ];
+          if (command === "local_support") return null;
           if (command !== "local_account") return null;
           const action = String(args.action);
           if (role === "guest") {
