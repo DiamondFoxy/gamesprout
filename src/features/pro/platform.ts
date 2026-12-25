@@ -13,6 +13,13 @@ export async function openExternal(url: string) {
   const target = new URL(url);
   if (target.protocol !== "https:" && target.protocol !== "mailto:")
     throw new Error("Cannot open this URL.");
+  // A Linux AppImage must not pass its own library settings to the browser.
+  if (
+    platform === "desktop" &&
+    /Linux/.test(navigator.userAgent) &&
+    (await invoke<boolean>("open_link", { url: target.toString() }))
+  )
+    return;
   if (isTauri()) await openUrl(target.toString());
   else window.location.assign(target.toString());
 }

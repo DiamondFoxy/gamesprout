@@ -95,7 +95,7 @@ pub async fn open_software(id: String) -> Result<(), String> {
     let path = locate(tool).ok_or("This software was not found. Scan again.")?;
     let mut command = Command::new(&path);
     if let Some(folder) = path.parent() { command.current_dir(folder); }
-    command.spawn().map(|_| ()).map_err(|_| "The software could not be opened.".into())
+    crate::host_env::apply(&mut command).spawn().map(|_| ()).map_err(|_| "The software could not be opened.".into())
 }
 
 #[cfg(test)]

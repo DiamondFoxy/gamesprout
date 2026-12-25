@@ -1,5 +1,12 @@
 # Completed tasks
 
+## Checkpoint 036 (25 December 2026)
+
+**AppImage with the local AI**
+
+- The AppImage was built and run on Fedora 44. The local AI starts, answers and stops in it.
+- The AI, engines, art programs and web pages that the app opens no longer get the AppImage's own settings or its temporary folder. The code is in `src-tauri/src/host_env.rs`.
+
 ## Checkpoint 035 (25 December 2026)
 
 **Local AI on Linux**

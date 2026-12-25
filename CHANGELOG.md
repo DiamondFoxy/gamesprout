@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix programs and web pages opened from the AppImage getting the AppImage's own library, Python and theme settings, which could break them. The local AI is started without them too.
 - Stop the local AI on Linux when the app crashes or is ended by force. It used to stay in memory.
 - Choose the AI model you already have, instead of offering a larger download after each start.
 - Show guides for the engine that a question names, such as "in Unity", when no engine is chosen.

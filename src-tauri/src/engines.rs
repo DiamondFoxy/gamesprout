@@ -185,7 +185,7 @@ pub fn launch_project(engine: Engine, path: String, project: String) -> Result<(
         }
     }
     command.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
-    let mut child = command.spawn().map_err(|error| format!("Could not start the editor: {error}"))?;
+    let mut child = crate::host_env::apply(&mut command).spawn().map_err(|error| format!("Could not start the editor: {error}"))?;
     std::thread::spawn(move || { let _ = child.wait(); });
     Ok(())
 }

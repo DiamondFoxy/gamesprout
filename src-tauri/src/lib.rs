@@ -6,6 +6,8 @@ mod ai;
 #[cfg(desktop)]
 mod engines;
 #[cfg(desktop)]
+mod host_env;
+#[cfg(desktop)]
 mod project_files;
 #[cfg(desktop)]
 mod software;
@@ -106,6 +108,7 @@ pub fn run() {
             project_files::project_apply,
             project_files::project_undo,
             project_files::project_changes,
+            host_env::open_link,
             software::detect_software,
             software::open_software,
             engines::detect_engines,

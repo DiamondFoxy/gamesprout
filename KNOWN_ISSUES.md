@@ -156,7 +156,7 @@
 **Local AI engine**
 
 - Tested on one Windows PC with 127 GB of memory. The 4, 6, 8 and 12 GB sizes are based on measured memory use, not on real computers of that size.
-- On Linux it was tested with the RPM on Fedora 44, with the Ultra Lite model on the processor. The other models, a graphics card on Linux, ARM and the .deb were not tried. An AppImage may pass library paths that stop the engine from starting.
+- On Linux it was tested with the RPM and the AppImage on Fedora 44, on the processor. The Advanced model, a graphics card on Linux, ARM and the .deb were not tried.
 - The macOS download is listed in the code but has not been run. On macOS a crash of the app can leave `llama-server` running.
 - On Linux, an open list is drawn in the desktop's own colors.
 - Web and phone versions have lesson search only.
@@ -178,6 +178,11 @@
 - The web version has no device storage for accounts, so it has no such settings or counts.
 - Asking again, or choosing "Ask the AI too", counts as a new question. Game ideas and the first step of "Fix an error" are not counted.
 - Someone with full access to the computer's files could change the settings outside the app.
+
+## AppImage
+
+- The tested AppImage was built on Fedora 44, so it needs glibc 2.39 or newer. The ones in releases are built on an older system and were not tried with the AI.
+- Released AppImages up to 0.9.12 give their own library settings to browsers and other programs that they open. This is fixed in the code, not yet in a release.
 
 ## RPM package
 

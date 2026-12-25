@@ -185,7 +185,7 @@ fn hidden(command: &mut Command) -> &mut Command {
         use std::os::windows::process::CommandExt;
         command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
     }
-    command
+    crate::host_env::apply(command)
 }
 
 /// Ends the AI process if the app crashes or is killed, so it can't stay
@@ -296,7 +296,7 @@ pub fn start_server(dir: &Path, id: &str, mode: Mode) -> Result<Server, String> 
         .env("LLAMA_API_KEY", &key)
         .stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
     #[cfg(target_os = "linux")]
-    let (child, _keeper) = spawn_tied(command).map_err(|_| "The AI engine could not start.")?;
+    let (child, _keeper) = { hidden(&mut command); spawn_tied(command) }.map_err(|_| "The AI engine could not start.")?;
     #[cfg(not(target_os = "linux"))]
     let child = hidden(&mut command).spawn().map_err(|_| "The AI engine could not start.")?;
     #[cfg(windows)]

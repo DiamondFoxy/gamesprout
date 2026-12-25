@@ -6,7 +6,7 @@ Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                           |
 | Unit tests (Vitest)                   | 431 passed                                                                                     |
-| Rust tests                            | 47 passed                                                                                      |
+| Rust tests                            | 49 passed                                                                                      |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                            |
 | Browser tests, desktop and phone size | 523 passed. 3 skipped because they need a live server, 16 because the feature is not on phones |
 | Relay tests                           | 5 passed                                                                                       |
@@ -21,6 +21,18 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**AppImage with the local AI** (checkpoint 036)
+
+Built and run on the Fedora 44 machine, with 8 GB of memory, a virtual screen and the Ultra Lite model on the processor.
+
+- The AppImage starts and shows its pages. The AI turns on, writes an answer, and stops when asked.
+- After closing the window, and after ending the app by force in the middle of an answer, no AI process and no temporary folder were left.
+- Before the fix, the AI loaded two libraries from the AppImage, and a web page was opened with the AppImage's library, Python and theme settings. After the fix, the AI, a program and a web page got none of them.
+- Small stand-in programs took the place of the browser and the art programs. They wrote down the settings that they received.
+- All 50 Rust tests passed there.
+
+Not tested: real browsers and art programs opened from the AppImage, an AppImage built on the older system that the releases use, an update of the AppImage, and ARM.
 
 **Local AI on Linux** (checkpoint 035)
 
@@ -42,7 +54,7 @@ In the Fedora 44 machine from checkpoint 034, with 6 processor cores and no grap
 - Before the fix, ending the app by force left the AI running with 0.9 GB. After the fix nothing was left, also in the middle of an answer.
 - All 48 Rust tests passed there. One of them exists only on Linux.
 
-Not tested: Advanced on Linux, a graphics card on Linux, ARM, the AppImage and the .deb with the AI, and a real computer with little memory.
+Not tested: Advanced on Linux, a graphics card on Linux, ARM, the .deb with the AI, and a real computer with little memory.
 
 **RPM package** (checkpoint 034)
 
