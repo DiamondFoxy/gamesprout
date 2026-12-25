@@ -548,7 +548,7 @@ fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<String,
             for name in ["attempts", "drafts", "hints"] { keep_missing(&mut account[name], &guest[name]); }
             append_unique(&mut account["snippets"], &guest["snippets"], |a,b| a["id"] == b["id"]);
         }
-        "lab-work" => for lab in ["physics", "animation", "sprites", "cinematics"] {
+        "lab-work" => for lab in ["physics", "joints", "animation", "sprites", "cinematics"] {
             append_unique(&mut account[lab], &guest[lab], |a,b| a["id"] == b["id"]);
         },
         "knowledge-device" => keep_missing(&mut account["local"], &guest["local"]),
@@ -1063,12 +1063,13 @@ mod tests {
         let merged = merge_profile_value(
             "lab-work",
             r#"{"state":{"physics":[{"id":"a","name":"Mine"}],"animation":[]},"version":0}"#,
-            r#"{"state":{"physics":[{"id":"a","name":"Old copy"},{"id":"b","name":"Moon"}],"sprites":[{"id":"d","name":"Walk"}],"cinematics":[{"id":"c","name":"Intro"}]},"version":0}"#,
+            r#"{"state":{"physics":[{"id":"a","name":"Old copy"},{"id":"b","name":"Moon"}],"sprites":[{"id":"d","name":"Walk"}],"joints":[{"id":"e","name":"Swing"}],"cinematics":[{"id":"c","name":"Intro"}]},"version":0}"#,
         ).unwrap();
         let merged: Value = serde_json::from_str(&merged).unwrap();
         assert_eq!(merged["state"]["physics"], json!([{"id":"a","name":"Mine"},{"id":"b","name":"Moon"}]));
         assert_eq!(merged["state"]["animation"], json!([]));
         assert_eq!(merged["state"]["sprites"][0]["name"], "Walk");
+        assert_eq!(merged["state"]["joints"][0]["name"], "Swing");
         assert_eq!(merged["state"]["cinematics"][0]["name"], "Intro");
     }
     #[test]

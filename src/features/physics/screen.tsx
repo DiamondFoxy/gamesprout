@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useReducedMotionConfig } from "framer-motion";
-import { Button, Card, Heading } from "../../components/ui";
-import { tr } from "../../i18n";
+import { Button, Card } from "../../components/ui";
+import { msg, tr } from "../../i18n";
 import {
   controls,
   engineGravity,
@@ -27,7 +27,9 @@ import {
   type Setting,
 } from "../workspace/parts";
 import { SavedWork } from "../workspace/saved-work-card";
+import { LabTabs, type LabTab } from "../workspace/tabs";
 import { Tour } from "../workspace/tour";
+import { Joints } from "./joints";
 import "./physics.css";
 
 const original = throwCrate(start);
@@ -173,7 +175,34 @@ function Facts({ result }: { result: Throw }) {
   );
 }
 
+const tabs: readonly LabTab[] = [
+  {
+    id: "throw",
+    name: msg("Throw"),
+    subtitle: msg(
+      "Change a value and see at once how the crate falls, bounces and slides.",
+    ),
+    Part: ThrowRoom,
+  },
+  {
+    id: "joints",
+    name: msg("Joints"),
+    subtitle: msg("Hang the crate from a rope, a spring or a rod."),
+    Part: Joints,
+  },
+];
+
 export default function PhysicsLab() {
+  return (
+    <LabTabs
+      title={tr("Physics Lab")}
+      label={tr("Physics tools")}
+      tabs={tabs}
+    />
+  );
+}
+
+function ThrowRoom() {
   const [values, setValues] = useState(start);
   const reduced = useReducedMotionConfig();
   const [choice, setChoice] = useState<boolean>();
@@ -192,12 +221,6 @@ export default function PhysicsLab() {
   };
   return (
     <>
-      <Heading
-        title={tr("Physics Lab")}
-        subtitle={tr(
-          "Change a value and see at once how the crate falls, bounces and slides.",
-        )}
-      />
       <Tour id="physics" />
       <div className="work-layout">
         <div className="stack work-view">

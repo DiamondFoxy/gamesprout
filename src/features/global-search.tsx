@@ -245,6 +245,12 @@ function SearchResults({ close }: { close: () => void }) {
       },
       {
         kind: "Resources",
+        title: tr("Joints"),
+        detail: tr("Try a rope, a spring and a rod in the Physics Lab"),
+        to: "/physics?tab=joints",
+      },
+      {
+        kind: "Resources",
         title: tr("Animation Lab"),
         detail: tr("Try keyframes, easing and frame rate"),
         to: "/animation",

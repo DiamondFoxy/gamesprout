@@ -3,7 +3,13 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { msg } from "../../i18n";
 import { deviceStorage, registerProfileStore } from "../../lib/device-storage";
 
-export const labs = ["physics", "animation", "sprites", "cinematics"] as const;
+export const labs = [
+  "physics",
+  "joints",
+  "animation",
+  "sprites",
+  "cinematics",
+] as const;
 export type Lab = (typeof labs)[number];
 /** `data` is checked by the lab when it is opened. */
 export type Work = { id: string; name: string; at: number; data: unknown };

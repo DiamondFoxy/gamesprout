@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add joints to the Physics Lab: hang the crate from a rope, a spring or a rod, pull it and let it go.
 - Open your own picture as a sprite sheet, with a border and gaps between the cells. It stays on your device.
 - Add sprite sheets to the Animation Lab: find the grid, choose the frames and play a walk.
 - Save your work in the Physics, Animation and Cinematics Labs, and open, change, rename or delete it later.

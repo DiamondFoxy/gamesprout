@@ -75,6 +75,7 @@ const screens = [
   ["game ideas", "/assistant?tab=ideas", "المساعد الذكي"],
   ["resources", "/resources", "موارد مجانية"],
   ["physics", "/physics", "مختبر الفيزياء"],
+  ["joints", "/physics?tab=joints", "مختبر الفيزياء"],
   ["animation", "/animation", "مختبر التحريك"],
   ["sprite sheet", "/animation?tab=sprites", "مختبر التحريك"],
   ["cinematics", "/cinematics", "مختبر المشاهد السينمائية"],

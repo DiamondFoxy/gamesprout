@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 041 (25 December 2026)
+
+**Joints in the Physics Lab**
+
+- A second tab hangs the crate from a rope, a spring or a rod. Learners pull the crate, or use sliders for the length, mass, stiffness, damping and starting place.
+- The page shows the path, the time of a swing, the number of bounces and when the crate hangs still.
+- Three goals, saved work, Arabic text, and the places of the settings in Unity 2D, Unreal and Godot 2D. Unity asks for a frequency and a damping ratio, so the page works both out.
+- The Physics and Animation Labs now share one tab bar, in `src/features/workspace/tabs.tsx`.
+
 ## Checkpoint 040 (25 December 2026)
 
 **Your own pictures as sprite sheets**

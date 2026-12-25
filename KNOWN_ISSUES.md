@@ -197,6 +197,13 @@
 - If the computer loses power exactly while the files are being swapped, one can be new and another old. Undo puts all of them back.
 - A new script cannot be created here, and scenes, prefabs and settings cannot be changed.
 
+## Joints
+
+- The crate is one heavy point. It cannot turn, there is no air, and only the damping of a spring slows it down. A rope or rod therefore swings for ever.
+- In Unreal, a soft constraint pulls only outside its limit, so it is not the same as our spring, which also pushes.
+- We found no 2D rope joint in Godot's class list, so the page says that it was not found.
+- The setting names come from the manuals. They were not tried in the engines.
+
 ## Sprite sheets
 
 - The border is the same on all sides, and the gap is the same across and down. Sheets with other spacing, or with frames of different sizes, cannot be cut.
