@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pause an AI model download and continue it later, also after a lost connection or closing the app. The app checks the free disk space first.
 - Add an admin section for the AI Assistant: turn it off, choose which AI models may be used, and see daily counts. Questions are never saved.
 - Add a short video to Physics Lab, Animation Lab, Cinematics Lab and the AI Assistant, with English and Arabic subtitles and the same words as text.
 - Add Build Your Own Engine: a free course of six lessons that writes a tiny 2D engine in C++ and a small coin game that runs on it. It is under Programming in Tutorials.

@@ -2,17 +2,17 @@
 
 Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                        |
-| ------------------------------------- | --------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                          |
-| Unit tests (Vitest)                   | 424 passed                                                                                    |
-| Rust tests                            | 35 passed                                                                                     |
-| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                 |
-| Browser tests, desktop and phone size | 507 passed. 3 skipped because they need a live server, 8 because the feature is not on phones |
-| Relay tests                           | 5 passed                                                                                      |
-| Lesson structure check                | Pass                                                                                          |
-| Search for the right guide            | 25 of 25                                                                                      |
-| Secret scan of the web build          | Nothing found                                                                                 |
+| Check                                 | Result                                                                                         |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| TypeScript, ESLint, Prettier          | Pass                                                                                           |
+| Unit tests (Vitest)                   | 424 passed                                                                                     |
+| Rust tests                            | 39 passed                                                                                      |
+| Rust test with a real model           | 1 passed (checkpoint 002, not repeated since)                                                  |
+| Browser tests, desktop and phone size | 509 passed. 3 skipped because they need a live server, 10 because the feature is not on phones |
+| Relay tests                           | 5 passed                                                                                       |
+| Lesson structure check                | Pass                                                                                           |
+| Search for the right guide            | 25 of 25                                                                                       |
+| Secret scan of the web build          | Nothing found                                                                                  |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Model downloads that continue** (checkpoint 031)
+
+- Rust tests with a small local server: two cuts in one download, a busy server, a server that cannot continue, a wrong range, a damaged part, a pause, a part that is already complete without internet, and a part of another version.
+- Browser tests: pause, continue, delete, and an unfinished download from last time in Arabic.
+- Windows app: the test cuts 20 MB off a copy of the 533 MB model, pauses, continues from Hugging Face, checks the whole file and starts the model.
+- Not tried: a full disk, and pulling out the network cable during a real download.
 
 **Admin page for the AI** (checkpoint 030)
 

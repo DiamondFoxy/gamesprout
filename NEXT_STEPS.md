@@ -2,19 +2,21 @@
 
 ## Exact next task
 
-Let an interrupted model download continue (REMAINING_TASKS.md, item 12). A model is 0.5 to 2.7 GB, and today a lost connection or Cancel deletes everything that arrived.
+Let learners keep their assistant chats, only when they want to (REMAINING_TASKS.md, item 12). Today a chat is gone when the page is left.
 
-1. Read `download` in `src-tauri/src/ai.rs`. It writes to a temporary file that is deleted on failure.
-2. Keep the partial file in the models folder under a fixed name. Continue with an HTTP Range request, and start again when the server does not answer with 206 or the right start.
-3. Hash the part that is already there before continuing. The whole file must still match its SHA-256 before it is used, and a wrong file is deleted.
-4. Show "Continue download" with the part that is done, and a way to delete the partial file. Check the free disk space first.
-5. Test it in Rust with a small local server: cut the connection, continue, a server without Range, a changed partial file, and Cancel. No large downloads are needed.
-6. Arabic for all new text.
+1. Read `Conversation` and the `entries` state in `src/features/ai/screen.tsx`.
+2. Saving is off at first. A learner turns on "Save my chats on this device" for their own account. Guests cannot save.
+3. Save the question, the answer and the links to lessons. Never save attached files, pasted scripts or project code.
+4. Show a list of saved chats: open, rename, delete one, delete all. Turning the setting off asks whether to delete them too.
+5. Another account on the same device, also an admin, cannot open them. Deleting the account deletes its chats. Check this in Rust, not only on the screen.
+6. Set a limit, such as 50 chats, and remove the oldest first. Say so on the page.
+7. The assistant page says today that questions are never saved. Change that text when saving is on, and keep the admin counts as numbers only.
+8. Arabic for all new text, and tests for a guest, two learners and an admin.
 
-It is done when a download that was cut continues from where it stopped, also after the app was closed.
+It is done when a saved chat is there after a restart, and tests show that nothing is saved while the setting is off and that no other account can read it.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 031.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 032.

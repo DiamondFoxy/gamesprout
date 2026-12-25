@@ -5,12 +5,17 @@
  */
 import { spawn, execFileSync } from "node:child_process";
 import {
+  copyFileSync,
   existsSync,
   linkSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
+  renameSync,
+  rmSync,
+  statSync,
+  truncateSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -29,6 +34,18 @@ if (extra) {
   mkdirSync(join(folder, "models"), { recursive: true });
   const target = join(folder, "models", basename(extra));
   if (!existsSync(target)) linkSync(extra, target);
+}
+// Turn the small model into a download that stopped 20 MB before its end. This
+// works on a copy, because a model file can be linked to one outside.
+const small = join(folder, "models", "Qwen3.5-0.8B-Q4_K_M.gguf");
+const smallPart = small + ".bd258782e35f.part";
+const cut = existsSync(small);
+if (cut) {
+  rmSync(smallPart, { force: true });
+  copyFileSync(small, smallPart + ".tmp");
+  truncateSync(smallPart + ".tmp", statSync(small).size - 20_000_000);
+  rmSync(small);
+  renameSync(smallPart + ".tmp", smallPart);
 }
 const servers = () =>
   execFileSync(
@@ -192,14 +209,17 @@ try {
   await page.getByLabel("Answer language").selectOption("English");
   log("models:", (await model.locator("option").allInnerTexts()).join(" | "));
   await model.selectOption("ultra-lite");
-  const download = page.getByRole("button", { name: /^Download / });
+  const download = page.getByRole("button", {
+    name: /^(Download|Continue download) /,
+  });
   if (await download.isVisible()) {
     log(await download.innerText());
     await download.click();
     await expect(page.getByText(/^Downloading /)).toBeVisible();
-    await page.getByRole("button", { name: "Cancel download" }).click();
-    await expect(page.getByRole("alert")).toContainText("Download cancelled");
-    log("cancel: ok");
+    await page.getByRole("button", { name: "Pause download" }).click();
+    await expect(page.getByText(/^Download paused/)).toBeVisible();
+    expect(existsSync(smallPart)).toBe(true);
+    log("pause keeps the part:", await download.innerText());
     const from = Date.now();
     await download.click();
     await expect(page.getByRole("button", { name: "Turn on" })).toBeVisible({
@@ -209,6 +229,11 @@ try {
       "download, check and unpack:",
       Math.round((Date.now() - from) / 1000) + "s",
     );
+  }
+  if (cut) {
+    expect(statSync(small).size).toBe(532517120);
+    expect(existsSync(smallPart)).toBe(false);
+    log("continued a cut download and checked the whole file: ok");
   }
   await page.getByRole("button", { name: "Turn on" }).click();
   await expect(page.getByText(/^On · /)).toBeVisible({ timeout: 60000 });

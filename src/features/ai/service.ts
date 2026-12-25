@@ -1,6 +1,7 @@
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { msg } from "../../i18n";
 import { platform } from "../pro/platform";
 import type { Level } from "./agents";
 import type { Message } from "./prompt";
@@ -15,6 +16,8 @@ export interface LocalModel {
   context: number;
   size: number;
   installed: boolean;
+  /** Bytes of an unfinished download that can continue. */
+  partial: number;
 }
 export interface AiStatus {
   supported: boolean;
@@ -37,6 +40,20 @@ export interface Answer {
   totalMs: number;
   tokensPerSecond: number;
 }
+/** The app answers this when the learner pauses, so it is not a problem. */
+export const downloadPaused = msg(
+  "Download paused. The part that is done is kept.",
+);
+/** What the desktop app answers when a download ends early. */
+void [
+  msg(
+    "The download was interrupted. The part that is done is kept, so you can continue.",
+  ),
+  msg("The download is unavailable. Check your internet connection."),
+  msg("There is not enough free disk space for this download."),
+  msg("Could not save the download. Check your free disk space."),
+  msg("The download did not match its checksum, so it was deleted. Try again."),
+];
 /** Only the desktop app can run a model. Other versions use lesson search. */
 export const localAi = platform === "desktop";
 

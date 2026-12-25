@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 031 (25 December 2026)
+
+**Model downloads that continue**
+
+- A model download that is paused, cut off or stopped by closing the app keeps the part that is done. "Continue download" shows how much is left.
+- "Cancel download" is now "Pause download". A separate button deletes an unfinished download.
+- The part that is already there is read again before continuing, and the whole file must still match its SHA-256. A damaged file is deleted and never used.
+- When a server cannot continue, the download starts again. A busy server or a lost connection does not cost the part.
+- The app checks the free disk space first, and keeps 200 MB free.
+- An unfinished download of a model that an admin turned off can still be deleted.
+- Everything is in English and Arabic.
+
 ## Checkpoint 030 (25 December 2026)
 
 **Admin page for the AI**

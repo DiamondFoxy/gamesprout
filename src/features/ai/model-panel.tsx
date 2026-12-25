@@ -5,6 +5,7 @@ import { Button, Card, Progress, Status } from "../../components/ui";
 import {
   cancelDownload,
   downloadModel,
+  downloadPaused,
   localAi,
   recommend,
   removeModel,
@@ -68,7 +69,7 @@ export function ModelPanel({
     );
   const models = data.models.filter((m) => !blocked.includes(m.id));
   const leftovers = data.models.filter(
-    (m) => m.installed && blocked.includes(m.id),
+    (m) => (m.installed || m.partial > 0) && blocked.includes(m.id),
   );
   const best = recommend(models, data.ramTotal);
   const model: LocalModel | undefined =
@@ -123,10 +124,24 @@ export function ModelPanel({
           )}
         </p>
         {blockedFiles}
-        {error && <Status error>{error}</Status>}
+        {error && <Status error={error !== downloadPaused}>{error}</Status>}
       </Card>
     );
-  const total = model.size + (data.runtimeInstalled ? 0 : data.runtimeSize);
+  const partial = !model.installed && model.partial > 0;
+  const deletePartial = () => {
+    if (
+      window.confirm(
+        tr("Delete the {size} that is already downloaded?", {
+          size: size(model.partial),
+        }),
+      )
+    )
+      void run("remove", () => removeModel(model.id));
+  };
+  const total =
+    model.size -
+    (partial ? model.partial : 0) +
+    (data.runtimeInstalled ? 0 : data.runtimeSize);
   return (
     <Card className="stack ai-model">
       <div className="row">
@@ -199,10 +214,18 @@ export function ModelPanel({
           />
         </div>
       )}
+      {partial && busy !== "download" && (
+        <p className="small">
+          {tr("{done} of {total} is already downloaded.", {
+            done: size(model.partial),
+            total: size(model.size),
+          })}
+        </p>
+      )}
       <div className="actions">
         {busy === "download" ? (
           <Button onClick={() => void cancelDownload()}>
-            {tr("Cancel download")}
+            {tr("Pause download")}
           </Button>
         ) : !model.installed || !data.runtimeInstalled ? (
           <Button
@@ -212,9 +235,11 @@ export function ModelPanel({
               void run("download", () => downloadModel(model.id, setProgress))
             }
           >
-            {tr("Download {size}", {
-              size: size(model.installed ? data.runtimeSize : total),
-            })}
+            {partial
+              ? tr("Continue download ({size} left)", { size: size(total) })
+              : tr("Download {size}", {
+                  size: size(model.installed ? data.runtimeSize : total),
+                })}
           </Button>
         ) : running && data.mode === mode ? (
           <Button
@@ -236,6 +261,15 @@ export function ModelPanel({
                 : tr("Turn on")}
           </Button>
         )}
+        {partial && busy !== "download" && (
+          <Button
+            variant="quiet"
+            disabled={Boolean(busy)}
+            onClick={deletePartial}
+          >
+            {tr("Delete unfinished download")}
+          </Button>
+        )}
         {model.installed && busy !== "download" && (
           <Button
             variant="quiet"
@@ -255,7 +289,7 @@ export function ModelPanel({
         </p>
       )}
       {blockedFiles}
-      {error && <Status error>{error}</Status>}
+      {error && <Status error={error !== downloadPaused}>{error}</Status>}
     </Card>
   );
 }

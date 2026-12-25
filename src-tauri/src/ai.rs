@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
     fs,
-    io::Write,
+    io::{Read, Seek, Write},
     path::{Path, PathBuf},
     process::{Child, Command, Stdio},
     sync::{
@@ -123,6 +123,8 @@ struct ModelInfo {
     context: u32,
     size: u64,
     installed: bool,
+    /// Bytes of an unfinished download that can continue.
+    partial: u64,
 }
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -339,27 +341,112 @@ pub async fn stream_answer(
     Ok(answer)
 }
 
+/// Where an unfinished download waits. The name holds the start of the expected
+/// checksum, so a part of another version is never continued.
+fn part_path(target: &Path, sha256: &str) -> PathBuf {
+    let name = target.file_name().unwrap_or_default().to_string_lossy();
+    target.with_file_name(format!("{name}.{}.part", &sha256[..12]))
+}
+fn length(path: &Path) -> u64 { fs::metadata(path).map_or(0, |file| file.len()) }
+/// Deletes unfinished parts of this file, except one to keep.
+fn remove_parts(target: &Path, keep: Option<&Path>) -> Result<(), String> {
+    let (Some(parent), Some(name)) = (target.parent(), target.file_name()) else { return Ok(()); };
+    let start = format!("{}.", name.to_string_lossy());
+    for path in fs::read_dir(parent).into_iter().flatten().flatten().map(|entry| entry.path()) {
+        let part = path.file_name().map(|name| name.to_string_lossy()).is_some_and(|name| name.starts_with(&start) && name.ends_with(".part"));
+        if part && Some(path.as_path()) != keep { fs::remove_file(&path).map_err(|_| "Could not delete the unfinished download.")?; }
+    }
+    Ok(())
+}
+/// Free space on the disk that holds a folder, when the system tells.
+fn free_space(folder: &Path) -> Option<u64> {
+    let folder = folder.canonicalize().ok()?;
+    let plain = folder.to_string_lossy().trim_start_matches(r"\\?\").to_owned();
+    let disks = sysinfo::Disks::new_with_refreshed_list();
+    disks.iter().filter(|disk| Path::new(&plain).starts_with(disk.mount_point()))
+        .max_by_key(|disk| disk.mount_point().as_os_str().len()).map(sysinfo::Disk::available_space)
+}
+/// The first byte and the full size in "bytes 100-199/200".
+fn content_range(value: &str) -> Option<(u64, u64)> {
+    let (range, total) = value.strip_prefix("bytes ")?.split_once('/')?;
+    Some((range.split_once('-')?.0.parse().ok()?, total.parse().ok()?))
+}
+
+/// Downloads a file and continues an earlier part of it when there is one. A
+/// cut or paused download keeps its part. The whole file must match its
+/// checksum before it gets its real name.
 async fn download(url: &str, target: &Path, size: u64, sha256: &str, cancel: &AtomicBool, mut progress: impl FnMut(u64)) -> Result<(), String> {
+    const UNAVAILABLE: &str = "The download is unavailable. Check your internet connection.";
+    const PAUSED: &str = "Download paused. The part that is done is kept.";
+    const CUT: &str = "The download was interrupted. The part that is done is kept, so you can continue.";
     let parent = target.parent().ok_or("Invalid download folder.")?;
     fs::create_dir_all(parent).map_err(|_| "Could not create the AI folder.")?;
-    // A cancelled or failed download deletes its temporary file.
-    let mut file = tempfile::NamedTempFile::new_in(parent).map_err(|_| "Could not create the download file.")?;
-    let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(20)).read_timeout(Duration::from_secs(60))
-        .build().map_err(|_| "Could not start the download.")?;
-    let mut response = client.get(url).send().await.and_then(reqwest::Response::error_for_status)
-        .map_err(|_| "The download is unavailable. Check your internet connection.")?;
-    let (mut hash, mut received, mut shown) = (Sha256::new(), 0u64, Instant::now());
-    while let Some(bytes) = response.chunk().await.map_err(|_| "The download was interrupted. Try again.")? {
-        if cancel.load(Ordering::SeqCst) { return Err("Download cancelled.".into()); }
-        received += bytes.len() as u64;
-        if received > size { return Err("The download was larger than expected.".into()); }
-        hash.update(&bytes);
-        file.write_all(&bytes).map_err(|_| "Could not save the download. Check your free disk space.")?;
-        if shown.elapsed() > Duration::from_millis(250) { progress(received); shown = Instant::now(); }
+    let part = part_path(target, sha256);
+    remove_parts(target, Some(&part))?;
+    if length(&part) > size { fs::remove_file(&part).map_err(|_| "Could not delete the unfinished download.")?; }
+    let mut received = length(&part);
+    // Leave some room, because a full disk also stops other programs.
+    if free_space(parent).is_some_and(|free| free < size - received + 200 * MB) {
+        return Err("There is not enough free disk space for this download.".into());
     }
-    if format!("{:x}", hash.finalize()) != sha256 { return Err("The download did not match its checksum, so it was deleted.".into()); }
-    file.as_file().sync_all().map_err(|_| "Could not save the download.")?;
-    file.persist(target).map_err(|_| "Could not save the download.")?;
+    let mut file = fs::OpenOptions::new().create(true).truncate(false).read(true).write(true).open(&part)
+        .map_err(|_| "Could not create the download file.")?;
+    progress(received);
+    let mut hash = Sha256::new();
+    let mut buffer = vec![0; MB as usize];
+    loop {
+        if cancel.load(Ordering::SeqCst) { return Err(PAUSED.into()); }
+        let count = file.read(&mut buffer).map_err(|_| "Could not read the unfinished download.")?;
+        if count == 0 { break; }
+        hash.update(&buffer[..count]);
+    }
+    if received < size {
+        let client = reqwest::Client::builder().connect_timeout(Duration::from_secs(20)).read_timeout(Duration::from_secs(60))
+            .build().map_err(|_| "Could not start the download.")?;
+        let mut response = None;
+        if received > 0 {
+            let answer = client.get(url).header("Range", format!("bytes={received}-")).send().await.map_err(|_| UNAVAILABLE)?;
+            let range = answer.headers().get("content-range").and_then(|value| value.to_str().ok()).and_then(content_range);
+            if answer.status().as_u16() == 206 && range == Some((received, size)) {
+                response = Some(answer);
+            } else {
+                // Only start again when the server really sends the file. An
+                // error, such as a busy server, must not cost the part.
+                if !answer.status().is_success() && answer.status().as_u16() != 416 { return Err(UNAVAILABLE.into()); }
+                if answer.status().as_u16() == 200 { response = Some(answer); }
+                received = 0;
+            }
+        }
+        let mut response = match response {
+            Some(response) => response,
+            None => client.get(url).send().await.and_then(reqwest::Response::error_for_status).map_err(|_| UNAVAILABLE)?,
+        };
+        if received == 0 {
+            hash = Sha256::new();
+            file.set_len(0).and_then(|()| file.rewind()).map_err(|_| "Could not create the download file.")?;
+        }
+        let mut shown = Instant::now();
+        while let Some(bytes) = response.chunk().await.map_err(|_| CUT)? {
+            if cancel.load(Ordering::SeqCst) { return Err(PAUSED.into()); }
+            received += bytes.len() as u64;
+            if received > size {
+                drop(file);
+                let _ = fs::remove_file(&part);
+                return Err("The download was larger than expected, so it was deleted.".into());
+            }
+            hash.update(&bytes);
+            file.write_all(&bytes).map_err(|_| "Could not save the download. Check your free disk space.")?;
+            if shown.elapsed() > Duration::from_millis(250) { progress(received); shown = Instant::now(); }
+        }
+        if received < size { return Err(CUT.into()); }
+    }
+    file.sync_all().map_err(|_| "Could not save the download.")?;
+    drop(file);
+    if format!("{:x}", hash.finalize()) != sha256 {
+        let _ = fs::remove_file(&part);
+        return Err("The download did not match its checksum, so it was deleted. Try again.".into());
+    }
+    fs::rename(&part, target).map_err(|_| "Could not save the download.")?;
     progress(size);
     Ok(())
 }
@@ -405,6 +492,7 @@ pub async fn ai_status(app: tauri::AppHandle, ai: State<'_, Ai>) -> Result<Statu
         models: MODELS.iter().map(|model| ModelInfo {
             id: model.id, name: model.name, profile: model.profile, ram: model.ram, context: model.context,
             size: model.size, installed: installed(&dir, model),
+            partial: length(&part_path(&dir.join("models").join(model.file), model.sha256)),
         }).collect(),
         running: server.as_ref().map(|server| server.model),
         context: server.as_ref().map(|server| server.context),
@@ -477,10 +565,13 @@ pub async fn ai_chat(app: tauri::AppHandle, ai: State<'_, Ai>, messages: Vec<Mes
 
 #[tauri::command]
 pub fn ai_remove(app: tauri::AppHandle, ai: State<'_, Ai>, id: String) -> Result<(), String> {
+    // Also keeps a new download from starting while the files are deleted.
+    let _busy = Busy::begin(&ai.downloading, "Pause the download first.")?;
     let model = model(&id)?;
     let mut server = ai.server.lock().map_err(|_| "The AI is unavailable.")?;
     if server.as_ref().is_some_and(|server| server.model == model.id) { server.take(); }
     let path = folder(&app)?.join("models").join(model.file);
+    remove_parts(&path, None)?;
     if path.exists() { fs::remove_file(path).map_err(|_| "Could not remove the model.")?; }
     Ok(())
 }
@@ -547,5 +638,124 @@ mod tests {
         let port = server.port;
         drop(server);
         assert!(std::net::TcpStream::connect(("127.0.0.1", port)).is_err());
+    }
+
+    /// Answers one request after another, each in its own way, and returns the
+    /// Range headers it was sent.
+    #[derive(Clone, Copy)]
+    enum Reply { Full, Cut(usize), NoRange, WrongRange, Busy, OutOfRange }
+    fn file_server(data: Vec<u8>, replies: Vec<Reply>) -> (String, std::thread::JoinHandle<Vec<Option<u64>>>) {
+        use std::io::{BufRead, BufReader};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/model", listener.local_addr().unwrap());
+        let server = std::thread::spawn(move || {
+            replies.into_iter().map(|reply| {
+                let (mut stream, _) = listener.accept().unwrap();
+                let mut from = None;
+                for line in BufReader::new(stream.try_clone().unwrap()).lines() {
+                    let line = line.unwrap().to_lowercase();
+                    if line.is_empty() { break; }
+                    if let Some(value) = line.strip_prefix("range: bytes=") { from = value.trim_end_matches('-').parse::<u64>().ok(); }
+                }
+                let start = if matches!(reply, Reply::NoRange) { 0 } else { from.unwrap_or(0) as usize };
+                let body = &data[start.min(data.len())..];
+                let status = match reply {
+                    Reply::Busy => "503 Service Unavailable",
+                    Reply::OutOfRange => "416 Range Not Satisfiable",
+                    Reply::NoRange => "200 OK",
+                    _ if from.is_some() => "206 Partial Content",
+                    _ => "200 OK",
+                };
+                let body = if status.starts_with('2') { body } else { b"" };
+                let shown = if matches!(reply, Reply::WrongRange) { start + 1 } else { start };
+                let range = if status.starts_with("206") { format!("Content-Range: bytes {shown}-{}/{}\r\n", data.len() - 1, data.len()) } else { String::new() };
+                let _ = write!(stream, "HTTP/1.1 {status}\r\nContent-Length: {}\r\n{range}Connection: close\r\n\r\n", body.len());
+                let end = if let Reply::Cut(end) = reply { end } else { body.len() };
+                let _ = stream.write_all(&body[..end]);
+                from
+            }).collect()
+        });
+        (url, server)
+    }
+    struct Case { _dir: tempfile::TempDir, target: PathBuf, data: Vec<u8>, sha256: String }
+    impl Case {
+        fn new() -> Self {
+            let dir = tempfile::tempdir().unwrap();
+            let data: Vec<u8> = (0..300_000u32).map(|i| (i * 7 % 251) as u8).collect();
+            Self { target: dir.path().join("models").join("test.gguf"), sha256: format!("{:x}", Sha256::digest(&data)), data, _dir: dir }
+        }
+        fn part(&self) -> PathBuf { part_path(&self.target, &self.sha256) }
+        fn leave(&self, bytes: &[u8]) {
+            fs::create_dir_all(self.target.parent().unwrap()).unwrap();
+            fs::write(self.part(), bytes).unwrap();
+        }
+        async fn get(&self, url: &str, cancel: bool) -> Result<(), String> {
+            download(url, &self.target, self.data.len() as u64, &self.sha256, &AtomicBool::new(cancel), |_| ()).await
+        }
+        fn finished(&self) {
+            assert!(fs::read(&self.target).unwrap() == self.data);
+            assert!(!self.part().exists());
+        }
+    }
+    #[tokio::test]
+    async fn a_cut_download_continues_where_it_stopped() {
+        let case = Case::new();
+        let (url, server) = file_server(case.data.clone(), vec![Reply::Cut(100_000), Reply::Busy, Reply::Cut(50_000), Reply::Full]);
+        assert!(case.get(&url, false).await.unwrap_err().contains("interrupted"));
+        assert!(!case.target.exists());
+        let first = length(&case.part());
+        assert!(first > 0 && first <= 100_000);
+        // A busy server does not cost the part that is done.
+        assert!(case.get(&url, false).await.unwrap_err().contains("unavailable"));
+        assert_eq!(length(&case.part()), first);
+        assert!(case.get(&url, false).await.is_err());
+        let second = length(&case.part());
+        assert!(second > first);
+        case.get(&url, false).await.unwrap();
+        case.finished();
+        assert_eq!(server.join().unwrap(), [None, Some(first), Some(first), Some(second)]);
+    }
+    #[tokio::test]
+    async fn starts_again_when_the_server_cannot_continue() {
+        for (replies, requests) in [
+            (vec![Reply::NoRange], 1),
+            (vec![Reply::WrongRange, Reply::Full], 2),
+            (vec![Reply::OutOfRange, Reply::Full], 2),
+        ] {
+            let case = Case::new();
+            case.leave(&case.data[..90_000]);
+            let (url, server) = file_server(case.data.clone(), replies);
+            case.get(&url, false).await.unwrap();
+            case.finished();
+            assert_eq!(server.join().unwrap().len(), requests);
+        }
+    }
+    #[tokio::test]
+    async fn a_changed_part_is_never_used() {
+        let case = Case::new();
+        let mut wrong = case.data[..90_000].to_vec();
+        wrong[5] ^= 1;
+        case.leave(&wrong);
+        let (url, server) = file_server(case.data.clone(), vec![Reply::Full, Reply::Full]);
+        assert!(case.get(&url, false).await.unwrap_err().contains("checksum"));
+        assert!(!case.target.exists() && !case.part().exists());
+        case.get(&url, false).await.unwrap();
+        case.finished();
+        server.join().unwrap();
+    }
+    #[tokio::test]
+    async fn pausing_keeps_the_part_and_a_whole_part_needs_no_internet() {
+        let case = Case::new();
+        case.leave(&case.data[..90_000]);
+        assert!(case.get("http://127.0.0.1:1/", true).await.unwrap_err().contains("paused"));
+        assert_eq!(length(&case.part()), 90_000);
+        // A part of another version is removed, the finished one is only checked.
+        let old = part_path(&case.target, "0123456789abcdef");
+        fs::write(&old, b"old").unwrap();
+        case.leave(&case.data);
+        case.get("http://127.0.0.1:1/", false).await.unwrap();
+        case.finished();
+        assert!(!old.exists());
+        assert!(free_space(case.target.parent().unwrap()).is_some_and(|free| free > 0));
     }
 }

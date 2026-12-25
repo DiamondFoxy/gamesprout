@@ -159,7 +159,8 @@
 - Linux and macOS downloads are listed in the code but have not been run. An AppImage may pass library paths that stop the engine from starting.
 - On Linux and macOS a crash of the app can leave `llama-server` running.
 - Web and phone versions have lesson search only.
-- An interrupted download starts again from the beginning.
+- After a lost connection, the learner has to choose Continue. The app does not try again by itself.
+- Before continuing, the app reads the part that is already there. This takes a few seconds for a large model.
 - Chats are cleared when you leave the page.
 
 **Tests**
