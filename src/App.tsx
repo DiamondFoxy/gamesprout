@@ -4,7 +4,7 @@ import { useEngineBridge } from "./features/engine/bridge";
 import { hasFeature, planName } from "./features/pro/plans";
 import { useEntitlementRole } from "./features/pro/entitlement";
 import { GlobalSearch } from "./features/global-search";
-import { Bot, LifeBuoy } from "lucide-react";
+import { Bot, LifeBuoy, SquareTerminal } from "lucide-react";
 
 import { HelpTour } from "./features/help/tour";
 import { FirstGuide } from "./features/help/first-guide";
@@ -116,6 +116,10 @@ const loadAnimation = () => import("./features/animation/screen");
 const AnimationLab = lazy(loadAnimation);
 const loadCinematics = () => import("./features/cinematics/screen");
 const CinematicsLab = lazy(loadCinematics);
+const loadVsCode = () => import("./features/vscode/screen");
+const VsCodeScreen = lazy(() =>
+  loadVsCode().then(({ VsCodeScreen }) => ({ default: VsCodeScreen })),
+);
 const loadResources = () => import("./features/resources/screen");
 const FreeResources = lazy(loadResources);
 const Unlocks = lazy(() => import("./features/rewards/unlocks"));
@@ -162,6 +166,7 @@ const preloads: Record<string, () => Promise<unknown>> = {
   "/physics": loadPhysics,
   "/animation": loadAnimation,
   "/cinematics": loadCinematics,
+  "/vscode": loadVsCode,
   "/resources": loadResources,
   "/admin": loadAdmin,
   "/settings": loadSettings,
@@ -202,6 +207,12 @@ const links = [
     msg("Display, appearance, and account"),
   ],
   ["/code-lab", msg("Code Lab"), Code, msg("Write and test game scripts")],
+  [
+    "/vscode",
+    msg("VS Code"),
+    SquareTerminal,
+    msg("Open your scripts in a code editor"),
+  ],
   [
     "/assistant",
     msg("AI Assistant"),
@@ -373,6 +384,7 @@ function AppShell({
     "/admin",
     "/glossary",
     "/engine",
+    "/vscode",
     "/assistant",
     "/resources",
     "/physics",
@@ -914,6 +926,7 @@ function AppShell({
                   <Route path="/physics" element={<PhysicsLab />} />
                   <Route path="/animation" element={<AnimationLab />} />
                   <Route path="/cinematics" element={<CinematicsLab />} />
+                  <Route path="/vscode" element={<VsCodeScreen />} />
                   <Route path="/resources" element={<FreeResources />} />
                   <Route path="/my-code" element={<MyCode />} />
                   <Route path="/review" element={<Mistakes />} />

@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                          |
-| Unit tests (Vitest)                   | 506 passed                                                                                                                    |
-| Rust tests                            | 59 passed                                                                                                                     |
+| Unit tests (Vitest)                   | 514 passed                                                                                                                    |
+| Rust tests                            | 62 passed                                                                                                                     |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
-| Browser tests, desktop and phone size | 718 passed. 3 skipped because they need a live server, 20 because the feature is not on phones, 13 because they need a finger |
+| Browser tests, desktop and phone size | 733 passed. 3 skipped because they need a live server, 23 because the feature is not on phones, 13 because they need a finger |
 | Relay tests                           | 5 passed                                                                                                                      |
 | Lesson structure check                | Pass                                                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                                                      |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Visual Studio Code** (checkpoint 054)
+
+- In the real Windows app: a Python project was created on the disk, the real VS Code 1.148 opened its folder, and then line 17 of `main.py`. It used empty settings of its own, not those of the owner. Creating the same project again was refused, and the changed file stayed as it was.
+- The Python and C# starters were played to the end, and the Godot starter ran in Godot 4.8 without errors.
+- Rust tests refuse names and paths that lead out of the folder, programs, and VS Code task files.
+- `e2e/vscode.spec.ts` tests the page with and without VS Code, the ZIP file, the way of an exercise to a project and back, wrong files, and 320 pixels in Arabic.
 
 **Godot task videos** (checkpoint 053)
 

@@ -96,14 +96,85 @@ const broken =
   );
 mkdirSync(join(project, "Assets", "Scripts"), { recursive: true });
 writeFileSync(script, broken);
+// New projects go here, and VS Code gets empty settings of its own.
+const parent = mkdtempSync(join(tmpdir(), "ai-smoke-new-"));
+const codeSettings = mkdtempSync(join(tmpdir(), "ai-smoke-code-"));
 const app = spawn(exe, [], {
   stdio: "ignore",
   env: {
     ...process.env,
     GAMESPROUT_TEST_PROJECT: project,
+    GAMESPROUT_TEST_PARENT: parent,
+    GAMESPROUT_TEST_VSCODE: codeSettings,
     WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=" + port,
   },
 });
+/** Waits for a program that listens for tests. */
+async function connect(at) {
+  for (let i = 0; i < 80; i++) {
+    const browser = await chromium
+      .connectOverCDP("http://127.0.0.1:" + at, { timeout: 1500 })
+      .catch(() => null);
+    if (browser?.contexts()[0]?.pages().length) return browser;
+    await browser?.close();
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error("Nothing answered on port " + at);
+}
+/** Creates a project, and opens it and one line in the real VS Code. */
+async function vsCodeCheck(page) {
+  await page.evaluate(() => (location.hash = "#/vscode"));
+  await expect(page.getByText("VS Code is installed.")).toBeVisible();
+  await page.getByLabel("Kind of project").selectOption("python");
+  await page.getByLabel("Project name").fill("Guess It");
+  const create = page.getByRole("button", {
+    name: "Choose a place and create",
+  });
+  await create.click();
+  await expect(page.getByText("Guess It was created.")).toBeVisible();
+  const made = join(parent, "Guess It");
+  expect(readdirSync(made).sort()).toEqual([".vscode", "README.md", "main.py"]);
+  const code = await connect(19292);
+  try {
+    const window = async (title) => {
+      await expect
+        .poll(
+          async () => {
+            const pages = code.contexts().flatMap((context) => context.pages());
+            return Promise.all(pages.map((item) => item.title()));
+          },
+          { timeout: 40000 },
+        )
+        .toEqual([expect.stringContaining(title)]);
+      return code.contexts()[0].pages()[0];
+    };
+    const editor = await window("Guess It");
+    // A new folder is not trusted until the learner says so.
+    await expect(editor.getByText(/^Restricted Mode is intended/)).toBeVisible({
+      timeout: 20000,
+    });
+    await editor.screenshot({ path: join(shots, "vscode-folder.png") });
+    await page.getByLabel("Go to line").fill("17");
+    await page.getByRole("button", { name: "Open main.py in VS Code" }).click();
+    await window("main.py");
+    await expect(editor.getByText("Ln 17, Col 1")).toBeVisible({
+      timeout: 20000,
+    });
+    await editor.screenshot({ path: join(shots, "vscode-line.png") });
+    await page.screenshot({ path: join(shots, "vscode-page.png") });
+    // The same name again changes nothing.
+    writeFileSync(join(made, "main.py"), "mine");
+    await create.click();
+    await expect(page.getByText(/already there/)).toBeVisible();
+    expect(readFileSync(join(made, "main.py"), "utf8")).toBe("mine");
+  } finally {
+    const session = await code.newBrowserCDPSession();
+    await session.send("Browser.close").catch(() => undefined);
+  }
+  for (const made of [parent, codeSettings])
+    rmSync(made, { recursive: true, force: true, maxRetries: 20 });
+  log("VS Code: new project, folder and line opened");
+}
 /** Chooses a backup file in Settings, as a learner does. */
 async function restoreFile(page, backup, password) {
   await page.evaluate(() => (location.hash = "#/settings?tab=Account"));
@@ -640,6 +711,7 @@ try {
     expect(outside).toEqual(["refused", "refused", "refused"]);
     log("paths outside the project: refused");
   }
+  await vsCodeCheck(page);
   await go("#/assistant?tab=ideas");
   await page.screenshot({ path: join(shots, "assistant-ideas.png") });
   const tours = JSON.parse(

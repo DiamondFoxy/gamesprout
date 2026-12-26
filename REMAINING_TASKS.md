@@ -21,7 +21,7 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 1. Top navigation: done. Figma page still shows the old bar.
 2. Save and load: labs and Code Lab are done. Create projects for each account and in backups, and quizzes in progress, remain.
 3. Video player: done, except downloads of project files, links to related terms beside the video, and a choice of quality.
-4. Visual Studio Code: find it, open a folder, a file and a line. Two courses.
+4. Visual Studio Code: the page and its tools are done. The courses about it, each task with a video, remain.
 5. GDScript and Luau courses.
 6. Diagrams with draw.io files, a planner and templates for 23 kinds of games.
 7. Architecture diagrams from the assistant.

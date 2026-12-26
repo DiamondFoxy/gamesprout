@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 054 (26 December 2026)
+
+**Visual Studio Code (first part of section 9)**
+
+- New page `/vscode`, in the side menu and under More. It finds VS Code, opens it, the chosen project folder, one script, or one line.
+- "Open line … in VS Code" beside a script in the assistant's project fixes. Error help, suggested fixes, comparing and backups were already there.
+- Five starter projects: web, Python, C#, Godot and Roblox Luau, each with a guide and things to try.
+- Code Lab exercises can be saved as a project, without the solution. Scripts can be imported into Code Lab and My Code. Code examples can be downloaded.
+- New folders only: the app never writes into an existing one. The page cannot name a program or a path outside the project.
+
+Not done from section 9: the courses (installing, extensions, debugging, terminal, Git and more) and their videos.
+
 ## Checkpoint 053 (26 December 2026)
 
 **First task videos (sections 3 and 4)**

@@ -11,6 +11,10 @@
 - New video player for all videos: speed from 0.5 to 2, chapters, subtitles that keep your choice, full screen, and the words of the video as text. Press a sentence to play it.
 - Videos continue where you stopped. You can add bookmarks with notes, and prepare a question for the assistant about the part you are watching.
 - First videos that show a whole task in the real program: the six tasks of the Godot 4 course, with every step as a chapter and English and Arabic subtitles.
+- New VS Code page: open your project folder, a script or an exact line in Visual Studio Code. It also explains how to connect Unity, Godot and Unreal.
+- Start a small project for the web, Python, C#, Godot or Roblox. On a computer the app makes the folder. In the browser it is a ZIP file.
+- Save a Code Lab exercise as a project, and import scripts into Code Lab and My Code.
+- Download the code examples in lessons.
 - After a jump to a sentence, the subtitles no longer show the sentence before it too.
 
 ## 0.10.0

@@ -86,7 +86,7 @@ fn hash(bytes: &[u8]) -> String {
 }
 
 /// Windows adds `\\?\` to full paths. People do not need to see it.
-fn shown(path: &Path) -> String {
+pub fn shown(path: &Path) -> String {
     let text = path.display().to_string();
     match text.strip_prefix(r"\\?\UNC\") {
         Some(rest) => format!(r"\\{rest}"),
@@ -123,7 +123,7 @@ fn is_code(path: &Path) -> bool {
 }
 
 /// Turns a path from the web view into a real file inside the project.
-fn inside(root: &Path, relative: &str) -> Result<PathBuf, String> {
+pub fn inside(root: &Path, relative: &str) -> Result<PathBuf, String> {
     const OUTSIDE: &str = "The assistant can only use code files inside the project folder.";
     let relative = Path::new(relative);
     if relative.as_os_str().is_empty() || !allowed_parts(relative) {
@@ -369,7 +369,7 @@ fn walk(root: &Path, most: usize, fits: impl Fn(&str) -> bool) -> Vec<String> {
     found
 }
 
-fn picked(project: &State<'_, Project>) -> Result<PathBuf, String> {
+pub fn picked(project: &State<'_, Project>) -> Result<PathBuf, String> {
     project.0.lock().unwrap_or_else(|error| error.into_inner()).clone()
         .ok_or_else(|| "Choose a project folder first.".into())
 }
@@ -383,35 +383,106 @@ fn folder(root: &Path) -> Folder {
         path: shown(root),
     }
 }
-async fn blocking<T: Send + 'static>(work: impl FnOnce() -> Result<T, String> + Send + 'static) -> Result<T, String> {
+pub async fn blocking<T: Send + 'static>(work: impl FnOnce() -> Result<T, String> + Send + 'static) -> Result<T, String> {
     tauri::async_runtime::spawn_blocking(work).await.map_err(|_| "The file task stopped early.".to_owned())?
 }
 
-fn ask_for_folder(app: &AppHandle) -> Option<PathBuf> {
+/// A file for a new project. The app makes them; the learner picks the place.
+#[derive(Deserialize)]
+pub struct NewFile {
+    path: String,
+    text: String,
+}
+/// Settings that VS Code reads. A file with tasks could start programs, so it
+/// is not in the list.
+const EDITOR: &[&str] = &[".vscode/settings.json", ".vscode/extensions.json", ".vscode/launch.json"];
+const OTHER: &[&str] = &["html", "css", "md", "csproj", "godot", "tscn"];
+
+fn new_file_allowed(path: &str) -> bool {
+    let parts = Path::new(path);
+    EDITOR.contains(&path)
+        || (!path.contains('\\') && allowed_parts(parts) && parts.components().count() <= 4
+            && (is_code(parts) || parts.extension().and_then(|end| end.to_str()).is_some_and(|end| OTHER.contains(&end))))
+}
+fn check_name(name: &str) -> Result<&str, String> {
+    const BAD: &str = "Use 1 to 60 letters, numbers, spaces, - or _ for the name.";
+    let name = name.trim();
+    let reserved = matches!(name.to_ascii_lowercase().as_str(), "con" | "prn" | "aux" | "nul")
+        || (name.len() == 4 && ["com", "lpt"].iter().any(|start| name.to_ascii_lowercase().starts_with(start))
+            && name.ends_with(|last: char| last.is_ascii_digit()));
+    let fits = (1..=60).contains(&name.chars().count())
+        && name.chars().all(|letter| letter.is_alphanumeric() || " -_".contains(letter));
+    if fits && !reserved { Ok(name) } else { Err(BAD.into()) }
+}
+/// Makes a new folder with these files. It never writes into an existing one.
+fn create(parent: &Path, name: &str, files: &[NewFile]) -> Result<PathBuf, String> {
+    const FAILED: &str = "The project could not be created here. Choose another folder.";
+    let name = check_name(name)?;
+    let mut seen = std::collections::HashSet::new();
+    if files.is_empty() || files.len() > 12
+        || files.iter().any(|file| file.text.len() > 200_000 || !new_file_allowed(&file.path) || !seen.insert(file.path.to_lowercase())) {
+        return Err("This project has a file that is not allowed.".into());
+    }
+    let root = parent.canonicalize().map_err(|_| FAILED)?.join(name);
+    if root.exists() {
+        return Err("A folder with this name is already there. Choose another name.".into());
+    }
+    fs::create_dir(&root).map_err(|_| FAILED)?;
+    let written = files.iter().try_for_each(|file| {
+        let path = root.join(&file.path);
+        fs::create_dir_all(path.parent().unwrap_or(&root))?;
+        fs::OpenOptions::new().write(true).create_new(true).open(path)?.write_all(file.text.as_bytes())
+    });
+    if written.is_err() {
+        // Only holds what was written just now.
+        let _ = fs::remove_dir_all(&root);
+        return Err(FAILED.into());
+    }
+    Ok(root)
+}
+
+fn ask_for_folder(app: &AppHandle, title: &str, test: &str) -> Option<PathBuf> {
     // Lets the test script pick a folder. Released versions leave this out.
     #[cfg(debug_assertions)]
-    if let Some(path) = std::env::var_os("GAMESPROUT_TEST_PROJECT") {
+    if let Some(path) = std::env::var_os(test) {
         return Some(path.into());
     }
+    #[cfg(not(debug_assertions))]
+    let _ = test;
     use tauri_plugin_dialog::DialogExt;
-    let mut dialog = app.dialog().file().set_title("Choose your game project folder");
+    let mut dialog = app.dialog().file().set_title(title);
     if let Some(window) = app.get_webview_window("main") {
         dialog = dialog.set_parent(&window);
     }
     dialog.blocking_pick_folder()?.into_path().ok()
 }
 
+/// Remembers the project folder after checking it.
+fn choose(app: &AppHandle, path: &Path) -> Result<Folder, String> {
+    let paths = app.path();
+    let private: Vec<PathBuf> = [paths.home_dir(), paths.app_data_dir(), paths.app_local_data_dir(), paths.document_dir(), paths.desktop_dir()]
+        .into_iter().flatten().collect();
+    let root = check_root(path, &private)?;
+    let answer = folder(&root);
+    *app.state::<Project>().0.lock().unwrap_or_else(|error| error.into_inner()) = Some(root);
+    Ok(answer)
+}
+
 #[tauri::command]
 pub async fn project_pick(app: AppHandle) -> Result<Option<Folder>, String> {
     blocking(move || {
-        let Some(path) = ask_for_folder(&app) else { return Ok(None) };
-        let paths = app.path();
-        let private: Vec<PathBuf> = [paths.home_dir(), paths.app_data_dir(), paths.app_local_data_dir(), paths.document_dir(), paths.desktop_dir()]
-            .into_iter().flatten().collect();
-        let root = check_root(&path, &private)?;
-        let answer = folder(&root);
-        *app.state::<Project>().0.lock().unwrap_or_else(|error| error.into_inner()) = Some(root);
-        Ok(Some(answer))
+        let Some(path) = ask_for_folder(&app, "Choose your game project folder", "GAMESPROUT_TEST_PROJECT") else { return Ok(None) };
+        choose(&app, &path).map(Some)
+    }).await
+}
+/// Makes a new project in a folder that the learner picks, and chooses it.
+#[tauri::command]
+pub async fn project_create(app: AppHandle, name: String, files: Vec<NewFile>) -> Result<Option<Folder>, String> {
+    blocking(move || {
+        check_name(&name)?;
+        let Some(parent) = ask_for_folder(&app, "Choose where to put the new project", "GAMESPROUT_TEST_PARENT") else { return Ok(None) };
+        let root = create(&parent, &name, &files)?;
+        choose(&app, &root).map(Some)
     }).await
 }
 #[tauri::command]
@@ -524,6 +595,37 @@ mod tests {
         assert!(open_file(&s.root, "Assets/Hooks/hook.py").is_err());
         assert!(find(&s.root, "Private.cs").is_empty());
         assert_eq!(walk(&s.root, 2_000, |_| true), ["Assets/Player.cs"]);
+    }
+
+    fn new(path: &str) -> NewFile {
+        NewFile { path: path.into(), text: "text".into() }
+    }
+    #[test]
+    fn makes_a_new_project_and_leaves_existing_folders_alone() {
+        let s = setup();
+        let files = [new("main.py"), new("src/player.gd"), new("README.md"), new(".vscode/launch.json")];
+        let root = create(&s.root, " My Game 2 ", &files).unwrap();
+        assert_eq!(root, s.root.join("My Game 2"));
+        assert_eq!(fs::read(root.join("src/player.gd")).unwrap(), b"text");
+        assert!(root.join(".vscode/launch.json").is_file());
+        assert!(create(&s.root, "My Game 2", &files).unwrap_err().contains("already there"));
+        assert!(create(&s.root, "Assets", &files).is_err());
+        assert_eq!(fs::read(s.root.join("Assets/Player.cs")).unwrap(), b"one\r\ntwo\r\n");
+    }
+    #[test]
+    fn a_new_project_only_gets_harmless_names_and_files() {
+        let s = setup();
+        for name in ["", " ", "..", "../Out", "a/b", r"a\b", "C:", ".hidden", "nul", "COM1", "a.b", "a:b", &"x".repeat(61)] {
+            assert!(create(&s.root, name, &[new("main.py")]).is_err(), "{name} was allowed");
+        }
+        for path in ["", "../a.py", "/a.py", "C:/a.py", r"..\a.py", "run.bat", "a.exe", ".vscode/tasks.json", ".git/hook.py", "a.py:x.py", "bin/a.cs", "a/b/c/d/e.py", "package.json"] {
+            assert!(create(&s.root, "New", &[new(path)]).is_err(), "{path} was allowed");
+            assert!(!s.root.join("New").exists());
+        }
+        assert!(create(&s.root, "New", &[new("a.py"), new("A.py")]).is_err());
+        assert!(create(&s.root, "New", &[]).is_err());
+        assert!(!s.outside.join("a.py").exists());
+        assert!(create(&s.root, "لعبتي", &[new("main.py")]).is_ok());
     }
 
     #[test]

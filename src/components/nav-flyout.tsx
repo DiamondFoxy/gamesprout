@@ -56,6 +56,7 @@ const menus: Record<string, Destination[]> = {
     { label: msg("Review mistakes"), to: "/review" },
     { label: msg("Glossary"), to: "/glossary" },
     { label: msg("Engine Connect"), to: "/engine" },
+    { label: msg("VS Code"), to: "/vscode" },
     ...settings,
   ],
 };

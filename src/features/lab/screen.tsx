@@ -10,7 +10,7 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
-import { Check, Code, Copy, Download, X } from "lucide-react";
+import { Check, Code, Copy, Download, FolderDown, X } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
 import {
   Badge,
@@ -27,6 +27,16 @@ import { QuestionCard } from "../knowledge/screen";
 import { useKnowledge } from "../knowledge/service";
 import { downloadBlob } from "../pro/downloads";
 import { platform } from "../pro/platform";
+import { ImportScript } from "../vscode/import-script";
+import {
+  createProject,
+  exerciseFiles,
+  folderName,
+  openInVsCode,
+  scriptLanguage,
+  scriptTypes,
+  useVsCode,
+} from "../vscode/project";
 import { useEngines, type Editor } from "../engine/screen";
 import {
   checkLabel,
@@ -155,6 +165,7 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { recent, saved } = useEngines();
+  const vsCode = useVsCode();
   const knowledge = useKnowledge(undefined, summary.id);
   const [showExplanation, setShowExplanation] = useState(false);
   const [status, setStatus] = useState("");
@@ -361,6 +372,38 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
             <Button onClick={() => download(code, fileName(item.language))}>
               <Download size={15} /> {tr("Download")}
             </Button>
+            <ImportScript
+              accept={scriptTypes[item.language]}
+              onText={(text, name) => {
+                draft(text);
+                setError(false);
+                setStatus(tr("{name} is in the editor now.", { name }));
+              }}
+              onError={(message) => {
+                setError(true);
+                setStatus(message);
+              }}
+            />
+            <Button
+              disabled={busy}
+              onClick={() =>
+                void run(async () => {
+                  const made = await createProject(
+                    folderName(item.title),
+                    exerciseFiles(item, code),
+                  );
+                  if (!made) return;
+                  if (made === "zip")
+                    return setStatus(
+                      tr("Project downloaded. Unzip it, then open its folder."),
+                    );
+                  if (vsCode.data) await openInVsCode();
+                  setStatus(tr("{name} was created.", { name: made.name }));
+                })
+              }
+            >
+              <FolderDown size={15} aria-hidden /> {tr("Save as a project")}
+            </Button>
             {item.track !== "web" && (
               <Button disabled={busy} onClick={() => void run(send)}>
                 {platform === "desktop"
@@ -501,7 +544,7 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
   );
 }
 export function MyCode() {
-  const { rows, loading, error, remove, rename } = useSnippets();
+  const { rows, loading, error, remove, rename, save } = useSnippets();
   const [feedback, setFeedback] = useState("");
   const [renaming, setRenaming] = useState<{ id: string; value: string }>();
   return (
@@ -513,6 +556,23 @@ export function MyCode() {
         <Link to="/code-lab" className="button">
           {tr("Open Code Lab")}
         </Link>
+        <ImportScript
+          accept={Object.values(scriptTypes).flat()}
+          onError={setFeedback}
+          onText={(code, name) => {
+            const language = scriptLanguage(name);
+            if (!language)
+              return setFeedback(
+                "Choose a script file: .cs, .cpp, .h, .gd, .js or .txt.",
+              );
+            void save({
+              title: name.slice(0, 100),
+              language,
+              exercise_id: null,
+              code,
+            }).then(() => setFeedback(tr("{name} was imported.", { name })));
+          }}
+        />
       </Heading>
       {error && <Status error>{error.message}</Status>}
       {feedback && <Status>{feedback}</Status>}

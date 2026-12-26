@@ -11,6 +11,7 @@ export const editorRoutes = [
   ["/rewards#shop", msg("Gem Shop")],
   ["/pro", msg("Plans")],
   ["/code-lab", msg("Code Lab")],
+  ["/vscode", msg("VS Code")],
   ["/assistant", msg("AI Assistant")],
   ["/physics", msg("Physics Lab")],
   ["/animation", msg("Animation Lab")],

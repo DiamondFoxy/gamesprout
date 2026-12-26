@@ -95,6 +95,7 @@ const screens = [
   ["keyboard shortcuts", "/help/shortcuts", "المساعدة والدعم"],
   ["help about", "/help/about", "المساعدة والدعم"],
   ["engine connect", "/engine", "ربط المحركات"],
+  ["vs code", "/vscode", "VS Code لألعابك"],
   ["create", "/create", "إنشاء"],
   ["community store", "/create/store", "متجر المجتمع"],
   ["visual tutorials", "/create/tutorials", "دروس البرمجة المرئية"],

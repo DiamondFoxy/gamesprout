@@ -34,6 +34,7 @@ import {
   type CodeEdit,
   type ProjectFile,
 } from "./project";
+import { openInVsCode, useVsCode } from "../vscode/project";
 import { relatedLine, relatedScripts } from "./related";
 import { countUse } from "./settings";
 import { canFixCode, cancelAnswer, chat } from "./service";
@@ -485,6 +486,7 @@ function EditFile({
   const [writing, setWriting] = useState(false);
   const [problem, setProblem] = useState("");
   const stopped = useRef(false);
+  const code = useVsCode();
   // The model reads the code once and writes it once, so both must fit.
   const room = Math.min(((model.context - 900) / 2) * 3, 5000);
   const name = nameOf(file.path);
@@ -569,6 +571,19 @@ function EditFile({
             }}
           >
             {close ? tr("Edit {name}", { name }) : tr("Edit it myself")}
+          </Button>
+        )}
+        {code.data && (
+          <Button
+            disabled={busy}
+            onClick={() => {
+              setProblem("");
+              void openInVsCode(file.path, line).catch((error) =>
+                setProblem(reason(error)),
+              );
+            }}
+          >
+            {tr("Open line {line} in VS Code", { line })}
           </Button>
         )}
         {close && (

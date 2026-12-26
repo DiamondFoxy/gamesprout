@@ -118,6 +118,7 @@ for (const path of [
   "chapters/2d/4",
   "glossary",
   "engine",
+  "vscode",
   "rewards",
   "unlocks",
   "pro",

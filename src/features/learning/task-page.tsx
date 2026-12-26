@@ -1,4 +1,5 @@
 import { VideoPlayer } from "../video/player";
+import { downloadBlob } from "../pro/downloads";
 import { TaskVideo } from "../video/task-video";
 import { msg, rtl, tr } from "../../i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -11,6 +12,7 @@ import {
   Check,
   CircleHelp,
   Copy,
+  Download,
   Flag,
   ListOrdered,
   Lock,
@@ -77,6 +79,14 @@ const highlightAs: Partial<Record<Snippet["lang"], string>> = {
   gml: "gml",
 };
 
+const fileEndings: Partial<Record<Snippet["lang"], string>> = {
+  csharp: "cs",
+  cpp: "cpp",
+  gdscript: "gd",
+  luau: "luau",
+  gml: "gml",
+};
+
 /** Clickteam events: a "When:" line starts a row, the other lines are its actions. */
 function EventRows({ text }: { text: string }) {
   return (
@@ -116,17 +126,32 @@ export function CodeSnippet({ snippet }: { snippet: Snippet }) {
     <div className="task-code">
       <div className="task-code-bar">
         <span>{tr(languageNames[snippet.lang] ?? snippet.lang)}</span>
-        <Button
-          variant="quiet"
-          onClick={() =>
-            void navigator.clipboard.writeText(snippet.text).then(
-              () => setCopied(tr("Copied")),
-              () => setCopied(tr("Clipboard unavailable")),
-            )
-          }
-        >
-          <Copy size={14} aria-hidden /> {copied || tr("Copy")}
-        </Button>
+        <span className="bar">
+          <Button
+            variant="quiet"
+            onClick={() =>
+              void navigator.clipboard.writeText(snippet.text).then(
+                () => setCopied(tr("Copied")),
+                () => setCopied(tr("Clipboard unavailable")),
+              )
+            }
+          >
+            <Copy size={14} aria-hidden /> {copied || tr("Copy")}
+          </Button>
+          <Button
+            variant="quiet"
+            aria-label={tr("Download the code")}
+            title={tr("Download the code")}
+            onClick={() =>
+              downloadBlob(
+                new Blob([snippet.text], { type: "text/plain;charset=utf-8" }),
+                "example." + (fileEndings[snippet.lang] ?? "txt"),
+              )
+            }
+          >
+            <Download size={14} aria-hidden />
+          </Button>
+        </span>
       </div>
       <pre>
         {language ? (

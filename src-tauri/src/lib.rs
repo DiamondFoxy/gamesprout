@@ -11,6 +11,8 @@ mod host_env;
 mod project_files;
 #[cfg(desktop)]
 mod software;
+#[cfg(desktop)]
+mod vscode;
 mod local_accounts;
 mod local_sessions;
 mod local_support;
@@ -108,6 +110,9 @@ pub fn run() {
             project_files::project_apply,
             project_files::project_undo,
             project_files::project_changes,
+            project_files::project_create,
+            vscode::vscode_found,
+            vscode::vscode_open,
             host_env::open_link,
             software::detect_software,
             software::open_software,

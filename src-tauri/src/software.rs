@@ -81,6 +81,11 @@ fn locate(tool: &Tool) -> Option<PathBuf> {
         .find(|path| path.is_absolute() && path.is_file())
 }
 
+/// Where one listed program is, for other parts of the app.
+pub fn path_of(id: &str) -> Option<PathBuf> {
+    TOOLS.iter().find(|tool| tool.id == id).and_then(locate)
+}
+
 #[tauri::command]
 pub async fn detect_software() -> Vec<Found> {
     tauri::async_runtime::spawn_blocking(|| TOOLS.iter().filter_map(|tool| {

@@ -24,7 +24,7 @@ import ar from "./ar.json";
 import { tr } from ".";
 
 const arabic: Record<string, string> = ar;
-const properNames = new Set(["Blender", "Cascadeur", "Dark+"]);
+const properNames = new Set(["Blender", "Cascadeur", "Dark+", "VS Code"]);
 
 /** Every text passed to tr() or msg() in the app. */
 function used() {
@@ -147,6 +147,7 @@ describe("Arabic interface", () => {
       "src-tauri/src/engines.rs",
       "src-tauri/src/engines/helper.rs",
       "src-tauri/src/software.rs",
+      "src-tauri/src/vscode.rs",
     ].flatMap((file) =>
       [
         ...readFileSync(file, "utf8").matchAll(/"([A-Z][^"{}\n]{8,}[.!?])"/g),

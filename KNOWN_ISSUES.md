@@ -28,6 +28,14 @@
 - Your own themes and main colours are not measured. The labs move weak colours towards the text, but a very weak choice can still be hard to see.
 - The thin grid in 3D basics, the see-through copies of the box (onion skin) and the inside of pictures such as the cutscene are not measured.
 
+**Visual Studio Code**
+
+- Tested on Windows with VS Code 1.148. On Linux the app looks for the `code` command, which was not tested here. On macOS it is only found when that command is on the PATH.
+- VS Code starts new folders in Restricted Mode, and the learner has to trust them. The app does not change this.
+- The Roblox starter was not run in Roblox Studio. The Python, C# and Godot starters were run. The web starter was only checked for mistakes in its code.
+- The steps for Unity, Godot and Unreal follow their official guides. They were not clicked through in each editor.
+- Code Lab checks look for words in a script. They do not run it, also when it comes from VS Code.
+
 **Short videos**
 
 - The app in the videos is in English, also for Arabic pages. The subtitles and the text are translated.
