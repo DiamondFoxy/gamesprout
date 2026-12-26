@@ -1,0 +1,394 @@
+@tool
+extends EditorPlugin
+# Works the real editor with mouse and key events, for recording lesson videos.
+# The steps come from a JSON file. See scripts/videos in the app's repository.
+const SIZE := Vector2i(1920, 1080)
+var root: Window
+var at := Vector2(960, 600)
+var overlay: CanvasLayer
+var cursor: Polygon2D
+var ring: Line2D
+var began := 0
+var ready_at := 0.0
+var cues := []
+var times := []
+var out := ""
+var trying := false
+var icon := []
+
+func _enter_tree():
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--rec="): run.call_deferred(arg.substr(6))
+
+func wait(s: float): await get_tree().create_timer(s).timeout
+func now() -> float: return (Time.get_ticks_msec() - began) / 1000.0
+func fail(text: String):
+	printerr("REC FAIL ", text)
+	shot("fail")
+	EditorInterface.stop_playing_scene()
+	await wait(0.5)
+	get_tree().quit(3)
+	await wait(5)
+
+func shot(n: String):
+	var im := root.get_texture().get_image()
+	im.convert(Image.FORMAT_RGB8)
+	im.save_jpg(out + "-" + n + ".jpg", 0.85)
+
+func make_overlay():
+	overlay = CanvasLayer.new()
+	overlay.layer = 9000
+	ring = Line2D.new()
+	ring.width = 6
+	ring.default_color = Color("#ffd54a")
+	ring.closed = true
+	ring.joint_mode = Line2D.LINE_JOINT_ROUND
+	ring.visible = false
+	overlay.add_child(ring)
+	cursor = Polygon2D.new()
+	var shape := PackedVector2Array([Vector2(0,0),Vector2(0,32),Vector2(8,25),Vector2(13,37),Vector2(18,35),Vector2(13,23),Vector2(24,23)])
+	cursor.polygon = shape
+	cursor.color = Color.WHITE
+	var line := Line2D.new()
+	line.points = shape
+	line.closed = true
+	line.width = 2.5
+	line.default_color = Color("#111111")
+	cursor.add_child(line)
+	overlay.add_child(cursor)
+	root.add_child(overlay)
+	cursor.position = at
+
+func motion(to: Vector2, held := false):
+	var e := InputEventMouseMotion.new()
+	e.position = to; e.global_position = to; e.relative = to - at
+	# A menu ignores a mouse that does not move.
+	e.velocity = e.relative * 60 + Vector2(0, 1); e.screen_relative = e.relative; e.screen_velocity = e.velocity
+	if held: e.button_mask = MOUSE_BUTTON_MASK_LEFT
+	at = to
+	cursor.position = to
+	Input.parse_input_event(e)
+
+func go(to: Vector2, held := false):
+	var from := at
+	var time := clampf(from.distance_to(to) / 1500.0, 0.25, 0.9)
+	var start := Time.get_ticks_msec()
+	while true:
+		var part := minf(1.0, (Time.get_ticks_msec() - start) / 1000.0 / time)
+		motion(from.lerp(to, (1.0 - cos(part * PI)) / 2.0), held)
+		await get_tree().process_frame
+		if part >= 1.0: break
+
+func button(down: bool, which := MOUSE_BUTTON_LEFT, double := false):
+	var e := InputEventMouseButton.new()
+	e.position = at; e.global_position = at; e.button_index = which; e.pressed = down; e.double_click = double
+	if down: e.button_mask = 1 << (which - 1)
+	Input.parse_input_event(e)
+
+func press(double := false):
+	button(true); await wait(0.09); button(false)
+	if double:
+		await wait(0.06); button(true, MOUSE_BUTTON_LEFT, true); await wait(0.06); button(false)
+
+func key(code: Key, unicode := 0, ctrl := false, shift := false):
+	for down in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = code; e.physical_keycode = code; e.unicode = unicode if down else 0
+		e.pressed = down; e.ctrl_pressed = ctrl; e.shift_pressed = shift
+		Input.parse_input_event(e)
+		await get_tree().process_frame
+
+func type(text: String, pause := 0.05):
+	for letter in text:
+		await key(OS.find_keycode_from_string(letter.to_upper()), letter.unicode_at(0))
+		await wait(pause)
+
+# --- Finding things on the screen ---
+func all(node: Node, found: Array[Node]):
+	if node is Window and not node.visible and node != root: return
+	if node is CanvasItem and not node.visible: return
+	found.append(node)
+	for child in node.get_children(true): all(child, found)
+
+func screen(c: Control, rect: Rect2) -> Rect2:
+	var place := c.get_global_transform_with_canvas() * rect
+	var w := c.get_window()
+	# Every dialog lies in the main window, also one that belongs to a dialog.
+	if w != root: place.position += Vector2(w.position)
+	return place
+
+func tree_item(item: TreeItem, text: String) -> TreeItem:
+	while item:
+		for col in item.get_tree().columns:
+			if item.get_text(col).strip_edges() == text and item.is_visible_in_tree(): return item
+		item = item.get_next_visible()
+	return null
+
+## Gives the place of a target on the screen, or an empty one.
+func find(t: Dictionary) -> Rect2:
+	var found: Array[Node] = []
+	all(root, found)
+	found.reverse() # Dialogs come last in the tree, and lie on top.
+	for node in found:
+		if not node is Control: continue
+		var c: Control = node
+		if t.has("menubar"):
+			if not c is MenuBar: continue
+			var bar: MenuBar = c
+			var x := 0.0
+			for i in bar.get_menu_count():
+				var title := bar.get_menu_title(i)
+				var wide := bar.get_theme_font("font").get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, bar.get_theme_font_size("font_size")).x + 24
+				if title == t.menubar: return screen(bar, Rect2(x, 0, wide, bar.size.y))
+				x += wide
+			continue
+		if t.has("cls") and not c.is_class(t.cls): continue
+		if t.has("item"):
+			if not c is Tree: continue
+			var item := tree_item((c as Tree).get_root(), t.item)
+			if item == null: continue
+			var area := (c as Tree).get_item_area_rect(item, 0)
+			if t.has("button"):
+				var col := 0
+				for i in (c as Tree).columns:
+					if item.get_button_count(i) > 0: col = i
+				area = (c as Tree).get_item_area_rect(item, col, int(t.button))
+			area.position -= (c as Tree).get_scroll()
+			if t.has("button"): icon = [c, item]
+			else: area.size.x = minf(area.size.x, 220)
+			return screen(c, area)
+		if t.has("prop"):
+			if not c is EditorProperty or (c as EditorProperty).get_edited_property() != t.prop: continue
+			var inner: Array[Node] = []
+			all(c, inner)
+			if t.has("child"):
+				inner = inner.filter(func(x): return x.is_class(t.child))
+				if inner.is_empty(): continue
+				c = inner[int(t.get("n", 0))]
+			return screen(c, Rect2(Vector2.ZERO, c.size))
+		if t.has("section"):
+			if c.get_class() != "EditorInspectorSection" : continue
+			if not str(c.tooltip_text).contains(t.section) and not str(c.get("label")).contains(t.section): continue
+			return screen(c, Rect2(0, 0, 200, 40))
+		if t.has("text"):
+			var text = c.get("text")
+			if not text is String or text.strip_edges() != t.text: continue
+		if t.has("tip") and not c.tooltip_text.begins_with(t.tip): continue
+		if t.has("hint") and str(c.get("placeholder_text")) != t.hint: continue
+		if t.has("tab"):
+			if not c is TabBar: continue
+			var hit := -1
+			for i in (c as TabBar).tab_count:
+				if (c as TabBar).get_tab_title(i).begins_with(t.tab): hit = i
+			if hit < 0: continue
+			return screen(c, (c as TabBar).get_tab_rect(hit))
+		if not (t.has("text") or t.has("tip") or t.has("hint") or t.has("cls")): continue
+		if c.size.x < 2: continue
+		return screen(c, Rect2(Vector2.ZERO, c.size))
+	return Rect2()
+
+func place(t: Dictionary) -> Vector2:
+	if t.has("at"): return Vector2(t.at[0], t.at[1])
+	for i in 50:
+		var area := find(t)
+		if area.size.x > 0: return area.get_center()
+		await wait(0.1)
+	await fail("not found " + JSON.stringify(t))
+	return Vector2.ZERO
+
+func show_ring(area: Rect2):
+	area = area.grow(6)
+	ring.points = PackedVector2Array([area.position, area.position + Vector2(area.size.x, 0), area.end, area.position + Vector2(0, area.size.y)])
+	ring.visible = true
+	ring.modulate.a = 1.0
+
+func hide_ring():
+	var fade := create_tween()
+	fade.tween_property(ring, "modulate:a", 0.0, 0.25)
+	fade.tween_callback(func(): ring.visible = false)
+
+## Chooses an entry of the open menu, by moving over it like a person.
+func choose(text: String):
+	await wait(0.3)
+	var found: Array[Node] = []
+	all(root, found)
+	found.reverse()
+	for node in found:
+		if not node is PopupMenu: continue
+		var menu: PopupMenu = node
+		var hit := -1
+		for i in menu.item_count:
+			if menu.get_item_text(i).strip_edges() == text: hit = i
+		if hit < 0: continue
+		# Entries are 36 high and lines 14. A menu on the way could open.
+		var y := 31.0
+		for i in hit: y += 14 if menu.is_item_separator(i) else 36
+		await go(Vector2(menu.position) + Vector2(minf(90, menu.size.x / 2.0), y))
+		await wait(0.1)
+		# Some menus have a search box on top.
+		for i in 40:
+			if menu.get_focused_item() == hit: break
+			motion(at + Vector2(0, 6))
+			await wait(0.02)
+		motion(at + Vector2(0, 4))
+		await wait(0.05)
+		if menu.get_focused_item() != hit:
+			await fail("cannot reach " + text); return
+		show_ring(Rect2(menu.position.x + 8, at.y - 18, menu.size.x - 16, 36))
+		await wait(0.55)
+		hide_ring()
+		await press()
+		await wait(0.3)
+		return
+	await fail("no menu with " + text)
+
+func editor() -> CodeEdit:
+	return EditorInterface.get_script_editor().get_current_editor().get_base_editor()
+
+## Writes code letter by letter. The editor would add its own brackets to keys.
+func code(text: String):
+	var edit := editor()
+	edit.grab_focus()
+	for letter in text:
+		edit.insert_text_at_caret(letter)
+		await wait(0.12 if letter == "\n" else 0.035)
+	edit.cancel_code_completion()
+
+var asked := 0
+func game(op: Array):
+	asked += 1
+	var file := ProjectSettings.globalize_path("res://.rec/ask.json")
+	var done := file.replace("ask", "done")
+	var f: FileAccess = null
+	while f == null: # The game may be reading it.
+		f = FileAccess.open(file, FileAccess.WRITE)
+		if f == null: await wait(0.02)
+	f.store_string(JSON.stringify({"n": asked, "op": op}))
+	f.close()
+	for i in 300:
+		await wait(0.05)
+		if FileAccess.file_exists(done) and FileAccess.get_file_as_string(done) == str(asked): return
+		if not EditorInterface.is_playing_scene(): break
+	await fail("the game did not answer")
+
+func say(text: String, step := -1):
+	await wait(maxf(0.0, ready_at - now()))
+	cues.append(cues.size())
+	times.append(snappedf(now(), 0.01))
+	if trying: return
+	ready_at = now() + maxf(3.4, text.split(" ").size() * 0.36)
+	await wait(0.8)
+
+func act(op: Array):
+	var what: String = op[0]
+	match what:
+		"say": await say(op[1], int(op[3]) if op.size() > 3 else -1)
+		"wait": await wait(op[1])
+		"read": await wait(maxf(0.0, ready_at - now()))
+		"shot": shot(op[1])
+		"move": await go(await place(op[1]))
+		"show":
+			await place(op[1])
+			show_ring(find(op[1]))
+			await go(at.lerp(find(op[1]).get_center(), 1.0))
+			await wait(op[2] if op.size() > 2 else 1.2)
+			hide_ring()
+		"click", "double":
+			var to := await place(op[1])
+			await go(to)
+			if not op[1].has("at"): show_ring(find(op[1]))
+			await wait(0.4)
+			hide_ring()
+			await press(what == "double")
+			if op[1].has("button"):
+				# A list asks Windows where the mouse is, and that is not here. So
+				# send the signal that a click on this icon gives.
+				var item: TreeItem = icon[1]
+				var col := 0
+				for i in icon[0].columns:
+					if item.get_button_count(i) > 0: col = i
+				icon[0].button_clicked.emit(item, col, item.get_button_id(col, int(op[1].button)), MOUSE_BUTTON_LEFT)
+			await wait(0.35)
+		"menu": await choose(op[1])
+		"code": await code(op[1])
+		"line": # Marks lines of the script, counted from 1.
+			var edit := editor()
+			var first := edit.get_rect_at_line_column(int(op[1]) - 1, 0)
+			var final := edit.get_rect_at_line_column(int(op[2]) - 1 if op.size() > 2 else int(op[1]) - 1, 0)
+			show_ring(screen(edit, Rect2(first.position.x, first.position.y, 900, final.end.y - first.position.y)))
+		"caret": # line from 1, column (-1 is the end)
+			var edit := editor()
+			edit.grab_focus()
+			edit.set_caret_line(int(op[1]) - 1)
+			edit.set_caret_column(int(op[2]) if op[2] >= 0 else edit.get_line(int(op[1]) - 1).length())
+			await wait(0.3)
+		"mark": # Selects from line and column to line and column.
+			var edit := editor()
+			if op[1] is String: # Selects this text.
+				var hit := edit.search(op[1], TextEdit.SEARCH_MATCH_CASE, 0, 0)
+				if hit.x < 0:
+					await fail("no code " + op[1]); return
+				edit.select(hit.y, hit.x, hit.y, hit.x + op[1].length())
+				await wait(0.6)
+				return
+			edit.select(int(op[1]) - 1, int(op[2]), int(op[3]) - 1, int(op[4]) if op[4] >= 0 else edit.get_line(int(op[3]) - 1).length())
+			await wait(0.6)
+		"plain": hide_ring()
+		"game": await game(op.slice(1))
+		"stopped":
+			while EditorInterface.is_playing_scene(): await wait(0.1)
+		"type": await type(op[1])
+		"key":
+			var parts: PackedStringArray = op[1].split("+")
+			await key(OS.find_keycode_from_string(parts[-1]), 0, "Ctrl" in parts, "Shift" in parts)
+			await wait(0.3)
+		"drag":
+			await go(await place(op[1]))
+			await wait(0.2)
+			button(true)
+			await wait(0.15)
+			await go(await place(op[2]), true)
+			await wait(0.3)
+			button(false)
+			await wait(0.4)
+		"dump":
+			var found: Array[Node] = []
+			all(root, found)
+			var f := FileAccess.open(out + "-dump.txt", FileAccess.WRITE)
+			for n in found:
+				if n is Control and (n.get("text") or n.tooltip_text or n is Tree or n is EditorProperty or n is TabBar):
+					f.store_line("%s | %s | %s | %s | %s" % [n.get_class(), str(n.get("text")).left(50).c_escape(), n.tooltip_text.left(60).c_escape(), n.get_edited_property() if n is EditorProperty else "", screen(n, Rect2(Vector2.ZERO, n.size))])
+				elif n is Window: f.store_line("WINDOW %s %s %s" % [n.get_class(), n.title, Rect2(n.position, n.size)])
+		_: await fail("unknown " + what)
+
+func run(file: String):
+	root = get_tree().root
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(file))
+	out = data.out
+	trying = not data.record
+	root.mode = Window.MODE_WINDOWED
+	root.borderless = true
+	root.always_on_top = true
+	root.size = SIZE
+	# Godot counts from the corner of all screens together.
+	root.position = DisplayServer.screen_get_position(DisplayServer.get_primary_screen())
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_MOUSE_PASSTHROUGH, true)
+	make_overlay()
+	await wait(5)
+	for op in data.get("before", []): await act(op)
+	# The recorder waits for this file, and answers with another one.
+	FileAccess.open(out + ".ready", FileAccess.WRITE).store_string("1")
+	if not trying:
+		while not FileAccess.file_exists(out + ".go"): await wait(0.02)
+	began = Time.get_ticks_msec()
+	shot("first")
+	for op in data.steps: await act(op)
+	await wait(maxf(0.8, ready_at - now() + 0.5))
+	shot("last")
+	if EditorInterface.is_playing_scene(): await game(["shot", out + "-game.jpg"])
+	var end := FileAccess.open(out + ".json", FileAccess.WRITE)
+	end.store_string(JSON.stringify({"seconds": snappedf(now(), 0.01), "times": times}, "  "))
+	end.close()
+	EditorInterface.stop_playing_scene()
+	await wait(0.5)
+	get_tree().quit()

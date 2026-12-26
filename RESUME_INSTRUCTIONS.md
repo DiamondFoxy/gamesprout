@@ -48,6 +48,21 @@ In `src-tauri`, run `cargo test --lib`. Build with `VITE_UNLOCK_PRO_TESTING=fals
 
 It uses its own data folder, `com.gamedev.learning.ai-smoke`, so real progress is safe.
 
+## Record task videos in Godot
+
+```
+node scripts/videos/godot/record.mjs --try <task id>
+node scripts/videos/godot/record.mjs <task id>
+node scripts/content-status.mjs
+```
+
+1. Write `scripts/videos/godot/lessons/<task id>.mjs`. Copy a finished one. Give each step of the task its number, in order. `makes` holds the script that must exist at the end.
+2. `--try` works through the steps without recording. Do this until it passes.
+3. Record. This films the left upper part of the first screen, so nothing else may cover it for about two minutes. Record one at a time.
+4. Look at pictures from the whole video before you commit it. The recorder stops when the edges are not the editor, or when the game is hidden. It cannot see everything.
+
+One video takes about 1.5 to 2.5 minutes to record and 0.5 to 1.3 MB. Writing and trying its steps takes longer. The separate copy of Godot is in `C:\dev\gs-media\godot-rec`, so the owner's Godot settings and projects are not touched.
+
 ## Where things are
 
 | What                                | Where                                                                                                                                                                                                                                           |

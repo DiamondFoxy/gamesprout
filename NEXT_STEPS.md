@@ -2,13 +2,13 @@
 
 ## Exact next task
 
-Record the first task videos (sections 3 and 4 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md)), so the way of working is proven before more courses are written.
+Visual Studio Code integration (section 9 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md)).
 
-1. Take one Godot lesson. Godot is installed here. Use a new, empty project, and show no personal names or folders.
-2. Record each task as `public/learning/tasks/<task id>.mp4` with `.en.vtt` and `.ar.vtt`.
-3. Show it in the task page with `VideoPlayer`, with its sentences and chapters. Add the parts of section 5 that are still open: project files to download, and links to related terms.
-4. Run `node scripts/content-status.mjs`. It plays and counts them.
-5. Note the time and file size of one video. The plan for all of them depends on it.
+1. Find Visual Studio Code with `src-tauri/src/software.rs`, which already opens programs.
+2. Open a project folder, a file, and a file at a line, only after the learner chooses it.
+3. Then the two courses about it, each task with a video.
+
+Or record more Godot videos first: the way of working is in [RESUME_INSTRUCTIONS.md](RESUME_INSTRUCTIONS.md), and [VIDEO_STATUS.md](VIDEO_STATUS.md) lists the tasks without one.
 
 Publishing version 0.10.0 is in [RELEASE_0.10.0.md](RELEASE_0.10.0.md) and waits for the owner.
 
@@ -16,4 +16,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 053.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 054.

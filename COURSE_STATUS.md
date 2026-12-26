@@ -10,7 +10,7 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Lessons in the courses                        | 126 |                   |
 | Chapter sections                              | 16  |                   |
 | Tasks (guided tutorials and chapter sections) | 268 | about 1,200       |
-| Task videos                                   | 0   | one for each task |
+| Task videos                                   | 6   | one for each task |
 | Glossary terms                                | 49  | 500               |
 | Engine and software pictures                  | 214 |                   |
 

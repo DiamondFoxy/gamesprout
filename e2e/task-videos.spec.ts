@@ -1,0 +1,96 @@
+import { expect, test, type Page } from "@playwright/test";
+import videos from "../src/features/video/tasks.json" with { type: "json" };
+import { openArabic } from "./open-arabic";
+
+const ids = Object.keys(videos) as (keyof typeof videos)[];
+const box = (page: Page) =>
+  page.locator(".task-section .video-player").filter({ visible: true }).first();
+/** A task is one step of a lesson. The page of a lesson starts with step 1. */
+const lesson = "/lesson/godot-4-fundamentals-1";
+
+test("every task video plays, near its end too", async ({ page }) => {
+  await page.goto("/#/");
+  for (const id of ids) {
+    const played = await page.evaluate(async (id) => {
+      const video = document.createElement("video");
+      video.muted = true;
+      video.src = `/learning/tasks/${id}.mp4`;
+      document.body.append(video);
+      await new Promise((done, stop) => {
+        video.onloadedmetadata = done;
+        video.onerror = stop;
+      });
+      video.currentTime = video.duration - 1;
+      await video.play();
+      await new Promise((done) => (video.onended = done));
+      const { duration, videoWidth, videoHeight } = video;
+      video.remove();
+      return { duration, size: [videoWidth, videoHeight] };
+    }, id);
+    expect(played.size, id).toEqual([1920, 1080]);
+    expect(Math.abs(played.duration - videos[id].seconds), id).toBeLessThan(
+      0.2,
+    );
+  }
+});
+
+test("a task shows its video, with each step as a chapter", async ({
+  page,
+}, info) => {
+  await page.goto("/#" + lesson);
+  // Another engine is chosen, so the page only tells about the video.
+  await expect(box(page)).toHaveCount(0);
+  await expect(
+    page.getByText("A video shows this task in Godot 4."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Show the video" }).click();
+  const player = box(page);
+  await expect(player.locator(".video-words h3")).toHaveCount(5);
+  await expect(player.locator(".video-words h3").nth(2)).toContainText(
+    "Step 2: Add a Sprite2D child",
+  );
+  await player.getByRole("button", { name: "Next part" }).click();
+  await player.getByRole("button", { name: "Next part" }).click();
+  await player.getByRole("button", { name: "Play", exact: true }).click();
+  await expect
+    .poll(() =>
+      player
+        .locator("video")
+        .evaluate((video: HTMLVideoElement) => video.currentTime),
+    )
+    .toBeGreaterThan(26);
+  await expect(player.locator("[aria-current]")).toContainText(
+    "Press the plus button.",
+  );
+  // Only one sentence is on the video after a jump.
+  expect(
+    await player
+      .locator("video")
+      .evaluate((video: HTMLVideoElement) =>
+        [...video.textTracks]
+          .filter((track) => track.mode === "showing")
+          .map((track) => track.activeCues?.length),
+      ),
+  ).toEqual([1]);
+  await page.screenshot({ path: info.outputPath("task-video.png") });
+});
+
+test("the video of a task speaks Arabic on Arabic pages", async ({
+  page,
+}, info) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("gamedev:engine-guide", "godot"),
+  );
+  await openArabic(page, lesson);
+  const player = box(page);
+  await expect(player.locator(".video-words button").nth(1)).toContainText(
+    "العقدة هي لبنة بناء واحدة",
+  );
+  await expect(player.getByLabel("الترجمة المصاحبة")).toHaveValue("ar");
+  const wide = await page.evaluate(
+    () => document.documentElement.scrollWidth - innerWidth,
+  );
+  expect(wide).toBeLessThanOrEqual(0);
+  await player.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath("task-arabic.png") });
+});

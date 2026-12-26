@@ -15,7 +15,7 @@ for (const [id, { seconds, cues }] of Object.entries(tours))
       cues
         .map(
           (cue, i) =>
-            `${time(cue.from)} --> ${time(cues[i + 1]?.from ?? seconds)}\n${translated[cue.text] ?? cue.text}\n`,
+            `${time(cue.from)} --> ${time(cues[i + 1] ? cues[i + 1].from - 0.03 : seconds)}\n${translated[cue.text] ?? cue.text}\n`,
         )
         .join("\n");
     const file = `public/tours/${id}.${code}.vtt`;

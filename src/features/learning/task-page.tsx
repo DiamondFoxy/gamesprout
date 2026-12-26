@@ -1,4 +1,5 @@
 import { VideoPlayer } from "../video/player";
+import { TaskVideo } from "../video/task-video";
 import { msg, rtl, tr } from "../../i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { rememberBridgeItem } from "../engine/bridge";
@@ -770,6 +771,7 @@ export function TaskPage({
             </strong>
             . {tr("Tick each step as you finish it; your progress is saved.")}
           </p>
+          <TaskVideo item={item} engine={engine} />
           <ol className="task-steps">
             {steps.map((step, index) => {
               const done = checked.includes(index);

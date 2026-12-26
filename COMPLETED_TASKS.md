@@ -1,5 +1,18 @@
 # Completed tasks
 
+## Checkpoint 053 (26 December 2026)
+
+**First task videos (sections 3 and 4)**
+
+- Six videos, one for each task of the Godot 4 course, 7 minutes in all. They show every step in the real Godot 4.8 editor, with the result running. 1920 by 1080, about 5 MB together.
+- English and Arabic subtitles. Each step of the task is a chapter, and the words are also text beside the video.
+- The task page shows the video above its steps. With another engine chosen, it offers to change to Godot.
+- `scripts/videos/godot` records them again with one command, and `scripts/videos/finish.mjs` checks and shrinks them. The steps are in `lessons/`.
+
+**Fixed:** after a jump, two subtitles showed at once, also in the lab videos.
+
+Not in the videos: sound, and an optional extra exercise in each of them. Files of the finished projects cannot be downloaded yet.
+
 ## Checkpoint 052 (26 December 2026)
 
 **Video player (section 5)**

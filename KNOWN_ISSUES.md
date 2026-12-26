@@ -33,6 +33,9 @@
 - The app in the videos is in English, also for Arabic pages. The subtitles and the text are translated.
 - The Arabic subtitles were not reviewed by a fluent speaker.
 - A video can look older than the app after a screen changes. Record it again with `scripts/tours/record.mjs`. Since checkpoint 048 the robot in the bones video has a filled body, and an outline in the app.
+- The six Godot task videos have no sound. They explain with subtitles, chapters and yellow marks. Their Arabic was not reviewed either.
+- Godot shows its own interface in English in the videos. They were made with Godot 4.8; other versions can look different.
+- The recorder draws the mouse pointer itself and sends the clicks to the real editor. Small buttons inside the Scene list are pressed by a signal, because Godot asks Windows for the real mouse there.
 - Playing was tested in Chromium and in the Windows app, not on macOS, Linux or a real phone.
 
 **Own-engine lessons**
