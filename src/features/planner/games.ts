@@ -18,7 +18,7 @@ export const engineNames = {
   roblox: "Roblox Studio",
   gamemaker: "GameMaker",
 } as const;
-type EngineId = keyof typeof engineNames;
+export type EngineId = keyof typeof engineNames;
 const languages: Record<EngineId, string> = {
   unity: "C# in Unity",
   unreal: "Blueprints or C++ in Unreal Engine",
@@ -28,7 +28,7 @@ const languages: Record<EngineId, string> = {
 };
 /** One text for both kinds, or one for 2D and one for 3D. */
 type Both = string | Record<View, string>;
-type Style = {
+export type Style = {
   id: string;
   name: string;
   about: string;
@@ -1429,7 +1429,7 @@ export function guide(style: Style, view: View): Guide {
 }
 
 /** Everything that is known about one system, for the explanation of a part. */
-const explain = (part: System, works: string[]) =>
+export const explain = (part: System, works: string[] = []) =>
   [
     "To do: " + part.what,
     "Why: " + part.why,
@@ -1439,14 +1439,19 @@ const explain = (part: System, works: string[]) =>
     "Godot: " + part.godot,
   ].join("\n");
 
-/** The architecture of one style: a column for each group, and lines for the use. */
-export function architecture(style: Style, view: View): Diagram {
-  const has = new Set<string>(style.parts);
+export const architecture = (style: Style, view: View) =>
+  systemsDiagram(`${style.name} ${view.toUpperCase()}`, style.parts);
+/** Systems as a diagram: a column for each group, and lines for the use. */
+export function systemsDiagram(
+  name: string,
+  chosen: readonly SystemId[],
+): Diagram {
+  const has = new Set<string>(chosen);
   const lines = uses.filter(([from, to]) => has.has(from) && has.has(to));
   const columns = (Object.keys(groups) as Group[])
     .map((group) => ({
       group,
-      own: style.parts.filter((id) => systems[id].group === group),
+      own: chosen.filter((id) => systems[id].group === group),
     }))
     .filter(({ own }) => own.length);
   const parts: Part[] = [];
@@ -1479,7 +1484,7 @@ export function architecture(style: Style, view: View): Diagram {
     { column: 330, row: 120, top: 100 },
   );
   return {
-    name: `${style.name} ${view.toUpperCase()}`,
+    name,
     parts,
     links: lines.map(([from, to, , dashed], i) => ({
       ...{ id: `${from}-${to}`, from, to },

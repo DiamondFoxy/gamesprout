@@ -329,16 +329,24 @@ fn delta(line: &[u8]) -> Option<String> {
 }
 
 pub async fn stream_answer(
-    port: u16, key: &str, messages: &[Message], max_tokens: u32,
+    port: u16, key: &str, messages: &[Message], max_tokens: u32, schema: Option<&serde_json::Value>,
     keep_going: impl Fn() -> bool, mut on_text: impl FnMut(&str),
 ) -> Result<Answer, String> {
     let client = reqwest::Client::builder().no_proxy().build().map_err(|error| error.to_string())?;
     let started = Instant::now();
-    let send = client.post(format!("http://127.0.0.1:{port}/v1/chat/completions")).bearer_auth(key)
-        .json(&serde_json::json!({
-            "messages": messages, "stream": true, "max_tokens": max_tokens,
-            "temperature": 0.3, "top_p": 0.9, "repeat_penalty": 1.05,
-        })).send();
+    let mut body = serde_json::json!({
+        "messages": messages, "stream": true, "max_tokens": max_tokens,
+        "temperature": 0.3, "top_p": 0.9, "repeat_penalty": 1.05,
+    });
+    // The model can then only write JSON of this form. Repeating a key is no mistake there.
+    if let Some(schema) = schema {
+        body["response_format"] = serde_json::json!({
+            "type": "json_schema", "json_schema": { "name": "answer", "strict": true, "schema": schema },
+        });
+        body["temperature"] = 0.into();
+        body["repeat_penalty"] = 1.into();
+    }
+    let send = client.post(format!("http://127.0.0.1:{port}/v1/chat/completions")).bearer_auth(key).json(&body).send();
     tokio::pin!(send);
     let mut response = loop {
         tokio::select! {
@@ -588,7 +596,8 @@ pub fn ai_stop(ai: State<'_, Ai>) { ai.turn.fetch_add(1, Ordering::SeqCst); if l
 pub fn ai_cancel(ai: State<'_, Ai>) { ai.turn.fetch_add(1, Ordering::SeqCst); }
 
 #[tauri::command]
-pub async fn ai_chat(app: tauri::AppHandle, ai: State<'_, Ai>, messages: Vec<Message>, max_tokens: u32, on_text: Channel<String>) -> Result<Answer, String> {
+pub async fn ai_chat(app: tauri::AppHandle, ai: State<'_, Ai>, messages: Vec<Message>, max_tokens: u32, schema: Option<serde_json::Value>, on_text: Channel<String>) -> Result<Answer, String> {
+    if schema.as_ref().is_some_and(|schema| schema.to_string().len() > 40_000) { return Err("The question was too long for this model. Start a new chat or attach a smaller file.".into()); }
     let turn = ai.turn.fetch_add(1, Ordering::SeqCst) + 1;
     let (port, key, id) = {
         let server = ai.server.lock().map_err(|_| "The AI is unavailable.")?;
@@ -596,7 +605,7 @@ pub async fn ai_chat(app: tauri::AppHandle, ai: State<'_, Ai>, messages: Vec<Mes
         (server.port, server.key.clone(), server.model)
     };
     allowed(&app, id)?;
-    stream_answer(port, &key, &messages, max_tokens.clamp(1, 2048), || ai.turn.load(Ordering::SeqCst) == turn, |text| {
+    stream_answer(port, &key, &messages, max_tokens.clamp(1, 2048), schema.as_ref(), || ai.turn.load(Ordering::SeqCst) == turn, |text| {
         let _ = on_text.send(text.to_owned());
     }).await
 }
@@ -681,12 +690,16 @@ mod tests {
         wait_ready(&mut server).await.unwrap();
         let ask = [Message { role: "user".into(), content: "Explain what a collider does in a game, in detail.".into() }];
         let mut pieces = 0;
-        let answer = stream_answer(server.port, &server.key, &ask, 60, || true, |_| pieces += 1).await.unwrap();
+        let answer = stream_answer(server.port, &server.key, &ask, 60, None, || true, |_| pieces += 1).await.unwrap();
         assert!(pieces > 5 && !answer.text.is_empty() && !answer.stopped, "{answer:?}");
         let seen = std::cell::Cell::new(0);
-        let stopped = stream_answer(server.port, &server.key, &ask, 800, || seen.get() < 3, |_| seen.set(seen.get() + 1)).await.unwrap();
+        let stopped = stream_answer(server.port, &server.key, &ask, 800, None, || seen.get() < 3, |_| seen.set(seen.get() + 1)).await.unwrap();
         assert!(stopped.stopped && seen.get() < 60);
-        assert!(stream_answer(server.port, "wrong-key", &ask, 5, || true, |_| ()).await.is_err());
+        assert!(stream_answer(server.port, "wrong-key", &ask, 5, None, || true, |_| ()).await.is_err());
+        let schema = serde_json::json!({"type": "object", "properties": {"kind": {"enum": ["racing", "puzzle"]}}, "required": ["kind"], "additionalProperties": false});
+        let fixed = stream_answer(server.port, &server.key, &ask, 60, Some(&schema), || true, |_| ()).await.unwrap();
+        let fixed: serde_json::Value = serde_json::from_str(&fixed.text).unwrap();
+        assert!(["racing", "puzzle"].contains(&fixed["kind"].as_str().unwrap()), "{fixed}");
         let port = server.port;
         drop(server);
         assert!(std::net::TcpStream::connect(("127.0.0.1", port)).is_err());

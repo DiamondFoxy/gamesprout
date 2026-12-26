@@ -2,14 +2,13 @@
 
 ## Exact next task
 
-Let the assistant plan a game (section 17 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md)). A learner describes an idea, and the app makes an editable plan in the Game Planner.
+Write and record the course about lighting (section 11 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), step 10 of its order in section 32).
 
-1. Do not let a small model draw a diagram freely. It chooses a style from `styles` and systems from `systems` in `src/features/planner/`, as checked data. `architecture()` then draws the plan, and `guide()` gives the lists.
-2. Without a model, search words in the idea have to be enough for a useful plan.
-3. Add roadmap, checklist, network and database for the chosen systems, and an estimate of how difficult the game is.
-4. Then changes of an open diagram by the assistant, for example "add a shop", which can be undone.
+1. Read the section, and the plan of the course in [COURSE_STATUS.md](COURSE_STATUS.md).
+2. Write it like `scripts/learning-content/tutorials-gdscript.mjs`: short lessons with two tasks each, and a project for each task.
+3. Record each task with the Godot recorder in `scripts/videos/godot/`. Unity and Unreal need a recorder of their own first.
 
-After that, in the order of section 32: courses about lighting, characters and hitboxes, sound, optimization, large maps and subtitles. A second GDScript course also remains, and a video for each of the 18 diagrams and 23 game styles.
+After that, in the order of section 32: characters and hitboxes, sound, optimization, large maps and subtitles. A second GDScript course also remains, and a video for each of the 18 diagrams and 23 game styles, and one for the new idea tab.
 
 [VIDEO_STATUS.md](VIDEO_STATUS.md) lists the tasks without a video.
 
@@ -19,4 +18,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 059.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 060.

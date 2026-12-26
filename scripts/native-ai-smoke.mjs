@@ -181,6 +181,47 @@ async function vsCodeCheck(page) {
   log("VS Code: new project, folder and line opened");
 }
 /** Saves a diagram in every format, and opens it in the real draw.io. */
+/** Makes a plan with the real model, and lets it propose a change. */
+async function ideaCheck(page) {
+  await page.evaluate(() => (location.hash = "#/planner?tab=idea"));
+  await expect(page.getByText(/The local AI helps/)).toBeVisible();
+  await page
+    .getByLabel("Your idea")
+    .fill("Every room is dark and something breathes behind you");
+  await page.getByRole("button", { name: "Make a plan" }).click();
+  await expect(page.getByText(/^Size of this game/)).toBeVisible({
+    timeout: 60000,
+  });
+  await expect(page.getByLabel("Kind of game")).toHaveValue("horror");
+  const name = await page.getByLabel("Name of the game").inputValue();
+  await page.getByLabel("Name of the game").fill("Dark Rooms");
+  await page.screenshot({ path: join(shots, "idea.png"), fullPage: true });
+  await page.getByRole("button", { name: "Save the plan as text" }).click();
+  await expect(page.getByText("Saved the plan as text.")).toBeVisible();
+  expect(readFileSync(join(diagrams, "Dark Rooms.md"), "utf8")).toContain(
+    "# Dark Rooms",
+  );
+  await page
+    .getByRole("button", { name: "Save all diagrams for draw.io" })
+    .click();
+  await expect(page.getByText("Saved as .drawio.")).toBeVisible();
+  const pages = readFileSync(join(diagrams, "Dark Rooms.drawio"), "utf8");
+  expect(pages.match(/<diagram /g)).toHaveLength(3);
+  await page.evaluate(() => (location.hash = "#/planner?tab=editor"));
+  await page
+    .getByLabel("Change the diagram with words")
+    .fill("My game has no enemies");
+  await page.getByRole("button", { name: "Change it" }).click();
+  await expect(page.getByText("The AI proposes:")).toBeVisible({
+    timeout: 60000,
+  });
+  await expect(page.getByText("Removed “Enemies”.")).toBeVisible();
+  await page.getByRole("button", { name: "Accept" }).click();
+  await expect(
+    page.locator(".react-flow__node", { hasText: "Enemies" }),
+  ).toHaveCount(0);
+  log("planner idea: the model chose horror and the name", name);
+}
 async function planCheck(page) {
   await page.evaluate(() => (location.hash = "#/planner"));
   await page
@@ -197,7 +238,10 @@ async function planCheck(page) {
     await page
       .getByRole("button", { name: "Save as " + name, exact: true })
       .click();
-    await expect(page.getByText(`Saved as ${name}.`)).toBeVisible();
+    // The idea tab stays behind, with a note of its own.
+    await expect(
+      page.getByText(`Saved as ${name}.`).filter({ visible: true }),
+    ).toBeVisible();
     const file = join(
       diagrams,
       "Combat system." + name.replace(".", "").toLowerCase(),
@@ -764,6 +808,7 @@ try {
     log("paths outside the project: refused");
   }
   await vsCodeCheck(page);
+  if (extra) await ideaCheck(page);
   await planCheck(page);
   await go("#/assistant?tab=ideas");
   await page.screenshot({ path: join(shots, "assistant-ideas.png") });

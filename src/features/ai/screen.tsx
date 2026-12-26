@@ -17,6 +17,7 @@ import {
 } from "./agents";
 import { excerpt, findPlaces, knownErrors } from "./errors";
 import { ideaGenres, makeIdea } from "./ideas";
+import { startIdea } from "../planner/idea-store";
 import { toEnglish } from "./arabic";
 import { loadKnowledge, type Hit } from "./knowledge";
 import { ModelPanel } from "./model-panel";
@@ -997,6 +998,13 @@ function Ideas() {
         >
           {tr("New idea")}
         </Button>
+        <Link
+          className="button"
+          to="/planner?tab=idea"
+          onClick={() => startIdea(idea.pitch)}
+        >
+          {tr("Plan this game")}
+        </Link>
       </div>
       <p className="small">
         {tr(

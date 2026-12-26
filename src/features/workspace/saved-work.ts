@@ -12,6 +12,7 @@ export const labs = [
   "3d",
   "cinematics",
   "planner",
+  "ideas",
 ] as const;
 export type Lab = (typeof labs)[number];
 /** `data` is checked by the lab when it is opened. */

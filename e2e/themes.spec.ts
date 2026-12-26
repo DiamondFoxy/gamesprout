@@ -120,6 +120,7 @@ for (const path of [
   "engine",
   "vscode",
   "planner",
+  "planner?tab=idea",
   "planner?tab=games&game=puzzle",
   "planner?tab=editor",
   "rewards",

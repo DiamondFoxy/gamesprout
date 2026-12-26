@@ -46,7 +46,7 @@ pub async fn save_local_export(app: AppHandle, kind: String, body: String) -> Re
 }
 
 /// The endings of a diagram file. draw.io can only change the first two.
-const DIAGRAMS: [&str; 5] = ["drawio", "xml", "svg", "png", "pdf"];
+const DIAGRAMS: [&str; 6] = ["drawio", "xml", "svg", "png", "pdf", "md"];
 /// File names from the page lose everything that a folder or a drive could need.
 fn file_name(name: &str) -> String {
     let safe: String = name.chars()

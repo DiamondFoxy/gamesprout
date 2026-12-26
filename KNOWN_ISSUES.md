@@ -37,6 +37,18 @@
 - The advice about engines was written from their documentation. Not every feature was tried in each engine.
 - draw.io was tested on Windows with the installed program. On Linux and macOS the app looks for the command `drawio`, which was not tested. Android was not tested.
 
+**Plans from an idea**
+
+- The app knows about 55 systems and 23 kinds of games. An idea with something else gets the nearest ones, and the rest has to be added by hand.
+- Without a usual word for the kind of game, the app asks for it. The Standard and Advanced models found it in 11 and 12 of 14 such test ideas. So they are sometimes wrong, and the learner can change it.
+- The rules were written together with 24 of the test ideas. The words of real learners were not tested.
+- A "no" is understood directly before a word, as in "no enemies". Longer ways to say it can be missed.
+- The size of a game is a rough guess from weights that we chose. It was not compared with real projects.
+- The engine is the usual one for the kind of game. The plan does not know what the learner has already learned or installed.
+- The network and database plans are a start, not a finished design. The tables show no data types.
+- The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
+- Lists, diagrams and the saved text are in English, like the lessons.
+
 **Visual Studio Code**
 
 - Tested on Windows with VS Code 1.148. On Linux the app looks for the `code` command, which was not tested here. On macOS it is only found when that command is on the PATH.

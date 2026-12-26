@@ -2,17 +2,17 @@
 
 Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                                                                                    |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                      |
-| Unit tests (Vitest)                   | 602 passed                                                                                                                                                |
-| Rust tests                            | 63 passed                                                                                                                                                 |
-| Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                                                       |
-| Browser tests, desktop and phone size | 826 passed. 3 skipped because they need a live server, 23 because the feature is not on phones, 13 because they need a finger, 1 because it needs a mouse |
-| Relay tests                           | 5 passed                                                                                                                                                  |
-| Lesson structure check                | Pass                                                                                                                                                      |
-| Search for the right guide            | 25 of 25                                                                                                                                                  |
-| Secret scan of the web build          | Nothing found                                                                                                                                             |
+| Check                                 | Result                                                                                                                                                |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
+| Unit tests (Vitest)                   | 617 passed                                                                                                                                            |
+| Rust tests                            | 63 passed                                                                                                                                             |
+| Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
+| Browser tests, desktop and phone size | 843 passed. 43 skipped: some need a live server, some because the feature is not on phones, 13 because they need a finger, 1 because it needs a mouse |
+| Relay tests                           | 5 passed                                                                                                                                              |
+| Lesson structure check                | Pass                                                                                                                                                  |
+| Search for the right guide            | 25 of 25                                                                                                                                              |
+| Secret scan of the web build          | Nothing found                                                                                                                                         |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Plans from an idea** (checkpoint 059)
+
+- Unit tests: every kind of game, in 2D and 3D, for all three numbers of players gives diagrams without parts on top of each other, and each system has one place in the order of the work.
+- Two files with 4 and 5 diagrams were opened in the real draw.io, page by page. Every text was there.
+- `e2e/planner-idea.spec.ts`: idea, changes, saving, opening again, other topics, Arabic, phone size, and the model with fixed answers, also when it fails or is too small.
+- In the real Windows app the Standard model read an idea without usual words, chose horror, and proposed to remove the enemies from a diagram. This run stopped once, because the test found the same message in two tabs. The test was corrected, and the whole run passed.
+- How often the models are right is in [AI_BENCHMARKS.md](AI_BENCHMARKS.md).
+- Not tested: ideas of real learners, a computer with 4 to 8 GB, a real phone.
 
 **Game Planner** (checkpoint 058)
 

@@ -82,6 +82,7 @@ const screens = [
   ["3d", "/animation?tab=3d", "مختبر التحريك"],
   ["cinematics", "/cinematics", "مختبر المشاهد السينمائية"],
   ["planner", "/planner", "مخطط الألعاب"],
+  ["game idea", "/planner?tab=idea", "مخطط الألعاب"],
   ["game templates", "/planner?tab=games", "مخطط الألعاب"],
   ["game template", "/planner?tab=games&game=rpg", "مخطط الألعاب"],
   ["plan editor", "/planner?tab=editor", "مخطط الألعاب"],

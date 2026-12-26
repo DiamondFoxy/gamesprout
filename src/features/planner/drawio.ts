@@ -44,7 +44,12 @@ const place = (name: "exit" | "entry", { side, at }: End) => {
 const label = (text: string) =>
   escapeXml(escapeXml(text).replaceAll("\n", "<br>"));
 
-export function toDrawio(diagram: Diagram) {
+/** One file. Each diagram is a page of it. */
+export const toDrawio = (...diagrams: Diagram[]) =>
+  `<mxfile host="${escapeXml(appConfig.name)}" version="1">` +
+  diagrams.map(page).join("") +
+  "</mxfile>\n";
+function page(diagram: Diagram, index: number) {
   const parts = new Map(diagram.parts.map((part) => [part.id, part]));
   const id = (kind: string, id: string) => escapeXml(kind + "-" + id);
   const cells = [
@@ -80,10 +85,10 @@ export function toDrawio(diagram: Diagram) {
     }),
   ];
   return (
-    `<mxfile host="${escapeXml(appConfig.name)}" version="1"><diagram id="page-1" name="${escapeXml(diagram.name)}">` +
+    `<diagram id="page-${index + 1}" name="${escapeXml(diagram.name)}">` +
     `<mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>` +
     cells.join("") +
-    "</root></mxGraphModel></diagram></mxfile>\n"
+    "</root></mxGraphModel></diagram>"
   );
 }
 

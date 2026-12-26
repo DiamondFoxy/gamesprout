@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 059 (26 December 2026)
+
+**Plans from an idea** (section 17 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), and changes by the assistant from section 15)
+
+- New tab "From an idea" in the Game Planner. It works without a model, in the browser and on phones, in English and Arabic.
+- The plan has all points of the brief: requirements, engine, applications, languages, architecture, gameplay flowchart, roadmap, checklist, assets, character workflow, animation, level workflow, network, database, testing, optimization and size.
+- The kind of game, 2D or 3D, players, engine and each of the systems can be changed. The app adds what a system needs, and says which system needs it.
+- Every diagram opens in the editor. All of them can be saved as the pages of one draw.io file, and the plan as Markdown. Plans are saved like other lab work.
+- The model can only choose from lists of the app, in a fixed form that the AI engine enforces. The app checks the answer again. It uses the one model that is already running and never starts another.
+- In the editor, words change the diagram. Simple sentences need no model. Steps of a model are shown first.
+- 74 test ideas and wishes in `content/ai/idea-cases.json` and `edit-cases.json`, and `scripts/benchmark-plans.mjs` to measure models with them.
+
 ## Checkpoint 058 (26 December 2026)
 
 **Game Planner** (sections 15 and 16 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

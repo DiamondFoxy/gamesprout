@@ -26,6 +26,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { Check, Redo2, Trash2, Undo2 } from "lucide-react";
+import { Wish } from "./wish";
 import { flowLabels } from "../../components/flow-labels";
 import { Button, Card, inEnglish, Status } from "../../components/ui";
 import { tr } from "../../i18n";
@@ -793,6 +794,7 @@ export function Editor({ shown }: { shown: boolean }) {
         </ReactFlowProvider>
         <Inspector chosen={chosen} choose={choose} />
       </div>
+      <Wish choose={() => choose(nothing)} />
       {tips && (
         <Card className="stack plan-tips">
           <h2>{tr("Understand and change this diagram")}</h2>

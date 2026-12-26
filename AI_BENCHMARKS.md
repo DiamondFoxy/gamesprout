@@ -48,6 +48,35 @@ Eight short scripts with one mistake each: four for Unity, two for Godot, one fo
 
 Only Standard and Advanced can suggest fixes in the app. Each fix took one second or less on this graphics card. Run it again with `node scripts/benchmark-fixes.mjs`.
 
+## Understanding an idea for a game
+
+`content/ai/idea-cases.json` has 54 ideas. 24 were used to write the rules, 16 are new, and 14 have hardly any usual words for a kind of game. The numbers say how often the kind of game was right.
+
+| Reader               | Rules made with these (24) | New (16) | Without usual words (14) |
+| -------------------- | -------------------------- | -------- | ------------------------ |
+| Rules, without model | 24                         | 15       | 1                        |
+| Ultra Lite           | 18                         | 9        | 5                        |
+| Lite                 | 9                          | 5        | 2                        |
+| Standard             | 21                         | 13       | 11                       |
+| Advanced             | 24                         | 14       | 12                       |
+
+- So the rules decide when an idea has a clear word. Otherwise the Standard or Advanced model is asked, and the two small ones never.
+- The models named two to four times as many systems as the ideas did. The app only shows them as proposals.
+- Every answer had the right form, because the AI engine allows no other.
+- One idea took about 0.4 s (Standard) and 0.6 s (Advanced) on the graphics card, and 2.5 s and 5.7 s on the processor with 4 threads and a memory of 2048 tokens. The first question takes longer.
+
+Changing a diagram with words, 10 simple and 10 free sentences of `content/ai/edit-cases.json`:
+
+| Reader               | Simple | Free |
+| -------------------- | ------ | ---- |
+| Rules, without model | 10     | 0    |
+| Standard             | 7      | 8    |
+| Advanced             | 7      | 7    |
+
+The free sentences were right 3 and 5 times at first. Then the question got examples and a limit of three steps. The same sentences were measured again, so new ones may give a lower result.
+
+Run it again with `node scripts/benchmark-plans.mjs <AI folder> <model file> <context> <device> [set]`.
+
 ## What this means
 
 - Ultra Lite is the least accurate, so it only answers when a guide or lesson covers the question.

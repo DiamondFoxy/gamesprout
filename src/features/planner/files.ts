@@ -33,12 +33,24 @@ export async function saveDiagram(
   format: Format,
   open = false,
 ) {
-  const bytes = await make(diagram, format);
+  return save(diagram.name, format, await make(diagram, format), open);
+}
+/** Several diagrams as the pages of one draw.io file. */
+export const saveAll = (name: string, diagrams: Diagram[], open = false) =>
+  save(name, "drawio", new TextEncoder().encode(toDrawio(...diagrams)), open);
+export const saveText = (name: string, text: string) =>
+  save(name, "md", new TextEncoder().encode(text));
+async function save(
+  title: string,
+  kind: Format | "md",
+  bytes: Uint8Array<ArrayBuffer>,
+  open = false,
+) {
   if (isTauri())
     try {
       return await invoke<boolean>("save_diagram", {
-        name: diagram.name,
-        kind: format,
+        name: title,
+        kind,
         body: base64(bytes),
         open,
       });
@@ -47,11 +59,12 @@ export async function saveDiagram(
         typeof error === "string" ? error : msg("Could not save the file."),
       );
     }
-  const name =
-    diagram.name.replace(/[^\p{L}\p{N} _-]+/gu, " ").trim() || "Diagram";
+  const name = title.replace(/[^\p{L}\p{N} _-]+/gu, " ").trim() || "Diagram";
   downloadBlob(
-    new Blob([bytes], { type: formats[format][1] }),
-    `${name}.${format}`,
+    new Blob([bytes], {
+      type: kind === "md" ? "text/markdown" : formats[kind][1],
+    }),
+    `${name}.${kind}`,
   );
   return true;
 }

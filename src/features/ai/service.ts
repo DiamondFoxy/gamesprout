@@ -118,10 +118,17 @@ export function chat(
   messages: Message[],
   maxTokens: number,
   onText: (text: string) => void,
+  /** The answer is then JSON of this form. */
+  schema?: object,
 ) {
   const channel = new Channel<string>();
   channel.onmessage = onText;
-  return invoke<Answer>("ai_chat", { messages, maxTokens, onText: channel });
+  return invoke<Answer>("ai_chat", {
+    messages,
+    maxTokens,
+    schema,
+    onText: channel,
+  });
 }
 
 /** The 0.8B model invents answers unless a lesson or guide covers them. */
@@ -130,6 +137,10 @@ export const needsSource = (model: string | null | undefined) =>
 /** In testing only the 4B model could sort unclear questions reliably. */
 export const canJudgeScope = (model: string | null | undefined) =>
   model === "advanced";
+/** Without a clear word in the idea, the kind of game was right in 11 and 12 of 14 tests
+ *  with the two larger models, but only in 5 and 2 with the smaller ones. */
+export const canPlan = (model: string | null | undefined) =>
+  model === "standard" || model === "advanced";
 /** The two smaller models repaired at most 3 of 8 test scripts. */
 export const canFixCode = (model: string | null | undefined) =>
   model === "standard" || model === "advanced";

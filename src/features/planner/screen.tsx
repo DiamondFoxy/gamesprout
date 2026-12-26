@@ -7,28 +7,11 @@ import { LabTabs, type LabTab } from "../workspace/tabs";
 import { Tour } from "../workspace/tour";
 import { starters } from "./diagrams";
 import { Editor } from "./editor";
+import { Ideas } from "./idea-screen";
 import { architecture, guide, styles, type View } from "./games";
-import { svgAddress, toSvg } from "./picture";
-import type { Diagram } from "./model";
-import { openDiagram } from "./store";
+import { Picture, useOpen } from "./picture-view";
 import { systems, type System } from "./systems";
 import "./planner.css";
-
-function Picture({ diagram, alt }: { diagram: Diagram; alt: string }) {
-  const address = useMemo(() => svgAddress(toSvg(diagram)), [diagram]);
-  return (
-    <img className="plan-picture" src={address} alt={alt} loading="lazy" />
-  );
-}
-/** Shows the editor with this diagram. */
-function useOpen() {
-  const [, setParams] = useSearchParams();
-  return (diagram: Diagram, starter?: string) => {
-    openDiagram(diagram, "new", starter);
-    setParams({ tab: "editor" });
-    window.scrollTo({ top: 0 });
-  };
-}
 
 function Diagrams() {
   const open = useOpen();
@@ -195,6 +178,12 @@ const tabs: readonly LabTab[] = [
     name: msg("Start diagrams"),
     subtitle: msg("Choose a ready diagram, then make it your own."),
     Part: Diagrams,
+  },
+  {
+    id: "idea",
+    name: msg("From an idea"),
+    subtitle: msg("Describe your game, and get a plan that you can change."),
+    Part: Ideas,
   },
   {
     id: "games",

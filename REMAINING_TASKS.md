@@ -24,7 +24,7 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 4. Visual Studio Code: the page, its tools and the first course are done, with a video for each task. The plan has room for a second, advanced course.
 5. GDScript and Luau: the courses for beginners are done. A second GDScript course (3D movement, animation, navigation, multiplayer, inventories, optimization) remains.
 6. Game Planner with draw.io files, 18 diagrams and 23 kinds of games: done. A video for each of these 41 remains. There is one video about the planner.
-7. Architecture diagrams from the assistant.
+7. Plans and diagrams from an idea, and changes of a diagram with words: done. A video about them remains.
 8. Courses: lighting, characters, hitboxes, sound, optimization, large maps, subtitles. See [COURSE_STATUS.md](COURSE_STATUS.md).
 9. A video for every task. The way of working is ready for Godot, VS Code and Roblox Studio, and 78 are done. Other programs need their own recorder. See [VIDEO_STATUS.md](VIDEO_STATUS.md).
 10. Glossary up to 500 terms.
