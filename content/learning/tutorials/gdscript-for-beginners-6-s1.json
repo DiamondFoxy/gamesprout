@@ -1,0 +1,159 @@
+{
+  "id": "gdscript-for-beginners-6-s1",
+  "kind": "tutorial",
+  "title": "Arrays and dictionaries: Keep things in a list",
+  "parent": "gdscript-for-beginners-6",
+  "order": 1,
+  "what": {
+    "goal": "Build a small bag: add, count, remove and look for things.",
+    "why": "Bags, enemies, levels and high scores are all lists.",
+    "result": "A bag with a sword and a key, and an open door.",
+    "image": "/learning/tasks/gdscript-for-beginners-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Write your own functions"]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Array",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "An array",
+          "box": [23.83, 23.19, 21.72, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Make an array with two things.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var items := [\"Sword\", \"Apple\"]"
+          },
+          "highlight": [
+            {
+              "label": "An array",
+              "box": [23.83, 23.19, 21.72, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Add a third thing, and print the first one and how many there are.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\titems.append(\"Key\")\n\tprint(\"First: \", items[0], \", count: \", items.size())"
+          },
+          "highlight": [
+            {
+              "label": "Add and look",
+              "box": [23.83, 33.19, 39.3, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Take the apple out, go through the rest and ask for the key.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\titems.erase(\"Apple\")\n\tfor item in items:\n\t\tprint(\"- \", item)\n\tif \"Key\" in items:\n\t\tprint(\"The door opens\")"
+          },
+          "highlight": [
+            {
+              "label": "Take out and list",
+              "box": [23.83, 39.86, 17.66, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s1-4.jpg",
+          "see": "Sword and Key are left, and the door opens.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Print items[2] after the apple is gone and read the error. Then remove that line.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s1-step5.jpg",
+          "see": "Out of bounds. With two things the last number is 1.",
+          "caption": [
+            "With three things, items[3] is an error. The last one is items[2]."
+          ]
+        }
+      ],
+      "check": "You can say what items[1] is before you run the script.",
+      "mistakes": [
+        {
+          "problem": "The first thing is missing in your loop.",
+          "fix": "Counting starts at 0. items[0] is the first one."
+        },
+        {
+          "problem": "erase took out only one of two apples.",
+          "fix": "It removes the first one that it finds. Call it again for the next."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "An array has five things. Which number has the last one?",
+      "options": ["4", "5", "0"],
+      "correct": 0,
+      "explanation": "The numbers go from 0 to 4. That makes five.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Array?",
+      "options": [
+        "Script editor",
+        "Scene dock ▸ + ▸ TouchScreenButton",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Make an array with two things.",
+        "Add a third thing, and print the first one and how many there are.",
+        "Take the apple out, go through the rest and ask for the key.",
+        "Press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Make an array with two things. 2. Add a third thing, and print the first one and how many there are. 3. Take the apple out, go through the rest and ask for the key. 4. Press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-6-s1.zip"
+}

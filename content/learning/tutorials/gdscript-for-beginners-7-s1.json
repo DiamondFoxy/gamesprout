@@ -1,0 +1,167 @@
+{
+  "id": "gdscript-for-beginners-7-s1",
+  "kind": "tutorial",
+  "title": "Nodes and scenes in code: Change other nodes",
+  "parent": "gdscript-for-beginners-7",
+  "order": 1,
+  "what": {
+    "goal": "Change a picture and a text from the script of their parent, and let the picture turn.",
+    "why": "Nearly every script talks to other nodes: a health bar, a door, a sound.",
+    "result": "A golden, turning hero and the title “Level 1”.",
+    "image": "/learning/tasks/gdscript-for-beginners-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "$ and @onready",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-7-s1-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/nodes_and_scene_instances.html",
+      "highlight": [
+        {
+          "label": "Find the nodes",
+          "box": [23.83, 23.19, 24.45, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at the scene: Hero and Title are children of Main.",
+          "where": "Scene dock ▸ Main",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Hero",
+              "box": [0.63, 20.28, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Open the script of Main and find both nodes by name.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@onready var hero: Sprite2D = $Hero\n@onready var title: Label = $Title"
+          },
+          "highlight": [
+            {
+              "label": "Find the nodes",
+              "box": [23.83, 23.19, 24.45, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Change them when the scene starts.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\ttitle.text = \"Level 1\"\n\thero.position = Vector2(480, 300)\n\thero.modulate = Color.GOLD"
+          },
+          "highlight": [
+            {
+              "label": "Change them",
+              "box": [23.83, 36.53, 25.78, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Turn the hero a little in every picture.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s1-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\thero.rotation += 2.0 * delta"
+          },
+          "highlight": [
+            {
+              "label": "Every picture",
+              "box": [23.83, 49.86, 22.42, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s1-5.jpg",
+          "see": "The hero is golden and turns below “Level 1”.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "With 4.0 in the last line the hero turns twice as fast.",
+      "mistakes": [
+        {
+          "problem": "The game stops with “null instance”.",
+          "fix": "The name after $ is not the name in the Scene dock. Capital letters count here too."
+        },
+        {
+          "problem": "You want a node deeper in the tree.",
+          "fix": "Write the whole way: $Player/Picture."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do the variables need @onready?",
+      "options": [
+        "The children are there only when the scene is ready",
+        "It makes the game faster",
+        "Without it, the picture is not golden"
+      ],
+      "correct": 0,
+      "explanation": "Variables at the top are filled very early. @onready waits until the nodes exist.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find $ and @onready?",
+      "options": [
+        "Script editor",
+        "Scene dock ▸ + ▸ MultiplayerSpawner",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at the scene: Hero and Title are children of Main.",
+        "Open the script of Main and find both nodes by name.",
+        "Change them when the scene starts.",
+        "Turn the hero a little in every picture."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at the scene: Hero and Title are children of Main. 2. Open the script of Main and find both nodes by name. 3. Change them when the scene starts. 4. Turn the hero a little in every picture.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-7-s1.zip"
+}

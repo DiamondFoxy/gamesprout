@@ -1,0 +1,162 @@
+{
+  "id": "gdscript-for-beginners-5-s2",
+  "kind": "tutorial",
+  "title": "Write your own functions: Get an answer back",
+  "parent": "gdscript-for-beginners-5",
+  "order": 2,
+  "what": {
+    "goal": "Write a function that works out the damage after armor and returns it.",
+    "why": "Functions that answer a question can be used anywhere, and they are easy to test.",
+    "result": "A hit of 50 does 30 damage, and a weak hit still does 1.",
+    "image": "/learning/tasks/gdscript-for-beginners-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Write your own functions: Write a function of your own"]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "return",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-5-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The answer",
+          "box": [23.83, 36.53, 23.75, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write the first line. -> int says that the answer is a whole number.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func damage_after_armor(damage: int, armor: int) -> int:"
+          },
+          "highlight": [
+            {
+              "label": "Two inputs, one answer",
+              "box": [23.83, 33.19, 38.67, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Give the answer back. maxi takes the bigger of two numbers.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\treturn maxi(damage - armor, 1)"
+          },
+          "highlight": [
+            {
+              "label": "The answer",
+              "box": [23.83, 36.53, 23.75, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Ask it twice in _ready.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tprint(\"Hit: \", damage_after_armor(50, 20))\n\tprint(\"Hit: \", damage_after_armor(10, 20))"
+          },
+          "highlight": [
+            {
+              "label": "Two questions",
+              "box": [23.83, 26.53, 31.88, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s2-4.jpg",
+          "see": "Hit: 30 and Hit: 1",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Write is_alive. It takes health and returns true or false.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func is_alive(health: int) -> bool:\n\treturn health > 0"
+          },
+          "caption": [
+            "To practise, write is_alive. It takes health and returns true or false."
+          ]
+        }
+      ],
+      "check": "print(damage_after_armor(5, 5)) shows 1.",
+      "mistakes": [
+        {
+          "problem": "Not all code paths return a value.",
+          "fix": "There is a way through the function without return. Give an answer there too."
+        },
+        {
+          "problem": "The answer does not appear.",
+          "fix": "return only gives it back. Print it, or put it into a variable."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happens with lines below return in the same block?",
+      "options": ["They never run", "They run first", "They run once more"],
+      "correct": 0,
+      "explanation": "return leaves the function at once.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find return?",
+      "options": [
+        "Script ▸ main.gd",
+        "Project ▸ Project Settings ▸ Application ▸ Run ▸ Main Scene",
+        "Scene dock ▸ + ▸ ProgressBar"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write the first line. -> int says that the answer is a whole number.",
+        "Give the answer back. maxi takes the bigger of two numbers.",
+        "Ask it twice in _ready.",
+        "Press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write the first line. -> int says that the answer is a whole number. 2. Give the answer back. maxi takes the bigger of two numbers. 3. Ask it twice in _ready. 4. Press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-5-s2.zip"
+}

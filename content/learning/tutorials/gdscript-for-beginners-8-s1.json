@@ -1,0 +1,163 @@
+{
+  "id": "gdscript-for-beginners-8-s1",
+  "kind": "tutorial",
+  "title": "Input and movement: Move with the arrow keys",
+  "parent": "gdscript-for-beginners-8",
+  "order": 1,
+  "what": {
+    "goal": "Move a picture in all directions, equally fast on every computer.",
+    "why": "This is the moment when a program becomes a game: the player decides.",
+    "result": "A picture that follows the arrow keys.",
+    "image": "/learning/tasks/gdscript-for-beginners-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Input.get_vector",
+      "breadcrumb": [["Script", "player.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-8-s1-2.jpg",
+      "notes": "ui_left, ui_right, ui_up and ui_down are in every project. Your own keys are made in Project ▸ Project Settings ▸ Input Map.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html",
+      "highlight": [
+        {
+          "label": "Read the keys",
+          "box": [23.83, 33.19, 54.92, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Decide on a speed. The number is pixels each second.",
+          "where": "Script ▸ player.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SPEED := 300.0"
+          },
+          "highlight": [
+            {
+              "label": "The speed",
+              "box": [23.83, 23.19, 14.3, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Ask in every picture which arrow keys are held.",
+          "where": "Script ▸ player.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tvar direction := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")"
+          },
+          "highlight": [
+            {
+              "label": "Read the keys",
+              "box": [23.83, 33.19, 54.92, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Move by direction, speed and time.",
+          "where": "Script ▸ player.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tposition += direction * SPEED * delta"
+          },
+          "highlight": [
+            {
+              "label": "Move",
+              "box": [23.83, 36.53, 28.52, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and hold the arrow keys.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s1-4.jpg",
+          "see": "The picture moves.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Take delta out and run it again. Then put it back.",
+          "where": "Script ▸ player.gd ▸ line 7",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s1-step5.jpg",
+          "see": "The picture is gone at once. It moved 300 pixels in every frame.",
+          "caption": ["To practise, let the picture turn while a key is held."]
+        }
+      ],
+      "check": "Two keys at the same time move it diagonally, but not faster.",
+      "mistakes": [
+        {
+          "problem": "The picture does not move.",
+          "fix": "Click in the game window once. The keys go to the window in front."
+        },
+        {
+          "problem": "Up and down are swapped.",
+          "fix": "y grows downwards in 2D. Keep the order: left, right, up, down."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What would happen without delta?",
+      "options": [
+        "The game would be faster on a faster computer",
+        "The picture would be bigger",
+        "The keys would be swapped"
+      ],
+      "correct": 0,
+      "explanation": "_process runs more often on a fast computer. delta evens that out.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Input.get_vector?",
+      "options": [
+        "Project ▸ Export…",
+        "Script ▸ player.gd",
+        "Run bar ▸ Movie Maker mode"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ player.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Decide on a speed. The number is pixels each second.",
+        "Ask in every picture which arrow keys are held.",
+        "Move by direction, speed and time.",
+        "Press F6 and hold the arrow keys."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Decide on a speed. The number is pixels each second. 2. Ask in every picture which arrow keys are held. 3. Move by direction, speed and time. 4. Press F6 and hold the arrow keys.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-8-s1.zip"
+}

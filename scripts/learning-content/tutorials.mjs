@@ -9,6 +9,7 @@ import gamemaker from "./tutorials-gamemaker.mjs";
 import clickteam from "./tutorials-clickteam.mjs";
 import blender from "./tutorials-blender.mjs";
 import ownEngine from "./tutorials-own-engine.mjs";
+import gdscript from "./tutorials-gdscript.mjs";
 import vscode from "./tutorials-vscode.mjs";
 import roblox from "./tutorials-roblox.mjs";
 
@@ -26,4 +27,5 @@ export const tutorials = {
   ...blender,
   ...ownEngine,
   ...vscode,
+  ...gdscript,
 };

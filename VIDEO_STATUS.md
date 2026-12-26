@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 292   |
-| Recorded task videos                             | 30    |
-| Checked task videos                              | 30    |
+| Tasks                                            | 316   |
+| Recorded task videos                             | 54    |
+| Checked task videos                              | 54    |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 10    |
 
@@ -44,6 +44,30 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `visual-studio-code-for-games-11-s2`: Connect your game engine: Open scripts from Godot (62 s)
 - `visual-studio-code-for-games-12-s1`: Finish the star game: Add a danger to your game (117 s)
 - `visual-studio-code-for-games-12-s2`: Finish the star game: Check your work and share it (79 s)
+- `gdscript-for-beginners-1-s1`: Write your first script: Write your first script (69 s)
+- `gdscript-for-beginners-1-s2`: Write your first script: Learn the rules of the language (58 s)
+- `gdscript-for-beginners-2-s1`: Variables and types: Remember a name and a score (41 s)
+- `gdscript-for-beginners-2-s2`: Variables and types: Give every value a type (53 s)
+- `gdscript-for-beginners-3-s1`: Make decisions: React to the health (48 s)
+- `gdscript-for-beginners-3-s2`: Make decisions: Combine conditions (46 s)
+- `gdscript-for-beginners-4-s1`: Repeat with loops: Place eight pictures with a loop (50 s)
+- `gdscript-for-beginners-4-s2`: Repeat with loops: Repeat until it is enough (51 s)
+- `gdscript-for-beginners-5-s1`: Write your own functions: Write a function of your own (46 s)
+- `gdscript-for-beginners-5-s2`: Write your own functions: Get an answer back (45 s)
+- `gdscript-for-beginners-6-s1`: Arrays and dictionaries: Keep things in a list (43 s)
+- `gdscript-for-beginners-6-s2`: Arrays and dictionaries: Look things up by name (44 s)
+- `gdscript-for-beginners-7-s1`: Nodes and scenes in code: Change other nodes (50 s)
+- `gdscript-for-beginners-7-s2`: Nodes and scenes in code: Make copies of a scene (56 s)
+- `gdscript-for-beginners-8-s1`: Input and movement: Move with the arrow keys (48 s)
+- `gdscript-for-beginners-8-s2`: Input and movement: Stop at a wall (55 s)
+- `gdscript-for-beginners-9-s1`: Signals: Collect coins with a signal (55 s)
+- `gdscript-for-beginners-9-s2`: Signals: Send your own signal (53 s)
+- `gdscript-for-beginners-10-s1`: Classes and resources: Write a class for enemies (65 s)
+- `gdscript-for-beginners-10-s2`: Classes and resources: Describe an item in the Inspector (53 s)
+- `gdscript-for-beginners-11-s1`: Find mistakes with the debugger: Look inside with a breakpoint (48 s)
+- `gdscript-for-beginners-11-s2`: Find mistakes with the debugger: Repair a crash (48 s)
+- `gdscript-for-beginners-12-s1`: Finish the coin game: Make a game with a clock (53 s)
+- `gdscript-for-beginners-12-s2`: Finish the coin game: Save the best result (57 s)
 
 ## Recorded, but not complete
 

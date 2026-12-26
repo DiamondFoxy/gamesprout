@@ -1,0 +1,162 @@
+{
+  "id": "gdscript-for-beginners-6-s2",
+  "kind": "tutorial",
+  "title": "Arrays and dictionaries: Look things up by name",
+  "parent": "gdscript-for-beginners-6",
+  "order": 2,
+  "what": {
+    "goal": "Build a price list in which each thing has a name and a price.",
+    "why": "In a shop nobody asks for thing number 17. A dictionary finds it by its name.",
+    "result": "A list of prices, and a safe answer for things that are not for sale.",
+    "image": "/learning/tasks/gdscript-for-beginners-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Arrays and dictionaries: Keep things in a list"]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Dictionary",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "A dictionary",
+          "box": [23.83, 23.19, 27.11, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Make a dictionary. The name stands before the colon and the price after it.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var prices := {\"Sword\": 50, \"Apple\": 5}"
+          },
+          "highlight": [
+            {
+              "label": "A dictionary",
+              "box": [23.83, 23.19, 27.11, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Add a key and make the apple more expensive.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tprices[\"Key\"] = 20\n\tprices[\"Apple\"] += 1"
+          },
+          "highlight": [
+            {
+              "label": "Add and change",
+              "box": [23.83, 33.19, 16.95, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Print the whole list, and ask for something that is not there.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor item in prices:\n\t\tprint(item, \" costs \", prices[item])\n\tprint(\"Dragon: \", prices.get(\"Dragon\", 0))"
+          },
+          "highlight": [
+            {
+              "label": "The whole list",
+              "box": [23.83, 39.86, 30.55, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s2-4.jpg",
+          "see": "Three prices, and 0 for the dragon.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Decide: is an array or a dictionary better for the levels of a game, and for the names of players with their points?",
+          "where": "Your notes",
+          "image": "/learning/photo/godot/gdscript-for-beginners-6-s2-step5.jpg",
+          "caption": [
+            "Take an array when the order matters, and a dictionary when the name matters."
+          ]
+        }
+      ],
+      "check": "prices.get(\"Shield\", 0) gives 0 and no error.",
+      "mistakes": [
+        {
+          "problem": "Invalid access to property or key.",
+          "fix": "This name is not in the dictionary. Use get, or ask with in first."
+        },
+        {
+          "problem": "You have the same thing twice.",
+          "fix": "“Apple” and “apple” are two names. Decide on one way to write them."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The key “Sword” is there already. What does prices[\"Sword\"] = 60 do?",
+      "options": [
+        "It changes the price",
+        "It adds a second sword",
+        "It is an error"
+      ],
+      "correct": 0,
+      "explanation": "Each name can be there only once.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Dictionary?",
+      "options": [
+        "Scene dock ▸ + ▸ TouchScreenButton",
+        "Script editor",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Make a dictionary. The name stands before the colon and the price after it.",
+        "Add a key and make the apple more expensive.",
+        "Print the whole list, and ask for something that is not there.",
+        "Press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Make a dictionary. The name stands before the colon and the price after it. 2. Add a key and make the apple more expensive. 3. Print the whole list, and ask for something that is not there. 4. Press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-6-s2.zip"
+}

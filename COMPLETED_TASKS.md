@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 056 (26 December 2026)
+
+**Course: GDScript for Beginners** (section 10 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), first part)
+
+- 12 lessons with two tasks each, free for everyone, and 24 task videos recorded in Godot 4.8.
+- It covers syntax, variables, data types, functions, classes, nodes, scenes, signals, resources, arrays, dictionaries, input, 2D movement, collisions, saving and debugging.
+- Each task of this course and of the VS Code course can give its project as a ZIP: at the start and finished (`scripts/learning-content/projects.mjs`).
+- Godot now hands over its own picture, like VS Code. Nothing of the screen is filmed any more, the computer can be used meanwhile, and several recordings can run at once.
+- `scripts/videos/film.mjs` and `scripts/videos/pictures.mjs` are shared by both recorders. One file can hold all lessons of a course.
+
+Not in this course: 3D movement, animation, AI navigation, multiplayer, inventories and optimization in GDScript. They need a second course.
+
 ## Checkpoint 055 (26 December 2026)
 
 **Course: Visual Studio Code for Games** (section 9 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

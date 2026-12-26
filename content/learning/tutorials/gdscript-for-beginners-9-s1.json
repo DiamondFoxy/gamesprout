@@ -1,0 +1,163 @@
+{
+  "id": "gdscript-for-beginners-9-s1",
+  "kind": "tutorial",
+  "title": "Signals: Collect coins with a signal",
+  "parent": "gdscript-for-beginners-9",
+  "order": 1,
+  "what": {
+    "goal": "Let a coin disappear when the player touches it.",
+    "why": "With signals you do not have to ask in every frame. The coin tells you when something happens.",
+    "result": "Coins that you can collect.",
+    "image": "/learning/tasks/gdscript-for-beginners-9-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "body_entered",
+      "breadcrumb": [["Script", "coin.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-9-s1-3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Listen",
+          "box": [23.83, 26.53, 29.14, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open coin.tscn. The coin is an Area2D: it notices who comes in.",
+          "where": "FileSystem ▸ coin.tscn",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Area2D",
+              "box": [0.63, 16.81, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Open the script of the coin.",
+          "where": "Scene dock ▸ Coin ▸ Open Script",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Open Script",
+              "box": [18.2, 16.81, 1.95, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Connect the signal with a function. There are no brackets after the name of the function.",
+          "where": "Script ▸ coin.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tbody_entered.connect(_on_body_entered)"
+          },
+          "highlight": [
+            {
+              "label": "Listen",
+              "box": [23.83, 26.53, 29.14, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Remove the coin in that function.",
+          "where": "Script ▸ coin.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s1-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_body_entered(_body):\n\tqueue_free()"
+          },
+          "highlight": [
+            {
+              "label": "Answer",
+              "box": [23.83, 33.19, 20.39, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Open main.tscn, press F6 and walk over some coins.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s1-5.jpg",
+          "see": "Each coin disappears when you touch it.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Only the coin that you touch is gone. The others stay.",
+      "mistakes": [
+        {
+          "problem": "Nothing happens.",
+          "fix": "The coin or the player has no CollisionShape2D, or the function was never connected."
+        },
+        {
+          "problem": "The game stops at the line with connect.",
+          "fix": "Remove the brackets: connect(_on_body_entered) and not connect(_on_body_entered())."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is a signal?",
+      "options": [
+        "A message from a node that something happened",
+        "A sound",
+        "A line between two nodes on the screen"
+      ],
+      "correct": 0,
+      "explanation": "Whoever is interested connects a function. The sender does not need to know who listens.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find body_entered?",
+      "options": [
+        "Scene dock ▸ + ▸ RigidBody2D",
+        "Script ▸ coin.gd",
+        "Scene dock ▸ + ▸ Timer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ coin.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open coin.tscn. The coin is an Area2D: it notices who comes in.",
+        "Open the script of the coin.",
+        "Connect the signal with a function. There are no brackets after the name of the function.",
+        "Remove the coin in that function."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open coin.tscn. The coin is an Area2D: it notices who comes in. 2. Open the script of the coin. 3. Connect the signal with a function. There are no brackets after the name of the function. 4. Remove the coin in that function.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-9-s1.zip"
+}

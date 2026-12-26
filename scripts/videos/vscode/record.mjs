@@ -12,7 +12,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { finish } from "../finish.mjs";
 import { openCode } from "./screen.mjs";
-import { fillSteps } from "./steps.mjs";
+import { fillSteps, photos } from "../pictures.mjs";
 
 const here = import.meta.dirname;
 const base = process.env.VSCODE_REC ?? "C:/dev/gs-media/vscode-rec";
@@ -204,11 +204,10 @@ for (const id of ids) {
         id,
         engine: "vscode",
         out,
-        own: true,
         steps: result.cues.map(({ en, ar, step }) => ["say", en, ar, step]),
       });
-      photos(id, out, result.pictures);
-      fillSteps(id);
+      photos("vscode", id, out, result.pictures);
+      fillSteps("vscode", id);
     });
   }
   console.log(id, "ok", result.seconds, "s", result.cues.length, "sentences");
@@ -245,34 +244,4 @@ function joinFirst(out, { from, pictures }, result) {
     ...result.pictures.map(later),
   ];
   result.seconds = Math.round((result.seconds + seconds) * 100) / 100;
-}
-
-/** The marked moments become the pictures of the written steps. */
-function photos(id, out, pictures) {
-  const folder = "public/learning/photo/vscode";
-  const list = resolve(here, "pictures.json");
-  fs.mkdirSync(folder, { recursive: true });
-  for (const file of fs.readdirSync(folder))
-    if (file.startsWith(id + "-")) fs.rmSync(`${folder}/${file}`);
-  const all = fs.existsSync(list) ? JSON.parse(fs.readFileSync(list)) : {};
-  all[id] = pictures.map(({ step, label, box, t, file }, i) => {
-    const name = `${id}-${i + 1}`;
-    execFileSync("ffmpeg", [
-      ...["-loglevel", "error", "-y"],
-      ...(file ? ["-i", file] : ["-ss", t.toFixed(2), "-i", out + ".mkv"]),
-      ...["-frames:v", "1", "-vf", "scale=1280:-1"],
-      ...["-q:v", "4", `${folder}/${name}.jpg`],
-    ]);
-    return { step, name, label, box: box.map(Math.round) };
-  });
-  fs.writeFileSync(
-    list,
-    JSON.stringify(
-      Object.fromEntries(
-        Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)),
-      ),
-      null,
-      2,
-    ) + "\n",
-  );
 }

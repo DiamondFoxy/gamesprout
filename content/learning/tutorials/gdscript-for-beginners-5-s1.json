@@ -1,0 +1,156 @@
+{
+  "id": "gdscript-for-beginners-5-s1",
+  "kind": "tutorial",
+  "title": "Write your own functions: Write a function of your own",
+  "parent": "gdscript-for-beginners-5",
+  "order": 1,
+  "what": {
+    "goal": "Write take_damage once and use it twice.",
+    "why": "Code that stands in one place has to be changed in one place only.",
+    "result": "Two hits, and the health goes from 100 to 20.",
+    "image": "/learning/tasks/gdscript-for-beginners-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Repeat with loops"]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "func",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Your function",
+          "box": [23.83, 39.86, 24.45, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Make a variable for the health.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var health := 100"
+          },
+          "caption": ["Start with the health of the player."]
+        },
+        {
+          "action": "Write the function. amount is what it needs to know.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func take_damage(amount):\n\thealth -= amount\n\tprint(\"Ouch! Health: \", health)"
+          },
+          "highlight": [
+            {
+              "label": "Your function",
+              "box": [23.83, 39.86, 24.45, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Call it two times in _ready, with different numbers.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\ttake_damage(30)\n\ttake_damage(50)"
+          },
+          "highlight": [
+            {
+              "label": "Two calls",
+              "box": [23.83, 33.19, 13.59, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s1-3.jpg",
+          "see": "Ouch! Health: 70, then 20.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Write a function heal that adds health, and call it after the hits.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-5-s1-step5.jpg",
+          "see": "The health goes up again.",
+          "caption": ["To practise, write a function heal that adds health."]
+        }
+      ],
+      "check": "take_damage(10) in _ready takes exactly 10 health.",
+      "mistakes": [
+        {
+          "problem": "Nothing happens.",
+          "fix": "A function runs only when it is called. Its name with brackets has to stand somewhere."
+        },
+        {
+          "problem": "Too few arguments for “take_damage()” call.",
+          "fix": "The brackets are empty. The function wants to know how much."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is a function better than writing the same lines twice?",
+      "options": [
+        "You change it in one place, and it is right everywhere",
+        "The game needs no memory for it",
+        "Godot allows only short scripts"
+      ],
+      "correct": 0,
+      "explanation": "Two copies are soon different, and then one of them is wrong.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find func?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script editor",
+        "Project ▸ Project Settings ▸ Application ▸ Run ▸ Main Scene"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Make a variable for the health.",
+        "Write the function. amount is what it needs to know.",
+        "Call it two times in _ready, with different numbers.",
+        "Press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Make a variable for the health. 2. Write the function. amount is what it needs to know. 3. Call it two times in _ready, with different numbers. 4. Press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-5-s1.zip"
+}

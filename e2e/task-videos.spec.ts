@@ -68,16 +68,22 @@ test("a task shows its video, with each step as a chapter", async ({
   await expect(player.locator("[aria-current]")).toContainText(
     "Press the plus button.",
   );
-  // Only one sentence is on the video after a jump.
-  expect(
-    await player
-      .locator("video")
-      .evaluate((video: HTMLVideoElement) =>
-        [...video.textTracks]
-          .filter((track) => track.mode === "showing")
-          .map((track) => track.activeCues?.length),
-      ),
-  ).toEqual([1]);
+  // Only one sentence is on the video after a jump. A busy computer needs a
+  // moment to show it, so take the first count that is not zero.
+  let shown = 0;
+  await expect
+    .poll(async () => {
+      shown = await player
+        .locator("video")
+        .evaluate((video: HTMLVideoElement) =>
+          [...video.textTracks]
+            .filter((track) => track.mode === "showing")
+            .reduce((sum, track) => sum + (track.activeCues?.length ?? 0), 0),
+        );
+      return shown;
+    })
+    .toBeGreaterThan(0);
+  expect(shown).toBe(1);
   await page.screenshot({ path: info.outputPath("task-video.png") });
 });
 

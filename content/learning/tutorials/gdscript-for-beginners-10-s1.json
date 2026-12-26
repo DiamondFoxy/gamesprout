@@ -1,0 +1,177 @@
+{
+  "id": "gdscript-for-beginners-10-s1",
+  "kind": "tutorial",
+  "title": "Classes and resources: Write a class for enemies",
+  "parent": "gdscript-for-beginners-10",
+  "order": 1,
+  "what": {
+    "goal": "Write a plan for enemies, and a boss that takes over nearly everything from it.",
+    "why": "Slimes, dragons and ghosts have much in common. You write that only once.",
+    "result": "A slime and a dragon that take the same hit in different ways.",
+    "image": "/learning/tasks/gdscript-for-beginners-10-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 23,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "class_name and extends",
+      "breadcrumb": [["Script", "enemy.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-10-s1-1.jpg",
+      "notes": "New scripts are made in FileSystem: right-click ▸ Create New ▸ Script.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The name of the class",
+          "box": [45.94, 16.53, 11.56, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open enemy.gd. The first line gives the class a name for the whole project.",
+          "where": "FileSystem ▸ enemy.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "class_name Enemy"
+          },
+          "highlight": [
+            {
+              "label": "The name of the class",
+              "box": [45.94, 16.53, 11.56, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Write what every enemy has and can do. _init runs when a new one is made.",
+          "where": "Script ▸ enemy.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var title: String\nvar health: int\n\nfunc _init(new_title: String, new_health: int):\n\ttitle = new_title\n\thealth = new_health\n\nfunc hurt(amount: int):\n\thealth -= amount\n\tprint(title, \": \", health, \" health\")"
+          },
+          "highlight": [
+            {
+              "label": "_init",
+              "box": [45.94, 33.19, 16.33, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Open boss.gd. Only hurt is different, and super calls the version of Enemy.",
+          "where": "Script ▸ boss.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "class_name Boss\nextends Enemy\n\nfunc hurt(amount: int):\n\tprint(\"The armor helps!\")\n\tsuper(amount - 10)"
+          },
+          "highlight": [
+            {
+              "label": "boss.gd",
+              "box": [0.63, 75.42, 11.8, 4.03]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/gdscript-for-beginners-10-s1-4.jpg",
+              "caption": ["Only this is different"]
+            }
+          ]
+        },
+        {
+          "action": "Make one of each in main.gd and hurt both.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s1-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tvar slime := Enemy.new(\"Slime\", 30)\n\tvar dragon := Boss.new(\"Dragon\", 200)\n\tslime.hurt(20)\n\tdragon.hurt(20)"
+          },
+          "highlight": [
+            {
+              "label": "Two enemies",
+              "box": [45.94, 26.53, 10.7, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s1-6.jpg",
+          "see": "The slime has 10 health, the dragon 190.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The dragon loses 10 less than every other enemy.",
+      "mistakes": [
+        {
+          "problem": "Godot does not know Enemy.",
+          "fix": "Save enemy.gd first. The name is known only after that."
+        },
+        {
+          "problem": "The dragon loses the full amount.",
+          "fix": "The function in boss.gd has to have the same name, hurt."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does extends Enemy mean?",
+      "options": [
+        "Boss has everything that Enemy has",
+        "Boss is a child in the Scene dock",
+        "Enemy is deleted"
+      ],
+      "correct": 0,
+      "explanation": "This is called inheritance. You write only what is different.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find class_name and extends?",
+      "options": [
+        "Script ▸ enemy.gd",
+        "Script editor",
+        "Scene dock ▸ + ▸ MultiplayerSpawner"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ enemy.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open enemy.gd. The first line gives the class a name for the whole project.",
+        "Write what every enemy has and can do. _init runs when a new one is made.",
+        "Open boss.gd. Only hurt is different, and super calls the version of Enemy.",
+        "Make one of each in main.gd and hurt both."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open enemy.gd. The first line gives the class a name for the whole project. 2. Write what every enemy has and can do. _init runs when a new one is made. 3. Open boss.gd. Only hurt is different, and super calls the version of Enemy. 4. Make one of each in main.gd and hurt both.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-10-s1.zip"
+}

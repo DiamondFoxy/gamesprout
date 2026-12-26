@@ -4,6 +4,7 @@
 import { execFileSync, spawn } from "node:child_process";
 import * as fs from "node:fs";
 import { chromium } from "@playwright/test";
+import { film as joinFilm } from "../film.mjs";
 
 // The window is laid out for 1280 x 720 and drawn 1.5 times as big: 1080p.
 const size = { width: 1280, height: 720 };
@@ -871,58 +872,18 @@ export async function openCode({
 
   /** Puts all pictures behind each other, with the browser on top. */
   function join(seconds) {
-    const inputs = [];
-    const add = (frames, from, to) => {
-      const used = frames.filter(
-        ({ t }, i) => (frames[i + 1]?.t ?? Infinity) > from && t < to,
-      );
-      if (!used.length) return;
-      const lines = ["ffconcat version 1.0"];
-      used.forEach(({ t, file }, i) => {
-        const start = Math.max(t, from);
-        const end = Math.min(used[i + 1]?.t ?? to, to);
-        lines.push(
-          `file '${file}'`,
-          `duration ${Math.max(0.001, end - start).toFixed(4)}`,
-        );
-      });
-      lines.push(`file '${used.at(-1).file}'`);
-      const name = `${out}-frames/list${inputs.length}.txt`;
-      fs.writeFileSync(name, lines.join("\n"));
-      inputs.push({ name, from: from - began, to: to - began });
-      return inputs.at(-1);
-    };
     const end = began + seconds;
-    add(frames, began, end);
-    spots.forEach((spot, i) => {
-      const from = Math.max(spot.t, began);
-      const to = Math.min(spots[i + 1]?.t ?? end, end);
-      if (!spot.key || to - from < 0.05) return;
-      const input = add(spot.film.frames, from, to);
-      if (input) input.place = spot.place.map((n) => Math.round(n * scale));
-    });
-    const chain = [`[0]fps=30,scale=1920:1080,setsar=1[p0]`];
-    inputs.slice(1).forEach(({ place: [x, y, w, h], from, to }, i) => {
-      chain.push(
-        `[${i + 1}]fps=30,scale=${w}:${h},setpts=PTS+${from.toFixed(3)}/TB[w${i}]`,
-        `[p${i}][w${i}]overlay=${x}:${y}:eof_action=pass:enable='between(t,${from.toFixed(3)},${to.toFixed(3)})'[p${i + 1}]`,
-      );
-    });
-    execFileSync(
-      "ffmpeg",
-      [
-        ...["-loglevel", "error", "-y"],
-        ...inputs.flatMap(({ name }) => [
-          ...["-f", "concat", "-safe", "0", "-i", name],
-        ]),
-        ...["-filter_complex", chain.join(";")],
-        ...["-map", `[p${inputs.length - 1}]`, "-t", String(seconds)],
-        ...["-c:v", "libx264", "-preset", "ultrafast", "-qp", "12"],
-        ...["-pix_fmt", "yuv444p", out + ".mkv"],
-      ],
-      { stdio: "inherit" },
+    const parts = spots.flatMap(({ key, t, film, place }, i) =>
+      key
+        ? {
+            frames: film.frames,
+            from: t,
+            to: spots[i + 1]?.t ?? end,
+            place: place.map((n) => Math.round(n * scale)),
+          }
+        : [],
     );
-    fs.rmSync(`${out}-frames`, { recursive: true, force: true });
+    joinFilm({ frames, parts, began, seconds, out });
   }
   return v;
 }

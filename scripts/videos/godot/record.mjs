@@ -1,61 +1,133 @@
 // Records the task videos made in Godot. Windows only.
 //
-//   node scripts/videos/godot/record.mjs [--try] <task id> …
+//   node scripts/videos/godot/record.mjs [--try] [--slot=1] <task id> …
 //
 // It opens the real editor in its own folder (GODOT_REC, with a copy of Godot
 // that keeps its settings beside it), so the Godot of this computer and its
-// projects are not used. The left upper part of the first screen is recorded.
+// projects are not used. The editor and the running game hand over their own
+// pictures from windows beside all screens. So nothing else of the computer can
+// be in a video, and the computer can be used meanwhile.
 // --try only works through the steps and keeps pictures of them.
+// --slot lets a second one run at the same time.
 import { execFileSync, spawn } from "node:child_process";
 import * as fs from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { film } from "../film.mjs";
 import { finish } from "../finish.mjs";
+import { fillSteps, photos } from "../pictures.mjs";
 
 const here = import.meta.dirname;
-const home = process.env.GODOT_REC ?? "C:/dev/gs-media/godot-rec";
-const exe = join(home, "app/Godot_v4.8-stable_win64_console.exe");
+const base = process.env.GODOT_REC ?? "C:/dev/gs-media/godot-rec";
+const slot = /--slot=(\d)/.exec(process.argv.join(" "))?.[1] ?? "0";
+const name = "Godot_v4.8-stable_win64";
 const only = process.argv.includes("--try");
 const ids = process.argv.slice(2).filter((id) => !id.startsWith("--"));
-const lesson = async (id) =>
-  (await import(pathToFileURL(resolve(here, `lessons/${id}.mjs`)))).default;
-const until = async (test, seconds, what) => {
-  for (let i = 0; i < seconds * 50; i++) {
-    if (test()) return;
-    await new Promise((done) => setTimeout(done, 20));
-  }
-  throw Error("Waited too long for " + what);
+// Each slot has its own Godot, because the settings lie beside the program.
+const app = slot === "0" ? base + "/app" : `${base}/app${slot}`;
+fs.mkdirSync(app, { recursive: true });
+for (const file of [name + ".exe", name + "_console.exe"])
+  if (!fs.existsSync(`${app}/${file}`))
+    fs.linkSync(`${base}/app/${file}`, `${app}/${file}`);
+const exe = join(app, name + "_console.exe");
+/** One file for a task, or one for all tasks of a course. */
+const lessonOf = async (id) => {
+  const read = async (name) =>
+    (await import(pathToFileURL(resolve(here, `lessons/${name}.mjs`)))).default;
+  if (fs.existsSync(resolve(here, `lessons/${id}.mjs`))) return read(id);
+  const [, course, task] = /^(.+?)-(\d+-s\d)$/.exec(id);
+  return (await read(course))[task];
 };
+/** Two recordings at once must not write the same list. */
+async function alone(work) {
+  for (;;) {
+    try {
+      fs.mkdirSync(base + "/lock");
+      break;
+    } catch {
+      await new Promise((done) => setTimeout(done, 300));
+    }
+  }
+  try {
+    work();
+  } finally {
+    fs.rmdirSync(base + "/lock");
+  }
+}
+/** The pictures that a program kept, by their time. */
+function framesOf(folder, kind) {
+  return fs
+    .readdirSync(folder)
+    .filter((file) => file.startsWith(kind + "-"))
+    .map((file) => ({
+      t: Number(file.slice(2, -4)),
+      file: `${folder}/${file}`,
+    }))
+    .filter(({ file }) => {
+      // The last picture of a game that was stopped can be cut off.
+      const end = Buffer.alloc(2);
+      const handle = fs.openSync(file);
+      const { size } = fs.fstatSync(handle);
+      if (size > 2) fs.readSync(handle, end, 0, 2, size - 2);
+      fs.closeSync(handle);
+      return end.toString("hex") === "ffd9";
+    })
+    .sort((a, b) => a.t - b.t);
+}
+/** Each run of the game is a window on top of the editor. */
+function runs(frames, place) {
+  const list = [];
+  for (const frame of frames) {
+    const run = list.at(-1);
+    if (run && frame.t - run.frames.at(-1).t < 1) run.frames.push(frame);
+    else list.push({ frames: [frame] });
+  }
+  return list
+    .filter(({ frames }) => frames.length > 2)
+    .map(({ frames }) => ({
+      frames,
+      from: frames[0].t,
+      to: frames.at(-1).t + 0.05,
+      place,
+      title: "Game window",
+    }));
+}
 
 for (const id of ids) {
   const {
-    start,
+    start = "empty",
     files = {},
     settings = "",
     before = [],
     steps,
     makes = {},
     part = false,
-  } = await lesson(id);
+    engine = "godot",
+    place = [480, 270, 960, 540],
+  } = await lessonOf(id);
   // Godot remembers choices, so each video starts with fresh settings.
-  const own = home + "/app/editor_data";
+  const own = app + "/editor_data";
   fs.rmSync(own, { recursive: true, force: true });
   fs.mkdirSync(own);
-  fs.writeFileSync(home + "/app/._sc_", "");
-  fs.copyFileSync(
-    join(here, "editor_settings.tres"),
+  fs.writeFileSync(app + "/._sc_", "");
+  fs.writeFileSync(
     own + "/editor_settings-4.8.tres",
+    fs.readFileSync(join(here, "editor_settings.tres"), "utf8").trimEnd() +
+      // Two editors at once must not listen at the same place.
+      `\nnetwork/debug/remote_port = ${6100 + Number(slot)}` +
+      `\nnetwork/language_server/remote_port = ${6200 + Number(slot)}` +
+      `\nnetwork/debug_adapter/remote_port = ${6300 + Number(slot)}\n`,
   );
-  const project = `${home}/work/${id}`;
-  const out = `${home}/out/${id}`;
-  fs.mkdirSync(home + "/out", { recursive: true });
-  for (const name of fs.readdirSync(home + "/out"))
-    if (name.startsWith(id + ".") || name.startsWith(id + "-"))
-      fs.rmSync(`${home}/out/${name}`);
+  const project = `${base}/work/${id}`;
+  const out = `${base}/out/${id}`;
+  fs.mkdirSync(base + "/out", { recursive: true });
+  for (const file of fs.readdirSync(base + "/out"))
+    if (file.startsWith(id + ".") || file.startsWith(id + "-"))
+      fs.rmSync(`${base}/out/${file}`, { recursive: true, force: true });
   fs.rmSync(project, { recursive: true, force: true });
   // Starts empty, or with the project that another video ended with.
   if (start !== "empty") {
-    fs.cpSync(`${home}/work/${start}`, project, { recursive: true });
+    fs.cpSync(`${base}/work/${start}`, project, { recursive: true });
     fs.rmSync(project + "/.godot/editor", { recursive: true, force: true });
     fs.rmSync(project + "/.rec", { recursive: true, force: true });
   } else {
@@ -66,11 +138,15 @@ for (const id of ids) {
   fs.mkdirSync(project + "/.rec");
   for (const file of ["plugin.cfg", "rec.gd", "game.gd"])
     fs.copyFileSync(join(here, file), `${project}/.rec/${file}`);
+  if (!only) {
+    fs.mkdirSync(out + "-frames");
+    fs.writeFileSync(project + "/.rec/film.txt", out + "-frames");
+  }
   // Godot shows other folders in its file windows.
   execFileSync("attrib", ["+h", resolve(project, ".rec")]);
   fs.appendFileSync(project + "/project.godot", settings);
-  for (const [name, text] of Object.entries(files))
-    fs.writeFileSync(`${project}/${name}`, text);
+  for (const [file, text] of Object.entries(files))
+    fs.writeFileSync(`${project}/${file}`, text);
   execFileSync(exe, ["--headless", "--path", project, "--import"], {
     stdio: "ignore",
   });
@@ -78,60 +154,58 @@ for (const id of ids) {
     out + ".in.json",
     JSON.stringify({ out, record: !only, before, steps }),
   );
+  // The game saves in a folder of its own, not in the one of this account.
+  const home = resolve(app, "home");
+  fs.rmSync(home, { recursive: true, force: true });
+  fs.mkdirSync(home);
   const editor = spawn(
     exe,
-    ["-e", "--path", project, "--single-window", "--", `--rec=${out}.in.json`],
-    { stdio: ["ignore", "ignore", "pipe"] },
+    [
+      ...["-e", "--path", project, "--single-window"],
+      ...["--position", "12000,100", "--", `--rec=${out}.in.json`],
+    ],
+    {
+      stdio: ["ignore", "ignore", "pipe"],
+      env: { ...process.env, APPDATA: home },
+    },
   );
   let problems = "";
   editor.stderr.on("data", (text) => (problems += text));
-  let ended;
-  const closed = new Promise((done) =>
-    editor.on("exit", (code) => done((ended = code ?? 1))),
-  );
-  if (!only) {
-    await until(
-      () => fs.existsSync(out + ".ready") || ended !== undefined,
-      60,
-      "the editor",
-    );
-    const camera = spawn(
-      "ffmpeg",
-      [
-        ...["-loglevel", "error", "-y", "-init_hw_device", "d3d11va"],
-        ...[
-          "-filter_complex",
-          "ddagrab=framerate=30:draw_mouse=0:video_size=1920x1080,hwdownload,format=bgra",
-        ],
-        ...["-c:v", "libx264", "-preset", "ultrafast", "-qp", "12"],
-        ...["-progress", "pipe:1", "-stats_period", "0.1", out + ".mkv"],
-      ],
-      { stdio: ["pipe", "pipe", "inherit"] },
-    );
-    let started = 0;
-    camera.stdout.on("data", (text) => {
-      const at = /out_time_us=(\d+)/.exec(text)?.[1];
-      if (at > 0 && !started) started = Date.now() - at / 1000;
-    });
-    await until(() => started, 20, "the camera");
-    const lead = (Date.now() - started) / 1000;
-    fs.writeFileSync(out + ".go", "1");
-    await closed;
-    camera.stdin.write("q");
-    await new Promise((done) => camera.on("exit", done));
-    fs.writeFileSync(out + ".lead", String(lead));
-  } else await closed;
+  const ended = await new Promise((done) => editor.on("exit", done));
   if (ended !== 0 || /REC FAIL|SCRIPT ERROR/.test(problems)) {
     console.error(problems.slice(0, 3000));
     throw Error(id + " failed");
   }
-  for (const [name, text] of Object.entries(makes)) {
-    const made = fs.readFileSync(`${project}/${name}`, "utf8");
+  for (const [file, text] of Object.entries(makes)) {
+    const made = fs.readFileSync(`${project}/${file}`, "utf8");
     if (made.replaceAll("\r\n", "\n").trimEnd() !== text.trimEnd())
-      throw Error(`${id}: ${name} is not as planned:\n${made}`);
+      throw Error(`${id}: ${file} is not as planned:\n${made}`);
   }
-  // A part is put before the recording of another program.
-  if (part) fs.writeFileSync(out + ".steps.json", JSON.stringify(steps));
-  else if (!only) finish({ id, engine: "godot", out, steps });
-  console.log(id, "ok", JSON.parse(fs.readFileSync(out + ".json")).seconds);
+  const { seconds, began, pictures } = JSON.parse(
+    fs.readFileSync(out + ".json", "utf8"),
+  );
+  if (!only) {
+    fs.writeFileSync(out + ".lead", "0");
+    const folder = out + "-frames";
+    const parts = runs(framesOf(folder, "g"), place);
+    // The game as it was just before it was closed the last time.
+    const shows = parts.length ? parts.at(-1).to - began - 0.5 : undefined;
+    film({
+      frames: framesOf(folder, "e"),
+      parts,
+      ...{ began, seconds, out },
+    });
+    // A part is put before the recording of another program.
+    if (part) fs.writeFileSync(out + ".steps.json", JSON.stringify(steps));
+    else
+      await alone(() => {
+        finish({ id, engine, out, steps, shows });
+        if (pictures.length) {
+          photos(engine, id, out, pictures);
+          fillSteps(engine, id);
+        }
+      });
+    if (!part) fs.rmSync(out + ".mkv");
+  }
+  console.log(id, "ok", seconds);
 }

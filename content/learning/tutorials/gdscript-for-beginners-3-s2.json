@@ -1,0 +1,159 @@
+{
+  "id": "gdscript-for-beginners-3-s2",
+  "kind": "tutorial",
+  "title": "Make decisions: Combine conditions",
+  "parent": "gdscript-for-beginners-3",
+  "order": 2,
+  "what": {
+    "goal": "Open a door only with a key and enough coins, and choose an attack with match.",
+    "why": "Real rules have more than one part. and, or and match keep them short.",
+    "result": "A door that stays closed, and an attack that fits the weapon.",
+    "image": "/learning/tasks/gdscript-for-beginners-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Make decisions: React to the health"]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "and, or and match",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-3-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Both must be true",
+          "box": [23.83, 39.86, 21.02, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Make three variables for what the player has.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var has_key := true\nvar coins := 3\nvar weapon := \"bow\""
+          },
+          "highlight": [
+            {
+              "label": "What the player has",
+              "box": [23.83, 23.19, 13.59, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Ask for both things with and.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tif has_key and coins >= 5:\n\t\tprint(\"The door opens\")\n\telse:\n\t\tprint(\"The door stays closed\")"
+          },
+          "highlight": [
+            {
+              "label": "Both must be true",
+              "box": [23.83, 39.86, 21.02, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Compare the weapon with several values. The line with _ stands for everything else.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmatch weapon:\n\t\t\"sword\":\n\t\t\tprint(\"Attack from near\")\n\t\t\"bow\", \"gun\":\n\t\t\tprint(\"Attack from far\")\n\t\t_:\n\t\t\tprint(\"No weapon\")"
+          },
+          "highlight": [
+            {
+              "label": "match",
+              "box": [23.83, 38.19, 25.78, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s2-4.jpg",
+          "see": "The door stays closed, and the attack is from far.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Change and to or, and run it again.",
+          "where": "Script ▸ main.gd ▸ line 8",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s2-step5.jpg",
+          "see": "The door opens. The key alone is enough now.",
+          "caption": [
+            "To practise, change and to or, and run it again. Why does the door open?"
+          ]
+        }
+      ],
+      "check": "With has_key true and coins 5, the door opens in both versions.",
+      "mistakes": [
+        {
+          "problem": "No branch of match runs.",
+          "fix": "The text has to be exactly the same. “Bow” is not “bow”."
+        },
+        {
+          "problem": "You want the opposite of a condition.",
+          "fix": "Write not in front of it: if not has_key."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "has_key is true and coins is 3. What is has_key or coins >= 5?",
+      "options": ["true", "false", "3"],
+      "correct": 0,
+      "explanation": "With or, one true part is enough.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find and, or and match?",
+      "options": [
+        "Script ▸ main.gd",
+        "Project ▸ Export…",
+        "Run bar ▸ Movie Maker mode"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Make three variables for what the player has.",
+        "Ask for both things with and.",
+        "Compare the weapon with several values. The line with _ stands for everything else.",
+        "Press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Make three variables for what the player has. 2. Ask for both things with and. 3. Compare the weapon with several values. The line with _ stands for everything else. 4. Press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-3-s2.zip"
+}

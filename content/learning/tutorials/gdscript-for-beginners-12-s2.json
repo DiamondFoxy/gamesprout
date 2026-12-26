@@ -1,0 +1,180 @@
+{
+  "id": "gdscript-for-beginners-12-s2",
+  "kind": "tutorial",
+  "title": "Finish the coin game: Save the best result",
+  "parent": "gdscript-for-beginners-12",
+  "order": 2,
+  "what": {
+    "goal": "Write the best time into a file and read it at the next start.",
+    "why": "Players come back when the game remembers them.",
+    "result": "Your best result is still there after you close the game.",
+    "image": "/learning/tasks/gdscript-for-beginners-12-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 27,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "FileAccess",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-12-s2-1.jpg",
+      "notes": "user:// is a folder of your game. Project ▸ Open User Data Folder shows it.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "The file and the best result",
+          "box": [23.83, 23.19, 21.72, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Name the file and make a variable for the best result.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const FILE := \"user://best.txt\"\n\nvar best := 0.0"
+          },
+          "highlight": [
+            {
+              "label": "The file and the best result",
+              "box": [23.83, 23.19, 21.72, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Write a function that saves, at the end of the script.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func save_best():\n\tbest = time_left\n\tvar file := FileAccess.open(FILE, FileAccess.WRITE)\n\tfile.store_string(str(best))"
+          },
+          "highlight": [
+            {
+              "label": "Save",
+              "box": [23.83, 73.19, 37.97, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Write a function that loads. The first time there is no file yet.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func load_best():\n\tif FileAccess.file_exists(FILE):\n\t\tbest = float(FileAccess.get_file_as_string(FILE))\n\t$Score.text = \"Best: %.1f seconds left\" % best"
+          },
+          "highlight": [
+            {
+              "label": "Load",
+              "box": [23.83, 73.19, 39.3, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Load at the start of _ready, and save when you win with more time left.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s2-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif score == 5:\n\t\tfinish(\"You win!\")\n\t\tif time_left > best:\n\t\t\tsave_best()"
+          },
+          "highlight": [
+            {
+              "label": "A new best result",
+              "box": [23.83, 73.19, 19.69, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and win.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s2-5.jpg",
+          "see": "“You win!”",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Close the game and press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s2-step6.jpg",
+          "see": "The best result is at the top left until you take the first coin.",
+          "caption": [
+            "You can now read and write GDScript, and you built a whole game. Well done!"
+          ]
+        }
+      ],
+      "check": "The best result changes only when you are faster.",
+      "mistakes": [
+        {
+          "problem": "The best result is always 0.",
+          "fix": "load_best has to be called in _ready, and save_best when you win."
+        },
+        {
+          "problem": "You want to start again from zero.",
+          "fix": "Open Project ▸ Open User Data Folder and delete best.txt."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why user:// and not res://?",
+      "options": [
+        "A finished game may not write into res://",
+        "user:// is faster",
+        "res:// is only for pictures"
+      ],
+      "correct": 0,
+      "explanation": "res:// is packed into the game when you export it. user:// always belongs to the player.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find FileAccess?",
+      "options": [
+        "Scene dock ▸ + ▸ AudioStreamPlayer3D",
+        "Inspector ▸ AudioStreamPlayer ▸ Volume dB",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Name the file and make a variable for the best result.",
+        "Write a function that saves, at the end of the script.",
+        "Write a function that loads. The first time there is no file yet.",
+        "Load at the start of _ready, and save when you win with more time left."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Name the file and make a variable for the best result. 2. Write a function that saves, at the end of the script. 3. Write a function that loads. The first time there is no file yet. 4. Load at the start of _ready, and save when you win with more time left.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-12-s2.zip"
+}

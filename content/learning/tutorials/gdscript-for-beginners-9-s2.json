@@ -1,0 +1,177 @@
+{
+  "id": "gdscript-for-beginners-9-s2",
+  "kind": "tutorial",
+  "title": "Signals: Send your own signal",
+  "parent": "gdscript-for-beginners-9",
+  "order": 2,
+  "what": {
+    "goal": "Let every coin report that it was collected, and count the points in the main scene.",
+    "why": "The coin does its job, the score does its own. So both can be used again.",
+    "result": "“Coins: 5” when you have them all.",
+    "image": "/learning/tasks/gdscript-for-beginners-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "signal and emit",
+      "breadcrumb": [["Script", "coin.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-9-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Your own signal",
+          "box": [45.94, 23.19, 11.56, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Name your signal at the top of coin.gd.",
+          "where": "Script ▸ coin.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "signal collected"
+          },
+          "highlight": [
+            {
+              "label": "Your own signal",
+              "box": [45.94, 23.19, 11.56, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Send it just before the coin disappears. Save.",
+          "where": "Script ▸ coin.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_body_entered(_body):\n\tcollected.emit()\n\tqueue_free()"
+          },
+          "highlight": [
+            {
+              "label": "Send it",
+              "box": [45.94, 43.19, 14.3, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd and connect all coins. They are children of the node Coins.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var score := 0\n\nfunc _ready():\n\tfor coin in $Coins.get_children():\n\t\tcoin.collected.connect(_on_coin_collected)"
+          },
+          "highlight": [
+            {
+              "label": "main.tscn",
+              "box": [0.63, 89.03, 11.8, 4.03]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/gdscript-for-beginners-9-s2-4.jpg",
+              "caption": ["Listen to all"]
+            }
+          ]
+        },
+        {
+          "action": "Count and show the points.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s2-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_coin_collected():\n\tscore += 1\n\t$Score.text = \"Coins: \" + str(score)"
+          },
+          "highlight": [
+            {
+              "label": "Count and show",
+              "box": [23.83, 43.19, 27.81, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and collect coins.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-9-s2-6.jpg",
+          "see": "The number at the top goes up.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "When you add a sixth coin below Coins, it counts too.",
+      "mistakes": [
+        {
+          "problem": "The coins disappear, but nothing is counted.",
+          "fix": "emit has to stand above queue_free, and the loop has to run in _ready."
+        },
+        {
+          "problem": "Invalid assignment on a null instance.",
+          "fix": "The Label has to be named Score, exactly as in the script."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the coin not change the text itself?",
+      "options": [
+        "Then it can be used in other games without this text",
+        "Coins cannot change texts",
+        "It would be too slow"
+      ],
+      "correct": 0,
+      "explanation": "The less a node knows about others, the more often you can use it.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find signal and emit?",
+      "options": [
+        "Scene dock ▸ + ▸ Timer",
+        "Script ▸ coin.gd",
+        "Scene dock ▸ Right-click node ▸ Attach Script"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ coin.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Name your signal at the top of coin.gd.",
+        "Send it just before the coin disappears. Save.",
+        "Open main.gd and connect all coins. They are children of the node Coins.",
+        "Count and show the points."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Name your signal at the top of coin.gd. 2. Send it just before the coin disappears. Save. 3. Open main.gd and connect all coins. They are children of the node Coins. 4. Count and show the points.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-9-s2.zip"
+}

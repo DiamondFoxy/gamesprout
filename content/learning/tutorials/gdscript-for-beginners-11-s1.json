@@ -1,0 +1,163 @@
+{
+  "id": "gdscript-for-beginners-11-s1",
+  "kind": "tutorial",
+  "title": "Find mistakes with the debugger: Look inside with a breakpoint",
+  "parent": "gdscript-for-beginners-11",
+  "order": 1,
+  "what": {
+    "goal": "Find a mistake that Godot does not underline.",
+    "why": "The hardest mistakes are correct code that does the wrong thing. The debugger shows what really happens.",
+    "result": "One life is left, as it should be.",
+    "image": "/learning/tasks/gdscript-for-beginners-11-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 25,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Breakpoint",
+      "breadcrumb": [["Script", "Left of the line number"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-11-s1-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
+      "highlight": [
+        {
+          "label": "Breakpoint",
+          "box": [23.83, 49.86, 10.7, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. Three lives minus two should be one.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s1-1.jpg",
+          "see": "Lives left: -1",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Click left of the number 11, or press F9 in this line.",
+          "where": "Script ▸ main.gd ▸ line 11",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func lose_life():\n\tlives =- 1"
+          },
+          "see": "A red dot. The game will stop here.",
+          "highlight": [
+            {
+              "label": "Breakpoint",
+              "box": [23.83, 49.86, 10.7, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again and look at the Debugger.",
+          "where": "Debugger ▸ Stack Trace",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s1-3.jpg",
+          "see": "The game stands still, and lives is 3.",
+          "highlight": [
+            {
+              "label": "lives",
+              "box": [34.84, 81.81, 30.55, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F10 to run one line.",
+          "where": "Debugger ▸ Step Over",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s1-step4.jpg",
+          "see": "lives is -1, not 2.",
+          "caption": [
+            "Press F10 to run one line. lives jumps to minus 1, not to 2."
+          ]
+        },
+        {
+          "action": "Stop the game, remove the dot and correct the line. =- puts -1 into the variable, -= takes 1 away.",
+          "where": "Script ▸ main.gd ▸ line 11",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tlives -= 1"
+          },
+          "caption": [
+            "There it is: equals minus puts minus 1 into the box. It has to be minus equals."
+          ]
+        },
+        {
+          "action": "Press F6 once more.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s1-step6.jpg",
+          "see": "Lives left: 1",
+          "caption": ["Run it once more. One life is left."]
+        }
+      ],
+      "check": "Output shows 1, and no red dot is left.",
+      "mistakes": [
+        {
+          "problem": "The game does not stop at the dot.",
+          "fix": "This line never ran. Put the dot into a line that surely runs, and go on from there."
+        },
+        {
+          "problem": "The game stands still, and you do not know why.",
+          "fix": "Look for a forgotten red dot. Debug ▸ Remove All Breakpoints takes them all away."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The game stopped at a red dot. Has this line run already?",
+      "options": ["No, it runs next", "Yes", "Only in the editor"],
+      "correct": 0,
+      "explanation": "That is why lives was still 3.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Breakpoint?",
+      "options": [
+        "Script ▸ Left of the line number",
+        "Scene dock ▸ + ▸ TouchScreenButton",
+        "Script editor"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ Left of the line number. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. Three lives minus two should be one.",
+        "Click left of the number 11, or press F9 in this line.",
+        "Press F6 again and look at the Debugger.",
+        "Press F10 to run one line."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. Three lives minus two should be one. 2. Click left of the number 11, or press F9 in this line. 3. Press F6 again and look at the Debugger. 4. Press F10 to run one line.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-11-s1.zip"
+}

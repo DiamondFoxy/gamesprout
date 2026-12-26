@@ -1,0 +1,163 @@
+{
+  "id": "gdscript-for-beginners-2-s2",
+  "kind": "tutorial",
+  "title": "Variables and types: Give every value a type",
+  "parent": "gdscript-for-beginners-2",
+  "order": 2,
+  "what": {
+    "goal": "Use the four most common types and let Godot refuse a wrong value.",
+    "why": "When Godot knows the type, it finds mistakes while you write, not when a player meets them.",
+    "result": "Health that can never be more than 100, and never a text.",
+    "image": "/learning/tasks/gdscript-for-beginners-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Variables and types: Remember a name and a score"]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Typed variables",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-2-s2-2.jpg",
+      "notes": "With := Godot finds the type by itself. var speed := 2.5 is the same as var speed: float = 2.5.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/static_typing.html",
+      "highlight": [
+        {
+          "label": "Four types",
+          "box": [23.83, 26.53, 20.39, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Make a constant. Its value can never change.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const MAX_HEALTH := 100"
+          },
+          "highlight": [
+            {
+              "label": "A constant",
+              "box": [23.83, 23.19, 16.33, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Make one variable of each type: a whole number, a number with a point, a text, and true or false.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-2-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var health: int = 80\nvar speed: float = 2.5\nvar title: String = \"Level 1\"\nvar is_alive: bool = true"
+          },
+          "highlight": [
+            {
+              "label": "Four types",
+              "box": [23.83, 26.53, 20.39, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Try to put a text into health and read the message.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-2-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\thealth = \"full\""
+          },
+          "see": "Cannot assign a value of type “String” as “int”.",
+          "highlight": [
+            {
+              "label": "Refused",
+              "box": [23.83, 46.53, 13.59, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Replace that line with a real healing. mini takes the smaller of two numbers.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-2-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\thealth += 50\n\thealth = mini(health, MAX_HEALTH)\n\tprint(title, \": \", health, \" health, speed \", speed)\n\tprint(\"Alive: \", is_alive)"
+          },
+          "caption": [
+            "Heal the player instead. mini takes the smaller number, so health never passes the maximum."
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-2-s2-4.jpg",
+          "see": "Level 1: 100 health, speed 2.5",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Health stays at 100, no matter how much you add.",
+      "mistakes": [
+        {
+          "problem": "7 / 2 gives 3 and not 3.5.",
+          "fix": "Two whole numbers give a whole number. Write 7 / 2.0 when you need the rest."
+        },
+        {
+          "problem": "Godot will not change MAX_HEALTH.",
+          "fix": "That is what const is for. Use var for a value that changes."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which type fits for the number of lives?",
+      "options": ["int", "float", "String"],
+      "correct": 0,
+      "explanation": "Lives are counted in whole numbers. There is no half life here.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Typed variables?",
+      "options": [
+        "Scene dock ▸ + ▸ Area2D",
+        "Script ▸ main.gd",
+        "Scene dock ▸ + ▸ RigidBody2D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Make a constant. Its value can never change.",
+        "Make one variable of each type: a whole number, a number with a point, a text, and true or false.",
+        "Try to put a text into health and read the message.",
+        "Replace that line with a real healing. mini takes the smaller of two numbers."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Make a constant. Its value can never change. 2. Make one variable of each type: a whole number, a number with a point, a text, and true or false. 3. Try to put a text into health and read the message. 4. Replace that line with a real healing. mini takes the smaller of two numbers.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-2-s2.zip"
+}

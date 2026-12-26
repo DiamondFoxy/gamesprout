@@ -15,6 +15,32 @@ var times := []
 var out := ""
 var trying := false
 var icon := []
+var pictures := [] # Marked places, for the written steps.
+var step := 0
+var last_frame := 0.0
+var jobs := []
+var filming := false
+
+## Keeps the picture that the editor just drew, about 30 times a second.
+func film():
+	var t := Time.get_unix_time_from_system()
+	if not filming or t - last_frame < 0.031: return
+	last_frame = t
+	var im := root.get_texture().get_image()
+	var file := "%s-frames/e-%.3f.jpg" % [out, t]
+	jobs.append(WorkerThreadPool.add_task(func():
+		im.convert(Image.FORMAT_RGB8)
+		im.save_jpg(file, 0.92)))
+
+## Remembers a place for a picture of this step. The mouse is not there yet.
+func mark(area: Rect2, label: String):
+	await wait(0.2)
+	area = area.grow(3)
+	pictures.append({"step": step, "label": label, "t": snappedf(now(), 0.01),
+		"box": [area.position.x / 1.5, area.position.y / 1.5, area.size.x / 1.5, area.size.y / 1.5]})
+
+## A text at the end of an action is the label of its picture.
+func label_of(op: Array) -> String: return op[-1] if op.size() > 2 and op[-1] is String else ""
 
 func _enter_tree():
 	for arg in OS.get_cmdline_user_args():
@@ -271,7 +297,8 @@ func game(op: Array):
 		if not EditorInterface.is_playing_scene(): break
 	await fail("the game did not answer")
 
-func say(text: String, step := -1):
+func say(text: String, number := -1):
+	if number > 0: step = number
 	await wait(maxf(0.0, ready_at - now()))
 	cues.append(cues.size())
 	times.append(snappedf(now(), 0.01))
@@ -289,12 +316,14 @@ func act(op: Array):
 		"move": await go(await place(op[1]))
 		"show":
 			await place(op[1])
+			if label_of(op): await mark(find(op[1]), label_of(op))
 			show_ring(find(op[1]))
 			await go(at.lerp(find(op[1]).get_center(), 1.0))
-			await wait(op[2] if op.size() > 2 else 1.2)
+			await wait(op[2] if op.size() > 2 and not op[2] is String else 1.2)
 			hide_ring()
 		"click", "double":
 			var to := await place(op[1])
+			if label_of(op): await mark(find(op[1]), label_of(op))
 			await go(to)
 			if not op[1].has("at"): show_ring(find(op[1]))
 			await wait(0.4)
@@ -314,8 +343,16 @@ func act(op: Array):
 		"line": # Marks lines of the script, counted from 1.
 			var edit := editor()
 			var first := edit.get_rect_at_line_column(int(op[1]) - 1, 0)
-			var final := edit.get_rect_at_line_column(int(op[2]) - 1 if op.size() > 2 else int(op[1]) - 1, 0)
-			show_ring(screen(edit, Rect2(first.position.x, first.position.y, 900, final.end.y - first.position.y)))
+			var end_line: int = int(op[2]) - 1 if op.size() > 2 and not op[2] is String else int(op[1]) - 1
+			var final := edit.get_rect_at_line_column(end_line, 0)
+			var wide := 200.0
+			for i in range(int(op[1]) - 1, end_line + 1):
+				wide = maxf(wide, edit.get_rect_at_line_column(i, edit.get_line(i).length()).end.x - first.position.x + 8)
+			var area := screen(edit, Rect2(first.position.x, first.position.y, wide, final.end.y - first.position.y))
+			if label_of(op): await mark(area, label_of(op))
+			show_ring(area)
+			await wait(1.6)
+			hide_ring()
 		"caret": # line from 1, column (-1 is the end)
 			var edit := editor()
 			edit.grab_focus()
@@ -334,6 +371,9 @@ func act(op: Array):
 			edit.select(int(op[1]) - 1, int(op[2]), int(op[3]) - 1, int(op[4]) if op[4] >= 0 else edit.get_line(int(op[3]) - 1).length())
 			await wait(0.6)
 		"plain": hide_ring()
+		"output": # The panel below, where print writes.
+			if find({"cls": "EditorLog"}).size.y < 60: await act(["click", {"tab": "Output"}])
+			if op.size() > 1: await act(["show", {"cls": "EditorLog"}] + op.slice(1))
 		"game": await game(op.slice(1))
 		"stopped":
 			while EditorInterface.is_playing_scene(): await wait(0.1)
@@ -368,26 +408,27 @@ func run(file: String):
 	trying = not data.record
 	root.mode = Window.MODE_WINDOWED
 	root.borderless = true
-	root.always_on_top = true
 	root.size = SIZE
-	# Godot counts from the corner of all screens together.
-	root.position = DisplayServer.screen_get_position(DisplayServer.get_primary_screen())
+	# Beside all screens. Godot draws there too, and nobody is disturbed.
+	root.position = Vector2i(12000, 100)
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_MOUSE_PASSTHROUGH, true)
 	make_overlay()
 	await wait(5)
 	for op in data.get("before", []): await act(op)
-	# The recorder waits for this file, and answers with another one.
-	FileAccess.open(out + ".ready", FileAccess.WRITE).store_string("1")
 	if not trying:
-		while not FileAccess.file_exists(out + ".go"): await wait(0.02)
+		RenderingServer.frame_post_draw.connect(film)
+		filming = true
+		await wait(0.3)
 	began = Time.get_ticks_msec()
-	shot("first")
+	var start := Time.get_unix_time_from_system()
 	for op in data.steps: await act(op)
 	await wait(maxf(0.8, ready_at - now() + 0.5))
-	shot("last")
-	if EditorInterface.is_playing_scene(): await game(["shot", out + "-game.jpg"])
+	var seconds := snappedf(now(), 0.01)
+	filming = false
+	if trying: shot("last")
+	for job in jobs: WorkerThreadPool.wait_for_task_completion(job)
 	var end := FileAccess.open(out + ".json", FileAccess.WRITE)
-	end.store_string(JSON.stringify({"seconds": snappedf(now(), 0.01), "times": times}, "  "))
+	end.store_string(JSON.stringify({"seconds": seconds, "began": start, "times": times, "pictures": pictures}, "  "))
 	end.close()
 	EditorInterface.stop_playing_scene()
 	await wait(0.5)

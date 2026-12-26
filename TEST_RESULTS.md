@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                          |
-| Unit tests (Vitest)                   | 538 passed                                                                                                                    |
+| Unit tests (Vitest)                   | 562 passed                                                                                                                    |
 | Rust tests                            | 62 passed                                                                                                                     |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
-| Browser tests, desktop and phone size | 759 passed. 3 skipped because they need a live server, 23 because the feature is not on phones, 13 because they need a finger |
+| Browser tests, desktop and phone size | 779 passed. 3 skipped because they need a live server, 23 because the feature is not on phones, 13 because they need a finger |
 | Relay tests                           | 5 passed                                                                                                                      |
 | Lesson structure check                | Pass                                                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                                                      |
@@ -22,13 +22,22 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
 
+**Course about GDScript** (checkpoint 056)
+
+- All 24 videos were recorded in Godot 4.8. Pictures from the whole length of each were looked at, and the results are right.
+- The recorder compares the finished scripts with the code of the lessons. Every script of the course was also started in Godot without a window, and its output read.
+- All 48 projects of the GDScript downloads were unpacked and started. They ran without errors, except the two that have the mistake which the learner should find.
+- The debugger, a crash, a second start with the saved result, and winning the game are real runs.
+- `e2e/video-courses.spec.ts` opens all 48 tasks of both courses as a guest, a free account and an admin, on two screen sizes, downloads a project of each course and reads the files in it.
+- Not tested: a learner who follows the course, older versions of Godot, and the Arabic subtitles by a fluent speaker.
+
 **Course about VS Code** (checkpoint 055)
 
 - All 24 videos were recorded in the real VS Code 1.148, with its own settings, extensions and home folder. Pictures from the whole length of each were looked at.
 - The recorder compares the finished files with the code of the lessons, so the code in the course is the code that ran. In 23 of the videos VS Code gives its own picture. The part made in Godot was filmed from the screen and its edges were checked.
 - Looking at the first recordings found two faults: a wrong number in the Git lesson, and a terminal without its first lines. Six videos were made again.
 - The debugger only stopped at breakpoints when the address in `launch.json` started with `file:///`. The lesson says so.
-- `e2e/vscode-course.spec.ts` opens all 24 tasks as a guest, a free account and an admin, on two screen sizes, and checks pictures, videos and width. It also passes a lesson, downloads code, and searches in English and Arabic.
+- `e2e/video-courses.spec.ts` opens all 24 tasks as a guest, a free account and an admin, on two screen sizes, and checks pictures, videos and width. It also passes a lesson, downloads code, and searches in English and Arabic.
 - Not tested: a learner who follows the course, macOS and Linux, and the Arabic subtitles by a fluent speaker.
 
 **Visual Studio Code** (checkpoint 054)

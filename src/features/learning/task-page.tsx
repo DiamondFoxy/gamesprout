@@ -1,5 +1,6 @@
 import { VideoPlayer } from "../video/player";
 import { downloadBlob } from "../pro/downloads";
+import { withBase } from "../../lib/picture";
 import { TaskVideo } from "../video/task-video";
 import { msg, rtl, tr } from "../../i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -122,6 +123,42 @@ function EventRows({ text }: { text: string }) {
           {line}
         </p>
       ))}
+    </div>
+  );
+}
+
+/** The project of a task, so nobody has to build the scenes of older lessons. */
+function ProjectDownload({ file }: { file: string }) {
+  const [problem, setProblem] = useState("");
+  const [busy, setBusy] = useState(false);
+  const download = async () => {
+    setBusy(true);
+    setProblem("");
+    try {
+      const answer = await fetch(withBase(file));
+      if (!answer.ok) throw Error("No project");
+      downloadBlob(await answer.blob(), file.split("/").at(-1)!);
+    } catch {
+      setProblem(tr("The project could not be downloaded. Try again."));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="bar">
+      <Button disabled={busy} onClick={() => void download()}>
+        <Download size={16} aria-hidden /> {tr("Download the project")}
+      </Button>
+      <span className="small">
+        {tr(
+          "A ZIP file with the project at the start of this task, and finished.",
+        )}
+      </span>
+      {problem && (
+        <span role="alert" className="status error">
+          {problem}
+        </span>
+      )}
     </div>
   );
 }
@@ -820,6 +857,7 @@ export function TaskPage({
             . {tr("Tick each step as you finish it; your progress is saved.")}
           </p>
           <TaskVideo item={item} engine={engine} />
+          {item.project && <ProjectDownload file={item.project} />}
           <ol className="task-steps">
             {steps.map((step, index) => {
               const done = checked.includes(index);

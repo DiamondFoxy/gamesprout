@@ -1,6 +1,12 @@
 // Builds content/learning/<kind>/<id>.json from the authoring modules.
 // Run: node scripts/learning-content/build.mjs
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import {
   engines,
@@ -70,6 +76,7 @@ const longerCourses = [
   ["blender-for-games", 1],
   ["build-your-own-engine", 1],
   ["visual-studio-code-for-games", 1],
+  ["gdscript-for-beginners", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
@@ -448,6 +455,12 @@ termSpecs.forEach((spec, index) => {
     links: [...new Set([...(spec.links ?? []), ...links])],
   });
 });
+
+// ---------- Projects to download (projects.mjs) ----------
+for (const item of output) {
+  const file = `/learning/files/${item.id}.zip`;
+  if (existsSync("public" + file)) item.project = file;
+}
 
 // ---------- Write ----------
 rmSync(root, { recursive: true, force: true });

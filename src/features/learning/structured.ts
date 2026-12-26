@@ -156,6 +156,8 @@ export interface StructuredItem {
   how: Record<EngineId, HowEntry>;
   questions: Question[];
   practice?: Practice;
+  /** A ZIP with the project at the start of the task, and finished. */
+  project?: string;
   /** Glossary: ids of tutorials and chapters that use the term. */
   links: string[];
 }

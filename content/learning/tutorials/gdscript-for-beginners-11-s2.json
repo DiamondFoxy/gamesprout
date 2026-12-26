@@ -1,0 +1,167 @@
+{
+  "id": "gdscript-for-beginners-11-s2",
+  "kind": "tutorial",
+  "title": "Find mistakes with the debugger: Repair a crash",
+  "parent": "gdscript-for-beginners-11",
+  "order": 2,
+  "what": {
+    "goal": "Read the message of a crash and follow it back to its reason.",
+    "why": "“Null instance” is the most common error in Godot. After this task it does not scare you any more.",
+    "result": "The game runs again after you changed one letter.",
+    "image": "/learning/tasks/gdscript-for-beginners-11-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 25,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Stack Trace",
+      "breadcrumb": [["Debugger", "Stack Trace"]],
+      "panel": "Bottom panel",
+      "image": "/learning/photo/godot/gdscript-for-beginners-11-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/overview_of_debugging_tools.html",
+      "highlight": [
+        {
+          "label": "Here it stopped",
+          "box": [45.94, 33.19, 18.36, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s2-step1.jpg",
+          "see": "The game stops at once.",
+          "caption": ["Run the scene. The game stops at once."]
+        },
+        {
+          "action": "Look at the line with the yellow arrow.",
+          "where": "Script ▸ main.gd ▸ line 7",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\ttitle.text = \"Level 1\""
+          },
+          "highlight": [
+            {
+              "label": "Here it stopped",
+              "box": [45.94, 33.19, 18.36, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Read the message: something is a null instance. null means nothing.",
+          "where": "Debugger ▸ Stack Trace",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s2-step3.jpg",
+          "caption": [
+            "The message says: invalid assignment on a null instance. Null means nothing."
+          ]
+        },
+        {
+          "action": "title is empty. Look where it gets its value, and compare the name with the Scene dock.",
+          "where": "Script ▸ main.gd ▸ line 4",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@onready var title: Label = $Titel"
+          },
+          "see": "The node is called Title.",
+          "highlight": [
+            {
+              "label": "The reason",
+              "box": [45.94, 23.19, 23.75, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Stop the game with F8 and correct the name.",
+          "where": "Script ▸ main.gd ▸ line 4",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@onready var title: Label = $Title"
+          },
+          "caption": ["Stop the game and correct the name."]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-11-s2-3.jpg",
+          "see": "The hero turns below “Level 1”.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The Debugger shows no error.",
+      "mistakes": [
+        {
+          "problem": "You change line 7, and it does not help.",
+          "fix": "Line 7 is only where it was noticed. The reason is line 4."
+        },
+        {
+          "problem": "The name is right, but it still crashes.",
+          "fix": "Look for @onready. Without it the node does not exist yet."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does “null instance” tell you?",
+      "options": [
+        "The variable holds nothing, so look where it is filled",
+        "Your computer has too little memory",
+        "The value is the number 0"
+      ],
+      "correct": 0,
+      "explanation": "null is not 0. It means that there is no node at all.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Stack Trace?",
+      "options": [
+        "Debugger ▸ Stack Trace",
+        "Script editor",
+        "Debug ▸ Deploy with Remote Debug"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Debugger ▸ Stack Trace. It is in the Bottom panel.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "Look at the line with the yellow arrow.",
+        "Read the message: something is a null instance. null means nothing.",
+        "title is empty. Look where it gets its value, and compare the name with the Scene dock."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. Look at the line with the yellow arrow. 3. Read the message: something is a null instance. null means nothing. 4. title is empty. Look where it gets its value, and compare the name with the Scene dock.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-11-s2.zip"
+}

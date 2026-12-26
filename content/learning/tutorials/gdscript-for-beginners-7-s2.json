@@ -1,0 +1,173 @@
+{
+  "id": "gdscript-for-beginners-7-s2",
+  "kind": "tutorial",
+  "title": "Nodes and scenes in code: Make copies of a scene",
+  "parent": "gdscript-for-beginners-7",
+  "order": 2,
+  "what": {
+    "goal": "Place ten coins from one coin scene at random places.",
+    "why": "You build one coin well, and then you have as many as you like.",
+    "result": "Ten coins, in other places each time you start.",
+    "image": "/learning/tasks/gdscript-for-beginners-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "instantiate",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-7-s2-4.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/nodes_and_scene_instances.html",
+      "highlight": [
+        {
+          "label": "A new copy",
+          "box": [23.83, 36.53, 26.48, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open coin.tscn and look at the coin. Your own small scene works too.",
+          "where": "FileSystem ▸ coin.tscn",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "One coin",
+              "box": [0.63, 16.81, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Open the script of the main scene and load the coin at the top.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const COIN := preload(\"res://coin.tscn\")"
+          },
+          "highlight": [
+            {
+              "label": "main.tscn",
+              "box": [0.63, 85.69, 11.8, 4.03]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/gdscript-for-beginners-7-s2-3.jpg",
+              "caption": ["The stamp"]
+            }
+          ]
+        },
+        {
+          "action": "Make a new copy in each round of a loop.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s2-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tfor i in 10:\n\t\tvar coin := COIN.instantiate()"
+          },
+          "highlight": [
+            {
+              "label": "A new copy",
+              "box": [23.83, 36.53, 26.48, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Give it a random place and add it.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s2-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tcoin.position = Vector2(randf_range(60, 900), randf_range(60, 480))\n\t\tadd_child(coin)"
+          },
+          "highlight": [
+            {
+              "label": "Place and add",
+              "box": [23.83, 39.86, 51.48, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 two times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-7-s2-6.jpg",
+          "see": "Ten coins, each time in other places.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "When you change the colour in coin.tscn, all ten coins change.",
+      "mistakes": [
+        {
+          "problem": "Godot cannot load coin.tscn.",
+          "fix": "The path has to be exact. Drag the file from FileSystem into the script, and Godot writes it for you."
+        },
+        {
+          "problem": "All coins lie in one place.",
+          "fix": "The line with randf_range has to be inside the loop."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You change coin.tscn. What happens with the ten coins of the loop?",
+      "options": [
+        "All of them have the change",
+        "Only the first one changes",
+        "Nothing, they are copies"
+      ],
+      "correct": 0,
+      "explanation": "The copies are made from the scene each time the game starts.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find instantiate?",
+      "options": [
+        "Scene dock ▸ + ▸ MultiplayerSpawner",
+        "Scene dock ▸ + ▸ MultiplayerSynchronizer",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open coin.tscn and look at the coin. Your own small scene works too.",
+        "Open the script of the main scene and load the coin at the top.",
+        "Make a new copy in each round of a loop.",
+        "Give it a random place and add it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open coin.tscn and look at the coin. Your own small scene works too. 2. Open the script of the main scene and load the coin at the top. 3. Make a new copy in each round of a loop. 4. Give it a random place and add it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-7-s2.zip"
+}

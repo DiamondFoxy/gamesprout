@@ -1,0 +1,100 @@
+// Makes a ZIP for tasks that work on a project: one folder with the project at the
+// start of the task, and one with the finished project. The files are the ones that
+// the task videos use. Run: node scripts/learning-content/projects.mjs
+import {
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { strToU8, zipSync } from "fflate";
+import * as c from "./gdscript-code.mjs";
+import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
+
+const out = "public/learning/files";
+const lessons = new URL("../videos/vscode/lessons/", import.meta.url);
+const icon = readFileSync(
+  new URL("../videos/godot/icon.svg", import.meta.url),
+  "utf8",
+).replaceAll("\r\n", "\n");
+const godot = {
+  "project.godot": `config_version=5
+
+[application]
+
+config/name="My First Game"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.3")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+`,
+  "icon.svg": icon,
+};
+const use = {
+  godot:
+    "Unpack this ZIP. In the project list of Godot choose Import, open one of the\ntwo folders and choose project.godot.",
+  vscode:
+    "Unpack this ZIP. In VS Code choose File > Open Folder and open one of the two\nfolders.",
+};
+
+const tasks = {};
+for (const [task, { files, makes }] of Object.entries(gdscript)) {
+  const start = { ...godot, ...files };
+  const finished = {
+    ...start,
+    ...makes,
+    // This task changes the scene, not a script.
+    ...(task === "10-s2" ? { "main.tscn": c.shopScene } : {}),
+  };
+  finished["main.tscn"] ??= c.mainScene();
+  // Without a scene there is nothing to run yet.
+  if (!files)
+    start["project.godot"] = start["project.godot"].replace(
+      'run/main_scene="res://main.tscn"\n',
+      "",
+    );
+  tasks["gdscript-for-beginners-" + task] = { start, finished, use: use.godot };
+}
+for (const file of readdirSync(lessons)) {
+  const { files, makes } = (await import(new URL(file, lessons))).default;
+  if (!files && !makes) continue;
+  tasks[file.replace(".mjs", "")] = {
+    start: files ?? {},
+    finished: { ...files, ...makes },
+    use: use.vscode,
+  };
+}
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+for (const [id, { start, finished, use }] of Object.entries(tasks)) {
+  const same = JSON.stringify(start) === JSON.stringify(finished);
+  const zip = {
+    "README.txt": strToU8(
+      `${use}\n\n1-start is the project at the start of the task.\n` +
+        (same ? "" : "2-finished is the project at the end of it.\n"),
+    ),
+  };
+  const add = (folder, files) => {
+    zip[folder + "/"] = new Uint8Array();
+    for (const [name, text] of Object.entries(files))
+      zip[`${folder}/${name}`] = strToU8(text);
+  };
+  add("1-start", start);
+  if (!same) add("2-finished", finished);
+  // The same time in every run, so the files change only with their contents.
+  writeFileSync(
+    `${out}/${id}.zip`,
+    zipSync(zip, { mtime: "2026-12-26T12:00:00" }),
+  );
+}
+console.log(`Wrote ${Object.keys(tasks).length} projects to ${out}`);

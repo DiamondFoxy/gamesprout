@@ -1,0 +1,160 @@
+{
+  "id": "gdscript-for-beginners-8-s2",
+  "kind": "tutorial",
+  "title": "Input and movement: Stop at a wall",
+  "parent": "gdscript-for-beginners-8",
+  "order": 2,
+  "what": {
+    "goal": "Use a CharacterBody2D that stops at walls, and print what it hits.",
+    "why": "Walls, floors and doors only work when something can touch them.",
+    "result": "A player that slides along the wall.",
+    "image": "/learning/tasks/gdscript-for-beginners-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "move_and_slide",
+      "breadcrumb": [["Script", "player.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-8-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html",
+      "highlight": [
+        {
+          "label": "Move and stop",
+          "box": [23.83, 33.19, 56.25, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at the scene. The player is a CharacterBody2D and the wall a StaticBody2D, each with a CollisionShape2D.",
+          "where": "Scene dock ▸ Player",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "CharacterBody2D",
+              "box": [0.63, 20.28, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Open the script of the player. Bodies move in _physics_process.",
+          "where": "Script ▸ player.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SPEED := 300.0\n\nfunc _physics_process(_delta):"
+          },
+          "caption": [
+            "Bodies move in _physics_process. It runs 60 times each second."
+          ]
+        },
+        {
+          "action": "Set the velocity and let Godot move the body. There is no delta here, because move_and_slide uses it already.",
+          "where": "Script ▸ player.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvelocity = Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\") * SPEED\n\tmove_and_slide()"
+          },
+          "highlight": [
+            {
+              "label": "Move and stop",
+              "box": [23.83, 33.19, 56.25, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Print what was touched.",
+          "where": "Script ▸ player.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif get_slide_collision_count() > 0:\n\t\tprint(\"Hit: \", get_slide_collision(0).get_collider().name)"
+          },
+          "highlight": [
+            {
+              "label": "What was hit",
+              "box": [23.83, 39.86, 45.39, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and walk into the wall.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-8-s2-4.jpg",
+          "see": "The player stops, and Output says “Hit: Wall”.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Right and down together let the player slide down along the wall.",
+      "mistakes": [
+        {
+          "problem": "The player walks through the wall.",
+          "fix": "One of them has no CollisionShape2D, or the shape is empty."
+        },
+        {
+          "problem": "Output is full of the same line.",
+          "fix": "It is printed in every step while they touch. That is right here."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which node is right for a wall that never moves?",
+      "options": ["StaticBody2D", "CharacterBody2D", "Sprite2D"],
+      "correct": 0,
+      "explanation": "A Sprite2D is only a picture. A StaticBody2D is solid and stays where it is.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find move_and_slide?",
+      "options": [
+        "Run bar ▸ Movie Maker mode",
+        "Script ▸ player.gd",
+        "FileSystem dock ▸ Scripts"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ player.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at the scene. The player is a CharacterBody2D and the wall a StaticBody2D, each with a CollisionShape2D.",
+        "Open the script of the player. Bodies move in _physics_process.",
+        "Set the velocity and let Godot move the body. There is no delta here, because move_and_slide uses it already.",
+        "Print what was touched."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at the scene. The player is a CharacterBody2D and the wall a StaticBody2D, each with a CollisionShape2D. 2. Open the script of the player. Bodies move in _physics_process. 3. Set the velocity and let Godot move the body. There is no delta here, because move_and_slide uses it already. 4. Print what was touched.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-8-s2.zip"
+}

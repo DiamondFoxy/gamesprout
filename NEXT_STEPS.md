@@ -2,11 +2,11 @@
 
 ## Exact next task
 
-Write the GDScript course for beginners (section 10 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md)): syntax, variables, data types, conditions, loops, functions and classes, with a video for each task.
+Write the Luau course for beginners (section 10 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md)): syntax, tables, functions, instances, events, local and server scripts, remote events, and how Luau differs from Lua, with a video for each task.
 
-1. Write the lessons like `scripts/learning-content/tutorials-vscode.mjs`, with `second` for the second task.
-2. Record every task with `scripts/videos/godot/record.mjs`.
-3. Then the Luau course, recorded in Roblox Studio. That needs a recorder of its own.
+1. Write the lessons like `scripts/learning-content/tutorials-gdscript.mjs`, with `second` for the second task.
+2. Roblox Studio needs a recorder of its own. It has no way to hand over its picture, so its window has to be filmed, without account names in it.
+3. After that, a second GDScript course: 3D movement, animation, AI navigation, multiplayer, inventories and optimization.
 
 [VIDEO_STATUS.md](VIDEO_STATUS.md) lists the tasks without a video.
 
@@ -16,4 +16,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 056.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 057.

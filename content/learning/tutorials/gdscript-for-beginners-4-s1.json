@@ -1,0 +1,162 @@
+{
+  "id": "gdscript-for-beginners-4-s1",
+  "kind": "tutorial",
+  "title": "Repeat with loops: Place eight pictures with a loop",
+  "parent": "gdscript-for-beginners-4",
+  "order": 1,
+  "what": {
+    "goal": "Make eight sprites in a row with one block of code.",
+    "why": "Coins, bullets, stars and enemies come in crowds. A loop makes them all.",
+    "result": "Eight pictures beside each other in the game window.",
+    "image": "/learning/tasks/gdscript-for-beginners-4-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Make decisions"]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "for",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-4-s1-2.jpg",
+      "notes": "Every new Godot project has the picture icon.svg.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Eight rounds",
+          "box": [23.83, 33.19, 15.63, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Load the picture once, at the top.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PICTURE := preload(\"res://icon.svg\")"
+          },
+          "highlight": [
+            {
+              "label": "The picture",
+              "box": [23.83, 23.19, 29.14, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Start a loop with eight rounds. i is 0 in the first round and 7 in the last.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-4-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tfor i in range(8):"
+          },
+          "highlight": [
+            {
+              "label": "Eight rounds",
+              "box": [23.83, 33.19, 15.63, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "In each round, make a sprite with this picture.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar star := Sprite2D.new()\n\t\tstar.texture = PICTURE\n\t\tstar.scale = Vector2(0.6, 0.6)"
+          },
+          "caption": [
+            "In each round, make a sprite, give it the picture and make it smaller."
+          ]
+        },
+        {
+          "action": "Put each one further to the right, and add it to the scene.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-4-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tstar.position = Vector2(100 + i * 108, 270)\n\t\tadd_child(star)"
+          },
+          "highlight": [
+            {
+              "label": "Place and add",
+              "box": [23.83, 46.53, 35.23, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-4-s1-4.jpg",
+          "see": "Eight pictures in a row.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "With range(4) there are only four pictures.",
+      "mistakes": [
+        {
+          "problem": "The window is empty.",
+          "fix": "add_child is missing, or it stands outside of the loop. It needs two Tabs."
+        },
+        {
+          "problem": "All pictures are in the same place.",
+          "fix": "The position has to use i. Without it, every round gives the same number."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which numbers does range(3) give?",
+      "options": ["0, 1 and 2", "1, 2 and 3", "0, 1, 2 and 3"],
+      "correct": 0,
+      "explanation": "Counting starts at 0 and stops before 3. That still makes three rounds.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find for?",
+      "options": [
+        "Script ▸ main.gd",
+        "Inspector ▸ Theme Overrides ▸ Font Sizes",
+        "Bottom panel ▸ Debugger ▸ Profiler"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Load the picture once, at the top.",
+        "Start a loop with eight rounds. i is 0 in the first round and 7 in the last.",
+        "In each round, make a sprite with this picture.",
+        "Put each one further to the right, and add it to the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Load the picture once, at the top. 2. Start a loop with eight rounds. i is 0 in the first round and 7 in the last. 3. In each round, make a sprite with this picture. 4. Put each one further to the right, and add it to the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-4-s1.zip"
+}

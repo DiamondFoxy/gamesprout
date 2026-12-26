@@ -1,0 +1,161 @@
+{
+  "id": "gdscript-for-beginners-3-s1",
+  "kind": "tutorial",
+  "title": "Make decisions: React to the health",
+  "parent": "gdscript-for-beginners-3",
+  "order": 1,
+  "what": {
+    "goal": "Show a different message for no health, little health and enough health.",
+    "why": "A game is a long row of decisions: is the door open, was the enemy hit, is the time over?",
+    "result": "Three branches, of which exactly one runs.",
+    "image": "/learning/tasks/gdscript-for-beginners-3-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Variables and types"]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "if, elif and else",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/gdscript-for-beginners-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "if",
+          "box": [23.83, 33.19, 18.36, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Make a variable and an if. The line below runs only when the condition is true.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var health := 30\n\nfunc _ready():\n\tif health <= 0:\n\t\tprint(\"Game over\")"
+          },
+          "highlight": [
+            {
+              "label": "if",
+              "box": [23.83, 33.19, 18.36, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Add a second question. It is asked only when the first answer was no.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\telif health < 50:\n\t\tprint(\"Careful!\")"
+          },
+          "highlight": [
+            {
+              "label": "elif",
+              "box": [23.83, 39.86, 17.66, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Catch everything else.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\telse:\n\t\tprint(\"All is well\")"
+          },
+          "highlight": [
+            {
+              "label": "else",
+              "box": [23.83, 46.53, 19.69, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s1-4.jpg",
+          "see": "Careful!",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Change health to 0, then to 100, and run it each time.",
+          "where": "Script ▸ main.gd ▸ line 3",
+          "image": "/learning/photo/godot/gdscript-for-beginners-3-s1-step5.jpg",
+          "see": "“Game over”, then “All is well”.",
+          "caption": ["To practise, add a branch for exactly 100 health."]
+        }
+      ],
+      "check": "Each value of health gives exactly one message.",
+      "mistakes": [
+        {
+          "problem": "Godot complains about a single = in the condition.",
+          "fix": "Write == to compare. One = puts a value into a variable."
+        },
+        {
+          "problem": "The wrong branch runs.",
+          "fix": "The questions are asked from top to bottom. Put the narrowest one first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "health is 0. Which branches run in this script?",
+      "options": [
+        "Only the first one",
+        "The first and the second one",
+        "All three"
+      ],
+      "correct": 0,
+      "explanation": "0 is also less than 50, but elif is not asked any more when the if was true.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find if, elif and else?",
+      "options": [
+        "Script ▸ main.gd",
+        "Bottom panel ▸ Debugger ▸ Profiler",
+        "Project ▸ Export…"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Make a variable and an if. The line below runs only when the condition is true.",
+        "Add a second question. It is asked only when the first answer was no.",
+        "Catch everything else.",
+        "Press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Make a variable and an if. The line below runs only when the condition is true. 2. Add a second question. It is asked only when the first answer was no. 3. Catch everything else. 4. Press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-3-s1.zip"
+}

@@ -13,9 +13,12 @@
 - First videos that show a whole task in the real program: the six tasks of the Godot 4 course, with every step as a chapter and English and Arabic subtitles.
 - New VS Code page: open your project folder, a script or an exact line in Visual Studio Code. It also explains how to connect Unity, Godot and Unreal.
 - New course: Visual Studio Code for Games. In 12 lessons you build a small star game and learn to install, organise, debug, repair, tidy, save with Git and share it. Each of its 24 tasks has its own video with English and Arabic subtitles.
+- New course: GDScript for Beginners. In 12 lessons you go from the first line to a small coin game with a clock and a saved result. Each of its 24 tasks has its own video with English and Arabic subtitles.
+- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript and VS Code courses.
 - Start a small project for the web, Python, C#, Godot or Roblox. On a computer the app makes the folder. In the browser it is a ZIP file.
 - Save a Code Lab exercise as a project, and import scripts into Code Lab and My Code.
 - Download the code examples in lessons.
+- The search finds tasks by the names of tools and menus, such as "Input Map".
 - Long labels on step pictures stay inside the page on phones.
 - Code examples in JavaScript, HTML, JSON and terminal commands have colours and the right file ending.
 - After a jump to a sentence, the subtitles no longer show the sentence before it too.

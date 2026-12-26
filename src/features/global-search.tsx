@@ -205,7 +205,14 @@ function SearchResults({ close }: { close: () => void }) {
           kind: "Steps",
           title: step.title,
           from: lesson.title,
-          detail: lesson.title + " · " + step.text,
+          detail: [
+            lesson.title,
+            step.text,
+            // Names of tools and places, such as "Box Collider 2D".
+            indexEntry(`${lesson.id}-s${i + 1}`)?.search,
+          ]
+            .filter(Boolean)
+            .join(" · "),
           to: "/lesson/" + lesson.id + "?step=" + (i + 1),
           pro: paid(lesson),
         })),

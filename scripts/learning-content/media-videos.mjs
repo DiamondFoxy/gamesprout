@@ -1,13 +1,14 @@
-// Pictures for Visual Studio Code for Games. They come from the task videos:
-// scripts/videos/vscode/record.mjs keeps each marked moment in pictures.json.
+// Pictures of courses whose tasks all have a video. They come from the videos:
+// the recorder keeps each marked moment in scripts/videos/<program>/pictures.json.
 import { readFileSync } from "node:fs";
 
-const taken = JSON.parse(
-  readFileSync(
-    new URL("../videos/vscode/pictures.json", import.meta.url),
-    "utf8",
-  ),
-);
+const taken = (engine) =>
+  JSON.parse(
+    readFileSync(
+      new URL(`../videos/${engine}/pictures.json`, import.meta.url),
+      "utf8",
+    ),
+  );
 /** The best picture of a place that has no button of its own. */
 const shows = {
   "Go to Definition": "starIsCaught",
@@ -16,6 +17,16 @@ const shows = {
   Problems: "Message, line and column",
   "Format Document": "Tidy",
   "Copy Line Down": "Copied line",
+  for: "Eight rounds",
+  return: "The answer",
+  instantiate: "A new copy",
+  body_entered: "Listen",
+  move_and_slide: "Move and stop",
+  "Input.get_vector": "Read the keys",
+  "$ and @onready": "Find the nodes",
+  "Typed variables": "Four types",
+  "and, or and match": "Both must be true",
+  "Resource and @export": "Item",
 };
 const percent = ([x, y, w, h]) =>
   [
@@ -24,19 +35,23 @@ const percent = ([x, y, w, h]) =>
     [w, 1280],
     [h, 720],
   ].map(([value, whole]) => Math.round((value / whole) * 10000) / 100);
-const marked = ({ name, label, box, caption }) => ({
-  image: `/learning/photo/vscode/${name}.jpg`,
-  ...(box
-    ? { highlight: [{ label, box: percent(box) }] }
-    : { caption: [caption] }),
-});
+const markedIn =
+  (engine) =>
+  ({ name, label, box, caption }) => ({
+    image: `/learning/photo/${engine}/${name}.jpg`,
+    ...(box
+      ? { highlight: [{ label, box: percent(box) }] }
+      : { caption: [caption] }),
+  });
 
-export default function mediaVsCode(tutorials) {
+export function mediaOfVideos(engine, tutorials) {
+  const marked = markedIn(engine);
   return Object.fromEntries(
-    Object.entries(taken).map(([id, pictures]) => {
+    Object.entries(taken(engine)).map(([id, pictures]) => {
       const lesson = tutorials[id.slice(0, -3)];
-      const { steps, name } = (id.endsWith("-s2") ? lesson.second : lesson)
-        .vscode;
+      const { steps, name } = (id.endsWith("-s2") ? lesson.second : lesson)[
+        engine
+      ];
       const boxed = pictures.filter(({ box }) => box);
       // The picture that shows the named button, when there is one.
       const place =
@@ -48,9 +63,9 @@ export default function mediaVsCode(tutorials) {
         id,
         {
           what: `/learning/tasks/${id}.jpg`,
-          where: { vscode: marked(place) },
+          where: { [engine]: marked(place) },
           how: {
-            vscode: {
+            [engine]: {
               steps: steps.map((_, index) => {
                 const [main, ...more] = pictures.filter(
                   ({ step }) => step === index + 1,
@@ -58,7 +73,7 @@ export default function mediaVsCode(tutorials) {
                 return {
                   ...marked(main),
                   more: more.slice(0, 2).map(({ name, label }) => ({
-                    image: `/learning/photo/vscode/${name}.jpg`,
+                    image: `/learning/photo/${engine}/${name}.jpg`,
                     caption: [label],
                   })),
                 };

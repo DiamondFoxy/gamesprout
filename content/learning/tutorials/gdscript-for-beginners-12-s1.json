@@ -1,0 +1,181 @@
+{
+  "id": "gdscript-for-beginners-12-s1",
+  "kind": "tutorial",
+  "title": "Finish the coin game: Make a game with a clock",
+  "parent": "gdscript-for-beginners-12",
+  "order": 1,
+  "what": {
+    "goal": "Turn the coins into a game that you can win and lose.",
+    "why": "You have learned all the parts. Now you put them together.",
+    "result": "Five coins in ten seconds, with “You win!” or “Too slow!”.",
+    "image": "/learning/tasks/gdscript-for-beginners-12-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 27,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Send your own signal",
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Run Current Scene",
+      "breadcrumb": [["Run bar", "Run Current Scene (F6)"]],
+      "panel": "Run bar",
+      "image": "/learning/photo/godot/gdscript-for-beginners-12-s1-5.jpg",
+      "notes": "This is your final project. Try each step before you look at the video.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add two variables below score: the time that is left, and whether the game goes on.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var time_left := 10.0\nvar playing := true"
+          },
+          "highlight": [
+            {
+              "label": "Two new variables",
+              "box": [23.83, 26.53, 14.92, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Count the time down in every picture. finish does not exist yet, so its line is red for now.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tif not playing:\n\t\treturn\n\ttime_left -= delta\n\t$Time.text = \"Time: %d\" % ceili(time_left)\n\tif time_left <= 0:\n\t\tfinish(\"Too slow!\")"
+          },
+          "highlight": [
+            {
+              "label": "The clock",
+              "box": [23.83, 59.86, 31.88, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Check for the fifth coin at the end of _on_coin_collected.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif score == 5:\n\t\tfinish(\"You win!\")"
+          },
+          "highlight": [
+            {
+              "label": "The goal",
+              "box": [23.83, 79.31, 18.36, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Write finish. It shows the message and stops the player.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s1-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish(message: String):\n\tplaying = false\n\t$Time.text = message\n\t$Player.set_physics_process(false)"
+          },
+          "highlight": [
+            {
+              "label": "The end",
+              "box": [23.83, 72.64, 26.48, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and play. Then lose on purpose.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s1-5.jpg",
+          "see": "“You win!”, and “Too slow!”.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Change one rule: the time, the number of coins or the speed.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-12-s1-step6.jpg",
+          "see": "The game is easier or harder.",
+          "caption": [
+            "To practise, give the player eight seconds, or add more coins."
+          ]
+        }
+      ],
+      "check": "You can win and lose, and the clock stops in both cases.",
+      "mistakes": [
+        {
+          "problem": "You lose after you have already won.",
+          "fix": "_process has to return at once when playing is false."
+        },
+        {
+          "problem": "The clock shows many digits.",
+          "fix": "ceili rounds up to a whole number. Look at the line with $Time.text."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does _process start with if not playing: return?",
+      "options": [
+        "So the clock stands still after the end",
+        "So the game starts faster",
+        "Because _process needs a return"
+      ],
+      "correct": 0,
+      "explanation": "Without it, the time would run on and finish would be called again.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Run Current Scene?",
+      "options": [
+        "Scene dock ▸ + ▸ ProgressBar",
+        "Inspector ▸ Control ▸ Focus ▸ Neighbor",
+        "Run bar ▸ Run Current Scene (F6)"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Run bar ▸ Run Current Scene (F6). It is in the Run bar.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add two variables below score: the time that is left, and whether the game goes on.",
+        "Count the time down in every picture. finish does not exist yet, so its line is red for now.",
+        "Check for the fifth coin at the end of _on_coin_collected.",
+        "Write finish. It shows the message and stops the player."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add two variables below score: the time that is left, and whether the game goes on. 2. Count the time down in every picture. finish does not exist yet, so its line is red for now. 3. Check for the fifth coin at the end of _on_coin_collected. 4. Write finish. It shows the message and stops the player.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-12-s1.zip"
+}

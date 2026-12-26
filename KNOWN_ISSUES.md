@@ -37,6 +37,9 @@
 - The VS Code course was recorded with VS Code 1.148 on Windows. The built-in browser and its debugger are new; older versions do not have them. The steps were not tried on macOS or Linux.
 - The videos of the course do not show the setup program, because VS Code was already installed. They show VS Code's own small window for choosing a folder, not the one of Windows. The chat of VS Code is switched off in them.
 - In the last part of "Open scripts from Godot", VS Code is opened by the recorder with the project, not by the double click in Godot.
+- The GDScript course was recorded with Godot 4.8. The window of the running game is placed on top of the editor afterwards, with a title of ours, "Game window". Its pictures are the real ones of the game.
+- In the video about breakpoints, the Debugger also lists "Recorder". That is the helper that makes the video, and learners do not have it.
+- The projects to download were started in Godot 4.8. They ask for 4.3 or newer, but older versions were not tried.
 - Code Lab checks look for words in a script. They do not run it, also when it comes from VS Code.
 
 **Short videos**

@@ -1,0 +1,163 @@
+{
+  "id": "gdscript-for-beginners-10-s2",
+  "kind": "tutorial",
+  "title": "Classes and resources: Describe an item in the Inspector",
+  "parent": "gdscript-for-beginners-10",
+  "order": 2,
+  "what": {
+    "goal": "Make a resource for items and fill it in without writing code.",
+    "why": "Designers can change prices and names, and nobody has to touch a script.",
+    "result": "A sword for 50 coins, made in the Inspector.",
+    "image": "/learning/tasks/gdscript-for-beginners-10-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 23,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Resource and @export",
+      "breadcrumb": [["Inspector", "Item"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/gdscript-for-beginners-10-s2-3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html",
+      "highlight": [
+        {
+          "label": "Item",
+          "box": [88.28, 25.83, 10.39, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open item.gd. It extends Resource, and @export shows a variable in the Inspector.",
+          "where": "FileSystem ▸ item.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "class_name Item\nextends Resource\n\n@export var title := \"Item\"\n@export var price := 10"
+          },
+          "highlight": [
+            {
+              "label": "A resource",
+              "box": [45.94, 16.53, 11.56, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd. It asks for an item.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Node2D\n\n@export var item: Item\n\nfunc _ready():\n\tprint(item.title, \" costs \", item.price)"
+          },
+          "highlight": [
+            {
+              "label": "A place for an item",
+              "box": [45.94, 23.19, 15.63, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Select Main, click the empty place beside Item and choose Item below New.",
+          "where": "Inspector ▸ Item",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Item",
+              "box": [88.28, 25.83, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write Sword as the title and 50 as the price.",
+          "where": "Inspector ▸ Item ▸ Title",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Title",
+              "box": [88.28, 34.31, 10.08, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gdscript-for-beginners-10-s2-5.jpg",
+          "see": "Sword costs 50",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You can change the price without opening a script.",
+      "mistakes": [
+        {
+          "problem": "Item is missing in the Inspector.",
+          "fix": "Save both scripts and select Main again."
+        },
+        {
+          "problem": "The game stops with “null instance”.",
+          "fix": "The place is still empty. Choose Item below New first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does @export do?",
+      "options": [
+        "It shows the variable in the Inspector",
+        "It makes a ZIP file of the game",
+        "It sends the value to other players"
+      ],
+      "correct": 0,
+      "explanation": "So each node or resource can have its own value.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Resource and @export?",
+      "options": [
+        "Inspector ▸ Item",
+        "Scene dock ▸ + ▸ MultiplayerSpawner",
+        "Scene dock ▸ + ▸ MultiplayerSynchronizer"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Inspector ▸ Item. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open item.gd. It extends Resource, and @export shows a variable in the Inspector.",
+        "Open main.gd. It asks for an item.",
+        "Select Main, click the empty place beside Item and choose Item below New.",
+        "Write Sword as the title and 50 as the price."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open item.gd. It extends Resource, and @export shows a variable in the Inspector. 2. Open main.gd. It asks for an item. 3. Select Main, click the empty place beside Item and choose Item below New. 4. Write Sword as the title and 50 as the price.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gdscript-for-beginners-10-s2.zip"
+}

@@ -34,7 +34,7 @@ const plan = [
     9,
     ["Unreal Engine 5 Blueprints", "Enemy AI & Behavior Trees"],
   ],
-  ["Godot", 10, ["Godot 4 Fundamentals"]],
+  ["Godot", 10, ["Godot 4 Fundamentals", "GDScript for Beginners"]],
   ["Roblox Studio", 10, ["Roblox Studio Starter"]],
   ["GameMaker", 8, ["GameMaker Starter"]],
   ["Clickteam Fusion 2.5", 8, ["Clickteam Fusion Starter"]],

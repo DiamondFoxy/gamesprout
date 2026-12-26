@@ -4,11 +4,18 @@ var at := Vector2(480, 500)
 var cursor: Polygon2D
 var last := 0
 var ask := ""
+var folder := ""
+var last_frame := 0.0
 
 func _ready():
 	ask = ProjectSettings.globalize_path("res://.rec/ask.json")
 	layer = 100
-	get_window().position = DisplayServer.screen_get_position(DisplayServer.get_primary_screen()) + Vector2i(480, 300)
+	# Beside all screens, like the editor. The recorder puts both together.
+	get_window().position = Vector2i(14000, 300)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if FileAccess.file_exists("res://.rec/film.txt"):
+		folder = FileAccess.get_file_as_string("res://.rec/film.txt")
+		RenderingServer.frame_post_draw.connect(film)
 	get_window().mouse_passthrough = true
 	cursor = Polygon2D.new()
 	cursor.polygon = PackedVector2Array([Vector2(0,0),Vector2(0,32),Vector2(8,25),Vector2(13,37),Vector2(18,35),Vector2(13,23),Vector2(24,23)])
@@ -20,7 +27,6 @@ func _ready():
 	cursor.scale = Vector2.ONE / get_viewport().get_final_transform().get_scale()
 	cursor.visible = false
 	add_child(cursor)
-	come_to_front()
 	# What the game before this one was asked.
 	if FileAccess.file_exists(ask):
 		last = int(JSON.parse_string(FileAccess.get_file_as_string(ask)).n)
@@ -38,14 +44,23 @@ func _ready():
 		done.store_string(str(last))
 		done.close()
 
-## Windows can open the game behind the editor.
-func come_to_front():
-	for pause in [0.1, 0.4, 0.8]:
-		await wait(pause)
-		get_window().always_on_top = false
-		get_window().always_on_top = true
+## Keeps the picture that the game just drew, about 30 times a second.
+func film():
+	var t := Time.get_unix_time_from_system()
+	if t - last_frame < 0.031: return
+	last_frame = t
+	var im := get_window().get_texture().get_image()
+	var file := "%s/g-%.3f.jpg" % [folder, t]
+	WorkerThreadPool.add_task(func():
+		im.convert(Image.FORMAT_RGB8)
+		im.save_jpg(file, 0.92))
 
 func wait(s: float): await get_tree().create_timer(s).timeout
+func press(k: String, down: bool):
+	var e := InputEventKey.new()
+	e.keycode = OS.find_keycode_from_string(k); e.physical_keycode = e.keycode; e.pressed = down
+	Input.parse_input_event(e)
+
 func act(op: Array):
 	match op[0]:
 		"shot":
@@ -71,10 +86,22 @@ func act(op: Array):
 				e.position = real; e.global_position = real; e.button_index = MOUSE_BUTTON_LEFT; e.pressed = down
 				Input.parse_input_event(e)
 				await wait(0.12)
+		"chase": # Walks to all children of a node, for so many seconds.
+			var end := Time.get_ticks_msec() + int(op[2]) * 1000
+			var player: Node2D = get_tree().current_scene.get_node("Player")
+			var held := {}
+			while Time.get_ticks_msec() < end:
+				var goals := get_tree().current_scene.get_node(op[1]).get_children().filter(func(x): return not x.is_queued_for_deletion())
+				if goals.is_empty(): break
+				goals.sort_custom(func(a, b): return player.position.distance_to(a.position) < player.position.distance_to(b.position))
+				var way: Vector2 = goals[0].position - player.position
+				var want := {"Right": way.x > 6, "Left": way.x < -6, "Down": way.y > 6, "Up": way.y < -6}
+				for k in want: if want[k] != held.get(k, false):
+					press(k, want[k])
+					held[k] = want[k]
+				await get_tree().physics_frame
+			for k in held: press(k, false)
 		"hold": # keys, seconds
 			for down in [true, false]:
-				for k in op[1]:
-					var e := InputEventKey.new()
-					e.keycode = OS.find_keycode_from_string(k); e.physical_keycode = e.keycode; e.pressed = down
-					Input.parse_input_event(e)
+				for k in op[1]: press(k, down)
 				if down: await wait(op[2])

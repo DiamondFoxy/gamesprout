@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and at least 40 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(276);
+    expect(count("tutorial")).toBe(300);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBeGreaterThanOrEqual(40);
   });
@@ -76,7 +76,7 @@ describe("structured learning content", () => {
 
   it("keeps the Roblox, GameMaker, Clickteam, Blender, own-engine and VS Code courses to their own engine", () => {
     const own = items.filter((item) => item.engines);
-    expect(own).toHaveLength(86);
+    expect(own).toHaveLength(110);
     for (const item of own) {
       const [engine] = item.engines!;
       expect(item.id).toMatch(
@@ -86,6 +86,7 @@ describe("structured learning content", () => {
           clickteam: /^clickteam-fusion-starter-\d-s[12]$/,
           blender: /^blender-for-games-\d-s[12]$/,
           custom: /^build-your-own-engine-\d-s[12]$/,
+          godot: /^gdscript-for-beginners-\d+-s[12]$/,
           vscode: /^visual-studio-code-for-games-\d+-s[12]$/,
         }[
           engine as
@@ -95,6 +96,7 @@ describe("structured learning content", () => {
             | "blender"
             | "custom"
             | "vscode"
+            | "godot"
         ],
       );
       expect([
@@ -104,6 +106,7 @@ describe("structured learning content", () => {
         "blender",
         "custom",
         "vscode",
+        "godot",
       ]).toContain(engine);
       expect(Object.keys(item.where)).toEqual([engine]);
       expect(Object.keys(item.how)).toEqual([engine]);
