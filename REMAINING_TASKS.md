@@ -5,11 +5,11 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 1. **Arabic, last part:** have a fluent speaker review `src/i18n/ar.json`. Then translate the lessons, one course at a time.
 2. **Free resources, upkeep:** check the licences again every six months. `pnpm content:check` lists the ones that are due.
 3. **Pricing, second part:** regional prices, real payments (web and app stores), and optional online AI with your own key. The owner must choose a payment provider first.
-4. **Interactive workspaces:** Physics, Animation and Cinematics Labs are done, and they save your work. The Animation Lab has bones, and sprite sheets that can be your own pictures. The Physics Lab has joints, and the Cinematics Lab has camera blends. The Animation Lab also has 3D basics. Pulling with a finger is tested with touch events. A real phone still needs the owner. Every lab and main page can be read in every colour theme.
+4. **Interactive workspaces:** Physics, Animation and Cinematics Labs are done, and they save your work. The Animation Lab has bones, and sprite sheets that can be your own pictures. The Physics Lab has joints and hitboxes, and the Cinematics Lab has camera blends. The Animation Lab also has 3D basics. Pulling with a finger is tested with touch events. A real phone still needs the owner. Every lab and main page can be read in every colour theme.
 5. **More engine courses:** Roblox, GameMaker and Clickteam are done. Other engines need to be installed here first, so the lessons can be checked.
 6. **Longer courses:** the game AI, multiplayer, audio, Blender and own-engine courses are done. Unreal steps in the longer courses still need a test in Unreal.
 7. **Figma design system:** done. Components in the other themes need a paid Figma plan or a copy for each theme.
-8. **Videos:** done for every tab of the labs and for the AI Assistant. Other screens, spoken words and an Arabic recording could be added later.
+8. **Videos:** done for every tab of the labs except Hitboxes in the Physics Lab, and for the AI Assistant. Other screens, spoken words and an Arabic recording could be added later.
 9. **AI on Linux:** done with the RPM and the AppImage on Fedora, and with the .deb on Ubuntu 24.04. A graphics card, macOS and real computers with little memory remain.
 10. **More Linux packages:** the RPM is done for Fedora 44 (64-bit Intel and AMD). The rest needs the owner, see PACKAGING.md: Flatpak, Snap, AUR and Nix. List each as built only after a real build.
 11. **Admin AI page:** done, for each device. One setting for many devices would need the online accounts.
@@ -25,8 +25,8 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 5. GDScript and Luau: the courses for beginners are done. A second GDScript course (3D movement, animation, navigation, multiplayer, inventories, optimization) remains.
 6. Game Planner with draw.io files, 18 diagrams and 23 kinds of games: done. A video for each of these 41 remains. There is one video about the planner.
 7. Plans and diagrams from an idea, and changes of a diagram with words: done. A video about them remains.
-8. 2D and 3D lighting in Godot: done, with a video for each task. Lighting in the other engines remains. Then courses about characters, hitboxes, sound, optimization, large maps, subtitles. See [COURSE_STATUS.md](COURSE_STATUS.md).
-9. A video for every task. The way of working is ready for Godot, VS Code and Roblox Studio, and 110 are done. Other programs need their own recorder. See [VIDEO_STATUS.md](VIDEO_STATUS.md).
+8. 2D and 3D lighting in Godot: done, with a video for each task. Lighting in the other engines remains. Hitboxes in Godot: done, with an interactive part in the Physics Lab. Character modeling (Blender) remains. Then courses about sound, optimization, large maps, subtitles. See [COURSE_STATUS.md](COURSE_STATUS.md).
+9. A video for every task. The way of working is ready for Godot, VS Code and Roblox Studio, and 128 are done. Other programs need their own recorder. See [VIDEO_STATUS.md](VIDEO_STATUS.md).
 10. Glossary up to 500 terms.
 11. Figma pages for the new screens.
 

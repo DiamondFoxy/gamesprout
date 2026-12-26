@@ -1,0 +1,174 @@
+{
+  "id": "hitboxes-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Hitbox and hurtbox: Make the sword dangerous",
+  "parent": "hitboxes-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Add a hitbox to the sword that finds every hurtbox.",
+    "why": "With one hitbox script, every sword, trap and fireball in your game can do damage.",
+    "result": "A dummy that loses 10 with every strike.",
+    "image": "/learning/tasks/hitboxes-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Hitbox",
+      "breadcrumb": [["Scene dock", "Sword", "+", "Area2D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/hitboxes-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html",
+      "highlight": [
+        {
+          "label": "Create",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add an Area2D to Sword and name it Hitbox.",
+          "where": "Scene dock ▸ Sword ▸ +",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Give it a CollisionShape2D named Shape, with a RectangleShape2D of 16 by 62. Set Position Y to −44, so it lies on the blade.",
+          "where": "Scene dock ▸ Hitbox ▸ +",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Shape",
+              "box": [96.33, 25.83, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-2-s2-3.jpg",
+              "caption": ["Size"]
+            },
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-2-s2-4.jpg",
+              "caption": ["Position"]
+            }
+          ]
+        },
+        {
+          "action": "Give Hitbox a script. @export shows the damage in the Inspector.",
+          "where": "Script ▸ hitbox.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s2-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "class_name Hitbox\nextends Area2D\n\n@export var damage := 10"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Listen for other areas. Only a Hurtbox has to take the damage.",
+          "where": "Script ▸ hitbox.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s2-6.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tarea_entered.connect(_on_area_entered)\n\nfunc _on_area_entered(area):\n\tif area is Hurtbox:\n\t\tarea.take(damage, global_position)"
+          },
+          "highlight": [
+            {
+              "label": "The hit",
+              "box": [23.83, 43.19, 29.14, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and strike twice with Space.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s2-7.jpg",
+          "see": "The dummy goes from 100 to 80.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The number above the dummy falls by 10 with each strike.",
+      "mistakes": [
+        {
+          "problem": "“Hurtbox” is not declared.",
+          "fix": "hurtbox.gd has to begin with class_name Hurtbox. It is already in this project."
+        },
+        {
+          "problem": "The sword swings through the dummy.",
+          "fix": "The shape is at the wrong place. The next lessons show how to see it in the game."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who has the hitbox?",
+      "options": [
+        "The weapon or the trap",
+        "The one who is hurt",
+        "The ground"
+      ],
+      "correct": 0,
+      "explanation": "Hitbox hits, hurtbox hurts. Many characters have both.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Hitbox?",
+      "options": [
+        "Scene dock ▸ Right-click node ▸ Attach Script",
+        "Scene dock ▸ + ▸ TileMapLayer",
+        "Scene dock ▸ Sword ▸ + ▸ Area2D"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene dock ▸ Sword ▸ + ▸ Area2D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add an Area2D to Sword and name it Hitbox.",
+        "Give it a CollisionShape2D named Shape, with a RectangleShape2D of 16 by 62. Set Position Y to −44, so it lies on the blade.",
+        "Give Hitbox a script. @export shows the damage in the Inspector.",
+        "Listen for other areas. Only a Hurtbox has to take the damage."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add an Area2D to Sword and name it Hitbox. 2. Give it a CollisionShape2D named Shape, with a RectangleShape2D of 16 by 62. Set Position Y to −44, so it lies on the blade. 3. Give Hitbox a script. @export shows the damage in the Inspector. 4. Listen for other areas. Only a Hurtbox has to take the damage.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-2-s2.zip"
+}

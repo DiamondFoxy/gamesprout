@@ -107,7 +107,10 @@ test("continues where the learner stopped, with speed, subtitles and notes", asy
   // Seen to the end: the next time starts from the beginning.
   await place(page).focus();
   await page.keyboard.press("End");
-  await video(page).evaluate((element: HTMLVideoElement) => element.play());
+  // It plays already. When it has ended by now, play() would start it again.
+  await video(page).evaluate((element: HTMLVideoElement) => {
+    if (!element.ended) void element.play();
+  });
   await expect(page.getByText("You watched this video.")).toBeVisible();
   await page.waitForTimeout(700);
   await page.reload();

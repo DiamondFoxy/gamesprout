@@ -1,0 +1,157 @@
+{
+  "id": "hitboxes-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Fast shots and 3D: Catch a fast arrow",
+  "parent": "hitboxes-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Repair an arrow that is so fast that it jumps over its target.",
+    "why": "Every shooter meets this fault. It appears by chance, and is hard to find when you do not know it.",
+    "result": "An arrow that never misses, at any speed.",
+    "image": "/learning/tasks/hitboxes-in-godot-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Tunneling and rays",
+      "breadcrumb": [["Script", "arrow.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/hitboxes-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and shoot three times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s1-1.jpg",
+          "see": "The dummy still has 100.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open arrow.gd. The arrow moves 180 pixels in one step, and the dummy is only 40 wide. Delete everything below SPEED.",
+          "where": "Script ▸ arrow.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s1-step2.jpg",
+          "caption": ["Open arrow.gd. We replace everything below SPEED."]
+        },
+        {
+          "action": "Send a ray along the way of this step, before the arrow moves.",
+          "where": "Script ▸ arrow.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _physics_process(delta):\n\tvar way := Vector2(SPEED * delta, 0)\n\tvar ray := PhysicsRayQueryParameters2D.create(position, position + way, collision_mask)\n\tray.collide_with_areas = true\n\tvar hit := get_world_2d().direct_space_state.intersect_ray(ray)"
+          },
+          "highlight": [
+            {
+              "label": "Look first",
+              "box": [23.83, 33.19, 62.34, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "When the ray meets a hurtbox, it takes the damage. Otherwise the arrow flies on.",
+          "where": "Script ▸ arrow.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif hit and hit.collider is Hurtbox:\n\t\thit.collider.take(damage, position)\n\t\tqueue_free()\n\tposition += way\n\tif position.x > 2000:\n\t\tqueue_free()"
+          },
+          "caption": [
+            "When the ray meets a Hurtbox, it takes the damage. Otherwise the arrow flies on."
+          ]
+        },
+        {
+          "action": "Press F6 and shoot three times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s1-3.jpg",
+          "see": "The dummy has 70.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Every shot counts, also when you double the speed.",
+      "mistakes": [
+        {
+          "problem": "The ray hits nothing.",
+          "fix": "Rays skip areas by default. collide_with_areas has to be true."
+        },
+        {
+          "problem": "Each arrow counts twice.",
+          "fix": "The arrow still listens for area_entered. Its _ready must not call super() here."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is tunneling?",
+      "options": [
+        "A fast thing jumps over another between two steps",
+        "A thing gets stuck in a wall",
+        "Two hitboxes hit at the same time"
+      ],
+      "correct": 0,
+      "explanation": "Physics only looks 60 times in a second. What lies between two places is never seen.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Tunneling and rays?",
+      "options": [
+        "AssetLib ▸ Search ▸ billing",
+        "Scene dock ▸ + ▸ Button",
+        "Script ▸ arrow.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ arrow.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and shoot three times.",
+        "Open arrow.gd. The arrow moves 180 pixels in one step, and the dummy is only 40 wide. Delete everything below SPEED.",
+        "Send a ray along the way of this step, before the arrow moves.",
+        "When the ray meets a hurtbox, it takes the damage. Otherwise the arrow flies on."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and shoot three times. 2. Open arrow.gd. The arrow moves 180 pixels in one step, and the dummy is only 40 wide. Delete everything below SPEED. 3. Send a ray along the way of this step, before the arrow moves. 4. When the ray meets a hurtbox, it takes the damage. Otherwise the arrow flies on.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-7-s1.zip"
+}

@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 649 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 678 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 869 passed. 43 skipped: some need a live server, some because the feature is not on phones, 13 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 896 passed. 44 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Hitbox course and lab** (checkpoint 062)
+
+- All 18 videos were recorded in the real Godot 4.8. Pictures from the whole length of each were looked at, and also the scenes that the recorder made.
+- The projects were played with real key presses before the recording, to check each number that the lessons name. The 36 projects from the ZIP downloads were opened and run in Godot without an error.
+- Two videos could not be recorded at first, because the recorder did not reach the last rows of a list. Two were recorded again: one showed errors of the editor and the game writing the same files, and in the other the time was read in a wrong way. It had promised half of the time. Measured properly it is 0.94 ms before and 0.71 ms after, and 1.1 and 0.9 ms during the recording. The lesson no longer says "half".
+- The lab was tested on desktop and phone size, by touch, in every colour theme and in Arabic. This found a picture that covered the sliders on phones, and a time bar that was not filled. Both are repaired.
+- In the full run, 895 browser tests passed and one about the video player failed. The test was wrong: it pressed play again after the video had already ended, so the video began again. After the repair it passed 20 times in a row. The full run was not repeated for this.
+- The Windows run also saves an attack in the lab, restores it from a backup and opens it.
 
 **Course about 3D lighting** (checkpoint 061)
 

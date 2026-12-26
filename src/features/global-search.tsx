@@ -258,6 +258,14 @@ function SearchResults({ close }: { close: () => void }) {
       },
       {
         kind: "Resources",
+        title: tr("Hitboxes"),
+        detail: tr(
+          "Strike a target in 2D and 3D in the Physics Lab: hitbox and hurtbox",
+        ),
+        to: "/physics?tab=hits",
+      },
+      {
+        kind: "Resources",
         title: tr("Animation Lab"),
         detail: tr("Try keyframes, easing and frame rate"),
         to: "/animation",

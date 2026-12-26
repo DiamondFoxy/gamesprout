@@ -49,6 +49,15 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Hitboxes in Godot, and the Hitboxes part of the Physics Lab**
+
+- Recorded and tested with Godot 4.8 on Windows only. Older versions and other systems were not tried.
+- The task about online games shows the idea on one computer. It has no real network, no lost messages and no cheaters.
+- The time with 400 hurtboxes fell from about 1.1 to 0.9 ms on a Ryzen 9 7900X. A phone or an old computer was not measured.
+- Only one task is in 3D, with a robot of simple boxes. Hitboxes that follow the bones of a character are explained, but not shown.
+- The lab is a simple model: a strike is one straight box and hits once. We did not find a setting to show all boxes in the pages of Unreal's manual that we read, and the lab says so.
+- The lab part has no video yet.
+
 **Course 3D Lighting in Godot**
 
 - It needs Godot 4.8, because of the area light. It was recorded and tested only on Windows with the Forward+ renderer. SDFGI and volumetric fog do not work with the other renderers.

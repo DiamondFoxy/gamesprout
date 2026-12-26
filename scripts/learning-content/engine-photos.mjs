@@ -615,6 +615,7 @@ export const coursePhotos = {
   "luau-for-beginners": "/learning/tasks/luau-for-beginners-12-s1.jpg",
   "2d-lighting-in-godot": "/learning/tasks/2d-lighting-in-godot-6-s1.jpg",
   "3d-lighting-in-godot": "/learning/tasks/3d-lighting-in-godot-7-s1.jpg",
+  "hitboxes-in-godot": "/learning/tasks/hitboxes-in-godot-8-s1.jpg",
   "visual-studio-code-for-games":
     "/learning/tasks/visual-studio-code-for-games-3-s1.jpg",
 };

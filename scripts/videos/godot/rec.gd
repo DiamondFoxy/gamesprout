@@ -20,6 +20,7 @@ var step := 0
 var last_frame := 0.0
 var jobs := []
 var filming := false
+var scrolled: TreeItem
 
 ## Keeps the picture that the editor just drew, about 30 times a second.
 func film():
@@ -147,10 +148,15 @@ func screen(c: Control, rect: Rect2) -> Rect2:
 	if w != root: place.position += Vector2(w.position)
 	return place
 
-func tree_item(item: TreeItem, text: String) -> TreeItem:
+## The entry with this text: the first, the one after `skip` others, or the one below a parent.
+func tree_item(item: TreeItem, text: String, skip := 0, under := "") -> TreeItem:
 	while item:
 		for col in item.get_tree().columns:
-			if item.get_text(col).strip_edges() == text and item.is_visible_in_tree(): return item
+			if item.get_text(col).strip_edges() == text and item.is_visible_in_tree():
+				var above := item.get_parent()
+				if under != "" and (above == null or above.get_text(0).strip_edges() != under): continue
+				if skip == 0: return item
+				skip -= 1
 		item = item.get_next_visible()
 	return null
 
@@ -192,7 +198,7 @@ func find(t: Dictionary) -> Rect2:
 		if t.has("cls") and not c.is_class(t.cls): continue
 		if t.has("item"):
 			if not c is Tree: continue
-			var item := tree_item((c as Tree).get_root(), t.item)
+			var item := tree_item((c as Tree).get_root(), t.item, int(t.get("nth", 0)), t.get("under", ""))
 			if item == null: continue
 			var area := (c as Tree).get_item_area_rect(item, 0)
 			if t.has("button"):
@@ -204,7 +210,9 @@ func find(t: Dictionary) -> Rect2:
 			# A scrolled list is asked which row lies where.
 			if (c as Tree).get_scroll().y > 0 or area.end.y > c.size.y - 40:
 				var rows := range(4, int(c.size.y) - 24, 3).filter(func(y): return (c as Tree).get_item_at_position(Vector2(c.size.x / 2, y)) == item)
-				if rows.size() < 6:
+				# A part of it can lie below the names of its parents. The last ones cannot go higher.
+				if rows.size() < 11 and (scrolled != item or rows.size() < 5):
+					scrolled = item
 					(c as Tree).scroll_to_item(item, true)
 					return Rect2()
 				area.position.y = rows[0]
@@ -387,6 +395,7 @@ func act(op: Array):
 				await act(["click", {"section": op[1]}])
 				await wait(0.3)
 		"free": # Releases the chain beside numbers.
+			if find({"prop": op[1], "child": "TextureButton"}).size.x < 1: return
 			var link := await place({"prop": op[1], "child": "TextureButton"})
 			var chain: BaseButton = null
 			var found: Array[Node] = []

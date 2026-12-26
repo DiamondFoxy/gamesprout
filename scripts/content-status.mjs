@@ -40,7 +40,7 @@ const plan = [
   ["Clickteam Fusion 2.5", 8, ["Clickteam Fusion Starter"]],
   ["Blender and character modeling", 10, ["Blender for Games"]],
   ["Cascadeur and animation", 8, ["2D Game Art & Animation"]],
-  ["Physics and game mechanics", 8, []],
+  ["Physics and game mechanics", 8, ["Hitboxes in Godot"]],
   [
     "Lighting, graphics and shaders",
     8,

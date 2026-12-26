@@ -1,0 +1,183 @@
+{
+  "id": "hitboxes-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Arrows and weak points: Aim for the head",
+  "parent": "hitboxes-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Split the hurtbox into head and body, and let the head count twice.",
+    "why": "Weak points reward good aim. Many games live from this one decision.",
+    "result": "10 for the body and 20 for the head.",
+    "image": "/learning/tasks/hitboxes-in-godot-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Head and body",
+      "breadcrumb": [["Scene dock", "Dummy", "+", "Area2D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html",
+      "highlight": [
+        {
+          "label": "Size",
+          "box": [88.28, 34.31, 10.08, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open hurtbox.gd. Add a factor and multiply the damage by it.",
+          "where": "Script ▸ hurtbox.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "signal hurt(damage: int, from: Vector2)\n@export var factor := 1.0\n\nfunc take(damage: int, from: Vector2):\n\thurt.emit(roundi(damage * factor), from)"
+          },
+          "caption": [
+            "Open hurtbox.gd. factor says how much a place hurts. Usually it is 1."
+          ]
+        },
+        {
+          "action": "Select the Shape of the Hurtbox. Make it 40 by 60 and set Position Y to 20. This is the body.",
+          "where": "Inspector ▸ Shape ▸ Size, and Transform ▸ Position",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Size",
+              "box": [88.28, 34.31, 10.08, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-2.jpg",
+              "caption": ["Position"]
+            }
+          ]
+        },
+        {
+          "action": "Add a second Area2D to Dummy and name it Head. Give it a CollisionShape2D with a CircleShape2D: Radius 19, Position Y −28.",
+          "where": "Scene dock ▸ Dummy ▸ +",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Shape",
+              "box": [96.33, 25.83, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-4.jpg",
+              "caption": ["Radius"]
+            },
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-5.jpg",
+              "caption": ["Position"]
+            }
+          ]
+        },
+        {
+          "action": "Select Head. Drag hurtbox.gd onto Script and set Factor to 2.",
+          "where": "Inspector ▸ Script and Factor",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-6.jpg",
+          "highlight": [
+            {
+              "label": "Factor",
+              "box": [88.28, 25.69, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In dummy.gd, listen to the head too.",
+          "where": "Script ▸ dummy.gd ▸ _ready",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Head.hurt.connect(_on_hurt)"
+          },
+          "caption": ["In dummy.gd, listen to the head too."]
+        },
+        {
+          "action": "Press F6. Shoot from the ground, then climb onto the box and shoot again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s2-7.jpg",
+          "see": "First 90, then 70.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The arrow from the box takes twice as much.",
+      "mistakes": [
+        {
+          "problem": "One arrow takes 30.",
+          "fix": "The two shapes overlap, and it hits both. Leave a small gap between them."
+        },
+        {
+          "problem": "The head counts only once.",
+          "fix": "Factor is still 1 at Head, or it was changed at Hurtbox."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A dragon should take only half of the damage at its scales. What do you do?",
+      "options": [
+        "Give the hurtbox of the scales a factor of 0.5",
+        "Make the dragon larger",
+        "Remove the hurtbox of the scales"
+      ],
+      "correct": 0,
+      "explanation": "The hitbox does not need to know about it. Each hurtbox answers for its own place.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Head and body?",
+      "options": [
+        "Scene dock ▸ Dummy ▸ + ▸ Area2D",
+        "Scene dock ▸ Main ▸ + ▸ OmniLight3D",
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight3D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ Dummy ▸ + ▸ Area2D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open hurtbox.gd. Add a factor and multiply the damage by it.",
+        "Select the Shape of the Hurtbox. Make it 40 by 60 and set Position Y to 20. This is the body.",
+        "Add a second Area2D to Dummy and name it Head. Give it a CollisionShape2D with a CircleShape2D: Radius 19, Position Y −28.",
+        "Select Head. Drag hurtbox.gd onto Script and set Factor to 2."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open hurtbox.gd. Add a factor and multiply the damage by it. 2. Select the Shape of the Hurtbox. Make it 40 by 60 and set Position Y to 20. This is the body. 3. Add a second Area2D to Dummy and name it Head. Give it a CollisionShape2D with a CircleShape2D: Radius 19, Position Y −28. 4. Select Head. Drag hurtbox.gd onto Script and set Factor to 2.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-5-s2.zip"
+}

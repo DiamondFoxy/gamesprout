@@ -1,0 +1,178 @@
+{
+  "id": "hitboxes-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Hitbox and hurtbox: Make the hero vulnerable",
+  "parent": "hitboxes-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Add a hurtbox, the area in which something can hurt.",
+    "why": "The body is for walls. Pain needs an area of its own, which can be smaller, larger, or switched off.",
+    "result": "Spikes that take 10 of the health.",
+    "image": "/learning/tasks/hitboxes-in-godot-2-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Hurtbox",
+      "breadcrumb": [["Scene dock", "Hero", "+", "Area2D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and walk over the spikes.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-1.jpg",
+          "see": "Nothing happens.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add an Area2D to Hero and name it Hurtbox. Give it a CollisionShape2D named Shape, with a RectangleShape2D of 40 by 88.",
+          "where": "Scene dock ▸ Hero ▸ +",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-3.jpg",
+              "caption": ["Shape"]
+            },
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-4.jpg",
+              "caption": ["Size"]
+            }
+          ]
+        },
+        {
+          "action": "Select Hurtbox, press the button with the scroll and switch Template off. Write the script.",
+          "where": "Script ▸ hurtbox.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "class_name Hurtbox\nextends Area2D\n\nsignal hurt(damage: int, from: Vector2)\n\nfunc take(damage: int, from: Vector2):\n\thurt.emit(damage, from)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-6.jpg",
+              "caption": ["Signal and take"]
+            }
+          ]
+        },
+        {
+          "action": "Open hero.gd and add the reaction below the variable health.",
+          "where": "Script ▸ hero.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\t$Hurtbox.hurt.connect(_on_hurt)\n\nfunc _on_hurt(damage, _from):\n\thealth -= damage\n\t$Health.text = str(health)"
+          },
+          "caption": [
+            "In hero.gd, connect the signal. Each hit lowers the health and shows it."
+          ]
+        },
+        {
+          "action": "Press F6 and walk over the spikes again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-2-s1-7.jpg",
+          "see": "The number above the hero is 90.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Each time you walk onto the spikes, you lose 10.",
+      "mistakes": [
+        {
+          "problem": "The game stops with “null instance”.",
+          "fix": "The node has to be named Hurtbox exactly, and lie below Hero."
+        },
+        {
+          "problem": "The number does not change.",
+          "fix": "The Area2D needs a CollisionShape2D with a shape. Look for a yellow triangle."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is a hurtbox?",
+      "options": [
+        "The area in which a character can be hit",
+        "The area that deals damage",
+        "The box that stops at walls"
+      ],
+      "correct": 0,
+      "explanation": "It belongs to the one who suffers. The other half, the hitbox, belongs to the weapon.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Hurtbox?",
+      "options": [
+        "Scene dock ▸ + ▸ Timer",
+        "Scene dock ▸ Right-click node ▸ Attach Script",
+        "Scene dock ▸ Hero ▸ + ▸ Area2D"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene dock ▸ Hero ▸ + ▸ Area2D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and walk over the spikes.",
+        "Add an Area2D to Hero and name it Hurtbox. Give it a CollisionShape2D named Shape, with a RectangleShape2D of 40 by 88.",
+        "Select Hurtbox, press the button with the scroll and switch Template off. Write the script.",
+        "Open hero.gd and add the reaction below the variable health."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and walk over the spikes. 2. Add an Area2D to Hero and name it Hurtbox. Give it a CollisionShape2D named Shape, with a RectangleShape2D of 40 by 88. 3. Select Hurtbox, press the button with the scroll and switch Template off. Write the script. 4. Open hero.gd and add the reaction below the variable health.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-2-s1.zip"
+}

@@ -1,0 +1,161 @@
+{
+  "id": "hitboxes-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Attack and damage: Feel the damage",
+  "parent": "hitboxes-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Show each hit with a flash, protect the dummy for a moment, and let it disappear at 0.",
+    "why": "Players look at the fight, not at numbers. A flash tells them at once that they have hit.",
+    "result": "A dummy that flashes white and is gone after ten strikes.",
+    "image": "/learning/tasks/hitboxes-in-godot-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Damage detection",
+      "breadcrumb": [["Script", "dummy.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/hitboxes-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html",
+      "highlight": [
+        {
+          "label": "Flash and protection",
+          "box": [23.83, 69.86, 31.88, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open dummy.gd and add a variable for the protection.",
+          "where": "Script ▸ dummy.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var safe := false"
+          },
+          "caption": [
+            "Open dummy.gd. A new variable remembers whether the dummy is safe for a moment."
+          ]
+        },
+        {
+          "action": "Do nothing while it is safe. maxi keeps the health at 0 or above.",
+          "where": "Script ▸ dummy.gd ▸ _on_hurt",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif safe:\n\t\treturn\n\thealth = maxi(health - damage, 0)\n\t$Health.text = str(health)"
+          },
+          "caption": [
+            "While it is safe, a hit does nothing. maxi keeps the health from falling below 0."
+          ]
+        },
+        {
+          "action": "Let it disappear at 0.",
+          "where": "Script ▸ dummy.gd ▸ _on_hurt",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif health == 0:\n\t\tqueue_free()\n\t\treturn"
+          },
+          "caption": ["At 0 the dummy disappears."]
+        },
+        {
+          "action": "Turn it white for 0.4 seconds and protect it for this time.",
+          "where": "Script ▸ dummy.gd ▸ _on_hurt",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tsafe = true\n\tmodulate = Color(3, 3, 3)\n\tawait get_tree().create_timer(0.4).timeout\n\tmodulate = Color.WHITE\n\tsafe = false"
+          },
+          "highlight": [
+            {
+              "label": "Flash and protection",
+              "box": [23.83, 69.86, 31.88, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and strike until it is gone.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s2-2.jpg",
+          "see": "A white flash with every hit.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The dummy disappears with the tenth strike.",
+      "mistakes": [
+        {
+          "problem": "The flash is not white.",
+          "fix": "modulate multiplies the color. Values above 1 make it brighter than the picture."
+        },
+        {
+          "problem": "It stays white forever.",
+          "fix": "The line after await is missing or lies in the wrong block."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is a character safe for a moment after a hit?",
+      "options": [
+        "So that several hits at once do not take all the health",
+        "So that the picture can load",
+        "Because Godot needs a pause"
+      ],
+      "correct": 0,
+      "explanation": "This is often called invincibility time. The player gets a chance to react.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Damage detection?",
+      "options": [
+        "Scene dock ▸ Right-click node ▸ Attach Script",
+        "Script ▸ dummy.gd",
+        "FileSystem ▸ Right-click ▸ New ▸ Resource…"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ dummy.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open dummy.gd and add a variable for the protection.",
+        "Do nothing while it is safe. maxi keeps the health at 0 or above.",
+        "Let it disappear at 0.",
+        "Turn it white for 0.4 seconds and protect it for this time."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open dummy.gd and add a variable for the protection. 2. Do nothing while it is safe. maxi keeps the health at 0 or above. 3. Let it disappear at 0. 4. Turn it white for 0.4 seconds and protect it for this time.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-4-s2.zip"
+}

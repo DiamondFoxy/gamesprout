@@ -222,6 +222,7 @@ test("unsaved work comes back after the app was closed", async ({ page }) => {
 
 for (const [route, press, name] of [
   ["physics?tab=joints", "Length", "a joint"],
+  ["physics?tab=hits", "Reach", "an attack"],
   ["animation", "Height", "an animation"],
   ["animation?tab=bones", "", "bones"],
   ["animation?tab=3d", "", "a 3D box"],

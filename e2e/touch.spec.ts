@@ -142,6 +142,7 @@ test("one finger looks around in 3D sideways and scrolls up and down", async ({
 for (const [name, path, picture] of [
   ["crate", "physics", ".work-room svg"],
   ["joint", "physics?tab=joints", ".work-room svg"],
+  ["strike", "physics?tab=hits", ".work-room svg"],
   ["keyframes", "animation", ".work-room svg"],
   ["sprite sheet", "animation?tab=sprites", ".sprite-pictures"],
   ["bones", "animation?tab=bones", ".arm"],

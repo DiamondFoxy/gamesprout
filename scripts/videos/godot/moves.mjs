@@ -61,3 +61,33 @@ export const part = (text, from, to) =>
     .slice(from - 1, to)
     .join("\n") +
   (to < text.trimEnd().split("\n").length ? "\n" : "");
+/** Types the one place in which two versions of a script differ. */
+export function retype(before, after) {
+  const [old, now] = [before, after].map((text) => text.trimEnd().split("\n"));
+  let start = 0;
+  while (start < old.length && old[start] === now[start]) start++;
+  let end = 0;
+  while (
+    end < old.length - start &&
+    end < now.length - start &&
+    old.at(-1 - end) === now.at(-1 - end)
+  )
+    end++;
+  const text = now.slice(start, now.length - end).join("\n");
+  const last = old.length - end;
+  // Nothing goes away: write below the line before.
+  if (last === start)
+    return start
+      ? [
+          ["caret", start, -1],
+          ["code", "\n" + text],
+        ]
+      : [
+          ["caret", 1, 0],
+          ["code", text + "\n"],
+        ];
+  return [
+    ["mark", start + 1, 0, last, -1],
+    ["code", text],
+  ];
+}

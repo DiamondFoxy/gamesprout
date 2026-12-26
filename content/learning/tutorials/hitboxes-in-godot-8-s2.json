@@ -1,0 +1,151 @@
+{
+  "id": "hitboxes-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Look and measure: Save time with many boxes",
+  "parent": "hitboxes-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Measure 400 hurtboxes, and switch off what they do not need.",
+    "why": "Each area that looks for others costs time in each step. Most of them never have to look.",
+    "result": "The same game with clearly less physics time.",
+    "image": "/learning/tasks/hitboxes-in-godot-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Monitoring",
+      "breadcrumb": [["Inspector", "Monitoring"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/hitboxes-in-godot-8-s2-2.jpg",
+      "notes": "In our recording the time went from about 1.1 to 0.9 milliseconds. The rest is mostly the movement of 400 nodes.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area2d.html",
+      "highlight": [
+        {
+          "label": "Monitoring",
+          "box": [88.28, 25.83, 10.39, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, wait three seconds and write down the time.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Double-click slime.tscn and select Hurtbox.",
+          "where": "FileSystem dock ▸ slime.tscn",
+          "image": "/learning/photo/godot/hitboxes-in-godot-8-s2-step2.jpg",
+          "caption": ["Double-click slime.tscn, and select Hurtbox."]
+        },
+        {
+          "action": "Switch Monitoring off. A hurtbox does not look for others.",
+          "where": "Inspector ▸ Monitoring",
+          "image": "/learning/photo/godot/hitboxes-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Monitoring",
+              "box": [88.28, 25.83, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In Mask, switch 1 off. Monitorable stays on, so that weapons still find it.",
+          "where": "Inspector ▸ Collision ▸ Mask",
+          "image": "/learning/photo/godot/hitboxes-in-godot-8-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Mask",
+              "box": [79.61, 84.72, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Save, go back to main and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-8-s2-4.jpg",
+          "see": "The time is clearly shorter.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The game looks the same, and the number is smaller.",
+      "mistakes": [
+        {
+          "problem": "Weapons do not hit any more.",
+          "fix": "Monitorable is off, too. This one has to stay on."
+        },
+        {
+          "problem": "My number is another one.",
+          "fix": "This is normal, it depends on the processor. Compare only on the same computer."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which area needs Monitoring?",
+      "options": [
+        "The hitbox, because it looks for hurtboxes",
+        "The hurtbox, because it is hit",
+        "Both, always"
+      ],
+      "correct": 0,
+      "explanation": "One side looks, and the other one only has to be found.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Monitoring?",
+      "options": [
+        "Scene dock ▸ + ▸ AnimationPlayer",
+        "Inspector ▸ Texture ▸ New AtlasTexture",
+        "Inspector ▸ Monitoring"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Monitoring. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, wait three seconds and write down the time.",
+        "Double-click slime.tscn and select Hurtbox.",
+        "Switch Monitoring off. A hurtbox does not look for others.",
+        "In Mask, switch 1 off. Monitorable stays on, so that weapons still find it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, wait three seconds and write down the time. 2. Double-click slime.tscn and select Hurtbox. 3. Switch Monitoring off. A hurtbox does not look for others. 4. In Mask, switch 1 off. Monitorable stays on, so that weapons still find it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-8-s2.zip"
+}

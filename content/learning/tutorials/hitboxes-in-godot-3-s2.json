@@ -1,0 +1,157 @@
+{
+  "id": "hitboxes-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Layers and masks: Choose what the sword looks for",
+  "parent": "hitboxes-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Set the masks, so that the sword only hits enemies.",
+    "why": "One wrong mask is behind most of the hits that should not happen.",
+    "result": "A sword that cannot hurt the hero.",
+    "image": "/learning/tasks/hitboxes-in-godot-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Collision masks",
+      "breadcrumb": [["Inspector", "Collision", "Mask"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/hitboxes-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html#collision-layers-and-masks",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and strike.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-3-s2-1.jpg",
+          "see": "Both lose health, because the sword looks into all three groups.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Hitbox. In Mask, switch 1 and 2 off. Only 3 stays on.",
+          "where": "Inspector ▸ Collision ▸ Mask",
+          "image": "/learning/photo/godot/hitboxes-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Mask",
+              "box": [79.06, 71.39, 19.61, 13.47]
+            }
+          ]
+        },
+        {
+          "action": "In Layer, switch 1 off. Nobody has to find a sword.",
+          "where": "Inspector ▸ Collision ▸ Layer",
+          "image": "/learning/photo/godot/hitboxes-in-godot-3-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Layer",
+              "box": [79.61, 63.89, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Select each Hurtbox and switch 1 off in Mask. They wait, and look for nothing.",
+          "where": "Inspector ▸ Collision ▸ Mask",
+          "image": "/learning/photo/godot/hitboxes-in-godot-3-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Mask off",
+              "box": [79.61, 84.72, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and strike.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-3-s2-5.jpg",
+          "see": "Only the dummy loses health.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "After ten strikes the hero still has 100.",
+      "mistakes": [
+        {
+          "problem": "Nobody is hit.",
+          "fix": "The mask of the hitbox and the layer of the hurtbox need the same number."
+        },
+        {
+          "problem": "An enemy should hit the hero as well.",
+          "fix": "Give its hitbox the mask 2, the group of the player."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A trap should hurt the player and enemies. What do you set?",
+      "options": [
+        "Mask 2 and 3 at the hitbox of the trap",
+        "Layer 2 and 3 at the hitbox of the trap",
+        "Mask 1 at both hurtboxes"
+      ],
+      "correct": 0,
+      "explanation": "The one who looks has the mask. The trap looks for both groups.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Collision masks?",
+      "options": [
+        "Script editor ▸ Click left of the line number",
+        "Inspector ▸ Collision ▸ Mask",
+        "Scene dock ▸ + ▸ ColorRect"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Collision ▸ Mask. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and strike.",
+        "Select Hitbox. In Mask, switch 1 and 2 off. Only 3 stays on.",
+        "In Layer, switch 1 off. Nobody has to find a sword.",
+        "Select each Hurtbox and switch 1 off in Mask. They wait, and look for nothing."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and strike. 2. Select Hitbox. In Mask, switch 1 and 2 off. Only 3 stays on. 3. In Layer, switch 1 off. Nobody has to find a sword. 4. Select each Hurtbox and switch 1 off in Mask. They wait, and look for nothing.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-3-s2.zip"
+}

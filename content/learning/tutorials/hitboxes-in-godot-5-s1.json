@@ -1,0 +1,157 @@
+{
+  "id": "hitboxes-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Arrows and weak points: Shoot an arrow",
+  "parent": "hitboxes-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Make a hitbox that flies, hits and disappears.",
+    "why": "Arrows, bullets and fireballs are all the same thing: a hitbox with a speed.",
+    "result": "Arrows that take 10 and are gone after the hit.",
+    "image": "/learning/tasks/hitboxes-in-godot-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Projectile",
+      "breadcrumb": [["Script", "arrow.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/hitboxes-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and shoot.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s1-1.jpg",
+          "see": "The arrow hangs in the air.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open arrow.gd. It extends Hitbox, so it can already hit.",
+          "where": "FileSystem dock ▸ arrow.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s1-step2.jpg",
+          "caption": [
+            "An arrow is a hitbox that flies. So arrow.gd extends Hitbox, and already knows how to hit."
+          ]
+        },
+        {
+          "action": "Move it 700 pixels in a second.",
+          "where": "Script ▸ arrow.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SPEED := 700.0\n\nfunc _physics_process(delta):\n\tposition.x += SPEED * delta"
+          },
+          "caption": ["Move it 700 pixels to the right each second."]
+        },
+        {
+          "action": "Let it disappear after a hit, or after two seconds. super() runs the _ready of Hitbox first.",
+          "where": "Script ▸ arrow.gd ▸ below SPEED",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tsuper()\n\tarea_entered.connect(func(_area): queue_free())\n\tawait get_tree().create_timer(2.0).timeout\n\tqueue_free()"
+          },
+          "highlight": [
+            {
+              "label": "Hit or gone",
+              "box": [23.83, 29.86, 35.23, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and shoot twice.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-5-s1-3.jpg",
+          "see": "The dummy goes to 80, and no arrow is left.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The arrow disappears in the moment of the hit.",
+      "mistakes": [
+        {
+          "problem": "The arrow flies through and does nothing.",
+          "fix": "super() is missing. Without it, the arrow no longer listens for hurtboxes."
+        },
+        {
+          "problem": "The game gets slower and slower.",
+          "fix": "Arrows that miss are never deleted. Check the timer."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the arrow delete itself after two seconds?",
+      "options": [
+        "Otherwise all arrows that miss would fly on forever",
+        "Arrows get tired",
+        "Godot allows only ten arrows"
+      ],
+      "correct": 0,
+      "explanation": "Each forgotten arrow costs a little time in every step. A thousand of them are felt.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Projectile?",
+      "options": [
+        "Script ▸ arrow.gd",
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ arrow.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and shoot.",
+        "Open arrow.gd. It extends Hitbox, so it can already hit.",
+        "Move it 700 pixels in a second.",
+        "Let it disappear after a hit, or after two seconds. super() runs the _ready of Hitbox first."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and shoot. 2. Open arrow.gd. It extends Hitbox, so it can already hit. 3. Move it 700 pixels in a second. 4. Let it disappear after a hit, or after two seconds. super() runs the _ready of Hitbox first.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-5-s1.zip"
+}

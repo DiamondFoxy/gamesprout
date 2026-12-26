@@ -34,12 +34,12 @@ const material = (id) => {
 const v = (list) => `Vector3(${list.join(", ")})`;
 const turn = (list) =>
   v(list.map((degrees) => +((degrees * Math.PI) / 180).toFixed(5)));
-const node = (name, type, props = [], parent = ".") =>
+export const node = (name, type, props = [], parent = ".") =>
   [`[node name="${name}" type="${type}" parent="${parent}"]`, ...props].join(
     "\n",
   );
 /** A thing made of one shape. `kind` is box, ball, tube or cone. */
-const thing = (
+export const thing = (
   name,
   kind,
   size,
@@ -115,7 +115,7 @@ export function scene(items, { own = [], scripts = [], root } = {}) {
   );
 }
 
-const camera = (at, rot, more = []) =>
+export const camera = (at, rot, more = []) =>
   node("Camera", "Camera3D", [
     `position = ${v(at)}`,
     `rotation = ${turn(rot)}`,
@@ -124,14 +124,14 @@ const camera = (at, rot, more = []) =>
   ]);
 const environment = (props) =>
   `[sub_resource type="Environment" id="world"]\n${props.join("\n")}`;
-const world = node("World", "WorldEnvironment", [
+export const world = node("World", "WorldEnvironment", [
   'environment = SubResource("world")',
 ]);
 const skyOwn = [
   '[sub_resource type="ProceduralSkyMaterial" id="sky_look"]',
   '[sub_resource type="Sky" id="sky"]\nsky_material = SubResource("sky_look")',
 ];
-const skyWorld = (props = []) => [
+export const skyWorld = (props = []) => [
   ...skyOwn,
   environment(["background_mode = 2", 'sky = SubResource("sky")', ...props]),
 ];
@@ -146,7 +146,7 @@ const dim = (energy = 0.25, more = [], color = "0.45, 0.5, 0.8") =>
     ...more,
   ]);
 
-const robot = (at, rot) => [
+export const robot = (at, rot) => [
   group("Robot", at, rot),
   thing("Body", "box", [0.7, 0.8, 0.45], [0, 0.95, 0], "robot", {
     parent: "Robot",
@@ -236,7 +236,7 @@ const yard = [
   ),
   ...robot([-0.2, 0, 1.6], [0, 25, 0]),
 ];
-const sun = (more = []) =>
+export const sun = (more = []) =>
   node("Sun", "DirectionalLight3D", [
     `rotation = ${turn([-40, 50, 0])}`,
     "light_color = Color(1, 0.94, 0.85, 1)",

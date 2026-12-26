@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 372   |
-| Recorded task videos                             | 110   |
-| Checked task videos                              | 110   |
+| Tasks                                            | 390   |
+| Recorded task videos                             | 128   |
+| Checked task videos                              | 128   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -124,6 +124,24 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `3d-lighting-in-godot-8-s2`: Bright light and the picture: Develop the picture (56 s)
 - `3d-lighting-in-godot-9-s1`: Film light and time: Light a film scene (140 s)
 - `3d-lighting-in-godot-9-s2`: Film light and time: Let a day pass in 3D (71 s)
+- `hitboxes-in-godot-1-s1`: Bodies and shapes: Give the hero a body (54 s)
+- `hitboxes-in-godot-1-s2`: Bodies and shapes: Choose the right shape (48 s)
+- `hitboxes-in-godot-2-s1`: Hitbox and hurtbox: Make the hero vulnerable (90 s)
+- `hitboxes-in-godot-2-s2`: Hitbox and hurtbox: Make the sword dangerous (77 s)
+- `hitboxes-in-godot-3-s1`: Layers and masks: Sort things into layers (69 s)
+- `hitboxes-in-godot-3-s2`: Layers and masks: Choose what the sword looks for (53 s)
+- `hitboxes-in-godot-4-s1`: Attack and damage: Hit only while striking (50 s)
+- `hitboxes-in-godot-4-s2`: Attack and damage: Feel the damage (57 s)
+- `hitboxes-in-godot-5-s1`: Arrows and weak points: Shoot an arrow (46 s)
+- `hitboxes-in-godot-5-s2`: Arrows and weak points: Aim for the head (92 s)
+- `hitboxes-in-godot-6-s1`: Strikes with weight: Give the strike weight (55 s)
+- `hitboxes-in-godot-6-s2`: Strikes with weight: Put the hit into the animation (57 s)
+- `hitboxes-in-godot-7-s1`: Fast shots and 3D: Catch a fast arrow (58 s)
+- `hitboxes-in-godot-7-s2`: Fast shots and 3D: Do it in 3D (74 s)
+- `hitboxes-in-godot-8-s1`: Look and measure: See the invisible (59 s)
+- `hitboxes-in-godot-8-s2`: Look and measure: Save time with many boxes (51 s)
+- `hitboxes-in-godot-9-s1`: Fair play and the fight: Be fair over the internet (52 s)
+- `hitboxes-in-godot-9-s2`: Fair play and the fight: Finish the fight (80 s)
 
 ## Recorded, but not complete
 

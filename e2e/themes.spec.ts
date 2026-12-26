@@ -35,6 +35,16 @@ const labs: {
     ],
   },
   {
+    path: "physics?tab=hits",
+    // The hitbox is awake.
+    prepare: (page) => page.getByRole("slider", { name: /^Time/ }).fill("0.35"),
+    pairs: [
+      [".fight-box.hero polygon", "stroke", "--bg"],
+      [".fight-box.body polygon", "stroke", "--bg"],
+      [".fight-box.hit polygon", "stroke", "--bg"],
+    ],
+  },
+  {
     path: "animation",
     pairs: [
       [".floor", "fill", "--bg"],

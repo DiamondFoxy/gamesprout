@@ -6,6 +6,7 @@ import { deviceStorage, registerProfileStore } from "../../lib/device-storage";
 export const labs = [
   "physics",
   "joints",
+  "hits",
   "animation",
   "sprites",
   "bones",

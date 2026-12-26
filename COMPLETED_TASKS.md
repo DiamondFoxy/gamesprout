@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 062 (26 December 2026)
+
+**Course: Hitboxes in Godot** (section 14 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 9 lessons with two tasks each, free for everyone, and 18 task videos recorded in Godot 4.8.
+- It covers all 15 points of the brief: collision boxes and shapes, hitboxes, hurtboxes, layers, masks, attack and damage detection, head and body, melee, projectiles, hits inside an animation, the idea of hit detection in multiplayer, debugging, and optimization with measured times. One task is in 3D.
+- All pictures, scenes and scripts are our own, in `scripts/learning-content/hitboxes.mjs`. Each task gives its project as a ZIP, at the start and finished.
+
+**Interactive demonstration:** a new part of the Physics Lab, "Hitboxes", in 2D and 3D, with a time line, four goals, saved work, and the names of the settings in Unity, Unreal and Godot. English and Arabic.
+
+The section about character modeling (13) is not started. It needs Blender videos, and so a recorder for Blender.
+
 ## Checkpoint 061 (26 December 2026)
 
 **Course: 3D Lighting in Godot** (section 11 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), second half)

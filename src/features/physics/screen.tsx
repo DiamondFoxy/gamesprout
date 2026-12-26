@@ -29,6 +29,7 @@ import {
 import { SavedWork } from "../workspace/saved-work-card";
 import { LabTabs, type LabTab } from "../workspace/tabs";
 import { Tour } from "../workspace/tour";
+import { Hits } from "./hits";
 import { Joints } from "./joints";
 import "./physics.css";
 
@@ -189,6 +190,14 @@ const tabs: readonly LabTab[] = [
     name: msg("Joints"),
     subtitle: msg("Hang the crate from a rope, a spring or a rod."),
     Part: Joints,
+  },
+  {
+    id: "hits",
+    name: msg("Hitboxes"),
+    subtitle: msg(
+      "Strike a target in 2D or 3D, and see why it hits or misses.",
+    ),
+    Part: Hits,
   },
 ];
 

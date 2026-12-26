@@ -1,0 +1,165 @@
+{
+  "id": "hitboxes-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Strikes with weight: Give the strike weight",
+  "parent": "hitboxes-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Let the dummy fly back, and stop the time for a blink.",
+    "why": "The numbers are the same, but the feeling is another one. This is why some fights feel great.",
+    "result": "A dummy that flies away from the sword.",
+    "image": "/learning/tasks/hitboxes-in-godot-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Knockback and hit stop",
+      "breadcrumb": [["Script", "dummy.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/hitboxes-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_engine.html",
+      "highlight": [
+        {
+          "label": "The dummy slows down",
+          "box": [23.83, 39.86, 41.33, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open dummy.gd. The dummy is a CharacterBody2D now, and slows down by itself.",
+          "where": "FileSystem dock ▸ dummy.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-6-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "The dummy slows down",
+              "box": [23.83, 39.86, 41.33, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In _on_hurt, change _from to from. It is the place of the blade.",
+          "where": "Script ▸ dummy.gd ▸ _on_hurt",
+          "image": "/learning/photo/godot/hitboxes-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_hurt(damage, from):"
+          },
+          "caption": [
+            "from is the place of the blade. Remove the line in front of it, because we use it now."
+          ]
+        },
+        {
+          "action": "Push it away from the blade, and a little up.",
+          "where": "Script ▸ dummy.gd ▸ end of _on_hurt",
+          "image": "/learning/photo/godot/hitboxes-in-godot-6-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvelocity.x = 320.0 * signf(global_position.x - from.x)\n\tvelocity.y = -200.0"
+          },
+          "highlight": [
+            {
+              "label": "The push",
+              "box": [23.83, 66.53, 40, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Slow the time down for 0.08 seconds.",
+          "where": "Script ▸ dummy.gd ▸ end of _on_hurt",
+          "image": "/learning/photo/godot/hitboxes-in-godot-6-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tEngine.time_scale = 0.05\n\tawait get_tree().create_timer(0.08, true, false, true).timeout\n\tEngine.time_scale = 1.0"
+          },
+          "highlight": [
+            {
+              "label": "Hit stop",
+              "box": [23.83, 73.19, 45.39, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, strike, follow the dummy and strike again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-6-s1-4.jpg",
+          "see": "A short stop, then the dummy flies back.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The dummy always flies away from you, from both sides.",
+      "mistakes": [
+        {
+          "problem": "The game stays slow.",
+          "fix": "The timer has to ignore the slow time. This is the last true in create_timer."
+        },
+        {
+          "problem": "The dummy flies towards the hero.",
+          "fix": "The order is global_position.x − from.x, not the other way round."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a hit stop do?",
+      "options": [
+        "It freezes the game for a blink, so that a hit feels heavy",
+        "It ends the fight",
+        "It protects the player from damage"
+      ],
+      "correct": 0,
+      "explanation": "Between 0.05 and 0.15 seconds is enough. Longer than that, it feels like a fault.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Knockback and hit stop?",
+      "options": [
+        "Script ▸ dummy.gd",
+        "2D viewport ▸ Toolbar ▸ Ruler Mode (R)",
+        "Project Manager ▸ Create"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ dummy.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open dummy.gd. The dummy is a CharacterBody2D now, and slows down by itself.",
+        "In _on_hurt, change _from to from. It is the place of the blade.",
+        "Push it away from the blade, and a little up.",
+        "Slow the time down for 0.08 seconds."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open dummy.gd. The dummy is a CharacterBody2D now, and slows down by itself. 2. In _on_hurt, change _from to from. It is the place of the blade. 3. Push it away from the blade, and a little up. 4. Slow the time down for 0.08 seconds.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-6-s1.zip"
+}

@@ -73,6 +73,7 @@ it("leaves out broken entries of a restored backup", () => {
   ).toEqual({
     physics: [good],
     joints: [],
+    hits: [],
     animation: [],
     sprites: [],
     bones: [],

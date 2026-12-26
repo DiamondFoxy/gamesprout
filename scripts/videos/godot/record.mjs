@@ -150,7 +150,10 @@ for (const id of ids) {
     project + "/project.godot",
     fs
       .readFileSync(project + "/project.godot", "utf8")
-      .replace("gl_compatibility", renderer) + settings,
+      .replace("gl_compatibility", renderer) +
+      // The editor and the game would write the same files, and show errors.
+      "\n[rendering]\n\nshader_compiler/shader_cache/enabled=false\n" +
+      settings,
   );
   for (const [file, text] of Object.entries(files))
     fs.writeFileSync(`${project}/${file}`, text);

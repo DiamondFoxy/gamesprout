@@ -284,6 +284,7 @@ async function backupCheck(page, owner) {
   const places = {
     physics: "physics",
     joints: "physics?tab=joints",
+    hits: "physics?tab=hits",
     animation: "animation",
     sprites: "animation?tab=sprites",
     bones: "animation?tab=bones",
@@ -359,7 +360,7 @@ async function backupCheck(page, owner) {
   }
   page.off("dialog", accept);
   log(
-    "backup: the work of all seven lab tabs and the planner came back, newer work stayed",
+    "backup: the work of all eight lab tabs and the planner came back, newer work stayed",
   );
   return backup;
 }

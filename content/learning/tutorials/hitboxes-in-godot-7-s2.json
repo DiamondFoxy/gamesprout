@@ -1,0 +1,163 @@
+{
+  "id": "hitboxes-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Fast shots and 3D: Do it in 3D",
+  "parent": "hitboxes-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Give a robot a hurtbox for its body in a 3D scene.",
+    "why": "Hitboxes in 3D are the same idea with one more number. What you know works there, too.",
+    "result": "A robot that loses 10 at its body and 20 at its head.",
+    "image": "/learning/tasks/hitboxes-in-godot-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Area3D",
+      "breadcrumb": [["Scene dock", "Robot", "+", "Area3D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/hitboxes-in-godot-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and watch the balls.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s2-1.jpg",
+          "see": "They hit the head, but fly through the body.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Robot, add an Area3D and name it Hurtbox. Set Position Y to 0.95.",
+          "where": "Scene dock ▸ Robot ▸ +",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-7-s2-3.jpg",
+              "caption": ["Position"]
+            }
+          ]
+        },
+        {
+          "action": "Add a CollisionShape3D named Shape, with a BoxShape3D of 1.1, 0.85 and 0.5.",
+          "where": "Scene dock ▸ Hurtbox ▸ +",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Shape",
+              "box": [97.03, 25.83, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/hitboxes-in-godot-7-s2-5.jpg",
+              "caption": ["Size"]
+            }
+          ]
+        },
+        {
+          "action": "Select Hurtbox and drag hurtbox3d.gd onto Script.",
+          "where": "Inspector ▸ Script",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s2-step4.jpg",
+          "caption": ["Select Hurtbox, and drag hurtbox3d.gd onto Script."]
+        },
+        {
+          "action": "Press F6 and watch again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-7-s2-6.jpg",
+          "see": "Now the balls stop at the body, too.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The number falls by 10 and by 20 in turn.",
+      "mistakes": [
+        {
+          "problem": "The balls still fly through.",
+          "fix": "The box lies on the ground. Check Position Y of Hurtbox."
+        },
+        {
+          "problem": "My character moves, and the boxes stay behind.",
+          "fix": "Put them below a BoneAttachment3D, so they follow a bone of the skeleton."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why not use the exact shape of the robot?",
+      "options": [
+        "Simple boxes are much faster, and players see no difference",
+        "Godot has no other shapes",
+        "Exact shapes are only for walls"
+      ],
+      "correct": 0,
+      "explanation": "Even large games use a dozen capsules and boxes for a whole human.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Area3D?",
+      "options": [
+        "FileSystem ▸ Right-click ▸ New ▸ Resource…",
+        "Scene dock ▸ + ▸ TileMapLayer",
+        "Scene dock ▸ Robot ▸ + ▸ Area3D"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene dock ▸ Robot ▸ + ▸ Area3D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and watch the balls.",
+        "Select Robot, add an Area3D and name it Hurtbox. Set Position Y to 0.95.",
+        "Add a CollisionShape3D named Shape, with a BoxShape3D of 1.1, 0.85 and 0.5.",
+        "Select Hurtbox and drag hurtbox3d.gd onto Script."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and watch the balls. 2. Select Robot, add an Area3D and name it Hurtbox. Set Position Y to 0.95. 3. Add a CollisionShape3D named Shape, with a BoxShape3D of 1.1, 0.85 and 0.5. 4. Select Hurtbox and drag hurtbox3d.gd onto Script.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-7-s2.zip"
+}

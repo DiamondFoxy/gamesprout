@@ -1,0 +1,161 @@
+{
+  "id": "hitboxes-in-godot-9-s2",
+  "kind": "tutorial",
+  "title": "Fair play and the fight: Finish the fight",
+  "parent": "hitboxes-in-godot-9",
+  "order": 2,
+  "what": {
+    "goal": "Give the slime a brain that walks, warns, strikes and rests.",
+    "why": "Now everything comes together: body, hurtbox, hitbox, layers, timing and damage.",
+    "result": "A small fight that you can win or lose.",
+    "image": "/learning/tasks/hitboxes-in-godot-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Enemy attack",
+      "breadcrumb": [["Script", "enemy.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/hitboxes-in-godot-9-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html",
+      "highlight": [
+        {
+          "label": "Warning, strike, rest",
+          "box": [23.83, 43.19, 32.58, 43.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open enemy.gd. Write its values and what happens when it is hurt.",
+          "where": "Script ▸ enemy.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-9-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SPEED := 90.0\n\nvar health := 50\nvar busy := false\n@onready var hero: Node2D = $\"../Hero\"\n\nfunc _ready():\n\t$Hurtbox.hurt.connect(_on_hurt)\n\nfunc _on_hurt(damage, _from):\n\thealth -= damage\n\t$Health.text = str(health)\n\tif health <= 0:\n\t\tqueue_free()"
+          },
+          "caption": ["First its health. This is the same as for the dummy."]
+        },
+        {
+          "action": "Let it walk to the hero, and attack when it is near.",
+          "where": "Script ▸ enemy.gd ▸ below _ready",
+          "image": "/learning/photo/godot/hitboxes-in-godot-9-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _physics_process(delta):\n\tvelocity.y += 1500.0 * delta\n\tvar way := hero.position.x - position.x\n\tif not busy:\n\t\tvelocity.x = signf(way) * SPEED\n\t\tif absf(way) < 130.0:\n\t\t\tattack(signf(way))\n\tmove_and_slide()"
+          },
+          "caption": [
+            "It walks towards the hero. When it is near enough, it attacks."
+          ]
+        },
+        {
+          "action": "First the warning: it stands still and turns red.",
+          "where": "Script ▸ enemy.gd",
+          "image": "/learning/photo/godot/hitboxes-in-godot-9-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func attack(side):\n\tbusy = true\n\tvelocity.x = 0.0\n\tmodulate = Color(2, 0.8, 0.8)\n\tawait get_tree().create_timer(0.5).timeout\n\tmodulate = Color.WHITE"
+          },
+          "caption": [
+            "An attack has three parts. The warning: it stands still and turns red for half a second."
+          ]
+        },
+        {
+          "action": "Then the strike with a leap, and a rest in which you can hit it.",
+          "where": "Script ▸ enemy.gd ▸ end of attack",
+          "image": "/learning/photo/godot/hitboxes-in-godot-9-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Hitbox/Shape.disabled = false\n\tvelocity.x = side * 420.0\n\tawait get_tree().create_timer(0.25).timeout\n\t$Hitbox/Shape.disabled = true\n\tvelocity.x = 0.0\n\tawait get_tree().create_timer(0.8).timeout\n\tbusy = false"
+          },
+          "highlight": [
+            {
+              "label": "Warning, strike, rest",
+              "box": [23.83, 43.19, 32.58, 43.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and fight.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-9-s2-2.jpg",
+          "see": "The slime turns red, leaps and takes 20 from you.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You can win with five strikes when you use the rest of the slime.",
+      "mistakes": [
+        {
+          "problem": "The slime never hurts me.",
+          "fix": "Its hitbox needs the mask 2, and its shape has to wake up in the strike."
+        },
+        {
+          "problem": "The fight is too hard.",
+          "fix": "Make the warning longer. Half a second is short for new players."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What makes an enemy fair?",
+      "options": [
+        "A warning before each strike, and a rest after it",
+        "Little health",
+        "That it never hits"
+      ],
+      "correct": 0,
+      "explanation": "The player has to see the strike coming, and get a chance to strike back.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Enemy attack?",
+      "options": [
+        "Script editor",
+        "Scene dock ▸ + ▸ TouchScreenButton",
+        "Script ▸ enemy.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ enemy.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open enemy.gd. Write its values and what happens when it is hurt.",
+        "Let it walk to the hero, and attack when it is near.",
+        "First the warning: it stands still and turns red.",
+        "Then the strike with a leap, and a rest in which you can hit it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open enemy.gd. Write its values and what happens when it is hurt. 2. Let it walk to the hero, and attack when it is near. 3. First the warning: it stands still and turns red. 4. Then the strike with a leap, and a rest in which you can hit it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-9-s2.zip"
+}

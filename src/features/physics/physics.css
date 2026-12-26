@@ -64,3 +64,73 @@
 .work-room .hook {
   fill: var(--text);
 }
+.work-room .ground {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.02;
+}
+.work-room .shade {
+  fill: var(--line);
+  opacity: 0.35;
+}
+.fight-box polygon {
+  stroke-width: 0.035;
+  stroke-linejoin: round;
+}
+.fight-box.hero polygon {
+  fill: color-mix(in srgb, var(--muted) 35%, var(--bg));
+  stroke: var(--line);
+}
+.fight-box.hurt polygon {
+  fill: color-mix(in srgb, var(--shape) 25%, transparent);
+  stroke: var(--shape);
+}
+.fight-box.hurt.now polygon {
+  fill: var(--shape);
+}
+.fight-box.hit polygon {
+  fill: none;
+  stroke: var(--muted);
+  stroke-dasharray: 0.09 0.06;
+}
+.work-layout {
+  --strike: color-mix(in srgb, var(--danger) 80%, var(--text));
+}
+.fight-box.hit.awake polygon {
+  fill: color-mix(in srgb, var(--strike) 55%, transparent);
+  stroke: var(--strike);
+  stroke-dasharray: none;
+}
+.fight-legend .awake::before {
+  border-color: var(--strike);
+  background: var(--strike);
+}
+.fight-legend .asleep::before {
+  border: 2px dashed var(--muted);
+  background: none;
+}
+.fight-legend .hurt::before {
+  background: none;
+}
+.fight-phases {
+  display: flex;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.fight-phases span {
+  flex: 0 1 0;
+  opacity: 0.45;
+}
+.fight-phases .now {
+  opacity: 1;
+}
+.fight-phases .windup {
+  background: var(--shape);
+}
+.fight-phases .active {
+  background: var(--strike);
+}
+.fight-phases .recovery {
+  background: var(--muted);
+}

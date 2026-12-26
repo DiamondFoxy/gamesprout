@@ -76,6 +76,7 @@ const screens = [
   ["resources", "/resources", "موارد مجانية"],
   ["physics", "/physics", "مختبر الفيزياء"],
   ["joints", "/physics?tab=joints", "مختبر الفيزياء"],
+  ["hitboxes", "/physics?tab=hits", "مختبر الفيزياء"],
   ["animation", "/animation", "مختبر التحريك"],
   ["sprite sheet", "/animation?tab=sprites", "مختبر التحريك"],
   ["bones", "/animation?tab=bones", "مختبر التحريك"],

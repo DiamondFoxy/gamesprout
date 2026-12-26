@@ -1,0 +1,160 @@
+{
+  "id": "hitboxes-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Attack and damage: Hit only while striking",
+  "parent": "hitboxes-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let the hitbox sleep, and wake it for the short time of the strike.",
+    "why": "A sword that hurts by touching feels wrong. Every good fighting game knows exactly when a strike is dangerous.",
+    "result": "Touching is harmless, and each strike counts once.",
+    "image": "/learning/tasks/hitboxes-in-godot-4-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Move with the arrow keys, and strike or shoot with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Attack detection",
+      "breadcrumb": [["Inspector", "Disabled"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/hitboxes-in-godot-4-s1-1.jpg",
+      "notes": "You can play with these times in the Physics Lab of this app, under Hitboxes.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_collisionshape2d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and only walk against the dummy.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s1-1.jpg",
+          "see": "It loses 10, although you did not strike.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select the Shape of the Hitbox and switch Disabled on.",
+          "where": "Inspector ▸ Disabled",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Disabled",
+              "box": [88.28, 30.14, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Open sword.gd. Wake the shape when the strike begins.",
+          "where": "Script ▸ sword.gd ▸ below busy = true",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Hitbox/Shape.disabled = false"
+          },
+          "caption": ["Open sword.gd. Wake the shape when the strike begins."]
+        },
+        {
+          "action": "Let it sleep again after the first movement.",
+          "where": "Script ▸ sword.gd ▸ below the first await",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Hitbox/Shape.disabled = true"
+          },
+          "highlight": [
+            {
+              "label": "The dangerous time",
+              "box": [23.83, 43.19, 42.73, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, walk against the dummy and strike twice.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/hitboxes-in-godot-4-s1-4.jpg",
+          "see": "Only the strikes count.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You can stand beside the dummy as long as you like.",
+      "mistakes": [
+        {
+          "problem": "Godot says that you cannot change this while queries are flushed.",
+          "fix": "You are inside of a signal such as area_entered. Write set_deferred(\"disabled\", true) there."
+        },
+        {
+          "problem": "The strike hits twice.",
+          "fix": "The shape is still awake on the way back. It has to sleep before that."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the active time of an attack?",
+      "options": [
+        "The time in which its hitbox can hit",
+        "The time until you can attack again",
+        "The length of the whole animation"
+      ],
+      "correct": 0,
+      "explanation": "Before it is the wind-up, and after it the recovery. The three together make an attack fair.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Attack detection?",
+      "options": [
+        "Script editor",
+        "Inspector ▸ Disabled",
+        "Scene dock ▸ + ▸ MultiplayerSpawner"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Disabled. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and only walk against the dummy.",
+        "Select the Shape of the Hitbox and switch Disabled on.",
+        "Open sword.gd. Wake the shape when the strike begins.",
+        "Let it sleep again after the first movement."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and only walk against the dummy. 2. Select the Shape of the Hitbox and switch Disabled on. 3. Open sword.gd. Wake the shape when the strike begins. 4. Let it sleep again after the first movement.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/hitboxes-in-godot-4-s1.zip"
+}
