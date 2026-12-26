@@ -81,6 +81,7 @@ const longerCourses = [
   ["2d-lighting-in-godot", 1],
   ["3d-lighting-in-godot", 1],
   ["hitboxes-in-godot", 1],
+  ["sound-in-godot", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");

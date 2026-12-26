@@ -1,0 +1,167 @@
+{
+  "id": "sound-in-godot-9-s2",
+  "kind": "tutorial",
+  "title": "Music that reacts: Change the music on the beat",
+  "parent": "sound-in-godot-9",
+  "order": 2,
+  "what": {
+    "goal": "Switch between calm and battle music at the next bar.",
+    "why": "A change in the middle of a bar sounds like a fault. Waiting for a moment makes it sound planned.",
+    "result": "Battle music that starts exactly on the beat.",
+    "image": "/learning/tasks/sound-in-godot-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below",
+      "Space starts and ends the fight"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "AudioStreamInteractive",
+      "breadcrumb": [["Script", "music.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/sound-in-godot-9-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and then Space.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-9-s2-1.jpg",
+          "see": "“Fight!” appears, but the music stays calm.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Music and give it a script. Put both pieces into one stream as clips.",
+          "where": "Script ▸ music.gd",
+          "image": "/learning/photo/godot/sound-in-godot-9-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const CALM := 0\nconst BATTLE := 1\n\nfunc _ready():\n\tvar music := AudioStreamInteractive.new()\n\tmusic.clip_count = 2\n\tmusic.set_clip_name(CALM, \"calm\")\n\tmusic.set_clip_stream(CALM, preload(\"res://calm.ogg\"))\n\tmusic.set_clip_name(BATTLE, \"battle\")\n\tmusic.set_clip_stream(BATTLE, preload(\"res://battle.ogg\"))"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Say for both ways how to change: at the next bar, to the start, blended for one beat.",
+          "where": "Script ▸ music.gd ▸ _ready",
+          "image": "/learning/photo/godot/sound-in-godot-9-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor way in [[CALM, BATTLE], [BATTLE, CALM]]:\n\t\tmusic.add_transition(way[0], way[1],\n\t\t\tAudioStreamInteractive.TRANSITION_FROM_TIME_NEXT_BAR,\n\t\t\tAudioStreamInteractive.TRANSITION_TO_TIME_START,\n\t\t\tAudioStreamInteractive.FADE_CROSS, 1.0)\n\tstream = music\n\tplay()"
+          },
+          "highlight": [
+            {
+              "label": "How to change",
+              "box": [23.83, 56.53, 44.77, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Write the function that the game calls.",
+          "where": "Script ▸ music.gd",
+          "image": "/learning/photo/godot/sound-in-godot-9-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func change(fighting: bool):\n\tget_stream_playback().switch_to_clip(BATTLE if fighting else CALM)"
+          },
+          "caption": [
+            "The game calls this function when a fight begins or ends."
+          ]
+        },
+        {
+          "action": "Press F6. Start the fight and end it, at any moment.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-9-s2-4.jpg",
+          "see": "The change waits for the bar.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "However you press Space, the music never stumbles.",
+      "mistakes": [
+        {
+          "problem": "It changes at once, in the middle of the bar.",
+          "fix": "Godot does not know the beat. In the Import dock of the OGG file, set BPM to 120 and Bar Beats to 4."
+        },
+        {
+          "problem": "It waits too long.",
+          "fix": "One bar at 120 beats a minute takes 2 seconds. With TRANSITION_FROM_TIME_NEXT_BEAT it is half a second."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The hero is hit. Should the hit sound wait for the beat as well?",
+      "options": [
+        "No, effects have to come at once",
+        "Yes, everything has to be on the beat",
+        "Only in 3D"
+      ],
+      "correct": 0,
+      "explanation": "The ear notices a late hit very quickly. Only music may wait.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find AudioStreamInteractive?",
+      "options": [
+        "Script ▸ music.gd",
+        "Scene dock ▸ + ▸ NavigationAgent3D",
+        "Script editor"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ music.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and then Space.",
+        "Select Music and give it a script. Put both pieces into one stream as clips.",
+        "Say for both ways how to change: at the next bar, to the start, blended for one beat.",
+        "Write the function that the game calls."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and then Space. 2. Select Music and give it a script. Put both pieces into one stream as clips. 3. Say for both ways how to change: at the next bar, to the start, blended for one beat. 4. Write the function that the game calls.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-9-s2.zip"
+}

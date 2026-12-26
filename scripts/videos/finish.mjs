@@ -8,7 +8,8 @@ const clock = (seconds) =>
   new Date(Math.round(seconds * 1000)).toISOString().slice(11, 23);
 
 /** `shows` is the second that shows the result best. Without it, the end does. */
-export function finish({ id, engine, out, steps, shows }) {
+/** With `sound`, the file .wav beside the recording is its sound. */
+export function finish({ id, engine, out, steps, shows, sound = false }) {
   const { seconds, times } = JSON.parse(readFileSync(out + ".json", "utf8"));
   const lead = Number(readFileSync(out + ".lead", "utf8"));
   const said = steps.filter(([what]) => what === "say");
@@ -20,7 +21,12 @@ export function finish({ id, engine, out, steps, shows }) {
       "ffmpeg",
       [
         ...["-loglevel", "error", "-y", "-ss", String(lead)],
-        ...["-i", out + ".mkv", "-an", "-map_metadata", "-1", ...rest],
+        ...["-i", out + ".mkv"],
+        ...(sound
+          ? ["-i", out + ".wav", "-map", "0:v", "-map", "1:a"]
+          : ["-an"]),
+        ...(sound ? ["-c:a", "aac", "-b:a", "96k"] : []),
+        ...["-map_metadata", "-1", ...rest],
       ],
       { stdio: "inherit" },
     );
@@ -75,7 +81,7 @@ export function finish({ id, engine, out, steps, shows }) {
   } catch {
     // The first video.
   }
-  all[id] = { engine, seconds: long };
+  all[id] = { engine, seconds: long, ...(sound ? { sound } : {}) };
   writeFileSync(
     list,
     JSON.stringify(

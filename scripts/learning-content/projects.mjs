@@ -13,6 +13,7 @@ import * as c from "./gdscript-code.mjs";
 import { luauPlaces } from "./luau-projects.mjs";
 import { filesOf, hdr, projects as light2d } from "./light-2d.mjs";
 import * as hitboxes from "./hitboxes.mjs";
+import * as sound from "./sound.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
@@ -101,20 +102,24 @@ for (const task of Object.keys(light3d.projects)) {
     use: use.godot,
   };
 }
-for (const task of Object.keys(hitboxes.projects)) {
-  const settings = {
-    ...godot,
-    "project.godot": godot["project.godot"].replace(
-      "gl_compatibility",
-      hitboxes.renderer(task),
-    ),
-  };
-  tasks["hitboxes-in-godot-" + task] = {
-    start: { ...settings, ...hitboxes.filesOf(task) },
-    finished: { ...settings, ...hitboxes.filesOf(task, "end") },
-    use: use.godot,
-  };
-}
+for (const [course, { projects, filesOf, renderer }] of [
+  ["hitboxes-in-godot", hitboxes],
+  ["sound-in-godot", sound],
+])
+  for (const task of Object.keys(projects)) {
+    const settings = {
+      ...godot,
+      "project.godot": godot["project.godot"].replace(
+        "gl_compatibility",
+        renderer(task),
+      ),
+    };
+    tasks[`${course}-${task}`] = {
+      start: { ...settings, ...filesOf(task) },
+      finished: { ...settings, ...filesOf(task, "end") },
+      use: use.godot,
+    };
+  }
 for (const [task, { start, finished }] of Object.entries(luauPlaces))
   tasks["luau-for-beginners-" + task] = {
     start: { "game.rbxlx": start },
@@ -144,7 +149,8 @@ for (const [id, { start, finished, use }] of Object.entries(tasks)) {
   const add = (folder, files) => {
     zip[folder + "/"] = new Uint8Array();
     for (const [name, text] of Object.entries(files))
-      zip[`${folder}/${name}`] = strToU8(text);
+      zip[`${folder}/${name}`] =
+        typeof text === "string" ? strToU8(text) : new Uint8Array(text);
   };
   add("1-start", start);
   if (!same) add("2-finished", finished);

@@ -1,0 +1,164 @@
+{
+  "id": "sound-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Menus and doors: Bring a menu to life",
+  "parent": "sound-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Add a tick for moving and a tone for choosing, for all buttons at once.",
+    "why": "The menu is the first thing that a player touches. Its sounds promise how the game will feel.",
+    "result": "A menu that answers to keys and to the mouse.",
+    "image": "/learning/tasks/sound-in-godot-3-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Sounds for buttons",
+      "breadcrumb": [["Script", "menu.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/sound-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_basebutton.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and move through the menu with the arrow keys.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-3-s1-1.jpg",
+          "see": "It works without a sound.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add two AudioStreamPlayers to Main: Hover with hover.wav, and Press with press.wav.",
+          "where": "Scene dock ▸ Main ▸ +",
+          "image": "/learning/photo/godot/sound-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Stream",
+              "box": [78.13, 25.83, 20.55, 5]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-3-s1-3.jpg",
+              "caption": ["Stream"]
+            }
+          ]
+        },
+        {
+          "action": "Open menu.gd and add three lines to the loop.",
+          "where": "Script ▸ menu.gd ▸ _ready",
+          "image": "/learning/photo/godot/sound-in-godot-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tbutton.focus_entered.connect(func(): $Hover.play())\n\t\tbutton.mouse_entered.connect(button.grab_focus)\n\t\tbutton.pressed.connect(func(): $Press.play())"
+          },
+          "caption": [
+            "Open menu.gd. The loop goes over all buttons, so three lines are enough for the whole menu."
+          ]
+        },
+        {
+          "action": "Look at the middle line. It gives the focus to the button below the mouse, so keys and mouse share one sound.",
+          "where": "Script ▸ menu.gd",
+          "image": "/learning/photo/godot/sound-in-godot-3-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Three signals",
+              "box": [23.83, 36.53, 40.7, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6. Use the arrow keys, Space and the mouse.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-3-s1-5.jpg",
+          "see": "Small spikes for moving, larger ones for choosing.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Each move ticks exactly once, with keys and with the mouse.",
+      "mistakes": [
+        {
+          "problem": "It ticks twice with the mouse.",
+          "fix": "Hover is connected to mouse_entered and to focus_entered. Only focus_entered should play it."
+        },
+        {
+          "problem": "The first button ticks when the game starts.",
+          "fix": "grab_focus comes after the loop. It has to be called before the signals are connected."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which sound should be the quietest?",
+      "options": [
+        "The one that is heard most often",
+        "The one for quitting",
+        "The one of the largest button"
+      ],
+      "correct": 0,
+      "explanation": "What you hear a hundred times has to be small. What is rare may be large.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Sounds for buttons?",
+      "options": [
+        "Script ▸ menu.gd",
+        "FileSystem ▸ Right-click ▸ New ▸ Resource…",
+        "Scene dock ▸ Right-click node ▸ Attach Script"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ menu.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and move through the menu with the arrow keys.",
+        "Add two AudioStreamPlayers to Main: Hover with hover.wav, and Press with press.wav.",
+        "Open menu.gd and add three lines to the loop.",
+        "Look at the middle line. It gives the focus to the button below the mouse, so keys and mouse share one sound."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and move through the menu with the arrow keys. 2. Add two AudioStreamPlayers to Main: Hover with hover.wav, and Press with press.wav. 3. Open menu.gd and add three lines to the loop. 4. Look at the middle line. It gives the focus to the button below the mouse, so keys and mouse share one sound.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-3-s1.zip"
+}

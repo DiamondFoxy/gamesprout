@@ -49,6 +49,14 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Sound in Godot**
+
+- Nobody has listened to it yet. The sounds, the mix and the videos were checked by measuring: when something is heard, how loud it is, in which ear, and with pictures of the tones. Somebody should listen once, best with headphones.
+- The sounds are simple and made by a script. The voice is a made-up language.
+- In the videos a sound can be up to about 0.05 seconds early or late, because the silent sound driver works in blocks.
+- Recorded and tested with Godot 4.8 on Windows only. Some settings have other names in older versions, such as Random Pitch.
+- Recording with a microphone and cutting in Audacity are only mentioned, not shown.
+
 **Course Hitboxes in Godot, and the Hitboxes part of the Physics Lab**
 
 - Recorded and tested with Godot 4.8 on Windows only. Older versions and other systems were not tried.

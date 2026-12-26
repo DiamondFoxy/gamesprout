@@ -1,0 +1,168 @@
+{
+  "id": "sound-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Mixing: Let the music make room",
+  "parent": "sound-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Lower the music by itself while somebody speaks.",
+    "why": "Players must understand voices. Nobody should have to move sliders for it.",
+    "result": "Music that steps back, and returns after the voice.",
+    "image": "/learning/tasks/sound-in-godot-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below",
+      "Space lets the hero speak in a made-up language"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Compressor with Sidechain",
+      "breadcrumb": [["Bottom panel", "Audio", "Add Effect"]],
+      "panel": "Bottom panel",
+      "image": "/learning/photo/godot/sound-in-godot-6-s2-3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_effects.html",
+      "highlight": [
+        {
+          "label": "Sidechain",
+          "box": [88.59, 51.94, 10.78, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, wait a second and press Space.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-6-s2-1.jpg",
+          "see": "Voice and music fight with each other.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open Audio, press Add Effect at the bus Music, and choose Compressor.",
+          "where": "Bottom panel ▸ Audio",
+          "image": "/learning/photo/godot/sound-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Audio",
+              "box": [34.45, 93.89, 4.53, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Click Compressor and set Sidechain to Voice.",
+          "where": "Inspector ▸ Sidechain",
+          "image": "/learning/photo/godot/sound-in-godot-6-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Sidechain",
+              "box": [88.59, 51.94, 10.78, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Set Threshold to −40, Ratio to 12 and Release to 600.",
+          "where": "Inspector ▸ Threshold, Ratio and Release",
+          "image": "/learning/photo/godot/sound-in-godot-6-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Threshold",
+              "box": [88.59, 25.83, 10.78, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-6-s2-5.jpg",
+              "caption": ["Ratio"]
+            },
+            {
+              "image": "/learning/photo/godot/sound-in-godot-6-s2-6.jpg",
+              "caption": ["Release"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and Space again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-6-s2-7.jpg",
+          "see": "After the voice, the music grows again slowly.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Without the voice, the music is as loud as before.",
+      "mistakes": [
+        {
+          "problem": "The music does not react.",
+          "fix": "The voice has to play on the bus Voice, and Sidechain needs the same name."
+        },
+        {
+          "problem": "The music jumps back suddenly.",
+          "fix": "Raise Release. It is the time that the music takes to return."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "On which bus does the compressor lie?",
+      "options": [
+        "On the one that has to get quieter: Music",
+        "On the one that is heard: Voice",
+        "On Master"
+      ],
+      "correct": 0,
+      "explanation": "The effect changes its own bus. With Sidechain it only listens to the other one.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Compressor with Sidechain?",
+      "options": [
+        "Scene dock ▸ + ▸ ProgressBar",
+        "Inspector ▸ Control ▸ Focus ▸ Neighbor",
+        "Bottom panel ▸ Audio ▸ Add Effect"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Bottom panel ▸ Audio ▸ Add Effect. It is in the Bottom panel.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, wait a second and press Space.",
+        "Open Audio, press Add Effect at the bus Music, and choose Compressor.",
+        "Click Compressor and set Sidechain to Voice.",
+        "Set Threshold to −40, Ratio to 12 and Release to 600."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, wait a second and press Space. 2. Open Audio, press Add Effect at the bus Music, and choose Compressor. 3. Click Compressor and set Sidechain to Voice. 4. Set Threshold to −40, Ratio to 12 and Release to 600.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-6-s2.zip"
+}

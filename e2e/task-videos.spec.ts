@@ -106,3 +106,34 @@ test("the video of a task speaks Arabic on Arabic pages", async ({
   await player.scrollIntoViewIfNeeded();
   await page.screenshot({ path: info.outputPath("task-arabic.png") });
 });
+
+test("a video about sound can be heard, and muted", async ({ page }) => {
+  await page.goto("/#/lesson/sound-in-godot-1");
+  const player = box(page);
+  await expect(player.getByText(/has the sound of the game/)).toBeVisible();
+  // Chrome counts the bytes of the sound that it decoded.
+  const heard = () =>
+    player.locator("video").evaluate(async (element: HTMLVideoElement) => {
+      element.muted = true;
+      if (!Number.isFinite(element.duration))
+        await new Promise((done) => {
+          element.onloadedmetadata = done;
+          element.load();
+        });
+      element.currentTime = element.duration - 6;
+      await element.play();
+      await new Promise((done) => setTimeout(done, 1500));
+      element.pause();
+      return (element as unknown as { webkitAudioDecodedByteCount: number })
+        .webkitAudioDecodedByteCount;
+    });
+  expect(await heard()).toBeGreaterThan(1000);
+  const mute = player.getByRole("button", { name: "Mute" });
+  await expect(mute).toHaveAttribute("aria-pressed", "false");
+  await mute.click();
+  await expect(mute).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/#/lesson/hitboxes-in-godot-1");
+  await expect(box(page).getByText(/has no sound/)).toBeVisible();
+  await expect(box(page).getByRole("button", { name: "Mute" })).toHaveCount(0);
+});

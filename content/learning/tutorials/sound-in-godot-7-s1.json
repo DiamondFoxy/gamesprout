@@ -1,0 +1,169 @@
+{
+  "id": "sound-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Sounds with a place: Place a fire in the world",
+  "parent": "sound-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Let a fire crackle at its place, louder when you are near.",
+    "why": "Sound can show the way. Players find a fire or an enemy before they see it.",
+    "result": "A fire that moves from the right ear to the left one.",
+    "image": "/learning/tasks/sound-in-godot-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "AudioStreamPlayer2D",
+      "breadcrumb": [["Scene dock", "Fire", "+", "AudioStreamPlayer2D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/sound-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer2d.html",
+      "highlight": [
+        {
+          "label": "Stream",
+          "box": [78.13, 25.83, 20.55, 5]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Fire.",
+          "where": "Scene dock ▸ Fire",
+          "image": "/learning/photo/godot/sound-in-godot-7-s1-step1.jpg",
+          "caption": [
+            "The fire is silent, and you do not know that it is near. Select Fire."
+          ]
+        },
+        {
+          "action": "Add an AudioStreamPlayer2D named Crackle, drag fire.wav onto Stream and switch Autoplay on.",
+          "where": "Scene dock ▸ Fire ▸ +",
+          "image": "/learning/photo/godot/sound-in-godot-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Stream",
+              "box": [78.13, 25.83, 20.55, 5]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-7-s1-2.jpg",
+              "caption": ["Autoplay"]
+            }
+          ]
+        },
+        {
+          "action": "Set Max Distance to 700. Attenuation shows as a line how the sound fades with the distance.",
+          "where": "Inspector ▸ Max Distance",
+          "image": "/learning/photo/godot/sound-in-godot-7-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Max Distance",
+              "box": [88.28, 56.81, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Select fire.wav, set Loop Mode to Forward in the Import dock, and press Reimport.",
+          "where": "FileSystem dock ▸ the file, then the Import dock",
+          "image": "/learning/photo/godot/sound-in-godot-7-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Import",
+              "box": [5.86, 5.56, 6.33, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-7-s1-5.jpg",
+              "caption": ["Loop Mode"]
+            },
+            {
+              "image": "/learning/photo/godot/sound-in-godot-7-s1-6.jpg",
+              "caption": ["Reimport"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and walk past the fire, best with headphones.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-7-s1-7.jpg",
+          "see": "First the lower half of the dark box is larger, and behind the fire the upper one.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "At the fire it is loudest, and in the middle between both ears.",
+      "mistakes": [
+        {
+          "problem": "It is equally loud everywhere.",
+          "fix": "This is an AudioStreamPlayer without 2D. It has no place in the world."
+        },
+        {
+          "problem": "I hear nothing at all.",
+          "fix": "The fire is further away than Max Distance from the middle of the screen."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where is your ear in a 2D game?",
+      "options": [
+        "In the middle of the screen",
+        "Always at the hero",
+        "In the corner on the left"
+      ],
+      "correct": 0,
+      "explanation": "Here the camera follows the hero, so it is the same. For another place, add an AudioListener2D.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find AudioStreamPlayer2D?",
+      "options": [
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D",
+        "Scene dock ▸ Fire ▸ + ▸ AudioStreamPlayer2D",
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight2D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene dock ▸ Fire ▸ + ▸ AudioStreamPlayer2D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Fire.",
+        "Add an AudioStreamPlayer2D named Crackle, drag fire.wav onto Stream and switch Autoplay on.",
+        "Set Max Distance to 700. Attenuation shows as a line how the sound fades with the distance.",
+        "Select fire.wav, set Loop Mode to Forward in the Import dock, and press Reimport."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Fire. 2. Add an AudioStreamPlayer2D named Crackle, drag fire.wav onto Stream and switch Autoplay on. 3. Set Max Distance to 700. Attenuation shows as a line how the sound fades with the distance. 4. Select fire.wav, set Loop Mode to Forward in the Import dock, and press Reimport.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-7-s1.zip"
+}

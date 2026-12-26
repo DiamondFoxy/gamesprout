@@ -1,0 +1,169 @@
+{
+  "id": "sound-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Fights and triggers: Ring a bell at the cave",
+  "parent": "sound-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Use an invisible area that plays a sound once.",
+    "why": "Triggers let the world react to the player: a bell, a voice, new music or a trap.",
+    "result": "A deep bell when the hero enters the cave for the first time.",
+    "image": "/learning/tasks/sound-in-godot-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Audio trigger",
+      "breadcrumb": [["Scene dock", "Main", "+", "Area2D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/sound-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html",
+      "highlight": [
+        {
+          "label": "Shape",
+          "box": [96.33, 25.83, 2.34, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add an Area2D to Main and name it Gate.",
+          "where": "Scene dock ▸ Main ▸ +",
+          "image": "/learning/photo/godot/sound-in-godot-4-s2-step1.jpg",
+          "caption": [
+            "A bell should ring when the hero enters the cave. The player for it is already there."
+          ]
+        },
+        {
+          "action": "Give it a CollisionShape2D named Shape, with a RectangleShape2D of 40 by 160.",
+          "where": "Scene dock ▸ Gate ▸ +",
+          "image": "/learning/photo/godot/sound-in-godot-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Shape",
+              "box": [96.33, 25.83, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-4-s2-2.jpg",
+              "caption": ["Size"]
+            }
+          ]
+        },
+        {
+          "action": "Select Gate and set Position to 560 and 340. It must end above the ground.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/sound-in-godot-4-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [88.75, 77.92, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Give Gate a script. CONNECT_ONE_SHOT listens only once.",
+          "where": "Script ▸ gate.gd",
+          "image": "/learning/photo/godot/sound-in-godot-4-s2-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tbody_entered.connect(_on_body_entered, CONNECT_ONE_SHOT)\n\nfunc _on_body_entered(_body):\n\t$\"../Bell\".play()"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-4-s2-5.jpg",
+              "caption": ["Only once"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and walk into the cave, out of it, and in again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-4-s2-6.jpg",
+          "see": "The bell rings the first time only.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The bell is silent at the start, and rings exactly at the entrance.",
+      "mistakes": [
+        {
+          "problem": "The bell rings when the game starts.",
+          "fix": "The area touches the ground, and the ground is a body, too. Make it shorter, or use layers and masks."
+        },
+        {
+          "problem": "It rings each time.",
+          "fix": "CONNECT_ONE_SHOT is missing in connect."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A voice should speak each time the player enters a shop. What do you change?",
+      "options": [
+        "Leave CONNECT_ONE_SHOT out",
+        "Make the area larger",
+        "Add a second bell"
+      ],
+      "correct": 0,
+      "explanation": "Without it, the signal arrives with every visit. Then vary the words, or it gets boring quickly.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Audio trigger?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ Area2D",
+        "Debug ▸ Visible Collision Shapes",
+        "Script ▸ main.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ Main ▸ + ▸ Area2D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add an Area2D to Main and name it Gate.",
+        "Give it a CollisionShape2D named Shape, with a RectangleShape2D of 40 by 160.",
+        "Select Gate and set Position to 560 and 340. It must end above the ground.",
+        "Give Gate a script. CONNECT_ONE_SHOT listens only once."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add an Area2D to Main and name it Gate. 2. Give it a CollisionShape2D named Shape, with a RectangleShape2D of 40 by 160. 3. Select Gate and set Position to 560 and 340. It must end above the ground. 4. Give Gate a script. CONNECT_ONE_SHOT listens only once.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-4-s2.zip"
+}

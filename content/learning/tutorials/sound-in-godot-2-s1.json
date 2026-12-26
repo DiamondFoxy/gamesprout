@@ -1,0 +1,163 @@
+{
+  "id": "sound-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Steps and rows: Give the hero footsteps",
+  "parent": "sound-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Play a step after each 80 pixels, and never exactly the same one.",
+    "why": "Players hear footsteps thousands of times. The same file each time soon sounds like a machine.",
+    "result": "Soft steps that fit the speed of the hero.",
+    "image": "/learning/tasks/sound-in-godot-2-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "AudioStreamRandomizer",
+      "breadcrumb": [["Inspector", "Stream", "AudioStreamRandomizer"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/sound-in-godot-2-s1-1.jpg",
+      "notes": "Older versions call the setting Random Pitch and count in another way. There, write 1.06.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html",
+      "highlight": [
+        {
+          "label": "Stream",
+          "box": [96.33, 25.83, 2.34, 5]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add an AudioStreamPlayer to Hero and name it Steps.",
+          "where": "Scene dock ▸ Hero ▸ +",
+          "image": "/learning/photo/godot/sound-in-godot-2-s1-step1.jpg",
+          "caption": [
+            "Footsteps are the sound that players hear most often. So one file is not enough."
+          ]
+        },
+        {
+          "action": "Open the list beside Stream and choose AudioStreamRandomizer. Set Random Pitch Semitones to 1.",
+          "where": "Inspector ▸ Stream",
+          "image": "/learning/photo/godot/sound-in-godot-2-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Stream",
+              "box": [96.33, 25.83, 2.34, 5]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-2-s1-2.jpg",
+              "caption": ["Random Pitch Semitones"]
+            }
+          ]
+        },
+        {
+          "action": "Open Streams, press Add Element three times, and drag step1, step2 and step3 onto the places.",
+          "where": "Inspector ▸ Stream ▸ Streams",
+          "image": "/learning/photo/godot/sound-in-godot-2-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Add Element",
+              "box": [83.83, 51.25, 10, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Open hero.gd. Count the way on the ground, and play a step after 80 pixels.",
+          "where": "Script ▸ hero.gd ▸ above and at the end of _physics_process",
+          "image": "/learning/photo/godot/sound-in-godot-2-s1-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var walked := 0.0\n\n# at the end of _physics_process:\n\tif is_on_floor():\n\t\twalked += absf(velocity.x) * delta\n\tif walked > 80.0:\n\t\twalked = 0.0\n\t\t$Steps.play()"
+          },
+          "highlight": [
+            {
+              "label": "One step",
+              "box": [23.83, 59.86, 29.14, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, walk and jump.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-2-s1-5.jpg",
+          "see": "Small spikes at even distances, and none while you are in the air.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "When you stand still or jump, there is no step.",
+      "mistakes": [
+        {
+          "problem": "I hear a rattle instead of steps.",
+          "fix": "walked is not set back to 0, so a step begins in every frame."
+        },
+        {
+          "problem": "The steps do not fit the picture.",
+          "fix": "Change 80 to the length of one step of your character."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why count the way and not the time?",
+      "options": [
+        "Then the steps also fit when the hero runs or walks slowly",
+        "Time cannot be measured",
+        "The way is easier to spell"
+      ],
+      "correct": 0,
+      "explanation": "In a game with a walking animation, you can also play the step with a key in the animation.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find AudioStreamRandomizer?",
+      "options": [
+        "Script editor",
+        "Inspector ▸ Stream ▸ AudioStreamRandomizer",
+        "Scene dock ▸ + ▸ RayCast3D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Stream ▸ AudioStreamRandomizer. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add an AudioStreamPlayer to Hero and name it Steps.",
+        "Open the list beside Stream and choose AudioStreamRandomizer. Set Random Pitch Semitones to 1.",
+        "Open Streams, press Add Element three times, and drag step1, step2 and step3 onto the places.",
+        "Open hero.gd. Count the way on the ground, and play a step after 80 pixels."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add an AudioStreamPlayer to Hero and name it Steps. 2. Open the list beside Stream and choose AudioStreamRandomizer. Set Random Pitch Semitones to 1. 3. Open Streams, press Add Element three times, and drag step1, step2 and step3 onto the places. 4. Open hero.gd. Count the way on the ground, and play a step after 80 pixels.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-2-s1.zip"
+}

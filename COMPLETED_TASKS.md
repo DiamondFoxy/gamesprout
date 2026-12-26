@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 063 (26 December 2026)
+
+**Course: Sound in Godot** (section 12 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 10 lessons with two tasks each, free for everyone, and 20 task videos recorded in Godot 4.8, for the first time with sound.
+- It covers the 19 points of the brief inside of Godot: making effects, footsteps, ambience, menus, combat, interaction, triggers, mixing, spatial, 2D and 3D audio, attenuation, volume, pitch, compression, adaptive music, performance, import and export, and integration.
+- All 23 sounds and pieces of music are our own. `scripts/learning-content/sounds.mjs` makes them from sines and noise.
+- Each task gives its project as a ZIP, at the start and finished.
+
+Not done from this section: tutorials for Audacity, LMMS and REAPER, and sound in the other engines. The older course Game Audio Basics covers seven tasks for Unity, Unreal and Godot, without task videos.
+
 ## Checkpoint 062 (26 December 2026)
 
 **Course: Hitboxes in Godot** (section 14 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

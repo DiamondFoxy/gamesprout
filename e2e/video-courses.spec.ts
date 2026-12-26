@@ -12,6 +12,7 @@ const courses = [
   { course: "2d-lighting-in-godot", engine: "Godot", lessons: 7 },
   { course: "3d-lighting-in-godot", engine: "Godot", lessons: 9 },
   { course: "hitboxes-in-godot", engine: "Godot", lessons: 9 },
+  { course: "sound-in-godot", engine: "Godot", lessons: 10 },
 ];
 const goalOf = (id: string) =>
   (
@@ -164,6 +165,8 @@ for (const [words, title] of [
   ["lightmap", "Baked light"],
   ["hurtbox", "Hitbox and hurtbox"],
   ["tunneling", "Fast shots and 3D"],
+  ["footsteps", "Steps and rows"],
+  ["reverb", "Sounds with a place"],
   ["reflectionprobe", "Mirrors and beams"],
   ["الإشارات", "Signals"],
   ["git branch", "Keep every version with Git"],

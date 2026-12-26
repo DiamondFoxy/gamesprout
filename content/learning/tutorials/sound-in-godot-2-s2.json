@@ -1,0 +1,163 @@
+{
+  "id": "sound-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Steps and rows: Let a row of coins climb",
+  "parent": "sound-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Raise the pitch with each coin that is collected quickly after the last one.",
+    "why": "A row of tones that climbs makes players want the next coin. Many well-known games do this.",
+    "result": "Seven coins that sound like a scale.",
+    "image": "/learning/tasks/sound-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Pitch Scale",
+      "breadcrumb": [["Script", "coin_sound.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/sound-in-godot-2-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html",
+      "highlight": [
+        {
+          "label": "Pitch Scale",
+          "box": [23.83, 49.86, 32.58, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and walk through the coins.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-2-s2-1.jpg",
+          "see": "Seven equal tones.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open coin_sound.gd. Write the steps of a major scale, and two variables.",
+          "where": "Script ▸ coin_sound.gd",
+          "image": "/learning/photo/godot/sound-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const NOTES := [0, 2, 4, 5, 7, 9, 11, 12]\nvar count := 0\nvar last := -10.0"
+          },
+          "caption": [
+            "Open coin_sound.gd. Write the steps of a scale: 12 of them make an octave."
+          ]
+        },
+        {
+          "action": "Count coins that come within one second. After a pause it begins at 0.",
+          "where": "Script ▸ coin_sound.gd ▸ collect",
+          "image": "/learning/photo/godot/sound-in-godot-2-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar now := Time.get_ticks_msec() / 1000.0\n\tcount = mini(count + 1, 7) if now - last < 1.0 else 0\n\tlast = now"
+          },
+          "caption": [
+            "Count the coins that come within one second. After a pause, begin again."
+          ]
+        },
+        {
+          "action": "Set the pitch before the sound is played. 12 half steps make the tone twice as high.",
+          "where": "Script ▸ coin_sound.gd ▸ collect",
+          "image": "/learning/photo/godot/sound-in-godot-2-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tpitch_scale = pow(2.0, NOTES[count] / 12.0)\n\tplay()"
+          },
+          "highlight": [
+            {
+              "label": "Pitch Scale",
+              "box": [23.83, 49.86, 32.58, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and walk through the coins again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-2-s2-3.jpg",
+          "see": "The tones climb up.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Wait two seconds between two coins, and the row begins at the bottom again.",
+      "mistakes": [
+        {
+          "problem": "All tones are the same.",
+          "fix": "Between the coins lies more than a second, or pitch_scale is set after play()."
+        },
+        {
+          "problem": "High tones are shorter.",
+          "fix": "Pitch Scale plays the file faster. This is normal, and it is hardly noticed with short sounds."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does Pitch Scale 0.5 do?",
+      "options": [
+        "The sound is lower and lasts twice as long",
+        "The sound is half as loud",
+        "Only the first half is played"
+      ],
+      "correct": 0,
+      "explanation": "Half the speed gives half the pitch. For the volume there is Volume dB.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Pitch Scale?",
+      "options": [
+        "Script editor",
+        "Script ▸ coin_sound.gd",
+        "Scene dock ▸ + ▸ RayCast3D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ coin_sound.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and walk through the coins.",
+        "Open coin_sound.gd. Write the steps of a major scale, and two variables.",
+        "Count coins that come within one second. After a pause it begins at 0.",
+        "Set the pitch before the sound is played. 12 half steps make the tone twice as high."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and walk through the coins. 2. Open coin_sound.gd. Write the steps of a major scale, and two variables. 3. Count coins that come within one second. After a pause it begins at 0. 4. Set the pitch before the sound is played. 12 half steps make the tone twice as high.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-2-s2.zip"
+}

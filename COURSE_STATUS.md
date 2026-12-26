@@ -4,15 +4,15 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 
 **No course is complete by the new brief yet.** It asks for a video for every task, a final test, a final project, starter files and more. The courses below can be learned from start to end, but lack those parts.
 
-| What                                          | Now | Goal              |
-| --------------------------------------------- | --- | ----------------- |
-| Courses                                       | 35  | 100 to 150        |
-| Lessons in the courses                        | 187 |                   |
-| Chapter sections                              | 16  |                   |
-| Tasks (guided tutorials and chapter sections) | 390 | about 1,200       |
-| Task videos                                   | 128 | one for each task |
-| Glossary terms                                | 49  | 500               |
-| Engine and software pictures                  | 985 |                   |
+| What                                          | Now  | Goal              |
+| --------------------------------------------- | ---- | ----------------- |
+| Courses                                       | 36   | 100 to 150        |
+| Lessons in the courses                        | 197  |                   |
+| Chapter sections                              | 16   |                   |
+| Tasks (guided tutorials and chapter sections) | 410  | about 1,200       |
+| Task videos                                   | 148  | one for each task |
+| Glossary terms                                | 49   | 500               |
+| Engine and software pictures                  | 1109 |                   |
 
 ## By category
 
@@ -31,11 +31,11 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Physics and game mechanics     | 1   | 8    | Hitboxes in Godot                                                                                                |
 | Lighting, graphics and shaders | 5   | 8    | Shaders & VFX, Intro to Pixel Art, Tilemaps & World Building, 2D Lighting in Godot, 3D Lighting in Godot         |
 | Cutscenes and cinematics       | 0   | 8    | none                                                                                                             |
-| SFX and game audio             | 1   | 5    | Game Audio Basics                                                                                                |
+| SFX and game audio             | 2   | 5    | Game Audio Basics, Sound in Godot                                                                                |
 | Optimization and large maps    | 1   | 8    | Optimization & Performance                                                                                       |
 | Multiplayer development        | 1   | 5    | Multiplayer Basics                                                                                               |
 | Planning and game architecture | 1   | 5    | UI/UX for Games                                                                                                  |
 | Publishing and marketing       | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                    |
 | Subtitles and accessibility    | 0   | 3    | none                                                                                                             |
 | Visual Studio Code             | 1   | 2    | Visual Studio Code for Games                                                                                     |
-| **Total**                      | 35  | 152  |                                                                                                                  |
+| **Total**                      | 36  | 152  |                                                                                                                  |

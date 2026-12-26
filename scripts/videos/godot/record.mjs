@@ -74,6 +74,39 @@ function framesOf(folder, kind) {
     })
     .sort((a, b) => a.t - b.t);
 }
+/**
+ * Puts what each run of the game played at its time, in one file. A number for
+ * `sound` makes it quieter, for games that are too loud on purpose.
+ */
+function soundtrack(folder, { began, seconds, out, sound }) {
+  const played = fs
+    .readdirSync(folder)
+    .map((file) => ({ file, found: /^a-([\d.]+)-(\d+)\.pcm$/.exec(file) }))
+    .filter(({ found }) => found)
+    .map(({ file, found }) => ({
+      ...{ file, rate: found[2] },
+      late: Math.round((Number(found[1]) - began) * 1000),
+    }));
+  if (!played.length) throw Error("The game played no sound.");
+  execFileSync(
+    "ffmpeg",
+    [
+      ...["-loglevel", "error", "-y"],
+      ...played.flatMap(({ file, rate }) => [
+        ...["-f", "s16le", "-ar", rate, "-ac", "2"],
+        ...["-i", `${folder}/${file}`],
+      ]),
+      "-filter_complex",
+      played
+        .map(({ late }, i) => `[${i}]adelay=${Math.max(0, late)}:all=1[a${i}];`)
+        .join("") +
+        played.map((_, i) => `[a${i}]`).join("") +
+        `amix=inputs=${played.length}:normalize=0,volume=${Number(sound)},apad[all]`,
+      ...["-map", "[all]", "-t", String(seconds), out + ".wav"],
+    ],
+    { stdio: "inherit" },
+  );
+}
 /** Each run of the game is a window on top of the editor. */
 function runs(frames, place) {
   const list = [];
@@ -106,6 +139,7 @@ for (const id of ids) {
     place = [480, 270, 960, 540],
     renderer = "gl_compatibility",
     has = {},
+    sound = false,
   } = await lessonOf(id);
   // Godot remembers choices, so each video starts with fresh settings.
   const own = app + "/editor_data";
@@ -143,6 +177,7 @@ for (const id of ids) {
   if (!only) {
     fs.mkdirSync(out + "-frames");
     fs.writeFileSync(project + "/.rec/film.txt", out + "-frames");
+    if (sound) fs.writeFileSync(project + "/.rec/sound.txt", "");
   }
   // Godot shows other folders in its file windows.
   execFileSync("attrib", ["+h", resolve(project, ".rec")]);
@@ -153,6 +188,8 @@ for (const id of ids) {
       .replace("gl_compatibility", renderer) +
       // The editor and the game would write the same files, and show errors.
       "\n[rendering]\n\nshader_compiler/shader_cache/enabled=false\n" +
+      // Mixes in the usual time, but nothing comes out of the speakers.
+      '\n[audio]\n\ndriver/driver="Dummy"\n' +
       settings,
   );
   for (const [file, text] of Object.entries(files))
@@ -172,6 +209,7 @@ for (const id of ids) {
     exe,
     [
       ...["-e", "--path", project, "--single-window"],
+      ...["--audio-driver", "Dummy"],
       ...["--position", "12000,100", "--", `--rec=${out}.in.json`],
     ],
     {
@@ -207,6 +245,7 @@ for (const id of ids) {
     const parts = runs(framesOf(folder, "g"), place);
     // The game as it was just before it was closed the last time.
     const shows = parts.length ? parts.at(-1).to - began - 0.5 : undefined;
+    if (sound) soundtrack(folder, { began, seconds, out, sound });
     film({
       frames: framesOf(folder, "e"),
       parts,
@@ -216,13 +255,14 @@ for (const id of ids) {
     if (part) fs.writeFileSync(out + ".steps.json", JSON.stringify(steps));
     else
       await alone(() => {
-        finish({ id, engine, out, steps, shows });
+        finish({ id, engine, out, steps, shows, sound: !!sound });
         if (pictures.length) {
           photos(engine, id, out, pictures);
           fillSteps(engine, id);
         }
       });
     if (!part) fs.rmSync(out + ".mkv");
+    if (!part && sound) fs.rmSync(out + ".wav");
   }
   console.log(id, "ok", seconds);
 }

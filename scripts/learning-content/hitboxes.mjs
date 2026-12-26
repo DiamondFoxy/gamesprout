@@ -2,7 +2,7 @@
 // scripts as text. The lessons, the videos and the downloads all use them.
 import * as three from "./light-3d.mjs";
 
-const svg = (w, h, body) =>
+export const svg = (w, h, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>\n`;
 export const pictures = {
   "hero.svg": svg(
@@ -235,13 +235,13 @@ func _on_hurt(damage, _from):
 `;
 
 // ---------- Scenes ----------
-const node = (name, type, props = "", parent = ".") =>
+export const node = (name, type, props = "", parent = ".") =>
   `[node name="${name}" type="${type}" parent="${parent}"]${props && "\n" + props}`;
-const at = (x, y) => `position = Vector2(${x}, ${y})`;
-const uses = (id) => `script = ExtResource("${id}_script")`;
-const shape = (id, more = "") =>
+export const at = (x, y) => `position = Vector2(${x}, ${y})`;
+export const uses = (id) => `script = ExtResource("${id}_script")`;
+export const shape = (id, more = "") =>
   `shape = SubResource("${id}")${more && "\n" + more}`;
-const box = (id, w, h) =>
+export const box = (id, w, h) =>
   `[sub_resource type="RectangleShape2D" id="${id}"]\nsize = Vector2(${w}, ${h})`;
 const capsule = (id, r, h) =>
   `[sub_resource type="CapsuleShape2D" id="${id}"]\nradius = ${r}.0\nheight = ${h}.0`;
@@ -293,7 +293,7 @@ const scene = (nodes, own = [], root = '[node name="Main" type="Node2D"]') => {
       .join("\n\n") + "\n"
   );
 };
-const look = (file, parent, more = "") =>
+export const look = (file, parent, more = "") =>
   node(
     "Look",
     "Sprite2D",
@@ -322,10 +322,10 @@ const camera = node(
   "Camera2D",
   `${at(480, 330)}\nzoom = Vector2(1.4, 1.4)`,
 );
-const stage = [camera, sky, ...ground];
-const GROUND = 440;
+export const stage = [camera, sky, ...ground];
+export const GROUND = 440;
 
-const hero = (
+export const hero = (
   script,
   {
     x = 300,
@@ -353,7 +353,7 @@ const hero = (
   ...(sword ?? []),
 ];
 const heroOwn = [capsule("hero_body", 20, 92), box("hero_hurt", 40, 88)];
-const swordParts = (
+export const swordParts = (
   hit,
   { extra = [], place = "position = Vector2(0, -44)", off = false } = {},
 ) => [
@@ -383,7 +383,7 @@ const swordParts = (
   ...extra,
 ];
 const blade = box("blade", 16, 62);
-const dummy = (
+export const dummy = (
   script,
   { x = 384, type = "StaticBody2D", hurt = "", head = false } = {},
 ) => [
@@ -428,7 +428,7 @@ const dummyOwn = [
   box("dummy_chest", 40, 60),
   '[sub_resource type="CircleShape2D" id="dummy_head"]\nradius = 19.0',
 ];
-const own = (nodes) => {
+export const own = (nodes) => {
   const text = nodes.join("\n");
   return [
     groundOwn,

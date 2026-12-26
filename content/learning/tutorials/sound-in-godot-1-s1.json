@@ -1,0 +1,158 @@
+{
+  "id": "sound-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "First sounds: Play your first sound",
+  "parent": "sound-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Let each coin ring when the hero collects it.",
+    "why": "A sound tells the player at once that something has worked. It is the cheapest way to make a game feel good.",
+    "result": "Three coins, and three short tones.",
+    "image": "/learning/tasks/sound-in-godot-1-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "AudioStreamPlayer",
+      "breadcrumb": [["Scene dock", "Main", "+", "AudioStreamPlayer"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/sound-in-godot-1-s1-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html",
+      "highlight": [
+        {
+          "label": "Stream",
+          "box": [78.13, 25.83, 20.55, 5]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and collect the coins with the arrow keys.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-1-s1-1.jpg",
+          "see": "They disappear without a sound.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add an AudioStreamPlayer to Main and name it CoinSound.",
+          "where": "Scene dock ▸ Main ▸ +",
+          "image": "/learning/photo/godot/sound-in-godot-1-s1-step2.jpg",
+          "caption": [
+            "Add an AudioStreamPlayer to Main, and name it CoinSound."
+          ]
+        },
+        {
+          "action": "Drag coin.wav onto Stream.",
+          "where": "Inspector ▸ Stream",
+          "image": "/learning/photo/godot/sound-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Stream",
+              "box": [78.13, 25.83, 20.55, 5]
+            }
+          ]
+        },
+        {
+          "action": "Open coin.gd and play the sound before the coin disappears.",
+          "where": "Script ▸ coin.gd ▸ _on_body_entered",
+          "image": "/learning/photo/godot/sound-in-godot-1-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_body_entered(_body):\n\t$\"../../CoinSound\".play()\n\tqueue_free()"
+          },
+          "highlight": [
+            {
+              "label": "Play, then go",
+              "box": [23.83, 36.53, 20.39, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and collect the coins again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-1-s1-4.jpg",
+          "see": "Three spikes appear in the dark box, one for each coin.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You hear one tone for each coin, and it is never cut off.",
+      "mistakes": [
+        {
+          "problem": "The sound is cut off, or there is none.",
+          "fix": "The player is a child of the coin and disappears with it. Put it below Main."
+        },
+        {
+          "problem": "The game stops with “null instance”.",
+          "fix": "The name has to be CoinSound exactly. The two dots go up from Coin1 to Coins, and from there to Main."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the stream of an AudioStreamPlayer?",
+      "options": [
+        "The sound that it plays",
+        "The loudspeaker of the computer",
+        "The volume"
+      ],
+      "correct": 0,
+      "explanation": "The player is the device, and the stream is the record. One record can lie in several players.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find AudioStreamPlayer?",
+      "options": [
+        "Project ▸ Export…",
+        "Scene dock ▸ Main ▸ + ▸ AudioStreamPlayer",
+        "Scene ▸ New Scene ▸ Other Node ▸ CharacterBody2D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene dock ▸ Main ▸ + ▸ AudioStreamPlayer. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and collect the coins with the arrow keys.",
+        "Add an AudioStreamPlayer to Main and name it CoinSound.",
+        "Drag coin.wav onto Stream.",
+        "Open coin.gd and play the sound before the coin disappears."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and collect the coins with the arrow keys. 2. Add an AudioStreamPlayer to Main and name it CoinSound. 3. Drag coin.wav onto Stream. 4. Open coin.gd and play the sound before the coin disappears.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-1-s1.zip"
+}

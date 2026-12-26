@@ -6,6 +6,8 @@ var last := 0
 var ask := ""
 var folder := ""
 var last_frame := 0.0
+var ear: AudioEffectCapture
+var heard: FileAccess
 
 func _ready():
 	ask = ProjectSettings.globalize_path("res://.rec/ask.json")
@@ -16,6 +18,10 @@ func _ready():
 	if FileAccess.file_exists("res://.rec/film.txt"):
 		folder = FileAccess.get_file_as_string("res://.rec/film.txt")
 		RenderingServer.frame_post_draw.connect(film)
+		if FileAccess.file_exists("res://.rec/sound.txt"):
+			ear = AudioEffectCapture.new()
+			ear.buffer_length = 3.0
+			AudioServer.add_bus_effect(0, ear)
 	get_window().mouse_passthrough = true
 	cursor = Polygon2D.new()
 	cursor.polygon = PackedVector2Array([Vector2(0,0),Vector2(0,32),Vector2(8,25),Vector2(13,37),Vector2(18,35),Vector2(13,23),Vector2(24,23)])
@@ -29,12 +35,12 @@ func _ready():
 	add_child(cursor)
 	# What the game before this one was asked.
 	if FileAccess.file_exists(ask):
-		last = int(JSON.parse_string(FileAccess.get_file_as_string(ask)).n)
+		last = int(read_ask().get("n", 0))
 	while true:
 		await get_tree().create_timer(0.05).timeout
 		if not FileAccess.file_exists(ask): continue
-		var data = JSON.parse_string(FileAccess.get_file_as_string(ask))
-		if data == null or int(data.n) == last: continue
+		var data := read_ask()
+		if data.is_empty() or int(data.n) == last: continue
 		last = int(data.n)
 		await act(data.op)
 		var done: FileAccess = null
@@ -43,6 +49,12 @@ func _ready():
 			if done == null: await wait(0.02)
 		done.store_string(str(last))
 		done.close()
+
+## The editor may still be writing it. parse_string would report that as an error.
+func read_ask() -> Dictionary:
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(ask)) != OK: return {}
+	return json.data if json.data is Dictionary else {}
 
 ## Keeps the picture that the game just drew, about 30 times a second.
 func film():
@@ -56,6 +68,26 @@ func film():
 		if linear: im.linear_to_srgb()
 		im.convert(Image.FORMAT_RGB8)
 		im.save_jpg(file, 0.92))
+
+## Keeps what the game plays, with the time of its first sample in the name.
+func _process(_delta):
+	if ear == null: return
+	var count := ear.get_frames_available()
+	if count == 0: return
+	if heard == null:
+		var rate := AudioServer.get_mix_rate()
+		heard = FileAccess.open("%s/a-%.3f-%d.pcm" % [folder, Time.get_unix_time_from_system() - count / rate, rate], FileAccess.WRITE)
+	# The volume of the main bus comes after its effects.
+	var loud := 0.0 if AudioServer.is_bus_mute(0) else db_to_linear(AudioServer.get_bus_volume_db(0))
+	var bytes := PackedByteArray()
+	bytes.resize(count * 4)
+	var at_byte := 0
+	for pair in ear.get_buffer(count):
+		bytes.encode_s16(at_byte, clampi(int(pair.x * loud * 32767), -32768, 32767))
+		bytes.encode_s16(at_byte + 2, clampi(int(pair.y * loud * 32767), -32768, 32767))
+		at_byte += 4
+	heard.store_buffer(bytes)
+	heard.flush()
 
 func wait(s: float): await get_tree().create_timer(s).timeout
 func press(k: String, down: bool):

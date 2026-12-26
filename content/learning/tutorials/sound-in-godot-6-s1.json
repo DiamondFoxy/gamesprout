@@ -1,0 +1,177 @@
+{
+  "id": "sound-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Mixing: Mix with buses",
+  "parent": "sound-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Send music and effects through two channels, and make the music quieter.",
+    "why": "In a real game there are hundreds of sounds. With buses you mix all of them with a few sliders.",
+    "result": "Coins that are clear, with quiet music behind them.",
+    "image": "/learning/tasks/sound-in-godot-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Audio buses",
+      "breadcrumb": [["Bottom panel", "Audio", "Add Bus"]],
+      "panel": "Bottom panel",
+      "image": "/learning/photo/godot/sound-in-godot-6-s1-2.jpg",
+      "notes": "A menu can move the same slider: AudioServer.set_bus_volume_db(AudioServer.get_bus_index(\"Music\"), -12.0)",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html",
+      "highlight": [
+        {
+          "label": "Audio",
+          "box": [34.45, 93.89, 4.53, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and collect the coins.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-6-s1-1.jpg",
+          "see": "The coins hardly stand out from the music.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open Audio and press Add Bus twice.",
+          "where": "Bottom panel ▸ Audio",
+          "image": "/learning/photo/godot/sound-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Audio",
+              "box": [34.45, 93.89, 4.53, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-6-s1-3.jpg",
+              "caption": ["Add Bus"]
+            }
+          ]
+        },
+        {
+          "action": "Name the new buses Music and Effects.",
+          "where": "Bottom panel ▸ Audio",
+          "image": "/learning/photo/godot/sound-in-godot-6-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Music",
+              "box": [34.77, 43.75, 10.63, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-6-s1-5.jpg",
+              "caption": ["Effects"]
+            }
+          ]
+        },
+        {
+          "action": "Pull the slider of Music down to about −12 dB.",
+          "where": "Bottom panel ▸ Audio ▸ Music",
+          "image": "/learning/photo/godot/sound-in-godot-6-s1-step4.jpg",
+          "caption": [
+            "Pull Music down to about minus 12. Minus 6 is about half as strong."
+          ]
+        },
+        {
+          "action": "Select the player Music and choose the bus Music. Choose Effects for CoinSound.",
+          "where": "Inspector ▸ Bus",
+          "image": "/learning/photo/godot/sound-in-godot-6-s1-6.jpg",
+          "highlight": [
+            {
+              "label": "Bus",
+              "box": [88.28, 65.42, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and collect the coins.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-6-s1-7.jpg",
+          "see": "The spikes of the coins are much larger than the music.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "When you press M at the bus Music and start again, you only hear the coins.",
+      "mistakes": [
+        {
+          "problem": "The slider changes nothing.",
+          "fix": "The player still uses the bus Master. Look at Bus in the Inspector."
+        },
+        {
+          "problem": "My buses are gone.",
+          "fix": "They are in the file default_bus_layout.tres. Do not delete or rename it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does −6 dB mean?",
+      "options": [
+        "About half as strong as before",
+        "Six times quieter",
+        "The sound is off"
+      ],
+      "correct": 0,
+      "explanation": "Decibels do not count evenly. Each −6 halves the signal again, and 0 leaves the sound as it is.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Audio buses?",
+      "options": [
+        "Import dock ▸ Loop Mode",
+        "Scene dock ▸ Fire ▸ + ▸ AudioStreamPlayer2D",
+        "Bottom panel ▸ Audio ▸ Add Bus"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Bottom panel ▸ Audio ▸ Add Bus. It is in the Bottom panel.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and collect the coins.",
+        "Open Audio and press Add Bus twice.",
+        "Name the new buses Music and Effects.",
+        "Pull the slider of Music down to about −12 dB."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and collect the coins. 2. Open Audio and press Add Bus twice. 3. Name the new buses Music and Effects. 4. Pull the slider of Music down to about −12 dB.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-6-s1.zip"
+}

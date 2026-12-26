@@ -13,8 +13,8 @@ import { VideoPlayer } from "./player";
 import { readSubtitles } from "./subtitles";
 import videos from "./tasks.json";
 
-const all: Record<string, { engine: string; seconds: number } | undefined> =
-  videos;
+type Video = { engine: string; seconds: number; sound?: boolean };
+const all: Record<string, Video | undefined> = videos;
 const codes = Object.keys(languages) as Language[];
 
 /** The video that shows all steps of a task. scripts/videos makes them. */
@@ -79,12 +79,16 @@ export function TaskVideo({
         )}
         subtitles={codes.map((code) => ({ code, src: `${file}.${code}.vtt` }))}
         item={{ id: item.id, engine }}
-        silent
+        silent={!video.sound}
       >
         <p className="small muted">
-          {tr(
-            "The video has no sound. The program in the video is in English.",
-          )}
+          {video.sound
+            ? tr(
+                "The video has the sound of the game. Words in [ ] tell what can be heard. The program in the video is in English.",
+              )
+            : tr(
+                "The video has no sound. The program in the video is in English.",
+              )}
         </p>
       </VideoPlayer>
     </div>

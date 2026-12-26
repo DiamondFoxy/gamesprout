@@ -1,0 +1,172 @@
+{
+  "id": "sound-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "First sounds: Build a jump sound",
+  "parent": "sound-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Make a sound from numbers, and save it as a file.",
+    "why": "Small sound effects are easy to make yourself. Then you need no licence, and you can change them as you like.",
+    "result": "A short rising tone with each jump, and the file jump.wav.",
+    "image": "/learning/tasks/sound-in-godot-1-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "AudioStreamWAV",
+      "breadcrumb": [["Script", "jump_sound.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/sound-in-godot-1-s2-1.jpg",
+      "notes": "Delete the last line when you have your file. A finished game cannot write into its own folder.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamwav.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add an AudioStreamPlayer to Hero and name it JumpSound. Give it a script without a template.",
+          "where": "Scene dock ▸ Hero ▸ +",
+          "image": "/learning/photo/godot/sound-in-godot-1-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Make room for a quarter of a second. One second has 22050 numbers.",
+          "where": "Script ▸ jump_sound.gd",
+          "image": "/learning/photo/godot/sound-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const RATE := 22050\nconst LENGTH := 0.25\n\nfunc _ready():\n\tvar data := PackedByteArray()\n\tdata.resize(int(RATE * LENGTH))\n\tvar turn := 0.0"
+          },
+          "caption": [
+            "22050 numbers make one second. This sound takes a quarter of it."
+          ]
+        },
+        {
+          "action": "Write a wave that gets faster and quieter.",
+          "where": "Script ▸ jump_sound.gd ▸ _ready",
+          "image": "/learning/photo/godot/sound-in-godot-1-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor i in data.size():\n\t\tvar part := float(i) / data.size()\n\t\tturn += lerpf(300.0, 900.0, part) / RATE\n\t\tdata.encode_s8(i, int(sin(turn * TAU) * (1.0 - part) * 100.0))"
+          },
+          "highlight": [
+            {
+              "label": "The wave",
+              "box": [23.83, 49.86, 48.13, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Put the numbers into a sound. The last line saves it as a WAV file, which other programs can open.",
+          "where": "Script ▸ jump_sound.gd ▸ _ready",
+          "image": "/learning/photo/godot/sound-in-godot-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar sound := AudioStreamWAV.new()\n\tsound.mix_rate = RATE\n\tsound.data = data\n\tstream = sound\n\tsound.save_to_wav(\"res://jump.wav\")"
+          },
+          "caption": [
+            "Put the numbers into a sound. The last line also saves it as a file."
+          ]
+        },
+        {
+          "action": "Open hero.gd and play it with each jump.",
+          "where": "Script ▸ hero.gd ▸ below velocity.y = JUMP",
+          "image": "/learning/photo/godot/sound-in-godot-1-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t$JumpSound.play()"
+          },
+          "caption": ["In hero.gd, play it with each jump."]
+        },
+        {
+          "action": "Press F6 and jump with the up key.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-1-s2-3.jpg",
+          "see": "Each jump draws a wedge in the dark box: loud first, then quieter.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The tone goes up, and jump.wav lies in the folder of the project.",
+      "mistakes": [
+        {
+          "problem": "It clicks at the end.",
+          "fix": "The wave stops suddenly. The factor 1.0 − part lets it fade to 0."
+        },
+        {
+          "problem": "I want to use my own recording.",
+          "fix": "Record and cut it in a program such as Audacity, export it as WAV, and drop the file into the FileSystem dock."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How do you make a sound for falling?",
+      "options": [
+        "Let the wave go from 900 to 300",
+        "Make the hero heavier",
+        "Play it twice as loud"
+      ],
+      "correct": 0,
+      "explanation": "A tone that goes up sounds like rising, and one that goes down like falling. People expect this everywhere.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find AudioStreamWAV?",
+      "options": [
+        "Scene ▸ New Scene ▸ Other Node ▸ CharacterBody2D",
+        "Script ▸ jump_sound.gd",
+        "Scene dock ▸ + ▸ Button"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ jump_sound.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add an AudioStreamPlayer to Hero and name it JumpSound. Give it a script without a template.",
+        "Make room for a quarter of a second. One second has 22050 numbers.",
+        "Write a wave that gets faster and quieter.",
+        "Put the numbers into a sound. The last line saves it as a WAV file, which other programs can open."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add an AudioStreamPlayer to Hero and name it JumpSound. Give it a script without a template. 2. Make room for a quarter of a second. One second has 22050 numbers. 3. Write a wave that gets faster and quieter. 4. Put the numbers into a sound. The last line saves it as a WAV file, which other programs can open.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-1-s2.zip"
+}

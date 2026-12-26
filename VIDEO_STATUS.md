@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 390   |
-| Recorded task videos                             | 128   |
-| Checked task videos                              | 128   |
+| Tasks                                            | 410   |
+| Recorded task videos                             | 148   |
+| Checked task videos                              | 148   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -142,6 +142,26 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `hitboxes-in-godot-8-s2`: Look and measure: Save time with many boxes (51 s)
 - `hitboxes-in-godot-9-s1`: Fair play and the fight: Be fair over the internet (52 s)
 - `hitboxes-in-godot-9-s2`: Fair play and the fight: Finish the fight (80 s)
+- `sound-in-godot-1-s1`: First sounds: Play your first sound (48 s)
+- `sound-in-godot-1-s2`: First sounds: Build a jump sound (63 s)
+- `sound-in-godot-2-s1`: Steps and rows: Give the hero footsteps (66 s)
+- `sound-in-godot-2-s2`: Steps and rows: Let a row of coins climb (45 s)
+- `sound-in-godot-3-s1`: Menus and doors: Bring a menu to life (70 s)
+- `sound-in-godot-3-s2`: Menus and doors: Let a door answer (61 s)
+- `sound-in-godot-4-s1`: Fights and triggers: Make a fight sound right (64 s)
+- `sound-in-godot-4-s2`: Fights and triggers: Ring a bell at the cave (68 s)
+- `sound-in-godot-5-s1`: Places and recordings: Fill a forest with life (79 s)
+- `sound-in-godot-5-s2`: Places and recordings: Clean a recording (43 s)
+- `sound-in-godot-6-s1`: Mixing: Mix with buses (57 s)
+- `sound-in-godot-6-s2`: Mixing: Let the music make room (51 s)
+- `sound-in-godot-7-s1`: Sounds with a place: Place a fire in the world (56 s)
+- `sound-in-godot-7-s2`: Sounds with a place: Give the cave an echo (57 s)
+- `sound-in-godot-8-s1`: Sound in 3D: Hear in 3D (49 s)
+- `sound-in-godot-8-s2`: Sound in 3D: Let a sound fade with the distance (45 s)
+- `sound-in-godot-9-s1`: Music that reacts: Let the music feel the danger (64 s)
+- `sound-in-godot-9-s2`: Music that reacts: Change the music on the beat (77 s)
+- `sound-in-godot-10-s1`: Small and fast: Make music smaller (43 s)
+- `sound-in-godot-10-s2`: Small and fast: Tame a rain of coins (53 s)
 
 ## Recorded, but not complete
 

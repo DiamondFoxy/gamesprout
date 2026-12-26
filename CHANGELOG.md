@@ -19,7 +19,9 @@
 - New course: 3D Lighting in Godot. In 9 lessons you light a room, a yard and a robot: lamps, spotlights, sun and sky, gold and plastic, a glowing screen, clean shadows, light that jumps from wall to wall, baked light, a mirror ball, beams in fog, strong light without stains, film light, and a day that passes. Two tasks measure what light costs. Each of its 18 tasks has its own video with English and Arabic subtitles.
 - New course: Hitboxes in Godot. In 9 lessons you build a small fight: a hero with a body, hurtboxes, a sword, layers and masks, strikes that hit only at the right moment, arrows, weak points, knockback, hits inside an animation, very fast shots, a robot in 3D, visible boxes, a fair check like on a server, and an enemy that strikes back. Each of its 18 tasks has its own video with English and Arabic subtitles.
 - The Physics Lab has a new part, Hitboxes: strike a target in 2D or 3D, move the time by hand, turn the camera, and read why it hit or missed.
-- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript, Luau, VS Code, lighting and hitbox courses.
+- New course: Sound in Godot. In 10 lessons you give a game its sound: coins, a jump sound made from numbers, footsteps, menus, a door that says no, a fight, a forest, a clean recording, buses, music that makes room for a voice, a fire you can find with closed eyes, an echo in a cave, a robot in 3D, music that reacts to danger, smaller files, and a rain of coins with one player. Each of its 20 tasks has its own video with English and Arabic subtitles.
+- The videos of this course have the real sound of the game. The subtitles tell in [ ] what can be heard, and a picture in the game draws the loudness for both ears.
+- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript, Luau, VS Code, lighting, hitbox and sound courses.
 - New Game Planner: draw a plan of your game. Start with one of 18 diagrams, or with a template for one of 23 kinds of games in 2D and 3D. Each part explains what to do, why, and how in Unity, Unreal and Godot.
 - Save a plan as a draw.io file, XML, SVG, PNG or PDF, and open draw.io files. The desktop app can open a plan in draw.io.
 - Turn an idea into a plan. Describe your game in the Game Planner, in English or Arabic, and get its systems, an engine, the order of the work, checklists, a rough size, and diagrams for the architecture, the roadmap, the gameplay, the network and the database. You can change everything, save the plan as text, and save all diagrams as one draw.io file.
@@ -29,7 +31,7 @@
 - Save a Code Lab exercise as a project, and import scripts into Code Lab and My Code.
 - Download the code examples in lessons.
 - The search finds tasks by the names of tools and menus, such as "Input Map".
-- Long labels on step pictures stay inside the page on phones.
+- Long labels on step pictures, and lines of code in notes, stay inside the page on phones.
 - Code examples in JavaScript, HTML, JSON and terminal commands have colours and the right file ending.
 - After a jump to a sentence, the subtitles no longer show the sentence before it too.
 

@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 678 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 698 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 896 passed. 44 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 912 passed. 44 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Sound course** (checkpoint 063)
+
+- All 20 videos were recorded in the real Godot 4.8 with the sound of the game. For each one, the loudness of both ears over the time was compared with the subtitles, and pictures from its whole length were looked at. Nobody has listened to them yet.
+- The projects were played with real key presses before the recording, and their sound was measured. This found five faults: zones of the bell and the door that touched the ground, a cave without an echo (the player needs an Area Mask), a coin rain that was still too loud after the repair, a fire that was too quiet, and a loudness picture that missed short sounds.
+- Four videos were recorded again: one showed an error that came from the recorder, two subtitles counted wrongly, and one was louder than necessary. The last picture of all other Godot videos was searched for the same error mark, and none had it.
+- The 40 projects from the ZIP downloads were opened and run in Godot without an error.
+- A browser test plays a video and checks that sound is decoded, that Mute works, and that silent videos have no Mute button.
+- In the full run, 907 browser tests passed and 5 failed. Three found a real fault: a line of code in a note made a lesson too wide on phones. Two were the new test itself, which asked for the length of a video before it was loaded. Both are repaired. These tests and all others of lesson pages (143) passed afterwards; the full run was not repeated.
 
 **Hitbox course and lab** (checkpoint 062)
 

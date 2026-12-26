@@ -1,0 +1,167 @@
+{
+  "id": "sound-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Menus and doors: Let a door answer",
+  "parent": "sound-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Play one sound for a locked door, and another one when it opens.",
+    "why": "An action without an answer looks like a fault. A “no” is an answer, too.",
+    "result": "A door that knocks when it is locked, and creaks when it opens.",
+    "image": "/learning/tasks/sound-in-godot-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Loudspeakers or headphones. The dark box in the game also draws each sound: the left ear above, the right one below",
+      "Space uses the door when the hero stands in front of it"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Interaction sounds",
+      "breadcrumb": [["Script", "door.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/sound-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, walk to the door and press Space.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-3-s2-1.jpg",
+          "see": "It shakes a little, without a sound.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open door.gd and make room for two sounds.",
+          "where": "Script ▸ door.gd ▸ below extends",
+          "image": "/learning/photo/godot/sound-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@export var open_sound: AudioStream\n@export var locked_sound: AudioStream"
+          },
+          "caption": ["Open door.gd. Two exports make room for two sounds."]
+        },
+        {
+          "action": "Write a function that puts a sound into the player and plays it. Call it for both cases.",
+          "where": "Script ▸ door.gd ▸ use, and at the end",
+          "image": "/learning/photo/godot/sound-in-godot-3-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func use():\n\tif is_open:\n\t\treturn\n\tif has_key:\n\t\tis_open = true\n\t\tcreate_tween().tween_property($Look, \"scale:x\", 0.2, 0.7)\n\t\tmake(open_sound)\n\telse:\n\t\tcreate_tween().tween_property($Look, \"position:x\", 0.0, 0.1).from(6.0)\n\t\tmake(locked_sound)\n\nfunc make(sound):\n\t$Sound.stream = sound\n\t$Sound.play()"
+          },
+          "highlight": [
+            {
+              "label": "Two answers",
+              "box": [23.83, 59.86, 53.52, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Select Door. Drag open.wav onto Open Sound and locked.wav onto Locked Sound.",
+          "where": "Inspector ▸ Open Sound and Locked Sound",
+          "image": "/learning/photo/godot/sound-in-godot-3-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Open Sound",
+              "box": [78.13, 25.83, 20.55, 5]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/sound-in-godot-3-s2-4.jpg",
+              "caption": ["Locked Sound"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and try the door without the key and with it.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/sound-in-godot-3-s2-5.jpg",
+          "see": "Three knocks first. With the key, a long creak.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The open door does not make another sound when you press Space again.",
+      "mistakes": [
+        {
+          "problem": "Open Sound is not in the Inspector.",
+          "fix": "Save the script with Ctrl+S, and select Door again."
+        },
+        {
+          "problem": "The sound begins again and again.",
+          "fix": "Use is_action_just_pressed. is_action_pressed is true in every frame."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why export the two sounds?",
+      "options": [
+        "Then each door can have its own sounds without new code",
+        "Exported sounds are louder",
+        "Only exported sounds can be played"
+      ],
+      "correct": 0,
+      "explanation": "An iron gate and a wooden door share the script. Only the files in the Inspector differ.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Interaction sounds?",
+      "options": [
+        "Script ▸ door.gd",
+        "Scene dock ▸ Right-click node ▸ Attach Script",
+        "FileSystem ▸ Right-click ▸ New ▸ Resource…"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ door.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, walk to the door and press Space.",
+        "Open door.gd and make room for two sounds.",
+        "Write a function that puts a sound into the player and plays it. Call it for both cases.",
+        "Select Door. Drag open.wav onto Open Sound and locked.wav onto Locked Sound."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, walk to the door and press Space. 2. Open door.gd and make room for two sounds. 3. Write a function that puts a sound into the player and plays it. Call it for both cases. 4. Select Door. Drag open.wav onto Open Sound and locked.wav onto Locked Sound.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/sound-in-godot-3-s2.zip"
+}
