@@ -42,6 +42,11 @@ export const software = [
   ["visualstudio", "Visual Studio", "C# for Unity and C++ for Unreal."],
   ["rider", "JetBrains Rider", "C# for Unity and C++ for Unreal."],
   [
+    "drawio",
+    "draw.io",
+    "Diagrams and plans. Opens the files of the Game Planner.",
+  ],
+  [
     "githubdesktop",
     "GitHub Desktop",
     "Save versions of your project with Git.",

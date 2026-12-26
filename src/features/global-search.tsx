@@ -286,6 +286,18 @@ function SearchResults({ close }: { close: () => void }) {
         detail: tr("Plan camera shots for a cutscene"),
         to: "/cinematics",
       },
+      {
+        kind: "Resources",
+        title: tr("Game Planner"),
+        detail: tr("Draw a plan of your game"),
+        to: "/planner",
+      },
+      {
+        kind: "Resources",
+        title: tr("Game templates"),
+        detail: tr("What each kind of game needs, from platformer to MMORPG"),
+        to: "/planner?tab=games",
+      },
       ...["Display", "Appearance", "General", "Account", "About"].map(
         (title): Entry => ({
           kind: "Settings",

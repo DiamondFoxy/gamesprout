@@ -28,6 +28,15 @@
 - Your own themes and main colours are not measured. The labs move weak colours towards the text, but a very weak choice can still be hard to see.
 - The thin grid in 3D basics, the see-through copies of the box (onion skin) and the inside of pictures such as the cutscene are not measured.
 
+**Game Planner**
+
+- The texts of the diagrams and templates are in English, like the lessons. Names, short descriptions and buttons have Arabic.
+- The app keeps the shapes and colours that it knows. A draw.io file with other shapes opens with the nearest ones, and pictures and lines without two ends are left out. The app says how many.
+- Of a file with several pages, one page at a time can be edited. Saving writes only that page.
+- The PDF holds the diagram as a picture, so its text cannot be selected. SVG and draw.io files keep the text.
+- The advice about engines was written from their documentation. Not every feature was tried in each engine.
+- draw.io was tested on Windows with the installed program. On Linux and macOS the app looks for the command `drawio`, which was not tested. Android was not tested.
+
 **Visual Studio Code**
 
 - Tested on Windows with VS Code 1.148. On Linux the app looks for the `code` command, which was not tested here. On macOS it is only found when that command is on the PATH.

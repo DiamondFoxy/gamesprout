@@ -1,0 +1,226 @@
+.plan-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.plan-cards .card {
+  align-content: start;
+}
+.plan-cards .card > :last-child {
+  align-self: end;
+  justify-self: start;
+}
+.plan-cards h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+/* Diagrams are drawn on paper in every theme, as in the files. */
+.plan-picture {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.plan-cards .plan-picture {
+  height: 11rem;
+  object-fit: contain;
+}
+.plan-head,
+.plan-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.plan-head .actions,
+.plan-bar .actions {
+  margin: 0;
+}
+.plan-bar .field {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.plan-guide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  margin-block: 14px;
+}
+.plan-guide ul {
+  margin: 0;
+  list-style: disc;
+  padding-inline-start: 1.1rem;
+}
+.plan-systems {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 14px;
+  margin-block: 14px;
+}
+.plan-systems dl,
+.plan-systems dd {
+  margin: 0;
+}
+.plan-systems dt {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.plan-systems h3,
+.plan-guide h3 {
+  margin: 0 0 6px;
+}
+.plan-palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.plan-palette button[draggable="true"] {
+  cursor: grab;
+}
+.plan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.plan-paper {
+  user-select: none;
+  height: min(72vh, 46rem);
+  min-height: 24rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.plan-part {
+  position: relative;
+  cursor: grab;
+}
+.plan-part svg {
+  display: block;
+  overflow: visible;
+}
+.plan-part.chosen svg > path:first-child,
+.react-flow__node:focus-visible .plan-part svg > path:first-child {
+  stroke: #4527a0;
+  stroke-width: 3;
+}
+.plan-part.chosen:has(svg > text:first-child),
+.react-flow__node:focus-visible .plan-part {
+  outline: 2px solid #4527a0;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.plan-paper .react-flow__node:focus-visible {
+  outline: none;
+}
+.plan-paper .react-flow__edge:focus-visible .plan-line {
+  stroke-width: 4;
+}
+.plan-paper .react-flow__handle {
+  width: 12px;
+  height: 12px;
+  background: #4527a0;
+  border: 2px solid #fff;
+  opacity: 0;
+}
+.plan-paper
+  .react-flow__node:is(:hover, :focus-within, .selected)
+  .react-flow__handle,
+.plan-paper .react-flow__pane.connecting ~ * .react-flow__handle {
+  opacity: 1;
+}
+@media (hover: none) {
+  .plan-paper .react-flow__handle {
+    opacity: 0.55;
+  }
+}
+.plan-done {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1f7a3d;
+  color: #fff;
+}
+.plan-inspector {
+  max-height: min(72vh, 46rem);
+  min-height: 24rem;
+  overflow: auto;
+}
+.plan-inspector h3 {
+  margin: 0;
+}
+.plan-help {
+  margin: 0;
+  list-style: decimal;
+  padding-inline-start: 1.2rem;
+}
+.plan-inspector .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plan-color {
+  width: 30px;
+  height: 30px;
+  border: 3px solid;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.plan-color[aria-pressed="true"] {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+.plan-connect {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+.plan-connect .field {
+  flex: 1;
+  min-width: 0;
+}
+.plan-connect select {
+  width: 100%;
+}
+.plan-tips,
+.plan-files {
+  margin-bottom: 14px;
+}
+@media (max-width: 960px) {
+  .plan-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-paper {
+    height: 60vh;
+  }
+  .plan-inspector {
+    max-height: none;
+    min-height: 0;
+  }
+}
+.plan-files .plan-get {
+  justify-self: start;
+}
+.plan-paper .react-flow__attribution a {
+  color: #555;
+}
+.plan-paper .react-flow__controls-button {
+  width: 32px;
+  height: 32px;
+  color: #1f2430;
+  background: #fff;
+  border: 1px solid #8a8fa3;
+}
+.plan-paper .react-flow__controls-button svg {
+  fill: currentColor;
+}

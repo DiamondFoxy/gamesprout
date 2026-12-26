@@ -99,6 +99,9 @@ writeFileSync(script, broken);
 // New projects go here, and VS Code gets empty settings of its own.
 const parent = mkdtempSync(join(tmpdir(), "ai-smoke-new-"));
 const codeSettings = mkdtempSync(join(tmpdir(), "ai-smoke-code-"));
+// Diagrams go here, and draw.io gets empty settings of its own.
+const diagrams = mkdtempSync(join(tmpdir(), "ai-smoke-plans-"));
+const drawSettings = mkdtempSync(join(tmpdir(), "ai-smoke-draw-"));
 const app = spawn(exe, [], {
   stdio: "ignore",
   env: {
@@ -106,6 +109,8 @@ const app = spawn(exe, [], {
     GAMESPROUT_TEST_PROJECT: project,
     GAMESPROUT_TEST_PARENT: parent,
     GAMESPROUT_TEST_VSCODE: codeSettings,
+    GAMESPROUT_TEST_SAVE: diagrams,
+    GAMESPROUT_TEST_DRAWIO: drawSettings,
     WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=" + port,
   },
 });
@@ -175,6 +180,50 @@ async function vsCodeCheck(page) {
     rmSync(made, { recursive: true, force: true, maxRetries: 20 });
   log("VS Code: new project, folder and line opened");
 }
+/** Saves a diagram in every format, and opens it in the real draw.io. */
+async function planCheck(page) {
+  await page.evaluate(() => (location.hash = "#/planner"));
+  await page
+    .getByRole("button", { name: "Open the diagram: Combat system" })
+    .click();
+  const starts = {
+    ".drawio": "<mxfile ",
+    XML: "<mxfile ",
+    SVG: "<svg ",
+    PNG: "\x89PNG",
+    PDF: "%PDF-",
+  };
+  for (const [name, start] of Object.entries(starts)) {
+    await page
+      .getByRole("button", { name: "Save as " + name, exact: true })
+      .click();
+    await expect(page.getByText(`Saved as ${name}.`)).toBeVisible();
+    const file = join(
+      diagrams,
+      "Combat system." + name.replace(".", "").toLowerCase(),
+    );
+    expect(readFileSync(file, "latin1").slice(0, start.length)).toBe(start);
+  }
+  await page.getByLabel("Name of the diagram").fill("Fight ../plan");
+  await page.getByRole("button", { name: "Save and open in draw.io" }).click();
+  await expect(page.getByText("Saved and opened in draw.io.")).toBeVisible();
+  expect(readdirSync(diagrams)).toContain("Fight plan.drawio");
+  const drawio = await connect(19293);
+  try {
+    const window = drawio.contexts()[0].pages()[0];
+    await expect(window.getByText("Hitbox is on").first()).toBeVisible({
+      timeout: 40000,
+    });
+    await window.waitForTimeout(1500);
+    await window.screenshot({ path: join(shots, "drawio.png") });
+  } finally {
+    const session = await drawio.newBrowserCDPSession();
+    await session.send("Browser.close").catch(() => undefined);
+  }
+  for (const made of [diagrams, drawSettings])
+    rmSync(made, { recursive: true, force: true, maxRetries: 20 });
+  log("planner: five formats saved, and opened in draw.io");
+}
 /** Chooses a backup file in Settings, as a learner does. */
 async function restoreFile(page, backup, password) {
   await page.evaluate(() => (location.hash = "#/settings?tab=Account"));
@@ -196,6 +245,7 @@ async function backupCheck(page, owner) {
     bones: "animation?tab=bones",
     "3d": "animation?tab=3d",
     cinematics: "cinematics",
+    planner: "planner?tab=editor",
   };
   const shown = (target) => target.filter({ visible: true });
   const open = async (id) => {
@@ -264,7 +314,9 @@ async function backupCheck(page, owner) {
     await expect(shown(page.getByText(`Opened “${name}”.`))).toBeVisible();
   }
   page.off("dialog", accept);
-  log("backup: the work of all seven lab tabs came back, newer work stayed");
+  log(
+    "backup: the work of all seven lab tabs and the planner came back, newer work stayed",
+  );
   return backup;
 }
 /** Throwaway accounts in this test build's own data. All are deleted. */
@@ -712,6 +764,7 @@ try {
     log("paths outside the project: refused");
   }
   await vsCodeCheck(page);
+  await planCheck(page);
   await go("#/assistant?tab=ideas");
   await page.screenshot({ path: join(shots, "assistant-ideas.png") });
   const tours = JSON.parse(

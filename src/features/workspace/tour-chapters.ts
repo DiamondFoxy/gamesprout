@@ -37,6 +37,11 @@ export const chapters: Record<keyof typeof tours, [number, string][]> = {
     [3, msg("Camera movement")],
     [4, msg("From shot to shot")],
   ],
+  planner: [
+    [0, msg("Open and read")],
+    [2, msg("Change a diagram")],
+    [6, msg("Save it")],
+  ],
   assistant: [
     [0, msg("Ask a question")],
     [3, msg("Errors and ideas")],

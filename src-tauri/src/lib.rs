@@ -134,6 +134,7 @@ pub fn run() {
             local_content::local_content,
             device_state::local_backup,
             local_export::save_local_export,
+            local_export::save_diagram,
             device_state::local_profile_snapshot,
             device_state::local_state_batch,
             device_state::local_state_read,
@@ -155,6 +156,7 @@ pub fn run() {
             local_content::local_content,
             device_state::local_backup,
             local_export::save_local_export,
+            local_export::save_diagram,
             update_download::release_download_kind,
             update_download::fetch_release_metadata,
             update_download::download_verified_release

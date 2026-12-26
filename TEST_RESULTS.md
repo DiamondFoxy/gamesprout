@@ -2,17 +2,17 @@
 
 Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                                                        |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                                                          |
-| Unit tests (Vitest)                   | 586 passed                                                                                                                    |
-| Rust tests                            | 62 passed                                                                                                                     |
-| Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
-| Browser tests, desktop and phone size | 791 passed. 3 skipped because they need a live server, 23 because the feature is not on phones, 13 because they need a finger |
-| Relay tests                           | 5 passed                                                                                                                      |
-| Lesson structure check                | Pass                                                                                                                          |
-| Search for the right guide            | 25 of 25                                                                                                                      |
-| Secret scan of the web build          | Nothing found                                                                                                                 |
+| Check                                 | Result                                                                                                                                                    |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                      |
+| Unit tests (Vitest)                   | 602 passed                                                                                                                                                |
+| Rust tests                            | 63 passed                                                                                                                                                 |
+| Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                                                       |
+| Browser tests, desktop and phone size | 826 passed. 3 skipped because they need a live server, 23 because the feature is not on phones, 13 because they need a finger, 1 because it needs a mouse |
+| Relay tests                           | 5 passed                                                                                                                                                  |
+| Lesson structure check                | Pass                                                                                                                                                      |
+| Search for the right guide            | 25 of 25                                                                                                                                                  |
+| Secret scan of the web build          | Nothing found                                                                                                                                             |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Game Planner** (checkpoint 058)
+
+- All 62 plans were opened in the real draw.io and exported again. Each part and each line was still there.
+- A plan that draw.io had saved opens in the app, and saving it again gives the same file, apart from the names of the cells.
+- Unit tests: every part has an explanation, no part lies on another one, no line of a game plan runs behind a system, broken files are refused, and labels cannot bring HTML or scripts into a file.
+- `e2e/planner.spec.ts`: changes with mouse, keyboard and phone size, undo, five file formats, files of draw.io, broken files, saved and unsaved work, all 23 templates, search and Arabic. The pages were also measured in every theme.
+- In the real Windows app: five formats were saved, a plan was opened in the installed draw.io with empty settings of its own, and a saved plan came back from a backup. The file window of Windows was skipped in this test.
+- Not tested: a learner who plans a real game, a real phone, macOS and Linux with draw.io.
 
 **Course about Luau** (checkpoint 057)
 

@@ -11,6 +11,7 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -198,6 +199,49 @@ const tours = {
     await page.getByRole("slider", { name: /^Time/ }).press("Home");
     await click(page.getByRole("button", { name: /^Play/ }));
     await page.waitForTimeout(6000);
+  },
+  async planner({ page, say, click, type, scroll, dragTo, point }) {
+    const part = (text) =>
+      page.locator(".react-flow__node").filter({ hasText: text });
+    const shown = (name) =>
+      page.getByRole("button", { name, exact: true }).filter({ visible: true });
+    await say("Choose a ready diagram. Each one plans one part of a game.");
+    await click(shown("Open the diagram: Character state machine"));
+    await page.waitForTimeout(600);
+    await scroll(190);
+    await say("Choose a part, and read on the right what it means.");
+    await click(part("Attack"));
+    await page.waitForTimeout(1800);
+    await say("Change the text. The diagram follows at once.");
+    await type(
+      page.getByRole("textbox", { name: "Text", exact: true }),
+      " with sword",
+    );
+    await say("Drag a part to move it. Its lines come with it.");
+    const dead = await part("Dead").boundingBox();
+    await dragTo(part("Dead"), [
+      dead.x + dead.width / 2,
+      dead.y + dead.height / 2 + 45,
+    ]);
+    await say("Drag a new part from the list onto the paper, and connect it.");
+    await dragTo(shown("Step"), [
+      dead.x + dead.width / 2,
+      dead.y + dead.height / 2 - 70,
+    ]);
+    await page.waitForTimeout(400);
+    const fall = await part("Fall").boundingBox();
+    await dragTo(part("Step").locator(".react-flow__handle-left"), [
+      fall.x + fall.width - 4,
+      fall.y + fall.height / 2,
+    ]);
+    await page.locator('[aria-label="Line from Step to Fall"]').waitFor();
+    await page.waitForTimeout(900);
+    await say("Did something go wrong? Undo takes it back.");
+    await click(shown("Undo"));
+    await page.waitForTimeout(700);
+    await say("Save it as a picture, as a PDF, or as a file for draw.io.");
+    await scroll(560);
+    await point(shown("Save as .drawio"));
   },
   async assistant({ page, say, click, choose, type, scroll }) {
     await say("Choose your engine first, so the answers fit your project.");
@@ -437,11 +481,15 @@ function encode({ id, folder, frames, seconds, cues }) {
     ...["-c:v", "libvpx-vp9", "-crf", "40", "-b:v", "0", "-row-mt", "1"],
     `${file}.webm`,
   );
-  make(
-    ...video,
-    ...["-c:v", "libx264", "-crf", "27", "-preset", "slow"],
-    ...["-movflags", "+faststart", `${file}.mp4`],
-  );
+  // White paper needs more room than the dark labs. The test allows 1 MB.
+  for (const quality of ["27", "30", "33"]) {
+    make(
+      ...video,
+      ...["-c:v", "libx264", "-crf", quality, "-preset", "slow"],
+      ...["-movflags", "+faststart", `${file}.mp4`],
+    );
+    if (statSync(`${file}.mp4`).size < 1_000_000) break;
+  }
   make("-vf", picture, "-frames:v", "1", "-q:v", "5", `${file}.jpg`);
   rmSync(folder, { recursive: true });
   console.log(id, seconds + " s", frames.length + " frames");

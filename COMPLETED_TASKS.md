@@ -1,5 +1,18 @@
 # Completed tasks
 
+## Checkpoint 058 (26 December 2026)
+
+**Game Planner** (sections 15 and 16 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- New page `/planner` for everyone, with start diagrams, game templates and an editor.
+- 18 start diagrams, one for each kind in the brief. Each of their 162 parts has an explanation, and each diagram says how to read and change it.
+- 23 game styles, 44 plans in 2D and 3D. For each: the 17 points of the brief, a diagram of its systems, and for each system what to finish, why, and how in Unity, Unreal and Godot.
+- Editor: drag and connect with the mouse, a finger or the keyboard, texts, shapes, colours, finished parts, undo and redo, saved work with recovery and backup.
+- Files: `.drawio`, XML, SVG, PNG and PDF. Opens draw.io files, also packed ones and ones with several pages.
+- One short video about the planner, with English and Arabic subtitles.
+
+Not done from these sections: a video for each diagram and each template (41), and changes by the assistant. The second belongs to section 17.
+
 ## Checkpoint 057 (26 December 2026)
 
 **Course: Luau for Beginners** (section 10 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), second part)

@@ -29,6 +29,7 @@ const TOOLS: &[Tool] = &[
     Tool { id: "vscode", windows: &[("LOCALAPPDATA", "Programs/Microsoft VS Code/Code.exe"), ("ProgramFiles", "Microsoft VS Code/Code.exe")], commands: &["code"] },
     Tool { id: "visualstudio", windows: &[("ProgramFiles", "Microsoft Visual Studio/*/*/Common7/IDE/devenv.exe")], commands: &[] },
     Tool { id: "rider", windows: &[("ProgramFiles", "JetBrains/JetBrains Rider*/bin/rider64.exe"), ("LOCALAPPDATA", "Programs/Rider*/bin/rider64.exe")], commands: &["rider"] },
+    Tool { id: "drawio", windows: &[("ProgramFiles", "draw.io/draw.io.exe"), ("LOCALAPPDATA", "Programs/draw.io/draw.io.exe")], commands: &["drawio"] },
     Tool { id: "githubdesktop", windows: &[("LOCALAPPDATA", "GitHubDesktop/GitHubDesktop.exe")], commands: &["github-desktop"] },
 ];
 

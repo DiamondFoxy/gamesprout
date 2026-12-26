@@ -10,7 +10,7 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 | Recorded task videos                             | 78    |
 | Checked task videos                              | 78    |
 | Tasks without a video                            | 262   |
-| Other videos (labs, assistant, two engine clips) | 10    |
+| Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
 
