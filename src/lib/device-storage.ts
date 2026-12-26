@@ -26,6 +26,9 @@ export function registerProfileStore(
   if (initialized && !hydrating) void read();
 }
 
+/** Between two accounts. A running video must not write now. */
+export const profileLoading = () => hydrating;
+
 async function commit() {
   window.clearTimeout(timer);
   if (!waiting.size) return inFlight;

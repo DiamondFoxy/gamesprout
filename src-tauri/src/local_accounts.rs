@@ -21,6 +21,7 @@ use uuid::Uuid;
 pub const STATE_KEYS: &[&str] = &[
     "guest-learning",
     "learning-results",
+    "video-progress",
     "guest-rewards",
     "knowledge-device",
     "lab-device",
@@ -509,7 +510,7 @@ fn merge_guest(tx: &rusqlite::Transaction<'_>, id: &str) -> Result<(), String> {
 
 /// Adds what only `guest` has. The value of the account wins.
 pub fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<String, String> {
-    if !matches!(key, "guest-learning" | "learning-results" | "guest-rewards" | "lab-device" | "lab-work" | "knowledge-device") {
+    if !matches!(key, "guest-learning" | "learning-results" | "video-progress" | "guest-rewards" | "lab-device" | "lab-work" | "knowledge-device") {
         return Ok(existing.to_owned());
     }
     let mut saved: Value = serde_json::from_str(existing).map_err(failure)?;
@@ -542,6 +543,7 @@ pub fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<Str
                 }
             }
         }
+        "video-progress" => keep_missing(&mut account["items"], &guest["items"]),
         "guest-rewards" => {
             let target = &mut account["state"];
             let source = &guest["state"];
@@ -1087,6 +1089,18 @@ mod tests {
         assert_eq!(merged["state"]["bones"][0]["name"], "Wave");
         assert_eq!(merged["state"]["3d"][0]["name"], "Tower");
         assert_eq!(merged["state"]["cinematics"][0]["name"], "Intro");
+    }
+    #[test]
+    fn videos_and_bookmarks_of_a_guest_join_the_account() {
+        let merged = merge_profile_value(
+            "video-progress",
+            r#"{"state":{"items":{"a":{"time":9,"marks":[]}},"speed":1.5},"version":0}"#,
+            r#"{"state":{"items":{"a":{"time":2,"marks":[]},"b":{"time":4,"marks":[{"id":"m","time":3,"note":"Moon"}]}},"speed":2},"version":0}"#,
+        ).unwrap();
+        let state = &serde_json::from_str::<Value>(&merged).unwrap()["state"];
+        assert_eq!(state["items"]["a"]["time"], 9);
+        assert_eq!(state["items"]["b"]["marks"][0]["note"], "Moon");
+        assert_eq!(state["speed"], 1.5);
     }
     #[test]
     fn a_passed_check_of_a_guest_joins_the_account() {

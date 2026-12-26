@@ -31,7 +31,9 @@ for (const [id, { path, cues, seconds }] of Object.entries(tours))
     // Opened with the keyboard: the text is there, and nothing plays by itself.
     await summary.focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator(".tour li")).toHaveCount(cues.length);
+    await expect(page.locator(".tour .video-words li")).toHaveCount(
+      cues.length,
+    );
     for (const { text } of cues)
       await expect(page.locator(".tour")).toContainText(text);
     await expect(player(page)).toHaveJSProperty("paused", true);
@@ -63,9 +65,7 @@ for (const [id, { path, cues, seconds }] of Object.entries(tours))
       });
     await page.screenshot({ path: info.outputPath("tour.png") });
     // The other language can be chosen in the player.
-    await player(page).evaluate((video: HTMLVideoElement) => {
-      video.textTracks[1].mode = "showing";
-    });
+    await page.getByLabel("Subtitles").selectOption("ar");
     await expect
       .poll(async () => (await subtitles(page))[1].cues.length)
       .toBe(cues.length);
@@ -76,7 +76,9 @@ test("Arabic pages start with Arabic subtitles and Arabic text", async ({
 }, info) => {
   await openArabic(page, "/physics");
   await page.locator(".tour summary").click();
-  await expect(page.locator(".tour li").nth(1)).toContainText("اختر القمر");
+  await expect(page.locator(".tour .video-words li").nth(1)).toContainText(
+    "اختر القمر",
+  );
   await player(page).evaluate((video: HTMLVideoElement) => video.play());
   await expect
     .poll(async () => {
@@ -93,7 +95,10 @@ test("every tab of a lab has its own video, also in Arabic", async ({
 }, info) => {
   await openArabic(page, "/animation");
   const summary = page.locator(".tour summary").filter({ visible: true });
-  const line = page.locator(".tour li").filter({ visible: true }).first();
+  const line = page
+    .locator(".tour .video-words li")
+    .filter({ visible: true })
+    .first();
   await summary.click();
   await expect(line).toContainText("ثلاث وضعيات");
   await page.getByRole("button", { name: "العظام", exact: true }).click();

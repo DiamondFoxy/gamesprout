@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { PlayCircle } from "lucide-react";
-import { language, languages, tr, type Language } from "../../i18n";
+import { languages, tr, type Language } from "../../i18n";
 import { withBase } from "../../lib/picture";
-import { number } from "./parts";
+import { VideoPlayer } from "../video/player";
+import { chapters } from "./tour-chapters";
 import tours from "./tours.json";
 
 /**
@@ -14,7 +15,6 @@ export function Tour({ id }: { id: keyof typeof tours }) {
   const [open, setOpen] = useState(false);
   const { seconds, cues } = tours[id];
   const file = withBase("/tours/" + id);
-  const now = language();
   return (
     <details
       className="card tour"
@@ -25,49 +25,33 @@ export function Tour({ id }: { id: keyof typeof tours }) {
         {tr("Watch a short video ({n} seconds)", { n: Math.round(seconds) })}
       </summary>
       {open && (
-        <div className="tour-body">
-          <video
-            // The browser reads the first language only once.
-            key={now}
-            controls
-            playsInline
-            preload="none"
-            width={960}
-            height={640}
+        <div className="video-box">
+          <VideoPlayer
+            id={"tour:" + id}
+            title={tr("Video of this screen, without sound")}
+            sources={[
+              { src: file + ".webm", type: "video/webm" },
+              { src: file + ".mp4", type: "video/mp4" },
+            ]}
             poster={file + ".jpg"}
-            aria-label={tr("Video of this screen, without sound")}
+            length={seconds}
+            cues={cues.map(({ from, text }) => ({ from, text: tr(text) }))}
+            chapters={chapters[id].map(([cue, title]) => ({
+              from: cues[cue].from,
+              title: tr(title),
+            }))}
+            subtitles={(Object.keys(languages) as Language[]).map((code) => ({
+              code,
+              src: `${file}.${code}.vtt`,
+            }))}
+            silent
           >
-            <source src={file + ".webm"} type="video/webm" />
-            <source src={file + ".mp4"} type="video/mp4" />
-            {(Object.keys(languages) as Language[]).map((code) => (
-              <track
-                key={code}
-                kind="subtitles"
-                srcLang={code}
-                label={languages[code].name}
-                src={`${file}.${code}.vtt`}
-                default={code === now}
-              />
-            ))}
-          </video>
-          <div>
-            <h2>{tr("The video as text")}</h2>
-            <ol>
-              {cues.map(({ from, text }) => (
-                <li key={from}>
-                  <span className="small muted">
-                    {tr("{n} s", { n: number(Math.floor(from)) })}
-                  </span>{" "}
-                  {tr(text)}
-                </li>
-              ))}
-            </ol>
             <p className="small muted">
               {tr(
                 "The video has no sound. The app in the video is in English.",
               )}
             </p>
-          </div>
+          </VideoPlayer>
         </div>
       )}
     </details>

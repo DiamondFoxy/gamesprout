@@ -1,3 +1,4 @@
+import { VideoPlayer } from "../video/player";
 import { rtl, tr } from "../../i18n";
 import { InlineText, useDraftValue } from "../admin/inline";
 import { CourseUnlock } from "../rewards/course-unlock";
@@ -302,7 +303,16 @@ export function LessonContent({
                   }}
                 />
               )}
-              {content.video && <video controls src={content.video} />}
+              {content.video && (
+                <div className="video-box">
+                  <VideoPlayer
+                    id={"lesson:" + id}
+                    title={tr("Video: {title}", { title: content.title })}
+                    sources={[{ src: content.video }]}
+                    preload="metadata"
+                  />
+                </div>
+              )}
             </section>
           }
           aside={

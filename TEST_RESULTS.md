@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                          |
-| Unit tests (Vitest)                   | 495 passed                                                                                                                    |
-| Rust tests                            | 58 passed                                                                                                                     |
+| Unit tests (Vitest)                   | 499 passed                                                                                                                    |
+| Rust tests                            | 59 passed                                                                                                                     |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
-| Browser tests, desktop and phone size | 694 passed. 3 skipped because they need a live server, 20 because the feature is not on phones, 13 because they need a finger |
+| Browser tests, desktop and phone size | 712 passed. 3 skipped because they need a live server, 20 because the feature is not on phones, 13 because they need a finger |
 | Relay tests                           | 5 passed                                                                                                                      |
 | Lesson structure check                | Pass                                                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                                                      |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Video player** (checkpoint 052)
+
+- `e2e/video-player.spec.ts` plays real videos with the mouse and with the keyboard only, continues after a restart, uses bookmarks and notes, full screen, a missing file, 320 pixels in Arabic, and the clip of a task.
+- The tests found three faults, all fixed: a pause during the first loading sent the video back to the start, the Delete button of a note was outside a small screen, and English subtitles showed on Arabic pages.
+- The two tests of the first fault were repeated 60 times without a failure.
+- Not tested: a real phone, and the full screen button inside the real Windows app.
 
 **Top bar and saved work** (checkpoint 051)
 

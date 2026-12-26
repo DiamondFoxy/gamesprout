@@ -1,0 +1,139 @@
+.video-player {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(14rem, 2fr);
+  align-items: start;
+  gap: 18px;
+}
+/* The width of the player decides, because it can be in a narrow column. */
+.video-box {
+  container-type: inline-size;
+}
+@container (max-width: 700px) {
+  .video-player {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.video-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  cursor: pointer;
+}
+.video-frame video:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+.video-frame:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+.video-frame:fullscreen video {
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+}
+.video-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+}
+.video-more {
+  padding-top: 0;
+}
+.video-more label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.video-more select {
+  width: auto;
+}
+.video-seek {
+  position: relative;
+  flex: 1 1 8rem;
+  display: flex;
+}
+.video-seek input {
+  width: 100%;
+}
+.video-seek i {
+  position: absolute;
+  inset-block: 25%;
+  width: 2px;
+  background: var(--text);
+  pointer-events: none;
+}
+.video-time {
+  font-variant-numeric: tabular-nums;
+}
+.video-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+.video-side > :is(h2, p) {
+  margin: 0;
+}
+.video-words {
+  display: grid;
+  gap: 2px;
+  max-height: 22rem;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.video-words h3 {
+  margin: 8px 0 2px;
+  font-size: 0.9rem;
+}
+.video-words button {
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-inline-start: 3px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.video-words button:hover {
+  background: var(--side);
+}
+.video-words button[aria-current] {
+  border-color: var(--accent-text);
+  background: var(--side);
+}
+.video-marks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.video-marks li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.video-marks input {
+  width: 100%;
+  min-width: 0;
+}

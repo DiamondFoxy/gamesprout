@@ -10,7 +10,7 @@ Use this when the owner says "Continue your job and start where you stopped."
 
 - Do not push, create repositories, publish releases, upload ZIP files or deploy until the owner clearly says so. Local commits are fine.
 - No secrets, personal files or downloaded caches in commits or ZIP files. Run `gitleaks` before each commit.
-- Do not replace the last good ZIP. Make the next number and check it first.
+- Do not replace the last good ZIP before the new one is checked. Make the new one beside it first.
 - Do not claim that something is tested, built or supported unless it is.
 - Ask before downloading anything other than project packages and the approved AI files.
 

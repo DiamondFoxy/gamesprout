@@ -1,5 +1,18 @@
 # Completed tasks
 
+## Checkpoint 052 (26 December 2026)
+
+**Video player (section 5)**
+
+- One player, `src/features/video/player.tsx`, for the eight lab and assistant videos, the engine clips in tasks, and lesson videos.
+- Play, pause, full screen, speed from 0.5 to 2, chapters, English and Arabic subtitles, and the words of the video as text that follow along. A press on a sentence plays it.
+- The place, speed, subtitles, bookmarks and notes are saved for each account, are part of the backup, and move from a guest into an account.
+- "Ask the assistant about this part" writes the question. The learner sends it.
+- Keys: Space or K, left and right, F, C and M.
+- All videos are inside the app, so they work offline.
+
+Not done from section 5: a choice of quality and of audio track (every video has one version and no sound), and downloads and links to related pictures, terms and exercises next to the video. They come with the task videos.
+
 ## Checkpoint 051 (26 December 2026)
 
 First part of the second brief, [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md).

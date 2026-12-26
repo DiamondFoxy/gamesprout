@@ -1,3 +1,4 @@
+import { VideoPlayer } from "../video/player";
 import { msg, rtl, tr } from "../../i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { rememberBridgeItem } from "../engine/bridge";
@@ -865,14 +866,18 @@ export function TaskPage({
           {how?.code && <CodeSnippet snippet={how.code} />}
           {how?.video && (
             <figure className="task-video">
-              <video
-                controls
-                preload="metadata"
-                playsInline
-                src={localPicture(how.video.src)}
-                poster={localPicture(how.video.poster)}
-                onError={fallbackToWeb(how.video.src)}
-              />
+              <div className="video-box">
+                <VideoPlayer
+                  id={["task", item.id, engine].join(":")}
+                  title={tr("Video: {title}", { title: item.title })}
+                  sources={[{ src: localPicture(how.video.src)! }]}
+                  poster={localPicture(how.video.poster)}
+                  preload="metadata"
+                  item={{ id: item.id, engine }}
+                  silent
+                  onError={fallbackToWeb(how.video.src)}
+                />
+              </div>
               <figcaption>
                 <strong>{tr("Watch the result.")}</strong>{" "}
                 <span {...inEnglish}>{how.video.caption}</span>

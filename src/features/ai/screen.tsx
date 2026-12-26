@@ -674,7 +674,11 @@ function Ask({
   empty: boolean;
   lesson?: string;
 }) {
-  const [question, setQuestion] = useState("");
+  // A lesson or a video can prepare a question. It is not sent by itself.
+  const [params] = useSearchParams();
+  const [question, setQuestion] = useState(
+    () => params.get("q")?.slice(0, 500) ?? "",
+  );
   const [file, setFile] = useState<{ name: string; text: string }>();
   const [problem, setProblem] = useState("");
   const agent = agentById(useAssistantSettings((s) => s.agent));

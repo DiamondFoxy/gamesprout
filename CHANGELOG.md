@@ -8,6 +8,8 @@
 - Keep unsaved lab work. After closing the app, "Not saved last time" offers it again, for the last three visits to each lab.
 - Export a saved lab work as a file, and import it on another device or account.
 - Keep the cursor and the last check results in Code Lab.
+- New video player for all videos: speed from 0.5 to 2, chapters, subtitles that keep your choice, full screen, and the words of the video as text. Press a sentence to play it.
+- Videos continue where you stopped. You can add bookmarks with notes, and prepare a question for the assistant about the part you are watching.
 
 ## 0.10.0
 
