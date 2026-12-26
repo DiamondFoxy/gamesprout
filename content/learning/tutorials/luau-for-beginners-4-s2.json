@@ -1,0 +1,171 @@
+{
+  "id": "luau-for-beginners-4-s2",
+  "kind": "tutorial",
+  "title": "Write your own functions: Get an answer back",
+  "parent": "luau-for-beginners-4",
+  "order": 2,
+  "what": {
+    "goal": "Write a function that works out the damage after armor and returns it.",
+    "why": "Functions that answer a question can be used anywhere, and they are easy to test.",
+    "result": "A hit of 50 does 30 damage, and a weak hit still does 1.",
+    "image": "/learning/tasks/luau-for-beginners-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Write your own functions: Write a function of your own"]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "return",
+      "breadcrumb": [["Explorer", "ServerScriptService", "Main"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-4-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/luau/functions",
+      "highlight": [
+        {
+          "label": "return",
+          "box": [4.3, 23.47, 24.38, 2.92]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Write the first line. The type behind the brackets is the type of the answer.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-4-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local function damageAfterArmor(damage: number, armor: number): number"
+          },
+          "highlight": [
+            {
+              "label": "The type of the answer",
+              "box": [4.3, 21.25, 44.14, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Give the answer back. math.max takes the bigger of two numbers.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-4-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    return math.max(damage - armor, 1)\nend"
+          },
+          "highlight": [
+            {
+              "label": "return",
+              "box": [4.3, 23.47, 24.38, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Ask it twice.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-4-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "print(\"Hit:\", damageAfterArmor(50, 20))\nprint(\"Hit:\", damageAfterArmor(10, 20))"
+          },
+          "highlight": [
+            {
+              "label": "Two questions",
+              "box": [4.3, 30, 25, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press Play.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-4-s2-4.jpg",
+          "see": "Hit: 30 and Hit: 1",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-4-s2-5.jpg",
+              "caption": ["Output"]
+            }
+          ]
+        },
+        {
+          "action": "Write isAlive. It takes health and returns true or false.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-4-s2-6.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local function isAlive(health: number): boolean\n    return health > 0\nend"
+          },
+          "highlight": [
+            {
+              "label": "isAlive",
+              "box": [4.3, 36.67, 29.92, 7.22]
+            }
+          ]
+        }
+      ],
+      "check": "damageAfterArmor(5, 5) gives 1.",
+      "mistakes": [
+        {
+          "problem": "Output shows nil.",
+          "fix": "The function has no return, or the return stands in a branch that did not run."
+        },
+        {
+          "problem": "The answer does not appear.",
+          "fix": "return only gives it back. Print it, or put it into a variable."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do you get from a function without return?",
+      "options": ["nil", "0", "true"],
+      "correct": 0,
+      "explanation": "Without an answer you get nothing, and nothing is called nil.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find return?",
+      "options": [
+        "Explorer ▸ Workspace ▸ Pad ▸ Script",
+        "Explorer ▸ ServerScriptService ▸ Leaderboard",
+        "Explorer ▸ ServerScriptService ▸ Main"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ Main. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Write the first line. The type behind the brackets is the type of the answer.",
+        "Give the answer back. math.max takes the bigger of two numbers.",
+        "Ask it twice.",
+        "Press Play."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Write the first line. The type behind the brackets is the type of the answer. 2. Give the answer back. math.max takes the bigger of two numbers. 3. Ask it twice. 4. Press Play.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-4-s2.zip"
+}

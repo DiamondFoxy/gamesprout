@@ -1,0 +1,164 @@
+{
+  "id": "luau-for-beginners-12-s1",
+  "kind": "tutorial",
+  "title": "Finish a round-based game: One script for all coins",
+  "parent": "luau-for-beginners-12",
+  "order": 1,
+  "what": {
+    "goal": "Replace a script in every coin by a single one that finds coins by their tag.",
+    "why": "A hundred scripts that never rest make a game slow, above all on phones.",
+    "result": "The same coins, with one script and without endless loops.",
+    "image": "/learning/tasks/luau-for-beginners-12-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 27,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "CollectionService",
+      "breadcrumb": [["Properties", "Tags"]],
+      "panel": "Properties",
+      "image": "/learning/photo/roblox/luau-for-beginners-12-s1-3.jpg",
+      "notes": "The Script Profiler of Studio shows which script needs the most time.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/CollectionService",
+      "highlight": [
+        {
+          "label": "CollectionService",
+          "box": [4.3, 54.31, 43.52, 9.44]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Look into a coin. Each has a script that turns it for ever. Delete these five scripts.",
+          "where": "Workspace ▸ Coin ▸ Turn",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s1-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "-- One of these scripts is inside every coin.\nlocal coin = script.Parent\n\nwhile true do\n    coin.CFrame *= CFrame.Angles(0, 0.05, 0)\n    task.wait()\nend"
+          },
+          "highlight": [
+            {
+              "label": "An endless loop in every coin",
+              "box": [4.3, 27.92, 28.05, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Select all coins and look at their tag, Coin.",
+          "where": "Properties ▸ Tags",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s1-step2.jpg",
+          "caption": [
+            "All coins have the same tag, Coin. You find it in Properties, under Tags."
+          ]
+        },
+        {
+          "action": "Write one function that prepares a coin. It waits for a touch and does not run in between.",
+          "where": "ServerScriptService ▸ Coins",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local CollectionService = game:GetService(\"CollectionService\")\nlocal Players = game:GetService(\"Players\")\n\nlocal function onCoinAdded(coin)\n    coin.Touched:Connect(function(hit)\n        local player = Players:GetPlayerFromCharacter(hit.Parent)\n        if not player or coin:GetAttribute(\"Taken\") then\n            return\n        end\n        coin:SetAttribute(\"Taken\", true)\n        player.leaderstats.Coins.Value += 1\n        coin:Destroy()\n    end)\nend"
+          },
+          "highlight": [
+            {
+              "label": "One function for all",
+              "box": [4.3, 27.92, 41.09, 24.86]
+            }
+          ]
+        },
+        {
+          "action": "Use it for all coins that exist, and for those that come later.",
+          "where": "ServerScriptService ▸ Coins",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s1-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "CollectionService:GetInstanceAddedSignal(\"Coin\"):Connect(onCoinAdded)\nfor _, coin in CollectionService:GetTagged(\"Coin\") do\n    onCoinAdded(coin)\nend"
+          },
+          "highlight": [
+            {
+              "label": "CollectionService",
+              "box": [4.3, 54.31, 43.52, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Press Play and collect.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s1-4.jpg",
+          "see": "Each coin counts once.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "A copy of a coin works at once, without a new script.",
+      "mistakes": [
+        {
+          "problem": "A new coin does nothing.",
+          "fix": "It has no tag. Copy a coin that works, or add the tag Coin in Properties."
+        },
+        {
+          "problem": "One coin counts twice.",
+          "fix": "Two feet touched it. The attribute Taken has to be set before the point is given."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is Touched better than a loop that asks all the time?",
+      "options": [
+        "It does something only when something happens",
+        "It works without a script",
+        "Loops are forbidden"
+      ],
+      "correct": 0,
+      "explanation": "Waiting for an event costs nearly nothing. Asking sixty times a second does.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find CollectionService?",
+      "options": [
+        "Properties ▸ Tags",
+        "Explorer ▸ Workspace ▸ Pad ▸ Script",
+        "Explorer ▸ ServerScriptService ▸ Leaderboard"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Properties ▸ Tags. It is in the Properties.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Look into a coin. Each has a script that turns it for ever. Delete these five scripts.",
+        "Select all coins and look at their tag, Coin.",
+        "Write one function that prepares a coin. It waits for a touch and does not run in between.",
+        "Use it for all coins that exist, and for those that come later."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Look into a coin. Each has a script that turns it for ever. Delete these five scripts. 2. Select all coins and look at their tag, Coin. 3. Write one function that prepares a coin. It waits for a touch and does not run in between. 4. Use it for all coins that exist, and for those that come later.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-12-s1.zip"
+}

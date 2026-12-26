@@ -14,7 +14,8 @@
 - New VS Code page: open your project folder, a script or an exact line in Visual Studio Code. It also explains how to connect Unity, Godot and Unreal.
 - New course: Visual Studio Code for Games. In 12 lessons you build a small star game and learn to install, organise, debug, repair, tidy, save with Git and share it. Each of its 24 tasks has its own video with English and Arabic subtitles.
 - New course: GDScript for Beginners. In 12 lessons you go from the first line to a small coin game with a clock and a saved result. Each of its 24 tasks has its own video with English and Arabic subtitles.
-- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript and VS Code courses.
+- New course: Luau for Beginners. In 12 lessons you go from the first message to a small Roblox game with rounds, a shop that checks every wish on the server, and saved coins. Each of its 24 tasks has its own video with English and Arabic subtitles.
+- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript, Luau and VS Code courses.
 - Start a small project for the web, Python, C#, Godot or Roblox. On a computer the app makes the folder. In the browser it is a ZIP file.
 - Save a Code Lab exercise as a project, and import scripts into Code Lab and My Code.
 - Download the code examples in lessons.

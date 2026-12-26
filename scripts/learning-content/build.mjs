@@ -77,6 +77,7 @@ const longerCourses = [
   ["build-your-own-engine", 1],
   ["visual-studio-code-for-games", 1],
   ["gdscript-for-beginners", 1],
+  ["luau-for-beginners", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");

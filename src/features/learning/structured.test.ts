@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and at least 40 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(300);
+    expect(count("tutorial")).toBe(324);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBeGreaterThanOrEqual(40);
   });
@@ -76,12 +76,12 @@ describe("structured learning content", () => {
 
   it("keeps the Roblox, GameMaker, Clickteam, Blender, own-engine and VS Code courses to their own engine", () => {
     const own = items.filter((item) => item.engines);
-    expect(own).toHaveLength(110);
+    expect(own).toHaveLength(134);
     for (const item of own) {
       const [engine] = item.engines!;
       expect(item.id).toMatch(
         {
-          roblox: /^roblox-studio-starter-\d-s[12]$/,
+          roblox: /^(roblox-studio-starter-\d|luau-for-beginners-\d+)-s[12]$/,
           gamemaker: /^gamemaker-starter-\d-s[12]$/,
           clickteam: /^clickteam-fusion-starter-\d-s[12]$/,
           blender: /^blender-for-games-\d-s[12]$/,

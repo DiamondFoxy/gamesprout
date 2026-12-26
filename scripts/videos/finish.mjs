@@ -15,22 +15,6 @@ export function finish({ id, engine, out, steps, shows }) {
   if (said.length !== times.length) throw Error(id + ": lost a subtitle");
   mkdirSync(folder, { recursive: true });
   const file = `${folder}/${id}`;
-  for (const [column, code] of [
-    [1, "en"],
-    [2, "ar"],
-  ])
-    writeFileSync(
-      `${file}.${code}.vtt`,
-      "WEBVTT\n\n" +
-        said
-          .map(
-            (line, i) =>
-              // The name of a subtitle tells which step starts with it.
-              (line[3] ? `step ${line[3]}\n` : "") +
-              `${clock(times[i])} --> ${clock(i + 1 < times.length ? times[i + 1] - 0.03 : seconds)}\n${line[column]}\n`,
-          )
-          .join("\n"),
-    );
   const make = (...rest) =>
     execFileSync(
       "ffmpeg",
@@ -57,6 +41,28 @@ export function finish({ id, engine, out, steps, shows }) {
     ],
     ...["-g", "300", "-movflags", "+faststart", file + ".mp4"],
   );
+  // The length of the file, which can be some pictures shorter than planned.
+  const measured = execFileSync("ffprobe", [
+    ...["-v", "error", "-show_entries", "format=duration"],
+    ...["-of", "csv=p=0", file + ".mp4"],
+  ]);
+  const long = Math.round(Number(measured) * 100) / 100;
+  for (const [column, code] of [
+    [1, "en"],
+    [2, "ar"],
+  ])
+    writeFileSync(
+      `${file}.${code}.vtt`,
+      "WEBVTT\n\n" +
+        said
+          .map(
+            (line, i) =>
+              // The name of a subtitle tells which step starts with it.
+              (line[3] ? `step ${line[3]}\n` : "") +
+              `${clock(times[i])} --> ${clock(i + 1 < times.length ? times[i + 1] - 0.03 : long)}\n${line[column]}\n`,
+          )
+          .join("\n"),
+    );
   // The last picture shows the result.
   execFileSync("ffmpeg", [
     ...["-loglevel", "error", "-y", "-ss", String(shows ?? seconds - 0.5)],
@@ -69,7 +75,7 @@ export function finish({ id, engine, out, steps, shows }) {
   } catch {
     // The first video.
   }
-  all[id] = { engine, seconds };
+  all[id] = { engine, seconds: long };
   writeFileSync(
     list,
     JSON.stringify(

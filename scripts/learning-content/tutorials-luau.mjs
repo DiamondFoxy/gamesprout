@@ -36,7 +36,7 @@ const course = {
     ],
     roblox: {
       name: "Script",
-      at: [["Explorer", "ServerScriptService", "⊕", "Script"]],
+      at: [["Top bar", "Home", "Script"]],
       panel: "Explorer",
       docs: D + "luau",
       notes:
@@ -48,8 +48,8 @@ const course = {
           { see: "An empty Output window at the bottom." },
         ],
         [
-          "Point at ServerScriptService, press ⊕ and choose Script. Name it Main.",
-          "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
+          "Select ServerScriptService and press Script in the top bar. Name it Main.",
+          "Top bar ▸ Home ▸ Script",
         ],
         ["Delete the example line and write these two.", MAIN, lua(c.hello)],
         run(
@@ -758,7 +758,7 @@ const course = {
       task: "Open a door smoothly",
       goal: "Open and close a door with a key press and a soft movement.",
       why: "Things that move softly feel right. TweenService does the work for you.",
-      result: "A door that slides up when you hold E.",
+      result: "A door that slides to the side when you press E.",
       pre: [PLACE],
       roblox: {
         name: "TweenService",
@@ -787,14 +787,14 @@ const course = {
           ],
           run(
             "Press Play, go to the door and press E.",
-            "It slides up in one second.",
+            "It slides to the side in one second.",
           ),
         ],
         check: "The second press closes the door again.",
         mistakes: [
           [
-            "The key does not appear.",
-            "Go closer, or raise MaxActivationDistance of the ProximityPrompt.",
+            "The key does not appear, or you cannot close the open door.",
+            "Raise MaxActivationDistance of the ProximityPrompt. It is 18 here, because the open door is further away.",
           ],
           [
             "The door jumps instead of sliding.",
@@ -849,14 +849,16 @@ const course = {
           "ServerScriptService ▸ Leaderboard",
           lua(lines(c.board, 14, 17)),
         ],
-        run("Press Play.", "The leaderboard shows Coins and 20."),
+        run(
+          "Press Play, and then the Tab key.",
+          "The leaderboard opens and shows Coins and 20.",
+        ),
       ],
-      check:
-        "The number appears at the top right as soon as the character is there.",
+      check: "The leaderboard at the top right shows your name and 20.",
       mistakes: [
         [
-          "No leaderboard appears.",
-          "The folder has to be called leaderstats, without capital letters, and it has to be inside the player.",
+          "The leaderboard has no Coins.",
+          "Press Tab to open the list of players. If Coins is missing there, look at the folder: it has to be called leaderstats, in small letters, and be inside the player.",
         ],
         [
           "It works for others, but not for the first player.",
@@ -1052,7 +1054,7 @@ const course = {
     pre: [PLACE],
     roblox: {
       name: "LocalScript",
-      at: [["Explorer", "StarterGui", "Shop", "Buy", "⊕", "LocalScript"]],
+      at: [["Top bar", "Home", "Script", "Local Script"]],
       panel: "Explorer",
       docs: D + "ui",
       notes:
@@ -1063,8 +1065,8 @@ const course = {
           "StarterGui ▸ Shop ▸ Buy",
         ],
         [
-          "Point at Buy, press ⊕ and choose LocalScript.",
-          "StarterGui ▸ Shop ▸ Buy ▸ ⊕ ▸ LocalScript",
+          "Select Buy, open the arrow beside Script in the top bar and choose Local Script.",
+          "Top bar ▸ Home ▸ Script ▸ Local Script",
           lua(lines(c.button, 1, 2)),
         ],
         [
@@ -1135,7 +1137,7 @@ const course = {
             lua(lines(c.buyServer, 7, 13)),
           ],
           run(
-            "Press Play and buy five times.",
+            "Press Play, open the leaderboard with Tab and buy five times.",
             "The coins go from 20 to 0, and the fifth click does nothing.",
           ),
         ],
@@ -1231,7 +1233,7 @@ const course = {
       goal: "Load the coins when a player joins, save them when they leave, and stay safe when that fails.",
       why: "Players come back when their things are still there. But saving goes over the internet, and that can fail.",
       result:
-        "A script that saves in a published game, and only warns in a local one.",
+        "A script that saves in a published game, and only writes a message in a local one.",
       pre: [PLACE],
       roblox: {
         name: "DataStoreService",
@@ -1301,11 +1303,11 @@ const course = {
     pre: [PLACE],
     roblox: {
       name: "CollectionService",
-      at: [["Window", "Tag Editor"]],
-      panel: "Window menu",
+      at: [["Properties", "Tags"]],
+      panel: "Properties",
       docs: D + "reference/engine/classes/CollectionService",
       notes:
-        "Window ▸ Performance ▸ Script Profiler shows which script needs the most time.",
+        "The Script Profiler of Studio shows which script needs the most time.",
       steps: [
         [
           "Look into a coin. Each has a script that turns it for ever. Delete these five scripts.",

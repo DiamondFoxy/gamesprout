@@ -1,0 +1,186 @@
+{
+  "id": "luau-for-beginners-12-s2",
+  "kind": "tutorial",
+  "title": "Finish a round-based game: Finish a game with rounds",
+  "parent": "luau-for-beginners-12",
+  "order": 2,
+  "what": {
+    "goal": "Place coins at random, count down and show who was faster: the players or the clock.",
+    "why": "This is a whole game loop: prepare, play, result, and again from the start.",
+    "result": "Rounds of 20 seconds that all players see.",
+    "image": "/learning/tasks/luau-for-beginners-12-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 27,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "Round",
+      "breadcrumb": [["Explorer", "ServerScriptService", "Round"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-12-s2-1.jpg",
+      "notes": "This is your final project. Try each step before you look at the video.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/tutorials",
+      "highlight": [
+        {
+          "label": "Everything you need",
+          "box": [4.3, 30, 36.17, 9.44]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Get everything you need: the message for the screen, and the coin that waits in ServerStorage.",
+          "where": "ServerScriptService ▸ Round",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal ServerStorage = game:GetService(\"ServerStorage\")\nlocal Workspace = game:GetService(\"Workspace\")\n\nlocal message = ReplicatedStorage:WaitForChild(\"Message\")\nlocal coinTemplate = ServerStorage:WaitForChild(\"Coin\")\nlocal SECONDS = 20\nlocal COINS = 8"
+          },
+          "highlight": [
+            {
+              "label": "Everything you need",
+              "box": [4.3, 30, 36.17, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Write a function that places copies at random.",
+          "where": "ServerScriptService ▸ Round",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local function placeCoins(folder)\n    for _ = 1, COINS do\n        local coin = coinTemplate:Clone()\n        coin.Position = Vector3.new(math.random(-30, 30), 3, math.random(-30, 30))\n        coin.Parent = folder\n    end\nend"
+          },
+          "highlight": [
+            {
+              "label": "Clone",
+              "box": [4.3, 40.97, 51.64, 15.97]
+            }
+          ]
+        },
+        {
+          "action": "Start the endless game loop: make a folder and fill it.",
+          "where": "ServerScriptService ▸ Round",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "while true do\n    local folder = Instance.new(\"Folder\")\n    folder.Name = \"Coins\"\n    folder.Parent = Workspace\n    placeCoins(folder)"
+          },
+          "highlight": [
+            {
+              "label": "A new round",
+              "box": [4.3, 58.61, 26.25, 11.67]
+            }
+          ]
+        },
+        {
+          "action": "Count down, stop early when all coins are gone, and show the result.",
+          "where": "ServerScriptService ▸ Round",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s2-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    for left = SECONDS, 1, -1 do\n        message.Value = `{left} seconds, {#folder:GetChildren()} coins left`\n        task.wait(1)\n        if #folder:GetChildren() == 0 then\n            break\n        end\n    end\n\n    message.Value = if #folder:GetChildren() == 0 then \"You win!\" else \"Time is up!\"\n    folder:Destroy()\n    task.wait(4)\nend"
+          },
+          "highlight": [
+            {
+              "label": "The clock and the result",
+              "box": [4.3, 71.81, 52.89, 27.08]
+            }
+          ]
+        },
+        {
+          "action": "Show the message on every screen.",
+          "where": "StarterGui ▸ Messages ▸ Message ▸ LocalScript",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s2-5.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal message = ReplicatedStorage:WaitForChild(\"Message\")\nlocal label = script.Parent\n\nlocal function show()\n    label.Text = message.Value\nend\n\nmessage.Changed:Connect(show)\nshow()"
+          },
+          "highlight": [
+            {
+              "label": "message.Changed",
+              "box": [4.3, 38.75, 18.83, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press Play and collect. Then change one rule of the game.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-12-s2-6.jpg",
+          "see": "“You win!” or “Time is up!”, and then the next round.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "The next round starts by itself, with coins in new places.",
+      "mistakes": [
+        {
+          "problem": "Old coins stay from the last round.",
+          "fix": "folder:Destroy() removes all of them at once. It has to run after each round."
+        },
+        {
+          "problem": "The text does not change.",
+          "fix": "The server changes Message in ReplicatedStorage, and the LocalScript has to listen to the same one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the message in ReplicatedStorage?",
+      "options": [
+        "The server and all players can see it there",
+        "It is saved there for ever",
+        "Only the server can see it there"
+      ],
+      "correct": 0,
+      "explanation": "ServerStorage is only for the server. ReplicatedStorage is shared.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find Round?",
+      "options": [
+        "Explorer ▸ ServerScriptService ▸ Round",
+        "Explorer ▸ ServerScriptService ▸ Leaderboard",
+        "Explorer ▸ ReplicatedStorage ▸ ⊕ ▸ ModuleScript"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ Round. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Get everything you need: the message for the screen, and the coin that waits in ServerStorage.",
+        "Write a function that places copies at random.",
+        "Start the endless game loop: make a folder and fill it.",
+        "Count down, stop early when all coins are gone, and show the result."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Get everything you need: the message for the screen, and the coin that waits in ServerStorage. 2. Write a function that places copies at random. 3. Start the endless game loop: make a folder and fill it. 4. Count down, stop early when all coins are gone, and show the result.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-12-s2.zip"
+}

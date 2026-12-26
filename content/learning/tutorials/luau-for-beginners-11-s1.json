@@ -1,0 +1,171 @@
+{
+  "id": "luau-for-beginners-11-s1",
+  "kind": "tutorial",
+  "title": "Safe and saved: Never trust the client",
+  "parent": "luau-for-beginners-11",
+  "order": 1,
+  "what": {
+    "goal": "Build a shop in which the server checks every wish and gives an answer.",
+    "why": "Cheaters can send any message to your server. A safe server checks each one.",
+    "result": "A shop that sells a potion, and refuses a shield and a dragon.",
+    "image": "/learning/tasks/luau-for-beginners-11-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 25,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "RemoteFunction",
+      "breadcrumb": [["Explorer", "ReplicatedStorage", "BuyItem"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/roblox/luau-for-beginners-11-s1-1.jpg",
+      "notes": "A RemoteEvent only sends. A RemoteFunction also waits for an answer.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/scripting/security/security-tactics",
+      "highlight": [
+        {
+          "label": "The prices",
+          "box": [4.3, 23.47, 36.17, 5.14]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Keep the prices on the server.",
+          "where": "ServerScriptService ▸ Shop",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s1-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal buyItem = ReplicatedStorage:WaitForChild(\"BuyItem\")\nlocal PRICES = { Potion = 5, Shield = 50 }"
+          },
+          "highlight": [
+            {
+              "label": "The prices",
+              "box": [4.3, 23.47, 36.17, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Check the wish first: is it a text, and is it for sale?",
+          "where": "ServerScriptService ▸ Shop",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "buyItem.OnServerInvoke = function(player, item)\n    local price = type(item) == \"string\" and PRICES[item]\n    if not price then\n        return false, \"This is not for sale\"\n    end"
+          },
+          "highlight": [
+            {
+              "label": "Is it for sale?",
+              "box": [4.3, 30, 36.17, 11.67]
+            }
+          ]
+        },
+        {
+          "action": "Then check the money, and only then sell. Every way out gives an answer.",
+          "where": "ServerScriptService ▸ Shop",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s1-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    local coins = player.leaderstats.Coins\n    if coins.Value < price then\n        return false, \"Not enough coins\"\n    end\n\n    coins.Value -= price\n    return true, \"You bought: \" .. item\nend"
+          },
+          "highlight": [
+            {
+              "label": "Is there enough money?",
+              "box": [4.3, 43.19, 26.88, 15.97]
+            }
+          ]
+        },
+        {
+          "action": "Connect all three buttons with one LocalScript, and show the answer.",
+          "where": "StarterGui ▸ Shop ▸ LocalScript",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s1-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal buyItem = ReplicatedStorage:WaitForChild(\"BuyItem\")\n\nfor _, button in script.Parent:GetChildren() do\n    if button:IsA(\"TextButton\") then\n        button.Activated:Connect(function()\n            local ok, message = buyItem:InvokeServer(button.Name)\n            button.Text = message\n            button.TextColor3 = if ok then Color3.new(0, 0.6, 0) else Color3.new(0.8, 0, 0)\n        end)\n    end\nend"
+          },
+          "highlight": [
+            {
+              "label": "InvokeServer",
+              "box": [4.3, 34.44, 57.19, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press Play and try all buttons.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s1-5.jpg",
+          "see": "The potion is sold. The shield is too expensive, and the dragon is not for sale.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "The client never sends a price. It sends only the name of the thing.",
+      "mistakes": [
+        {
+          "problem": "The button hangs after a click.",
+          "fix": "OnServerInvoke has an error or gives no answer. Look at Output."
+        },
+        {
+          "problem": "You send the price from the button.",
+          "fix": "Then a cheater sends 0. The server has to look it up."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What may a client send to the shop?",
+      "options": [
+        "What the player wants",
+        "How much it costs",
+        "How many coins the player has left"
+      ],
+      "correct": 0,
+      "explanation": "A wish can be checked. A price from the client could be anything.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find RemoteFunction?",
+      "options": [
+        "Explorer ▸ ReplicatedStorage ▸ BuyItem",
+        "Home ▸ Part",
+        "Top bar ▸ Home ▸ Script"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Explorer ▸ ReplicatedStorage ▸ BuyItem. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Keep the prices on the server.",
+        "Check the wish first: is it a text, and is it for sale?",
+        "Then check the money, and only then sell. Every way out gives an answer.",
+        "Connect all three buttons with one LocalScript, and show the answer."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Keep the prices on the server. 2. Check the wish first: is it a text, and is it for sale? 3. Then check the money, and only then sell. Every way out gives an answer. 4. Connect all three buttons with one LocalScript, and show the answer.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-11-s1.zip"
+}

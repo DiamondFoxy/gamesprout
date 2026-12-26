@@ -32,7 +32,8 @@ const door = (source) =>
     item(
       "ProximityPrompt",
       "ProximityPrompt",
-      '<string name="ActionText">Open</string>',
+      // Far enough for the open door, which is beside the way.
+      '<string name="ActionText">Open</string><float name="MaxActivationDistance">18</float>',
     ),
     ...(source === undefined ? [] : [script("Script", source)]),
   );
@@ -54,7 +55,7 @@ const button = (name, words, y, ...children) =>
     name,
     words,
     [0, 20, 0.5, y],
-    [0, 260, 0, 56],
+    [0, 320, 0, 56],
     ...children,
   );
 const spots = [
@@ -74,7 +75,9 @@ const messageGui = (source) =>
       "",
       [0.5, -200, 0, 20],
       [0, 400, 0, 50],
-      ...(source ? [script("LocalScript", source, "LocalScript")] : []),
+      ...(source === undefined
+        ? []
+        : [script("LocalScript", source, "LocalScript")]),
     ),
   );
 

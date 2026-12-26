@@ -1,0 +1,167 @@
+{
+  "id": "luau-for-beginners-10-s1",
+  "kind": "tutorial",
+  "title": "Buttons and the server: Make a button on the screen",
+  "parent": "luau-for-beginners-10",
+  "order": 1,
+  "what": {
+    "goal": "Count the clicks on a button with a LocalScript.",
+    "why": "Some things belong to one player only: the screen, the keys and the camera.",
+    "result": "A button that shows how often you clicked it.",
+    "image": "/learning/tasks/luau-for-beginners-10-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 23,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "LocalScript",
+      "breadcrumb": [["Top bar", "Home", "Script", "Local Script"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/roblox/luau-for-beginners-10-s1-1.jpg",
+      "notes": "A Script runs on the server, once for everybody. A LocalScript runs on the device of each player.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/ui",
+      "highlight": [
+        {
+          "label": "The button Buy",
+          "box": [78.05, 52.22, 20.39, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Look at StarterGui. A ScreenGui named Shop holds a TextButton named Buy.",
+          "where": "StarterGui ▸ Shop ▸ Buy",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "The button Buy",
+              "box": [78.05, 52.22, 20.39, 2.64]
+            }
+          ]
+        },
+        {
+          "action": "Select Buy, open the arrow beside Script in the top bar and choose Local Script.",
+          "where": "Top bar ▸ Home ▸ Script ▸ Local Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local button = script.Parent\nlocal clicks = 0"
+          },
+          "highlight": [
+            {
+              "label": "Script, and then Local Script",
+              "box": [54.61, 11.25, 1.25, 2.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-10-s1-3.jpg",
+              "caption": ["The button and a number"]
+            }
+          ]
+        },
+        {
+          "action": "Answer each click. Activated works for mouse, touch and gamepad.",
+          "where": "Buy ▸ LocalScript",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s1-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "button.Activated:Connect(function()\n    clicks += 1\n    button.Text = \"Clicks: \" .. clicks\nend)"
+          },
+          "highlight": [
+            {
+              "label": "Activated",
+              "box": [4.3, 27.92, 24.38, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Press Play and click the button.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s1-5.jpg",
+          "see": "The number goes up.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Think about it: would another player see your clicks?",
+          "where": "Your notes",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s1-step5.jpg",
+          "see": "No. They exist only on your screen.",
+          "caption": [
+            "If nothing happens, you added a Script. On the screen only a LocalScript runs."
+          ]
+        }
+      ],
+      "check": "The text of the button changes with every click.",
+      "mistakes": [
+        {
+          "problem": "Nothing happens when you click.",
+          "fix": "You added a Script. On the screen only a LocalScript runs."
+        },
+        {
+          "problem": "The button is not visible in the game.",
+          "fix": "It has to be in a ScreenGui inside StarterGui."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where does a LocalScript run?",
+      "options": [
+        "On the device of one player",
+        "On the server of Roblox",
+        "Only in Studio"
+      ],
+      "correct": 0,
+      "explanation": "Each player has their own copy of it.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find LocalScript?",
+      "options": [
+        "Top bar ▸ Home ▸ Script ▸ Local Script",
+        "Explorer ▸ ReplicatedStorage ▸ BuyItem",
+        "Properties ▸ Tags"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Top bar ▸ Home ▸ Script ▸ Local Script. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Look at StarterGui. A ScreenGui named Shop holds a TextButton named Buy.",
+        "Select Buy, open the arrow beside Script in the top bar and choose Local Script.",
+        "Answer each click. Activated works for mouse, touch and gamepad.",
+        "Press Play and click the button."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Look at StarterGui. A ScreenGui named Shop holds a TextButton named Buy. 2. Select Buy, open the arrow beside Script in the top bar and choose Local Script. 3. Answer each click. Activated works for mouse, touch and gamepad. 4. Press Play and click the button.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-10-s1.zip"
+}

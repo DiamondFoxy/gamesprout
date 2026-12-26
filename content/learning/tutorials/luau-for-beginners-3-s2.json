@@ -1,0 +1,168 @@
+{
+  "id": "luau-for-beginners-3-s2",
+  "kind": "tutorial",
+  "title": "Decisions and loops: Repeat with loops",
+  "parent": "luau-for-beginners-3",
+  "order": 2,
+  "what": {
+    "goal": "Count three rounds, and let the player run until the energy is gone.",
+    "why": "Rounds, waves of enemies and countdowns are loops.",
+    "result": "Three rounds, two energy values and “Tired!”.",
+    "image": "/learning/tasks/luau-for-beginners-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Decisions and loops: React to the health"]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "for and while",
+      "breadcrumb": [["Explorer", "ServerScriptService", "Main"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/luau/control-structures",
+      "highlight": [
+        {
+          "label": "for",
+          "box": [4.3, 21.25, 16.33, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Count from 1 to 3. Both numbers are included.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-3-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "for round = 1, 3 do\n    print(\"Round\", round)\nend"
+          },
+          "highlight": [
+            {
+              "label": "for",
+              "box": [4.3, 21.25, 16.33, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Repeat while there is energy, and leave the loop with break.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-3-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local energy = 100\nwhile energy > 0 do\n    energy -= 40\n    if energy < 0 then\n        break\n    end"
+          },
+          "highlight": [
+            {
+              "label": "while and break",
+              "box": [4.3, 32.22, 14.45, 11.67]
+            }
+          ]
+        },
+        {
+          "action": "Wait half a second in each round. Without a pause, a long loop would freeze the game.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-3-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    print(\"Energy left:\", energy)\n    task.wait(0.5)\nend\nprint(\"Tired!\")"
+          },
+          "highlight": [
+            {
+              "label": "A pause",
+              "box": [4.3, 45.42, 11.95, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Press Play.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-3-s2-4.jpg",
+          "see": "Round 1 to 3, energy 60 and 20, then Tired!",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-3-s2-5.jpg",
+              "caption": ["Output"]
+            }
+          ]
+        },
+        {
+          "action": "Change the first loop to for round = 3, 1, -1 do.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-3-s2-6.jpg",
+          "see": "It counts down. The third number is the step.",
+          "highlight": [
+            {
+              "label": "The step",
+              "box": [4.3, 21.25, 15.08, 2.92]
+            }
+          ]
+        }
+      ],
+      "check": "With 200 energy there are five lines with energy: 160, 120, 80, 40 and 0.",
+      "mistakes": [
+        {
+          "problem": "Studio does not answer any more.",
+          "fix": "A while loop has no task.wait and never ends. Close Studio and add the pause."
+        },
+        {
+          "problem": "The loop counts one time too often.",
+          "fix": "In Luau the last number is included. for i = 0, 3 runs four times."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How often does for i = 1, 5 do run?",
+      "options": ["5 times", "4 times", "6 times"],
+      "correct": 0,
+      "explanation": "1, 2, 3, 4 and 5. The last number is included.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find for and while?",
+      "options": [
+        "Properties ▸ Tags",
+        "Window ▸ Explorer",
+        "Explorer ▸ ServerScriptService ▸ Main"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ Main. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Count from 1 to 3. Both numbers are included.",
+        "Repeat while there is energy, and leave the loop with break.",
+        "Wait half a second in each round. Without a pause, a long loop would freeze the game.",
+        "Press Play."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Count from 1 to 3. Both numbers are included. 2. Repeat while there is energy, and leave the loop with break. 3. Wait half a second in each round. Without a pause, a long loop would freeze the game. 4. Press Play.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-3-s2.zip"
+}

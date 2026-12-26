@@ -1,0 +1,169 @@
+{
+  "id": "luau-for-beginners-6-s1",
+  "kind": "tutorial",
+  "title": "Build with scripts: Build stairs with a script",
+  "parent": "luau-for-beginners-6",
+  "order": 1,
+  "what": {
+    "goal": "Make eight parts with a loop and place them like stairs.",
+    "why": "Whole towers, mazes and islands can be built by a few lines.",
+    "result": "Colourful stairs in front of the start pad.",
+    "image": "/learning/tasks/luau-for-beginners-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Lists and dictionaries"]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "Instance.new",
+      "breadcrumb": [["Explorer", "ServerScriptService", "Main"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/reference/engine/datatypes/Instance",
+      "highlight": [
+        {
+          "label": "Instance.new",
+          "box": [4.3, 21.25, 23.75, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Start a loop and make a part in each round.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s1-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "for i = 1, 8 do\n    local step = Instance.new(\"Part\")\n    step.Name = \"Step\" .. i"
+          },
+          "highlight": [
+            {
+              "label": "Instance.new",
+              "box": [4.3, 21.25, 23.75, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Set its size and its place. Each step is higher and further away.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    step.Size = Vector3.new(8, 1, 4)\n    step.Position = Vector3.new(0, i, -10 - i * 4)"
+          },
+          "highlight": [
+            {
+              "label": "Size and place",
+              "box": [4.3, 27.92, 31.8, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Give it a colour and anchor it, so it does not fall.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s1-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    step.Color = Color3.fromHSV(i / 8, 0.7, 1)\n    step.Anchored = true"
+          },
+          "highlight": [
+            {
+              "label": "Colour and Anchored",
+              "box": [4.3, 32.22, 29.3, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Put it into the world as the last thing.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s1-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    step.Parent = workspace\nend"
+          },
+          "highlight": [
+            {
+              "label": "Parent",
+              "box": [4.3, 36.67, 17.58, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Press Play and walk up.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s1-5.jpg",
+          "see": "Eight steps in eight colours.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "Your character can walk to the top.",
+      "mistakes": [
+        {
+          "problem": "The parts are missing.",
+          "fix": "Without Parent they are not in the world. Look for step.Parent = workspace."
+        },
+        {
+          "problem": "The parts are gone after Stop.",
+          "fix": "That is right. What a script makes exists only while the game runs."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is Parent set last?",
+      "options": [
+        "The part appears finished, and the game has less work",
+        "Otherwise the colour is wrong",
+        "Parent does not work earlier"
+      ],
+      "correct": 0,
+      "explanation": "Every change to something in the world has to be sent to the players. Before that it costs nothing.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find Instance.new?",
+      "options": [
+        "Explorer ▸ ReplicatedStorage ▸ ⊕ ▸ ModuleScript",
+        "Top bar ▸ Home ▸ Script ▸ Local Script",
+        "Explorer ▸ ServerScriptService ▸ Main"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ Main. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Start a loop and make a part in each round.",
+        "Set its size and its place. Each step is higher and further away.",
+        "Give it a colour and anchor it, so it does not fall.",
+        "Put it into the world as the last thing."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Start a loop and make a part in each round. 2. Set its size and its place. Each step is higher and further away. 3. Give it a colour and anchor it, so it does not fall. 4. Put it into the world as the last thing.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-6-s1.zip"
+}

@@ -77,6 +77,21 @@ node scripts/content-status.mjs
 
 One video takes about 1.5 minutes to record. The separate copy of Godot is in `C:\dev\gs-media\godot-rec`, so the owner's Godot settings and projects are not touched.
 
+## Record task videos in Roblox Studio
+
+```
+node scripts/videos/roblox/record.mjs --try <task id>
+node scripts/videos/roblox/record.mjs <task id> <task id>
+node scripts/content-status.mjs
+```
+
+1. The owner allowed the helper plugin for the Luau course on 26 December 2026. Ask again before you record another course. The recorder puts `GameSproutRec.lua` into `%LOCALAPPDATA%\Roblox\Plugins` and removes it after each video. If a recording was stopped by force, delete this file.
+2. The lessons are in `scripts/videos/roblox/lessons/`. Give each step of the task its number, in order. `makes` holds the scripts that must exist at the end, `prints` the lines that Output must have.
+3. Studio starts again when it did not load all its menus. This is normal. One video takes about two minutes, and only one can run at a time.
+4. Studio is closed by force on purpose: so it forgets the closed panels and the filter of the recording. It must only open places in `C:\dev\gs-media\roblox-rec`.
+5. Never film the picture of the account at the top right or the name of the player. The recorder covers the first and writes "Player1" over the second. Do not print `player.Name` in a lesson.
+6. Watch pictures from the whole video before you commit it.
+
 ## Where things are
 
 | What                                | Where                                                                                                                                                                                                                                           |

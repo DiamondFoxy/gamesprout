@@ -1,0 +1,177 @@
+{
+  "id": "luau-for-beginners-11-s2",
+  "kind": "tutorial",
+  "title": "Safe and saved: Save the coins",
+  "parent": "luau-for-beginners-11",
+  "order": 2,
+  "what": {
+    "goal": "Load the coins when a player joins, save them when they leave, and stay safe when that fails.",
+    "why": "Players come back when their things are still there. But saving goes over the internet, and that can fail.",
+    "result": "A script that saves in a published game, and only writes a message in a local one.",
+    "image": "/learning/tasks/luau-for-beginners-11-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 25,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "DataStoreService",
+      "breadcrumb": [["Explorer", "ServerScriptService", "Saving"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-11-s2-1.jpg",
+      "notes": "DataStores work only in a published game. To test them in Studio, switch on Enable Studio Access to API Services in the settings of your own game.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/cloud-services/data-stores",
+      "highlight": [
+        {
+          "label": "pcall",
+          "box": [4.3, 30, 38.05, 9.44]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Load inside pcall. It catches the error and tells you if it worked.",
+          "where": "ServerScriptService ▸ Saving",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local DataStoreService = game:GetService(\"DataStoreService\")\nlocal Players = game:GetService(\"Players\")\n\nlocal function load(player)\n    local ok, result = pcall(function()\n        local store = DataStoreService:GetDataStore(\"Coins\")\n        return store:GetAsync(\"player_\" .. player.UserId)\n    end)\n    if ok then\n        player.leaderstats.Coins.Value = result or 20\n    else\n        print(\"Could not load:\", result)\n    end"
+          },
+          "highlight": [
+            {
+              "label": "pcall",
+              "box": [4.3, 30, 38.05, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Remember whether loading worked.",
+          "where": "ServerScriptService ▸ Saving",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    player:SetAttribute(\"Loaded\", ok)\nend"
+          },
+          "highlight": [
+            {
+              "label": "Loaded",
+              "box": [4.3, 49.86, 23.75, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Save only what was loaded. Otherwise a failed start would delete the coins.",
+          "where": "ServerScriptService ▸ Saving",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local function save(player)\n    -- Without this line, a failed load would overwrite the real number.\n    if not player:GetAttribute(\"Loaded\") then\n        return\n    end\n    local ok, problem = pcall(function()\n        local store = DataStoreService:GetDataStore(\"Coins\")\n        store:SetAsync(\"player_\" .. player.UserId, player.leaderstats.Coins.Value)\n    end)\n    if not ok then\n        print(\"Could not save:\", problem)\n    end\nend"
+          },
+          "highlight": [
+            {
+              "label": "Only when it was loaded",
+              "box": [4.3, 34.03, 45.39, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Connect both, and save everybody when the server closes.",
+          "where": "ServerScriptService ▸ Saving",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s2-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "Players.PlayerAdded:Connect(function(player)\n    player:WaitForChild(\"leaderstats\"):WaitForChild(\"Coins\")\n    load(player)\nend)\nPlayers.PlayerRemoving:Connect(save)\ngame:BindToClose(function()\n    for _, player in Players:GetPlayers() do\n        save(player)\n    end\nend)"
+          },
+          "highlight": [
+            {
+              "label": "Join, leave and close",
+              "box": [4.3, 38.47, 38.05, 22.64]
+            }
+          ]
+        },
+        {
+          "action": "Press Play in your local place.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-11-s2-5.jpg",
+          "see": "“Could not load”, because the place is not published. The game goes on anyway.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-11-s2-6.jpg",
+              "caption": ["Output"]
+            }
+          ]
+        }
+      ],
+      "check": "The game still works when loading fails.",
+      "mistakes": [
+        {
+          "problem": "The coins are 20 again each time.",
+          "fix": "The place is not published, or the access for Studio is switched off."
+        },
+        {
+          "problem": "You save in every second.",
+          "fix": "There is a limit. Save when a player leaves, and now and then."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does pcall do?",
+      "options": [
+        "It runs code and tells you whether it failed",
+        "It calls a player",
+        "It makes code faster"
+      ],
+      "correct": 0,
+      "explanation": "Without pcall, one failed answer from the internet would stop the whole script.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find DataStoreService?",
+      "options": [
+        "Explorer ▸ ServerScriptService ▸ Saving",
+        "Top bar ▸ Home ▸ Script",
+        "Explorer ▸ ServerScriptService ▸ Main"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ Saving. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Load inside pcall. It catches the error and tells you if it worked.",
+        "Remember whether loading worked.",
+        "Save only what was loaded. Otherwise a failed start would delete the coins.",
+        "Connect both, and save everybody when the server closes."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Load inside pcall. It catches the error and tells you if it worked. 2. Remember whether loading worked. 3. Save only what was loaded. Otherwise a failed start would delete the coins. 4. Connect both, and save everybody when the server closes.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-11-s2.zip"
+}

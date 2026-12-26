@@ -1,0 +1,177 @@
+{
+  "id": "luau-for-beginners-8-s1",
+  "kind": "tutorial",
+  "title": "Players and characters: Give every player coins",
+  "parent": "luau-for-beginners-8",
+  "order": 1,
+  "what": {
+    "goal": "Show a Coins number for each player on the leaderboard.",
+    "why": "Roblox games are played together. Every player needs values of their own.",
+    "result": "A leaderboard with 20 coins for each player.",
+    "image": "/learning/tasks/luau-for-beginners-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "PlayerAdded",
+      "breadcrumb": [["Explorer", "ServerScriptService", "Leaderboard"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-8-s1-4.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/players/leaderboards",
+      "highlight": [
+        {
+          "label": "PlayerAdded",
+          "box": [4.3, 49.86, 26.88, 9.44]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Get the service Players and write a function for one player.",
+          "where": "ServerScriptService ▸ Leaderboard",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s1-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Players = game:GetService(\"Players\")\n\nlocal function onPlayerAdded(player)"
+          },
+          "highlight": [
+            {
+              "label": "Players",
+              "box": [4.3, 21.25, 26.88, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Make a folder named leaderstats, in small letters. Roblox looks for this name.",
+          "where": "ServerScriptService ▸ Leaderboard",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    local leaderstats = Instance.new(\"Folder\")\n    leaderstats.Name = \"leaderstats\"\n    leaderstats.Parent = player"
+          },
+          "highlight": [
+            {
+              "label": "leaderstats",
+              "box": [4.3, 27.92, 29.3, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Put a number into it.",
+          "where": "ServerScriptService ▸ Leaderboard",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s1-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    local coins = Instance.new(\"IntValue\")\n    coins.Name = \"Coins\"\n    coins.Value = 20\n    coins.Parent = leaderstats\nend"
+          },
+          "highlight": [
+            {
+              "label": "Coins",
+              "box": [4.3, 36.67, 26.88, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Run it for each new player, and for those who are already there.",
+          "where": "ServerScriptService ▸ Leaderboard",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s1-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "Players.PlayerAdded:Connect(onPlayerAdded)\nfor _, player in Players:GetPlayers() do\n    onPlayerAdded(player)\nend"
+          },
+          "highlight": [
+            {
+              "label": "PlayerAdded",
+              "box": [4.3, 49.86, 26.88, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Press Play, and then the Tab key.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s1-5.jpg",
+          "see": "The leaderboard opens and shows Coins and 20.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-8-s1-6.jpg",
+              "caption": ["Leaderboard"]
+            }
+          ]
+        }
+      ],
+      "check": "The leaderboard at the top right shows your name and 20.",
+      "mistakes": [
+        {
+          "problem": "The leaderboard has no Coins.",
+          "fix": "Press Tab to open the list of players. If Coins is missing there, look at the folder: it has to be called leaderstats, in small letters, and be inside the player."
+        },
+        {
+          "problem": "It works for others, but not for the first player.",
+          "fix": "The last three lines are missing. In Studio the first player can be faster than the script."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When does PlayerAdded happen?",
+      "options": [
+        "When a player joins the game",
+        "When a player gets a point",
+        "When a player buys something"
+      ],
+      "correct": 0,
+      "explanation": "It happens once for every player who comes in.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find PlayerAdded?",
+      "options": [
+        "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
+        "Home ▸ Part",
+        "Explorer ▸ ServerScriptService ▸ Leaderboard"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ Leaderboard. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Get the service Players and write a function for one player.",
+        "Make a folder named leaderstats, in small letters. Roblox looks for this name.",
+        "Put a number into it.",
+        "Run it for each new player, and for those who are already there."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Get the service Players and write a function for one player. 2. Make a folder named leaderstats, in small letters. Roblox looks for this name. 3. Put a number into it. 4. Run it for each new player, and for those who are already there.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-8-s1.zip"
+}

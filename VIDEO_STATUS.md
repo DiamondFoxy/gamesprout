@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 316   |
-| Recorded task videos                             | 54    |
-| Checked task videos                              | 54    |
+| Tasks                                            | 340   |
+| Recorded task videos                             | 78    |
+| Checked task videos                              | 78    |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 10    |
 
@@ -68,6 +68,30 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `gdscript-for-beginners-11-s2`: Find mistakes with the debugger: Repair a crash (48 s)
 - `gdscript-for-beginners-12-s1`: Finish the coin game: Make a game with a clock (53 s)
 - `gdscript-for-beginners-12-s2`: Finish the coin game: Save the best result (57 s)
+- `luau-for-beginners-1-s1`: Write your first script: Write your first script (55 s)
+- `luau-for-beginners-1-s2`: Write your first script: Learn the rules of the language (53 s)
+- `luau-for-beginners-2-s1`: Variables and types: Remember a name and a score (48 s)
+- `luau-for-beginners-2-s2`: Variables and types: Give every value a type (62 s)
+- `luau-for-beginners-3-s1`: Decisions and loops: React to the health (50 s)
+- `luau-for-beginners-3-s2`: Decisions and loops: Repeat with loops (46 s)
+- `luau-for-beginners-4-s1`: Write your own functions: Write a function of your own (51 s)
+- `luau-for-beginners-4-s2`: Write your own functions: Get an answer back (48 s)
+- `luau-for-beginners-5-s1`: Lists and dictionaries: Keep things in a list (45 s)
+- `luau-for-beginners-5-s2`: Lists and dictionaries: Look things up by name (38 s)
+- `luau-for-beginners-6-s1`: Build with scripts: Build stairs with a script (46 s)
+- `luau-for-beginners-6-s2`: Build with scripts: Use services (54 s)
+- `luau-for-beginners-7-s1`: Events and movement: React to a touch (55 s)
+- `luau-for-beginners-7-s2`: Events and movement: Open a door smoothly (63 s)
+- `luau-for-beginners-8-s1`: Players and characters: Give every player coins (51 s)
+- `luau-for-beginners-8-s2`: Players and characters: Make the player faster (60 s)
+- `luau-for-beginners-9-s1`: Modules and classes: Share code with a ModuleScript (52 s)
+- `luau-for-beginners-9-s2`: Modules and classes: Write a class for pets (59 s)
+- `luau-for-beginners-10-s1`: Buttons and the server: Make a button on the screen (49 s)
+- `luau-for-beginners-10-s2`: Buttons and the server: Ask the server to sell something (73 s)
+- `luau-for-beginners-11-s1`: Safe and saved: Never trust the client (75 s)
+- `luau-for-beginners-11-s2`: Safe and saved: Save the coins (67 s)
+- `luau-for-beginners-12-s1`: Finish a round-based game: One script for all coins (61 s)
+- `luau-for-beginners-12-s2`: Finish a round-based game: Finish a game with rounds (100 s)
 
 ## Recorded, but not complete
 

@@ -1,0 +1,173 @@
+{
+  "id": "luau-for-beginners-9-s2",
+  "kind": "tutorial",
+  "title": "Modules and classes: Write a class for pets",
+  "parent": "luau-for-beginners-9",
+  "order": 2,
+  "what": {
+    "goal": "Write a plan for pets and make two of them.",
+    "why": "Every pet has a name and can eat. You write that only once.",
+    "result": "A cat and a dog, each with its own number of meals.",
+    "image": "/learning/tasks/luau-for-beginners-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "setmetatable",
+      "breadcrumb": [["Explorer", "ReplicatedStorage", "Pet"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-9-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/luau/metatables",
+      "highlight": [
+        {
+          "label": "setmetatable",
+          "box": [4.3, 27.92, 28.67, 15.97]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Start the plan. The second line lets each pet look into it.",
+          "where": "ReplicatedStorage ▸ Pet",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Pet = {}\nPet.__index = Pet"
+          },
+          "highlight": [
+            {
+              "label": "__index",
+              "box": [4.3, 21.25, 11.41, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Write new. It makes one pet with its own values.",
+          "where": "ReplicatedStorage ▸ Pet",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "function Pet.new(name: string, sound: string)\n    local self = setmetatable({}, Pet)\n    self.name = name\n    self.sound = sound\n    self.food = 0\n    return self\nend"
+          },
+          "highlight": [
+            {
+              "label": "setmetatable",
+              "box": [4.3, 27.92, 28.67, 15.97]
+            }
+          ]
+        },
+        {
+          "action": "Write feed with a colon. Then self is the pet that eats.",
+          "where": "ReplicatedStorage ▸ Pet",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "function Pet:feed()\n    self.food += 1\n    print(`{self.name} says {self.sound}. Meals: {self.food}`)\nend\n\nreturn Pet"
+          },
+          "highlight": [
+            {
+              "label": "The colon and self",
+              "box": [4.3, 45.42, 39.22, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Make two pets in Main and feed them.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s2-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal Pet = require(ReplicatedStorage:WaitForChild(\"Pet\"))\n\nlocal cat = Pet.new(\"Luna\", \"meow\")\nlocal dog = Pet.new(\"Rex\", \"woof\")\n\ncat:feed()\ncat:feed()\ndog:feed()"
+          },
+          "highlight": [
+            {
+              "label": "Two pets",
+              "box": [4.3, 27.92, 22.5, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Press Play.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s2-5.jpg",
+          "see": "Luna has 2 meals, Rex has 1.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-9-s2-6.jpg",
+              "caption": ["Output"]
+            }
+          ]
+        }
+      ],
+      "check": "Feeding Luna does not change the meals of Rex.",
+      "mistakes": [
+        {
+          "problem": "Attempt to index nil with food.",
+          "fix": "You wrote cat.feed() with a point. The colon gives the pet to the function."
+        },
+        {
+          "problem": "Attempt to call a nil value for feed.",
+          "fix": "The line with __index is missing, or it has only one underscore."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is self in cat:feed()?",
+      "options": ["The cat", "The script", "All pets"],
+      "correct": 0,
+      "explanation": "The colon hands over what stands in front of it.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find setmetatable?",
+      "options": [
+        "Explorer ▸ Workspace ▸ Pad ▸ Script",
+        "Explorer ▸ ServerScriptService ▸ Leaderboard",
+        "Explorer ▸ ReplicatedStorage ▸ Pet"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ ReplicatedStorage ▸ Pet. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Start the plan. The second line lets each pet look into it.",
+        "Write new. It makes one pet with its own values.",
+        "Write feed with a colon. Then self is the pet that eats.",
+        "Make two pets in Main and feed them."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Start the plan. The second line lets each pet look into it. 2. Write new. It makes one pet with its own values. 3. Write feed with a colon. Then self is the pet that eats. 4. Make two pets in Main and feed them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-9-s2.zip"
+}

@@ -1,0 +1,173 @@
+{
+  "id": "luau-for-beginners-9-s1",
+  "kind": "tutorial",
+  "title": "Modules and classes: Share code with a ModuleScript",
+  "parent": "luau-for-beginners-9",
+  "order": 1,
+  "what": {
+    "goal": "Keep all prices in one place and use them from another script.",
+    "why": "When the shop and the price tag use the same list, they can never disagree.",
+    "result": "One module, and a script that asks it.",
+    "image": "/learning/tasks/luau-for-beginners-9-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "ModuleScript",
+      "breadcrumb": [["Explorer", "ReplicatedStorage", "⊕", "ModuleScript"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/roblox/luau-for-beginners-9-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/ModuleScript",
+      "highlight": [
+        {
+          "label": "The table",
+          "box": [4.3, 21.25, 10.78, 9.44]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Open Prices in ReplicatedStorage. It is a ModuleScript. Write the table.",
+          "where": "ReplicatedStorage ▸ Prices",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s1-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Prices = {\n    Sword = 50,\n    Apple = 5,\n}"
+          },
+          "highlight": [
+            {
+              "label": "The table",
+              "box": [4.3, 21.25, 10.78, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Add a function to the table, and return the table at the end.",
+          "where": "ReplicatedStorage ▸ Prices",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "function Prices.canBuy(item: string, money: number): boolean\n    local price = Prices[item]\n    return type(price) == \"number\" and money >= price\nend\n\nreturn Prices"
+          },
+          "highlight": [
+            {
+              "label": "A function, and return",
+              "box": [4.3, 32.22, 38.05, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Load the module in Main with require.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s1-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal Prices = require(ReplicatedStorage:WaitForChild(\"Prices\"))"
+          },
+          "highlight": [
+            {
+              "label": "require",
+              "box": [4.3, 21.25, 40.47, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Use the values and the function.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s1-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "print(\"An apple costs\", Prices.Apple)\nprint(\"Sword with 20 coins:\", Prices.canBuy(\"Sword\", 20))\nprint(\"Apple with 20 coins:\", Prices.canBuy(\"Apple\", 20))"
+          },
+          "highlight": [
+            {
+              "label": "Use it",
+              "box": [4.3, 27.92, 36.17, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press Play.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-9-s1-5.jpg",
+          "see": "5, then false and true.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-9-s1-6.jpg",
+              "caption": ["Output"]
+            }
+          ]
+        }
+      ],
+      "check": "When you change the price in the module, the answer in Main changes.",
+      "mistakes": [
+        {
+          "problem": "Module code did not return exactly one value.",
+          "fix": "The last line has to be return Prices."
+        },
+        {
+          "problem": "The module does nothing when you press Play.",
+          "fix": "A ModuleScript never runs by itself. Another script has to load it with require."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Three scripts load the same module. How often does its code run on the server?",
+      "options": ["Once", "Three times", "Never"],
+      "correct": 0,
+      "explanation": "All three get the same table. So they also see each other's changes.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find ModuleScript?",
+      "options": [
+        "Explorer ▸ ServerScriptService ▸ Main",
+        "Explorer ▸ Workspace ▸ Pad ▸ Script",
+        "Explorer ▸ ReplicatedStorage ▸ ⊕ ▸ ModuleScript"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ ReplicatedStorage ▸ ⊕ ▸ ModuleScript. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Open Prices in ReplicatedStorage. It is a ModuleScript. Write the table.",
+        "Add a function to the table, and return the table at the end.",
+        "Load the module in Main with require.",
+        "Use the values and the function."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Open Prices in ReplicatedStorage. It is a ModuleScript. Write the table. 2. Add a function to the table, and return the table at the end. 3. Load the module in Main with require. 4. Use the values and the function.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-9-s1.zip"
+}

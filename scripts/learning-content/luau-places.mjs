@@ -74,13 +74,26 @@ const ground = [
   part("Baseplate", [0, -8, 0], [2048, 16, 2048], [91, 93, 105]),
   part("SpawnLocation", [0, 0.5, 0], [12, 1, 12], [163, 162, 165], {
     type: "SpawnLocation",
+    // No bubble around the new player, so everything can be seen.
+    extra: '<int name="Duration">0</int>',
   }),
 ];
 /** `services` holds lists of items, by the name of their service. */
 export function placeFile({ Workspace = [], ...services }) {
   const count = { n: 0 };
-  const all = { Workspace: [...ground, ...Workspace], ...services };
+  const all = {
+    Workspace: [...ground, ...Workspace],
+    StarterPlayer: [],
+    ...services,
+  };
+  // As in the Baseplate template, so JumpHeight works.
+  const height = bool("CharacterUseJumpPower", false);
   return `<roblox version="4">\n${Object.entries(all)
-    .map(([name, items]) => write(item(name, name, "", ...items), count))
+    .map(([name, items]) =>
+      write(
+        item(name, name, name === "StarterPlayer" ? height : "", ...items),
+        count,
+      ),
+    )
     .join("")}</roblox>\n`;
 }

@@ -6,13 +6,13 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 
 | What                                          | Now | Goal              |
 | --------------------------------------------- | --- | ----------------- |
-| Courses                                       | 31  | 100 to 150        |
-| Lessons in the courses                        | 150 |                   |
+| Courses                                       | 32  | 100 to 150        |
+| Lessons in the courses                        | 162 |                   |
 | Chapter sections                              | 16  |                   |
-| Tasks (guided tutorials and chapter sections) | 316 | about 1,200       |
-| Task videos                                   | 54  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 340 | about 1,200       |
+| Task videos                                   | 78  | one for each task |
 | Glossary terms                                | 49  | 500               |
-| Engine and software pictures                  | 540 |                   |
+| Engine and software pictures                  | 680 |                   |
 
 ## By category
 
@@ -23,7 +23,7 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Unity                          | 2   | 9    | Unity 2D Starter Path, Unity 3D Third-Person Game                                                                |
 | Unreal Engine                  | 2   | 9    | Unreal Engine 5 Blueprints, Enemy AI & Behavior Trees                                                            |
 | Godot                          | 2   | 10   | Godot 4 Fundamentals, GDScript for Beginners                                                                     |
-| Roblox Studio                  | 1   | 10   | Roblox Studio Starter                                                                                            |
+| Roblox Studio                  | 2   | 10   | Roblox Studio Starter, Luau for Beginners                                                                        |
 | GameMaker                      | 1   | 8    | GameMaker Starter                                                                                                |
 | Clickteam Fusion 2.5           | 1   | 8    | Clickteam Fusion Starter                                                                                         |
 | Blender and character modeling | 1   | 10   | Blender for Games                                                                                                |
@@ -38,4 +38,4 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Publishing and marketing       | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                    |
 | Subtitles and accessibility    | 0   | 3    | none                                                                                                             |
 | Visual Studio Code             | 1   | 2    | Visual Studio Code for Games                                                                                     |
-| **Total**                      | 31  | 152  |                                                                                                                  |
+| **Total**                      | 32  | 152  |                                                                                                                  |

@@ -39,6 +39,9 @@
 - In the last part of "Open scripts from Godot", VS Code is opened by the recorder with the project, not by the double click in Godot.
 - The GDScript course was recorded with Godot 4.8. The window of the running game is placed on top of the editor afterwards, with a title of ours, "Game window". Its pictures are the real ones of the game.
 - In the video about breakpoints, the Debugger also lists "Recorder". That is the helper that makes the video, and learners do not have it.
+- The Luau course was recorded with Roblox Studio 0.751 on Windows. A helper plugin writes the scripts, walks the character and holds E. Play, Stop, the menus and the buttons in the game are real clicks. The pointer, the click ring and the yellow frames are drawn afterwards, and the wait after each Play is shortened.
+- In these videos the name of the player on the leaderboard is replaced by "Player1", and warnings are switched off in Output, because other plugins on this computer write some.
+- The Luau lesson about saving was only run in a local place, where loading fails on purpose. Saving in a published game was not tried, because nothing may be published.
 - The projects to download were started in Godot 4.8. They ask for 4.3 or newer, but older versions were not tried.
 - Code Lab checks look for words in a script. They do not run it, also when it comes from VS Code.
 

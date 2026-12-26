@@ -1,0 +1,169 @@
+{
+  "id": "luau-for-beginners-10-s2",
+  "kind": "tutorial",
+  "title": "Buttons and the server: Ask the server to sell something",
+  "parent": "luau-for-beginners-10",
+  "order": 2,
+  "what": {
+    "goal": "Send a message from the button to the server, and let the server take the coins.",
+    "why": "The screen may ask, but only the server may decide. Otherwise everybody could give themselves coins.",
+    "result": "A potion for 5 coins, and the leaderboard shows 15.",
+    "image": "/learning/tasks/luau-for-beginners-10-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 23,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "RemoteEvent",
+      "breadcrumb": [["Explorer", "ReplicatedStorage", "⊕", "RemoteEvent"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/roblox/luau-for-beginners-10-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/scripting/events/remote",
+      "highlight": [
+        {
+          "label": "RemoteEvent",
+          "box": [78.05, 41.25, 20.39, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Add a RemoteEvent to ReplicatedStorage and name it BuyPotion. Both sides can see it there.",
+          "where": "Explorer ▸ ReplicatedStorage ▸ ⊕ ▸ RemoteEvent",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "ReplicatedStorage",
+              "box": [78.05, 38.47, 20.39, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-10-s2-2.jpg",
+              "caption": ["RemoteEvent"]
+            }
+          ]
+        },
+        {
+          "action": "Change the LocalScript of the button. It only sends a message.",
+          "where": "Buy ▸ LocalScript",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal buyPotion = ReplicatedStorage:WaitForChild(\"BuyPotion\")\n\nlocal button = script.Parent\nbutton.Text = \"Buy a potion (5)\"\n\nbutton.Activated:Connect(function()\n    buyPotion:FireServer()\nend)"
+          },
+          "highlight": [
+            {
+              "label": "FireServer",
+              "box": [4.3, 34.44, 22.5, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Receive it in the script Shop. The first value is always the player who sent it.",
+          "where": "ServerScriptService ▸ Shop",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s2-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal buyPotion = ReplicatedStorage:WaitForChild(\"BuyPotion\")\nlocal PRICE = 5\n\nbuyPotion.OnServerEvent:Connect(function(player)\n    local coins = player.leaderstats.Coins"
+          },
+          "highlight": [
+            {
+              "label": "OnServerEvent",
+              "box": [4.3, 30, 30.55, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Check the coins before you take them.",
+          "where": "ServerScriptService ▸ Shop",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s2-5.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    if coins.Value < PRICE then\n        return\n    end\n\n    coins.Value -= PRICE\n    print(\"Sold a potion for\", PRICE)\nend)"
+          },
+          "highlight": [
+            {
+              "label": "Check, then take",
+              "box": [4.3, 34.44, 20.08, 11.67]
+            }
+          ]
+        },
+        {
+          "action": "Press Play, open the leaderboard with Tab and buy five times.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-10-s2-6.jpg",
+          "see": "The coins go from 20 to 0, and the fifth click does nothing.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "The coins never go below 0.",
+      "mistakes": [
+        {
+          "problem": "The coins change on the screen, but the server does not know.",
+          "fix": "You changed the value in the LocalScript. Such a change stays on that device."
+        },
+        {
+          "problem": "BuyPotion is not a valid member.",
+          "fix": "The RemoteEvent has another name, or it is not in ReplicatedStorage."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who takes the coins away?",
+      "options": ["The server", "The button", "The LocalScript"],
+      "correct": 0,
+      "explanation": "Values that count belong to the server. Everything else can be cheated.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find RemoteEvent?",
+      "options": [
+        "Explorer ▸ ReplicatedStorage ▸ ⊕ ▸ RemoteEvent",
+        "Properties ▸ Tags",
+        "Window ▸ Explorer"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Explorer ▸ ReplicatedStorage ▸ ⊕ ▸ RemoteEvent. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Add a RemoteEvent to ReplicatedStorage and name it BuyPotion. Both sides can see it there.",
+        "Change the LocalScript of the button. It only sends a message.",
+        "Receive it in the script Shop. The first value is always the player who sent it.",
+        "Check the coins before you take them."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Add a RemoteEvent to ReplicatedStorage and name it BuyPotion. Both sides can see it there. 2. Change the LocalScript of the button. It only sends a message. 3. Receive it in the script Shop. The first value is always the player who sent it. 4. Check the coins before you take them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-10-s2.zip"
+}

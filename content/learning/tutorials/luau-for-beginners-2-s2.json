@@ -1,0 +1,187 @@
+{
+  "id": "luau-for-beginners-2-s2",
+  "kind": "tutorial",
+  "title": "Variables and types: Give every value a type",
+  "parent": "luau-for-beginners-2",
+  "order": 2,
+  "what": {
+    "goal": "Write types behind the names and let Studio warn you.",
+    "why": "With types, Studio finds mistakes while you write. This is one of the big differences between Luau and the older Lua.",
+    "result": "Health that is never more than 100, and a script without warnings.",
+    "image": "/learning/tasks/luau-for-beginners-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Variables and types: Remember a name and a score"]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "--!strict",
+      "breadcrumb": [["Explorer", "ServerScriptService", "Main"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-2-s2-1.jpg",
+      "notes": "Luau grew out of Lua 5.1. It added types, +=, continue, backtick texts, if as a value, and a loop without pairs. Older Lua scripts mostly still run.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/luau/type-checking",
+      "highlight": [
+        {
+          "label": "--!strict",
+          "box": [4.3, 21.25, 6.48, 2.92]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Write --!strict as the very first line. Studio now checks types carefully.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-2-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "--!strict"
+          },
+          "highlight": [
+            {
+              "label": "--!strict",
+              "box": [4.3, 21.25, 6.48, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Write the type behind each name. A question mark means: or nothing.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-2-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local maxHealth: number = 100\nlocal health: number = 80\nlocal title: string = \"Level 1\"\nlocal isAlive: boolean = true\nlocal target: string? = nil"
+          },
+          "highlight": [
+            {
+              "label": "Types",
+              "box": [4.3, 23.47, 20.08, 11.67]
+            }
+          ]
+        },
+        {
+          "action": "Heal the player. math.min takes the smaller of two numbers.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-2-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "health = math.min(health + 50, maxHealth)"
+          },
+          "highlight": [
+            {
+              "label": "math.min",
+              "box": [4.3, 36.67, 26.25, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Print everything. typeof tells the type of a value.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-2-s2-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "print(title, health, isAlive, target)\nprint(typeof(health), typeof(workspace))"
+          },
+          "highlight": [
+            {
+              "label": "typeof",
+              "box": [4.3, 38.75, 25.63, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press Play.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-2-s2-5.jpg",
+          "see": "Level 1 100 true nil, and then number Instance.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-2-s2-6.jpg",
+              "caption": ["Output"]
+            }
+          ]
+        },
+        {
+          "action": "Write health = \"full\" at the end and read the warning. Then delete the line.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-2-s2-7.jpg",
+          "see": "The line is underlined before you press Play.",
+          "highlight": [
+            {
+              "label": "The wrong type",
+              "box": [4.3, 43.19, 10.16, 2.92]
+            }
+          ]
+        }
+      ],
+      "check": "Script Analysis shows no warning for this script.",
+      "mistakes": [
+        {
+          "problem": "Nothing is underlined.",
+          "fix": "--!strict has to be the first line, with two minus signs and an exclamation mark."
+        },
+        {
+          "problem": "Output says nil where you expected a text.",
+          "fix": "nil means nothing. This variable was never filled."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does string? mean?",
+      "options": [
+        "A text, or nothing",
+        "A question for the player",
+        "A text with a question mark"
+      ],
+      "correct": 0,
+      "explanation": "The question mark says that the value may be nil.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find --!strict?",
+      "options": [
+        "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
+        "Home ▸ Part",
+        "Explorer ▸ ServerScriptService ▸ Main"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ Main. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Write --!strict as the very first line. Studio now checks types carefully.",
+        "Write the type behind each name. A question mark means: or nothing.",
+        "Heal the player. math.min takes the smaller of two numbers.",
+        "Print everything. typeof tells the type of a value."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Write --!strict as the very first line. Studio now checks types carefully. 2. Write the type behind each name. A question mark means: or nothing. 3. Heal the player. math.min takes the smaller of two numbers. 4. Print everything. typeof tells the type of a value.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-2-s2.zip"
+}

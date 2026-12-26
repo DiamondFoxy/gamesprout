@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                          |
-| Unit tests (Vitest)                   | 562 passed                                                                                                                    |
+| Unit tests (Vitest)                   | 586 passed                                                                                                                    |
 | Rust tests                            | 62 passed                                                                                                                     |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
-| Browser tests, desktop and phone size | 779 passed. 3 skipped because they need a live server, 23 because the feature is not on phones, 13 because they need a finger |
+| Browser tests, desktop and phone size | 791 passed. 3 skipped because they need a live server, 23 because the feature is not on phones, 13 because they need a finger |
 | Relay tests                           | 5 passed                                                                                                                      |
 | Lesson structure check                | Pass                                                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                                                      |
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course about Luau** (checkpoint 057)
+
+- All 24 videos were recorded in Roblox Studio 0.751, in local places. Pictures from the whole length of each were looked at, and also every moment where a game starts.
+- The recorder compares the finished scripts with the code of the lessons, and checks lines in Output, numbers on the leaderboard, texts on buttons, the speed and the height of a jump. So these are real results.
+- Recording found four faults in the lessons: an open door whose key could not be reached, a leaderboard that is hidden in a small window until you press Tab, a missing script in a place, and a text that was too wide for its button. All are repaired.
+- The 24 finished places from the ZIP downloads were opened in Studio and run. No script of the course gave an error.
+- In the full browser run, the test of the task videos failed at first for three videos. Their length in the list was 0.2 seconds too long. The list now has the measured length, and the tests of videos and courses pass.
+- The name and picture of the Roblox account were searched for in the videos, frame by frame where the leaderboard opens. "Player1" stands there.
+- Not tested: a learner who follows the course, saving in a published game, two players at once, a Mac, and the Arabic subtitles by a fluent speaker.
 
 **Course about GDScript** (checkpoint 056)
 

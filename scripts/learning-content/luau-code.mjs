@@ -139,7 +139,7 @@ local function onTouched(hit)
 
 	busy = true
 	pad.Color = Color3.fromRGB(80, 200, 120)
-	print(player.Name, "stepped on the pad")
+	print("A player stepped on the pad")
 	task.wait(1)
 	pad.Color = Color3.fromRGB(240, 120, 80)
 	busy = false
@@ -153,7 +153,7 @@ local door = script.Parent
 local prompt = door:WaitForChild("ProximityPrompt")
 local info = TweenInfo.new(1, Enum.EasingStyle.Quad)
 local closed = door.Position
-local open = closed + Vector3.new(0, 9, 0)
+local open = closed + Vector3.new(9, 0, 0)
 local isOpen = false
 
 prompt.Triggered:Connect(function()
@@ -275,7 +275,7 @@ buyPotion.OnServerEvent:Connect(function(player)
 	end
 
 	coins.Value -= PRICE
-	print(player.Name, "bought a potion")
+	print("Sold a potion for", PRICE)
 end)
 `;
 // Lesson 11
@@ -322,7 +322,7 @@ local function load(player)
 	if ok then
 		player.leaderstats.Coins.Value = result or 20
 	else
-		warn("Could not load:", result)
+		print("Could not load:", result)
 	end
 	player:SetAttribute("Loaded", ok)
 end
@@ -337,7 +337,7 @@ local function save(player)
 		store:SetAsync("player_" .. player.UserId, player.leaderstats.Coins.Value)
 	end)
 	if not ok then
-		warn("Could not save:", problem)
+		print("Could not save:", problem)
 	end
 end
 

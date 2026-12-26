@@ -1,0 +1,164 @@
+{
+  "id": "luau-for-beginners-7-s2",
+  "kind": "tutorial",
+  "title": "Events and movement: Open a door smoothly",
+  "parent": "luau-for-beginners-7",
+  "order": 2,
+  "what": {
+    "goal": "Open and close a door with a key press and a soft movement.",
+    "why": "Things that move softly feel right. TweenService does the work for you.",
+    "result": "A door that slides to the side when you press E.",
+    "image": "/learning/tasks/luau-for-beginners-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "TweenService",
+      "breadcrumb": [["Explorer", "Workspace", "Door", "Script"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-7-s2-3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/TweenService",
+      "highlight": [
+        {
+          "label": "TweenService",
+          "box": [4.3, 40.97, 39.84, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Look at the door. It has a ProximityPrompt, which shows a key when you come near.",
+          "where": "Workspace ▸ Door ▸ ProximityPrompt",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s2-step1.jpg",
+          "caption": [
+            "The door has a ProximityPrompt. It shows a key when a player comes near."
+          ]
+        },
+        {
+          "action": "Get the service, the door and the prompt.",
+          "where": "Workspace ▸ Door ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local TweenService = game:GetService(\"TweenService\")\n\nlocal door = script.Parent\nlocal prompt = door:WaitForChild(\"ProximityPrompt\")"
+          },
+          "highlight": [
+            {
+              "label": "The door and its prompt",
+              "box": [4.3, 21.25, 33.05, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Say how long the movement takes, and where the door is closed and open.",
+          "where": "Workspace ▸ Door ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local info = TweenInfo.new(1, Enum.EasingStyle.Quad)\nlocal closed = door.Position\nlocal open = closed + Vector3.new(9, 0, 0)\nlocal isOpen = false"
+          },
+          "highlight": [
+            {
+              "label": "TweenInfo",
+              "box": [4.3, 30, 33.05, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Turn isOpen around each time, and move the door there.",
+          "where": "Workspace ▸ Door ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "prompt.Triggered:Connect(function()\n    isOpen = not isOpen\n    prompt.ActionText = if isOpen then \"Close\" else \"Open\"\n    local goal = { Position = if isOpen then open else closed }\n    TweenService:Create(door, info, goal):Play()\nend)"
+          },
+          "highlight": [
+            {
+              "label": "TweenService",
+              "box": [4.3, 40.97, 39.84, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Press Play, go to the door and press E.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s2-4.jpg",
+          "see": "It slides to the side in one second.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "The second press closes the door again.",
+      "mistakes": [
+        {
+          "problem": "The key does not appear, or you cannot close the open door.",
+          "fix": "Raise MaxActivationDistance of the ProximityPrompt. It is 18 here, because the open door is further away."
+        },
+        {
+          "problem": "The door jumps instead of sliding.",
+          "fix": "You set Position directly. The tween has to do it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does TweenInfo.new(1) say?",
+      "options": [
+        "The movement takes one second",
+        "The door moves one stud",
+        "The movement happens once a day"
+      ],
+      "correct": 0,
+      "explanation": "The first number is the time in seconds.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find TweenService?",
+      "options": [
+        "Explorer ▸ ReplicatedStorage ▸ BuyItem",
+        "Properties ▸ Tags",
+        "Explorer ▸ Workspace ▸ Door ▸ Script"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ Workspace ▸ Door ▸ Script. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Look at the door. It has a ProximityPrompt, which shows a key when you come near.",
+        "Get the service, the door and the prompt.",
+        "Say how long the movement takes, and where the door is closed and open.",
+        "Turn isOpen around each time, and move the door there."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Look at the door. It has a ProximityPrompt, which shows a key when you come near. 2. Get the service, the door and the prompt. 3. Say how long the movement takes, and where the door is closed and open. 4. Turn isOpen around each time, and move the door there.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-7-s2.zip"
+}

@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 057 (26 December 2026)
+
+**Course: Luau for Beginners** (section 10 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), second part)
+
+- 12 lessons with two tasks each, free for everyone, and 24 task videos recorded in Roblox Studio.
+- It covers all points of the brief for Luau: syntax, variables, types, functions, tables, modules, instances, events, services, server and local scripts, ModuleScripts, RemoteEvents, RemoteFunctions, movement, characters, TweenService, DataStores, interfaces, talking between client and server, security and performance. It also says how Luau differs from Lua.
+- Each task gives its place as a ZIP, at the start and finished.
+- `scripts/videos/roblox/` works Roblox Studio with a helper plugin, which is there only during a recording. It films one window, also behind others. The mouse of the computer is not used.
+
 ## Checkpoint 056 (26 December 2026)
 
 **Course: GDScript for Beginners** (section 10 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), first part)

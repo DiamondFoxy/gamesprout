@@ -11,6 +11,7 @@ import mediaOwnEngine from "./media-own-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
 import vscode from "./tutorials-vscode.mjs";
 import gdscript from "./tutorials-gdscript.mjs";
+import luau from "./tutorials-luau.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
@@ -77,6 +78,7 @@ export const media = {
   ...mediaOwnEngine,
   ...mediaOfVideos("vscode", vscode),
   ...mediaOfVideos("godot", gdscript),
+  ...mediaOfVideos("roblox", luau),
   "unity-2d-starter-path-1-s1": {
     what: unity("u5-play"),
     where: { unity: unity("u3b-collider-added") },

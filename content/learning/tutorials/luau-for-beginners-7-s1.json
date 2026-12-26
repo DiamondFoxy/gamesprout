@@ -1,0 +1,177 @@
+{
+  "id": "luau-for-beginners-7-s1",
+  "kind": "tutorial",
+  "title": "Events and movement: React to a touch",
+  "parent": "luau-for-beginners-7",
+  "order": 1,
+  "what": {
+    "goal": "Let a pad turn green for one second when a player steps on it.",
+    "why": "Buttons, traps, checkpoints and coins all begin with a touch.",
+    "result": "A pad that answers once, not ten times.",
+    "image": "/learning/tasks/luau-for-beginners-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "Touched",
+      "breadcrumb": [["Explorer", "Workspace", "Pad", "Script"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-7-s1-4.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/scripting/events",
+      "highlight": [
+        {
+          "label": "Touched",
+          "box": [4.3, 58.19, 19.45, 2.92]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Open the script inside Pad. script.Parent is the pad.",
+          "where": "Workspace ▸ Pad ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s1-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Players = game:GetService(\"Players\")\n\nlocal pad = script.Parent\nlocal busy = false"
+          },
+          "highlight": [
+            {
+              "label": "script.Parent",
+              "box": [4.3, 25.69, 16.33, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Write the answer to a touch. First find out whether a player did it.",
+          "where": "Workspace ▸ Pad ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local function onTouched(hit)\n    local player = Players:GetPlayerFromCharacter(hit.Parent)\n    if not player or busy then\n        return\n    end"
+          },
+          "highlight": [
+            {
+              "label": "Was it a player?",
+              "box": [4.3, 34.44, 38.59, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Change the colour, wait and change it back. busy keeps it from running twice.",
+          "where": "Workspace ▸ Pad ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s1-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    busy = true\n    pad.Color = Color3.fromRGB(80, 200, 120)\n    print(\"A player stepped on the pad\")\n    task.wait(1)\n    pad.Color = Color3.fromRGB(240, 120, 80)\n    busy = false\nend"
+          },
+          "highlight": [
+            {
+              "label": "busy",
+              "box": [4.3, 45.42, 28.05, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Connect the event with the function. There are no brackets after its name.",
+          "where": "Workspace ▸ Pad ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s1-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "pad.Touched:Connect(onTouched)"
+          },
+          "highlight": [
+            {
+              "label": "Touched",
+              "box": [4.3, 58.19, 19.45, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Press Play and walk over the pad.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-7-s1-5.jpg",
+          "see": "It turns green for one second.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-7-s1-6.jpg",
+              "caption": ["Output"]
+            }
+          ]
+        }
+      ],
+      "check": "Output has one line for each second that you stand and move on the pad.",
+      "mistakes": [
+        {
+          "problem": "Output is full of lines.",
+          "fix": "Two feet touch many times. busy has to be set to true before task.wait."
+        },
+        {
+          "problem": "The pad stays green.",
+          "fix": "The last lines of the function did not run. Look for an error in Output."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is busy good for?",
+      "options": [
+        "One step does not count many times",
+        "It makes the pad faster",
+        "It counts the players"
+      ],
+      "correct": 0,
+      "explanation": "This trick is called debounce. You need it for nearly every touch.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find Touched?",
+      "options": [
+        "Top bar ▸ Home ▸ Script ▸ Local Script",
+        "Explorer ▸ ReplicatedStorage ▸ BuyItem",
+        "Explorer ▸ Workspace ▸ Pad ▸ Script"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ Workspace ▸ Pad ▸ Script. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Open the script inside Pad. script.Parent is the pad.",
+        "Write the answer to a touch. First find out whether a player did it.",
+        "Change the colour, wait and change it back. busy keeps it from running twice.",
+        "Connect the event with the function. There are no brackets after its name."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Open the script inside Pad. script.Parent is the pad. 2. Write the answer to a touch. First find out whether a player did it. 3. Change the colour, wait and change it back. busy keeps it from running twice. 4. Connect the event with the function. There are no brackets after its name.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-7-s1.zip"
+}

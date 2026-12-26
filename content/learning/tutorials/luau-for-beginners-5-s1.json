@@ -1,0 +1,171 @@
+{
+  "id": "luau-for-beginners-5-s1",
+  "kind": "tutorial",
+  "title": "Lists and dictionaries: Keep things in a list",
+  "parent": "luau-for-beginners-5",
+  "order": 1,
+  "what": {
+    "goal": "Build a small bag: add, count, remove and look for things.",
+    "why": "Bags, teams, levels and high scores are all lists.",
+    "result": "A bag with a sword and a key, and an open door.",
+    "image": "/learning/tasks/luau-for-beginners-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Write your own functions"]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "Array",
+      "breadcrumb": [["Explorer", "ServerScriptService", "Main"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-5-s1-1.jpg",
+      "notes": "Luau has only one kind of collection, the table. With numbers it is a list, with names a dictionary.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/luau/tables",
+      "highlight": [
+        {
+          "label": "A list",
+          "box": [4.3, 21.25, 21.95, 2.92]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Make a table with two things.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-5-s1-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local items = { \"Sword\", \"Apple\" }"
+          },
+          "highlight": [
+            {
+              "label": "A list",
+              "box": [4.3, 21.25, 21.95, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Add a key, and print the first thing and how many there are.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-5-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "table.insert(items, \"Key\")\nprint(\"First:\", items[1], \"Count:\", #items)"
+          },
+          "highlight": [
+            {
+              "label": "Add and count",
+              "box": [4.3, 25.69, 27.5, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Take out thing number 2 and go through the rest.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-5-s1-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "table.remove(items, 2)\nfor index, item in items do\n    print(index, item)\nend"
+          },
+          "highlight": [
+            {
+              "label": "Remove and go through",
+              "box": [4.3, 32.22, 17.58, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Ask whether the key is in the list.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-5-s1-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "if table.find(items, \"Key\") then\n    print(\"The door opens\")\nend"
+          },
+          "highlight": [
+            {
+              "label": "table.find",
+              "box": [4.3, 43.19, 20.7, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press Play.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-5-s1-5.jpg",
+          "see": "Sword and Key are left, and the door opens.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/luau-for-beginners-5-s1-6.jpg",
+              "caption": ["Output"]
+            }
+          ]
+        }
+      ],
+      "check": "You can say what items[2] is before you press Play.",
+      "mistakes": [
+        {
+          "problem": "items[0] is nil.",
+          "fix": "In Luau counting starts at 1. This is different from most languages."
+        },
+        {
+          "problem": "# gives a wrong number.",
+          "fix": "There is a hole in the list. Take things out with table.remove, and never with = nil."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which number has the first thing in a Luau list?",
+      "options": ["1", "0", "It depends on the list"],
+      "correct": 0,
+      "explanation": "Most languages start at 0. Luau and Lua start at 1.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find Array?",
+      "options": [
+        "Home ▸ Part",
+        "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
+        "Explorer ▸ ServerScriptService ▸ Main"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ ServerScriptService ▸ Main. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Make a table with two things.",
+        "Add a key, and print the first thing and how many there are.",
+        "Take out thing number 2 and go through the rest.",
+        "Ask whether the key is in the list."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Make a table with two things. 2. Add a key, and print the first thing and how many there are. 3. Take out thing number 2 and go through the rest. 4. Ask whether the key is in the list.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-5-s1.zip"
+}

@@ -1,0 +1,164 @@
+{
+  "id": "luau-for-beginners-8-s2",
+  "kind": "tutorial",
+  "title": "Players and characters: Make the player faster",
+  "parent": "luau-for-beginners-8",
+  "order": 2,
+  "what": {
+    "goal": "Let a pad triple the walking speed for three seconds.",
+    "why": "The Humanoid is the heart of a character: speed, jumping and health are there.",
+    "result": "A pad that makes you run.",
+    "image": "/learning/tasks/luau-for-beginners-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "Humanoid",
+      "breadcrumb": [["Explorer", "Workspace", "Pad", "Script"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/luau-for-beginners-8-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
+      "highlight": [
+        {
+          "label": "Humanoid",
+          "box": [4.3, 32.22, 41.72, 9.44]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Name the two speeds at the top. 16 is the normal one.",
+          "where": "Workspace ▸ Pad ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local pad = script.Parent\nlocal NORMAL = 16\nlocal FAST = 48"
+          },
+          "highlight": [
+            {
+              "label": "Two speeds",
+              "box": [4.3, 23.47, 11.41, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Look for a Humanoid when something touches the pad, and stop if there is none.",
+          "where": "Workspace ▸ Pad ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "pad.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildWhichIsA(\"Humanoid\")\n    if not humanoid or humanoid.WalkSpeed == FAST then\n        return\n    end"
+          },
+          "highlight": [
+            {
+              "label": "Humanoid",
+              "box": [4.3, 32.22, 41.72, 9.44]
+            }
+          ]
+        },
+        {
+          "action": "Make the player fast, wait, and make them slow again.",
+          "where": "Workspace ▸ Pad ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    humanoid.WalkSpeed = FAST\n    task.wait(3)\n    humanoid.WalkSpeed = NORMAL\nend)"
+          },
+          "highlight": [
+            {
+              "label": "WalkSpeed",
+              "box": [4.3, 43.19, 20.08, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press Play and run over the pad.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s2-4.jpg",
+          "see": "You are fast for three seconds.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Try humanoid.JumpHeight as well. 7.2 is the normal value.",
+          "where": "Workspace ▸ Pad ▸ Script",
+          "image": "/learning/photo/roblox/luau-for-beginners-8-s2-5.jpg",
+          "see": "The character jumps higher.",
+          "highlight": [
+            {
+              "label": "JumpHeight",
+              "box": [4.3, 45.42, 18.2, 2.92]
+            }
+          ]
+        }
+      ],
+      "check": "After three seconds the speed is normal again.",
+      "mistakes": [
+        {
+          "problem": "The player stays fast for ever.",
+          "fix": "The character was fast already when it touched the pad again. The question in the first if prevents that."
+        },
+        {
+          "problem": "Attempt to index nil with FindFirstChildWhichIsA.",
+          "fix": "hit.Parent was gone. This happens when a part is deleted at the same moment."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What holds the walking speed of a character?",
+      "options": ["The Humanoid", "The Camera", "The leaderboard"],
+      "correct": 0,
+      "explanation": "Every character has a Humanoid with WalkSpeed, JumpHeight and Health.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find Humanoid?",
+      "options": [
+        "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
+        "Home ▸ Part",
+        "Explorer ▸ Workspace ▸ Pad ▸ Script"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ Workspace ▸ Pad ▸ Script. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Name the two speeds at the top. 16 is the normal one.",
+        "Look for a Humanoid when something touches the pad, and stop if there is none.",
+        "Make the player fast, wait, and make them slow again.",
+        "Press Play and run over the pad."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Name the two speeds at the top. 16 is the normal one. 2. Look for a Humanoid when something touches the pad, and stop if there is none. 3. Make the player fast, wait, and make them slow again. 4. Press Play and run over the pad.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-8-s2.zip"
+}

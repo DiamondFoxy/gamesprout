@@ -1,0 +1,171 @@
+{
+  "id": "luau-for-beginners-6-s2",
+  "kind": "tutorial",
+  "title": "Build with scripts: Use services",
+  "parent": "luau-for-beginners-6",
+  "order": 2,
+  "what": {
+    "goal": "Let the day pass, and light a lamp at night.",
+    "why": "Services are the tools of Roblox: for light, players, sounds and saving.",
+    "result": "Day and night in a few seconds, with a glowing lamp.",
+    "image": "/learning/tasks/luau-for-beginners-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "The place of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "GetService",
+      "breadcrumb": [["Explorer", "Lighting"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/roblox/luau-for-beginners-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/scripting/services",
+      "highlight": [
+        {
+          "label": "GetService",
+          "box": [4.3, 21.25, 29.3, 5.14]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Get two services at the top.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Lighting = game:GetService(\"Lighting\")\nlocal Workspace = game:GetService(\"Workspace\")"
+          },
+          "highlight": [
+            {
+              "label": "GetService",
+              "box": [4.3, 21.25, 29.3, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Wait for the lamp. WaitForChild is safe when something is not loaded yet.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local lamp = Workspace:WaitForChild(\"Lamp\")"
+          },
+          "highlight": [
+            {
+              "label": "WaitForChild",
+              "box": [4.3, 27.92, 27.5, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Move the clock in an endless loop. % 24 starts again at 0.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "while true do\n    Lighting.ClockTime = (Lighting.ClockTime + 0.5) % 24"
+          },
+          "highlight": [
+            {
+              "label": "ClockTime",
+              "box": [4.3, 34.44, 35.55, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Decide whether it is night. In Luau, if can also give a value.",
+          "where": "ServerScriptService ▸ Main",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s2-4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    local isNight = Lighting.ClockTime < 6 or Lighting.ClockTime > 18\n    lamp.Material = if isNight then Enum.Material.Neon else Enum.Material.Glass\n    task.wait(0.1)\nend"
+          },
+          "highlight": [
+            {
+              "label": "Is it night?",
+              "box": [4.3, 36.67, 49.77, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press Play.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/luau-for-beginners-6-s2-5.jpg",
+          "see": "The sun moves, and the lamp glows at night.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "The lamp glows only while it is dark.",
+      "mistakes": [
+        {
+          "problem": "Infinite yield possible on Workspace:WaitForChild(\"Lamp\").",
+          "fix": "There is no part with exactly this name. Look at capital letters."
+        },
+        {
+          "problem": "Studio stops answering.",
+          "fix": "task.wait is missing in the endless loop."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does WaitForChild do?",
+      "options": [
+        "It waits until something with this name is there",
+        "It makes a new part",
+        "It waits for a player"
+      ],
+      "correct": 0,
+      "explanation": "Things load one after the other. WaitForChild avoids errors at the start.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find GetService?",
+      "options": [
+        "Explorer ▸ ServerScriptService ▸ Main",
+        "Explorer ▸ Workspace ▸ Pad ▸ Script",
+        "Explorer ▸ Lighting"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Explorer ▸ Lighting. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Get two services at the top.",
+        "Wait for the lamp. WaitForChild is safe when something is not loaded yet.",
+        "Move the clock in an endless loop. % 24 starts again at 0.",
+        "Decide whether it is night. In Luau, if can also give a value."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Get two services at the top. 2. Wait for the lamp. WaitForChild is safe when something is not loaded yet. 3. Move the clock in an endless loop. % 24 starts again at 0. 4. Decide whether it is night. In Luau, if can also give a value.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/luau-for-beginners-6-s2.zip"
+}

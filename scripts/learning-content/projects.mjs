@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { strToU8, zipSync } from "fflate";
 import * as c from "./gdscript-code.mjs";
+import { luauPlaces } from "./luau-projects.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
 const out = "public/learning/files";
@@ -42,6 +43,8 @@ renderer/rendering_method="gl_compatibility"
 const use = {
   godot:
     "Unpack this ZIP. In the project list of Godot choose Import, open one of the\ntwo folders and choose project.godot.",
+  roblox:
+    "Unpack this ZIP. In Roblox Studio choose File > Open from File and open\ngame.rbxlx from one of the two folders.",
   vscode:
     "Unpack this ZIP. In VS Code choose File > Open Folder and open one of the two\nfolders.",
 };
@@ -64,6 +67,12 @@ for (const [task, { files, makes }] of Object.entries(gdscript)) {
     );
   tasks["gdscript-for-beginners-" + task] = { start, finished, use: use.godot };
 }
+for (const [task, { start, finished }] of Object.entries(luauPlaces))
+  tasks["luau-for-beginners-" + task] = {
+    start: { "game.rbxlx": start },
+    finished: { "game.rbxlx": finished },
+    use: use.roblox,
+  };
 for (const file of readdirSync(lessons)) {
   const { files, makes } = (await import(new URL(file, lessons))).default;
   if (!files && !makes) continue;

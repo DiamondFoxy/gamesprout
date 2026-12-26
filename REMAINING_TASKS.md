@@ -22,11 +22,11 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 2. Save and load: labs and Code Lab are done. Create projects for each account and in backups, and quizzes in progress, remain.
 3. Video player: done, except downloads of project files, links to related terms beside the video, and a choice of quality.
 4. Visual Studio Code: the page, its tools and the first course are done, with a video for each task. The plan has room for a second, advanced course.
-5. GDScript: the course for beginners is done. A second one (3D movement, animation, navigation, multiplayer, inventories, optimization) and Luau remain.
+5. GDScript and Luau: the courses for beginners are done. A second GDScript course (3D movement, animation, navigation, multiplayer, inventories, optimization) remains.
 6. Diagrams with draw.io files, a planner and templates for 23 kinds of games.
 7. Architecture diagrams from the assistant.
 8. Courses: lighting, characters, hitboxes, sound, optimization, large maps, subtitles. See [COURSE_STATUS.md](COURSE_STATUS.md).
-9. A video for every task. The way of working is ready for Godot and VS Code, and 54 are done. Other programs need their own recorder. See [VIDEO_STATUS.md](VIDEO_STATUS.md).
+9. A video for every task. The way of working is ready for Godot, VS Code and Roblox Studio, and 78 are done. Other programs need their own recorder. See [VIDEO_STATUS.md](VIDEO_STATUS.md).
 10. Glossary up to 500 terms.
 11. Figma pages for the new screens.
 
