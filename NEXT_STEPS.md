@@ -2,11 +2,12 @@
 
 ## Exact next task
 
-Write and record the course about lighting (section 11 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), step 10 of its order in section 32).
+Write and record the course "3D Lighting in Godot", the second half of section 11 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md).
 
-1. Read the section, and the plan of the course in [COURSE_STATUS.md](COURSE_STATUS.md).
-2. Write it like `scripts/learning-content/tutorials-gdscript.mjs`: short lessons with two tasks each, and a project for each task.
-3. Record each task with the Godot recorder in `scripts/videos/godot/`. Unity and Unreal need a recorder of their own first.
+1. One task for each point of the brief: point, spot, directional and area light, ambient light, global illumination, real-time and baked light, lightmaps, reflection probes, ambient occlusion, volumetric light, shadow quality, HDR, PBR materials, post-processing, cinematic light, day and night. That is about 9 lessons.
+2. Do it like the 2D course: scenes as text in a file like `scripts/learning-content/light-2d.mjs`, lessons in `tutorials-light-2d.mjs`, videos in `scripts/videos/godot/lessons/2d-lighting-in-godot.mjs`.
+3. First try each technique in the real Godot and look at the picture. In 2D this found a glow that was too weak to see, and the limit of 16 lights.
+4. The recorder needs a way to click and turn the view in 3D, and to bake a lightmap.
 
 After that, in the order of section 32: characters and hitboxes, sound, optimization, large maps and subtitles. A second GDScript course also remains, and a video for each of the 18 diagrams and 23 game styles, and one for the new idea tab.
 
@@ -18,4 +19,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 060.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 061.

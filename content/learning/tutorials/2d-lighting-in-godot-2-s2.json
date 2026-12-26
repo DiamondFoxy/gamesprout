@@ -1,0 +1,162 @@
+{
+  "id": "2d-lighting-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Torches and shadows: Throw shadows",
+  "parent": "2d-lighting-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Let the crates stop the light of the lamp.",
+    "why": "Shadows tell where things stand. Without them, everything looks like a sticker on the wall.",
+    "result": "Dark areas behind the crates, which move when the light moves.",
+    "image": "/learning/tasks/2d-lighting-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "LightOccluder2D",
+      "breadcrumb": [["Scene dock", "Crate3", "+", "LightOccluder2D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/2d-lighting-in-godot-2-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html",
+      "highlight": [
+        {
+          "label": "Occluder",
+          "box": [88.28, 25.83, 10.39, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select LampLight and switch Shadow on.",
+          "where": "Inspector ▸ Shadow",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-2-s2-1.jpg",
+          "see": "Two crates have a shadow, the upper one has none.",
+          "highlight": [
+            {
+              "label": "Shadow",
+              "box": [94.61, 83.33, 3.52, 3.75]
+            }
+          ]
+        },
+        {
+          "action": "Select Crate3 and add a LightOccluder2D.",
+          "where": "Scene dock ▸ Crate3 ▸ +",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-2-s2-step2.jpg",
+          "caption": [
+            "Light needs to know the outline of a thing. Select Crate3 and add a LightOccluder2D."
+          ]
+        },
+        {
+          "action": "Click the empty field beside Occluder and choose OccluderPolygon2D.",
+          "where": "Inspector ▸ Occluder",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Occluder",
+              "box": [88.28, 25.83, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Click the four corners of the crate clockwise, and then the first corner again.",
+          "where": "2D view",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-2-s2-step4.jpg",
+          "see": "An outline with a dark fill. The fill is only a mark of the editor.",
+          "caption": [
+            "Click the four corners of the crate, and then the first one again."
+          ]
+        },
+        {
+          "action": "Set Cull Mode to CounterClockWise. Then only one side of the outline throws the shadow, and the crate stays bright.",
+          "where": "Inspector ▸ Occluder ▸ Cull Mode",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-2-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Cull Mode",
+              "box": [88.28, 38.61, 10.08, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-2-s2-4.jpg",
+          "see": "A bright crate with a dark wall behind it.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The shadow points away from the lamp.",
+      "mistakes": [
+        {
+          "problem": "The crate itself is dark in the game.",
+          "fix": "You drew the outline the other way round. Choose ClockWise instead."
+        },
+        {
+          "problem": "There is no shadow.",
+          "fix": "Shadow has to be on at the light, and the thing needs a closed outline."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a thing need to throw a shadow?",
+      "options": [
+        "A LightOccluder2D with an outline, and Shadow switched on at the light",
+        "Only a darker picture",
+        "A CollisionShape2D"
+      ],
+      "correct": 0,
+      "explanation": "The light asks for outlines. Collision shapes are for physics, and lights do not see them.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find LightOccluder2D?",
+      "options": [
+        "Inspector ▸ Stream ▸ New AudioStreamRandomizer",
+        "Scene dock ▸ Crate3 ▸ + ▸ LightOccluder2D",
+        "Scene dock ▸ + ▸ AudioStreamPlayer3D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene dock ▸ Crate3 ▸ + ▸ LightOccluder2D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select LampLight and switch Shadow on.",
+        "Select Crate3 and add a LightOccluder2D.",
+        "Click the empty field beside Occluder and choose OccluderPolygon2D.",
+        "Click the four corners of the crate clockwise, and then the first corner again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select LampLight and switch Shadow on. 2. Select Crate3 and add a LightOccluder2D. 3. Click the empty field beside Occluder and choose OccluderPolygon2D. 4. Click the four corners of the crate clockwise, and then the first corner again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-lighting-in-godot-2-s2.zip"
+}

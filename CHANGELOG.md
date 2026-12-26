@@ -15,7 +15,8 @@
 - New course: Visual Studio Code for Games. In 12 lessons you build a small star game and learn to install, organise, debug, repair, tidy, save with Git and share it. Each of its 24 tasks has its own video with English and Arabic subtitles.
 - New course: GDScript for Beginners. In 12 lessons you go from the first line to a small coin game with a clock and a saved result. Each of its 24 tasks has its own video with English and Arabic subtitles.
 - New course: Luau for Beginners. In 12 lessons you go from the first message to a small Roblox game with rounds, a shop that checks every wish on the server, and saved coins. Each of its 24 tasks has its own video with English and Arabic subtitles.
-- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript, Luau and VS Code courses.
+- New course: 2D Lighting in Godot. In 7 lessons you make a dark cellar and a camp shine with lamps, torches, shadows, moonlight, normal maps, glow, crystals, a day that passes, and dust in the air. At the end you measure what lights cost. Each of its 14 tasks has its own video with English and Arabic subtitles.
+- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript, Luau, VS Code and lighting courses.
 - New Game Planner: draw a plan of your game. Start with one of 18 diagrams, or with a template for one of 23 kinds of games in 2D and 3D. Each part explains what to do, why, and how in Unity, Unreal and Godot.
 - Save a plan as a draw.io file, XML, SVG, PNG or PDF, and open draw.io files. The desktop app can open a plan in draw.io.
 - Turn an idea into a plan. Describe your game in the Game Planner, in English or Arabic, and get its systems, an engine, the order of the work, checklists, a rough size, and diagrams for the architecture, the roadmap, the gameplay, the network and the database. You can change everything, save the plan as text, and save all diagrams as one draw.io file.

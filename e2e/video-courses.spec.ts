@@ -9,6 +9,7 @@ const courses = [
   { course: "visual-studio-code-for-games", engine: "VS Code", lessons: 12 },
   { course: "gdscript-for-beginners", engine: "Godot", lessons: 12 },
   { course: "luau-for-beginners", engine: "Roblox Studio", lessons: 12 },
+  { course: "2d-lighting-in-godot", engine: "Godot", lessons: 7 },
 ];
 const goalOf = (id: string) =>
   (
@@ -129,6 +130,12 @@ test("a task gives its project, at the start and finished", async ({
   for (const [lesson, file, start, finished] of [
     ["gdscript-for-beginners-9?step=2", "coin.gd", "queue_free", "emit()"],
     ["luau-for-beginners-8?step=1", "game.rbxlx", "Baseplate", "leaderstats"],
+    [
+      "2d-lighting-in-godot-1?step=1",
+      "main.tscn",
+      "lamp.svg",
+      "CanvasModulate",
+    ],
     [code + "-3?step=1", "index.html", "game.js", "scripts/star.js"],
   ]) {
     await page.goto("/#/lesson/" + lesson);
@@ -150,6 +157,8 @@ for (const [words, title] of [
   ["gdscript", "GDScript for Beginners"],
   ["class_name", "Classes and resources"],
   ["luau", "Luau for Beginners"],
+  ["normal map", "Surfaces and light masks"],
+  ["canvasmodulate", "Darkness and lamps"],
   ["الإشارات", "Signals"],
   ["git branch", "Keep every version with Git"],
   ["فهم رسائل الخطأ", "Understand error messages"],

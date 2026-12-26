@@ -51,7 +51,9 @@ func film():
 	last_frame = t
 	var im := get_window().get_texture().get_image()
 	var file := "%s/g-%.3f.jpg" % [folder, t]
+	var linear := get_viewport().use_hdr_2d
 	WorkerThreadPool.add_task(func():
+		if linear: im.linear_to_srgb()
 		im.convert(Image.FORMAT_RGB8)
 		im.save_jpg(file, 0.92))
 
@@ -66,6 +68,7 @@ func act(op: Array):
 		"shot":
 			await RenderingServer.frame_post_draw
 			var im := get_viewport().get_texture().get_image()
+			if get_viewport().use_hdr_2d: im.linear_to_srgb()
 			im.convert(Image.FORMAT_RGB8)
 			im.save_jpg(op[1], 0.9)
 		"tap":

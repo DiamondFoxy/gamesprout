@@ -104,6 +104,8 @@ for (const id of ids) {
     part = false,
     engine = "godot",
     place = [480, 270, 960, 540],
+    renderer = "gl_compatibility",
+    has = {},
   } = await lessonOf(id);
   // Godot remembers choices, so each video starts with fresh settings.
   const own = app + "/editor_data";
@@ -144,7 +146,12 @@ for (const id of ids) {
   }
   // Godot shows other folders in its file windows.
   execFileSync("attrib", ["+h", resolve(project, ".rec")]);
-  fs.appendFileSync(project + "/project.godot", settings);
+  fs.writeFileSync(
+    project + "/project.godot",
+    fs
+      .readFileSync(project + "/project.godot", "utf8")
+      .replace("gl_compatibility", renderer) + settings,
+  );
   for (const [file, text] of Object.entries(files))
     fs.writeFileSync(`${project}/${file}`, text);
   execFileSync(exe, ["--headless", "--path", project, "--import"], {
@@ -180,6 +187,13 @@ for (const id of ids) {
     const made = fs.readFileSync(`${project}/${file}`, "utf8");
     if (made.replaceAll("\r\n", "\n").trimEnd() !== text.trimEnd())
       throw Error(`${id}: ${file} is not as planned:\n${made}`);
+  }
+  // Scenes get numbers from Godot, so only their important lines are compared.
+  for (const [file, wanted] of Object.entries(has)) {
+    const made = fs.readFileSync(`${project}/${file}`, "utf8");
+    const lost = wanted.filter((text) => !made.includes(text));
+    if (lost.length)
+      throw Error(`${id}: ${file} lacks ${lost.join(" | ")}\n${made}`);
   }
   const { seconds, began, pictures } = JSON.parse(
     fs.readFileSync(out + ".json", "utf8"),

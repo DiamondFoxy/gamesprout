@@ -11,6 +11,7 @@ import {
 import { strToU8, zipSync } from "fflate";
 import * as c from "./gdscript-code.mjs";
 import { luauPlaces } from "./luau-projects.mjs";
+import { filesOf, hdr, projects as light2d } from "./light-2d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
 const out = "public/learning/files";
@@ -66,6 +67,23 @@ for (const [task, { files, makes }] of Object.entries(gdscript)) {
       "",
     );
   tasks["gdscript-for-beginners-" + task] = { start, finished, use: use.godot };
+}
+for (const task of Object.keys(light2d)) {
+  // New projects of Godot use Forward+, and its full set of effects.
+  const settings = (when) => ({
+    ...godot,
+    "project.godot":
+      godot["project.godot"].replace("gl_compatibility", "forward_plus") +
+      // One task switches this on.
+      (hdr.includes(task) && !(task === "5-s2" && when === "start")
+        ? "viewport/hdr_2d=true\n"
+        : ""),
+  });
+  tasks["2d-lighting-in-godot-" + task] = {
+    start: { ...settings("start"), ...filesOf(task) },
+    finished: { ...settings("end"), ...filesOf(task, "end") },
+    use: use.godot,
+  };
 }
 for (const [task, { start, finished }] of Object.entries(luauPlaces))
   tasks["luau-for-beginners-" + task] = {

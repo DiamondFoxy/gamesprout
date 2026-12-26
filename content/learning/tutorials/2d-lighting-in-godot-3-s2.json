@@ -1,0 +1,151 @@
+{
+  "id": "2d-lighting-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Moonlight and soft shadows: Make shadows soft",
+  "parent": "2d-lighting-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Give the shadows a soft edge and a color that fits to the night.",
+    "why": "Real shadows get blurry with the distance. Hard, black shadows look like cut paper.",
+    "result": "Dark blue shadows with a soft edge.",
+    "image": "/learning/tasks/2d-lighting-in-godot-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Shadow filter",
+      "breadcrumb": [["Inspector", "Shadow", "Filter"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/2d-lighting-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html",
+      "highlight": [
+        {
+          "label": "Filter",
+          "box": [88.75, 90.69, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select LampLight and look at the settings below Shadow.",
+          "where": "Inspector ▸ Shadow",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-3-s2-step1.jpg",
+          "caption": ["Select LampLight and look at the settings below Shadow."]
+        },
+        {
+          "action": "Set Filter to PCF13. It is the softest and the slowest of the three.",
+          "where": "Inspector ▸ Shadow ▸ Filter",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Filter",
+              "box": [88.75, 90.69, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Set Filter Smooth to 4.",
+          "where": "Inspector ▸ Shadow ▸ Filter Smooth",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-3-s2-2.jpg",
+          "see": "The edge gets wider and softer.",
+          "highlight": [
+            {
+              "label": "Filter Smooth",
+              "box": [88.75, 80.28, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write 0d0d33bf into Color. The last two signs make the shadow a little see-through.",
+          "where": "Inspector ▸ Shadow ▸ Color",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-3-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Color",
+              "box": [88.75, 71.53, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-3-s2-4.jpg",
+          "see": "Soft shadows in which you still see the wall.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The edge of the shadow has no steps and no stripes.",
+      "mistakes": [
+        {
+          "problem": "There are stripes at the edge.",
+          "fix": "Filter Smooth is too high. Take a smaller number."
+        },
+        {
+          "problem": "The game is slow on a phone.",
+          "fix": "Use PCF5, or let fewer lights throw shadows."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the price of PCF13?",
+      "options": [
+        "The graphics card works longer for each light",
+        "The game file gets much larger",
+        "Shadows can no longer move"
+      ],
+      "correct": 0,
+      "explanation": "It reads the shadow 13 times for each point, and takes the average. None reads it once.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Shadow filter?",
+      "options": [
+        "Script ▸ main.gd",
+        "Inspector ▸ Shadow ▸ Filter",
+        "Script ▸ player.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Shadow ▸ Filter. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select LampLight and look at the settings below Shadow.",
+        "Set Filter to PCF13. It is the softest and the slowest of the three.",
+        "Set Filter Smooth to 4.",
+        "Write 0d0d33bf into Color. The last two signs make the shadow a little see-through."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select LampLight and look at the settings below Shadow. 2. Set Filter to PCF13. It is the softest and the slowest of the three. 3. Set Filter Smooth to 4. 4. Write 0d0d33bf into Color. The last two signs make the shadow a little see-through.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-lighting-in-godot-3-s2.zip"
+}

@@ -49,6 +49,13 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course 2D Lighting in Godot**
+
+- Recorded and tested with Godot 4.8 on Windows with the Forward+ renderer. Other renderers and older versions were not tried. Names in the Inspector can differ.
+- The times in the last task are from an RTX 5070 Ti. A phone or an old computer was not measured.
+- The videos have no spoken words, only subtitles. The Arabic was not checked by a fluent speaker.
+- Dragging a file into the 2D view is done with real mouse events, but the recorder sets the place afterwards, because the window is beside the screen.
+
 **Visual Studio Code**
 
 - Tested on Windows with VS Code 1.148. On Linux the app looks for the `code` command, which was not tested here. On macOS it is only found when that command is on the PATH.

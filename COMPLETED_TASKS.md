@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 060 (26 December 2026)
+
+**Course: 2D Lighting in Godot** (section 11 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), first half)
+
+- 7 lessons with two tasks each, free for everyone, and 14 task videos recorded in Godot 4.8.
+- It covers all 12 points of the brief for 2D: point lights, directional lights, ambient light, dynamic shadows, normal maps, light masks, light layers, glow, emissive materials, day and night, atmosphere, and optimization with measured times.
+- All pictures and scenes are our own, written as text in `scripts/learning-content/light-2d.mjs`. Each task gives its project as a ZIP, at the start and finished.
+- The Godot recorder can now scroll the Inspector, use switches of sections, click into the 2D view, and film projects with HDR 2D.
+
+Not done from this section: the 18 points about 3D light, and lessons for Unity, Unreal, Roblox and GameMaker.
+
 ## Checkpoint 059 (26 December 2026)
 
 **Plans from an idea** (section 17 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), and changes by the assistant from section 15)

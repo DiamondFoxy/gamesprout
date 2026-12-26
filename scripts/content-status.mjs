@@ -44,7 +44,12 @@ const plan = [
   [
     "Lighting, graphics and shaders",
     8,
-    ["Shaders & VFX", "Intro to Pixel Art", "Tilemaps & World Building"],
+    [
+      "Shaders & VFX",
+      "Intro to Pixel Art",
+      "Tilemaps & World Building",
+      "2D Lighting in Godot",
+    ],
   ],
   ["Cutscenes and cinematics", 8, []],
   ["SFX and game audio", 5, ["Game Audio Basics"]],

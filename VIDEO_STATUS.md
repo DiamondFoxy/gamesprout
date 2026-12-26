@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 340   |
-| Recorded task videos                             | 78    |
-| Checked task videos                              | 78    |
+| Tasks                                            | 354   |
+| Recorded task videos                             | 92    |
+| Checked task videos                              | 92    |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -92,6 +92,20 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `luau-for-beginners-11-s2`: Safe and saved: Save the coins (67 s)
 - `luau-for-beginners-12-s1`: Finish a round-based game: One script for all coins (61 s)
 - `luau-for-beginners-12-s2`: Finish a round-based game: Finish a game with rounds (100 s)
+- `2d-lighting-in-godot-1-s1`: Darkness and lamps: Make the scene dark (49 s)
+- `2d-lighting-in-godot-1-s2`: Darkness and lamps: Switch the lamp on (60 s)
+- `2d-lighting-in-godot-2-s1`: Torches and shadows: Carry a torch (67 s)
+- `2d-lighting-in-godot-2-s2`: Torches and shadows: Throw shadows (65 s)
+- `2d-lighting-in-godot-3-s1`: Moonlight and soft shadows: Let the moon shine (54 s)
+- `2d-lighting-in-godot-3-s2`: Moonlight and soft shadows: Make shadows soft (40 s)
+- `2d-lighting-in-godot-4-s1`: Surfaces and light masks: Bring out the stones (71 s)
+- `2d-lighting-in-godot-4-s2`: Surfaces and light masks: Light only the hero (63 s)
+- `2d-lighting-in-godot-5-s1`: Layers and glow: Light the background on its own (96 s)
+- `2d-lighting-in-godot-5-s2`: Layers and glow: Make the lamp glow (74 s)
+- `2d-lighting-in-godot-6-s1`: Shining things and time: Let a crystal shine by itself (71 s)
+- `2d-lighting-in-godot-6-s2`: Shining things and time: Let day and night pass (64 s)
+- `2d-lighting-in-godot-7-s1`: Air and speed: Show the air (72 s)
+- `2d-lighting-in-godot-7-s2`: Air and speed: Measure and save time (79 s)
 
 ## Recorded, but not complete
 

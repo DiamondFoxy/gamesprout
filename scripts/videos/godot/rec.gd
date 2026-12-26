@@ -28,7 +28,10 @@ func film():
 	last_frame = t
 	var im := root.get_texture().get_image()
 	var file := "%s-frames/e-%.3f.jpg" % [out, t]
+	# With HDR 2D the editor keeps its colors in another form.
+	var linear := root.use_hdr_2d
 	jobs.append(WorkerThreadPool.add_task(func():
+		if linear: im.linear_to_srgb()
 		im.convert(Image.FORMAT_RGB8)
 		im.save_jpg(file, 0.92)))
 
@@ -58,6 +61,7 @@ func fail(text: String):
 
 func shot(n: String):
 	var im := root.get_texture().get_image()
+	if root.use_hdr_2d: im.linear_to_srgb()
 	im.convert(Image.FORMAT_RGB8)
 	im.save_jpg(out + "-" + n + ".jpg", 0.85)
 
@@ -150,6 +154,23 @@ func tree_item(item: TreeItem, text: String) -> TreeItem:
 		item = item.get_next_visible()
 	return null
 
+## Moves the Inspector, so that this part of it can be seen.
+func reveal(c: Control, high := -1.0):
+	var box: Node = c
+	while box and not box is ScrollContainer: box = box.get_parent()
+	# The settings of a resource lie in an inspector of their own.
+	while box and box.get_parent() and box.get_parent().get_class() != "Window":
+		var up: Node = box.get_parent()
+		while up and not up is ScrollContainer: up = up.get_parent()
+		if up == null: break
+		box = up
+	if box == null: return
+	var view: Rect2 = box.get_global_rect()
+	var top := c.global_position.y
+	var tall := high if high > 0 else c.size.y
+	if top < view.position.y + 4: box.scroll_vertical -= int(view.position.y - top + 60)
+	elif top + tall > view.end.y - 4: box.scroll_vertical += int(top + tall - view.end.y + 160)
+
 ## Gives the place of a target on the screen, or an empty one.
 func find(t: Dictionary) -> Rect2:
 	var found: Array[Node] = []
@@ -180,6 +201,13 @@ func find(t: Dictionary) -> Rect2:
 					if item.get_button_count(i) > 0: col = i
 				area = (c as Tree).get_item_area_rect(item, col, int(t.button))
 			area.position -= (c as Tree).get_scroll()
+			# A scrolled list is asked which row lies where.
+			if (c as Tree).get_scroll().y > 0 or area.end.y > c.size.y - 40:
+				var rows := range(4, int(c.size.y) - 24, 3).filter(func(y): return (c as Tree).get_item_at_position(Vector2(c.size.x / 2, y)) == item)
+				if rows.size() < 6:
+					(c as Tree).scroll_to_item(item, true)
+					return Rect2()
+				area.position.y = rows[0]
 			if t.has("button"): icon = [c, item]
 			else: area.size.x = minf(area.size.x, 220)
 			return screen(c, area)
@@ -191,10 +219,16 @@ func find(t: Dictionary) -> Rect2:
 				inner = inner.filter(func(x): return x.is_class(t.child))
 				if inner.is_empty(): continue
 				c = inner[int(t.get("n", 0))]
+			reveal(c)
+			if t.has("part"): # A place inside, from 0 to 1.
+				return screen(c, Rect2(c.size * Vector2(t.part[0], t.part[1]) - Vector2(12, 12), Vector2(24, 24)))
 			return screen(c, Rect2(Vector2.ZERO, c.size))
 		if t.has("section"):
 			if c.get_class() != "EditorInspectorSection" : continue
 			if not str(c.tooltip_text).contains(t.section) and not str(c.get("label")).contains(t.section): continue
+			reveal(c, 40)
+			# Some sections have a switch at the right.
+			if t.has("check"): return screen(c, Rect2(c.size.x - 72, 2, 62, 34))
 			return screen(c, Rect2(0, 0, 200, 40))
 		if t.has("text"):
 			var text = c.get("text")
@@ -215,9 +249,15 @@ func find(t: Dictionary) -> Rect2:
 
 func place(t: Dictionary) -> Vector2:
 	if t.has("at"): return Vector2(t.at[0], t.at[1])
+	if t.has("canvas"): # A place in the 2D view, as the scene counts.
+		var view := EditorInterface.get_editor_viewport_2d()
+		var box: Control = view.get_parent()
+		return box.global_position + view.global_canvas_transform * Vector2(t.canvas[0], t.canvas[1])
 	for i in 50:
 		var area := find(t)
-		if area.size.x > 0: return area.get_center()
+		if area.size.x > 0:
+			await wait(0.12) # The list may have moved.
+			return find(t).get_center()
 		await wait(0.1)
 	await fail("not found " + JSON.stringify(t))
 	return Vector2.ZERO
@@ -313,6 +353,7 @@ func act(op: Array):
 		"wait": await wait(op[1])
 		"read": await wait(maxf(0.0, ready_at - now()))
 		"shot": shot(op[1])
+		"scene": EditorInterface.open_scene_from_path("res://" + op[1])
 		"move": await go(await place(op[1]))
 		"show":
 			await place(op[1])
@@ -325,7 +366,7 @@ func act(op: Array):
 			var to := await place(op[1])
 			if label_of(op): await mark(find(op[1]), label_of(op))
 			await go(to)
-			if not op[1].has("at"): show_ring(find(op[1]))
+			if not op[1].has("at") and not op[1].has("canvas"): show_ring(find(op[1]))
 			await wait(0.4)
 			hide_ring()
 			await press(what == "double")
@@ -338,6 +379,10 @@ func act(op: Array):
 					if item.get_button_count(i) > 0: col = i
 				icon[0].button_clicked.emit(item, col, item.get_button_id(col, int(op[1].button)), MOUSE_BUTTON_LEFT)
 			await wait(0.35)
+		"unfold": # A section, and a setting in it that shows whether it is open.
+			if find({"prop": op[2]}).size.x < 1:
+				await act(["click", {"section": op[1]}])
+				await wait(0.3)
 		"menu": await choose(op[1])
 		"code": await code(op[1])
 		"line": # Marks lines of the script, counted from 1.
@@ -391,6 +436,10 @@ func act(op: Array):
 			await wait(0.3)
 			button(false)
 			await wait(0.4)
+			# The 2D view asks Windows where the mouse is, and that is not here.
+			if op[2].has("canvas"):
+				for made in EditorInterface.get_selection().get_selected_nodes():
+					made.position = Vector2(op[2].canvas[0], op[2].canvas[1])
 		"dump":
 			var found: Array[Node] = []
 			all(root, found)

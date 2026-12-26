@@ -1,0 +1,169 @@
+{
+  "id": "2d-lighting-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Layers and glow: Make the lamp glow",
+  "parent": "2d-lighting-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Let very bright colors shine over their edges.",
+    "why": "Our eyes see a glow around strong lamps. A screen cannot be that bright, so the glow has to be drawn.",
+    "result": "A lamp with a soft, bright ring, while everything else stays sharp.",
+    "image": "/learning/tasks/2d-lighting-in-godot-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Glow with HDR 2D",
+      "breadcrumb": [
+        ["Project Settings", "Rendering", "Viewport", "HDR 2D"],
+        ["Inspector", "Environment", "Glow"]
+      ],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/2d-lighting-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "highlight": [
+        {
+          "label": "HDR 2D",
+          "box": [57.42, 22.36, 31.25, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open Project ▸ Project Settings, search for hdr 2d, choose Viewport and switch HDR 2D on. Then colors can be brighter than white.",
+          "where": "Project Settings ▸ Rendering ▸ Viewport ▸ HDR 2D",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "HDR 2D",
+              "box": [57.42, 22.36, 31.25, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Select Lamp, open Visibility and click the field of Self Modulate. Write 3 beside I, the intensity.",
+          "where": "Inspector ▸ Visibility ▸ Self Modulate",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Self Modulate",
+              "box": [88.75, 80.28, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Select Main, add a WorldEnvironment and click the empty field beside Environment.",
+          "where": "Scene dock ▸ + ▸ Create New Node",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-5-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Environment",
+              "box": [88.59, 25.83, 10.78, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Open Background and set Mode to Canvas. Then switch Glow on and set its Intensity to 1.",
+          "where": "Inspector ▸ Environment ▸ Background and Glow",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-5-s2-4.jpg",
+          "see": "The lamp shines over its edges.",
+          "highlight": [
+            {
+              "label": "Mode",
+              "box": [88.75, 37.5, 9.61, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/2d-lighting-in-godot-5-s2-5.jpg",
+              "caption": ["Glow"]
+            },
+            {
+              "image": "/learning/photo/godot/2d-lighting-in-godot-5-s2-6.jpg",
+              "caption": ["Intensity"]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-5-s2-7.jpg",
+          "see": "Only the lamp glows.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The lamp glows, and the crates stay sharp.",
+      "mistakes": [
+        {
+          "problem": "Nothing glows.",
+          "fix": "Check all four: HDR 2D, the intensity of the lamp, Mode Canvas, and Glow with enough Intensity."
+        },
+        {
+          "problem": "The whole picture looks foggy.",
+          "fix": "Bloom is above 0, or too many things are brighter than white."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does only the lamp glow?",
+      "options": [
+        "Only its color is brighter than white",
+        "It is the only Sprite2D",
+        "It hangs at the top"
+      ],
+      "correct": 0,
+      "explanation": "Glow looks for colors above a limit. With the usual settings, this limit is white.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Glow with HDR 2D?",
+      "options": [
+        "Project Settings ▸ Rendering ▸ Viewport ▸ HDR 2D",
+        "AssetLib ▸ Search ▸ billing",
+        "Scene dock ▸ + ▸ Button"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Project Settings ▸ Rendering ▸ Viewport ▸ HDR 2D. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open Project ▸ Project Settings, search for hdr 2d, choose Viewport and switch HDR 2D on. Then colors can be brighter than white.",
+        "Select Lamp, open Visibility and click the field of Self Modulate. Write 3 beside I, the intensity.",
+        "Select Main, add a WorldEnvironment and click the empty field beside Environment.",
+        "Open Background and set Mode to Canvas. Then switch Glow on and set its Intensity to 1."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open Project ▸ Project Settings, search for hdr 2d, choose Viewport and switch HDR 2D on. Then colors can be brighter than white. 2. Select Lamp, open Visibility and click the field of Self Modulate. Write 3 beside I, the intensity. 3. Select Main, add a WorldEnvironment and click the empty field beside Environment. 4. Open Background and set Mode to Canvas. Then switch Glow on and set its Intensity to 1.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-lighting-in-godot-5-s2.zip"
+}

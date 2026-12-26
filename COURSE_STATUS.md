@@ -6,13 +6,13 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 
 | What                                          | Now | Goal              |
 | --------------------------------------------- | --- | ----------------- |
-| Courses                                       | 32  | 100 to 150        |
-| Lessons in the courses                        | 162 |                   |
+| Courses                                       | 33  | 100 to 150        |
+| Lessons in the courses                        | 169 |                   |
 | Chapter sections                              | 16  |                   |
-| Tasks (guided tutorials and chapter sections) | 340 | about 1,200       |
-| Task videos                                   | 78  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 354 | about 1,200       |
+| Task videos                                   | 92  | one for each task |
 | Glossary terms                                | 49  | 500               |
-| Engine and software pictures                  | 680 |                   |
+| Engine and software pictures                  | 763 |                   |
 
 ## By category
 
@@ -29,7 +29,7 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Blender and character modeling | 1   | 10   | Blender for Games                                                                                                |
 | Cascadeur and animation        | 1   | 8    | 2D Game Art & Animation                                                                                          |
 | Physics and game mechanics     | 0   | 8    | none                                                                                                             |
-| Lighting, graphics and shaders | 3   | 8    | Shaders & VFX, Intro to Pixel Art, Tilemaps & World Building                                                     |
+| Lighting, graphics and shaders | 4   | 8    | Shaders & VFX, Intro to Pixel Art, Tilemaps & World Building, 2D Lighting in Godot                               |
 | Cutscenes and cinematics       | 0   | 8    | none                                                                                                             |
 | SFX and game audio             | 1   | 5    | Game Audio Basics                                                                                                |
 | Optimization and large maps    | 1   | 8    | Optimization & Performance                                                                                       |
@@ -38,4 +38,4 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Publishing and marketing       | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                    |
 | Subtitles and accessibility    | 0   | 3    | none                                                                                                             |
 | Visual Studio Code             | 1   | 2    | Visual Studio Code for Games                                                                                     |
-| **Total**                      | 32  | 152  |                                                                                                                  |
+| **Total**                      | 33  | 152  |                                                                                                                  |

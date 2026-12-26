@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 617 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 631 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 843 passed. 43 skipped: some need a live server, some because the feature is not on phones, 13 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 857 passed. 43 skipped: some need a live server, some because the feature is not on phones, 13 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course about 2D lighting** (checkpoint 060)
+
+- All 14 videos were recorded in the real Godot 4.8, and pictures from the whole length of each were looked at. The recorder checks the finished scene of each task for the settings of the lesson, and compares the scripts.
+- The 28 projects from the ZIP downloads were opened and run in Godot without errors in the scenes or scripts.
+- Looking at the results found four faults, all repaired: a glow that was too weak to see, a hero that was missing in one scene, a normal map that was named but not shown, and a sentence that promised too much about speed.
+- Measured in the last task, at 960 × 540: 0.10 ms with shadows, 0.04 ms without, 0.03 ms with near lamps only.
 
 **Plans from an idea** (checkpoint 059)
 

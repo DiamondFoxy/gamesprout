@@ -1,0 +1,163 @@
+{
+  "id": "2d-lighting-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Shining things and time: Let day and night pass",
+  "parent": "2d-lighting-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Write a clock that changes the color of the world and switches the lamp on in the evening.",
+    "why": "A day that passes gives a world a rhythm: shops close, monsters come, lamps go on.",
+    "result": "A whole day in ten seconds.",
+    "image": "/learning/tasks/2d-lighting-in-godot-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Day and night in code",
+      "breadcrumb": [["Scene dock", "Darkness", "Attach Script"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/2d-lighting-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasmodulate.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Darkness and give it a script. Switch Template off.",
+          "where": "Scene dock ▸ Attach Script",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write down the two colors, the length of a day and the time.",
+          "where": "Script ▸ darkness.gd",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-6-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const NIGHT := Color(\"2b3266\")\nconst DAY := Color(\"fff4e0\")\nconst DAY_LENGTH := 10.0\n\nvar time := 0.0"
+          },
+          "highlight": [
+            {
+              "label": "Night, day and time",
+              "box": [23.83, 23.19, 22.73, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Let the time run from 0 to 1. The cosine makes a sun of it: 0 at midnight, 1 at noon. lerp mixes the colors.",
+          "where": "Script ▸ darkness.gd",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-6-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\ttime = fmod(time + delta / DAY_LENGTH, 1.0)\n\tvar sun := (1.0 - cos(time * TAU)) / 2.0\n\tcolor = NIGHT.lerp(DAY, sun)"
+          },
+          "highlight": [
+            {
+              "label": "From night to day",
+              "box": [23.83, 49.86, 30.55, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Let the lamp fade when the sun rises.",
+          "where": "Script ▸ darkness.gd",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-6-s2-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$\"../PostLight\".energy = 1.4 * clampf(1.0 - sun * 2.5, 0.0, 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "The lamp",
+              "box": [23.83, 56.53, 46.8, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-6-s2-5.jpg",
+          "see": "Night, morning, day and evening, again and again.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The lamp is off at noon, and the change has no jump.",
+      "mistakes": [
+        {
+          "problem": "The game stops with “null instance”.",
+          "fix": "The lamp has another name. $\"../PostLight\" looks for a node named PostLight beside Darkness."
+        },
+        {
+          "problem": "The day is far too short for my game.",
+          "fix": "Write 600 into DAY_LENGTH for a day of ten minutes."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "time is 0.5. What time of day is it in this script?",
+      "options": ["Noon", "Midnight", "Evening"],
+      "correct": 0,
+      "explanation": "At 0 and at 1 it is midnight, so the middle is noon. The cosine is −1 there, and sun becomes 1.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Day and night in code?",
+      "options": [
+        "FileSystem ▸ Right-click ▸ New ▸ Resource…",
+        "Scene dock ▸ + ▸ TileMapLayer",
+        "Scene dock ▸ Darkness ▸ Attach Script"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene dock ▸ Darkness ▸ Attach Script. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Darkness and give it a script. Switch Template off.",
+        "Write down the two colors, the length of a day and the time.",
+        "Let the time run from 0 to 1. The cosine makes a sun of it: 0 at midnight, 1 at noon. lerp mixes the colors.",
+        "Let the lamp fade when the sun rises."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Darkness and give it a script. Switch Template off. 2. Write down the two colors, the length of a day and the time. 3. Let the time run from 0 to 1. The cosine makes a sun of it: 0 at midnight, 1 at noon. lerp mixes the colors. 4. Let the lamp fade when the sun rises.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-lighting-in-godot-6-s2.zip"
+}

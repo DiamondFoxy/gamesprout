@@ -1,0 +1,169 @@
+{
+  "id": "2d-lighting-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Air and speed: Measure and save time",
+  "parent": "2d-lighting-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Measure a scene with 24 lamps, and make it faster without losing its look.",
+    "why": "Guessing costs days. A number tells in seconds which light is too expensive.",
+    "result": "The same mood in less than half of the time.",
+    "image": "/learning/tasks/2d-lighting-in-godot-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Cost of lights",
+      "breadcrumb": [["Inspector", "Shadow"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/2d-lighting-in-godot-7-s2-1.jpg",
+      "notes": "On the computer of the video (RTX 5070 Ti, 960 × 540) the graphics card needed 0.10 ms with shadows, 0.04 ms without them and 0.03 ms with near lamps only. Your numbers are different.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/index.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and write down the time. Look at the right side: some lamps are missing. Godot gives each picture at most 16 lights.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Hide Wall with its eye and show WallTiles, the same wall made of eight pieces. Run it again.",
+          "where": "Scene dock ▸ eye",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-7-s2-2.jpg",
+          "see": "All 24 lamps shine.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select LampLight, switch Shadow off and run it again.",
+          "where": "Inspector ▸ Shadow",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-7-s2-3.jpg",
+          "see": "The time falls clearly.",
+          "highlight": [
+            {
+              "label": "Shadow",
+              "box": [94.61, 83.33, 3.52, 3.75]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/2d-lighting-in-godot-7-s2-4.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        },
+        {
+          "action": "Open the script of Main and switch off the lamps that are far from the hero.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-7-s2-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(_delta):\n\tfor light in lights:\n\t\tlight.enabled = light.position.distance_to($Hero.position) < 300"
+          },
+          "highlight": [
+            {
+              "label": "Only near lights",
+              "box": [23.83, 66.53, 49.45, 7.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/2d-lighting-in-godot-7-s2-6.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        },
+        {
+          "action": "Compare your four numbers. Test on the slowest device that you want to support.",
+          "where": "Game window",
+          "image": "/learning/photo/godot/2d-lighting-in-godot-7-s2-step5.jpg",
+          "caption": [
+            "Your numbers are different, because they depend on the graphics card. Compare only on one device."
+          ]
+        }
+      ],
+      "check": "You can say which change saved the most time on your computer.",
+      "mistakes": [
+        {
+          "problem": "The number jumps up and down.",
+          "fix": "Wait a few seconds and compare the usual value. Close other programs that use the graphics card."
+        },
+        {
+          "problem": "Lamps go on and off in view.",
+          "fix": "The distance is too small. It has to be larger than what the screen shows, or fade the energy."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "One large floor picture has 30 lamps, and some of them do not shine. What helps?",
+      "options": [
+        "Cut the floor into smaller pictures",
+        "Make all lamps brighter",
+        "Add a second CanvasModulate"
+      ],
+      "correct": 0,
+      "explanation": "Godot counts the lights for each picture, and stops at 16. Small pieces have fewer lights each.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Cost of lights?",
+      "options": [
+        "Script editor",
+        "Scene dock ▸ + ▸ RayCast3D",
+        "Inspector ▸ Shadow"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Shadow. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and write down the time. Look at the right side: some lamps are missing. Godot gives each picture at most 16 lights.",
+        "Hide Wall with its eye and show WallTiles, the same wall made of eight pieces. Run it again.",
+        "Select LampLight, switch Shadow off and run it again.",
+        "Open the script of Main and switch off the lamps that are far from the hero."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and write down the time. Look at the right side: some lamps are missing. Godot gives each picture at most 16 lights. 2. Hide Wall with its eye and show WallTiles, the same wall made of eight pieces. Run it again. 3. Select LampLight, switch Shadow off and run it again. 4. Open the script of Main and switch off the lamps that are far from the hero.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-lighting-in-godot-7-s2.zip"
+}
