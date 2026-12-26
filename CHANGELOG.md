@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-Nothing yet.
+- Show the top bar on phones and in narrow windows. Before, the window buttons could slide out of reach under it, and phones had no theme button in it.
+- Close a menu of the top bar when you press outside it, press Escape or open another one. The arrow keys move through it.
+- Add a "More options" menu for narrow windows.
+- Keep unsaved lab work. After closing the app, "Not saved last time" offers it again, for the last three visits to each lab.
+- Export a saved lab work as a file, and import it on another device or account.
+- Keep the cursor and the last check results in Code Lab.
 
 ## 0.10.0
 

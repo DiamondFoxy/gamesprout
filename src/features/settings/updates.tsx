@@ -9,6 +9,7 @@ import {
   usePublicContent,
 } from "./public-content";
 import type { Update } from "@tauri-apps/plugin-updater";
+import { openTopMenu, TopMenu } from "../../components/top-menu";
 import { Button, Status } from "../../components/ui";
 import { appConfig } from "../../app.config";
 import { openExternal, platform } from "../pro/platform";
@@ -52,7 +53,6 @@ export function UpdateBanner({
   const [content, setContent] = useState<number>();
   const [checkedAt, setCheckedAt] = useState<Date>();
   const [checkError, setCheckError] = useState(false);
-  const [open, setOpen] = useState(false);
   const [checkCycle, setCheckCycle] = useState(0);
   const { search } = useLocation();
   const currentContent = usePublicContent((state) => state.version);
@@ -74,7 +74,7 @@ export function UpdateBanner({
   }, [compact, checkCycle]);
   useEffect(() => {
     if (compact && new URLSearchParams(search).get("updates") === "1") {
-      setOpen(true);
+      openTopMenu("updates");
       refresh();
     }
   }, [compact, search]);
@@ -255,85 +255,83 @@ export function UpdateBanner({
               ? tr("Up to date · v{version}", { version: appConfig.version })
               : tr("Update");
   return (
-    <div className="update-control">
-      <Button
-        variant="quiet"
-        aria-label={tr("Update")}
-        title={label}
-        aria-expanded={open}
-        onClick={() => {
-          if (!open && !installing) setCheckCycle((cycle) => cycle + 1);
-          setOpen(!open);
-        }}
-      >
-        {installing && progress !== undefined && !installed ? (
-          <span
-            className="update-progress"
-            style={{
-              background: `conic-gradient(var(--primary, #6c5ce7) ${progress}%, #33334a 0)`,
-            }}
-          >
-            {progress}%
-          </span>
-        ) : (
-          <RefreshCw size={16} />
-        )}
-        {(available || (content && content > currentContent)) && (
-          <span className="update-dot" aria-hidden />
-        )}
-      </Button>
-      {open && (
-        <section className="card stack update-panel" aria-label={tr("Updates")}>
-          <strong>{tr("Updates")}</strong>
-          <p>
-            {tr("Current version v{version} · Latest version v{latest}", {
-              version: appConfig.version,
-              latest: available ?? appConfig.version,
-            })}
-          </p>
-          <Button
-            disabled={installing}
-            onClick={() => setCheckCycle((cycle) => cycle + 1)}
-          >
-            {tr("Check again")}
-          </Button>
-          {controls}
-          {update?.body && <p>{update.body}</p>}
-          {!update?.body && verifiedDownload?.notes && (
-            <p>{verifiedDownload.notes}</p>
-          )}
-          {content && content > currentContent ? (
-            <Button
-              onClick={() => {
-                setMessage(tr("Downloading"));
-                void applyPublicContent().then(
-                  () => setMessage(tr("Content updated.")),
-                  (error: unknown) => setMessage(String(error)),
-                );
+    <TopMenu
+      name="updates"
+      label={tr("Update")}
+      title={label}
+      panelLabel={tr("Updates")}
+      panelClass="update-panel"
+      onOpen={() => {
+        if (!installing) setCheckCycle((cycle) => cycle + 1);
+      }}
+      icon={
+        <>
+          {installing && progress !== undefined && !installed ? (
+            <span
+              className="update-progress"
+              style={{
+                background: `conic-gradient(var(--primary, #6c5ce7) ${progress}%, #33334a 0)`,
               }}
             >
-              {tr("Update content to version {content}", { content })}
-            </Button>
-          ) : null}
-          {!available && !(content && content > currentContent) && (
-            <p>
-              {!checkedAt
-                ? tr("Checking…")
-                : checkError
-                  ? tr("Content update check unavailable.")
-                  : tr("You're up to date")}
-            </p>
+              {progress}%
+            </span>
+          ) : (
+            <RefreshCw size={16} />
           )}
-          {checkedAt && (
-            <small>
-              {tr("Last checked {time}", {
-                time: checkedAt.toLocaleTimeString(locale()),
-              })}
-            </small>
+          {(available || (content && content > currentContent)) && (
+            <span className="update-dot" aria-hidden />
           )}
-          {!available && message && <p role="status">{message}</p>}
-        </section>
+        </>
+      }
+    >
+      <strong>{tr("Updates")}</strong>
+      <p>
+        {tr("Current version v{version} · Latest version v{latest}", {
+          version: appConfig.version,
+          latest: available ?? appConfig.version,
+        })}
+      </p>
+      <Button
+        disabled={installing}
+        onClick={() => setCheckCycle((cycle) => cycle + 1)}
+      >
+        {tr("Check again")}
+      </Button>
+      {controls}
+      {update?.body && <p>{update.body}</p>}
+      {!update?.body && verifiedDownload?.notes && (
+        <p>{verifiedDownload.notes}</p>
       )}
-    </div>
+      {content && content > currentContent ? (
+        <Button
+          onClick={() => {
+            setMessage(tr("Downloading"));
+            void applyPublicContent().then(
+              () => setMessage(tr("Content updated.")),
+              (error: unknown) => setMessage(String(error)),
+            );
+          }}
+        >
+          {tr("Update content to version {content}", { content })}
+        </Button>
+      ) : null}
+      {!available && !(content && content > currentContent) && (
+        <p>
+          {!checkedAt
+            ? tr("Checking…")
+            : checkError
+              ? tr("Content update check unavailable.")
+              : tr("You're up to date")}
+        </p>
+      )}
+      {checkedAt && (
+        <small>
+          {tr("Last checked {time}", {
+            time: checkedAt.toLocaleTimeString(locale()),
+          })}
+        </small>
+      )}
+      {!available && message && <p role="status">{message}</p>}
+    </TopMenu>
   );
 }

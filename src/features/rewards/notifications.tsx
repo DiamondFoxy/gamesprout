@@ -5,6 +5,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import { Bell } from "lucide-react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { TopMenu } from "../../components/top-menu";
 import { Button, Card } from "../../components/ui";
 import { useRewards } from "./service";
 import { dateKey } from "./model";
@@ -243,41 +244,38 @@ export function Notifications() {
   }
   const unread = items.filter((item) => !read.includes(item.id));
   return (
-    <details className="update-control">
-      <summary
-        className="button quiet"
-        aria-label={tr("Notifications, {count} unread", {
-          count: unread.length,
-        })}
-      >
-        <Bell size={16} />
-        {unread.length > 0 && <span>{unread.length}</span>}
-      </summary>
-      <section
-        className="card stack update-panel"
-        aria-label={tr("Notification inbox")}
-      >
-        <strong>{tr("Notifications")}</strong>
-        {!unread.length && <p>{tr("You're all caught up.")}</p>}
-        {unread.map((item) => (
-          <div key={item.id} className="stack">
-            <Link to={item.url} onClick={() => dismiss([item.id])}>
-              {item.text}
-            </Link>
-            <Button onClick={() => dismiss([item.id])}>
-              {tr("Mark as read")}
-            </Button>
-          </div>
-        ))}
-        {unread.length > 0 && (
-          <Button onClick={() => dismiss(unread.map(({ id }) => id))}>
-            {tr("Clear all")}
+    <TopMenu
+      name="notifications"
+      label={tr("Notifications, {count} unread", { count: unread.length })}
+      title={tr("Notifications")}
+      panelLabel={tr("Notification inbox")}
+      icon={
+        <>
+          <Bell size={16} />
+          {unread.length > 0 && <span>{unread.length}</span>}
+        </>
+      }
+    >
+      <strong>{tr("Notifications")}</strong>
+      {!unread.length && <p>{tr("You're all caught up.")}</p>}
+      {unread.map((item) => (
+        <div key={item.id} className="stack">
+          <Link to={item.url} onClick={() => dismiss([item.id])}>
+            {item.text}
+          </Link>
+          <Button onClick={() => dismiss([item.id])}>
+            {tr("Mark as read")}
           </Button>
-        )}
-        <Link to="/settings?tab=Notifications">
-          {tr("Notification settings")}
-        </Link>
-      </section>
-    </details>
+        </div>
+      ))}
+      {unread.length > 0 && (
+        <Button onClick={() => dismiss(unread.map(({ id }) => id))}>
+          {tr("Clear all")}
+        </Button>
+      )}
+      <Link to="/settings?tab=Notifications">
+        {tr("Notification settings")}
+      </Link>
+    </TopMenu>
   );
 }

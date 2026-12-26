@@ -1,13 +1,18 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Card, Status } from "../../components/ui";
-import { locale, tr } from "../../i18n";
+import { locale, msg, tr } from "../../i18n";
 import { flushDeviceStorage } from "../../lib/device-storage";
 import { useSession } from "../account/session";
+import { saveExport } from "../admin/local-data";
 import {
   checkName,
+  freeName,
   longestName,
   mostWork,
+  readWorkFile,
   useSavedWork,
+  workFile,
+  type Draft,
   type Lab,
   type Work,
 } from "./saved-work";
@@ -24,7 +29,7 @@ type Props<T> = {
 /** Another account gets a new card, so nothing of the last one stays open. */
 export function SavedWork<T>(props: Props<T>) {
   const id = useSession((state) => state.user?.id);
-  return <SavedList key={id ?? "guest"} {...props} guest={!id} />;
+  return <SavedList key={id ?? "guest"} {...props} owner={id} />;
 }
 
 function SavedList<T>({
@@ -33,8 +38,9 @@ function SavedList<T>({
   start,
   read,
   open,
-  guest,
-}: Props<T> & { guest: boolean }) {
+  owner,
+}: Props<T> & { owner?: string }) {
+  const guest = !owner;
   const list = useSavedWork((state) => state[lab]);
   const ready = useSavedWork((state) => state.ready);
   const put = useSavedWork((state) => state.put);
@@ -45,10 +51,93 @@ function SavedList<T>({
   const [note, setNote] = useState<{ text: string; error?: boolean }>();
   const now = JSON.stringify(current);
   const active = list.find((work) => work.id === opened?.id);
-  const changed = now !== (active ? opened?.as : JSON.stringify(start));
+  // Also after the open work was deleted, which was no accident.
+  const changed = now !== (opened?.as ?? JSON.stringify(start));
 
-  async function store(next: Work[], done: string) {
-    put(lab, next);
+  const [visit] = useState(() => crypto.randomUUID());
+  const keep = useSavedWork((state) => state.keep);
+  const drafts = useSavedWork((state) => state.drafts[lab]).filter(
+    (draft) => draft.id !== visit,
+  );
+  const openId = active?.id;
+  const waiting = useRef<() => void>(undefined);
+  /** Keeps unsaved changes, so that closing the app does not lose them. */
+  useEffect(() => {
+    if (!ready) return;
+    const write = () => {
+      waiting.current = undefined;
+      // Another account may be open by now.
+      if (useSession.getState().user?.id !== owner) return;
+      keep(
+        lab,
+        visit,
+        changed
+          ? { data: JSON.parse(now) as unknown, from: openId }
+          : undefined,
+      );
+    };
+    waiting.current = write;
+    const timer = window.setTimeout(write, 500);
+    return () => window.clearTimeout(timer);
+  }, [ready, changed, now, openId, owner, lab, visit, keep]);
+  useEffect(() => {
+    const flush = () => waiting.current?.();
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, []);
+
+  function resume(draft: Draft) {
+    const value = read(draft.data);
+    keep(lab, draft.id);
+    if (value === undefined)
+      return setNote({
+        error: true,
+        text: tr("This unsaved work is damaged and cannot be opened."),
+      });
+    const from = list.find((work) => work.id === draft.from);
+    const saved = from && read(from.data);
+    setOpened(
+      from && saved !== undefined
+        ? { id: from.id, as: JSON.stringify(saved) }
+        : undefined,
+    );
+    setNote({ text: tr("Your unsaved work is open again.") });
+    open(value);
+  }
+  async function exportWork(work: Work) {
+    try {
+      if (await saveExport("work", workFile(lab, work)))
+        setNote({ text: tr("Exported “{name}”.", { name: work.name }) });
+    } catch (error) {
+      setNote({ error: true, text: tr((error as Error).message) });
+    }
+  }
+  async function importWork(file: File) {
+    const found =
+      file.size > 8_000_000
+        ? { problem: msg("This file does not hold saved lab work.") }
+        : readWorkFile(await file.text(), lab);
+    if (found.problem !== undefined)
+      return setNote({ error: true, text: tr(found.problem) });
+    const data = read(found.data);
+    if (data === undefined)
+      return setNote({
+        error: true,
+        text: tr("“{name}” is damaged and cannot be opened.", {
+          name: found.name,
+        }),
+      });
+    const name = freeName(list, found.name);
+    await store(
+      [{ id: crypto.randomUUID(), name, at: Date.now(), data }, ...list],
+      tr("Imported “{name}”.", { name }),
+    );
+  }
+  async function store(next: Work[], done: string, saved = false) {
+    put(lab, next, saved ? visit : undefined);
     try {
       await flushDeviceStorage();
       setNote({ text: done });
@@ -71,6 +160,7 @@ function SavedList<T>({
     void store(
       [{ id, name: checked.name, at: Date.now(), data: current }, ...list],
       tr("Saved “{name}”.", { name: checked.name }),
+      true,
     );
   }
   function saveChanges(work: Work) {
@@ -80,6 +170,7 @@ function SavedList<T>({
         item.id === work.id ? { ...item, at: Date.now(), data: current } : item,
       ),
       tr("Saved “{name}”.", { name: work.name }),
+      true,
     );
   }
   function show(work: Work) {
@@ -152,6 +243,49 @@ function SavedList<T>({
           {tr("Save as new")}
         </Button>
       </form>
+      {drafts.length > 0 && (
+        <section className="saved-work-drafts">
+          <h3>{tr("Not saved last time")}</h3>
+          <ul>
+            {drafts.map((draft) => {
+              const time = new Date(draft.at).toLocaleString(locale(), {
+                day: "numeric",
+                month: "short",
+                hour: "numeric",
+                minute: "2-digit",
+              });
+              const from = list.find((work) => work.id === draft.from);
+              return (
+                <li key={draft.id}>
+                  <span className="saved-work-name">
+                    {time}
+                    {from && (
+                      <>
+                        {" · "}
+                        <bdi dir="auto">{from.name}</bdi>
+                      </>
+                    )}
+                  </span>
+                  <Button
+                    variant="primary"
+                    aria-label={tr("Continue the work of {time}", { time })}
+                    onClick={() => resume(draft)}
+                  >
+                    {tr("Continue")}
+                  </Button>
+                  <Button
+                    variant="quiet"
+                    aria-label={tr("Forget the work of {time}", { time })}
+                    onClick={() => keep(lab, draft.id)}
+                  >
+                    {tr("Forget")}
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {list.length >= mostWork && (
         <p className="small">
           {tr("You have saved {n} setups. Delete one to save another.", {
@@ -236,6 +370,13 @@ function SavedList<T>({
                   </Button>
                   <Button
                     variant="quiet"
+                    aria-label={tr("Export {name}", { name: work.name })}
+                    onClick={() => void exportWork(work)}
+                  >
+                    {tr("Export")}
+                  </Button>
+                  <Button
+                    variant="quiet"
                     aria-label={tr("Delete {name}", { name: work.name })}
                     onClick={() => {
                       if (
@@ -259,6 +400,19 @@ function SavedList<T>({
           ))}
         </ul>
       )}
+      <label className="field">
+        {tr("Import a saved work")}
+        <input
+          type="file"
+          accept=".json"
+          disabled={!ready || list.length >= mostWork}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (file) void importWork(file);
+          }}
+        />
+      </label>
       {note && <Status error={note.error}>{note.text}</Status>}
     </Card>
   );

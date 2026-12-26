@@ -25,6 +25,7 @@ import {
 import { EditorPhoto } from "./features/admin/editor-fields";
 
 import { NavFlyout } from "./components/nav-flyout";
+import { TopMenu } from "./components/top-menu";
 
 import { Mistakes } from "./features/knowledge/screen";
 import { PasswordForm, Profile } from "./features/account/profile";
@@ -32,7 +33,7 @@ import { StudioHome } from "./features/studio-home";
 import { defaults } from "./lib/preferences";
 import { customStyle } from "./features/account/avatar-picker";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { Maximize, Minus, X } from "lucide-react";
+import { EllipsisVertical, Maximize, Minus, X } from "lucide-react";
 import { EngineConnect } from "./features/engine/screen";
 
 import { desktop } from "./features/settings/window";
@@ -487,6 +488,24 @@ function AppShell({
       window.removeEventListener("offline", change);
     };
   }, []);
+  const viewAs = canPreview && (
+    <div className="view-as bar small" aria-label={tr("Preview role")}>
+      <span className="muted">{tr("View as:")}</span>
+      {(["free", "plus", "pro", "admin"] as const).map((value) => (
+        <Button
+          key={value}
+          aria-pressed={visualRole === value}
+          onClick={() => setPreview(value)}
+        >
+          {tr(planName(value))}
+        </Button>
+      ))}
+    </div>
+  );
+  const toggleTheme = () =>
+    set({ theme: preferences.theme === "light" ? defaults.theme : "light" });
+  const themeIcon =
+    preferences.theme === "light" ? <Moon size={17} /> : <Sun size={17} />;
   return (
     <MotionConfig
       reducedMotion={paid && appearance.motion !== "full" ? "always" : "user"}
@@ -527,24 +546,16 @@ function AppShell({
           />
           {name}
         </Link>
-        {canPreview && (
-          <div className="view-as bar small" aria-label={tr("Preview role")}>
-            <span className="muted">{tr("View as:")}</span>
-            {(["free", "plus", "pro", "admin"] as const).map((value) => (
-              <Button
-                key={value}
-                aria-pressed={visualRole === value}
-                onClick={() => setPreview(value)}
-              >
-                {tr(planName(value))}
-              </Button>
-            ))}
-          </div>
-        )}
+        {viewAs}
         <div className="bar">
           <GlobalSearch />
           {canEdit && (
-            <Button variant="quiet" aria-pressed={editing} onClick={toggleEdit}>
+            <Button
+              variant="quiet"
+              className="top-wide"
+              aria-pressed={editing}
+              onClick={toggleEdit}
+            >
               {tr("Edit mode")}
             </Button>
           )}
@@ -556,96 +567,77 @@ function AppShell({
             android={settings.app.androidRelease}
           />
           {user ? (
-            <span className="account-entry">
-              <Link
-                className="button quiet account-avatar"
-                to="/settings?tab=Account"
-                aria-label={tr("Open Settings → Account")}
-                title={tr("Settings → Account")}
-              >
-                {user.avatar ? (
-                  <img className="local-avatar" src={user.avatar} alt="" />
-                ) : (
-                  <UserRound size={16} />
-                )}
-              </Link>
-              <details className="account-menu">
-                <summary
-                  className="button quiet"
-                  aria-label={tr("{name} account", { name: user.name })}
-                >
-                  <span dir="auto">{user.name}</span>
-                </summary>
-                <div
-                  className="account-dropdown card stack"
-                  onClick={(event) => {
-                    event.currentTarget
-                      .closest("details")
-                      ?.removeAttribute("open");
-                  }}
-                >
-                  <span
-                    className={role === "free" ? "badge free" : "badge pro"}
-                  >
-                    {tr(planName(role))}
-                  </span>
-                  {preferences.badge && owned.pixel > 0 && (
-                    <span className="tag">{preferences.badge}</span>
+            <TopMenu
+              name="account"
+              className="account-menu"
+              label={tr("{name} account", { name: user.name })}
+              icon={
+                <>
+                  {user.avatar ? (
+                    <img className="local-avatar" src={user.avatar} alt="" />
+                  ) : (
+                    <UserRound size={16} />
                   )}
-                  <Link className="button" to="/settings?tab=Account">
-                    {tr("Settings")}
-                  </Link>
-                  <Link className="button" to="/settings?tab=Account">
-                    {tr("Profile")}
-                  </Link>
-                  <Link
-                    className="button"
-                    to={signInPath(
-                      location.pathname + location.search + location.hash,
-                      true,
-                    )}
-                  >
-                    {tr("Switch account")}
-                  </Link>
-                  {user.role === "admin" &&
-                    (user.admin_mode ? (
-                      <Button
-                        onClick={() =>
-                          void auth
-                            .userMode()
-                            .catch((error) => authNotice(error.message))
-                        }
-                      >
-                        {tr("Switch to User mode")}
-                      </Button>
-                    ) : (
-                      <Link
-                        className="button"
-                        to={
-                          signInPath(
-                            location.pathname === "/"
-                              ? "/admin"
-                              : location.pathname +
-                                  location.search +
-                                  location.hash,
-                          ) + "&adminMode=1"
-                        }
-                      >
-                        {tr("Switch to Admin mode")}
-                      </Link>
-                    ))}
+                  <span dir="auto">{user.name}</span>
+                </>
+              }
+            >
+              <span className={role === "free" ? "badge free" : "badge pro"}>
+                {tr(planName(role))}
+              </span>
+              {preferences.badge && owned.pixel > 0 && (
+                <span className="tag">{preferences.badge}</span>
+              )}
+              <Link className="button" to="/settings">
+                {tr("Settings")}
+              </Link>
+              <Link className="button" to="/settings?tab=Account">
+                {tr("Profile")}
+              </Link>
+              <Link
+                className="button"
+                to={signInPath(
+                  location.pathname + location.search + location.hash,
+                  true,
+                )}
+              >
+                {tr("Switch account")}
+              </Link>
+              {user.role === "admin" &&
+                (user.admin_mode ? (
                   <Button
                     onClick={() =>
                       void auth
-                        .signOut()
+                        .userMode()
                         .catch((error) => authNotice(error.message))
                     }
                   >
-                    {tr("Sign out")}
+                    {tr("Switch to User mode")}
                   </Button>
-                </div>
-              </details>
-            </span>
+                ) : (
+                  <Link
+                    className="button"
+                    to={
+                      signInPath(
+                        location.pathname === "/"
+                          ? "/admin"
+                          : location.pathname + location.search + location.hash,
+                      ) + "&adminMode=1"
+                    }
+                  >
+                    {tr("Switch to Admin mode")}
+                  </Link>
+                ))}
+              <Button
+                onClick={() =>
+                  void auth
+                    .signOut()
+                    .catch((error) => authNotice(error.message))
+                }
+              >
+                {tr("Sign out")}
+              </Button>
+            </TopMenu>
           ) : (
             <Link
               className="button quiet guest-entry"
@@ -653,29 +645,47 @@ function AppShell({
                 location.pathname + location.search + location.hash,
               )}
             >
-              {tr("Sign in")}
+              <UserRound size={16} aria-hidden />
+              <span>{tr("Sign in")}</span>
             </Link>
           )}
           <Button
             variant="quiet"
+            className="top-wide"
             aria-label={tr("Toggle theme")}
-            onClick={() =>
-              set({
-                theme: preferences.theme === "light" ? defaults.theme : "light",
-              })
-            }
+            title={tr("Toggle theme")}
+            onClick={toggleTheme}
           >
-            {preferences.theme === "light" ? (
-              <Moon size={17} />
-            ) : (
-              <Sun size={17} />
-            )}
+            {themeIcon}
           </Button>
+          <TopMenu
+            name="more"
+            className="top-more"
+            label={tr("More options")}
+            icon={<EllipsisVertical size={17} />}
+          >
+            {viewAs}
+            {canEdit && (
+              <Button aria-pressed={editing} onClick={toggleEdit}>
+                {tr("Edit mode")}
+              </Button>
+            )}
+            <Button onClick={toggleTheme}>
+              {themeIcon} {tr("Toggle theme")}
+            </Button>
+            <Link className="button" to="/settings">
+              <Settings size={17} /> {tr("Settings")}
+            </Link>
+            <Link className="button" to="/help">
+              <LifeBuoy size={17} /> {tr("Help & Support")}
+            </Link>
+          </TopMenu>
           {desktop && (
             <>
               <Button
                 variant="quiet"
                 aria-label={tr("Minimize")}
+                title={tr("Minimize")}
                 onClick={() => void getCurrentWindow().minimize()}
               >
                 <Minus size={15} />
@@ -683,6 +693,7 @@ function AppShell({
               <Button
                 variant="quiet"
                 aria-label={tr("Maximize or restore")}
+                title={tr("Maximize or restore")}
                 onClick={() => void getCurrentWindow().toggleMaximize()}
               >
                 <Maximize size={13} />
@@ -690,6 +701,7 @@ function AppShell({
               <Button
                 variant="quiet"
                 aria-label={tr("Close")}
+                title={tr("Close")}
                 onClick={() => void getCurrentWindow().close()}
               >
                 <X size={15} />
@@ -790,15 +802,6 @@ function AppShell({
                 />
               </div>
             )}
-            <div className="mobile-global-search">
-              <GlobalSearch mobile />
-              <Notifications />
-              <UpdateBanner
-                compact
-                minimum={settings.app.minimumVersion}
-                android={settings.app.androidRelease}
-              />
-            </div>
             {!online && (
               <Status>
                 {tr("Offline. Progress is saved on this device.")}

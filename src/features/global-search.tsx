@@ -115,13 +115,12 @@ function Highlight({ value, query }: { value: string; query: string }) {
   );
 }
 
-export function GlobalSearch({ mobile = false }: { mobile?: boolean }) {
+export function GlobalSearch() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const show = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        if (mobile !== window.matchMedia("(max-width: 767px)").matches) return;
         event.preventDefault();
         if (!dialog.current?.open) dialog.current?.showModal();
         setOpen(true);
@@ -129,13 +128,14 @@ export function GlobalSearch({ mobile = false }: { mobile?: boolean }) {
     };
     document.addEventListener("keydown", show);
     return () => document.removeEventListener("keydown", show);
-  }, [mobile]);
+  }, []);
   return (
     <>
       <button
         className="button global-search-trigger"
         type="button"
         aria-label={tr("Search the app")}
+        title={tr("Search the app")}
         onClick={() => {
           dialog.current?.showModal();
           setOpen(true);

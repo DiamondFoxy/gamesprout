@@ -558,11 +558,12 @@ pub fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<Str
             append_unique(&mut target["claims"], &source["claims"], |a,b| a == b);
         }
         "lab-device" => {
-            for name in ["attempts", "drafts", "hints"] { keep_missing(&mut account[name], &guest[name]); }
+            for name in ["attempts", "drafts", "hints", "cursors", "results"] { keep_missing(&mut account[name], &guest[name]); }
             append_unique(&mut account["snippets"], &guest["snippets"], |a,b| a["id"] == b["id"]);
         }
         "lab-work" => for lab in ["physics", "joints", "animation", "sprites", "bones", "3d", "cinematics"] {
             append_unique(&mut account[lab], &guest[lab], |a,b| a["id"] == b["id"]);
+            append_unique(&mut account["drafts"][lab], &guest["drafts"][lab], |a,b| a["id"] == b["id"]);
         },
         "knowledge-device" => keep_missing(&mut account["local"], &guest["local"]),
         _ => {}

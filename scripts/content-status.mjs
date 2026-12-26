@@ -1,0 +1,223 @@
+// Counts what really exists, for COURSE_STATUS.md and VIDEO_STATUS.md.
+// node scripts/content-status.mjs [--check]
+import { execFileSync } from "node:child_process";
+import { existsSync, globSync, readFileSync, writeFileSync } from "node:fs";
+import { format } from "prettier";
+
+const json = (file) => JSON.parse(readFileSync(file, "utf8"));
+/** What the owner wants, and the courses that count for it now. */
+const plan = [
+  [
+    "Game development fundamentals",
+    8,
+    [
+      "Game Design Basics",
+      "Level Design 101",
+      "Puzzle Game Design",
+      "Boss Battle Design",
+    ],
+  ],
+  [
+    "Programming",
+    16,
+    [
+      "C# for Game Developers",
+      "Roguelike Dungeons",
+      "Inventory & Crafting",
+      "Mobile Game Development",
+      "Build Your Own Engine",
+    ],
+  ],
+  ["Unity", 9, ["Unity 2D Starter Path", "Unity 3D Third-Person Game"]],
+  [
+    "Unreal Engine",
+    9,
+    ["Unreal Engine 5 Blueprints", "Enemy AI & Behavior Trees"],
+  ],
+  ["Godot", 10, ["Godot 4 Fundamentals"]],
+  ["Roblox Studio", 10, ["Roblox Studio Starter"]],
+  ["GameMaker", 8, ["GameMaker Starter"]],
+  ["Clickteam Fusion 2.5", 8, ["Clickteam Fusion Starter"]],
+  ["Blender and character modeling", 10, ["Blender for Games"]],
+  ["Cascadeur and animation", 8, ["2D Game Art & Animation"]],
+  ["Physics and game mechanics", 8, []],
+  [
+    "Lighting, graphics and shaders",
+    8,
+    ["Shaders & VFX", "Intro to Pixel Art", "Tilemaps & World Building"],
+  ],
+  ["Cutscenes and cinematics", 8, []],
+  ["SFX and game audio", 5, ["Game Audio Basics"]],
+  ["Optimization and large maps", 8, ["Optimization & Performance"]],
+  ["Multiplayer development", 5, ["Multiplayer Basics"]],
+  ["Planning and game architecture", 5, ["UI/UX for Games"]],
+  [
+    "Publishing and marketing",
+    4,
+    [
+      "Publishing & Monetization",
+      "Your First Game Jam",
+      "Building a Game Dev Portfolio",
+    ],
+  ],
+  ["Subtitles and accessibility", 3, []],
+  ["Visual Studio Code", 2, []],
+];
+const courses = readFileSync("content/paths.txt", "utf8")
+  .split(/\r?\n/)
+  .filter(Boolean)
+  .map((line) => {
+    const [title, , , lessons] = line.split("|");
+    return { title, lessons: lessons.split(/;(?=[^;:]+:)/).length };
+  });
+const known = plan.flatMap(([, , titles]) => titles);
+for (const { title } of courses)
+  if (!known.includes(title)) throw Error("Give a category to: " + title);
+for (const title of known)
+  if (!courses.some((course) => course.title === title))
+    throw Error("Not a course: " + title);
+
+/** The video of a task is public/learning/tasks/<task id>.mp4, with subtitles. */
+const tasks = json("content/learning/index.json").filter(
+  ({ kind }) => kind !== "glossary",
+);
+const languages = ["en", "ar"];
+const seconds = (file) => {
+  try {
+    // Decodes the whole file, so a broken one is found.
+    execFileSync("ffmpeg", [
+      "-v",
+      "error",
+      "-xerror",
+      "-i",
+      file,
+      "-f",
+      "null",
+      "-",
+    ]);
+    return Number(
+      execFileSync("ffprobe", [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        file,
+      ]),
+    );
+  } catch {
+    return 0;
+  }
+};
+const videos = tasks.map(({ id, title }) => {
+  const file = `public/learning/tasks/${id}.mp4`;
+  const found = existsSync(file);
+  return {
+    id,
+    title,
+    found,
+    length: found ? seconds(file) : 0,
+    subtitles: languages.filter((l) =>
+      existsSync(file.replace("mp4", l + ".vtt")),
+    ),
+  };
+});
+const done = videos.filter(
+  ({ length, subtitles }) =>
+    length > 0 && subtitles.length === languages.length,
+);
+const glossary = globSync("content/learning/glossary/*.json").length;
+const pictures = globSync("public/learning/photo/**/*.{jpg,png,webp}").length;
+const extras = globSync("public/{tours,learning/video}/*.mp4").length;
+const lessons = courses.reduce((sum, course) => sum + course.lessons, 0);
+const chapters = tasks.filter(({ kind }) => kind === "chapter").length;
+const table = (rows) => rows.map((row) => `| ${row.join(" | ")} |`).join("\n");
+
+const course = `# Course status
+
+Made by \`node scripts/content-status.mjs\`. Do not edit by hand.
+
+**No course is complete by the new brief yet.** It asks for a video for every task, a final test, a final project, starter files and more. The courses below can be learned from start to end, but lack those parts.
+
+${table([
+  ["What", "Now", "Goal"],
+  ["---", "---", "---"],
+  ["Courses", courses.length, "100 to 150"],
+  ["Lessons in the courses", lessons, ""],
+  ["Chapter sections", chapters, ""],
+  [
+    "Tasks (guided tutorials and chapter sections)",
+    tasks.length,
+    "about 1,200",
+  ],
+  ["Task videos", done.length, "one for each task"],
+  ["Glossary terms", glossary, "500"],
+  ["Engine and software pictures", pictures, ""],
+])}
+
+## By category
+
+${table([
+  ["Category", "Now", "Goal", "Courses"],
+  ["---", "---", "---", "---"],
+  ...plan.map(([name, goal, titles]) => [
+    name,
+    titles.length,
+    goal,
+    titles.join(", ") || "none",
+  ]),
+  [
+    "**Total**",
+    courses.length,
+    plan.reduce((sum, [, goal]) => sum + goal, 0),
+    "",
+  ],
+])}
+`;
+const video = `# Video status
+
+Made by \`node scripts/content-status.mjs\`. Do not edit by hand.
+
+A task video counts only when \`public/learning/tasks/<task id>.mp4\` exists, plays to its end and has English and Arabic subtitles.
+
+${table([
+  ["What", "Count"],
+  ["---", "---"],
+  ["Tasks", tasks.length],
+  ["Recorded task videos", videos.filter(({ found }) => found).length],
+  ["Checked task videos", done.length],
+  ["Tasks without a video", tasks.length - done.length],
+  ["Other videos (labs, assistant, two engine clips)", extras],
+])}
+
+## Checked
+
+${done.map(({ id, title, length }) => `- \`${id}\`: ${title} (${Math.round(length)} s)`).join("\n") || "None yet."}
+
+## Recorded, but not complete
+
+${
+  videos
+    .filter((item) => item.found && !done.includes(item))
+    .map(
+      ({ id, length }) =>
+        `- \`${id}\`: ${length ? "subtitles are missing" : "does not play"}`,
+    )
+    .join("\n") || "None."
+}
+`;
+const files = { "COURSE_STATUS.md": course, "VIDEO_STATUS.md": video };
+for (const [name, text] of Object.entries(files)) {
+  const next = await format(text, { parser: "markdown" });
+  if (process.argv.includes("--check")) {
+    const now = existsSync(name)
+      ? readFileSync(name, "utf8").replaceAll("\r\n", "\n")
+      : "";
+    if (now !== next)
+      throw Error(name + " is old. Run node scripts/content-status.mjs");
+  } else writeFileSync(name, next);
+}
+console.log(
+  `${courses.length} courses, ${tasks.length} tasks, ${done.length} task videos, ${glossary} terms.`,
+);

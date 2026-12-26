@@ -5,7 +5,14 @@ import { readShots } from "../cinematics/lessons";
 import { start as shots } from "../cinematics/model";
 import { controls, places, readValues } from "../physics/lessons";
 import { start as values } from "../physics/model";
-import { checkName, readWorks } from "./saved-work";
+import {
+  checkName,
+  freeName,
+  longestName,
+  readWorkFile,
+  readWorks,
+  workFile,
+} from "./saved-work";
 
 const copy = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
 const animation = { keys, loop: true, onion: false, rate: 24 };
@@ -81,4 +88,22 @@ it("asks for a new name", () => {
   expect(checkName(list, "  ").problem).toBeDefined();
   expect(checkName(list, "moon").problem).toBeDefined();
   expect(checkName(list, "moon", "a")).toEqual({ name: "moon" });
+});
+
+it("reads its own files and refuses others", () => {
+  const work = { id: "a", name: "Moon", at: 5, data: values };
+  const file = workFile("physics", work);
+  expect(readWorkFile(file, "physics")).toEqual({ name: "Moon", data: values });
+  expect(readWorkFile(file, "bones").problem).toContain("another lab");
+  for (const text of ["", "null", "5", "[]", "{}", '{"kind":"lab-work"}'])
+    expect(readWorkFile(text, "physics").problem).toContain("does not hold");
+});
+
+it("finds a free name for imported work", () => {
+  const list = ["Moon", "moon (2)"].map((name, at) => ({
+    ...{ id: name, name, at, data: 0 },
+  }));
+  expect(freeName(list, "Mars")).toBe("Mars");
+  expect(freeName(list, " Moon ")).toBe("Moon (3)");
+  expect(freeName([], "x".repeat(200)).length).toBeLessThanOrEqual(longestName);
 });

@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                          |
-| Unit tests (Vitest)                   | 493 passed                                                                                                                    |
+| Unit tests (Vitest)                   | 495 passed                                                                                                                    |
 | Rust tests                            | 58 passed                                                                                                                     |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
-| Browser tests, desktop and phone size | 662 passed. 3 skipped because they need a live server, 16 because the feature is not on phones, 13 because they need a finger |
+| Browser tests, desktop and phone size | 694 passed. 3 skipped because they need a live server, 20 because the feature is not on phones, 13 because they need a finger |
 | Relay tests                           | 5 passed                                                                                                                      |
 | Lesson structure check                | Pass                                                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                                                      |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Top bar and saved work** (checkpoint 051)
+
+- `e2e/top-bar.spec.ts` measures the bar and every open menu for a guest, a learner and an admin at eight widths from 420 to 1920 pixels, with text at 100% and 125%, and at 320, 360 and 414 pixels in Arabic. Nothing overlaps, leaves the window or is behind the page.
+- Closing with a press outside, Escape, Tab, another menu and another page is tested, and so are the arrow keys.
+- Each lab tab gets a change, is closed without saving and is opened again. Export, import, wrong files, the limit of three visits and other accounts are tested too.
+- The first version of the autosave wrote once more after saving. In the real app, a guest's work then showed up again after it had moved to an account. The Windows check found this. It is fixed, and a test guards it.
+- In the last full run, 693 of 694 browser tests passed. The other one read the time of the Physics Lab one frame too early. It was corrected and passed 24 of 24 times.
+- Not tested: a real phone, and the save window of Windows for the export.
 
 **Updating from 0.9.12** (checkpoint 050)
 

@@ -81,6 +81,8 @@ test("the movement plays, pauses and can be moved by hand", async ({
   await expect(page.getByRole("button", { name: "Throw again" })).toBeVisible();
   await page.getByRole("button", { name: "Throw again" }).click();
   await page.getByRole("button", { name: "Pause" }).click();
+  // One frame can still be on its way.
+  await page.waitForTimeout(100);
   const paused = await time.inputValue();
   await page.waitForTimeout(300);
   expect(await time.inputValue()).toBe(paused);

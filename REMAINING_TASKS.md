@@ -16,6 +16,22 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 12. **Resume interrupted model downloads:** done. **Optional saved chats:** done.
 13. **Larger fixes:** done, by hand. The AI models were wrong too often with two scripts. Measure again when better small models exist.
 
+## Second brief, in the owner's order
+
+1. Top navigation: done. Figma page still shows the old bar.
+2. Save and load: labs and Code Lab are done. Create projects for each account and in backups, and quizzes in progress, remain.
+3. Video player: speed, chapters, transcript, resume, bookmarks and notes.
+4. Visual Studio Code: find it, open a folder, a file and a line. Two courses.
+5. GDScript and Luau courses.
+6. Diagrams with draw.io files, a planner and templates for 23 kinds of games.
+7. Architecture diagrams from the assistant.
+8. Courses: lighting, characters, hitboxes, sound, optimization, large maps, subtitles. See [COURSE_STATUS.md](COURSE_STATUS.md).
+9. A video for every task. See [VIDEO_STATUS.md](VIDEO_STATUS.md).
+10. Glossary up to 500 terms.
+11. Figma pages for the new screens.
+
+Publishing version 0.10.0 waits. The owner chose "Leave it for now" on 26 December 2026.
+
 Waiting for the owner:
 
 - Choose a licence for `LICENSE`.

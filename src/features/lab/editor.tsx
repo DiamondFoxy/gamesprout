@@ -114,6 +114,8 @@ export default function LabEditor({
   track,
   terms,
   checks,
+  cursor,
+  moved,
 }: {
   code: string;
   change: (code: string) => void;
@@ -121,17 +123,23 @@ export default function LabEditor({
   track: Track;
   terms: Term[];
   checks: Result[];
+  /** Where the learner stopped. Only read when the editor opens. */
+  cursor?: { line: number; column: number };
+  moved: (at: { line: number; column: number }) => void;
 }) {
   const preferences = usePreferences((state) => state.preferences.appearance);
   const pro = hasFeature(useEntitlementRole(), "appearance");
   const element = useRef<HTMLDivElement>(null);
   const editor = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const handler = useRef(change);
+  const onMove = useRef(moved);
+  const firstCursor = useRef(cursor);
   const codeRef = useRef(code);
   useEffect(() => {
     handler.current = change;
+    onMove.current = moved;
     codeRef.current = code;
-  }, [change, code]);
+  }, [change, moved, code]);
   useEffect(() => {
     if (!element.current) return;
     const model = monaco.editor.createModel(codeRef.current, language);
@@ -145,11 +153,33 @@ export default function LabEditor({
       scrollBeyondLastLine: false,
       ariaLabel: tr("Code editor"),
     });
+    if (firstCursor.current) {
+      const at = model.validatePosition({
+        lineNumber: firstCursor.current.line,
+        column: firstCursor.current.column,
+      });
+      instance.setPosition(at);
+      instance.revealPositionInCenterIfOutsideViewport(at);
+    }
+    let moving: number | undefined;
+    const cursors = instance.onDidChangeCursorPosition(({ position }) => {
+      window.clearTimeout(moving);
+      moving = window.setTimeout(
+        () =>
+          onMove.current({
+            line: position.lineNumber,
+            column: position.column,
+          }),
+        300,
+      );
+    });
     const subscription = model.onDidChangeContent(() =>
       handler.current(model.getValue()),
     );
     editor.current = instance;
     return () => {
+      window.clearTimeout(moving);
+      cursors.dispose();
       subscription.dispose();
       instance.dispose();
       model.dispose();

@@ -7,14 +7,21 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { deviceStorage, registerProfileStore } from "../../lib/device-storage";
 import { spendGuestGems } from "../rewards/service";
-import { checkCode, type Exercise, type Language } from "./model";
+import { checkCode, type Exercise, type Language, type Result } from "./model";
+/** What the last run of the checks said. */
+type Outcome = { at: number; checks: Result[] };
+export type Cursor = { line: number; column: number };
 type Attempt = { count: number; passed: boolean };
 const useLocalLab = create<{
   attempts: Record<string, Attempt>;
   drafts: Record<string, string>;
+  cursors: Record<string, Cursor>;
+  results: Record<string, Outcome>;
   snippets: Snippet[];
   hints: Record<string, Record<number, string>>;
   draft: (id: string, code: string) => void;
+  cursor: (id: string, at: Cursor) => void;
+  outcome: (id: string, checks?: Result[]) => void;
   checked: (id: string, passed: boolean) => void;
   hint: (id: string, index: number, value: string) => void;
   save: (entry: Snippet) => void;
@@ -24,10 +31,21 @@ const useLocalLab = create<{
     (set) => ({
       attempts: {},
       drafts: {},
+      cursors: {},
+      results: {},
       snippets: [],
       hints: {},
       draft: (id, code) =>
         set((state) => ({ drafts: { ...state.drafts, [id]: code } })),
+      cursor: (id, at) =>
+        set((state) => ({ cursors: { ...state.cursors, [id]: at } })),
+      outcome: (id, checks) =>
+        set((state) => {
+          const results = { ...state.results };
+          if (checks) results[id] = { at: Date.now(), checks };
+          else delete results[id];
+          return { results };
+        }),
       checked: (id, passed) =>
         set((state) => ({
           attempts: {
@@ -91,6 +109,7 @@ export function useExercise(id: string) {
       deviceKey,
       result.length > 0 && result.every((row) => row.passed),
     );
+    state.outcome(deviceKey, result);
     return result;
   }
   async function hint(index: number) {
@@ -113,6 +132,13 @@ export function useExercise(id: string) {
     hints: state.hints[deviceKey] ?? {},
     code: state.drafts[deviceKey] ?? exercise.data?.starter ?? "",
     draft: (code: string) => state.draft(deviceKey, code),
+    cursor: state.cursors[deviceKey],
+    moved: (at: Cursor) => state.cursor(deviceKey, at),
+    result: state.results[deviceKey],
+    reset: () => {
+      state.draft(deviceKey, exercise.data?.starter ?? "");
+      state.outcome(deviceKey);
+    },
     check,
     hint,
     solution,

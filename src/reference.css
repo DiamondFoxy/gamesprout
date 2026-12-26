@@ -3,9 +3,29 @@
   --sidebar: 188px;
   --title-height: 44px;
 }
+/* Above the page and the bottom menu, so an open panel is never behind them. */
 .titlebar {
   position: sticky;
+  z-index: 30;
   justify-content: space-between;
+  gap: 8px;
+}
+.titlebar > .bar {
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.titlebar .brand {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.titlebar :is(.bar:not(.view-as), .top-menu) > .button {
+  height: calc(var(--title-height) - 8px);
+  min-height: 0;
+  min-width: 38px;
+  padding-block: 0;
 }
 .titlebar .view-as {
   flex-shrink: 0;
@@ -25,49 +45,127 @@
   background: transparent;
   border-color: transparent;
 }
-/* Admins have more in this bar, so less important parts make room. */
+/* Less important parts make room, or move into the "More options" menu. */
+.top-more {
+  display: none;
+}
 @media (max-width: 1420px) {
   .titlebar:has(.view-as)
     :is(.view-as .muted, .global-search-trigger :is(span, kbd)) {
     display: none;
   }
+  .titlebar:has(.view-as) .global-search-trigger {
+    background: transparent;
+    border-color: transparent;
+  }
 }
 @media (max-width: 1240px) {
-  .titlebar:has(.view-as) .brand label {
+  .titlebar:has(.view-as) .brand :is(label, .slot) {
     display: none;
-  }
-  .titlebar:has(.view-as) .account-menu summary span {
-    max-width: 70px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 }
 @media (max-width: 1020px) {
-  .titlebar .view-as {
+  .titlebar > .view-as,
+  .titlebar .top-wide,
+  .titlebar .global-search-trigger :is(span, kbd) {
     display: none;
   }
+  .top-more {
+    display: block;
+  }
+  .titlebar .global-search-trigger {
+    background: transparent;
+    border-color: transparent;
+  }
 }
-.account-menu,
-.account-menu summary {
-  cursor: pointer;
+.top-menu {
+  position: relative;
 }
-.account-menu summary {
-  list-style: none;
+.top-menu > .button {
+  position: relative;
 }
-.account-menu summary::-webkit-details-marker {
-  display: none;
+.account-menu > .button > span {
+  max-width: 105px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.account-menu summary .local-avatar {
+.account-menu .local-avatar {
   width: 24px;
   height: 24px;
 }
-.account-dropdown {
+.guest-entry {
+  position: relative;
+}
+@media (min-width: 768px) {
+  .guest-entry svg {
+    display: none;
+  }
+}
+.top-panel {
   position: absolute;
-  z-index: 20;
-  min-width: 185px;
-  top: 100%;
-  inset-inline-end: 10px;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  width: min(320px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--title-height) - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  box-shadow: 0 8px 24px #0006;
+}
+:is(.account-menu, .top-more) .top-panel {
+  width: max-content;
+  min-width: 200px;
+  max-width: min(320px, calc(100vw - 24px));
+}
+.top-panel .view-as {
+  flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  :root[data-theme] {
+    --title-height: 52px;
+  }
+  .titlebar {
+    height: calc(var(--title-height) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 8px 0 12px;
+  }
+  .titlebar :is(.bar:not(.view-as), .top-menu) > .button {
+    min-width: 44px;
+    padding-inline: 8px;
+  }
+  .titlebar .brand .slot,
+  .titlebar .brand + label,
+  .account-menu > .button > span {
+    display: none;
+  }
+  /* The name stays for screen readers. */
+  .guest-entry span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .guest-entry svg {
+    display: block;
+  }
+  .titlebar > .bar {
+    gap: 0;
+  }
+  /* Seven buttons have to fit beside the name in a narrow window. */
+  .native-title :is(.bar:not(.view-as), .top-menu) > .button {
+    min-width: 34px;
+    padding-inline: 4px;
+  }
+  .native-title .brand {
+    font-size: 0.8rem;
+  }
+  .titlebar .top-panel {
+    position: fixed;
+    top: calc(var(--title-height) + env(safe-area-inset-top) + 6px);
+    inset-inline: auto 8px;
+  }
 }
 .account-dialog {
   margin: auto;
@@ -349,12 +447,6 @@
   .admin-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .account-menu summary span {
-    max-width: 105px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
 .mvp-home-demo {
@@ -416,12 +508,6 @@
   }
 }
 
-.mobile-global-search {
-  display: none;
-}
-.update-control {
-  position: relative;
-}
 .profile-initials {
   display: inline-grid;
   place-items: center;
@@ -491,36 +577,22 @@
   font-size: 10px;
 }
 
-.update-control .update-dot {
+.top-menu .update-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--free);
 }
+@media (max-width: 350px) {
+  .titlebar :is(.bar:not(.view-as), .top-menu) > .button {
+    min-width: 38px;
+    padding-inline: 4px;
+  }
+}
 /* Release notes are lists, one line each. */
 .update-panel p {
   white-space: pre-line;
 }
-.update-control .update-panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  inset-inline-end: 0;
-  width: min(320px, calc(100vw - 32px));
-  z-index: 40;
-  padding: 16px;
-}
-@media (max-width: 767px) {
-  .mobile-global-search {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .mobile-global-search .global-search-trigger {
-    width: 100%;
-    justify-content: flex-start;
-  }
-}
-
 .ai-usage-models legend {
   margin-bottom: 0.5rem;
 }

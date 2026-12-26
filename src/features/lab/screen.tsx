@@ -1,4 +1,4 @@
-import { tr } from "../../i18n";
+import { locale, tr } from "../../i18n";
 import { afterSignIn, signInPath, useSession } from "../account/session";
 import { localAvailable } from "../account/provider";
 import { HelpLink } from "../help/screen";
@@ -133,9 +133,22 @@ export function CodeLab({ role }: { role: Role }) {
     </>
   );
 }
+const noChecks: Result[] = [];
 function ExercisePane({ summary }: { summary: ExerciseSummary }) {
-  const { exercise, progress, hints, code, draft, check, hint, solution } =
-    useExercise(summary.id);
+  const {
+    exercise,
+    progress,
+    hints,
+    code,
+    draft,
+    cursor,
+    moved,
+    result,
+    reset,
+    check,
+    hint,
+    solution,
+  } = useExercise(summary.id);
   const { data } = useCatalog();
   const { save } = useSnippets();
   const isGuest = useSession((state) => state.status === "guest");
@@ -143,7 +156,6 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
   const navigate = useNavigate();
   const { recent, saved } = useEngines();
   const knowledge = useKnowledge(undefined, summary.id);
-  const [checks, setChecks] = useState<Result[]>([]);
   const [showExplanation, setShowExplanation] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState(false);
@@ -222,6 +234,7 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
       </Status>
     );
   const item = exercise.data;
+  const checks = result?.checks ?? noChecks;
   return (
     <>
       <div className="lab-workspace">
@@ -304,6 +317,8 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
               track={item.track}
               terms={data?.glossary ?? []}
               checks={checks}
+              cursor={cursor}
+              moved={moved}
             />
           </Suspense>
           <div className="bar">
@@ -312,7 +327,7 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
               disabled={busy}
               onClick={() =>
                 void run(async () => {
-                  setChecks(await check(code));
+                  await check(code);
                 })
               }
             >
@@ -320,8 +335,7 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
             </Button>
             <Button
               onClick={() => {
-                draft(item.starter);
-                setChecks([]);
+                reset();
                 setShowExplanation(false);
               }}
             >
@@ -419,6 +433,18 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
               </Button>
             )}
           </form>
+          {result && (
+            <p className="small">
+              {tr("Last checked {time}", {
+                time: new Date(result.at).toLocaleString(locale(), {
+                  day: "numeric",
+                  month: "short",
+                  hour: "numeric",
+                  minute: "2-digit",
+                }),
+              })}
+            </p>
+          )}
           {checks.length > 0 && (
             <ul aria-label={tr("Code check results")} className="stack">
               {checks.map((result) => (

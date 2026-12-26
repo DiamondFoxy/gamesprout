@@ -15,6 +15,10 @@
 
 **Saved progress**
 
+- Games made in Create and the answers of the study test are in the browser storage of the app. They are not separate for each account and not in a backup.
+- Unsaved lab work is kept for the last three visits to each lab. Older unsaved work is dropped.
+- The new top bar was tested in a browser at phone sizes, not on a real phone.
+
 - Released versions 0.9.5 to 0.9.12 stop saving to the database after the first passed tutorial or chapter check. The data stays in the app's browser storage. Backups made with them can miss progress, and a new backup is needed after the update. Clearing the browser storage of the app before the update would lose that progress.
 - Moving the data was tested on Windows with an account. It was not tested on Android or Linux.
 

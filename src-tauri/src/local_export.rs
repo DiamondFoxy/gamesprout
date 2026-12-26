@@ -13,6 +13,7 @@ pub async fn save_local_export(app: AppHandle, kind: String, body: String) -> Re
         ),
         "content" => ("game-learning-content.json", "json", "Export content pack"),
         "theme" => ("game-learning-theme.json", "json", "Export theme"),
+        "work" => ("game-lab-work.json", "json", "Export saved lab work"),
         _ => return Err("Unknown export type.".into()),
     };
     if body.len() > 55_000_000 {

@@ -118,7 +118,7 @@ export async function resizePhoto(file: File, size: string) {
 }
 
 export async function saveExport(
-  kind: "backup" | "content" | "theme",
+  kind: "backup" | "content" | "theme" | "work",
   body: string,
 ) {
   if (isTauri()) {
@@ -134,6 +134,7 @@ export async function saveExport(
     backup: "game-learning.gdqbackup",
     content: "game-learning-content.json",
     theme: "game-learning-theme.json",
+    work: "game-lab-work.json",
   };
   downloadFile(
     body,

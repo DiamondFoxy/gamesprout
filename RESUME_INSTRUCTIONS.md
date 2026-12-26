@@ -14,6 +14,10 @@ Use this when the owner says "Continue your job and start where you stopped."
 - Do not claim that something is tested, built or supported unless it is.
 - Ask before downloading anything other than project packages and the approved AI files.
 
+## Two briefs
+
+The first brief is summed up in [TASK_CHECKLIST.md](TASK_CHECKLIST.md). The second one, [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), adds to it and has its own order in section 32. The current ZIP is `C:\dev\gs-checkpoints\Game-Development-Platform-Complete.zip`. Make and check a new one beside it before you replace it.
+
 ## Set up
 
 ```

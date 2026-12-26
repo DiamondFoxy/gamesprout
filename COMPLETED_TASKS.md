@@ -1,5 +1,25 @@
 # Completed tasks
 
+## Checkpoint 051 (26 December 2026)
+
+First part of the second brief, [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md).
+
+**Top bar and menus (section 8)**
+
+- One menu part, `src/components/top-menu.tsx`, for notifications, updates, account and "More options". Only one is open at a time. A press outside, Escape, Tab, another page or another menu closes it, and the focus goes back to its button.
+- The bar stays in one line from 320 to 1920 pixels, also with text at 125% and in Arabic. Before, the window buttons wrapped out of sight below about 900 pixels.
+- Lists of the side menu close with a tap elsewhere.
+
+**Saving work (section 7, first part)**
+
+- All seven lab tabs keep unsaved work by themselves and offer it again after the app was closed.
+- Saved lab work can be exported and imported as a file.
+- Code Lab keeps the code, the cursor and the last results. Reset clears them.
+
+**Counting (sections 24 and 29)**
+
+- `node scripts/content-status.mjs` counts courses, tasks, videos and terms from the real files, plays every task video to its end, and writes [COURSE_STATUS.md](COURSE_STATUS.md) and [VIDEO_STATUS.md](VIDEO_STATUS.md).
+
 ## Checkpoint 050 (26 December 2026)
 
 **Version 0.10.0 is ready to publish, and is not published**

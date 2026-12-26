@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { useDismiss } from "./top-menu";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { useCatalog } from "../features/learning/catalog";
@@ -106,6 +107,15 @@ export function NavFlyout({
     const frame = requestAnimationFrame(() => setOpen(false));
     return () => cancelAnimationFrame(frame);
   }, [locationKey]);
+  // A finger does not move the focus, so a tap elsewhere has to close it too.
+  useDismiss(open, root, (byKeyboard) => {
+    close();
+    if (byKeyboard) {
+      suppressFocus.current = true;
+      anchor.current?.focus();
+      suppressFocus.current = false;
+    }
+  });
   function cancel() {
     window.clearTimeout(openTimer.current);
     window.clearTimeout(closeTimer.current);
@@ -129,14 +139,6 @@ export function NavFlyout({
     closeTimer.current = window.setTimeout(() => setOpen(false), delay);
   }
   function keyboard(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Escape" && open) {
-      event.preventDefault();
-      close();
-      suppressFocus.current = true;
-      anchor.current?.focus();
-      suppressFocus.current = false;
-      return;
-    }
     if (
       !["ArrowDown", "ArrowUp", rtl() ? "ArrowLeft" : "ArrowRight"].includes(
         event.key,
