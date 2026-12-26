@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 050 (26 December 2026)
+
+**Version 0.10.0 is ready to publish, and is not published**
+
+- The version is set to 0.10.0, with short release notes and the full list in the changelog.
+- Progress is saved in the database again. Since version 0.9.5, the first passed tutorial or chapter check stopped every later save, because the name `learning-results` was missing in `STATE_KEYS`. The data stayed in the browser storage of the app, so it was still there, but it was not in backups. The new version moves it into the database when it opens. A unit test now compares the lists.
+- The app ignores online content that is older than its own lessons. Before, the public content (version 9) would have hidden 12 new lessons about game AI, multiplayer and audio.
+- `pnpm content:check` fails when lessons changed but the content version did not. A release runs it too.
+- `scripts/update-smoke.mjs` installs 0.9.12, makes a learner's data, installs the new version over it and checks the data.
+- Online content downloads several files at a time. One by one took more than a minute.
+
 ## Checkpoint 049 (25 December 2026)
 
 **The main pages can be read in every theme**

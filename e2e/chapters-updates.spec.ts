@@ -56,7 +56,7 @@ test("the Update panel and sign-in diagnostics are accessible from Settings", as
 }) => {
   await page.route(
     "https://raw.githubusercontent.com/DiamondFoxy/gamedev-content/main/content/manifest.json",
-    (route) => route.fulfill({ json: { version: 2 } }),
+    (route) => route.fulfill({ json: { version: 900 } }),
   );
   await page.goto("/#/settings?tab=About");
   await expect(
@@ -66,11 +66,61 @@ test("the Update panel and sign-in diagnostics are accessible from Settings", as
     page.getByRole("button", { name: "Copy diagnostics" }),
   ).toBeVisible();
   const update = page.getByRole("button", { name: "Update", exact: true });
-  await expect(update).toHaveAttribute("title", "Content update available: 2");
+  await expect(update).toHaveAttribute(
+    "title",
+    "Content update available: 900",
+  );
   await update.click();
   const panel = page.getByRole("region", { name: "Updates", exact: true });
   await expect(
-    panel.getByRole("button", { name: "Update content to version 2" }),
+    panel.getByRole("button", { name: "Update content to version 900" }),
   ).toBeVisible();
   await expect(panel.getByText("Last checked", { exact: false })).toBeVisible();
+});
+test("an older content feed does not replace the lessons of the app", async ({
+  page,
+}) => {
+  await page.route(
+    "https://raw.githubusercontent.com/DiamondFoxy/gamedev-content/main/content/manifest.json",
+    (route) => route.fulfill({ json: { version: 9 } }),
+  );
+  await page.goto("/#/settings?tab=About&updates=1");
+  const panel = page.getByRole("region", { name: "Updates", exact: true });
+  await expect(panel.getByText("You're up to date")).toBeVisible();
+  // What an earlier version of the app downloaded stays on the device.
+  const keep = (version: number) =>
+    page.evaluate(
+      (version) =>
+        new Promise<void>((resolve, reject) => {
+          const open = indexedDB.open("game-learning", 1);
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const change = open.result.transaction("state", "readwrite");
+            change.objectStore("state").put(
+              JSON.stringify({
+                version,
+                pack: {
+                  paths: { "game-audio-basics": { title: "From the feed" } },
+                },
+                files: [],
+              }),
+              "verified-public-content",
+            );
+            change.oncomplete = () => {
+              open.result.close();
+              resolve();
+            };
+          };
+        }),
+      version,
+    );
+  const title = page.getByRole("heading", { level: 1 });
+  await keep(900);
+  await page.goto("/#/paths/game-audio-basics");
+  await page.reload();
+  await expect(title).toHaveText("From the feed");
+  await keep(9);
+  await page.reload();
+  await expect(title).toHaveText("Game Audio Basics");
+  await expect(page.getByText("From the feed")).toHaveCount(0);
 });

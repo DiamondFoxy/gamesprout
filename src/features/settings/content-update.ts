@@ -43,21 +43,24 @@ export async function stageContentUpdate(
   ) {
     throw Error("Invalid content file or checksum.");
   }
-  const files = new Map<string, { hash: string; bytes: ArrayBuffer }>();
-  for (const [path, value] of entries) {
+  const load = async ([path, value]: [string, unknown]) => {
     const hash = value as string;
     const cached = current.files.get(path);
-    if (cached?.hash === hash) {
-      files.set(path, cached);
-      continue;
-    }
+    if (cached?.hash === hash) return cached;
     const bytes = await (await download(path)).arrayBuffer();
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
     const actual = Array.from(digest, (byte) =>
       byte.toString(16).padStart(2, "0"),
     ).join("");
     if (actual !== hash) throw Error("Checksum mismatch for " + path);
-    files.set(path, { hash, bytes });
+    return { hash, bytes };
+  };
+  // Several at once, because hundreds of small files take minutes one by one.
+  const files = new Map<string, { hash: string; bytes: ArrayBuffer }>();
+  for (let i = 0; i < entries.length; i += 12) {
+    const some = entries.slice(i, i + 12);
+    const loaded = await Promise.all(some.map(load));
+    some.forEach(([path], n) => files.set(path, loaded[n]));
   }
   return { version, files };
 }

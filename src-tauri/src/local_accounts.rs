@@ -16,8 +16,11 @@ use std::{
 use tauri::{AppHandle, Emitter, Manager};
 use uuid::Uuid;
 
+// Every store that `deviceStorage` keeps has to be here. One unknown name
+// stops the whole save. src/lib/device-storage.test.ts compares the lists.
 pub const STATE_KEYS: &[&str] = &[
     "guest-learning",
+    "learning-results",
     "guest-rewards",
     "knowledge-device",
     "lab-device",
@@ -506,7 +509,7 @@ fn merge_guest(tx: &rusqlite::Transaction<'_>, id: &str) -> Result<(), String> {
 
 /// Adds what only `guest` has. The value of the account wins.
 pub fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<String, String> {
-    if !matches!(key, "guest-learning" | "guest-rewards" | "lab-device" | "lab-work" | "knowledge-device") {
+    if !matches!(key, "guest-learning" | "learning-results" | "guest-rewards" | "lab-device" | "lab-work" | "knowledge-device") {
         return Ok(existing.to_owned());
     }
     let mut saved: Value = serde_json::from_str(existing).map_err(failure)?;
@@ -529,6 +532,15 @@ pub fn merge_profile_value(key: &str, existing: &str, guest: &str) -> Result<Str
                 account["last"] = guest["last"].clone();
             }
             account["dismissed"] = json!(account["dismissed"].as_bool().unwrap_or(false) || guest["dismissed"].as_bool().unwrap_or(false));
+        }
+        "learning-results" => {
+            keep_missing(&mut account["items"], &guest["items"]);
+            // A passed check is never lost.
+            for (id, result) in guest["items"].as_object().into_iter().flatten() {
+                if result["passed"] == true && account["items"][id]["passed"] != true {
+                    account["items"][id] = result.clone();
+                }
+            }
         }
         "guest-rewards" => {
             let target = &mut account["state"];
@@ -1074,6 +1086,17 @@ mod tests {
         assert_eq!(merged["state"]["bones"][0]["name"], "Wave");
         assert_eq!(merged["state"]["3d"][0]["name"], "Tower");
         assert_eq!(merged["state"]["cinematics"][0]["name"], "Intro");
+    }
+    #[test]
+    fn a_passed_check_of_a_guest_joins_the_account() {
+        let merged = merge_profile_value(
+            "learning-results",
+            r#"{"state":{"items":{"a":{"passed":true,"best":2},"b":{"passed":false,"best":0}}},"version":0}"#,
+            r#"{"state":{"items":{"a":{"passed":false,"best":1},"b":{"passed":true,"best":3},"c":{"passed":false,"best":1}}},"version":0}"#,
+        ).unwrap();
+        let merged: Value = serde_json::from_str(&merged).unwrap();
+        let best = |id: &str| merged["state"]["items"][id]["best"].clone();
+        assert_eq!((best("a"), best("b"), best("c")), (json!(2), json!(3), json!(1)));
     }
     #[test]
     fn legacy_hash_table_is_removed_without_losing_registration_preferences() {

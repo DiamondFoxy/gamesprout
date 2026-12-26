@@ -2,6 +2,39 @@
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.10.0
+
+New:
+
+- AI Assistant: ask about game making, fix an error message or get a game idea. An optional AI runs on your own computer, so your questions stay there (Windows and Linux).
+- Labs you can play with: Physics, Animation, Bones, 3D basics and Cinematics, with short videos. You can save your work.
+- New courses: Roblox Studio, GameMaker, Clickteam Fusion, Blender for Games, and Build Your Own Engine.
+- New lessons: four each about game AI, multiplayer and audio.
+- Arabic: every screen, with a right-to-left layout. The lessons are still in English, and a fluent speaker has not checked the text yet.
+- Free Resources: 50 websites and tools for art, sound and fonts, with their licences.
+- Project fixes: let the assistant change scripts in your own project. You compare every change first and can undo it.
+
+Changed:
+
+- The plans are now Free, Student, Plus and Pro. Plus was Learner Plus and Pro was Creator Tier. What you unlocked stays unlocked, and payments are still a demo.
+- Text, labels and icons are easier to read in every colour theme.
+
+Fixed:
+
+- Progress is saved properly again on computers and phones. Since 0.9.5, nothing more reached the app's database after your first passed tutorial or chapter check. The app kept it in a second place, and moves it back when you open this version.
+- Please make a new backup. Backups from 0.9.5 to 0.9.12 can miss progress for that reason, and those versions also refused to restore good backups.
+- Several pages were wider than a phone screen.
+- An older online content update can no longer hide newer lessons.
+
+## 0.10.0 in detail
+
+- Save the results of tutorial and chapter checks in the app's database. Their name was missing in a list, which stopped every later save of the account. A guest's results now also move into a new account.
+- Say so when a backup has no progress in it.
+- Ignore an online content update that is older than the lessons in the app.
+- Download online content several files at a time, and say that it is downloading.
+- Show each release note on its own line in the Updates window.
 - Make text, badges and icons on the main pages easy to read in every colour theme.
 - Make lines, shapes and text in the labs easy to see in every colour theme, and the icon of the open page in the side menu.
 - Fix pulling the crate, the bones and the hand on phones. The page took the finger away after a few pixels.

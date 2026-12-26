@@ -8,7 +8,12 @@ import {
 } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
-const output = resolve(process.argv[2] ?? "github-content-export");
+// Usage: node scripts/export-github-content.mjs [folder]
+//   --check   fails when the content changed and its version did not
+//   --record  remembers the content of the version in feed-version.json
+const record = "src/features/settings/feed-version.json";
+const [choice] = process.argv.slice(2);
+const output = resolve(choice ?? "github-content-export");
 // Pictures and videos the app ships with are also published next to the
 // feed, and the feed points at those web copies, so apps that don't have a
 // file yet (an older version) still show it. Newer apps use their own copy
@@ -77,15 +82,39 @@ for (const kind of await readdir(learning)) {
 files.set(learning + "/index.json", await source(join(learning, "index.json")));
 const hashes = {};
 for (const [path, value] of files) {
-  const file = join(output, path);
   const bytes = JSON.stringify(hosted(value), null, 2) + "\n";
+  hashes[path] = createHash("sha256").update(bytes).digest("hex");
+  if (choice?.startsWith("--")) continue;
+  const file = join(output, path);
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, bytes);
-  hashes[path] = createHash("sha256").update(bytes).digest("hex");
+}
+const feed = await source(record);
+const sha256 = createHash("sha256")
+  .update(JSON.stringify(Object.entries(hashes).sort()))
+  .digest("hex");
+if (choice === "--record") {
+  await writeFile(record, JSON.stringify({ ...feed, sha256 }, null, 2) + "\n");
+  console.log("Recorded the content of version " + feed.version + ".");
+  process.exit();
+}
+if (feed.sha256 !== sha256) {
+  console.error(
+    "The lessons, glossary or exercises changed. If content version " +
+      feed.version +
+      " is already public or in a released app, raise it in " +
+      record +
+      ". Then run this script with --record.",
+  );
+  process.exit(1);
+}
+if (choice === "--check") {
+  console.log("Content version " + feed.version + " is up to date.");
+  process.exit();
 }
 await writeFile(
   join(output, "content/manifest.json"),
-  JSON.stringify({ version: 9, sha256: hashes }, null, 2) + "\n",
+  JSON.stringify({ version: feed.version, sha256: hashes }, null, 2) + "\n",
 );
 // Copy every picture and video the feed points at.
 for (const url of media) {

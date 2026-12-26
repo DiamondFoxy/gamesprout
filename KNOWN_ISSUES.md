@@ -13,6 +13,11 @@
 - The Figma components show the Dark theme only. The free Figma plan allows one theme for variables. The other themes are there as colour styles.
 - The page does not follow the app by itself. Measure and make it again after a design change. The main colours of Ocean Blue, Forest Green and Cyber Neon changed a little in checkpoint 048 and are still the old ones in Figma. So are the red of Sunset Orange, Nord and Dracula, and the new gold and label colours from checkpoint 049.
 
+**Saved progress**
+
+- Released versions 0.9.5 to 0.9.12 stop saving to the database after the first passed tutorial or chapter check. The data stays in the app's browser storage. Backups made with them can miss progress, and a new backup is needed after the update. Clearing the browser storage of the app before the update would lose that progress.
+- Moving the data was tested on Windows with an account. It was not tested on Android or Linux.
+
 **Colour themes**
 
 - The labs and 23 main pages were measured in every theme, as a guest. Admin pages, pages of a signed-in account, and windows that open on top were not.

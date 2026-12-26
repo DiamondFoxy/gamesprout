@@ -1,14 +1,14 @@
 # Test results
 
-Run on 25 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
+Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
 | Check                                 | Result                                                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                          |
-| Unit tests (Vitest)                   | 492 passed                                                                                                                    |
-| Rust tests                            | 56 passed                                                                                                                     |
+| Unit tests (Vitest)                   | 493 passed                                                                                                                    |
+| Rust tests                            | 58 passed                                                                                                                     |
 | Rust test with a real model           | 1 passed on Fedora (checkpoint 035)                                                                                           |
-| Browser tests, desktop and phone size | 660 passed. 3 skipped because they need a live server, 16 because the feature is not on phones, 13 because they need a finger |
+| Browser tests, desktop and phone size | 662 passed. 3 skipped because they need a live server, 16 because the feature is not on phones, 13 because they need a finger |
 | Relay tests                           | 5 passed                                                                                                                      |
 | Lesson structure check                | Pass                                                                                                                          |
 | Search for the right guide            | 25 of 25                                                                                                                      |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Updating from 0.9.12** (checkpoint 050)
+
+- `scripts/update-smoke.mjs` used installers of both versions with their own name and data folder. The installed GameSprout on this computer was not touched.
+- The first run showed two faults. 0.9.12 did not save anything to its database after a passed check, and the new version had the same fault. The public content (version 9) replaced three courses and would have hidden 12 lessons.
+- After the fix: the learner is still signed in, the theme and the passed section are kept, and all data is in the database. The older content does not hide lessons. A backup made with 0.9.12 before the first check can be restored, and a new backup brings the passed checks back.
+- The installers were run one over the other. The update inside the app needs signed files, so it can only be tested after publishing.
+- Only a debug build was updated. The release build was opened on its own.
 
 **Colour themes on the main pages** (checkpoint 049)
 

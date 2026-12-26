@@ -305,6 +305,7 @@ export function UpdateBanner({
           {content && content > currentContent ? (
             <Button
               onClick={() => {
+                setMessage(tr("Downloading"));
                 void applyPublicContent().then(
                   () => setMessage(tr("Content updated.")),
                   (error: unknown) => setMessage(String(error)),

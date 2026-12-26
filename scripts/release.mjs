@@ -30,9 +30,11 @@ if (
 )
   throw new Error("The release tag already exists.");
 
-execFileSync(process.execPath, ["scripts/check-instruction-coverage.mjs"], {
-  stdio: "inherit",
-});
+for (const check of [
+  ["scripts/check-instruction-coverage.mjs"],
+  ["scripts/export-github-content.mjs", "--check"],
+])
+  execFileSync(process.execPath, check, { stdio: "inherit" });
 const branch = git("symbolic-ref", "--short", "HEAD");
 const cargoVersionCode =
   nextParts[0] * 1_000_000 + nextParts[1] * 1_000 + nextParts[2];

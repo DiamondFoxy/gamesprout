@@ -2,18 +2,24 @@
 
 ## Exact next task
 
-Prepare the next release, but do not publish it. Version 0.9.12 cannot restore a progress backup, and the fix is only in this copy.
+Publish version 0.10.0. Everything is prepared, and a clear yes from the owner is needed first. Nothing may be pushed or released before that.
 
-1. Choose the next version number and set it in every place that needs it.
-2. Turn "Unreleased" in the changelog into short release notes for users.
-3. Update from 0.9.12 to the new build on a copy of the data, and check that progress, settings and saved work are kept.
-4. Build the Windows package and check it. Do not sign or upload anything.
-5. List what the owner must do to publish.
+What the yes covers:
 
-It is done when a yes from the owner is all that is missing. Nothing may be pushed or released before that.
+1. `pnpm release 0.10.0` pushes the branch and the tag `v0.10.0` to the public repository `gamesprout`. All work since 0.9.12 becomes public.
+2. GitHub builds and signs the Windows, Linux and Android files and tests the Android app. This takes a while, and stops if GitHub Actions has a billing problem.
+3. There is no `RELEASE_REPO_TOKEN` secret, so the finished files must be put into `gamesprout-releases` by hand or with the GitHub command line. From then on, installed apps offer the update.
+4. Afterwards: check the update feed, and update a real installed 0.9.12.
+
+Not part of it, each needs its own yes:
+
+- Online content version 10. The new app does not need it. It would bring the new lessons to people who stay on 0.9.12, and must be tried with that version first.
+- The website on GitHub Pages, and an RPM package.
+
+It is done when the update feed names 0.10.0 and a real update from 0.9.12 works.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 050.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 051.

@@ -178,6 +178,9 @@ fn with_newer_work(backup: String, device: Option<String>) -> Result<String, Str
 fn restore(db: &mut Connection, id: &str, bytes: &[u8]) -> Result<(), String> {
     let state: std::collections::BTreeMap<String, String> =
         serde_json::from_slice(bytes).map_err(|_| "Invalid backup contents.")?;
+    if state.keys().all(|name| name == "last-route") {
+        return Err("This backup has no progress in it. Versions 0.9.5 to 0.9.12 could make such files.".into());
+    }
     let tx = db.transaction().map_err(failure)?;
     for (name, mut value) in state {
         validate(&name).map_err(|_| {
@@ -293,6 +296,13 @@ mod tests {
         restore(&mut db, "me", &backup(json!({"lab-work": works(&LABS, "old"), "last-route": "/physics"}))).unwrap();
         assert_eq!(names(&db, "joints"), ["joints old"]);
         assert_eq!(get(&db, "last-route"), "/settings?tab=Account");
+    }
+    #[test]
+    fn a_backup_without_progress_says_so() {
+        let (_folder, mut db) = account();
+        for entries in [json!({}), json!({"last-route": "/physics"})] {
+            assert!(restore(&mut db, "me", &backup(entries)).unwrap_err().starts_with("This backup has no progress"));
+        }
     }
     #[test]
     fn a_backup_puts_changed_work_back() {

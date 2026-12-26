@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { browserState } from "../../lib/indexed-state";
 import { stageContentUpdate, type ContentSnapshot } from "./content-update";
 import type { Pack } from "../admin/local-data";
+import feed from "./feed-version.json";
 
 const root = new URL(
   "https://raw.githubusercontent.com/DiamondFoxy/gamedev-content/main/",
@@ -12,14 +13,19 @@ type Cached = {
   pack: Pack;
   files: [string, string, string][];
 };
+/**
+ * The app comes with the content of this feed version. An older feed, or one
+ * that an older app kept on this device, would hide newer lessons.
+ */
 export const usePublicContent = create<{ version: number; pack?: Pack }>(
-  () => ({ version: 0 }),
+  () => ({ version: feed.version }),
 );
-let snapshot: ContentSnapshot = { version: 0, files: new Map() };
+let snapshot: ContentSnapshot = { version: feed.version, files: new Map() };
 const restore = browserState(key)
   .then((saved) => {
     if (!saved) return;
     const value = JSON.parse(saved) as Cached;
+    if (!(value.version > feed.version)) return;
     snapshot = {
       version: value.version,
       files: new Map(
