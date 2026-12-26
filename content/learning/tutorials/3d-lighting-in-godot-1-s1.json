@@ -1,0 +1,172 @@
+{
+  "id": "3d-lighting-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Lamps and spotlights: Hang up a lamp",
+  "parent": "3d-lighting-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Give a bulb real light that fills the room and throws shadows.",
+    "why": "A bright picture lights nothing. Only a light node makes the walls and the floor bright.",
+    "result": "A room with warm light, and crates that stand firmly on the floor.",
+    "image": "/learning/tasks/3d-lighting-in-godot-1-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "OmniLight3D",
+      "breadcrumb": [["Scene dock", "Main", "+", "OmniLight3D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html",
+      "highlight": [
+        {
+          "label": "Create",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Main and add an OmniLight3D. Name it Lamp.",
+          "where": "Scene dock ▸ + ▸ Create New Node",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Open Transform and set Position to 0, 2.9 and −0.6.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-1-s1-2.jpg",
+          "see": "The light is at the bulb.",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [85.55, 79.58, 6.56, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Open Light. Write ffc46b as the color and set Energy to 3.",
+          "where": "Inspector ▸ Light ▸ Color and Energy",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-1-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Color",
+              "box": [88.75, 37.78, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-1-s1-4.jpg",
+              "caption": ["Energy"]
+            }
+          ]
+        },
+        {
+          "action": "Open Omni and set Range to 8.",
+          "where": "Inspector ▸ Omni ▸ Range",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-1-s1-5.jpg",
+          "highlight": [
+            {
+              "label": "Range",
+              "box": [88.75, 29.03, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Switch Shadow on.",
+          "where": "Inspector ▸ Shadow",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-1-s1-6.jpg",
+          "see": "The crates no longer seem to float.",
+          "highlight": [
+            {
+              "label": "Shadow",
+              "box": [94.61, 80.83, 3.52, 3.75]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-1-s1-7.jpg",
+          "see": "A warm room.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The wall is brightest behind the lamp, and every crate has a shadow.",
+      "mistakes": [
+        {
+          "problem": "The corners stay black.",
+          "fix": "Range is too small. The light ends completely there, no matter how strong it is."
+        },
+        {
+          "problem": "The bulb throws a large shadow.",
+          "fix": "The light lies inside the bulb. In the Inspector of the bulb, set Geometry ▸ Cast Shadow to Off."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which light fits a bulb, a candle or a small explosion?",
+      "options": ["OmniLight3D", "SpotLight3D", "DirectionalLight3D"],
+      "correct": 0,
+      "explanation": "Omni means all. It shines from one point in all directions.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find OmniLight3D?",
+      "options": [
+        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D",
+        "Scene dock ▸ Main ▸ + ▸ OmniLight3D",
+        "Script editor ▸ Click left of the line number"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene dock ▸ Main ▸ + ▸ OmniLight3D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Main and add an OmniLight3D. Name it Lamp.",
+        "Open Transform and set Position to 0, 2.9 and −0.6.",
+        "Open Light. Write ffc46b as the color and set Energy to 3.",
+        "Open Omni and set Range to 8."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Main and add an OmniLight3D. Name it Lamp. 2. Open Transform and set Position to 0, 2.9 and −0.6. 3. Open Light. Write ffc46b as the color and set Energy to 3. 4. Open Omni and set Range to 8.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-1-s1.zip"
+}

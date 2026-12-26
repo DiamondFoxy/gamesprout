@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 061 (26 December 2026)
+
+**Course: 3D Lighting in Godot** (section 11 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), second half)
+
+- 9 lessons with two tasks each, free for everyone, and 18 task videos recorded in Godot 4.8.
+- One task for each of the 18 points of the brief: point, spot, directional and area light, ambient light, global illumination, real-time light, baked light, lightmaps, reflection probes, ambient occlusion, volumetric light, shadow quality, HDR, PBR materials, post-processing, cinematic light, day and night.
+- All scenes are built from simple shapes and written as text in `scripts/learning-content/light-3d.mjs`. Each task gives its project as a ZIP, at the start and finished.
+- The Godot recorder works in the 3D editor through the preview of the camera, and it can bake lightmaps.
+
+Section 11 is done for Godot. Lessons for Unity, Unreal, Roblox and GameMaker remain.
+
 ## Checkpoint 060 (26 December 2026)
 
 **Course: 2D Lighting in Godot** (section 11 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md), first half)

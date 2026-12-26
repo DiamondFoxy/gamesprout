@@ -1,0 +1,162 @@
+{
+  "id": "3d-lighting-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Shadows and corners: Darken the corners",
+  "parent": "3d-lighting-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Use ambient occlusion, so that things stand firmly in the room.",
+    "why": "Ambient light has no shadow. Without help, crates seem to float above the floor.",
+    "result": "Soft, dark edges in the corners and below the crates.",
+    "image": "/learning/tasks/3d-lighting-in-godot-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "SSAO",
+      "breadcrumb": [["Inspector", "Environment", "SSAO"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-4-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "highlight": [
+        {
+          "label": "SSAO",
+          "box": [94.3, 77.64, 3.52, 3.75]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at the corners of the room and at the floor below the crates. There is no dark edge.",
+          "where": "3D view",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-4-s2-step1.jpg",
+          "caption": [
+            "Look at the corners and below the crates. In real rooms, little light gets there."
+          ]
+        },
+        {
+          "action": "Select World, open its Environment and switch SSAO on.",
+          "where": "Inspector ▸ Environment ▸ SSAO",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Environment",
+              "box": [88.59, 25.83, 10.78, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-4-s2-2.jpg",
+              "caption": ["SSAO"]
+            }
+          ]
+        },
+        {
+          "action": "Set Intensity to 4.",
+          "where": "Inspector ▸ Environment ▸ SSAO ▸ Intensity",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-4-s2-3.jpg",
+          "see": "The corners get clearly darker.",
+          "highlight": [
+            {
+              "label": "Intensity",
+              "box": [88.75, 85, 9.61, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Try 3 for Radius, then go back to 1.",
+          "where": "Inspector ▸ Environment ▸ SSAO ▸ Radius",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-4-s2-4.jpg",
+          "see": "A large radius makes wide, foggy edges.",
+          "highlight": [
+            {
+              "label": "Radius",
+              "box": [88.75, 80.69, 9.61, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-4-s2-5.jpg",
+          "see": "Crates that stand on the floor.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The corners are darker, and the middle of the walls is as bright as before.",
+      "mistakes": [
+        {
+          "problem": "You see no difference.",
+          "fix": "SSAO only works on ambient light. A room without ambient light has nothing to darken."
+        },
+        {
+          "problem": "Everything has a dirty edge.",
+          "fix": "Intensity or Radius is too high."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which light does SSAO make darker?",
+      "options": [
+        "The ambient light in narrow places",
+        "The light of the sun",
+        "The light of all lamps"
+      ],
+      "correct": 0,
+      "explanation": "It guesses from the picture where light from the surroundings hardly gets in.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find SSAO?",
+      "options": [
+        "Inspector ▸ Environment ▸ SSAO",
+        "Bottom panel ▸ Debugger ▸ Profiler",
+        "Project ▸ Export…"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Inspector ▸ Environment ▸ SSAO. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at the corners of the room and at the floor below the crates. There is no dark edge.",
+        "Select World, open its Environment and switch SSAO on.",
+        "Set Intensity to 4.",
+        "Try 3 for Radius, then go back to 1."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at the corners of the room and at the floor below the crates. There is no dark edge. 2. Select World, open its Environment and switch SSAO on. 3. Set Intensity to 4. 4. Try 3 for Radius, then go back to 1.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-4-s2.zip"
+}

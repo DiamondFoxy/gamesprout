@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 354   |
-| Recorded task videos                             | 92    |
-| Checked task videos                              | 92    |
+| Tasks                                            | 372   |
+| Recorded task videos                             | 110   |
+| Checked task videos                              | 110   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -106,6 +106,24 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `2d-lighting-in-godot-6-s2`: Shining things and time: Let day and night pass (64 s)
 - `2d-lighting-in-godot-7-s1`: Air and speed: Show the air (72 s)
 - `2d-lighting-in-godot-7-s2`: Air and speed: Measure and save time (79 s)
+- `3d-lighting-in-godot-1-s1`: Lamps and spotlights: Hang up a lamp (57 s)
+- `3d-lighting-in-godot-1-s2`: Lamps and spotlights: Point a spotlight (57 s)
+- `3d-lighting-in-godot-2-s1`: Sun and sky: Let the sun rise (59 s)
+- `3d-lighting-in-godot-2-s2`: Sun and sky: Light the shadows with the sky (50 s)
+- `3d-lighting-in-godot-3-s1`: Materials and wide light: Make gold, plastic and clay (75 s)
+- `3d-lighting-in-godot-3-s2`: Materials and wide light: Light a room with a screen (69 s)
+- `3d-lighting-in-godot-4-s1`: Shadows and corners: Sharpen the shadows (53 s)
+- `3d-lighting-in-godot-4-s2`: Shadows and corners: Darken the corners (51 s)
+- `3d-lighting-in-godot-5-s1`: Bounced light: Let light bounce (47 s)
+- `3d-lighting-in-godot-5-s2`: Bounced light: Move the light and measure it (71 s)
+- `3d-lighting-in-godot-6-s1`: Baked light: Bake the light (61 s)
+- `3d-lighting-in-godot-6-s2`: Baked light: Choose the size of the lightmap (72 s)
+- `3d-lighting-in-godot-7-s1`: Mirrors and beams: Fill a mirror (54 s)
+- `3d-lighting-in-godot-7-s2`: Mirrors and beams: Make the beam visible (42 s)
+- `3d-lighting-in-godot-8-s1`: Bright light and the picture: Save the bright places (52 s)
+- `3d-lighting-in-godot-8-s2`: Bright light and the picture: Develop the picture (56 s)
+- `3d-lighting-in-godot-9-s1`: Film light and time: Light a film scene (140 s)
+- `3d-lighting-in-godot-9-s2`: Film light and time: Let a day pass in 3D (71 s)
 
 ## Recorded, but not complete
 

@@ -1,0 +1,158 @@
+{
+  "id": "3d-lighting-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Baked light: Choose the size of the lightmap",
+  "parent": "3d-lighting-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Make a blurry lightmap sharp, and know what it costs.",
+    "why": "Too few points give stains, too many fill the memory. One number decides.",
+    "result": "A shadow with a clear edge, and a picture that you can open.",
+    "image": "/learning/tasks/3d-lighting-in-godot-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Texel Scale",
+      "breadcrumb": [["Inspector", "Tweaks", "Texel Scale"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-6-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html",
+      "highlight": [
+        {
+          "label": "Texel Scale",
+          "box": [88.75, 81.25, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Lightmap, press Bake Lightmaps and save the file.",
+          "where": "3D view ▸ Bake Lightmaps",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Bake Lightmaps",
+              "box": [33.91, 15.97, 11.02, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Look at the edge of the shadow. Each point covers a large piece of the wall.",
+          "where": "3D view",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-6-s2-step2.jpg",
+          "see": "The edge is wide and foggy.",
+          "caption": [
+            "The edge of the shadow is very blurry. Each point of this lightmap covers a large piece of wall."
+          ]
+        },
+        {
+          "action": "Open Tweaks. Set Texel Scale to 4 and Quality to High. Then bake again.",
+          "where": "Inspector ▸ Tweaks ▸ Texel Scale and Quality",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-6-s2-2.jpg",
+          "see": "The shadow has a clear edge.",
+          "highlight": [
+            {
+              "label": "Texel Scale",
+              "box": [88.75, 81.25, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-6-s2-3.jpg",
+              "caption": ["Quality"]
+            }
+          ]
+        },
+        {
+          "action": "Double-click main.exr. This is the light of all walls in one picture.",
+          "where": "FileSystem dock ▸ main.exr",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-6-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "main.exr",
+              "box": [0.63, 78.75, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-6-s2-5.jpg",
+          "see": "The sharper light, and nearly the same time as before.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You can say how large your picture is. Godot writes its size below it.",
+      "mistakes": [
+        {
+          "problem": "Godot could not create the images.",
+          "fix": "Texel Scale is too low for small things. Raise it, or set small things to Dynamic."
+        },
+        {
+          "problem": "Baking takes very long.",
+          "fix": "Use Low while you build, and High only before you publish."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You double the Texel Scale. How much more memory does the lightmap need?",
+      "options": ["About four times as much", "Twice as much", "The same"],
+      "correct": 0,
+      "explanation": "It doubles in width and in height, and 2 × 2 is 4.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Texel Scale?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ SpotLight3D",
+        "Scene dock ▸ + ▸ StaticBody2D",
+        "Inspector ▸ Tweaks ▸ Texel Scale"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Tweaks ▸ Texel Scale. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Lightmap, press Bake Lightmaps and save the file.",
+        "Look at the edge of the shadow. Each point covers a large piece of the wall.",
+        "Open Tweaks. Set Texel Scale to 4 and Quality to High. Then bake again.",
+        "Double-click main.exr. This is the light of all walls in one picture."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Lightmap, press Bake Lightmaps and save the file. 2. Look at the edge of the shadow. Each point covers a large piece of the wall. 3. Open Tweaks. Set Texel Scale to 4 and Quality to High. Then bake again. 4. Double-click main.exr. This is the light of all walls in one picture.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-6-s2.zip"
+}

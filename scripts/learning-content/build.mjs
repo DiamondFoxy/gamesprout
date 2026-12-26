@@ -79,6 +79,7 @@ const longerCourses = [
   ["gdscript-for-beginners", 1],
   ["luau-for-beginners", 1],
   ["2d-lighting-in-godot", 1],
+  ["3d-lighting-in-godot", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");

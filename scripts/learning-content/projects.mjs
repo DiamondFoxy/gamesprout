@@ -12,6 +12,7 @@ import { strToU8, zipSync } from "fflate";
 import * as c from "./gdscript-code.mjs";
 import { luauPlaces } from "./luau-projects.mjs";
 import { filesOf, hdr, projects as light2d } from "./light-2d.mjs";
+import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
 const out = "public/learning/files";
@@ -82,6 +83,20 @@ for (const task of Object.keys(light2d)) {
   tasks["2d-lighting-in-godot-" + task] = {
     start: { ...settings("start"), ...filesOf(task) },
     finished: { ...settings("end"), ...filesOf(task, "end") },
+    use: use.godot,
+  };
+}
+for (const task of Object.keys(light3d.projects)) {
+  const forward = {
+    ...godot,
+    "project.godot": godot["project.godot"].replace(
+      "gl_compatibility",
+      "forward_plus",
+    ),
+  };
+  tasks["3d-lighting-in-godot-" + task] = {
+    start: { ...forward, ...light3d.filesOf(task) },
+    finished: { ...forward, ...light3d.filesOf(task, "end") },
     use: use.godot,
   };
 }

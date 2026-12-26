@@ -1,0 +1,165 @@
+{
+  "id": "3d-lighting-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Mirrors and beams: Fill a mirror",
+  "parent": "3d-lighting-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Give a chrome ball something to reflect.",
+    "why": "Metal without surroundings is black. A probe gives it a picture of the room.",
+    "result": "A ball in which you see the red and the green wall.",
+    "image": "/learning/tasks/3d-lighting-in-godot-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "ReflectionProbe",
+      "breadcrumb": [["Scene dock", "Main", "+", "ReflectionProbe"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/reflection_probes.html",
+      "highlight": [
+        {
+          "label": "Create",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Main and add a ReflectionProbe. Name it Probe.",
+          "where": "Scene dock ▸ + ▸ Create New Node",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Set Position to 0, 2 and 0, the middle of the room.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [85.55, 87.92, 6.56, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Set Size to 7.8, 4 and 7, as large as the room.",
+          "where": "Inspector ▸ Size",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-7-s1-3.jpg",
+          "see": "The ball shows the room.",
+          "highlight": [
+            {
+              "label": "Size",
+              "box": [78.13, 25.69, 6.8, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Switch Box Projection and Interior on.",
+          "where": "Inspector ▸ Box Projection and Interior",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-7-s1-4.jpg",
+          "see": "The walls in the ball are at the right place.",
+          "highlight": [
+            {
+              "label": "Box Projection",
+              "box": [88.28, 38.47, 10.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-7-s1-5.jpg",
+              "caption": ["Interior"]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-7-s1-6.jpg",
+          "see": "A real mirror ball.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The red wall is at the left side of the ball, and the green one at the right.",
+      "mistakes": [
+        {
+          "problem": "The ball stays black.",
+          "fix": "It has to lie inside the box of the probe."
+        },
+        {
+          "problem": "The robot is missing in the mirror when it moves.",
+          "fix": "The probe took its picture only once. Update Mode Always is new in each picture, but expensive."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why Update Mode Once for most probes?",
+      "options": [
+        "The room does not change, and one picture is enough",
+        "Always gives worse pictures",
+        "Once is needed for metal"
+      ],
+      "correct": 0,
+      "explanation": "Always draws the room six times more, in each picture of the game.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find ReflectionProbe?",
+      "options": [
+        "Inspector ▸ Script ▸ New Script",
+        "Scene dock ▸ Main ▸ + ▸ ReflectionProbe",
+        "Script editor"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene dock ▸ Main ▸ + ▸ ReflectionProbe. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Main and add a ReflectionProbe. Name it Probe.",
+        "Set Position to 0, 2 and 0, the middle of the room.",
+        "Set Size to 7.8, 4 and 7, as large as the room.",
+        "Switch Box Projection and Interior on."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Main and add a ReflectionProbe. Name it Probe. 2. Set Position to 0, 2 and 0, the middle of the room. 3. Set Size to 7.8, 4 and 7, as large as the room. 4. Switch Box Projection and Interior on.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-7-s1.zip"
+}

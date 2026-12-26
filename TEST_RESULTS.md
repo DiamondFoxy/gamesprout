@@ -5,10 +5,10 @@ Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 631 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 649 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 857 passed. 43 skipped: some need a live server, some because the feature is not on phones, 13 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 869 passed. 43 skipped: some need a live server, some because the feature is not on phones, 13 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,18 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course about 3D lighting** (checkpoint 061)
+
+- All 18 videos were recorded in the real Godot 4.8. Pictures from the whole length of each were looked at, and also the scenes that the recorder made, drawn again in the game.
+- The 36 projects from the ZIP downloads were opened and run in Godot without an error or warning.
+- 14 videos were recorded a second time, because of what was seen: the editor adds a sun of its own to scenes without one, a rim light did not show an edge, a help text stayed in a corner, and times that were measured during three recordings at once were wrong.
+- Measured alone, at 960 × 540: 0.53 ms with SDFGI, 0.14 ms without it, 0.11 ms in the baked room.
+
+**Two failures in the full run** (checkpoint 061)
+
+- The mouse test of the planner failed in 2 of 12 tries. The cause was a real fault: the view could jump when a part was added right after a diagram was emptied. It is repaired, and the test passed 40 times in a row.
+- The Windows run stopped once, because the small AI model did not name the cause of an error script well. The search gave it the same source as before the new course, so this is the known weakness of small models.
 
 **Course about 2D lighting** (checkpoint 060)
 

@@ -2,14 +2,14 @@
 
 ## Exact next task
 
-Write and record the course "3D Lighting in Godot", the second half of section 11 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md).
+Write and record the course about characters and hitboxes in Godot, step 11 in section 32 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md). Read its sections about character development and hitboxes first.
 
-1. One task for each point of the brief: point, spot, directional and area light, ambient light, global illumination, real-time and baked light, lightmaps, reflection probes, ambient occlusion, volumetric light, shadow quality, HDR, PBR materials, post-processing, cinematic light, day and night. That is about 9 lessons.
-2. Do it like the 2D course: scenes as text in a file like `scripts/learning-content/light-2d.mjs`, lessons in `tutorials-light-2d.mjs`, videos in `scripts/videos/godot/lessons/2d-lighting-in-godot.mjs`.
-3. First try each technique in the real Godot and look at the picture. In 2D this found a glow that was too weak to see, and the limit of 16 lights.
-4. The recorder needs a way to click and turn the view in 3D, and to bake a lightmap.
+1. Make a list of the points of the brief, and one task for each.
+2. Do it like the lighting courses: scenes as text in `scripts/learning-content/`, lessons in a `tutorials-*.mjs`, videos in `scripts/videos/godot/lessons/`, with the common steps from `scripts/videos/godot/moves.mjs`.
+3. Try each scene in the real Godot first. After recording, look at the whole video and at the scenes that the recorder made (`made.sh` in `C:\dev\gs-media\godot-rec`). In the lighting courses this found several sentences that were not true.
+4. Record tasks with measured times one at a time. Several at once share the graphics card, and the numbers are wrong.
 
-After that, in the order of section 32: characters and hitboxes, sound, optimization, large maps and subtitles. A second GDScript course also remains, and a video for each of the 18 diagrams and 23 game styles, and one for the new idea tab.
+After that, in the order of section 32: sound, optimization, large maps and subtitles. A second GDScript course also remains, lighting in the other engines, and a video for each of the 18 diagrams and 23 game styles, and one for the new idea tab.
 
 [VIDEO_STATUS.md](VIDEO_STATUS.md) lists the tasks without a video.
 
@@ -19,4 +19,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 061.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 062.

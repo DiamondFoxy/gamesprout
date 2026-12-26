@@ -1,0 +1,165 @@
+{
+  "id": "3d-lighting-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Sun and sky: Light the shadows with the sky",
+  "parent": "3d-lighting-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Add a sky and use its light for all the places that the sun does not reach.",
+    "why": "In nature, shadows are never black, because the whole sky shines into them.",
+    "result": "A yard with a sky, in which you can see into every shadow.",
+    "image": "/learning/tasks/3d-lighting-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Ambient light",
+      "breadcrumb": [["Inspector", "Environment", "Ambient Light"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "highlight": [
+        {
+          "label": "Environment",
+          "box": [88.59, 25.83, 10.78, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select World and click its Environment to open it.",
+          "where": "Inspector ▸ Environment",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-2-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Environment",
+              "box": [88.59, 25.83, 10.78, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In Background, set Mode to Sky.",
+          "where": "Inspector ▸ Environment ▸ Background ▸ Mode",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Mode",
+              "box": [88.75, 37.5, 9.61, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Open Sky, click the empty field and choose New Sky. As its Sky Material, choose New ProceduralSkyMaterial.",
+          "where": "Inspector ▸ Environment ▸ Sky",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-2-s2-3.jpg",
+          "see": "There is a sky, but the shadows are still black.",
+          "highlight": [
+            {
+              "label": "Sky",
+              "box": [88.75, 53.75, 9.61, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-2-s2-4.jpg",
+              "caption": ["Sky Material"]
+            }
+          ]
+        },
+        {
+          "action": "In Ambient Light, set Source to Background.",
+          "where": "Inspector ▸ Environment ▸ Ambient Light ▸ Source",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-2-s2-5.jpg",
+          "see": "The shadows get lighter and a little blue.",
+          "highlight": [
+            {
+              "label": "Source",
+              "box": [88.75, 22.08, 9.61, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-2-s2-6.jpg",
+          "see": "A yard on a real day.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You can see the details of the house in its shadow.",
+      "mistakes": [
+        {
+          "problem": "The sky is there, but the shadows stay black.",
+          "fix": "Ambient Light still uses Color, and this color is black."
+        },
+        {
+          "problem": "Everything looks flat.",
+          "fix": "There is too much ambient light. Make its Energy smaller, so the sun stays stronger."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does ambient light throw no shadow?",
+      "options": [
+        "It comes from all directions at once",
+        "It is too weak",
+        "The sky is too far away"
+      ],
+      "correct": 0,
+      "explanation": "Without a direction there is no side that could be dark. Ambient occlusion helps with this later.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Ambient light?",
+      "options": [
+        "Inspector ▸ Stream ▸ New AudioStreamRandomizer",
+        "Inspector ▸ Environment ▸ Ambient Light",
+        "Scene dock ▸ + ▸ AudioStreamPlayer3D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Environment ▸ Ambient Light. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select World and click its Environment to open it.",
+        "In Background, set Mode to Sky.",
+        "Open Sky, click the empty field and choose New Sky. As its Sky Material, choose New ProceduralSkyMaterial.",
+        "In Ambient Light, set Source to Background."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select World and click its Environment to open it. 2. In Background, set Mode to Sky. 3. Open Sky, click the empty field and choose New Sky. As its Sky Material, choose New ProceduralSkyMaterial. 4. In Ambient Light, set Source to Background.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-2-s2.zip"
+}

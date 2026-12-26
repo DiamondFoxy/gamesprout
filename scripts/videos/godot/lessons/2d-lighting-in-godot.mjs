@@ -6,50 +6,20 @@ import {
   hdr,
   near,
 } from "../../../learning-content/light-2d.mjs";
+import {
+  say,
+  add,
+  rename,
+  write,
+  number,
+  color,
+  pick,
+  drop,
+  run,
+  stop,
+  part,
+} from "../moves.mjs";
 
-/** English, Arabic, and the step of the task that starts here. */
-const say = (en, ar, step) => ["say", en, ar, ...(step ? [step] : [])];
-const add = (type, label) => [
-  ["click", { tip: "Add/Create a New Node" }],
-  ["type", type],
-  ["wait", 0.6],
-  ["click", { text: "Create", cls: "Button" }, ...(label ? [label] : [])],
-  ["wait", 0.5],
-];
-const rename = (name) => [
-  ["key", "F2"],
-  ["type", name],
-  ["key", "Enter"],
-  ["wait", 0.3],
-];
-const write = (value) => [
-  ["key", "Ctrl+A"],
-  ["type", String(value)],
-  ["key", "Enter"],
-  ["wait", 0.3],
-];
-const number = (prop, value, n = 0, label) => [
-  ["double", { prop, child: "EditorSpinSlider", n }, ...(label ? [label] : [])],
-  ...write(value),
-];
-/** The field for the code of a color has the focus when the window opens. */
-const color = (prop, hex, label) => [
-  ["click", { prop, child: "ColorPickerButton" }, ...(label ? [label] : [])],
-  ["wait", 0.7],
-  ...write(hex),
-  ["wait", 0.6],
-  ["key", "Escape"],
-  ["wait", 0.3],
-];
-const pick = (prop, entry, label) => [
-  ["click", { prop, child: "OptionButton" }, ...(label ? [label] : [])],
-  ["menu", entry],
-];
-const drop = (file, prop, label) => [
-  ...(label ? [["show", { prop }, label]] : []),
-  ["drag", { item: file }, { prop }],
-  ["wait", 0.4],
-];
 const open = [
   ["scene", "main.tscn"],
   ["wait", 1],
@@ -74,27 +44,9 @@ const inside = {
   Background: "background_mode",
 };
 const unfold = (section) => ["unfold", section, inside[section]];
-const run = [
-  ["key", "Ctrl+S"],
-  ["click", { tip: "Play the currently edited scene" }, "Run Current Scene"],
-  ["wait", 2.2],
-];
-const stop = [
-  ["click", { tip: "Stop the currently running project" }],
-  ["stopped"],
-  ["wait", 0.4],
-];
 /** The buttons 1 and 2 of a list of groups. */
 const FIRST = [0.057, 0.53];
 const SECOND = [0.165, 0.53];
-/** Lines of a script, counted from 1. */
-const part = (text, from, to) =>
-  (from === 2 ? "\n" : "") +
-  text
-    .split("\n")
-    .slice(from - 1, to)
-    .join("\n") +
-  (to < text.trimEnd().split("\n").length ? "\n" : "");
 const lesson = (task, steps, has, { whole = "Wall", ...more } = {}) => ({
   renderer: "forward_plus",
   place: [480, 300, 960, 540],

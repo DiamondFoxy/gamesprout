@@ -1,0 +1,169 @@
+{
+  "id": "3d-lighting-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Bounced light: Move the light and measure it",
+  "parent": "3d-lighting-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Let a lamp swing, and find out what its bounced light costs.",
+    "why": "Light that changes in every picture is the most beautiful and the most expensive. You need a number to decide.",
+    "result": "A swinging lamp, and two times that you can compare.",
+    "image": "/learning/tasks/3d-lighting-in-godot-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Real-time lighting",
+      "breadcrumb": [["Scene dock", "Lamp", "Attach Script"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-5-s2-1.jpg",
+      "notes": "On the computer of the video (RTX 5070 Ti, 960 × 540) the graphics card needed 0.53 ms with SDFGI and 0.14 ms without it. The baked room of the next lesson needs 0.11 ms. Your numbers are different.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Lamp and give it a script. Switch Template off.",
+          "where": "Scene dock ▸ Attach Script",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Let the lamp swing 2.5 metres to each side.",
+          "where": "Script ▸ lamp.gd",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-5-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var time := 0.0\n\nfunc _process(delta):\n\ttime += delta\n\tposition.x = sin(time * 1.5) * 2.5"
+          },
+          "highlight": [
+            {
+              "label": "The swing",
+              "box": [23.83, 36.53, 26.48, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and write down the time at the top left.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-5-s2-3.jpg",
+          "see": "All shadows and all bounced light move along.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Switch SDFGI off in World and run it again.",
+          "where": "Inspector ▸ Environment ▸ SDFGI",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-5-s2-4.jpg",
+          "see": "The time is much shorter, and the dark places are black.",
+          "highlight": [
+            {
+              "label": "Environment",
+              "box": [88.59, 25.83, 10.78, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-5-s2-5.jpg",
+              "caption": ["SDFGI"]
+            },
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-5-s2-6.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        },
+        {
+          "action": "Compare both numbers. Is the difference worth it for your game?",
+          "where": "Game window",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-5-s2-step5.jpg",
+          "caption": [
+            "Does your light never move? Then the next lesson gives you both: bounced light and speed."
+          ]
+        }
+      ],
+      "check": "You know both times, and can say which one your slowest device can pay.",
+      "mistakes": [
+        {
+          "problem": "The number jumps.",
+          "fix": "Wait a few seconds and take the usual value."
+        },
+        {
+          "problem": "The bounced light is late.",
+          "fix": "This is normal. SDFGI needs some pictures until it has followed a fast light."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Your lamps never move. What does that mean?",
+      "options": [
+        "You can work out their light before the game starts",
+        "They need no shadow",
+        "They have to be brighter"
+      ],
+      "correct": 0,
+      "explanation": "This is called baking. The next lesson shows it.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Real-time lighting?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ player.gd",
+        "Scene dock ▸ Lamp ▸ Attach Script"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene dock ▸ Lamp ▸ Attach Script. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Lamp and give it a script. Switch Template off.",
+        "Let the lamp swing 2.5 metres to each side.",
+        "Press F6 and write down the time at the top left.",
+        "Switch SDFGI off in World and run it again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Lamp and give it a script. Switch Template off. 2. Let the lamp swing 2.5 metres to each side. 3. Press F6 and write down the time at the top left. 4. Switch SDFGI off in World and run it again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-5-s2.zip"
+}

@@ -225,7 +225,8 @@ func find(t: Dictionary) -> Rect2:
 			return screen(c, Rect2(Vector2.ZERO, c.size))
 		if t.has("section"):
 			if c.get_class() != "EditorInspectorSection" : continue
-			if not str(c.tooltip_text).contains(t.section) and not str(c.get("label")).contains(t.section): continue
+			# "Light" is a section, and also a part of other names.
+			if str(c.tooltip_text) != t.section and not str(c.tooltip_text).ends_with("|" + t.section) and str(c.get("label")) != t.section: continue
 			reveal(c, 40)
 			# Some sections have a switch at the right.
 			if t.has("check"): return screen(c, Rect2(c.size.x - 72, 2, 62, 34))
@@ -359,7 +360,9 @@ func act(op: Array):
 			await place(op[1])
 			if label_of(op): await mark(find(op[1]), label_of(op))
 			show_ring(find(op[1]))
-			await go(at.lerp(find(op[1]).get_center(), 1.0))
+			var spot := find(op[1])
+			# On a setting, a help text would open where the real mouse is.
+			await go(spot.position + Vector2(-24, spot.size.y / 2) if op[1].has("prop") else spot.get_center())
 			await wait(op[2] if op.size() > 2 and not op[2] is String else 1.2)
 			hide_ring()
 		"click", "double":
@@ -383,6 +386,14 @@ func act(op: Array):
 			if find({"prop": op[2]}).size.x < 1:
 				await act(["click", {"section": op[1]}])
 				await wait(0.3)
+		"free": # Releases the chain beside numbers.
+			var link := await place({"prop": op[1], "child": "TextureButton"})
+			var chain: BaseButton = null
+			var found: Array[Node] = []
+			all(root, found)
+			for n in found:
+				if n is TextureButton and n.get_parent_control() and screen(n, Rect2(Vector2.ZERO, n.size)).has_point(link): chain = n
+			if chain and chain.button_pressed: await act(["click", {"prop": op[1], "child": "TextureButton"}])
 		"menu": await choose(op[1])
 		"code": await code(op[1])
 		"line": # Marks lines of the script, counted from 1.

@@ -12,6 +12,7 @@ import {
   Background,
   ConnectionMode,
   Controls,
+  getViewportForBounds,
   Handle,
   MarkerType,
   Position,
@@ -190,6 +191,7 @@ function Canvas({
   const diagram = usePlan((state) => state.diagram);
   const opened = usePlan((state) => state.opened);
   const flow = useReactFlow();
+  const paper = useRef<HTMLDivElement>(null);
   const parts = useMemo(
     () => new Map(diagram.parts.map((part) => [part.id, part])),
     [diagram.parts],
@@ -248,10 +250,18 @@ function Canvas({
     // Without parts, the view would wait and jump with the first one.
     if (!usePlan.getState().diagram.parts.length)
       return void flow.setViewport({ x: 0, y: 0, zoom: 1 });
-    const wait = window.setTimeout(
-      () => void flow.fitView({ padding: 0.08, maxZoom: 1.1 }),
-      60,
-    );
+    const wait = window.setTimeout(() => {
+      // flow.fitView would wait for its parts. When the diagram was emptied
+      // meanwhile, it made the view jump with the first new part.
+      const all = bounds(usePlan.getState().diagram);
+      const { clientWidth, clientHeight } = paper.current!;
+      void flow.setViewport(
+        getViewportForBounds(
+          { x: all.x, y: all.y, width: all.w, height: all.h },
+          ...([clientWidth, clientHeight, 0.1, 1.1, 0.08] as const),
+        ),
+      );
+    }, 60);
     return () => window.clearTimeout(wait);
   }, [flow, opened, shown]);
 
@@ -300,6 +310,7 @@ function Canvas({
   }
   return (
     <div
+      ref={paper}
       className="plan-paper"
       dir="ltr"
       lang="en"

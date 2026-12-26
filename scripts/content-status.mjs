@@ -49,6 +49,7 @@ const plan = [
       "Intro to Pixel Art",
       "Tilemaps & World Building",
       "2D Lighting in Godot",
+      "3D Lighting in Godot",
     ],
   ],
   ["Cutscenes and cinematics", 8, []],

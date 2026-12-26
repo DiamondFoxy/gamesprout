@@ -1,0 +1,179 @@
+{
+  "id": "3d-lighting-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Materials and wide light: Light a room with a screen",
+  "parent": "3d-lighting-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let a whole surface give light, not only a point.",
+    "why": "Windows, screens and neon signs are wide. Their shadows get softer with the distance.",
+    "result": "A dark room in the blue light of a screen, with soft shadows.",
+    "image": "/learning/tasks/3d-lighting-in-godot-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "AreaLight3D",
+      "breadcrumb": [["Scene dock", "Main", "+", "AreaLight3D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html",
+      "highlight": [
+        {
+          "label": "Create",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Main and add an AreaLight3D. Name it ScreenLight.",
+          "where": "Scene dock ▸ + ▸ Create New Node",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Set Position to −2.4, 2.1 and −3.2, and Rotation Y to 180. Then it shines into the room.",
+          "where": "Inspector ▸ Transform",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [85.55, 79.58, 6.56, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-3.jpg",
+              "caption": ["Rotation"]
+            }
+          ]
+        },
+        {
+          "action": "Open Area and set Range to 9. Release the chain beside Size, and write 2.4 and 1.4.",
+          "where": "Inspector ▸ Area ▸ Range and Size",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Range",
+              "box": [88.75, 29.03, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-5.jpg",
+              "caption": ["Size"]
+            }
+          ]
+        },
+        {
+          "action": "Write 8cbfff as the color, set Energy to 4 and switch Shadow on.",
+          "where": "Inspector ▸ Light, and Shadow",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-6.jpg",
+          "highlight": [
+            {
+              "label": "Color",
+              "box": [88.75, 63.89, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-7.jpg",
+              "caption": ["Energy"]
+            },
+            {
+              "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-8.jpg",
+              "caption": ["Shadow"]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-3-s2-9.jpg",
+          "see": "Blue light on the floor and the ceiling.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The shadow on the green wall has a much softer edge than the one below the crate.",
+      "mistakes": [
+        {
+          "problem": "Godot does not find AreaLight3D.",
+          "fix": "Your version is too old. Until you update, a SpotLight3D with a larger Size comes close."
+        },
+        {
+          "problem": "Both numbers of Size change together.",
+          "fix": "Click the small chain beside them first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are the shadows of a wide light soft?",
+      "options": [
+        "At the edge, only a part of the light is covered",
+        "Wide lights are weaker",
+        "The color is blue"
+      ],
+      "correct": 0,
+      "explanation": "Behind an edge you still see a piece of the screen. So it is neither dark nor bright there.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find AreaLight3D?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ AreaLight3D",
+        "Scene dock ▸ + ▸ NavigationAgent3D",
+        "Scene dock ▸ + ▸ NavigationRegion3D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ Main ▸ + ▸ AreaLight3D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Main and add an AreaLight3D. Name it ScreenLight.",
+        "Set Position to −2.4, 2.1 and −3.2, and Rotation Y to 180. Then it shines into the room.",
+        "Open Area and set Range to 9. Release the chain beside Size, and write 2.4 and 1.4.",
+        "Write 8cbfff as the color, set Energy to 4 and switch Shadow on."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Main and add an AreaLight3D. Name it ScreenLight. 2. Set Position to −2.4, 2.1 and −3.2, and Rotation Y to 180. Then it shines into the room. 3. Open Area and set Range to 9. Release the chain beside Size, and write 2.4 and 1.4. 4. Write 8cbfff as the color, set Energy to 4 and switch Shadow on.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-3-s2.zip"
+}

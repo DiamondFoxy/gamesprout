@@ -49,6 +49,13 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course 3D Lighting in Godot**
+
+- It needs Godot 4.8, because of the area light. It was recorded and tested only on Windows with the Forward+ renderer. SDFGI and volumetric fog do not work with the other renderers.
+- The finished projects of the two tasks about baked light hold no baked picture. The learner presses Bake Lightmaps once. The lesson says so.
+- The times are from an RTX 5070 Ti at 960 × 540. A phone or an old computer was not measured.
+- The scenes are made of simple shapes. Lighting real models and characters was not shown.
+
 **Course 2D Lighting in Godot**
 
 - Recorded and tested with Godot 4.8 on Windows with the Forward+ renderer. Other renderers and older versions were not tried. Names in the Inspector can differ.

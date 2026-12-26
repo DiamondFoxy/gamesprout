@@ -10,6 +10,7 @@ const courses = [
   { course: "gdscript-for-beginners", engine: "Godot", lessons: 12 },
   { course: "luau-for-beginners", engine: "Roblox Studio", lessons: 12 },
   { course: "2d-lighting-in-godot", engine: "Godot", lessons: 7 },
+  { course: "3d-lighting-in-godot", engine: "Godot", lessons: 9 },
 ];
 const goalOf = (id: string) =>
   (
@@ -159,6 +160,8 @@ for (const [words, title] of [
   ["luau", "Luau for Beginners"],
   ["normal map", "Surfaces and light masks"],
   ["canvasmodulate", "Darkness and lamps"],
+  ["lightmap", "Baked light"],
+  ["reflectionprobe", "Mirrors and beams"],
   ["الإشارات", "Signals"],
   ["git branch", "Keep every version with Git"],
   ["فهم رسائل الخطأ", "Understand error messages"],

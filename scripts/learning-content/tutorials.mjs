@@ -11,6 +11,7 @@ import blender from "./tutorials-blender.mjs";
 import ownEngine from "./tutorials-own-engine.mjs";
 import gdscript from "./tutorials-gdscript.mjs";
 import light2d from "./tutorials-light-2d.mjs";
+import light3d from "./tutorials-light-3d.mjs";
 import luau from "./tutorials-luau.mjs";
 import vscode from "./tutorials-vscode.mjs";
 import roblox from "./tutorials-roblox.mjs";
@@ -32,4 +33,5 @@ export const tutorials = {
   ...gdscript,
   ...luau,
   ...light2d,
+  ...light3d,
 };

@@ -1,0 +1,169 @@
+{
+  "id": "3d-lighting-in-godot-9-s2",
+  "kind": "tutorial",
+  "title": "Film light and time: Let a day pass in 3D",
+  "parent": "3d-lighting-in-godot-9",
+  "order": 2,
+  "what": {
+    "goal": "Write a script that moves the sun, the sky and the lamp at the door.",
+    "why": "A moving sun makes a world alive, and the player feels the time.",
+    "result": "Morning, noon, evening and night in twelve seconds.",
+    "image": "/learning/tasks/3d-lighting-in-godot-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Moving sun",
+      "breadcrumb": [["Scene dock", "Sun", "Attach Script"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-9-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Sun and give it a script. Switch Template off.",
+          "where": "Scene dock ▸ Attach Script",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-9-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write down the length of a day, and let the time run from 0 to 1.",
+          "where": "Script ▸ sun.gd",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-9-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const DAY_LENGTH := 12.0\n\nvar time := 0.05\n\nfunc _process(delta):\n\ttime = fmod(time + delta / DAY_LENGTH, 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "Length and time",
+              "box": [23.83, 23.19, 16.95, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Turn the sun. height says how high it stands, and gives strength and color.",
+          "where": "Script ▸ sun.gd",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-9-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\trotation.x = -time * TAU\n\tvar height := sin(time * TAU)\n\tlight_energy = clampf(height * 4.0, 0.0, 1.2)\n\tlight_color = Color(\"ff9a5c\").lerp(Color(\"fff4e0\"), clampf(height * 2.0, 0.0, 1.0))"
+          },
+          "highlight": [
+            {
+              "label": "Turn the sun",
+              "box": [23.83, 43.19, 23.05, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Make the sky dark at night, and switch the lamp on.",
+          "where": "Script ▸ sun.gd",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-9-s2-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar day := clampf(height * 2.0 + 0.2, 0.04, 1.0)\n\t$\"../World\".environment.background_energy_multiplier = day\n\t$\"../DoorLight\".light_energy = clampf(1.0 - height * 5.0, 0.0, 1.0) * 3.0"
+          },
+          "highlight": [
+            {
+              "label": "Sky and lamp",
+              "box": [23.83, 56.53, 52.89, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-9-s2-5.jpg",
+          "see": "The shadows turn, and in the evening the lamp goes on.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "At night the lamp is the brightest place, and at noon it is off.",
+      "mistakes": [
+        {
+          "problem": "The night is as bright as the day.",
+          "fix": "The sky still gives light. background_energy_multiplier has to fall at night."
+        },
+        {
+          "problem": "Shadows tremble while the sun moves.",
+          "fix": "This is seen most with a very short day. A longer day hides it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Can you bake the light of this sun?",
+      "options": [
+        "No, because it moves",
+        "Yes, with Quality High",
+        "Only at night"
+      ],
+      "correct": 0,
+      "explanation": "Baked light is for lamps that stand still. For a moving sun, use the sky, or SDFGI on strong computers.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Moving sun?",
+      "options": [
+        "Scene dock ▸ Sun ▸ Attach Script",
+        "Project ▸ Project Settings ▸ Application ▸ Run ▸ Main Scene",
+        "Scene dock ▸ + ▸ ProgressBar"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ Sun ▸ Attach Script. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Sun and give it a script. Switch Template off.",
+        "Write down the length of a day, and let the time run from 0 to 1.",
+        "Turn the sun. height says how high it stands, and gives strength and color.",
+        "Make the sky dark at night, and switch the lamp on."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Sun and give it a script. Switch Template off. 2. Write down the length of a day, and let the time run from 0 to 1. 3. Turn the sun. height says how high it stands, and gives strength and color. 4. Make the sky dark at night, and switch the lamp on.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-9-s2.zip"
+}

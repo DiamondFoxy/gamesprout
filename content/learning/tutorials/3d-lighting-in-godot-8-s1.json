@@ -1,0 +1,156 @@
+{
+  "id": "3d-lighting-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Bright light and the picture: Save the bright places",
+  "parent": "3d-lighting-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Use a tone mapper, so that strong light keeps its details.",
+    "why": "Real light is often a thousand times brighter than white on a screen. Without help, only stains are left.",
+    "result": "A strong lamp and a wall on which you still see the colors.",
+    "image": "/learning/tasks/3d-lighting-in-godot-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.8 or newer, with the project of this task. You can download it above the steps",
+      "In the 3D view, select Camera and switch Preview on. Then you see what the game shows",
+      "Switch the preview sun of the editor off, with the sun button above the 3D view"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Tonemap",
+      "breadcrumb": [["Inspector", "Environment", "Tonemap"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/3d-lighting-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "highlight": [
+        {
+          "label": "Environment",
+          "box": [88.59, 25.83, 10.78, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at the wall behind the lamp. It is one yellow spot, because its light is far beyond white.",
+          "where": "3D view",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-8-s1-step1.jpg",
+          "caption": [
+            "Godot counts light far beyond white. This is HDR. But a screen ends at white."
+          ]
+        },
+        {
+          "action": "Select World, open its Environment and then Tonemap.",
+          "where": "Inspector ▸ Environment ▸ Tonemap",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Environment",
+              "box": [88.59, 25.83, 10.78, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Set Mode to Filmic.",
+          "where": "Inspector ▸ Environment ▸ Tonemap ▸ Mode",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-8-s1-2.jpg",
+          "see": "The colors change, but the spot stays. Not every mode helps here.",
+          "highlight": [
+            {
+              "label": "Mode",
+              "box": [88.75, 73.61, 9.61, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Now choose AgX, and set Exposure to 0.9.",
+          "where": "Inspector ▸ Environment ▸ Tonemap ▸ Mode and Exposure",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-8-s1-3.jpg",
+          "see": "Bright colors slowly turn white, as in a photo.",
+          "highlight": [
+            {
+              "label": "Exposure",
+              "box": [88.75, 77.92, 9.61, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Save with Ctrl+S and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-lighting-in-godot-8-s1-4.jpg",
+          "see": "A strong lamp without stains.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "There is no yellow stain, and you still see the edges of the room.",
+      "mistakes": [
+        {
+          "problem": "The colors look pale.",
+          "fix": "AgX is gentle with colors. Raise the saturation in Adjustments, or take ACES."
+        },
+        {
+          "problem": "All my lights look wrong now.",
+          "fix": "Choose the tone mapper first and set your lights afterwards."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a tone mapper do?",
+      "options": [
+        "It brings light beyond white into what a screen can show",
+        "It makes all lamps weaker",
+        "It adds a sky"
+      ],
+      "correct": 0,
+      "explanation": "HDR means that Godot counts with such bright light. The tone mapper is the last step to the screen.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Tonemap?",
+      "options": [
+        "Inspector ▸ Material ▸ New ShaderMaterial",
+        "Inspector ▸ Environment ▸ Tonemap",
+        "Inspector ▸ Material ▸ ShaderMaterial ▸ Shader"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Environment ▸ Tonemap. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at the wall behind the lamp. It is one yellow spot, because its light is far beyond white.",
+        "Select World, open its Environment and then Tonemap.",
+        "Set Mode to Filmic.",
+        "Now choose AgX, and set Exposure to 0.9."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at the wall behind the lamp. It is one yellow spot, because its light is far beyond white. 2. Select World, open its Environment and then Tonemap. 3. Set Mode to Filmic. 4. Now choose AgX, and set Exposure to 0.9.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-lighting-in-godot-8-s1.zip"
+}
