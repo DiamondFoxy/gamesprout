@@ -9,6 +9,7 @@
 - The app ignores online content that is older than its own lessons. Before, the public content (version 9) would have hidden 12 new lessons about game AI, multiplayer and audio.
 - `pnpm content:check` fails when lessons changed but the content version did not. A release runs it too.
 - `scripts/update-smoke.mjs` installs 0.9.12, makes a learner's data, installs the new version over it and checks the data.
+- Windows packages of 0.10.0 are in `release/0.10.0`, which Git ignores. They are unsigned test files with folder names of this computer inside, so they are not for sharing. GitHub builds the signed ones.
 - Online content downloads several files at a time. One by one took more than a minute.
 
 ## Checkpoint 049 (25 December 2026)

@@ -28,7 +28,14 @@ In checkpoint 011 this test failed in two of its first four runs. In the failure
 - The first run showed two faults. 0.9.12 did not save anything to its database after a passed check, and the new version had the same fault. The public content (version 9) replaced three courses and would have hidden 12 lessons.
 - After the fix: the learner is still signed in, the theme and the passed section are kept, and all data is in the database. The older content does not hide lessons. A backup made with 0.9.12 before the first check can be restored, and a new backup brings the passed checks back.
 - The installers were run one over the other. The update inside the app needs signed files, so it can only be tested after publishing.
-- Only a debug build was updated. The release build was opened on its own.
+- The test passed with a debug build and with a release build of 0.10.0. The 0.9.12 in it was built from the tag, and is not the signed file that people downloaded.
+
+**Windows package** (checkpoint 050)
+
+- Built from a clean checkout without keys or a `.env` file: setup 31.4 MB, MSI 32.6 MB and the single program file 41.3 MB. The programs say version 0.10.0. None of them is signed.
+- The MSI was unpacked and holds the app. The package itself was not installed or opened, because it would use the data of the GameSprout that is installed on this computer. The release build in the update test has the same code with another name.
+- In the same clean checkout, the format check, the unit tests, the lesson check and the sign-in test of the GitHub workflow pass. Its last run on GitHub, on 17 December, stopped at the format check.
+- Linux and Android packages of 0.10.0 were not built. GitHub builds them when the version is published.
 
 **Colour themes on the main pages** (checkpoint 049)
 
