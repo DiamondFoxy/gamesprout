@@ -61,7 +61,7 @@ const plan = [
     ],
   ],
   ["Subtitles and accessibility", 3, []],
-  ["Visual Studio Code", 2, []],
+  ["Visual Studio Code", 2, ["Visual Studio Code for Games"]],
 ];
 const courses = readFileSync("content/paths.txt", "utf8")
   .split(/\r?\n/)

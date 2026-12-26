@@ -35,6 +35,7 @@ for (const id of ids) {
     before = [],
     steps,
     makes = {},
+    part = false,
   } = await lesson(id);
   // Godot remembers choices, so each video starts with fresh settings.
   const own = home + "/app/editor_data";
@@ -129,6 +130,8 @@ for (const id of ids) {
     if (made.replaceAll("\r\n", "\n").trimEnd() !== text.trimEnd())
       throw Error(`${id}: ${name} is not as planned:\n${made}`);
   }
-  if (!only) finish({ id, engine: "godot", out, steps });
+  // A part is put before the recording of another program.
+  if (part) fs.writeFileSync(out + ".steps.json", JSON.stringify(steps));
+  else if (!only) finish({ id, engine: "godot", out, steps });
   console.log(id, "ok", JSON.parse(fs.readFileSync(out + ".json")).seconds);
 }

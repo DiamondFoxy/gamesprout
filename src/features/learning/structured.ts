@@ -5,19 +5,21 @@
  * admin edits or by the public content feed.
  */
 export const engineIds = ["visual", "unity", "unreal", "godot"] as const;
-/** Roblox Studio, GameMaker, Clickteam Fusion, Blender and the learner's own engine have their own lessons; the shared lessons don't cover them. */
+/** Roblox Studio, GameMaker, Clickteam Fusion, Blender, the learner's own engine and VS Code have their own lessons; the shared lessons don't cover them. */
 export type EngineId =
   | (typeof engineIds)[number]
   | "roblox"
   | "gamemaker"
   | "clickteam"
   | "blender"
-  | "custom";
+  | "custom"
+  | "vscode";
 export const engineNames: Record<EngineId, string> = {
   gamemaker: "GameMaker",
   clickteam: "Clickteam Fusion",
   blender: "Blender",
   custom: "Visual Studio",
+  vscode: "VS Code",
   visual: "Our Visual Editor",
   unity: "Unity 6 LTS",
   unreal: "Unreal 5.4+",
@@ -29,6 +31,7 @@ export const engineShort: Record<EngineId, string> = {
   clickteam: "Clickteam",
   blender: "Blender",
   custom: "Visual Studio",
+  vscode: "VS Code",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -43,7 +46,7 @@ export const kindFolders: Record<ItemKind, string> = {
 };
 
 export interface Snippet {
-  /** csharp (Unity), blueprint / cpp (Unreal, own engine), gdscript (Godot), luau (Roblox), gml (GameMaker), events (Clickteam rows), nodes (our editor) */
+  /** csharp (Unity), blueprint / cpp (Unreal, own engine), gdscript (Godot), luau (Roblox), gml (GameMaker), events (Clickteam rows), nodes (our editor), javascript, html, json and shell (VS Code) */
   lang:
     | "csharp"
     | "cpp"
@@ -53,6 +56,10 @@ export interface Snippet {
     | "gml"
     | "events"
     | "nodes"
+    | "javascript"
+    | "html"
+    | "json"
+    | "shell"
     | "text";
   text: string;
 }

@@ -1,0 +1,177 @@
+{
+  "id": "visual-studio-code-for-games-8-s2",
+  "kind": "tutorial",
+  "title": "Write tidy code faster: Write faster with four shortcuts",
+  "parent": "visual-studio-code-for-games-8",
+  "order": 2,
+  "what": {
+    "goal": "Copy, move, comment out and change many words at once, and give each star a colour.",
+    "why": "Your ideas are faster than your fingers. A few shortcuts close the gap.",
+    "result": "Every new star has one of three colours.",
+    "image": "/learning/tasks/visual-studio-code-for-games-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Write tidy code faster: Tidy a script"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Copy Line Down",
+      "breadcrumb": [["Selection", "Copy Line Down"]],
+      "panel": "Selection menu",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-8-s2-2.jpg",
+      "notes": "On a Mac: Option in place of Alt, and Cmd in place of Ctrl. The menu Selection shows all of these shortcuts.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/editing/codebasics",
+      "highlight": [
+        {
+          "label": "Copied line",
+          "box": [33.36, 46.11, 31.64, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "In index.html, click the line of star.js and press Shift+Alt+Down. Change star to colours in the copy and save.",
+          "where": "index.html ▸ line 11",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-8-s2-1.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <script src=\"scripts/player.js\"></script>\n    <script src=\"scripts/star.js\"></script>\n    <script src=\"scripts/colours.js\"></script>\n    <script src=\"scripts/game.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-8-s2-2.jpg",
+              "caption": ["Copied line"]
+            }
+          ]
+        },
+        {
+          "action": "In colours.js, double-click list. Press Ctrl+D twice, type colours and save.",
+          "where": "scripts ▸ colours.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-8-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const colours = [\"#ffd85e\", \"#ff8fa3\", \"#7ee8c7\"];\nfunction randomColour() {\n    const n = Math.floor(Math.random() * colours.length);\n    return colours[n]\n}"
+          },
+          "see": "All three places changed together.",
+          "highlight": [
+            {
+              "label": "colours.js",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "In star.js, give the star a colour and choose a new one in newStar. Alt+Up moves the new line up. Save.",
+          "where": "scripts ▸ star.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-8-s2-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const star = { x: 320, y: 0, size: 14, colour: \"\", fallSpeed: 140 };\n\nfunction newStar() {\n  star.x = 20 + Math.random() * (canvas.width - 40);\n  star.colour = randomColour();\n  star.y = 0;\n}"
+          },
+          "highlight": [
+            {
+              "label": "star.js",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "In game.js, click line 22 and press Ctrl+Slash. Write the new line below it and save.",
+          "where": "scripts ▸ game.js ▸ line 22",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-8-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  // pen.fillStyle = \"#ffd85e\";\n  pen.fillStyle = star.colour;"
+          },
+          "see": "The old line is grey. It is kept, but it does not run.",
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-8-s2-6.jpg",
+              "caption": ["Old and new"]
+            }
+          ]
+        },
+        {
+          "action": "Press F5 and catch some stars.",
+          "where": "Run ▸ Start Debugging",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-8-s2-step5.jpg",
+          "see": "Yellow, pink and green stars.",
+          "caption": ["To practise, add a fourth colour to the list."]
+        }
+      ],
+      "check": "The stars have different colours.",
+      "mistakes": [
+        {
+          "problem": "The game stays dark, and the message names randomColour.",
+          "fix": "index.html has to load colours.js before game.js."
+        },
+        {
+          "problem": "Ctrl+D also selected a word you did not want.",
+          "fix": "Press Ctrl+U to take back the last one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does Ctrl+Slash do to a line of code?",
+      "options": [
+        "It turns the line into a comment, so it does not run",
+        "It deletes the line",
+        "It copies the line"
+      ],
+      "correct": 0,
+      "explanation": "The line stays there for later. Press Ctrl+Slash again to bring it back.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Copy Line Down?",
+      "options": [
+        "File ▸ Open Folder",
+        "Selection ▸ Copy Line Down",
+        "Explorer ▸ New Folder"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Selection ▸ Copy Line Down. It is in the Selection menu.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "In index.html, click the line of star.js and press Shift+Alt+Down. Change star to colours in the copy and save.",
+        "In colours.js, double-click list. Press Ctrl+D twice, type colours and save.",
+        "In star.js, give the star a colour and choose a new one in newStar. Alt+Up moves the new line up. Save.",
+        "In game.js, click line 22 and press Ctrl+Slash. Write the new line below it and save."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. In index.html, click the line of star.js and press Shift+Alt+Down. Change star to colours in the copy and save. 2. In colours.js, double-click list. Press Ctrl+D twice, type colours and save. 3. In star.js, give the star a colour and choose a new one in newStar. Alt+Up moves the new line up. Save. 4. In game.js, click line 22 and press Ctrl+Slash. Write the new line below it and save.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

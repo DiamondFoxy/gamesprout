@@ -1,0 +1,164 @@
+{
+  "id": "visual-studio-code-for-games-3-s2",
+  "kind": "tutorial",
+  "title": "Organise your scripts: Find your way in the code",
+  "parent": "visual-studio-code-for-games-3",
+  "order": 2,
+  "what": {
+    "goal": "Jump to any file, function or word, and rename something everywhere at once.",
+    "why": "In a real project you read code far more often than you write it.",
+    "result": "All scripts are connected, and fall is now called fallSpeed.",
+    "image": "/learning/tasks/visual-studio-code-for-games-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Organise your scripts: Split the code into files"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Go to Definition",
+      "breadcrumb": [["Go", "Go to Definition"]],
+      "panel": "Go menu",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s2-3.jpg",
+      "notes": "On a Mac, press Cmd where a step says Ctrl.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/editing/editingevolved",
+      "highlight": [
+        {
+          "label": "starIsCaught",
+          "box": [33.36, 36.94, 15.78, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make jsconfig.json next to index.html, paste this and save. It says that the scripts belong together and should be checked.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s2-1.jpg",
+          "code": {
+            "lang": "json",
+            "text": "{\n  \"compilerOptions\": { \"checkJs\": true, \"strict\": false },\n  \"include\": [\"scripts\"]\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+P, type game.js and press Enter.",
+          "where": "Go ▸ Go to File",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Quick Open",
+              "box": [27.11, 6.39, 45.94, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Click starIsCaught in line 9 and press F12. Press Alt+Left to come back.",
+          "where": "game.js ▸ starIsCaught",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s2-3.jpg",
+          "see": "star.js opens at the function.",
+          "highlight": [
+            {
+              "label": "starIsCaught",
+              "box": [33.36, 36.94, 15.78, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+Shift+F and type score.",
+          "where": "Search",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s2-4.jpg",
+          "see": "Every line with this word, in every file.",
+          "highlight": [
+            {
+              "label": "Results",
+              "box": [3.83, 19.44, 23.28, 75.28]
+            }
+          ]
+        },
+        {
+          "action": "Open star.js and click fall in line 1. Press F2, type fallSpeed and press Enter. Save.",
+          "where": "star.js ▸ fall",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s2-5.jpg",
+          "see": "The name changed in line 9 too.",
+          "highlight": [
+            {
+              "label": "star.js",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s2-6.jpg",
+              "caption": ["Changed too"]
+            }
+          ]
+        }
+      ],
+      "check": "F12 on starIsCaught opens star.js, and the word fall is gone from line 9.",
+      "mistakes": [
+        {
+          "problem": "F12 says that no definition was found.",
+          "fix": "jsconfig.json has another name or is in the folder scripts. It belongs next to index.html."
+        },
+        {
+          "problem": "After the rename the star does not fall.",
+          "fix": "Save all files with File ▸ Save All. One of them still has the old name."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is F2 better than search and replace for a new name?",
+      "options": [
+        "It changes only this thing, not other words with the same letters",
+        "It is the only way that works",
+        "It makes the game faster"
+      ],
+      "correct": 0,
+      "explanation": "Search and replace would turn “falling” into “fallSpeeding”. Rename Symbol understands the code.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Go to Definition?",
+      "options": [
+        "Explorer ▸ Right-click ▸ Compare with Selected",
+        "Go ▸ Go to Definition",
+        "File ▸ Open Folder"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Go ▸ Go to Definition. It is in the Go menu.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make jsconfig.json next to index.html, paste this and save. It says that the scripts belong together and should be checked.",
+        "Press Ctrl+P, type game.js and press Enter.",
+        "Click starIsCaught in line 9 and press F12. Press Alt+Left to come back.",
+        "Press Ctrl+Shift+F and type score."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make jsconfig.json next to index.html, paste this and save. It says that the scripts belong together and should be checked. 2. Press Ctrl+P, type game.js and press Enter. 3. Click starIsCaught in line 9 and press F12. Press Alt+Left to come back. 4. Press Ctrl+Shift+F and type score.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

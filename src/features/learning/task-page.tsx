@@ -22,6 +22,10 @@ import {
 } from "lucide-react";
 import hljs from "highlight.js/lib/core";
 import csharp from "highlight.js/lib/languages/csharp";
+import bash from "highlight.js/lib/languages/bash";
+import javascript from "highlight.js/lib/languages/javascript";
+import json from "highlight.js/lib/languages/json";
+import xml from "highlight.js/lib/languages/xml";
 import cpp from "highlight.js/lib/languages/cpp";
 import gml from "highlight.js/lib/languages/gml";
 import lua from "highlight.js/lib/languages/lua";
@@ -58,6 +62,10 @@ hljs.registerLanguage("csharp", csharp);
 hljs.registerLanguage("cpp", cpp);
 hljs.registerLanguage("gml", gml);
 hljs.registerLanguage("lua", lua);
+hljs.registerLanguage("bash", bash);
+hljs.registerLanguage("javascript", javascript);
+hljs.registerLanguage("json", json);
+hljs.registerLanguage("xml", xml);
 hljs.registerLanguage("python", python);
 
 const languageNames: Record<Snippet["lang"], string> = {
@@ -69,6 +77,10 @@ const languageNames: Record<Snippet["lang"], string> = {
   gml: "GML",
   events: msg("Events"),
   nodes: msg("Visual Editor nodes"),
+  javascript: "JavaScript",
+  html: "HTML",
+  json: "JSON",
+  shell: msg("Terminal"),
   text: msg("Text"),
 };
 const highlightAs: Partial<Record<Snippet["lang"], string>> = {
@@ -77,6 +89,10 @@ const highlightAs: Partial<Record<Snippet["lang"], string>> = {
   gdscript: "python",
   luau: "lua",
   gml: "gml",
+  javascript: "javascript",
+  html: "xml",
+  json: "json",
+  shell: "bash",
 };
 
 const fileEndings: Partial<Record<Snippet["lang"], string>> = {
@@ -85,6 +101,9 @@ const fileEndings: Partial<Record<Snippet["lang"], string>> = {
   gdscript: "gd",
   luau: "luau",
   gml: "gml",
+  javascript: "js",
+  html: "html",
+  json: "json",
 };
 
 /** Clickteam events: a "When:" line starts a row, the other lines are its actions. */
@@ -179,7 +198,11 @@ function Highlights({ boxes }: { boxes?: { label: string; box: number[] }[] }) {
           className={
             "task-shot-box" +
             (y < 6 ? " is-top" : "") +
-            (x > 60 ? " is-end" : "")
+            // On a phone one letter is about 2% of the picture. A long label
+            // near the middle would leave the page.
+            (x > 60 || (x + label.length * 2.2 > 100 && x + w > 50)
+              ? " is-end"
+              : "")
           }
           style={{
             left: x + "%",

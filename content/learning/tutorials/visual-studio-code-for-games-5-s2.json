@@ -1,0 +1,177 @@
+{
+  "id": "visual-studio-code-for-games-5-s2",
+  "kind": "tutorial",
+  "title": "Use the terminal: Run a small tool",
+  "parent": "visual-studio-code-for-games-5",
+  "order": 2,
+  "what": {
+    "goal": "Write a tool that makes places for stars, and let it run again by itself.",
+    "why": "Small tools save work: they can make levels, count words or change a hundred files.",
+    "result": "A tool that prints as many star places as you ask for.",
+    "image": "/learning/tasks/visual-studio-code-for-games-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Node.js, free from nodejs.org",
+      "Run your first commands"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Terminal",
+      "breadcrumb": [["Terminal", "New Terminal"]],
+      "panel": "Terminal menu",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-5-s2-6.jpg",
+      "notes": "Node.js runs JavaScript without a browser. Close VS Code and open it again after you install it.",
+      "verified": true,
+      "docs": "https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line",
+      "highlight": [
+        {
+          "label": "Terminal",
+          "box": [29.14, 60.69, 69.38, 32.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Ask for the version of Node.js.",
+          "where": "Terminal",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-5-s2-1.jpg",
+          "code": {
+            "lang": "shell",
+            "text": "node --version"
+          },
+          "see": "A number, such as v24.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-5-s2-2.jpg",
+              "caption": ["Version"]
+            }
+          ]
+        },
+        {
+          "action": "Make the file tools/stars.js, paste this and save.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-5-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Prints places for stars. Run it with: node tools/stars.js 5\nconst count = Number(process.argv[2] ?? 3);\n\nfor (let i = 1; i <= count; i++) {\n  const x = Math.round(20 + Math.random() * 600);\n  console.log(`Star ${i}: x = ${x}`);\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-5-s2-4.jpg",
+              "caption": ["Number of stars"]
+            }
+          ]
+        },
+        {
+          "action": "Run it. The 5 at the end tells how many stars you want.",
+          "where": "Terminal",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-5-s2-5.jpg",
+          "code": {
+            "lang": "shell",
+            "text": "node tools/stars.js 5"
+          },
+          "see": "Five lines with places.",
+          "highlight": [
+            {
+              "label": "Five places",
+              "box": [29.14, 60.69, 69.38, 32.22]
+            }
+          ]
+        },
+        {
+          "action": "Run it with --watch. Then change Star to Star number in the script and save.",
+          "where": "Terminal",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-5-s2-step4.jpg",
+          "code": {
+            "lang": "shell",
+            "text": "node --watch tools/stars.js 5"
+          },
+          "see": "The tool runs again each time you save.",
+          "caption": ["The terminal shows the new text at once."]
+        },
+        {
+          "action": "Click in the terminal and press Ctrl+C to stop it.",
+          "where": "Terminal",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-5-s2-6.jpg",
+          "see": "You can write commands again.",
+          "highlight": [
+            {
+              "label": "Terminal",
+              "box": [29.14, 60.69, 69.38, 32.22]
+            }
+          ]
+        }
+      ],
+      "check": "node tools/stars.js 3 prints exactly three lines.",
+      "mistakes": [
+        {
+          "problem": "The word node is not recognised.",
+          "fix": "Node.js is not installed, or VS Code was open while you installed it. Close VS Code and open it again."
+        },
+        {
+          "problem": "It says “Cannot find module”.",
+          "fix": "You are in another folder. Go back to star-game with cd .."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A program in the terminal does not end. What do you press?",
+      "options": ["Ctrl+C", "Ctrl+S", "The space bar"],
+      "correct": 0,
+      "explanation": "Ctrl+C stops nearly every program in a terminal.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Terminal?",
+      "options": [
+        "Activity Bar ▸ Extensions",
+        "Terminal ▸ New Terminal",
+        "Run ▸ Start Debugging"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Terminal ▸ New Terminal. It is in the Terminal menu.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Ask for the version of Node.js.",
+        "Make the file tools/stars.js, paste this and save.",
+        "Run it. The 5 at the end tells how many stars you want.",
+        "Run it with --watch. Then change Star to Star number in the script and save."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Ask for the version of Node.js. 2. Make the file tools/stars.js, paste this and save. 3. Run it. The 5 at the end tells how many stars you want. 4. Run it with --watch. Then change Star to Star number in the script and save.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

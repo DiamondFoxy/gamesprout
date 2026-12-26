@@ -1,0 +1,183 @@
+{
+  "id": "visual-studio-code-for-games-2-s2",
+  "kind": "tutorial",
+  "title": "Make your first project: Draw the player with a script",
+  "parent": "visual-studio-code-for-games-2",
+  "order": 2,
+  "what": {
+    "goal": "Write a script that draws the player and change it while you watch.",
+    "why": "The page only holds things. The script tells them what to do.",
+    "result": "A purple bar on a dark field, with the code beside it.",
+    "image": "/learning/tasks/visual-studio-code-for-games-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Make your first project: Make a folder and a page"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Split Right",
+      "breadcrumb": [["Tab of game.js", "Split Right"]],
+      "panel": "Tab of game.js",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-8.jpg",
+      "notes": "Ctrl+B hides and shows the Explorer when you need more room.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/debugtest/integrated-browser",
+      "highlight": [
+        {
+          "label": "Split Right",
+          "box": [31.64, 59.03, 25.78, 3.33]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make a second file and name it game.js.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Paste this code and save. It finds the drawing area, describes the player and draws it.",
+          "where": "game.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-2.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const canvas = document.querySelector(\"canvas\");\nconst pen = canvas.getContext(\"2d\");\nconst player = { x: 290, y: 320, width: 60, height: 16 };\n\npen.fillStyle = \"#7c6cf2\";\npen.fillRect(player.x, player.y, player.width, player.height);"
+          },
+          "highlight": [
+            {
+              "label": "Drawing area",
+              "box": [33.36, 12.5, 32.97, 6.11]
+            }
+          ]
+        },
+        {
+          "action": "In index.html, replace the heading with these two lines. The canvas has to come first.",
+          "where": "index.html",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-3.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <canvas width=\"640\" height=\"360\" style=\"background: #1f1f3d\"></canvas>\n    <script src=\"game.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-4.jpg",
+              "caption": ["New lines"]
+            }
+          ]
+        },
+        {
+          "action": "Right-click index.html and open it again.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-5.jpg",
+          "see": "A purple bar near the bottom of a dark field.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-6.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        },
+        {
+          "action": "Right-click the tab of game.js and choose Split Right. Change x from 290 to 40, save, and press Reload above the game.",
+          "where": "Tab of game.js ▸ Split Right",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-7.jpg",
+          "see": "The bar is on the left.",
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [27.58, 5, 7.97, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-8.jpg",
+              "caption": ["Split Right"]
+            },
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-2-s2-9.jpg",
+              "caption": ["Reload"]
+            }
+          ]
+        }
+      ],
+      "check": "The bar moves when you change x, save and reload.",
+      "mistakes": [
+        {
+          "problem": "The field is dark, but there is no bar.",
+          "fix": "The name in the script line has to be exactly the name of the file, with the same capital letters."
+        },
+        {
+          "problem": "There is no dark field.",
+          "fix": "Check that the canvas line is between the body tags and that index.html was saved."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the canvas line come before the script line?",
+      "options": [
+        "The script looks for the canvas as soon as it starts",
+        "The lines are in the order of the alphabet",
+        "The canvas is bigger"
+      ],
+      "correct": 0,
+      "explanation": "The browser reads a page from top to bottom. A script cannot find something that is not there yet.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Split Right?",
+      "options": [
+        "View ▸ Problems",
+        "Tab of game.js ▸ Split Right",
+        "Right-click in the script ▸ Format Document"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Tab of game.js ▸ Split Right. It is in the Tab of game.js.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make a second file and name it game.js.",
+        "Paste this code and save. It finds the drawing area, describes the player and draws it.",
+        "In index.html, replace the heading with these two lines. The canvas has to come first.",
+        "Right-click index.html and open it again."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make a second file and name it game.js. 2. Paste this code and save. It finds the drawing area, describes the player and draws it. 3. In index.html, replace the heading with these two lines. The canvas has to come first. 4. Right-click index.html and open it again.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

@@ -1,5 +1,6 @@
 import { makeExercises, makeQuestions } from "./seed-checks.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { tutorials } from "./learning-content/tutorials.mjs";
 const read = (name) =>
   readFileSync(new URL("../content/" + name, import.meta.url), "utf8")
     .trim()
@@ -40,6 +41,9 @@ const paths = read("paths.txt").map((line, position) => {
       title === "Variables and state"
         ? "int score = 0;\nbool roundEnded = false;\nscore += 10;"
         : "";
+    // A lesson with two tasks of its own names them. The others test the first.
+    const written = tutorials[id + "-" + (index + 1)];
+    const other = written?.second;
     return {
       id: id + "-" + (index + 1),
       path_id: id,
@@ -49,18 +53,19 @@ const paths = read("paths.txt").map((line, position) => {
       pro,
       steps: [
         {
-          title: "Try it",
+          title: other ? written.task : "Try it",
           text,
           image: pictures.get("step:" + id + "-" + (index + 1) + ":0") ?? "",
           code,
           language: code ? "csharp" : "plaintext",
         },
         {
-          title: "Review your result",
+          title: other ? other.task : "Review your result",
           text:
+            other?.goal ??
             "Run the exercise for " +
-            title.toLowerCase() +
-            " twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+              title.toLowerCase() +
+              " twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
           image: pictures.get("step:" + id + "-" + (index + 1) + ":1") ?? "",
           code: "",
           language: "plaintext",

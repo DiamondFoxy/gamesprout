@@ -48,6 +48,20 @@ In `src-tauri`, run `cargo test --lib`. Build with `VITE_UNLOCK_PRO_TESTING=fals
 
 It uses its own data folder, `com.gamedev.learning.ai-smoke`, so real progress is safe.
 
+## Record task videos in VS Code
+
+```
+node scripts/videos/vscode/record.mjs --try <task id>
+node scripts/videos/vscode/record.mjs <task id>
+node scripts/learning-content/build.mjs
+node scripts/content-status.mjs
+```
+
+1. Write `scripts/videos/vscode/lessons/<task id>.mjs`. `files` is the project at the start, and `makes` the files that must exist at the end.
+2. `--try` keeps a picture at each sentence in `C:\dev\gs-media\vscode-rec\out`. `--slot=2` lets a second one run at the same time.
+3. A label in `v.click`, `v.show` or `v.point` makes a picture for the written step. They are listed in `scripts/videos/vscode/pictures.json`.
+4. Watch every video before you commit it.
+
 ## Record task videos in Godot
 
 ```
@@ -77,6 +91,7 @@ One video takes about 1.5 to 2.5 minutes to record and 0.5 to 1.3 MB. Writing an
 | Free resources                      | `content/resources.json`, page in `src/features/resources/`                                                                                                                                                                                     |
 | Physics, Animation, Cinematics Labs | `src/features/physics/`, `src/features/animation/`, `src/features/cinematics/`: `model.ts` works out the movement, `lessons.ts` holds the text. Shared parts are in `src/features/workspace/`                                                   |
 | Courses                             | `content/paths.txt`, then `node scripts/seed.mjs`; tasks in `scripts/learning-content/`, then `pnpm content:build`. `engines` on a lesson limits it to those engines (see `tutorials-gamemaker.mjs`)                                            |
+| VS Code course                      | `scripts/learning-content/tutorials-vscode.mjs`, its code in `vscode-code.mjs`, videos in `scripts/videos/vscode/`. Recordings use `C:\dev\gs-media\vscode-rec` and make `C:\dev\Projects` again each time                                      |
 | Roblox test place and pictures      | `C:\dev\gs-media\roblox`                                                                                                                                                                                                                        |
 | GameMaker test game and pictures    | `C:\dev\gs-media\gamemaker` (`make-game.mjs`, `run.sh`, `crop.ps1`)                                                                                                                                                                             |
 | Clickteam test game and pictures    | `C:\dev\gs-media\clickteam` (`game\CoinHunt.mfa`, `crop.ps1`)                                                                                                                                                                                   |

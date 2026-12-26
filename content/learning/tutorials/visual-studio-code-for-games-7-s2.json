@@ -1,0 +1,172 @@
+{
+  "id": "visual-studio-code-for-games-7-s2",
+  "kind": "tutorial",
+  "title": "Understand error messages: Find an error in the running game",
+  "parent": "visual-studio-code-for-games-7",
+  "order": 2,
+  "what": {
+    "goal": "Find a mistake that shows only while the game runs.",
+    "why": "Every line can be right and the game can still be wrong. Then the running game tells you more than the editor.",
+    "result": "You found the missing script from one red message.",
+    "image": "/learning/tasks/visual-studio-code-for-games-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Understand error messages: Fix what VS Code underlines"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Debug Console",
+      "breadcrumb": [["View", "Debug Console"]],
+      "panel": "View menu",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-7-s2-3.jpg",
+      "notes": "Unity has the Console, Godot has the Debugger and Roblox Studio has the Output window. All show the kind, the reason and the place.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/nodejs/browser-debugging",
+      "highlight": [
+        {
+          "label": "Debug Console",
+          "box": [27.58, 59.58, 72.03, 35.83]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open index.html, click the line of star.js and press Ctrl+Shift+K. The line is gone. Save.",
+          "where": "index.html ▸ line 11",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-7-s2-1.jpg",
+          "see": "VS Code underlines nothing.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-7-s2-2.jpg",
+              "caption": ["Line 11"]
+            }
+          ]
+        },
+        {
+          "action": "Press F5.",
+          "where": "Run ▸ Start Debugging",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-7-s2-step2.jpg",
+          "see": "The field stays dark.",
+          "caption": ["Press F5. The game stays dark."]
+        },
+        {
+          "action": "Press Ctrl+Shift+Y and read the red message: the kind, the reason, then the place.",
+          "where": "View ▸ Debug Console",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-7-s2-3.jpg",
+          "code": {
+            "lang": "text",
+            "text": "Uncaught ReferenceError: newStar is not defined\n    at game.js:37"
+          },
+          "highlight": [
+            {
+              "label": "Debug Console",
+              "box": [27.58, 59.58, 72.03, 35.83]
+            }
+          ]
+        },
+        {
+          "action": "Click the place on the right. Then ask: where is newStar written, and who loads that file?",
+          "where": "Debug Console ▸ game.js:37",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-7-s2-4.jpg",
+          "see": "The line itself is right. The page does not load star.js.",
+          "highlight": [
+            {
+              "label": "The place",
+              "box": [92.66, 59.58, 6.02, 5.42]
+            }
+          ]
+        },
+        {
+          "action": "Press Shift+F5. Put the line back below player.js and save.",
+          "where": "index.html",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-7-s2-5.jpg",
+          "code": {
+            "lang": "html",
+            "text": "<script src=\"scripts/star.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [27.58, 5, 9.22, 4.31]
+            }
+          ]
+        },
+        {
+          "action": "Press F5 again.",
+          "where": "Run ▸ Start Debugging",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-7-s2-step6.jpg",
+          "see": "The game runs.",
+          "caption": [
+            "Unity, Godot and Roblox write errors in the same way: kind, reason and place."
+          ]
+        }
+      ],
+      "check": "The game runs, and the Debug Console has no red message.",
+      "mistakes": [
+        {
+          "problem": "The Debug Console is empty.",
+          "fix": "It shows messages only for a game that you started with F5."
+        },
+        {
+          "problem": "You change the line that the message names, and nothing gets better.",
+          "fix": "The message names the line where it was noticed. The reason can be in another file."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The message says “newStar is not defined”. What is most likely?",
+      "options": [
+        "The script with newStar was not loaded, or the name is misspelled",
+        "The computer is too slow",
+        "The star is outside the screen"
+      ],
+      "correct": 0,
+      "explanation": "“Not defined” means that nobody has told the browser what this name is.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Debug Console?",
+      "options": [
+        "File ▸ Open Folder",
+        "View ▸ Debug Console",
+        "Command Palette ▸ Git: Merge"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: View ▸ Debug Console. It is in the View menu.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open index.html, click the line of star.js and press Ctrl+Shift+K. The line is gone. Save.",
+        "Press F5.",
+        "Press Ctrl+Shift+Y and read the red message: the kind, the reason, then the place.",
+        "Click the place on the right. Then ask: where is newStar written, and who loads that file?"
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open index.html, click the line of star.js and press Ctrl+Shift+K. The line is gone. Save. 2. Press F5. 3. Press Ctrl+Shift+Y and read the red message: the kind, the reason, then the place. 4. Click the place on the right. Then ask: where is newStar written, and who loads that file?",
+      "review": 1
+    }
+  ],
+  "links": []
+}

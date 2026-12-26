@@ -8,31 +8,37 @@ const box = (page: Page) =>
 /** A task is one step of a lesson. The page of a lesson starts with step 1. */
 const lesson = "/lesson/godot-4-fundamentals-1";
 
-test("every task video plays, near its end too", async ({ page }) => {
-  await page.goto("/#/");
-  for (const id of ids) {
-    const played = await page.evaluate(async (id) => {
-      const video = document.createElement("video");
-      video.muted = true;
-      video.src = `/learning/tasks/${id}.mp4`;
-      document.body.append(video);
-      await new Promise((done, stop) => {
-        video.onloadedmetadata = done;
-        video.onerror = stop;
-      });
-      video.currentTime = video.duration - 1;
-      await video.play();
-      await new Promise((done) => (video.onended = done));
-      const { duration, videoWidth, videoHeight } = video;
-      video.remove();
-      return { duration, size: [videoWidth, videoHeight] };
-    }, id);
-    expect(played.size, id).toEqual([1920, 1080]);
-    expect(Math.abs(played.duration - videos[id].seconds), id).toBeLessThan(
-      0.2,
-    );
-  }
-});
+const groups = Array.from({ length: Math.ceil(ids.length / 10) }, (_, i) =>
+  ids.slice(i * 10, i * 10 + 10),
+);
+for (const [index, group] of groups.entries())
+  test(`task videos play, near their end too (${index + 1})`, async ({
+    page,
+  }) => {
+    await page.goto("/#/");
+    for (const id of group) {
+      const played = await page.evaluate(async (id) => {
+        const video = document.createElement("video");
+        video.muted = true;
+        video.src = `/learning/tasks/${id}.mp4`;
+        document.body.append(video);
+        await new Promise((done, stop) => {
+          video.onloadedmetadata = done;
+          video.onerror = stop;
+        });
+        video.currentTime = video.duration - 1;
+        await video.play();
+        await new Promise((done) => (video.onended = done));
+        const { duration, videoWidth, videoHeight } = video;
+        video.remove();
+        return { duration, size: [videoWidth, videoHeight] };
+      }, id);
+      expect(played.size, id).toEqual([1920, 1080]);
+      expect(Math.abs(played.duration - videos[id].seconds), id).toBeLessThan(
+        0.2,
+      );
+    }
+  });
 
 test("a task shows its video, with each step as a chapter", async ({
   page,

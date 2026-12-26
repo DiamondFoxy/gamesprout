@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 055 (26 December 2026)
+
+**Course: Visual Studio Code for Games** (section 9 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 12 lessons with two different tasks each, free for everyone. The learner builds one small web game from an empty folder to version 1.0.
+- It covers all 13 points of the brief: install, settings, projects, scripts and folders, extensions, terminal, debugging, error messages, formatting, Git, moving code in and out, and connecting an engine.
+- 24 task videos, one for each task, with every step as a chapter, English and Arabic subtitles, and marked buttons. Each step has a picture from the video.
+- `scripts/videos/vscode/` works the real VS Code with settings, extensions and a home folder of its own. VS Code hands over its own picture, so the rest of the computer can never be in it.
+- A lesson can now bring a second task of its own (`second` in the lesson files) in place of "Test and improve".
+- Code examples in JavaScript, HTML, JSON and terminal commands have colours, a name and the right file ending.
+
 ## Checkpoint 054 (26 December 2026)
 
 **Visual Studio Code (first part of section 9)**

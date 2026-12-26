@@ -1,0 +1,178 @@
+{
+  "id": "visual-studio-code-for-games-10-s1",
+  "kind": "tutorial",
+  "title": "Move code in and out: Take in new code safely",
+  "parent": "visual-studio-code-for-games-10",
+  "order": 1,
+  "what": {
+    "goal": "Compare a new version of a script with yours before you use it.",
+    "why": "Code from a friend, a website or an AI can remove something you need. Compare first, then decide.",
+    "result": "Stars that get faster with each catch, and you know why.",
+    "image": "/learning/tasks/visual-studio-code-for-games-10-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 23,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Keep every version with Git"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Compare with Selected",
+      "breadcrumb": [["Explorer", "Right-click", "Compare with Selected"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-5.jpg",
+      "notes": "You can also drag a file from your computer into the Explorer. In this app, Code Lab and My Code can import and download scripts.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/sourcecontrol/overview",
+      "highlight": [
+        {
+          "label": "Compare with Selected",
+          "box": [11.25, 58.19, 25.78, 3.33]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make new-game.js next to index.html, paste the new version and save.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const canvas = document.querySelector(\"canvas\");\nconst pen = canvas.getContext(\"2d\");\nlet score = 0;\nlet last = performance.now();\n\nfunction update(seconds) {\n  movePlayer(seconds);\n  moveStar(seconds);\n  if (starIsCaught()) {\n    score += 1;\n    star.fallSpeed += 15;\n    newStar();\n  } else if (star.y > canvas.height) {\n    score = 0;\n    star.fallSpeed = 140;\n    newStar();\n  }\n}\n\nfunction draw() {\n  pen.clearRect(0, 0, canvas.width, canvas.height);\n  pen.fillStyle = \"#7c6cf2\";\n  pen.fillRect(player.x, player.y, player.width, player.height);\n  // pen.fillStyle = \"#ffd85e\";\n  pen.fillStyle = star.colour;\n  pen.fillRect(star.x - star.size / 2, star.y, star.size, star.size);\n  pen.fillStyle = \"white\";\n  pen.font = \"20px sans-serif\";\n  pen.fillText(\"Stars: \" + score, 16, 30);\n}\n\nfunction frame(now) {\n  const seconds = Math.min(0.05, (now - last) / 1000);\n  last = now;\n  update(seconds);\n  draw();\n  requestAnimationFrame(frame);\n}\n\nnewStar();\nrequestAnimationFrame(frame);"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Right-click your own game.js and choose Select for Compare. Then right-click new-game.js and choose Compare with Selected.",
+          "where": "Explorer ▸ game.js ▸ Select for Compare",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-3.jpg",
+              "caption": ["Select for Compare"]
+            },
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-4.jpg",
+              "caption": ["new-game.js"]
+            }
+          ]
+        },
+        {
+          "action": "Read each green line and say what it does. Do not use lines that you do not understand.",
+          "where": "game.js ↔ new-game.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-6.jpg",
+          "see": "Two new lines: one makes the star faster, one makes it slow again.",
+          "highlight": [
+            {
+              "label": "Green lines are new",
+              "box": [4.14, 12.5, 95.55, 83.06]
+            }
+          ]
+        },
+        {
+          "action": "Open your game.js, replace everything with the new version and save.",
+          "where": "scripts ▸ game.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-step4.jpg",
+          "caption": [
+            "Good. Open your game.js, replace everything with the new version, and save."
+          ]
+        },
+        {
+          "action": "Delete new-game.js.",
+          "where": "Explorer ▸ new-game.js ▸ Delete",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-7.jpg",
+          "highlight": [
+            {
+              "label": "new-game.js",
+              "box": [4.14, 40.83, 22.58, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-8.jpg",
+              "caption": ["Delete"]
+            }
+          ]
+        },
+        {
+          "action": "Press F5 and play. Commit when it works.",
+          "where": "Run ▸ Start Debugging",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s1-step6.jpg",
+          "see": "The stars get faster and faster.",
+          "caption": [
+            "It works, so commit it. If it did not, Discard Changes would bring the old one back."
+          ]
+        }
+      ],
+      "check": "After five stars the next one falls clearly faster.",
+      "mistakes": [
+        {
+          "problem": "Every line is coloured.",
+          "fix": "You compared two different scripts, or one of them has other line ends. Select both again."
+        },
+        {
+          "problem": "The new version does not work.",
+          "fix": "Open Source Control and discard the change. Your last commit is back."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "An AI gives you a new version of your script. What do you do first?",
+      "options": [
+        "Compare it with yours and read the changes",
+        "Replace yours at once",
+        "Delete your old version"
+      ],
+      "correct": 0,
+      "explanation": "The comparison shows what was added and also what was quietly removed.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Compare with Selected?",
+      "options": [
+        "File ▸ Open Folder",
+        "Command Palette ▸ Git: Merge",
+        "Explorer ▸ Right-click ▸ Compare with Selected"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ Right-click ▸ Compare with Selected. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make new-game.js next to index.html, paste the new version and save.",
+        "Right-click your own game.js and choose Select for Compare. Then right-click new-game.js and choose Compare with Selected.",
+        "Read each green line and say what it does. Do not use lines that you do not understand.",
+        "Open your game.js, replace everything with the new version and save."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make new-game.js next to index.html, paste the new version and save. 2. Right-click your own game.js and choose Select for Compare. Then right-click new-game.js and choose Compare with Selected. 3. Read each green line and say what it does. Do not use lines that you do not understand. 4. Open your game.js, replace everything with the new version and save.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

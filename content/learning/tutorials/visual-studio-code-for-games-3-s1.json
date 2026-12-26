@@ -1,0 +1,209 @@
+{
+  "id": "visual-studio-code-for-games-3-s1",
+  "kind": "tutorial",
+  "title": "Organise your scripts: Split the code into files",
+  "parent": "visual-studio-code-for-games-3",
+  "order": 1,
+  "what": {
+    "goal": "Put the player, the star and the game into three small scripts.",
+    "why": "In one long script you search for everything. With one script for each thing you know where to look.",
+    "result": "A game you can play: catch the falling stars.",
+    "image": "/learning/tasks/visual-studio-code-for-games-3-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Make your first project"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "New Folder",
+      "breadcrumb": [["Explorer", "New Folder"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-1.jpg",
+      "notes": "Unity and Godot projects work the same way: one folder for scripts, and one script for each kind of thing.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/editing/codebasics",
+      "highlight": [
+        {
+          "label": "New Folder...",
+          "box": [21.17, 10, 1.56, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Press New Folder and name it scripts. Drag game.js into it.",
+          "where": "Explorer ▸ New Folder",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "New Folder...",
+              "box": [21.17, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-2.jpg",
+              "caption": ["game.js"]
+            }
+          ]
+        },
+        {
+          "action": "Click the folder, make player.js in it, paste this and save.",
+          "where": "Explorer ▸ scripts ▸ player.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const player = { x: 290, y: 320, width: 60, height: 16 };\nconst speed = 320; // pixels each second\nconst keys = new Set();\n\naddEventListener(\"keydown\", (event) => keys.add(event.key));\naddEventListener(\"keyup\", (event) => keys.delete(event.key));\n\nfunction movePlayer(seconds) {\n  if (keys.has(\"ArrowLeft\")) player.x -= speed * seconds;\n  if (keys.has(\"ArrowRight\")) player.x += speed * seconds;\n  player.x = Math.max(0, Math.min(canvas.width - player.width, player.x));\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-4.jpg",
+              "caption": ["Moving"]
+            }
+          ]
+        },
+        {
+          "action": "Make star.js in the same folder, paste this and save.",
+          "where": "Explorer ▸ scripts ▸ star.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const star = { x: 320, y: 0, size: 14, fall: 140 };\n\nfunction newStar() {\n  star.x = 20 + Math.random() * (canvas.width - 40);\n  star.y = 0;\n}\n\nfunction moveStar(seconds) {\n  star.y += star.fall * seconds;\n}\n\nfunction starIsCaught() {\n  return (\n    star.y + star.size > player.y &&\n    star.x > player.x &&\n    star.x < player.x + player.width\n  );\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-6.jpg",
+              "caption": ["Caught or not"]
+            }
+          ]
+        },
+        {
+          "action": "Open game.js, replace everything with this and save.",
+          "where": "Explorer ▸ scripts ▸ game.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const canvas = document.querySelector(\"canvas\");\nconst pen = canvas.getContext(\"2d\");\nlet score = 0;\nlet last = performance.now();\n\nfunction update(seconds) {\n  movePlayer(seconds);\n  moveStar(seconds);\n  if (starIsCaught()) {\n    score += 1;\n    newStar();\n  } else if (star.y > canvas.height) {\n    score = 0;\n    newStar();\n  }\n}\n\nfunction draw() {\n  pen.clearRect(0, 0, canvas.width, canvas.height);\n  pen.fillStyle = \"#7c6cf2\";\n  pen.fillRect(player.x, player.y, player.width, player.height);\n  pen.fillStyle = \"#ffd85e\";\n  pen.fillRect(star.x - star.size / 2, star.y, star.size, star.size);\n  pen.fillStyle = \"white\";\n  pen.font = \"20px sans-serif\";\n  pen.fillText(\"Stars: \" + score, 16, 30);\n}\n\nfunction frame(now) {\n  const seconds = Math.min(0.05, (now - last) / 1000);\n  last = now;\n  update(seconds);\n  draw();\n  requestAnimationFrame(frame);\n}\n\nnewStar();\nrequestAnimationFrame(frame);"
+          },
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "In index.html, replace the script line with these three. game.js is last, because it uses the others.",
+          "where": "index.html",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-8.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <script src=\"scripts/player.js\"></script>\n    <script src=\"scripts/star.js\"></script>\n    <script src=\"scripts/game.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-9.jpg",
+              "caption": ["Three scripts"]
+            }
+          ]
+        },
+        {
+          "action": "Open index.html in the browser and play with the left and right arrow keys.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-10.jpg",
+          "see": "Stars fall, and each one you catch gives a point.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-3-s1-11.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "You can catch a star, and the number goes up.",
+      "mistakes": [
+        {
+          "problem": "The field stays dark.",
+          "fix": "One of the three names in index.html is wrong, or a script is not in the folder scripts."
+        },
+        {
+          "problem": "The arrow keys do nothing.",
+          "fix": "Click in the game once. The keys go to the part of the window that you clicked last."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where would you put the code of a new enemy?",
+      "options": [
+        "In a new script, enemy.js",
+        "At the end of player.js",
+        "Into index.html"
+      ],
+      "correct": 0,
+      "explanation": "One script for each thing keeps every script short and easy to find.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find New Folder?",
+      "options": [
+        "Source Control ▸ Initialize Repository",
+        "Explorer ▸ New Folder",
+        "Explorer ▸ Right-click ▸ Compare with Selected"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ New Folder. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Press New Folder and name it scripts. Drag game.js into it.",
+        "Click the folder, make player.js in it, paste this and save.",
+        "Make star.js in the same folder, paste this and save.",
+        "Open game.js, replace everything with this and save."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Press New Folder and name it scripts. Drag game.js into it. 2. Click the folder, make player.js in it, paste this and save. 3. Make star.js in the same folder, paste this and save. 4. Open game.js, replace everything with this and save.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

@@ -69,6 +69,7 @@ const longerCourses = [
   ["game-audio-basics", 4],
   ["blender-for-games", 1],
   ["build-your-own-engine", 1],
+  ["visual-studio-code-for-games", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
@@ -101,45 +102,62 @@ data.lessons.forEach((lesson, position) => {
     (previous && previous.path_id === lesson.path_id
       ? [previous.title]
       : ["None"]);
-  const first = rotate(index, spec);
-  const second = rotate(index + 1, spec, first);
-  output.push({
-    id: spec.id,
-    kind: "tutorial",
-    title: `${lesson.title}: ${spec.task}`,
-    parent: lesson.id,
-    order: 1,
-    what: {
-      goal: spec.goal,
-      why: spec.why,
-      result: spec.result,
-      image: path
-        ? (coursePhotos[path.id] ?? `/learning/art/${path.id}.svg`)
-        : "",
-      difficulty: path?.difficulty ?? "Beginner",
-      minutes: Math.max(5, Math.round(lesson.duration * 0.6)),
-      reward: { xp: 15, gems: 2 },
-      prerequisites: prereq,
-    },
-    ...fill(spec),
-    questions: [
-      question(spec.q),
-      locationQuestion(
-        spec.id,
-        engineEntries(spec),
-        first,
-        allTutorialSpecs.filter((other) => mayQuote(spec.id, other.id)),
-      ),
-      orderQuestion(engineEntries(spec), second),
-    ],
-    ...(spec.practice
-      ? { practice: { label: spec.practice[0], to: spec.practice[1] } }
-      : {}),
-    links: [],
-  });
+  const task = (spec, order, id, prerequisites) => {
+    const first = rotate(index, spec);
+    const second = rotate(index + 1, spec, first);
+    return {
+      id,
+      kind: "tutorial",
+      title: `${lesson.title}: ${spec.task}`,
+      parent: lesson.id,
+      order,
+      what: {
+        goal: spec.goal,
+        why: spec.why,
+        result: spec.result,
+        image: path
+          ? (coursePhotos[path.id] ?? `/learning/art/${path.id}.svg`)
+          : "",
+        difficulty: path?.difficulty ?? "Beginner",
+        minutes: Math.max(5, Math.round(lesson.duration * 0.6)),
+        reward: { xp: 15, gems: 2 },
+        prerequisites,
+      },
+      ...fill(spec),
+      questions: [
+        question(spec.q),
+        locationQuestion(
+          id,
+          engineEntries(spec),
+          first,
+          allTutorialSpecs.filter(
+            (other) => mayQuote(id, other.id) && other.id !== lesson.id + "-s1",
+          ),
+        ),
+        orderQuestion(engineEntries(spec), second),
+      ],
+      ...(spec.practice
+        ? { practice: { label: spec.practice[0], to: spec.practice[1] } }
+        : {}),
+      links: [],
+    };
+  };
+  output.push(task(spec, 1, spec.id, prereq));
 
-  // The second task tests the result and changes one thing.
+  // The second task tests the result and changes one thing, unless the lesson
+  // brings another task.
   const reviewId = lesson.id + "-s2";
+  if (spec.second) {
+    output.push(
+      task(
+        spec.second,
+        2,
+        reviewId,
+        spec.second.pre ?? [`${lesson.title}: ${spec.task}`],
+      ),
+    );
+    return;
+  }
   const review = Object.fromEntries(
     enginesOf(spec).map((engine) => {
       const source = spec[engine];

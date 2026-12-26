@@ -1,0 +1,175 @@
+{
+  "id": "visual-studio-code-for-games-6-s1",
+  "kind": "tutorial",
+  "title": "Look inside a running game: Pause the game with a breakpoint",
+  "parent": "visual-studio-code-for-games-6",
+  "order": 1,
+  "what": {
+    "goal": "Start the game with F5, stop it at one line and look at its values.",
+    "why": "Guessing why a game does something wrong takes hours. Looking inside takes minutes.",
+    "result": "The game stands still, and you see that the score is 0.",
+    "image": "/learning/tasks/visual-studio-code-for-games-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Use the terminal"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Start Debugging",
+      "breadcrumb": [["Run", "Start Debugging"]],
+      "panel": "Run and Debug",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-5.jpg",
+      "notes": "On a Mac and on Linux, write file:// with two slashes in launch.json, because the path already starts with one.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/debugtest/debugging",
+      "highlight": [
+        {
+          "label": "Paused here",
+          "box": [33.36, 40, 10.31, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make the file .vscode/launch.json, with the dot, paste this and save. It says what F5 starts.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-1.jpg",
+          "code": {
+            "lang": "json",
+            "text": "{\n  \"version\": \"0.2.0\",\n  \"configurations\": [\n    {\n      \"name\": \"Play\",\n      \"type\": \"editor-browser\",\n      \"request\": \"launch\",\n      \"url\": \"file:///${workspaceFolder}/index.html\",\n      \"webRoot\": \"${workspaceFolder}\",\n      \"internalConsoleOptions\": \"neverOpen\"\n    }\n  ]\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-2.jpg",
+              "caption": ["What to start"]
+            }
+          ]
+        },
+        {
+          "action": "Open game.js and click left of the number 10, where the score goes up.",
+          "where": "scripts ▸ game.js ▸ line 10",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-3.jpg",
+          "see": "A red dot. It is called a breakpoint.",
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-4.jpg",
+              "caption": ["Click here"]
+            }
+          ]
+        },
+        {
+          "action": "Press F5, click in the game and catch a star.",
+          "where": "Run ▸ Start Debugging",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-step3.jpg",
+          "caption": ["Click in the game and catch a star."]
+        },
+        {
+          "action": "Open Script under Variables and look for score. The yellow line has not run yet.",
+          "where": "Run and Debug ▸ Variables",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-5.jpg",
+          "see": "The game stands still, and score is 0.",
+          "highlight": [
+            {
+              "label": "Paused here",
+              "box": [33.36, 40, 10.31, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-6.jpg",
+              "caption": ["Variables"]
+            }
+          ]
+        },
+        {
+          "action": "Press F10 to run one line.",
+          "where": "Run ▸ Step Over",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-7.jpg",
+          "see": "score is 1.",
+          "highlight": [
+            {
+              "label": "One more",
+              "box": [4.14, 26.94, 22.66, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press F5 to go on. Click the red dot to remove it, and press Shift+F5 to end the game.",
+          "where": "Run ▸ Stop Debugging",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s1-step6.jpg",
+          "caption": [
+            "If the game does not stop, the dot is on another line, or you did not start it with F5."
+          ]
+        }
+      ],
+      "check": "The game stops at line 10 each time you catch a star.",
+      "mistakes": [
+        {
+          "problem": "The dot turns grey and the game never stops.",
+          "fix": "The address in launch.json has to start with file:/// or the debugger cannot match your files."
+        },
+        {
+          "problem": "F5 only reloads the page.",
+          "fix": "You clicked in the game before. Click in a script first, then press F5."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The game stops at a yellow line. Has this line run already?",
+      "options": ["No, it runs next", "Yes, just now", "Only half of it"],
+      "correct": 0,
+      "explanation": "A breakpoint stops the game before its line. That is why the score was still 0.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Start Debugging?",
+      "options": [
+        "View ▸ Problems",
+        "Run ▸ Start Debugging",
+        "Right-click in the script ▸ Format Document"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Run ▸ Start Debugging. It is in the Run and Debug.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make the file .vscode/launch.json, with the dot, paste this and save. It says what F5 starts.",
+        "Open game.js and click left of the number 10, where the score goes up.",
+        "Press F5, click in the game and catch a star.",
+        "Open Script under Variables and look for score. The yellow line has not run yet."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make the file .vscode/launch.json, with the dot, paste this and save. It says what F5 starts. 2. Open game.js and click left of the number 10, where the score goes up. 3. Press F5, click in the game and catch a star. 4. Open Script under Variables and look for score. The yellow line has not run yet.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

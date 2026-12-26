@@ -8,6 +8,8 @@ import mediaNet from "./media-net.mjs";
 import mediaSound from "./media-sound.mjs";
 import mediaBlender from "./media-blender.mjs";
 import mediaOwnEngine from "./media-own-engine.mjs";
+import mediaVsCode from "./media-vscode.mjs";
+import vscode from "./tutorials-vscode.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
@@ -72,6 +74,7 @@ export const media = {
   ...mediaSound,
   ...mediaBlender,
   ...mediaOwnEngine,
+  ...mediaVsCode(vscode),
   "unity-2d-starter-path-1-s1": {
     what: unity("u5-play"),
     where: { unity: unity("u3b-collider-added") },

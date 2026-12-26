@@ -34,6 +34,9 @@
 - VS Code starts new folders in Restricted Mode, and the learner has to trust them. The app does not change this.
 - The Roblox starter was not run in Roblox Studio. The Python, C# and Godot starters were run. The web starter was only checked for mistakes in its code.
 - The steps for Unity, Godot and Unreal follow their official guides. They were not clicked through in each editor.
+- The VS Code course was recorded with VS Code 1.148 on Windows. The built-in browser and its debugger are new; older versions do not have them. The steps were not tried on macOS or Linux.
+- The videos of the course do not show the setup program, because VS Code was already installed. They show VS Code's own small window for choosing a folder, not the one of Windows. The chat of VS Code is switched off in them.
+- In the last part of "Open scripts from Godot", VS Code is opened by the recorder with the project, not by the double click in Godot.
 - Code Lab checks look for words in a script. They do not run it, also when it comes from VS Code.
 
 **Short videos**

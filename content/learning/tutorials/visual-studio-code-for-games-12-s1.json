@@ -1,0 +1,225 @@
+{
+  "id": "visual-studio-code-for-games-12-s1",
+  "kind": "tutorial",
+  "title": "Finish the star game: Add a danger to your game",
+  "parent": "visual-studio-code-for-games-12",
+  "order": 1,
+  "what": {
+    "goal": "Plan, write, test and save a new part of the game by yourself.",
+    "why": "This is how real teams work: a branch, a small change, a test, a commit and a merge.",
+    "result": "A red box that takes all your points, merged into main.",
+    "image": "/learning/tasks/visual-studio-code-for-games-12-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 27,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["The star game from lesson 10, saved with Git"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Git: Merge",
+      "breadcrumb": [["Command Palette", "Git: Merge"]],
+      "panel": "Command Palette",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-14.jpg",
+      "notes": "Try each step before you open the video. Look at it only when you are stuck.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees",
+      "highlight": [
+        {
+          "label": "Git: Merge",
+          "box": [27.11, 6.39, 45.94, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make a branch named danger. Your working game stays safe in main.",
+          "where": "Status Bar ▸ main ▸ Create new branch",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Source Control",
+              "box": [0.63, 17.64, 2.81, 5]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-2.jpg",
+              "caption": ["main"]
+            },
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-3.jpg",
+              "caption": ["Create new branch"]
+            }
+          ]
+        },
+        {
+          "action": "Make danger.js in the folder scripts, paste this and save.",
+          "where": "Explorer ▸ scripts ▸ danger.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const danger = { x: 100, y: -200, size: 22, fallSpeed: 190 };\n\nfunction moveDanger(seconds) {\n  danger.y += danger.fallSpeed * seconds;\n  if (danger.y > canvas.height) {\n    danger.x = 20 + Math.random() * (canvas.width - 40);\n    danger.y = -200;\n  }\n}\n\nfunction dangerHits() {\n  return (\n    danger.y + danger.size > player.y &&\n    danger.x > player.x &&\n    danger.x < player.x + player.width\n  );\n}\n\nfunction drawDanger() {\n  pen.fillStyle = \"#ff4d5e\";\n  pen.fillRect(danger.x - danger.size / 2, danger.y, danger.size, danger.size);\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Load it in index.html, below star.js. Save.",
+          "where": "index.html ▸ line 12",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-5.jpg",
+          "code": {
+            "lang": "html",
+            "text": "<script src=\"scripts/danger.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-6.jpg",
+              "caption": ["New line"]
+            }
+          ]
+        },
+        {
+          "action": "In game.js, add two lines below moveStar and one line in draw, before the white text. Save.",
+          "where": "scripts ▸ game.js",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  // in update, below moveStar(seconds);\n  moveDanger(seconds);\n  if (dangerHits()) score = 0;\n\n  // in draw, before the white text\n  drawDanger();"
+          },
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-8.jpg",
+              "caption": ["Two new lines"]
+            },
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-9.jpg",
+              "caption": ["Draw it"]
+            }
+          ]
+        },
+        {
+          "action": "Look at Problems. When it is empty, press F5 and play.",
+          "where": "Run ▸ Start Debugging",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-step5.jpg",
+          "see": "A red box falls. It takes your points when it hits you.",
+          "caption": ["Catch the stars and stay away from the red box."]
+        },
+        {
+          "action": "Write “Add a danger” and commit.",
+          "where": "Source Control ▸ Commit",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-10.jpg",
+          "highlight": [
+            {
+              "label": "Source Control",
+              "box": [0.63, 17.64, 2.81, 5]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-11.jpg",
+              "caption": ["Commit"]
+            }
+          ]
+        },
+        {
+          "action": "Go back to main. Press Ctrl+Shift+P, choose Git: Merge and then danger.",
+          "where": "Command Palette ▸ Git: Merge",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-12.jpg",
+          "see": "The red box is in main too.",
+          "highlight": [
+            {
+              "label": "danger",
+              "box": [3.13, 96.39, 5.31, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-13.jpg",
+              "caption": ["main"]
+            },
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-12-s1-14.jpg",
+              "caption": ["Git: Merge"]
+            }
+          ]
+        }
+      ],
+      "check": "In main, the red box falls and sets your points to zero.",
+      "mistakes": [
+        {
+          "problem": "The number of stars is red.",
+          "fix": "drawDanger is below the line with “white”. It has to be above it, because it changes the colour of the pen."
+        },
+        {
+          "problem": "The red box is missing in main.",
+          "fix": "You changed the branch, but did not merge. Do the last step again."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "order",
+      "prompt": "Put the work of a team in the right order.",
+      "options": [
+        "Make a branch",
+        "Write and test the change",
+        "Commit it",
+        "Merge it into main"
+      ],
+      "correct": 0,
+      "explanation": "First a safe place, then the work, then the commit. Only what works goes into main.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Git: Merge?",
+      "options": [
+        "Terminal ▸ New Terminal",
+        "Run ▸ Start Debugging",
+        "Command Palette ▸ Git: Merge"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Command Palette ▸ Git: Merge. It is in the Command Palette.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make a branch named danger. Your working game stays safe in main.",
+        "Make danger.js in the folder scripts, paste this and save.",
+        "Load it in index.html, below star.js. Save.",
+        "In game.js, add two lines below moveStar and one line in draw, before the white text. Save."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make a branch named danger. Your working game stays safe in main. 2. Make danger.js in the folder scripts, paste this and save. 3. Load it in index.html, below star.js. Save. 4. In game.js, add two lines below moveStar and one line in draw, before the white text. Save.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,202 @@
+{
+  "id": "visual-studio-code-for-games-10-s2",
+  "kind": "tutorial",
+  "title": "Move code in and out: Make a ZIP to share",
+  "parent": "visual-studio-code-for-games-10",
+  "order": 2,
+  "what": {
+    "goal": "Pack the project into one file and test the copy.",
+    "why": "“It works on my computer” is not enough. Only an unpacked copy shows whether something is missing.",
+    "result": "star-game.zip, with everything that others need.",
+    "image": "/learning/tasks/visual-studio-code-for-games-10-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 23,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Move code in and out: Take in new code safely"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Terminal",
+      "breadcrumb": [["Terminal", "New Terminal"]],
+      "panel": "Terminal menu",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-6.jpg",
+      "notes": "Never put passwords or keys into a project that you share. A ZIP made by Git holds only what you committed.",
+      "verified": true,
+      "docs": "https://git-scm.com/docs/git-archive",
+      "highlight": [
+        {
+          "label": "Terminal ▸ New Terminal",
+          "box": [41.17, 4.86, 26.02, 3.33]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make README.md, paste this and save.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-1.jpg",
+          "code": {
+            "lang": "text",
+            "text": "# Star game\n\nCatch the falling stars.\n\n- Move with the left and right arrow keys.\n- To play, open index.html in a browser."
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-2.jpg",
+              "caption": ["README.md"]
+            }
+          ]
+        },
+        {
+          "action": "Make .gitignore with this line and save. Git then leaves ZIP files out.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-3.jpg",
+          "code": {
+            "lang": "text",
+            "text": "*.zip"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Write “Explain how to play” and commit.",
+          "where": "Source Control ▸ Commit",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Source Control",
+              "box": [0.63, 17.64, 2.81, 5]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-5.jpg",
+              "caption": ["Commit"]
+            }
+          ]
+        },
+        {
+          "action": "Make the ZIP. HEAD means the last commit.",
+          "where": "Terminal",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-6.jpg",
+          "code": {
+            "lang": "shell",
+            "text": "git archive -o star-game.zip HEAD"
+          },
+          "see": "star-game.zip is in the Explorer.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-7.jpg",
+              "caption": ["star-game.zip"]
+            }
+          ]
+        },
+        {
+          "action": "Look inside.",
+          "where": "Terminal",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-8.jpg",
+          "code": {
+            "lang": "shell",
+            "text": "tar -tf star-game.zip"
+          },
+          "see": "The names of all files.",
+          "highlight": [
+            {
+              "label": "Files in the ZIP",
+              "box": [29.14, 60.69, 69.38, 32.22]
+            }
+          ]
+        },
+        {
+          "action": "Unpack it into an empty folder and open the index.html of the copy in your browser.",
+          "where": "Terminal",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-10-s2-9.jpg",
+          "code": {
+            "lang": "shell",
+            "text": "mkdir ../test\ntar -xf star-game.zip -C ../test\nls ../test"
+          },
+          "highlight": [
+            {
+              "label": "The copy",
+              "box": [29.14, 60.69, 69.38, 32.22]
+            }
+          ]
+        }
+      ],
+      "check": "The unpacked copy runs in a browser.",
+      "mistakes": [
+        {
+          "problem": "Your last change is not in the ZIP.",
+          "fix": "You saved the file, but did not commit it. Commit and make the ZIP again."
+        },
+        {
+          "problem": "It says “not a valid object name: HEAD”.",
+          "fix": "There is no commit yet. Do lesson 9 first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do you unpack your own ZIP?",
+      "options": [
+        "To see that nothing is missing",
+        "To make it smaller",
+        "Because Git needs it"
+      ],
+      "correct": 0,
+      "explanation": "You test exactly what the others get, not your own folder.",
+      "review": 6
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Terminal?",
+      "options": [
+        "Command Palette ▸ Git: Merge",
+        "View ▸ Command Palette",
+        "Terminal ▸ New Terminal"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Terminal ▸ New Terminal. It is in the Terminal menu.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make README.md, paste this and save.",
+        "Make .gitignore with this line and save. Git then leaves ZIP files out.",
+        "Write “Explain how to play” and commit.",
+        "Make the ZIP. HEAD means the last commit."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make README.md, paste this and save. 2. Make .gitignore with this line and save. Git then leaves ZIP files out. 3. Write “Explain how to play” and commit. 4. Make the ZIP. HEAD means the last commit.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

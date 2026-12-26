@@ -1,0 +1,183 @@
+{
+  "id": "visual-studio-code-for-games-11-s2",
+  "kind": "tutorial",
+  "title": "Connect your game engine: Open scripts from Godot",
+  "parent": "visual-studio-code-for-games-11",
+  "order": 2,
+  "what": {
+    "goal": "Set up Godot so that a double click on a script opens VS Code at the right line.",
+    "why": "When Godot shows an error, you want to be at that line with one click.",
+    "result": "Godot and VS Code work as one tool.",
+    "image": "/learning/tasks/visual-studio-code-for-games-11-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 25,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": ["Connect your game engine: Edit a Godot game in VS Code"]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Use External Editor",
+      "breadcrumb": [
+        ["Godot", "Editor", "Editor Settings", "Text Editor", "External"]
+      ],
+      "panel": "Editor Settings of Godot",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-11-s2-2.jpg",
+      "notes": "Unity has the same: Edit ▸ Preferences ▸ External Tools ▸ External Script Editor.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/editor/external_editor.html",
+      "highlight": [
+        {
+          "label": "Use External Editor",
+          "box": [31.25, 31.67, 29.69, 3.33]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "In Godot, open the Editor Settings.",
+          "where": "Godot ▸ Editor ▸ Editor Settings",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-11-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Editor Settings",
+              "box": [17.34, 5.97, 27.34, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Search for “external”, click External below Text Editor and tick Use External Editor.",
+          "where": "Editor Settings ▸ Text Editor ▸ External",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-11-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Use External Editor",
+              "box": [31.25, 31.67, 29.69, 3.33]
+            }
+          ]
+        },
+        {
+          "action": "Set Exec Path to the place of VS Code. On Windows it is one of these two.",
+          "where": "External ▸ Exec Path",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-11-s2-3.jpg",
+          "code": {
+            "lang": "text",
+            "text": "C:/Program Files/Microsoft VS Code/Code.exe\nC:/Users/YOUR NAME/AppData/Local/Programs/Microsoft VS Code/Code.exe"
+          },
+          "highlight": [
+            {
+              "label": "Exec Path",
+              "box": [31.25, 22.92, 53.13, 3.33]
+            }
+          ]
+        },
+        {
+          "action": "Copy this into Exec Flags.",
+          "where": "External ▸ Exec Flags",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-11-s2-4.jpg",
+          "code": {
+            "lang": "text",
+            "text": "{project} --goto {file}:{line}:{col}"
+          },
+          "highlight": [
+            {
+              "label": "Exec Flags",
+              "box": [31.25, 27.22, 53.13, 3.33]
+            }
+          ]
+        },
+        {
+          "action": "Close the settings and press F5 to see that the game still runs.",
+          "where": "Godot ▸ Run Project",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-11-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Run",
+              "box": [84.06, 1.11, 2.19, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Double-click player.gd in the FileSystem of Godot.",
+          "where": "Godot ▸ FileSystem ▸ player.gd",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-11-s2-6.jpg",
+          "see": "VS Code opens the project and shows the script.",
+          "highlight": [
+            {
+              "label": "player.gd",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-11-s2-7.jpg",
+              "caption": ["The line"]
+            }
+          ]
+        }
+      ],
+      "check": "A double click on a script in Godot opens it in VS Code.",
+      "mistakes": [
+        {
+          "problem": "Nothing opens.",
+          "fix": "The path is wrong. Right-click the shortcut of VS Code, open its properties and copy the target without the quotation marks."
+        },
+        {
+          "problem": "VS Code opens, but with an empty window.",
+          "fix": "Exec Flags are missing or have a typing mistake. Copy them again."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does {line} in the Exec Flags stand for?",
+      "options": [
+        "The number of the line that Godot wants to show",
+        "The first line of the script",
+        "The number of scripts"
+      ],
+      "correct": 0,
+      "explanation": "Godot puts the real number there each time, so VS Code opens at the right place.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Use External Editor?",
+      "options": [
+        "Explorer ▸ New Folder",
+        "Activity Bar ▸ Extensions",
+        "Godot ▸ Editor ▸ Editor Settings ▸ Text Editor ▸ External"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Godot ▸ Editor ▸ Editor Settings ▸ Text Editor ▸ External. It is in the Editor Settings of Godot.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "In Godot, open the Editor Settings.",
+        "Search for “external”, click External below Text Editor and tick Use External Editor.",
+        "Set Exec Path to the place of VS Code. On Windows it is one of these two.",
+        "Copy this into Exec Flags."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. In Godot, open the Editor Settings. 2. Search for “external”, click External below Text Editor and tick Use External Editor. 3. Set Exec Path to the place of VS Code. On Windows it is one of these two. 4. Copy this into Exec Flags.",
+      "review": 1
+    }
+  ],
+  "practice": {
+    "label": "Open the VS Code page",
+    "to": "/vscode"
+  },
+  "links": []
+}

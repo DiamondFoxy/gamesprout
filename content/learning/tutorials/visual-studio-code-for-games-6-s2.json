@@ -1,0 +1,190 @@
+{
+  "id": "visual-studio-code-for-games-6-s2",
+  "kind": "tutorial",
+  "title": "Look inside a running game: Follow one value",
+  "parent": "visual-studio-code-for-games-6",
+  "order": 2,
+  "what": {
+    "goal": "Watch a value change, and stop only when something interesting happens.",
+    "why": "A game draws 60 pictures each second. You do not want to stop in each of them.",
+    "result": "The game stops only when the star is near the bottom.",
+    "image": "/learning/tasks/visual-studio-code-for-games-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Look inside a running game: Pause the game with a breakpoint"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Edit Breakpoint",
+      "breadcrumb": [["Red dot", "Edit Breakpoint"]],
+      "panel": "Left of the line numbers",
+      "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-5.jpg",
+      "notes": "Visual Studio for Unity has the same three things: Watch, conditions and tracepoints.",
+      "verified": true,
+      "docs": "https://code.visualstudio.com/docs/debugtest/debugging",
+      "highlight": [
+        {
+          "label": "Edit Breakpoint...",
+          "box": [28.75, 42.78, 18.98, 3.33]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open star.js, click left of the number 9 and press F5.",
+          "where": "scripts ▸ star.js ▸ line 9",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-1.jpg",
+          "see": "The game stops at once. This line runs in every frame.",
+          "highlight": [
+            {
+              "label": "star.js",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-2.jpg",
+              "caption": ["Click here"]
+            }
+          ]
+        },
+        {
+          "action": "Point at Watch, press the plus and write star.y.",
+          "where": "Run and Debug ▸ Watch",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Watch",
+              "box": [4.14, 32.78, 22.66, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F5 a few times.",
+          "where": "Run ▸ Continue",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-4.jpg",
+          "see": "star.y gets a little bigger each time. The star falls.",
+          "highlight": [
+            {
+              "label": "Watch",
+              "box": [3.83, 36.67, 23.28, 16.67]
+            }
+          ]
+        },
+        {
+          "action": "Right-click the red dot, choose Edit Breakpoint, write this and press Enter. Press F5.",
+          "where": "Red dot ▸ Edit Breakpoint",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "star.y > 300"
+          },
+          "see": "The game runs and stops when the star is near the bottom.",
+          "highlight": [
+            {
+              "label": "Edit Breakpoint...",
+              "box": [28.75, 42.78, 18.98, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-6.jpg",
+              "caption": ["More than 300"]
+            }
+          ]
+        },
+        {
+          "action": "Remove the dot. Right-click left of the number 4, choose Add Logpoint, write this and press Enter. Press F5, then Ctrl+Shift+Y.",
+          "where": "Left of line 4 ▸ Add Logpoint",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-7.jpg",
+          "code": {
+            "lang": "text",
+            "text": "star was at {star.x}"
+          },
+          "see": "Each new star writes a line, and the game goes on.",
+          "highlight": [
+            {
+              "label": "Add Logpoint...",
+              "box": [28.75, 30.83, 21.8, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-8.jpg",
+              "caption": ["Debug Console"]
+            }
+          ]
+        },
+        {
+          "action": "End the game with Shift+F5 and remove all breakpoints.",
+          "where": "Run ▸ Remove All Breakpoints",
+          "image": "/learning/photo/vscode/visual-studio-code-for-games-6-s2-9.jpg",
+          "highlight": [
+            {
+              "label": "Run ▸ Remove All Breakpoints",
+              "box": [19.77, 57.5, 23.2, 3.33]
+            }
+          ]
+        }
+      ],
+      "check": "The Debug Console shows a line for each new star.",
+      "mistakes": [
+        {
+          "problem": "Watch says “not available”.",
+          "fix": "The game is running. Values can be read only while it stands still."
+        },
+        {
+          "problem": "The condition never stops the game.",
+          "fix": "Look for a typing mistake. A name that does not exist never becomes true."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You want to see values without stopping the game. What do you add?",
+      "options": ["A logpoint", "A breakpoint", "A new branch"],
+      "correct": 0,
+      "explanation": "A logpoint writes a message and lets the game go on. You need not change your script for it.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Edit Breakpoint?",
+      "options": [
+        "Right-click in the script ▸ Format Document",
+        "Red dot ▸ Edit Breakpoint",
+        "Source Control ▸ Initialize Repository"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Red dot ▸ Edit Breakpoint. It is in the Left of the line numbers.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open star.js, click left of the number 9 and press F5.",
+        "Point at Watch, press the plus and write star.y.",
+        "Press F5 a few times.",
+        "Right-click the red dot, choose Edit Breakpoint, write this and press Enter. Press F5."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open star.js, click left of the number 9 and press F5. 2. Point at Watch, press the plus and write star.y. 3. Press F5 a few times. 4. Right-click the red dot, choose Edit Breakpoint, write this and press Enter. Press F5.",
+      "review": 1
+    }
+  ],
+  "links": []
+}

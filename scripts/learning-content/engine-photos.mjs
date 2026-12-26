@@ -611,6 +611,8 @@ export const coursePhotos = {
   "clickteam-fusion-starter": photo("clickteam", "play"),
   "blender-for-games": photo("unity", "crate-open"),
   "build-your-own-engine": photo("custom", "w6"),
+  "visual-studio-code-for-games":
+    "/learning/tasks/visual-studio-code-for-games-3-s1.jpg",
 };
 
 export const chapterPhotos = {
