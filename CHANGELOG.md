@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Show the top bar on phones and in narrow windows. Before, the window buttons could slide out of reach under it, and phones had no theme button in it.
+- On phones, a long press on Tutorials directly after the start opens its shortcuts, also when the courses are still loading.
 - Close a menu of the top bar when you press outside it, press Escape or open another one. The arrow keys move through it.
 - Add a "More options" menu for narrow windows.
 - Keep unsaved lab work. After closing the app, "Not saved last time" offers it again, for the last three visits to each lab.
@@ -21,7 +22,9 @@
 - The Physics Lab has a new part, Hitboxes: strike a target in 2D or 3D, move the time by hand, turn the camera, and read why it hit or missed.
 - New course: Sound in Godot. In 10 lessons you give a game its sound: coins, a jump sound made from numbers, footsteps, menus, a door that says no, a fight, a forest, a clean recording, buses, music that makes room for a voice, a fire you can find with closed eyes, an echo in a cave, a robot in 3D, music that reacts to danger, smaller files, and a rain of coins with one player. Each of its 20 tasks has its own video with English and Arabic subtitles.
 - The videos of this course have the real sound of the game. The subtitles tell in [ ] what can be heard, and a picture in the game draws the loudness for both ears.
-- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript, Luau, VS Code, lighting, hitbox and sound courses.
+- New course: Optimization in Godot. In 9 lessons you make slow scenes fast, and measure each step: draw calls, a meadow from one node, joined stones, transparent leaves, simpler copies far away, houses that turn into boxes, parts that the camera skips, walls that hide things, smaller pictures, calm floors, an atlas, a shader without its loop, loading in the background, a leak in memory, things that sleep, and a choice for the player. Each of its 18 tasks has its own video with English and Arabic subtitles, and shows real numbers before and after.
+- Code of Godot shaders has colours and the right file ending.
+- Download the project of a task as a ZIP, at the start and finished. This works in the GDScript, Luau, VS Code, lighting, hitbox, sound and optimization courses.
 - New Game Planner: draw a plan of your game. Start with one of 18 diagrams, or with a template for one of 23 kinds of games in 2D and 3D. Each part explains what to do, why, and how in Unity, Unreal and Godot.
 - Save a plan as a draw.io file, XML, SVG, PNG or PDF, and open draw.io files. The desktop app can open a plan in draw.io.
 - Turn an idea into a plan. Describe your game in the Game Planner, in English or Arabic, and get its systems, an engine, the order of the work, checklists, a rough size, and diagrams for the architecture, the roadmap, the gameplay, the network and the database. You can change everything, save the plan as text, and save all diagrams as one draw.io file.

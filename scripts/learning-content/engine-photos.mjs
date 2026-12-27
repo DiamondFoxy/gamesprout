@@ -617,6 +617,7 @@ export const coursePhotos = {
   "3d-lighting-in-godot": "/learning/tasks/3d-lighting-in-godot-7-s1.jpg",
   "hitboxes-in-godot": "/learning/tasks/hitboxes-in-godot-8-s1.jpg",
   "sound-in-godot": "/learning/tasks/sound-in-godot-7-s2.jpg",
+  "optimization-in-godot": "/learning/tasks/optimization-in-godot-4-s1.jpg",
   "visual-studio-code-for-games":
     "/learning/tasks/visual-studio-code-for-games-3-s1.jpg",
 };

@@ -6,13 +6,13 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| Courses                                       | 36   | 100 to 150        |
-| Lessons in the courses                        | 197  |                   |
+| Courses                                       | 37   | 100 to 150        |
+| Lessons in the courses                        | 206  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 410  | about 1,200       |
-| Task videos                                   | 148  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 428  | about 1,200       |
+| Task videos                                   | 166  | one for each task |
 | Glossary terms                                | 49   | 500               |
-| Engine and software pictures                  | 1109 |                   |
+| Engine and software pictures                  | 1194 |                   |
 
 ## By category
 
@@ -32,10 +32,10 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Lighting, graphics and shaders | 5   | 8    | Shaders & VFX, Intro to Pixel Art, Tilemaps & World Building, 2D Lighting in Godot, 3D Lighting in Godot         |
 | Cutscenes and cinematics       | 0   | 8    | none                                                                                                             |
 | SFX and game audio             | 2   | 5    | Game Audio Basics, Sound in Godot                                                                                |
-| Optimization and large maps    | 1   | 8    | Optimization & Performance                                                                                       |
+| Optimization and large maps    | 2   | 8    | Optimization & Performance, Optimization in Godot                                                                |
 | Multiplayer development        | 1   | 5    | Multiplayer Basics                                                                                               |
 | Planning and game architecture | 1   | 5    | UI/UX for Games                                                                                                  |
 | Publishing and marketing       | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                    |
 | Subtitles and accessibility    | 0   | 3    | none                                                                                                             |
 | Visual Studio Code             | 1   | 2    | Visual Studio Code for Games                                                                                     |
-| **Total**                      | 36  | 152  |                                                                                                                  |
+| **Total**                      | 37  | 152  |                                                                                                                  |

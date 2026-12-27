@@ -14,6 +14,7 @@ import light2d from "./tutorials-light-2d.mjs";
 import light3d from "./tutorials-light-3d.mjs";
 import hitboxes from "./tutorials-hitboxes.mjs";
 import soundGodot from "./tutorials-sound-godot.mjs";
+import optimize from "./tutorials-optimize.mjs";
 import luau from "./tutorials-luau.mjs";
 import vscode from "./tutorials-vscode.mjs";
 import roblox from "./tutorials-roblox.mjs";
@@ -38,4 +39,5 @@ export const tutorials = {
   ...light3d,
   ...hitboxes,
   ...soundGodot,
+  ...optimize,
 };

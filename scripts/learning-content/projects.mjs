@@ -14,6 +14,7 @@ import { luauPlaces } from "./luau-projects.mjs";
 import { filesOf, hdr, projects as light2d } from "./light-2d.mjs";
 import * as hitboxes from "./hitboxes.mjs";
 import * as sound from "./sound.mjs";
+import * as optimize from "./optimize.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
@@ -102,21 +103,21 @@ for (const task of Object.keys(light3d.projects)) {
     use: use.godot,
   };
 }
-for (const [course, { projects, filesOf, renderer }] of [
+for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["hitboxes-in-godot", hitboxes],
   ["sound-in-godot", sound],
+  ["optimization-in-godot", optimize],
 ])
   for (const task of Object.keys(projects)) {
-    const settings = {
+    const settings = (when) => ({
       ...godot,
-      "project.godot": godot["project.godot"].replace(
-        "gl_compatibility",
-        renderer(task),
-      ),
-    };
+      "project.godot":
+        godot["project.godot"].replace("gl_compatibility", renderer(task)) +
+        (settingsOf?.(task, when) ?? ""),
+    });
     tasks[`${course}-${task}`] = {
-      start: { ...settings, ...filesOf(task) },
-      finished: { ...settings, ...filesOf(task, "end") },
+      start: { ...settings("start"), ...filesOf(task) },
+      finished: { ...settings("end"), ...filesOf(task, "end") },
       use: use.godot,
     };
   }

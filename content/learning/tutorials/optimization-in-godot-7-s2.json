@@ -1,0 +1,164 @@
+{
+  "id": "optimization-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Pictures instead of work: Replace a loop by a picture",
+  "parent": "optimization-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Take the work out of a shader that runs for each point of the screen.",
+    "why": "fragment runs for each point: half a million times in a small window, and eight million times on a 4K screen.",
+    "result": "Clouds that cost nearly nothing.",
+    "image": "/learning/tasks/optimization-in-godot-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Shader complexity",
+      "breadcrumb": [["Shader Editor", "clouds.gdshader"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/optimization-in-godot-7-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the graphics card went from about 1.7 to 0.05 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/gpu_optimization.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and look at Graphics card.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-7-s2-1.jpg",
+          "see": "Much work for 222 triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Double-click clouds.gdshader and find the loop with 600 rounds.",
+          "where": "FileSystem dock ▸ clouds.gdshader",
+          "image": "/learning/photo/godot/optimization-in-godot-7-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "600 rounds for each point",
+              "box": [21.95, 64.31, 56.95, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Delete everything below render_mode, and read the clouds from a picture.",
+          "where": "Shader Editor ▸ clouds.gdshader",
+          "image": "/learning/photo/godot/optimization-in-godot-7-s2-step3.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "uniform sampler2D noise : repeat_enable;\n\nvoid fragment() {\n\tfloat cloud = texture(noise, UV + TIME * 0.02).r;\n\tALBEDO = mix(vec3(0.25, 0.5, 0.85), vec3(1.0), smoothstep(0.35, 0.65, cloud));\n}"
+          },
+          "caption": [
+            "Read the clouds from a picture instead. One look into it replaces the whole loop."
+          ]
+        },
+        {
+          "action": "Select Clouds, open the material and choose NoiseTexture2D for Noise. Switch Seamless on.",
+          "where": "Inspector ▸ Geometry ▸ Material Override ▸ Shader Parameters",
+          "image": "/learning/photo/godot/optimization-in-godot-7-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Noise",
+              "box": [96.02, 85.69, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/optimization-in-godot-7-s2-4.jpg",
+              "caption": ["Seamless"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-7-s2-5.jpg",
+          "see": "Clouds again, and the graphics card is nearly idle.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The clouds still move.",
+      "mistakes": [
+        {
+          "problem": "Everything is white.",
+          "fix": "Noise is still empty in the Shader Parameters."
+        },
+        {
+          "problem": "I see an edge in the clouds.",
+          "fix": "Switch Seamless on, so that the picture fits to itself."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where should a calculation go that is the same for the whole object?",
+      "options": [
+        "Into the script or into vertex, not into fragment",
+        "Into fragment, because it is faster there",
+        "Into a loop"
+      ],
+      "correct": 0,
+      "explanation": "vertex runs for each corner, a script once a frame, and fragment for each point of the screen.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Shader complexity?",
+      "options": [
+        "Shader Editor ▸ clouds.gdshader",
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight3D",
+        "Inspector ▸ Surface Material Override"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Shader Editor ▸ clouds.gdshader. It is in the Shader Editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and look at Graphics card.",
+        "Double-click clouds.gdshader and find the loop with 600 rounds.",
+        "Delete everything below render_mode, and read the clouds from a picture.",
+        "Select Clouds, open the material and choose NoiseTexture2D for Noise. Switch Seamless on."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and look at Graphics card. 2. Double-click clouds.gdshader and find the loop with 600 rounds. 3. Delete everything below render_mode, and read the clouds from a picture. 4. Select Clouds, open the material and choose NoiseTexture2D for Noise. Switch Seamless on.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-7-s2.zip"
+}

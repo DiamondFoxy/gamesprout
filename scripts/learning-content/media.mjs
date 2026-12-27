@@ -15,6 +15,7 @@ import light2d from "./tutorials-light-2d.mjs";
 import light3d from "./tutorials-light-3d.mjs";
 import hitboxes from "./tutorials-hitboxes.mjs";
 import soundGodot from "./tutorials-sound-godot.mjs";
+import optimize from "./tutorials-optimize.mjs";
 import luau from "./tutorials-luau.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
@@ -87,6 +88,7 @@ export const media = {
     ...light3d,
     ...hitboxes,
     ...soundGodot,
+    ...optimize,
   }),
   ...mediaOfVideos("roblox", luau),
   "unity-2d-starter-path-1-s1": {

@@ -1,0 +1,157 @@
+{
+  "id": "optimization-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Far away: Swap houses for boxes",
+  "parent": "optimization-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Show a whole house near the camera, and a single box far away.",
+    "why": "Simpler copies help for one mesh. Here seven parts become one.",
+    "result": "A village whose back rows are only boxes.",
+    "image": "/learning/tasks/optimization-in-godot-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Visibility Range (HLOD)",
+      "breadcrumb": [["Inspector", "Visibility Range"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/optimization-in-godot-4-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the graphics card went from about 0.75 to 0.3 ms. The processor still has to look after all nodes. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read the triangles.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s2-1.jpg",
+          "see": "More than 8 million.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open house.tscn, select Simple and switch Visible on.",
+          "where": "Inspector ▸ Visibility ▸ Visible",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Visible",
+              "box": [88.75, 59.72, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Open Visibility Range and set Begin to 45.",
+          "where": "Inspector ▸ Visibility Range ▸ Begin",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Begin",
+              "box": [88.75, 28.89, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Select Walls, hold Shift and select Bush. Set End to 45 for all of them.",
+          "where": "Inspector ▸ Visibility Range ▸ End",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "End",
+              "box": [88.75, 66.25, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Save, go back to main and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s2-5.jpg",
+          "see": "About 3 million triangles. The back rows are red boxes.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Each house is either whole or a box, and never both.",
+      "mistakes": [
+        {
+          "problem": "Some houses are gone.",
+          "fix": "Begin and End have to be the same number. Between them there is nothing."
+        },
+        {
+          "problem": "The change is too visible.",
+          "fix": "Raise both numbers, or set Fade Mode so that both blend into each other."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is HLOD?",
+      "options": [
+        "One simple thing stands for a whole group far away",
+        "A very detailed model",
+        "A picture with high resolution"
+      ],
+      "correct": 0,
+      "explanation": "H stands for hierarchical. One box can also stand for a whole street.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Visibility Range (HLOD)?",
+      "options": [
+        "Script ▸ numbers.gd",
+        "Inspector ▸ Visibility Range",
+        "Script ▸ crates.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Visibility Range. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read the triangles.",
+        "Open house.tscn, select Simple and switch Visible on.",
+        "Open Visibility Range and set Begin to 45.",
+        "Select Walls, hold Shift and select Bush. Set End to 45 for all of them."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read the triangles. 2. Open house.tscn, select Simple and switch Visible on. 3. Open Visibility Range and set Begin to 45. 4. Select Walls, hold Shift and select Bush. Set End to 45 for all of them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-4-s2.zip"
+}

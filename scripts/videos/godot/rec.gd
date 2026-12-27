@@ -20,6 +20,8 @@ var step := 0
 var last_frame := 0.0
 var jobs := []
 var filming := false
+var shading := false
+var added := false # Shift is held for a click.
 var scrolled: TreeItem
 
 ## Keeps the picture that the editor just drew, about 30 times a second.
@@ -113,6 +115,7 @@ func go(to: Vector2, held := false):
 func button(down: bool, which := MOUSE_BUTTON_LEFT, double := false):
 	var e := InputEventMouseButton.new()
 	e.position = at; e.global_position = at; e.button_index = which; e.pressed = down; e.double_click = double
+	e.shift_pressed = added
 	if down: e.button_mask = 1 << (which - 1)
 	Input.parse_input_event(e)
 
@@ -318,6 +321,11 @@ func choose(text: String):
 	await fail("no menu with " + text)
 
 func editor() -> CodeEdit:
+	if shading: # The text of a shader, in the panel below.
+		var found: Array[Node] = []
+		all(root, found)
+		for node in found:
+			if node is CodeEdit and node.is_visible_in_tree() and node.text.contains("shader_type"): return node
 	return EditorInterface.get_script_editor().get_current_editor().get_base_editor()
 
 ## Writes code letter by letter. The editor would add its own brackets to keys.
@@ -380,7 +388,9 @@ func act(op: Array):
 			if not op[1].has("at") and not op[1].has("canvas"): show_ring(find(op[1]))
 			await wait(0.4)
 			hide_ring()
+			added = op[1].get("shift", false)
 			await press(what == "double")
+			added = false
 			if op[1].has("button"):
 				# A list asks Windows where the mouse is, and that is not here. So
 				# send the signal that a click on this icon gives.
@@ -405,10 +415,17 @@ func act(op: Array):
 			if chain and chain.button_pressed: await act(["click", {"prop": op[1], "child": "TextureButton"}])
 		"menu": await choose(op[1])
 		"code": await code(op[1])
+		"shader": shading = op[1]
+		"erase": # What is selected.
+			editor().delete_selection()
+			await wait(0.4)
 		"line": # Marks lines of the script, counted from 1.
 			var edit := editor()
-			var first := edit.get_rect_at_line_column(int(op[1]) - 1, 0)
 			var end_line: int = int(op[2]) - 1 if op.size() > 2 and not op[2] is String else int(op[1]) - 1
+			if edit.get_last_full_visible_line() < end_line or edit.get_first_visible_line() > int(op[1]) - 1:
+				edit.set_line_as_center_visible(end_line)
+				await wait(0.5)
+			var first := edit.get_rect_at_line_column(int(op[1]) - 1, 0)
 			var final := edit.get_rect_at_line_column(end_line, 0)
 			var wide := 200.0
 			for i in range(int(op[1]) - 1, end_line + 1):

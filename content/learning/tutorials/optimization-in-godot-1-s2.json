@@ -1,0 +1,167 @@
+{
+  "id": "optimization-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Measure first: Find the slow line",
+  "parent": "optimization-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Find out whether the processor or the graphics card is slow, and repair one loop.",
+    "why": "Most of the time is spent in very few places. Everything else you can leave as it is.",
+    "result": "The same 300 sheep, with a small part of the time.",
+    "image": "/learning/tasks/optimization-in-godot-1-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Measure a script",
+      "breadcrumb": [["Script", "sheep.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/optimization-in-godot-1-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the loop went from about 17 to 1.2 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/cpu_optimization.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and compare Frame with Graphics card.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-1-s2-1.jpg",
+          "see": "The frame is long, but the graphics card has little to do.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open sheep.gd. get_ticks_usec before and after the loop is a stopwatch.",
+          "where": "Script ▸ sheep.gd ▸ _process",
+          "image": "/learning/photo/godot/optimization-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Start",
+              "box": [23.83, 69.86, 26.48, 3.89]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/optimization-in-godot-1-s2-3.jpg",
+              "caption": ["Stop"]
+            }
+          ]
+        },
+        {
+          "action": "Look at the line with nearest. 300 sheep look at 300 others in every frame.",
+          "where": "Script ▸ sheep.gd ▸ _process",
+          "image": "/learning/photo/godot/optimization-in-godot-1-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "90,000 times",
+              "box": [23.83, 39.86, 24.45, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Let each sheep look only in every 20th frame. The + i lets them take turns.",
+          "where": "Script ▸ sheep.gd ▸ _process",
+          "image": "/learning/photo/godot/optimization-in-godot-1-s2-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor i in sheep.size():\n\t\tif (Engine.get_process_frames() + i) % 20 == 0:\n\t\t\tnear[i] = nearest(sheep[i])\n\t\tvar away := sheep[i].position - near[i].position\n\t\tsheep[i].position += away.normalized() * delta * 0.3"
+          },
+          "highlight": [
+            {
+              "label": "Take turns",
+              "box": [23.83, 39.86, 37.97, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-1-s2-6.jpg",
+          "see": "“Sheep” needs only a small part of the time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The sheep still walk apart, and nobody sees a jump.",
+      "mistakes": [
+        {
+          "problem": "Every 20th frame is slow now.",
+          "fix": "The + i is missing, so all sheep look in the same frame."
+        },
+        {
+          "problem": "I do not know which script is slow.",
+          "fix": "Open Debugger ▸ Profiler, press Start and run the game. It lists all functions by time."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The graphics card needs 2 ms, the whole frame 20 ms. What do you do?",
+      "options": [
+        "Look for a slow script",
+        "Make the pictures smaller",
+        "Remove the shadows"
+      ],
+      "correct": 0,
+      "explanation": "Smaller pictures only help the graphics card. It is already waiting for the processor here.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Measure a script?",
+      "options": [
+        "Script ▸ sheep.gd",
+        "AssetLib ▸ Search ▸ billing",
+        "Scene dock ▸ + ▸ Button"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ sheep.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and compare Frame with Graphics card.",
+        "Open sheep.gd. get_ticks_usec before and after the loop is a stopwatch.",
+        "Look at the line with nearest. 300 sheep look at 300 others in every frame.",
+        "Let each sheep look only in every 20th frame. The + i lets them take turns."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and compare Frame with Graphics card. 2. Open sheep.gd. get_ticks_usec before and after the loop is a stopwatch. 3. Look at the line with nearest. 300 sheep look at 300 others in every frame. 4. Let each sheep look only in every 20th frame. The + i lets them take turns.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-1-s2.zip"
+}

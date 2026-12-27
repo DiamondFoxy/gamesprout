@@ -1,0 +1,143 @@
+{
+  "id": "optimization-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Join and simplify: Tame the leaves",
+  "parent": "optimization-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Replace Alpha by Alpha Scissor for a bush.",
+    "why": "Transparent things are painted over each other again and again. This is one of the most common reasons for a slow picture.",
+    "result": "A bush that is faster, and even looks better.",
+    "image": "/learning/tasks/optimization-in-godot-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Transparency",
+      "breadcrumb": [["Inspector", "Material Override", "Transparency"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/optimization-in-godot-3-s2-2.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the graphics card went from about 0.8 to 0.16 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#transparency",
+      "highlight": [
+        {
+          "label": "Transparency",
+          "box": [89.22, 25.69, 9.14, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and look at Graphics card.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-3-s2-1.jpg",
+          "see": "Much work for only 600 triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Bush, open Geometry, and click the picture of Material Override.",
+          "where": "Inspector ▸ Geometry ▸ Material Override",
+          "image": "/learning/photo/godot/optimization-in-godot-3-s2-step2.jpg",
+          "caption": [
+            "Alpha mixes colors. So all 300 cards are painted over each other, even those that nobody sees."
+          ]
+        },
+        {
+          "action": "Open Transparency and choose Alpha Scissor.",
+          "where": "Inspector ▸ Material Override ▸ Transparency",
+          "image": "/learning/photo/godot/optimization-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Transparency",
+              "box": [89.22, 25.69, 9.14, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-3-s2-3.jpg",
+          "see": "Less work, and the bush throws a shadow.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The leaves have sharp edges and lie correctly in front of each other.",
+      "mistakes": [
+        {
+          "problem": "The edges look rough.",
+          "fix": "Switch MSAA on in the Project Settings, and set Alpha Antialiasing of the material to Alpha Edge Blend."
+        },
+        {
+          "problem": "Thin parts disappear.",
+          "fix": "Lower Alpha Scissor Threshold. Points below this value are not drawn."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where do you need real Alpha?",
+      "options": [
+        "For a glass window",
+        "For a fence",
+        "For the leaves of a tree"
+      ],
+      "correct": 0,
+      "explanation": "Glass is half there everywhere. A fence is either there or not.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Transparency?",
+      "options": [
+        "Scene dock ▸ + ▸ RayCast3D",
+        "Scene dock ▸ + ▸ NavigationAgent3D",
+        "Inspector ▸ Material Override ▸ Transparency"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Material Override ▸ Transparency. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and look at Graphics card.",
+        "Select Bush, open Geometry, and click the picture of Material Override.",
+        "Open Transparency and choose Alpha Scissor.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and look at Graphics card. 2. Select Bush, open Geometry, and click the picture of Material Override. 3. Open Transparency and choose Alpha Scissor. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-3-s2.zip"
+}

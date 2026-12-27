@@ -1,0 +1,150 @@
+{
+  "id": "optimization-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Fewer orders: Grow a meadow",
+  "parent": "optimization-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Draw 20,000 blades of grass with one node.",
+    "why": "Nodes are comfortable, but each one costs time. For grass, stones or stars there is a better way.",
+    "result": "A thick meadow that costs the processor nearly nothing.",
+    "image": "/learning/tasks/optimization-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "MultiMesh",
+      "breadcrumb": [["Script", "grass.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/optimization-in-godot-2-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the frame went from about 7.5 to 1.2 ms. The graphics card had slightly more to do, because Godot can no longer skip single blades. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and compare Frame with Graphics card.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-2-s2-1.jpg",
+          "see": "Few draw calls, and still a long frame.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open grass.gd. The loop makes 20,000 nodes.",
+          "where": "Script ▸ grass.gd ▸ _ready",
+          "image": "/learning/photo/godot/optimization-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "20,000 nodes",
+              "box": [23.83, 39.86, 54.22, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Make a MultiMesh instead, and give it a place for each blade.",
+          "where": "Script ▸ grass.gd ▸ _ready",
+          "image": "/learning/photo/godot/optimization-in-godot-2-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tseed(1)\n\tvar blade: Mesh = preload(\"res://blade.tres\")\n\tvar many := MultiMesh.new()\n\tmany.transform_format = MultiMesh.TRANSFORM_3D\n\tmany.mesh = blade\n\tmany.instance_count = COUNT\n\tfor i in COUNT:\n\t\tvar place := Vector3(randf_range(-15, 15), 0.25, randf_range(-25, 2))\n\t\tmany.set_instance_transform(i, Transform3D(Basis(), place))\n\tvar meadow := MultiMeshInstance3D.new()\n\tmeadow.multimesh = many\n\tadd_child(meadow)"
+          },
+          "highlight": [
+            {
+              "label": "One node",
+              "box": [23.83, 39.86, 34.61, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-2-s2-4.jpg",
+          "see": "The frame is much shorter.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The meadow looks the same, and the game also starts faster.",
+      "mistakes": [
+        {
+          "problem": "Nothing can be seen.",
+          "fix": "instance_count has to be set after transform_format and mesh, and before the places."
+        },
+        {
+          "problem": "All blades stand at the same place.",
+          "fix": "set_instance_transform needs i as its first value."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When is a MultiMesh a bad choice?",
+      "options": [
+        "When each thing has to be clicked, moved or destroyed by itself",
+        "When there are more than 100 things",
+        "When the things are small"
+      ],
+      "correct": 0,
+      "explanation": "A blade in a MultiMesh is not a node. It has no script, no collision and no signals.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find MultiMesh?",
+      "options": [
+        "Inspector ▸ Texture ▸ New CanvasTexture",
+        "Inspector ▸ Range ▸ Layer Min",
+        "Script ▸ grass.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ grass.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and compare Frame with Graphics card.",
+        "Open grass.gd. The loop makes 20,000 nodes.",
+        "Make a MultiMesh instead, and give it a place for each blade.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and compare Frame with Graphics card. 2. Open grass.gd. The loop makes 20,000 nodes. 3. Make a MultiMesh instead, and give it a place for each blade. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-2-s2.zip"
+}

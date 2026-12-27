@@ -46,12 +46,13 @@ export const kindFolders: Record<ItemKind, string> = {
 };
 
 export interface Snippet {
-  /** csharp (Unity), blueprint / cpp (Unreal, own engine), gdscript (Godot), luau (Roblox), gml (GameMaker), events (Clickteam rows), nodes (our editor), javascript, html, json and shell (VS Code) */
+  /** csharp (Unity), blueprint / cpp (Unreal, own engine), gdscript and gdshader (Godot), luau (Roblox), gml (GameMaker), events (Clickteam rows), nodes (our editor), javascript, html, json and shell (VS Code) */
   lang:
     | "csharp"
     | "cpp"
     | "blueprint"
     | "gdscript"
+    | "gdshader"
     | "luau"
     | "gml"
     | "events"

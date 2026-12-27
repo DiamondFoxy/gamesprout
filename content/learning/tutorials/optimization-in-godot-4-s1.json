@@ -1,0 +1,147 @@
+{
+  "id": "optimization-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Far away: Let distant things get simpler",
+  "parent": "optimization-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Make simpler copies of a mesh, and let Godot choose.",
+    "why": "A stone at the horizon covers ten points of the screen. 16,000 triangles for it are wasted.",
+    "result": "Stones that look the same, with a small part of the triangles.",
+    "image": "/learning/tasks/optimization-in-godot-4-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Level of detail (LOD)",
+      "breadcrumb": [["Script", "stones.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/optimization-in-godot-4-s1-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the graphics card went from about 0.6 to 0.15 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read the triangles.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s1-1.jpg",
+          "see": "More than 7 million.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open stones.gd. A script makes the stone. Models that you import get simpler copies by themselves.",
+          "where": "Script ▸ stones.gd ▸ _ready",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s1-step2.jpg",
+          "caption": [
+            "Open stones.gd. The stone is made by a script. Imported models get what comes now by themselves."
+          ]
+        },
+        {
+          "action": "Let an ImporterMesh make the simpler copies.",
+          "where": "Script ▸ stones.gd ▸ _ready",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar maker := ImporterMesh.new()\n\tmaker.add_surface(Mesh.PRIMITIVE_TRIANGLES, stone.surface_get_arrays(0))\n\tmaker.generate_lods(25, 60, [])\n\tstone = maker.get_mesh()"
+          },
+          "highlight": [
+            {
+              "label": "Simpler copies",
+              "box": [23.83, 39.86, 24.45, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again and compare the stones.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-4-s1-3.jpg",
+          "see": "About 230,000 triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You see no difference, or only when you know where to look.",
+      "mistakes": [
+        {
+          "problem": "Things change visibly while I walk.",
+          "fix": "Project Settings ▸ Rendering ▸ Mesh LOD ▸ LOD Change ▸ Threshold Pixels is too high. The usual value is 1."
+        },
+        {
+          "problem": "My imported model has no simpler copies.",
+          "fix": "Look at Generate LODs in the Import dock of the model."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does Godot look at when it chooses a copy?",
+      "options": [
+        "How large the difference would be on the screen",
+        "The name of the mesh",
+        "How long the game is running"
+      ],
+      "correct": 0,
+      "explanation": "So a small window or a wide view also leads to simpler copies.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Level of detail (LOD)?",
+      "options": [
+        "Import dock ▸ Compress ▸ Mode",
+        "Script ▸ stones.gd",
+        "Script ▸ numbers.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ stones.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read the triangles.",
+        "Open stones.gd. A script makes the stone. Models that you import get simpler copies by themselves.",
+        "Let an ImporterMesh make the simpler copies.",
+        "Press F6 again and compare the stones."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read the triangles. 2. Open stones.gd. A script makes the stone. Models that you import get simpler copies by themselves. 3. Let an ImporterMesh make the simpler copies. 4. Press F6 again and compare the stones.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-4-s1.zip"
+}

@@ -1,0 +1,152 @@
+{
+  "id": "optimization-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Smaller pictures: Calm a flickering floor",
+  "parent": "optimization-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Use mipmaps, so that patterns far away become calm.",
+    "why": "Flickering distracts and hurts the eyes. Smaller copies of the picture solve it.",
+    "result": "A floor that turns into an even grey at the horizon.",
+    "image": "/learning/tasks/optimization-in-godot-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Mipmaps",
+      "breadcrumb": [["Import dock", "Mipmaps", "Generate"]],
+      "panel": "Import dock",
+      "image": "/learning/photo/godot/optimization-in-godot-6-s2-3.jpg",
+      "notes": "Mipmaps need a third more memory. They are mainly there for the picture. In our scene, the time hardly changed.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html#mipmaps",
+      "highlight": [
+        {
+          "label": "Mipmaps",
+          "box": [11.25, 41.25, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and watch the floor at the back.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-6-s2-1.jpg",
+          "see": "It flickers while the camera moves.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select tiles.png and open the Import dock.",
+          "where": "FileSystem dock ▸ the picture, then the Import dock",
+          "image": "/learning/photo/godot/optimization-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Import",
+              "box": [5.86, 5.56, 6.33, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Switch Mipmaps ▸ Generate on and press Reimport.",
+          "where": "Import dock ▸ Mipmaps",
+          "image": "/learning/photo/godot/optimization-in-godot-6-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Mipmaps",
+              "box": [11.25, 41.25, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/optimization-in-godot-6-s2-4.jpg",
+              "caption": ["Reimport"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-6-s2-5.jpg",
+          "see": "The back is calm.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Near the camera, the tiles are as sharp as before.",
+      "mistakes": [
+        {
+          "problem": "The floor is blurred too early.",
+          "fix": "Set Texture Filter of the material to Linear Mipmap Anisotropic."
+        },
+        {
+          "problem": "It still flickers.",
+          "fix": "The Texture Filter of the material does not use mipmaps. Its name has to contain Mipmap."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which picture does not need mipmaps?",
+      "options": [
+        "A button that is always shown in its real size",
+        "A road in 3D",
+        "The bark of a tree"
+      ],
+      "correct": 0,
+      "explanation": "Mipmaps only help when a picture is shown smaller than it is.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Mipmaps?",
+      "options": [
+        "Import dock ▸ Mipmaps ▸ Generate",
+        "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ Default Texture Filter",
+        "Project ▸ Project Settings ▸ Rendering ▸ Environment ▸ Defaults ▸ Default Clear Color"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Import dock ▸ Mipmaps ▸ Generate. It is in the Import dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and watch the floor at the back.",
+        "Select tiles.png and open the Import dock.",
+        "Switch Mipmaps ▸ Generate on and press Reimport.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and watch the floor at the back. 2. Select tiles.png and open the Import dock. 3. Switch Mipmaps ▸ Generate on and press Reimport. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-6-s2.zip"
+}

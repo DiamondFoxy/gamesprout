@@ -1,0 +1,145 @@
+{
+  "id": "optimization-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Loading and memory: Find a leak in memory",
+  "parent": "optimization-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Find nodes that are forgotten, and give their memory back.",
+    "why": "A leak is harmless for a minute. After two hours it makes the game slow or lets it crash.",
+    "result": "A fountain that can run for days.",
+    "image": "/learning/tasks/optimization-in-godot-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Orphan nodes",
+      "breadcrumb": [["Script", "fountain.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/optimization-in-godot-8-s2-1.jpg",
+      "notes": "The same number is in Debugger ▸ Monitors ▸ Object ▸ Orphan Nodes, for every project.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_node.html#class-node-method-queue-free",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and watch Forgotten nodes.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-8-s2-1.jpg",
+          "see": "The number grows and grows.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open fountain.gd. remove_child takes a drop out of the scene, but does not delete it.",
+          "where": "Script ▸ fountain.gd ▸ last line",
+          "image": "/learning/photo/godot/optimization-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Only taken out",
+              "box": [23.83, 73.19, 21.02, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Use queue_free instead.",
+          "where": "Script ▸ fountain.gd ▸ last line",
+          "image": "/learning/photo/godot/optimization-in-godot-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tdrop.queue_free()"
+          },
+          "caption": ["queue_free takes it out and gives the memory back."]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-8-s2-3.jpg",
+          "see": "The number stays at 0.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "After a minute the number is still 0.",
+      "mistakes": [
+        {
+          "problem": "“previously freed” appears.",
+          "fix": "Something still uses the drop. Take it out of all lists first, as erase does here."
+        },
+        {
+          "problem": "I want to use the node again later.",
+          "fix": "Then remove_child is right. Keep it in a variable, and add it again."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happens to a node after remove_child?",
+      "options": [
+        "It stays in memory until somebody frees it",
+        "It is deleted at the end of the frame",
+        "It becomes invisible"
+      ],
+      "correct": 0,
+      "explanation": "This is useful for things that come back. For all others, use queue_free.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Orphan nodes?",
+      "options": [
+        "Script editor",
+        "Scene dock ▸ + ▸ MultiplayerSynchronizer",
+        "Script ▸ fountain.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ fountain.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and watch Forgotten nodes.",
+        "Open fountain.gd. remove_child takes a drop out of the scene, but does not delete it.",
+        "Use queue_free instead.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and watch Forgotten nodes. 2. Open fountain.gd. remove_child takes a drop out of the scene, but does not delete it. 3. Use queue_free instead. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-8-s2.zip"
+}

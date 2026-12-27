@@ -49,6 +49,14 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Optimization in Godot**
+
+- All times are from one fast computer (Ryzen 9 7900X, RTX 5070 Ti) at 960 × 540. A phone or an old computer was not measured. The lessons say so, and that learners should compare only their own numbers.
+- Times change from run to run, because the processor does not always work at the same speed. In one task, two recordings showed 10 and 17 ms for the same start. The ratio before and after was nearly the same.
+- The scenes are made to show one problem clearly. A real game gains less from a single step.
+- The land that is cut into parts shows fine lines in the light between the parts. The lesson explains why.
+- Recorded and tested with Godot 4.8 on Windows only.
+
 **Course Sound in Godot**
 
 - Nobody has listened to it yet. The sounds, the mix and the videos were checked by measuring: when something is heard, how loud it is, in which ear, and with pictures of the tones. Somebody should listen once, best with headphones.

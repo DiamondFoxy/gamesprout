@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 410   |
-| Recorded task videos                             | 148   |
-| Checked task videos                              | 148   |
+| Tasks                                            | 428   |
+| Recorded task videos                             | 166   |
+| Checked task videos                              | 166   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -162,6 +162,24 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `sound-in-godot-9-s2`: Music that reacts: Change the music on the beat (77 s)
 - `sound-in-godot-10-s1`: Small and fast: Make music smaller (43 s)
 - `sound-in-godot-10-s2`: Small and fast: Tame a rain of coins (53 s)
+- `optimization-in-godot-1-s1`: Measure first: Let the game tell its numbers (68 s)
+- `optimization-in-godot-1-s2`: Measure first: Find the slow line (55 s)
+- `optimization-in-godot-2-s1`: Fewer orders: Share one material (39 s)
+- `optimization-in-godot-2-s2`: Fewer orders: Grow a meadow (52 s)
+- `optimization-in-godot-3-s1`: Join and simplify: Join what stands still (51 s)
+- `optimization-in-godot-3-s2`: Join and simplify: Tame the leaves (37 s)
+- `optimization-in-godot-4-s1`: Far away: Let distant things get simpler (40 s)
+- `optimization-in-godot-4-s2`: Far away: Swap houses for boxes (49 s)
+- `optimization-in-godot-5-s1`: What nobody sees: Cut the land into parts (37 s)
+- `optimization-in-godot-5-s2`: What nobody sees: Hide what a wall hides (61 s)
+- `optimization-in-godot-6-s1`: Smaller pictures: Shrink a picture in memory (46 s)
+- `optimization-in-godot-6-s2`: Smaller pictures: Calm a flickering floor (47 s)
+- `optimization-in-godot-7-s1`: Pictures instead of work: Put pictures into an atlas (47 s)
+- `optimization-in-godot-7-s2`: Pictures instead of work: Replace a loop by a picture (61 s)
+- `optimization-in-godot-8-s1`: Loading and memory: Load without a stop (47 s)
+- `optimization-in-godot-8-s2`: Loading and memory: Find a leak in memory (41 s)
+- `optimization-in-godot-9-s1`: Sleep and choice: Let unseen things sleep (61 s)
+- `optimization-in-godot-9-s2`: Sleep and choice: Give the player a choice (70 s)
 
 ## Recorded, but not complete
 

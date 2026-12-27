@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 064 (27 December 2026)
+
+**Course: Optimization in Godot** (section 18 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 9 lessons with two tasks each, free for everyone, and 18 task videos recorded in Godot 4.8, one at a time, so that the measured times are right.
+- From section 18 it covers LOD, HLOD, texture atlases, texture compression, resolution, mipmaps, materials, shader complexity, GPU instancing, draw calls, joining static meshes, occlusion and frustum culling, loading in the background, and memory. Mesh simplification is shown with Godot's own tool.
+- Every task shows its numbers in the game before and after: frame time, time of the graphics card, draw calls, triangles, and where it matters the memory of pictures.
+- All scenes, pictures and scripts are our own, in `scripts/learning-content/optimize.mjs`. Each task gives its project as a ZIP, at the start and finished.
+
+Not done from this section: reducing polygons by hand, decimation and retopology in Blender, and the same techniques in the other engines. Section 19 (animation) is not started; one task lets unseen things sleep.
+
 ## Checkpoint 063 (26 December 2026)
 
 **Course: Sound in Godot** (section 12 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

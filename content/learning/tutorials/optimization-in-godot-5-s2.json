@@ -1,0 +1,160 @@
+{
+  "id": "optimization-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "What nobody sees: Hide what a wall hides",
+  "parent": "optimization-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Tell Godot that nothing can be seen through a wall.",
+    "why": "In towns and houses, most things stand behind something else.",
+    "result": "1500 pots behind a wall that are no longer drawn for the camera.",
+    "image": "/learning/tasks/optimization-in-godot-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Occlusion culling",
+      "breadcrumb": [["Scene dock", "Wall", "+", "OccluderInstance3D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/optimization-in-godot-5-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the frame went from about 5.9 to 3.3 ms, and the graphics card from 1.4 to 0.8 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read the numbers.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-5-s2-1.jpg",
+          "see": "You see a wall, and Godot draws more than 18 million triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add an OccluderInstance3D to Wall and name it Occluder.",
+          "where": "Scene dock ▸ Wall ▸ +",
+          "image": "/learning/photo/godot/optimization-in-godot-5-s2-step2.jpg",
+          "caption": [
+            "Add an OccluderInstance3D to Wall. It tells Godot: nothing can be seen through here."
+          ]
+        },
+        {
+          "action": "Choose BoxOccluder3D for Occluder, and set Size to 60, 9 and 0.4.",
+          "where": "Inspector ▸ Occluder ▸ Size",
+          "image": "/learning/photo/godot/optimization-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Occluder",
+              "box": [97.03, 25.83, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/optimization-in-godot-5-s2-3.jpg",
+              "caption": ["Size"]
+            }
+          ]
+        },
+        {
+          "action": "Open Project ▸ Project Settings, search for use_occlusion, and switch Use Occlusion Culling on.",
+          "where": "Project Settings ▸ Rendering ▸ Occlusion Culling",
+          "image": "/learning/photo/godot/optimization-in-godot-5-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Use Occlusion Culling",
+              "box": [57.42, 22.36, 31.25, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-5-s2-5.jpg",
+          "see": "About a third less. The rest are the shadows of the pots.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Walk around the wall in your own game: the pots appear without a delay.",
+      "mistakes": [
+        {
+          "problem": "Nothing has changed.",
+          "fix": "The switch in the Project Settings is off, or the occluder is larger than the wall and stands in front of it."
+        },
+        {
+          "problem": "Why are there still so many triangles?",
+          "fix": "The sun looks from another side and still sees the pots. Switch Cast Shadow off for things that never need a shadow."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where is occlusion culling not worth it?",
+      "options": [
+        "On a wide open field",
+        "In a castle with many rooms",
+        "In a narrow street"
+      ],
+      "correct": 0,
+      "explanation": "The processor has to check what is hidden. When nothing is, this work was for nothing.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Occlusion culling?",
+      "options": [
+        "Scene dock ▸ Right-click node ▸ Attach Script",
+        "Scene dock ▸ Wall ▸ + ▸ OccluderInstance3D",
+        "Scene dock ▸ + ▸ TileMapLayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene dock ▸ Wall ▸ + ▸ OccluderInstance3D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read the numbers.",
+        "Add an OccluderInstance3D to Wall and name it Occluder.",
+        "Choose BoxOccluder3D for Occluder, and set Size to 60, 9 and 0.4.",
+        "Open Project ▸ Project Settings, search for use_occlusion, and switch Use Occlusion Culling on."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read the numbers. 2. Add an OccluderInstance3D to Wall and name it Occluder. 3. Choose BoxOccluder3D for Occluder, and set Size to 60, 9 and 0.4. 4. Open Project ▸ Project Settings, search for use_occlusion, and switch Use Occlusion Culling on.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-5-s2.zip"
+}

@@ -1,0 +1,163 @@
+{
+  "id": "optimization-in-godot-9-s2",
+  "kind": "tutorial",
+  "title": "Sleep and choice: Give the player a choice",
+  "parent": "optimization-in-godot-9",
+  "order": 2,
+  "what": {
+    "goal": "Let the player choose how many pixels the 3D world gets.",
+    "why": "Your players have other computers than you. A setting helps more people than another week of work on details.",
+    "result": "Three keys for three levels of quality.",
+    "image": "/learning/tasks/optimization-in-godot-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer",
+      "The keys 1, 2 and 3 above the letters"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "3D scaling",
+      "breadcrumb": [["Script", "settings.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/optimization-in-godot-9-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the graphics card went from about 0.5 to 0.35 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and look at Graphics card.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s2-1.jpg",
+          "see": "Reflections, fog and soft shadows cost time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add a Node to Main, name it Settings, and give it a script without a template.",
+          "where": "Scene dock ▸ Main ▸ +",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write down three levels. 0.5 means half of the width and half of the height.",
+          "where": "Script ▸ settings.gd",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SCALES := { KEY_1: 0.5, KEY_2: 0.75, KEY_3: 1.0 }"
+          },
+          "caption": [
+            "The keys 1, 2 and 3 stand for half, three quarters and all pixels."
+          ]
+        },
+        {
+          "action": "Change the scale when a key is pressed. FSR makes the picture sharper again.",
+          "where": "Script ▸ settings.gd",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_key_input(event):\n\tif event.pressed and event.keycode in SCALES:\n\t\tvar view := get_viewport()\n\t\tview.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR\n\t\tview.scaling_3d_scale = SCALES[event.keycode]\n\t\t$\"../Hud/Scale\".text = \"3D pixels: %d %%\" % (SCALES[event.keycode] * 100)"
+          },
+          "highlight": [
+            {
+              "label": "Fewer pixels",
+              "box": [23.83, 39.86, 40.7, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, then 1, and then 3.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s2-4.jpg",
+          "see": "With 1, the graphics card has less to do. Texts stay sharp.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The label below the numbers shows the level that you have chosen.",
+      "mistakes": [
+        {
+          "problem": "Nothing changes.",
+          "fix": "FSR only works with the Forward+ renderer. With the others, leave the line with scaling_3d_mode out."
+        },
+        {
+          "problem": "It does not get faster.",
+          "fix": "Then the graphics card is not the slow part. Fewer pixels cannot help a slow script."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Can you promise that your game runs smoothly everywhere?",
+      "options": [
+        "No, but you can measure on several devices and offer settings",
+        "Yes, after this course",
+        "Yes, when it runs well on your computer"
+      ],
+      "correct": 0,
+      "explanation": "Test on the weakest device that you want to support, and say honestly what it needs.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find 3D scaling?",
+      "options": [
+        "Import dock ▸ Compress ▸ Mode",
+        "Script ▸ treasure.gd",
+        "Script ▸ settings.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ settings.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and look at Graphics card.",
+        "Add a Node to Main, name it Settings, and give it a script without a template.",
+        "Write down three levels. 0.5 means half of the width and half of the height.",
+        "Change the scale when a key is pressed. FSR makes the picture sharper again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and look at Graphics card. 2. Add a Node to Main, name it Settings, and give it a script without a template. 3. Write down three levels. 0.5 means half of the width and half of the height. 4. Change the scale when a key is pressed. FSR makes the picture sharper again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-9-s2.zip"
+}

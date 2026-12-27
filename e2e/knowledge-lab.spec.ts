@@ -128,32 +128,41 @@ test("keyboard and pointer can open the learning paths flyout", async ({
   await expect(popup).toBeHidden();
 });
 
-test("long-press opens path shortcuts on a phone", async ({
-  page,
-  context,
-}, info) => {
-  test.skip(info.project.name !== "phone", "Phone touch check.");
-  await page.goto("/#/");
-  const tab = page
-    .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "Tutorials" });
-  await expect(tab).toBeVisible();
-  const rect = await tab.boundingBox();
-  if (!rect) throw new Error("Could not locate the Paths tab");
-  const cdp = await context.newCDPSession(page);
-  await cdp.send("Input.dispatchTouchEvent", {
-    type: "touchStart",
-    touchPoints: [{ x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }],
+for (const late of [false, true])
+  test(`long-press opens path shortcuts on a phone${late ? ", also while they load" : ""}`, async ({
+    page,
+    context,
+  }, info) => {
+    test.skip(info.project.name !== "phone", "Phone touch check.");
+    if (late)
+      // The list of courses comes only after the finger is down for a while.
+      await page.route(/catalog|device-data|guest-data/, async (route) => {
+        await new Promise((done) => setTimeout(done, 1500));
+        await route.continue();
+      });
+    await page.goto("/#/");
+    const tab = page
+      .getByRole("navigation", { name: "Mobile navigation" })
+      .getByRole("link", { name: "Tutorials" });
+    await expect(tab).toBeVisible();
+    const rect = await tab.boundingBox();
+    if (!rect) throw new Error("Could not locate the Paths tab");
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [
+        { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 },
+      ],
+    });
+    const menu = page.getByLabel("Tutorials shortcuts", { exact: true });
+    await expect(
+      menu.getByRole("link", { name: "Godot 4 Fundamentals" }),
+    ).toBeVisible();
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect(
+      page.getByRole("heading", { name: "Welcome to GameSprout" }),
+    ).toBeVisible();
   });
-  const menu = page.getByLabel("Tutorials shortcuts", { exact: true });
-  await expect(
-    menu.getByRole("link", { name: "Godot 4 Fundamentals" }),
-  ).toBeVisible();
-  await cdp.send("Input.dispatchTouchEvent", {
-    type: "touchEnd",
-    touchPoints: [],
-  });
-  await expect(
-    page.getByRole("heading", { name: "Welcome to GameSprout" }),
-  ).toBeVisible();
-});

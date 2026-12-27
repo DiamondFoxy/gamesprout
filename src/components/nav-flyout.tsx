@@ -123,7 +123,8 @@ export function NavFlyout({
     window.clearTimeout(closeTimer.current);
   }
   function show(delay: number) {
-    if (!destinations.length) return;
+    // The courses can still be loading. The panel opens when they are here.
+    if (!destinations.length && to !== "/paths") return;
     cancel();
     openTimer.current = window.setTimeout(() => {
       const bounds = root.current?.getBoundingClientRect();

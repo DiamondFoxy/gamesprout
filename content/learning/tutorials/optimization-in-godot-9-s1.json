@@ -1,0 +1,143 @@
+{
+  "id": "optimization-in-godot-9-s1",
+  "kind": "tutorial",
+  "title": "Sleep and choice: Let unseen things sleep",
+  "parent": "optimization-in-godot-9",
+  "order": 1,
+  "what": {
+    "goal": "Stop the scripts of mills that are outside of the picture.",
+    "why": "Godot does not draw what you do not see. But its scripts go on, unless you tell them to stop.",
+    "result": "1500 mills, and only the visible ones work.",
+    "image": "/learning/tasks/optimization-in-godot-9-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "VisibleOnScreenEnabler3D",
+      "breadcrumb": [["Scene dock", "Mill", "+", "VisibleOnScreenEnabler3D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/optimization-in-godot-9-s1-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the frame went from about 12 to 7 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_visibleonscreenenabler3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and look at Frame.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s1-1.jpg",
+          "see": "A long frame, although the graphics card has little to do.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open mill.tscn, add a VisibleOnScreenEnabler3D to Mill and name it Enabler.",
+          "where": "Scene dock ▸ Mill ▸ +",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s1-step2.jpg",
+          "caption": [
+            "Open mill.tscn, and add a VisibleOnScreenEnabler3D to Mill."
+          ]
+        },
+        {
+          "action": "Set AABB to −2.5, 0, −1 and 5, 6.5, 2.5. This box holds the whole mill.",
+          "where": "Inspector ▸ AABB",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "AABB",
+              "box": [78.13, 38.61, 6.88, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Save, go back to main and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/optimization-in-godot-9-s1-3.jpg",
+          "see": "The frame is clearly shorter.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The mills in the picture turn as before.",
+      "mistakes": [
+        {
+          "problem": "Mills at the edge stand still.",
+          "fix": "The box is smaller than the mill. Make it larger."
+        },
+        {
+          "problem": "A platform is at the wrong place when I come back.",
+          "fix": "It slept, too. Work out its place from the time, or do not let it sleep."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What should not sleep?",
+      "options": [
+        "An enemy that is following the player",
+        "A flag in the wind",
+        "Fish in a pond"
+      ],
+      "correct": 0,
+      "explanation": "What only looks nice may sleep. What changes the game must go on.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find VisibleOnScreenEnabler3D?",
+      "options": [
+        "Script ▸ land.gd",
+        "Import dock ▸ Compress ▸ Mode",
+        "Scene dock ▸ Mill ▸ + ▸ VisibleOnScreenEnabler3D"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene dock ▸ Mill ▸ + ▸ VisibleOnScreenEnabler3D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and look at Frame.",
+        "Open mill.tscn, add a VisibleOnScreenEnabler3D to Mill and name it Enabler.",
+        "Set AABB to −2.5, 0, −1 and 5, 6.5, 2.5. This box holds the whole mill.",
+        "Save, go back to main and press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and look at Frame. 2. Open mill.tscn, add a VisibleOnScreenEnabler3D to Mill and name it Enabler. 3. Set AABB to −2.5, 0, −1 and 5, 6.5, 2.5. This box holds the whole mill. 4. Save, go back to main and press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-in-godot-9-s1.zip"
+}

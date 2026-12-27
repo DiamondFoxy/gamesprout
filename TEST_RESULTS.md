@@ -1,14 +1,14 @@
 # Test results
 
-Run on 26 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
+Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 698 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 716 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 912 passed. 44 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 927 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Optimization course** (checkpoint 064)
+
+- Every project was measured before the lessons were written, at the start and at the end. The videos were recorded one at a time, and the numbers at the end of each run were read from the finished videos. The lessons name these numbers.
+- Clear effects, start and end as in the videos: 5219 and 31 draw calls (shared material), 7.5 and 1.2 ms (meadow), 7.2 million and 232,000 triangles (simpler copies), 166 and 84 MB (compressed picture), 104 and 5 ms for the longest frame (loading in the background).
+- Small or missing effects are named, too: mipmaps hardly change the time, and hiding things behind a wall does not remove their shadows.
+- Two videos were recorded again, because a yellow frame marked the wrong lines when the code lay below the visible part. The recorder scrolls there now.
+- The 36 projects from the ZIP downloads were opened and drawn in Godot without an error or warning.
+- In the full run, 925 browser tests passed and one failed, about once in 30 tries. It was a real, older fault: a long press on Tutorials directly after the start did nothing, because the courses were still loading. It is repaired. A new test shows the fault every time in the old version, and both tests passed 80 of 80 times afterwards. The tests around menus, layout and touch (122) passed as well; the full run was not repeated.
 
 **Sound course** (checkpoint 063)
 
