@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 522   |
-| Recorded task videos                             | 260   |
-| Checked task videos                              | 260   |
+| Tasks                                            | 538   |
+| Recorded task videos                             | 276   |
+| Checked task videos                              | 276   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -274,6 +274,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `model-and-texture-optimization-7-s2`: Packed and streamed textures: Stream large pictures (76 s)
 - `model-and-texture-optimization-8-s1`: Shader cost and budget: Switch off expensive looks (47 s)
 - `model-and-texture-optimization-8-s2`: Shader cost and budget: Let the game list its expensive models (63 s)
+- `sound-effects-in-audacity-1-s1`: Coin and jump: Make a coin sound (46 s)
+- `sound-effects-in-audacity-1-s2`: Coin and jump: Make a jump sound (34 s)
+- `sound-effects-in-audacity-2-s1`: Cut and fade: Cut one step out of a recording (40 s)
+- `sound-effects-in-audacity-2-s2`: Cut and fade: Take the click away (39 s)
+- `sound-effects-in-audacity-3-s1`: Footsteps: Make a footstep without a microphone (46 s)
+- `sound-effects-in-audacity-3-s2`: Footsteps: Make three steps of one (63 s)
+- `sound-effects-in-audacity-4-s1`: Explosion and hit: Build an explosion (56 s)
+- `sound-effects-in-audacity-4-s2`: Explosion and hit: Layer two sounds into one hit (42 s)
+- `sound-effects-in-audacity-5-s1`: Wind and loops: Make wind (51 s)
+- `sound-effects-in-audacity-5-s2`: Wind and loops: Make a loop without a seam (51 s)
+- `sound-effects-in-audacity-6-s1`: Clean voices: Remove noise from a voice (35 s)
+- `sound-effects-in-audacity-6-s2`: Clean voices: Make a voice clear (37 s)
+- `sound-effects-in-audacity-7-s1`: Loudness: Even out whisper and shout (39 s)
+- `sound-effects-in-audacity-7-s2`: Loudness: Bring all sounds to one loudness (34 s)
+- `sound-effects-in-audacity-8-s1`: Export: Export for a game (36 s)
+- `sound-effects-in-audacity-8-s2`: Export: Export many sounds at once (31 s)
 
 ## Recorded, but not complete
 

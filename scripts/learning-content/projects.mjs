@@ -19,6 +19,7 @@ import * as worlds from "./worlds.mjs";
 import * as captions from "./captions.mjs";
 import * as characters from "./characters.mjs";
 import * as animation from "./animation.mjs";
+import * as audacity from "./audacity.mjs";
 import * as props from "./props.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
@@ -54,9 +55,11 @@ const use = {
   godot:
     "Unpack this ZIP. In the project list of Godot choose Import, open one of the\ntwo folders and choose project.godot.",
   blender:
-    "Unpack this ZIP. In Blender choose File > Open and open pip.blend from one of\nthe two folders.",
+    "Unpack this ZIP. In Blender choose File > Open and open the .blend file from\none of the two folders.",
   roblox:
     "Unpack this ZIP. In Roblox Studio choose File > Open from File and open\ngame.rbxlx from one of the two folders.",
+  audacity:
+    "Unpack this ZIP. The first folder holds the sounds a task begins with, and the\nsecond one the result. In Audacity choose File > Import > Audio.",
   vscode:
     "Unpack this ZIP. In VS Code choose File > Open Folder and open one of the two\nfolders.",
 };
@@ -140,6 +143,11 @@ for (const [course, { blender, filesFor }] of [
 ])
   for (const task of blender)
     tasks[`${course}-${task}`] = { ...filesFor(task), use: use.blender };
+for (const task of audacity.tasks)
+  tasks["sound-effects-in-audacity-" + task] = {
+    ...audacity.filesFor(task),
+    use: use.audacity,
+  };
 for (const [task, { start, finished }] of Object.entries(luauPlaces))
   tasks["luau-for-beginners-" + task] = {
     start: { "game.rbxlx": start },

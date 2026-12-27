@@ -19,11 +19,13 @@ const courses = [
   { course: "character-modeling-in-blender", engine: "Blender", lessons: 11 },
   { course: "animation-in-blender-and-godot", engine: "Blender", lessons: 10 },
   { course: "model-and-texture-optimization", engine: "Blender", lessons: 8 },
+  { course: "sound-effects-in-audacity", engine: "Audacity", lessons: 8 },
 ];
 const tutorialOf = (id: string) =>
   JSON.parse(readFileSync(`content/learning/tutorials/${id}.json`, "utf8")) as {
     what: { goal: string };
     engines: string[];
+    how: Record<string, { steps: unknown[] }>;
   };
 const code = courses[0].course;
 const menu = (page: Page) =>
@@ -82,7 +84,9 @@ for (const { course, engine, lessons } of courses)
             });
         }
       await page.locator(".task-steps input").first().check();
-      await expect(menu(page)).toContainText(/1\/[567]/);
+      const last = tutorialOf(`${course}-${lessons}-s2`);
+      const { length } = last.how[last.engines[0]].steps;
+      await expect(menu(page)).toContainText(`1/${length}`);
     });
 
 test("a video of the course plays with subtitles", async ({ page }) => {
@@ -186,6 +190,8 @@ for (const [words, title] of [
   ["retargeting", "Retargeting and memory"],
   ["npcs", "Crowds"],
   ["hlod", "LOD and HLOD"],
+  ["audacity", "Sound Effects in Audacity"],
+  ["compressor", "Loudness"],
   ["impostors", "Impostors"],
   ["shader cost", "Shader cost and budget"],
   ["reflectionprobe", "Mirrors and beams"],

@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 822 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 838 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,009 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,023 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course Sound Effects in Audacity** (checkpoint 070)
+
+- All 16 tasks were done in Audacity 3.7.7 with simulated clicks and keys, first as a trial and then for the film. All 16 videos were looked at from start to end, with the wave of their sound below the pictures. 14 have sound, and the two about exporting are silent.
+- The finished sounds were measured. Noise reduction: the pause goes from -27 to -45 dB. Compressor: the quiet and the loud part were 16 dB apart, and are 4 dB apart now. Loudness: click, open and error were at -18, -25 and -12 dB, and are all at -20 dB. The loop: its end and its beginning differ by 0.0001. Export: 794 kB as WAV, 79 kB as Ogg Vorbis.
+- This found two mistakes. Audacity remembers the last values of its effects, so the first films had values of the trials in them, and some sounds were too quiet. All 16 were filmed again with fresh settings. And the step and the explosion ended with a small jump (0.03 and 0.05), because Normalize moves the wave by default. The three films were made again, the sounds now end at zero, and the lesson explains it.
+- Nobody has listened to the sounds yet. They were only measured.
 
 **Course Model and Texture Optimization** (checkpoint 069)
 

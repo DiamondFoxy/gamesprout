@@ -61,7 +61,11 @@ const plan = [
     ],
   ],
   ["Cutscenes and cinematics", 8, []],
-  ["SFX and game audio", 5, ["Game Audio Basics", "Sound in Godot"]],
+  [
+    "SFX and game audio",
+    5,
+    ["Game Audio Basics", "Sound in Godot", "Sound Effects in Audacity"],
+  ],
   [
     "Optimization and large maps",
     8,

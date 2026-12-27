@@ -17,6 +17,7 @@ const engines = {
   blender: "5.3",
   custom: "",
   vscode: "1.148",
+  audacity: "3.7",
 };
 const route = (item) => {
   if (item.kind === "glossary") return "/glossary/" + item.id;

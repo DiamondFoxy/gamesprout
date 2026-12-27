@@ -6,13 +6,13 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| Courses                                       | 42   | 100 to 150        |
-| Lessons in the courses                        | 253  |                   |
+| Courses                                       | 43   | 100 to 150        |
+| Lessons in the courses                        | 261  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 522  | about 1,200       |
-| Task videos                                   | 260  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 538  | about 1,200       |
+| Task videos                                   | 276  | one for each task |
 | Glossary terms                                | 49   | 500               |
-| Engine and software pictures                  | 1836 |                   |
+| Engine and software pictures                  | 2005 |                   |
 
 ## By category
 
@@ -31,11 +31,11 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Physics and game mechanics     | 1   | 8    | Hitboxes in Godot                                                                                                |
 | Lighting, graphics and shaders | 5   | 8    | Shaders & VFX, Intro to Pixel Art, Tilemaps & World Building, 2D Lighting in Godot, 3D Lighting in Godot         |
 | Cutscenes and cinematics       | 0   | 8    | none                                                                                                             |
-| SFX and game audio             | 2   | 5    | Game Audio Basics, Sound in Godot                                                                                |
+| SFX and game audio             | 3   | 5    | Game Audio Basics, Sound in Godot, Sound Effects in Audacity                                                     |
 | Optimization and large maps    | 4   | 8    | Optimization & Performance, Optimization in Godot, Large Worlds in Godot, Model and Texture Optimization         |
 | Multiplayer development        | 1   | 5    | Multiplayer Basics                                                                                               |
 | Planning and game architecture | 1   | 5    | UI/UX for Games                                                                                                  |
 | Publishing and marketing       | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                    |
 | Subtitles and accessibility    | 1   | 3    | Subtitles in Godot                                                                                               |
 | Visual Studio Code             | 1   | 2    | Visual Studio Code for Games                                                                                     |
-| **Total**                      | 42  | 152  |                                                                                                                  |
+| **Total**                      | 43  | 152  |                                                                                                                  |

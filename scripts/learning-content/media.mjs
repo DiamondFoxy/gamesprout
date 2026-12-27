@@ -21,6 +21,7 @@ import captions from "./tutorials-captions.mjs";
 import characters from "./tutorials-characters.mjs";
 import animation from "./tutorials-animation.mjs";
 import props from "./tutorials-props.mjs";
+import audacity from "./tutorials-audacity.mjs";
 import luau from "./tutorials-luau.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
@@ -87,6 +88,7 @@ export const media = {
   ...mediaBlender,
   ...mediaOwnEngine,
   ...mediaOfVideos("vscode", vscode),
+  ...mediaOfVideos("audacity", audacity),
   ...mediaOfVideos("godot", {
     ...gdscript,
     ...light2d,

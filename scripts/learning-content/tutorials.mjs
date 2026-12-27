@@ -20,6 +20,7 @@ import captions from "./tutorials-captions.mjs";
 import characters from "./tutorials-characters.mjs";
 import animation from "./tutorials-animation.mjs";
 import props from "./tutorials-props.mjs";
+import audacity from "./tutorials-audacity.mjs";
 import luau from "./tutorials-luau.mjs";
 import vscode from "./tutorials-vscode.mjs";
 import roblox from "./tutorials-roblox.mjs";
@@ -50,4 +51,5 @@ export const tutorials = {
   ...characters,
   ...animation,
   ...props,
+  ...audacity,
 };

@@ -13,7 +13,7 @@
 //   na: "Not built in. Closest alternative: ...",  // marks the feature unavailable
 //   notes: "Extra note",
 // }
-// `engines` on a lesson lists the only engines it covers (Roblox, GameMaker, Clickteam, Blender, own-engine and VS Code lessons).
+// `engines` on a lesson lists the only engines it covers (Roblox, GameMaker, Clickteam, Blender, own-engine, VS Code and Audacity lessons).
 export const engines = ["visual", "unity", "unreal", "godot"];
 export const enginesOf = (spec) => spec.engines ?? engines;
 export const engineShort = {
@@ -22,6 +22,7 @@ export const engineShort = {
   blender: "Blender",
   custom: "Visual Studio",
   vscode: "VS Code",
+  audacity: "Audacity",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",
@@ -34,6 +35,7 @@ export const engineTitle = {
   blender: "Blender",
   custom: "Visual Studio",
   vscode: "VS Code",
+  audacity: "Audacity",
   visual: "our Visual Editor",
   unity: "Unity",
   unreal: "Unreal",

@@ -49,6 +49,14 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Sound Effects in Audacity**
+
+- Recorded with Audacity 3.7.7 on Windows only. In older versions some menus have other places.
+- Menus are not shown open in the videos. The path is written at the top right, and the pointer goes to the menu. The windows of the effects are the real ones.
+- The voices were made by a script. A real recording has more kinds of noise, so the best values can be different.
+- Recording with a microphone is explained in one note, but not shown, because the owner's microphone was not used.
+- The sounds were checked by their waves and loudness, but not by a person. The owner should listen to them once.
+
 **Course Model and Texture Optimization**
 
 - Recorded and measured with Blender 5.3.1 and Godot 4.8 on one Windows computer with a fast graphics card. On a phone the differences can be larger or smaller; this was not measured.

@@ -626,6 +626,8 @@ export const coursePhotos = {
     "/learning/tasks/animation-in-blender-and-godot-2-s1.jpg",
   "model-and-texture-optimization":
     "/learning/tasks/model-and-texture-optimization-1-s1.jpg",
+  "sound-effects-in-audacity":
+    "/learning/tasks/sound-effects-in-audacity-6-s1.jpg",
   "visual-studio-code-for-games":
     "/learning/tasks/visual-studio-code-for-games-3-s1.jpg",
 };

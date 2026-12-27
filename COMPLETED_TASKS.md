@@ -1,5 +1,22 @@
 # Completed tasks
 
+## Checkpoint 070 (27 December 2026)
+
+**Course: Sound Effects in Audacity** (section 12 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 8 lessons with two tasks each, free for everyone, and 16 task videos, recorded in Audacity 3.7.7. In 14 of them you hear the result; the two about exporting are silent.
+- Together with Sound in Godot, the points of section 12 now have a task: making effects, footsteps, ambience, interface, combat and interaction sounds, mixing layers, volume, pitch, compression, loops and export.
+- All sounds are our own: they are made from numbers by a script, or in Audacity itself. The voices speak a language that does not exist, so nobody was recorded.
+
+**Recorder for Audacity** (`scripts/videos/audacity`)
+
+- It works with a copy of Audacity in the recording folder, which has its own settings. Its window lies outside of all screens, clicks and keys are sent only to it, and only this copy is muted. What it plays is written by Audacity itself and put into the video at the right moment.
+- It stops when a window shows a personal folder, or when Audacity makes a folder in the Documents of the owner.
+
+**Corrected:** the note in the downloads of the model course named a wrong file.
+
+Not done from section 12: LMMS and REAPER, which are not installed.
+
 ## Checkpoint 069 (27 December 2026)
 
 **Course: Model and Texture Optimization** (section 18 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

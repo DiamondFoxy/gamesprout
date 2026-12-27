@@ -507,6 +507,7 @@ export function LearningEditor({ kinds }: { kinds: ItemKind[] }) {
                                         blender: "text",
                                         custom: "cpp",
                                         vscode: "javascript",
+                                        audacity: "text",
                                       } as const
                                     )[engine],
                                   text: event.target.value,
