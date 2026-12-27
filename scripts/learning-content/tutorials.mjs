@@ -17,6 +17,7 @@ import soundGodot from "./tutorials-sound-godot.mjs";
 import optimize from "./tutorials-optimize.mjs";
 import worlds from "./tutorials-worlds.mjs";
 import captions from "./tutorials-captions.mjs";
+import characters from "./tutorials-characters.mjs";
 import luau from "./tutorials-luau.mjs";
 import vscode from "./tutorials-vscode.mjs";
 import roblox from "./tutorials-roblox.mjs";
@@ -44,4 +45,5 @@ export const tutorials = {
   ...optimize,
   ...worlds,
   ...captions,
+  ...characters,
 };

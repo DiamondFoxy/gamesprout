@@ -1,0 +1,27 @@
+# Takes the folders of this computer out of Blender files. The file browser of the
+# workspace Shading and the sources of pictures and brushes remember them.
+#
+#   blender --background --factory-startup --python clean.py -- <file> …
+import bpy, os, sys
+
+for path in sys.argv[sys.argv.index("--") + 1 :]:
+    bpy.ops.wm.open_mainfile(filepath=path, load_ui=True)
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == "FILE_BROWSER" and space.params:
+                    space.params.directory = b"//"
+                    space.params.filename = ""
+    for picture in bpy.data.images:
+        if picture.packed_file:
+            for packed in picture.packed_files:
+                packed.filepath = "//" + os.path.basename(packed.filepath.replace("\\", "/"))
+            picture.filepath_raw = "//" + os.path.basename(picture.filepath.replace("\\", "/"))
+    for brush in list(bpy.data.brushes):
+        if brush.library:
+            bpy.data.brushes.remove(brush)
+    for library in list(bpy.data.libraries):
+        bpy.data.libraries.remove(library)
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, check_existing=False)
+    print("CLEAN", os.path.basename(path))

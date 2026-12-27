@@ -1,0 +1,194 @@
+{
+  "id": "character-modeling-in-blender-11-s1",
+  "kind": "tutorial",
+  "title": "Into the engine: Export Pip for a game",
+  "parent": "character-modeling-in-blender-11",
+  "order": 1,
+  "what": {
+    "goal": "Write one .glb file with model, bones, shapes, textures and animation.",
+    "why": "An export that forgets half of the model costs hours. Once the settings are right, the collection remembers them.",
+    "result": "pip.glb with about 5,000 triangles.",
+    "image": "/learning/tasks/character-modeling-in-blender-11-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 25,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "A mouse with a wheel. Without a number pad, switch on Edit ▸ Preferences ▸ Input ▸ Emulate Numpad",
+      "Save the Blender file first. The export is written beside it"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Collection exporter",
+      "breadcrumb": [["Properties", "Collection", "Exporters"]],
+      "panel": "Properties",
+      "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-1.jpg",
+      "notes": "FBX works in Unity and Unreal, too. glTF is an open format, and one .glb file holds everything.",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html",
+      "highlight": [
+        {
+          "label": "Collection",
+          "box": [74.61, 55.56, 1.48, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Open the Collection tab and click + below Exporters.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Collection",
+              "box": [74.61, 55.56, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-2.jpg",
+              "caption": ["+"]
+            }
+          ]
+        },
+        {
+          "action": "Choose glTF 2.0.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "glTF 2.0",
+              "box": [78.67, 82.64, 19.77, 2.08]
+            }
+          ]
+        },
+        {
+          "action": "Write //pip.glb into File Path.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ glTF 2.0",
+          "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "File Path",
+              "box": [83.83, 40.97, 8.83, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Open Data and Mesh, and switch Apply Modifiers on.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ glTF 2.0",
+          "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-5.jpg",
+          "highlight": [
+            {
+              "label": "Data",
+              "box": [78.67, 61.39, 10.39, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-6.jpg",
+              "caption": ["Mesh"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-7.jpg",
+              "caption": ["Apply Modifiers"]
+            }
+          ]
+        },
+        {
+          "action": "Open Animation and set Animation Mode to Active actions merged.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ glTF 2.0",
+          "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-8.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [78.67, 64.31, 1.02, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-9.jpg",
+              "caption": ["Animation Mode"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-10.jpg",
+              "caption": ["Active actions merged"]
+            }
+          ]
+        },
+        {
+          "action": "Click Export All.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/character-modeling-in-blender-11-s1-11.jpg",
+          "see": "Exported 1 files from collection 'Collection'.",
+          "highlight": [
+            {
+              "label": "Export All",
+              "box": [79.14, 32.92, 18.75, 2.36]
+            }
+          ]
+        }
+      ],
+      "check": "The file is about 1 MB. With the sculpture inside it would be much larger.",
+      "mistakes": [
+        {
+          "problem": "Half of the body is missing.",
+          "fix": "Apply Modifiers is off. Mirror and Subdivision are not in the file then."
+        },
+        {
+          "problem": "The file is huge, or the hair is white.",
+          "fix": "The sculpture is still in the same collection. Move it to another one with M."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happens without Apply Modifiers?",
+      "options": [
+        "The export contains only the half cage without rounding",
+        "The bones are missing",
+        "The file gets another name"
+      ],
+      "correct": 0,
+      "explanation": "Modifiers are only a recipe. The exporter has to cook it.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Collection exporter?",
+      "options": [
+        "Properties ▸ Collection ▸ Exporters",
+        "3D Viewport ▸ Add ▸ Armature",
+        "3D Viewport ▸ Weight Paint"
+      ],
+      "correct": 0,
+      "explanation": "Blender: Properties ▸ Collection ▸ Exporters. It is in the Properties.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Open the Collection tab and click + below Exporters.",
+        "Choose glTF 2.0.",
+        "Write //pip.glb into File Path.",
+        "Open Data and Mesh, and switch Apply Modifiers on."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Open the Collection tab and click + below Exporters. 2. Choose glTF 2.0. 3. Write //pip.glb into File Path. 4. Open Data and Mesh, and switch Apply Modifiers on.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/character-modeling-in-blender-11-s1.zip"
+}

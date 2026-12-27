@@ -17,6 +17,7 @@ import * as sound from "./sound.mjs";
 import * as optimize from "./optimize.mjs";
 import * as worlds from "./worlds.mjs";
 import * as captions from "./captions.mjs";
+import * as characters from "./characters.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
@@ -50,6 +51,8 @@ renderer/rendering_method="gl_compatibility"
 const use = {
   godot:
     "Unpack this ZIP. In the project list of Godot choose Import, open one of the\ntwo folders and choose project.godot.",
+  blender:
+    "Unpack this ZIP. In Blender choose File > Open and open pip.blend from one of\nthe two folders.",
   roblox:
     "Unpack this ZIP. In Roblox Studio choose File > Open from File and open\ngame.rbxlx from one of the two folders.",
   vscode:
@@ -111,6 +114,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["optimization-in-godot", optimize],
   ["large-worlds-in-godot", worlds],
   ["subtitles-in-godot", captions],
+  ["character-modeling-in-blender", characters],
 ])
   for (const task of Object.keys(projects)) {
     const settings = (when) => ({
@@ -125,6 +129,11 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
       use: use.godot,
     };
   }
+for (const task of characters.blender)
+  tasks["character-modeling-in-blender-" + task] = {
+    ...characters.filesFor(task),
+    use: use.blender,
+  };
 for (const [task, { start, finished }] of Object.entries(luauPlaces))
   tasks["luau-for-beginners-" + task] = {
     start: { "game.rbxlx": start },

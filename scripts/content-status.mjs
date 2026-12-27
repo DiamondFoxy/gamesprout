@@ -38,7 +38,11 @@ const plan = [
   ["Roblox Studio", 10, ["Roblox Studio Starter", "Luau for Beginners"]],
   ["GameMaker", 8, ["GameMaker Starter"]],
   ["Clickteam Fusion 2.5", 8, ["Clickteam Fusion Starter"]],
-  ["Blender and character modeling", 10, ["Blender for Games"]],
+  [
+    "Blender and character modeling",
+    10,
+    ["Blender for Games", "Character Modeling in Blender"],
+  ],
   ["Cascadeur and animation", 8, ["2D Game Art & Animation"]],
   ["Physics and game mechanics", 8, ["Hitboxes in Godot"]],
   [

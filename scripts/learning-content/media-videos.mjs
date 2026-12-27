@@ -58,7 +58,9 @@ export function mediaOfVideos(engine, tutorials) {
         boxed.find(({ label }) => label === (shows[name] ?? name)) ??
         boxed.find(({ label }) => label.endsWith(name)) ??
         boxed.find(({ label }) => name.includes(label)) ??
-        boxed[0];
+        boxed[0] ??
+        // Work with keys only has no button to show.
+        pictures[0];
       return [
         id,
         {

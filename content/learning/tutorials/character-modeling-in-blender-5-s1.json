@@ -1,0 +1,189 @@
+{
+  "id": "character-modeling-in-blender-5-s1",
+  "kind": "tutorial",
+  "title": "Fewer faces: Lay clean faces over a sculpture",
+  "parent": "character-modeling-in-blender-5",
+  "order": 1,
+  "what": {
+    "goal": "Make a light model with the shape of the heavy one.",
+    "why": "The hair alone has 32,000 triangles, nine times as many as the rest of Pip. New topology keeps the shape with a small part of them.",
+    "result": "Hair with about 1,300 triangles.",
+    "image": "/learning/tasks/character-modeling-in-blender-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "A mouse with a wheel. Without a number pad, switch on Edit ▸ Preferences ▸ Input ▸ Emulate Numpad"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "QuadriFlow Remesh",
+      "breadcrumb": [["Properties", "Data", "Remesh", "Quad"]],
+      "panel": "Properties",
+      "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-6.jpg",
+      "notes": "For a face that has to talk, artists lay the faces by hand, with rings around eyes and mouth. For hair, clothes and stones, QuadriFlow is good enough.",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html",
+      "highlight": [
+        {
+          "label": "QuadriFlow Remesh",
+          "box": [78.13, 68.47, 20.23, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Copy the hair with Shift+D and Enter. Name the copy HairHigh, and hide it with H.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-step1.jpg",
+          "caption": [
+            "32,000 triangles for the hair alone are far too many for a game. Make a copy, call it HairHigh, and hide it with H."
+          ]
+        },
+        {
+          "action": "Click the hair. In the Data tab, open Remesh, switch Fix Poles on, and click Voxel Remesh.",
+          "where": "Properties ▸ Data ▸ Remesh",
+          "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Data",
+              "box": [74.3, 82.5, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-2.jpg",
+              "caption": ["Search"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-3.jpg",
+              "caption": ["Fix Poles"]
+            }
+          ]
+        },
+        {
+          "action": "Choose Quad and click QuadriFlow Remesh. Set Number of Faces to 600, and click Remesh.",
+          "where": "Properties ▸ Data ▸ Remesh",
+          "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-5.jpg",
+          "see": "The number of faces falls to about 650.",
+          "highlight": [
+            {
+              "label": "Quad",
+              "box": [92.5, 63.75, 5.86, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-6.jpg",
+              "caption": ["QuadriFlow Remesh"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-7.jpg",
+              "caption": ["Number of Faces"]
+            }
+          ]
+        },
+        {
+          "action": "Add a Shrinkwrap modifier with the Target HairHigh.",
+          "where": "Properties ▸ Modifiers",
+          "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-9.jpg",
+          "highlight": [
+            {
+              "label": "Modifiers",
+              "box": [74.3, 67.22, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-10.jpg",
+              "caption": ["Add Modifier"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-11.jpg",
+              "caption": ["Target"]
+            }
+          ]
+        },
+        {
+          "action": "Look at the lines with Shift+Z, and press it again to go back.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-step5.jpg",
+          "see": "Even quads that follow the shape.",
+          "caption": [
+            "Shift and Z shows the lines. They follow the shape, and both sides are the same."
+          ]
+        },
+        {
+          "action": "Make it real with Visual Geometry to Mesh, and shade it smooth.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/character-modeling-in-blender-5-s1-step6.jpg",
+          "caption": [
+            "Make the result real, and shade it smooth. The hair now has about 1,300 triangles."
+          ]
+        }
+      ],
+      "check": "The outline still looks like the sculpture. Only the fine strands are gone.",
+      "mistakes": [
+        {
+          "problem": "Nothing happens after Remesh.",
+          "fix": "QuadriFlow does not say why it stops. Tiny edges or holes are the usual reason. Voxel Remesh with Fix Poles removes them."
+        },
+        {
+          "problem": "Parts of the head look through the hair.",
+          "fix": "Give the Shrinkwrap modifier an Offset of 0.003."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does retopology mean?",
+      "options": [
+        "Building new, fewer faces over a detailed shape",
+        "Painting details on a model",
+        "Turning a model around"
+      ],
+      "correct": 0,
+      "explanation": "The heavy model stays as a source. Its details come back later as a normal map.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find QuadriFlow Remesh?",
+      "options": [
+        "Properties ▸ Material ▸ Surface ▸ Base Color",
+        "Properties ▸ Data ▸ Remesh ▸ Quad",
+        "UV Editing tab ▸ 3D Viewport ▸ U ▸ Smart UV Project"
+      ],
+      "correct": 1,
+      "explanation": "Blender: Properties ▸ Data ▸ Remesh ▸ Quad. It is in the Properties.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Copy the hair with Shift+D and Enter. Name the copy HairHigh, and hide it with H.",
+        "Click the hair. In the Data tab, open Remesh, switch Fix Poles on, and click Voxel Remesh.",
+        "Choose Quad and click QuadriFlow Remesh. Set Number of Faces to 600, and click Remesh.",
+        "Add a Shrinkwrap modifier with the Target HairHigh."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Copy the hair with Shift+D and Enter. Name the copy HairHigh, and hide it with H. 2. Click the hair. In the Data tab, open Remesh, switch Fix Poles on, and click Voxel Remesh. 3. Choose Quad and click QuadriFlow Remesh. Set Number of Faces to 600, and click Remesh. 4. Add a Shrinkwrap modifier with the Target HairHigh.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/character-modeling-in-blender-5-s1.zip"
+}

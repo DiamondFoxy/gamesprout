@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 464   |
-| Recorded task videos                             | 202   |
-| Checked task videos                              | 202   |
+| Tasks                                            | 486   |
+| Recorded task videos                             | 224   |
+| Checked task videos                              | 224   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -216,6 +216,28 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `subtitles-in-godot-8-s2`: Arabic and long texts: Cut long speeches into parts (69 s)
 - `subtitles-in-godot-9-s1`: Captions and settings: Describe sounds with captions (58 s)
 - `subtitles-in-godot-9-s2`: Captions and settings: Save the subtitle settings (61 s)
+- `character-modeling-in-blender-1-s1`: Proportions and mirror: Measure a character with blocks (47 s)
+- `character-modeling-in-blender-1-s2`: Proportions and mirror: Model one half and mirror it (47 s)
+- `character-modeling-in-blender-2-s1`: Legs and arms: Pull legs and shoes out (29 s)
+- `character-modeling-in-blender-2-s2`: Legs and arms: Pull arms and hands out (38 s)
+- `character-modeling-in-blender-3-s1`: Head and face: Add a neck and a round head (30 s)
+- `character-modeling-in-blender-3-s2`: Head and face: Give Pip a face (55 s)
+- `character-modeling-in-blender-4-s1`: High-poly and sculpting: Make it smooth and keep edges (31 s)
+- `character-modeling-in-blender-4-s2`: High-poly and sculpting: Sculpt the hair (81 s)
+- `character-modeling-in-blender-5-s1`: Fewer faces: Lay clean faces over a sculpture (59 s)
+- `character-modeling-in-blender-5-s2`: Fewer faces: Reduce faces the quick way (32 s)
+- `character-modeling-in-blender-6-s1`: Materials and UVs: Give each part a color (116 s)
+- `character-modeling-in-blender-6-s2`: Materials and UVs: Unfold the model (33 s)
+- `character-modeling-in-blender-7-s1`: Textures: Paint a star on the shirt (45 s)
+- `character-modeling-in-blender-7-s2`: Textures: Bake details into a normal map (102 s)
+- `character-modeling-in-blender-8-s1`: Bones: Build a skeleton (83 s)
+- `character-modeling-in-blender-8-s2`: Bones: Connect the skin to the bones (30 s)
+- `character-modeling-in-blender-9-s1`: Weights and movement: Repair weights with a brush (40 s)
+- `character-modeling-in-blender-9-s2`: Weights and movement: Let Pip wave (41 s)
+- `character-modeling-in-blender-10-s1`: Facial animation: Let Pip blink (46 s)
+- `character-modeling-in-blender-10-s2`: Facial animation: Let Pip talk (57 s)
+- `character-modeling-in-blender-11-s1`: Into the engine: Export Pip for a game (35 s)
+- `character-modeling-in-blender-11-s2`: Into the engine: Bring Pip into Godot (63 s)
 
 ## Recorded, but not complete
 

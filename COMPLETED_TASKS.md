@@ -1,5 +1,21 @@
 # Completed tasks
 
+## Checkpoint 067 (27 December 2026)
+
+**Course: Character Modeling in Blender** (section 13 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 11 lessons with two tasks each, free for everyone, and 22 task videos: 21 recorded in Blender 5.3.1 and the last one in Godot 4.8.
+- It covers these points of section 13: concept design, proportions, low-poly and high-poly modeling, sculpting, retopology, UV unwrapping, texture painting, materials, rigging, weight painting, facial animation, optimization, export from Blender, and import into Godot.
+- From section 18 it also covers reducing polygons, decimation, retopology and a baked normal map.
+- The character, its concept sheet and all textures are our own. Each task gives its Blender file at the start and finished.
+
+**Recorder for Blender** (`scripts/videos/blender`)
+
+- It films the real Blender in a window behind all others, with factory settings and a settings folder of its own. Blender gets its own simulated events, so mouse and keyboard stay free. The pointer and the pressed keys are drawn into the video.
+- It stops when a file browser is open, and takes the folders of this computer out of every Blender file.
+
+Not done from section 13: 2D character design, Cascadeur, and importing into Unity and Unreal Engine as videos.
+
 ## Checkpoint 066 (27 December 2026)
 
 **Course: Subtitles in Godot** (section 21 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

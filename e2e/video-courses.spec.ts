@@ -16,6 +16,7 @@ const courses = [
   { course: "optimization-in-godot", engine: "Godot", lessons: 9 },
   { course: "large-worlds-in-godot", engine: "Godot", lessons: 9 },
   { course: "subtitles-in-godot", engine: "Godot", lessons: 9 },
+  { course: "character-modeling-in-blender", engine: "Blender", lessons: 11 },
 ];
 const goalOf = (id: string) =>
   (
@@ -43,7 +44,8 @@ for (const { course, engine, lessons } of courses)
           );
           await expect(page.getByText(goal).first()).toBeVisible();
           await expect(page.getByText("This lesson is only for")).toContainText(
-            engine,
+            // The last task brings the character into Godot.
+            goal.includes("into a scene") ? "Godot" : engine,
           );
           await expect(page.locator("main div.slot")).toHaveCount(0);
           const video = page.locator(".video-box video");
@@ -176,6 +178,8 @@ for (const [words, title] of [
   ["floating origin", "Far from the middle"],
   ["srt", "Subtitle files"],
   ["right to left", "Arabic and long texts"],
+  ["retopology", "Fewer faces"],
+  ["weight paint", "Weights and movement"],
   ["reflectionprobe", "Mirrors and beams"],
   ["الإشارات", "Signals"],
   ["git branch", "Keep every version with Git"],

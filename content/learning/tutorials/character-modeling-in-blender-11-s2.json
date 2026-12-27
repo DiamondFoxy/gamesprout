@@ -1,0 +1,168 @@
+{
+  "id": "character-modeling-in-blender-11-s2",
+  "kind": "tutorial",
+  "title": "Into the engine: Bring Pip into Godot",
+  "parent": "character-modeling-in-blender-11",
+  "order": 2,
+  "what": {
+    "goal": "Put the character into a scene and play its animation.",
+    "why": "A character is finished when it lives in a game, not before.",
+    "result": "Pip waves, talks and blinks in Godot.",
+    "image": "/learning/tasks/character-modeling-in-blender-11-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 25,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Imported scene",
+      "breadcrumb": [["Scene dock", "Instantiate Child Scene"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/character-modeling-in-blender-11-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/index.html",
+      "highlight": [
+        {
+          "label": "pip.glb",
+          "box": [0.63, 82.22, 11.8, 4.03]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Put pip.glb into the folder of the project. In our project it is already there.",
+          "where": "FileSystem",
+          "image": "/learning/photo/godot/character-modeling-in-blender-11-s2-1.jpg",
+          "see": "Two pictures appear beside it: the textures.",
+          "highlight": [
+            {
+              "label": "pip.glb",
+              "box": [0.63, 82.22, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Select Main, click Instantiate Child Scene, and choose pip.glb.",
+          "where": "Scene dock",
+          "image": "/learning/photo/godot/character-modeling-in-blender-11-s2-2.jpg",
+          "see": "Pip stands on the grass.",
+          "highlight": [
+            {
+              "label": "Instantiate Child Scene",
+              "box": [2.97, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "The new node has the name of the collection. Rename it to Pip with F2.",
+          "where": "Scene dock",
+          "image": "/learning/photo/godot/character-modeling-in-blender-11-s2-step3.jpg",
+          "caption": [
+            "Pip stands there, 1.2 metres tall, as on the concept sheet. That is why we worked in real metres."
+          ]
+        },
+        {
+          "action": "Give Main a script and find the AnimationPlayer.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/character-modeling-in-blender-11-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "# Pip waves, talks and blinks, again and again.\nfunc _ready():\n\tvar player: AnimationPlayer = $Pip/AnimationPlayer"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Let the animation repeat, and play it.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/character-modeling-in-blender-11-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tplayer.get_animation(\"Animation\").loop_mode = Animation.LOOP_LINEAR\n\tplayer.play(\"Animation\")"
+          },
+          "caption": ["Let it repeat, and play it."]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/character-modeling-in-blender-11-s2-4.jpg",
+          "see": "Pip waves, talks and blinks.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change a color in Blender and press Export All again. Godot shows the new color without any other step.",
+      "mistakes": [
+        {
+          "problem": "Node not found: Pip/AnimationPlayer.",
+          "fix": "The name of the node and the name in the script have to be the same, with the same large letters."
+        },
+        {
+          "problem": "Pip is too large or too small.",
+          "fix": "Check the size in Blender, and apply the scale with Ctrl+A. One metre in Blender is one metre in Godot."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does Pip have the right size in Godot at once?",
+      "options": [
+        "Both programs count in metres, and the scale was applied",
+        "Godot measures every model",
+        "Because of the texture"
+      ],
+      "correct": 0,
+      "explanation": "This is the reason for working with real numbers from the first block on.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Imported scene?",
+      "options": [
+        "Bottom panel ▸ Debugger ▸ Profiler",
+        "Bottom panel ▸ Debugger ▸ Visual Profiler",
+        "Scene dock ▸ Instantiate Child Scene"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene dock ▸ Instantiate Child Scene. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Put pip.glb into the folder of the project. In our project it is already there.",
+        "Select Main, click Instantiate Child Scene, and choose pip.glb.",
+        "The new node has the name of the collection. Rename it to Pip with F2.",
+        "Give Main a script and find the AnimationPlayer."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Put pip.glb into the folder of the project. In our project it is already there. 2. Select Main, click Instantiate Child Scene, and choose pip.glb. 3. The new node has the name of the collection. Rename it to Pip with F2. 4. Give Main a script and find the AnimationPlayer.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/character-modeling-in-blender-11-s2.zip"
+}

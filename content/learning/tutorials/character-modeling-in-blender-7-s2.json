@@ -1,0 +1,226 @@
+{
+  "id": "character-modeling-in-blender-7-s2",
+  "kind": "tutorial",
+  "title": "Textures: Bake details into a normal map",
+  "parent": "character-modeling-in-blender-7",
+  "order": 2,
+  "what": {
+    "goal": "Bring the strands back without a single new face.",
+    "why": "A normal map is a picture that tells the light how a surface is tilted. Nearly every game uses this trick.",
+    "result": "Light hair that looks like the sculpture.",
+    "image": "/learning/tasks/character-modeling-in-blender-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "A mouse with a wheel. Without a number pad, switch on Edit ▸ Preferences ▸ Input ▸ Emulate Numpad",
+      "This is the longest task of the course. Take a break between its steps"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Bake from Selected to Active",
+      "breadcrumb": [["Properties", "Render", "Bake"]],
+      "panel": "Properties",
+      "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-10.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html",
+      "highlight": [
+        {
+          "label": "Selected to Active",
+          "box": [79.61, 77.36, 1.25, 2.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Go back to Layout and select the hair.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-step1.jpg",
+          "caption": [
+            "The light hair lost its strands. A normal map brings them back, as a picture that only changes the light."
+          ]
+        },
+        {
+          "action": "In Edit Mode, press A, U, and choose Smart UV Project.",
+          "where": "Edit Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-step2.jpg",
+          "caption": [
+            "It needs UVs. For hair, Smart UV Project does it without seams of your own."
+          ]
+        },
+        {
+          "action": "Make the lower area larger and press Shift+F3 until it is the Shader Editor. Add an Image Texture and a Normal Map.",
+          "where": "Shader Editor ▸ Add",
+          "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-step3.jpg",
+          "caption": [
+            "Turn the lower area into the Shader Editor, with Shift and F3. Add an Image Texture and a Normal Map."
+          ]
+        },
+        {
+          "action": "Click New, and name the picture HairNormal. Connect Color to Color, and Normal to Normal. Set Color Space to Non-Color.",
+          "where": "Shader Editor ▸ Image Texture",
+          "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "New",
+              "box": [8.36, 61.25, 0.94, 1.67]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-2.jpg",
+              "caption": ["Color Space"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-3.jpg",
+              "caption": ["Non-Color"]
+            }
+          ]
+        },
+        {
+          "action": "Set Render Engine to Cycles.",
+          "where": "Properties ▸ Render",
+          "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Render",
+              "box": [74.61, 30.56, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-5.jpg",
+              "caption": ["Render Engine"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-6.jpg",
+              "caption": ["Cycles"]
+            }
+          ]
+        },
+        {
+          "action": "Show the sculpture with Alt+H. Set Bake Type to Normal, switch Selected to Active on, set Extrusion to 0.02 m, and click Bake.",
+          "where": "Properties ▸ Render ▸ Bake",
+          "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "Bake Type",
+              "box": [89.61, 65.14, 8.36, 2.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-9.jpg",
+              "caption": ["Normal"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-10.jpg",
+              "caption": ["Selected to Active"]
+            }
+          ]
+        },
+        {
+          "action": "Press Shift+F10 over the lower area, choose HairNormal, and pack it.",
+          "where": "Image Editor ▸ Image ▸ Pack",
+          "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-13.jpg",
+          "see": "A blue picture with lines.",
+          "highlight": [
+            {
+              "label": "Image",
+              "box": [28.98, 28.47, 1.64, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-14.jpg",
+              "caption": ["Image"]
+            },
+            {
+              "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-15.jpg",
+              "caption": ["Pack"]
+            }
+          ]
+        },
+        {
+          "action": "Select the sculpture, press M, and make a new collection named Source. Then hide it with H.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/character-modeling-in-blender-7-s2-16.jpg",
+          "see": "Strands on the light hair.",
+          "highlight": [
+            {
+              "label": "New Collection",
+              "box": [27.58, 75.56, 12.5, 2.36]
+            }
+          ]
+        }
+      ],
+      "check": "Turn the view. The strands catch the light, although the outline stays smooth.",
+      "mistakes": [
+        {
+          "problem": "Blender says that no active image was found.",
+          "fix": "Click the Image Texture node before you bake. It has to be the last one that was selected."
+        },
+        {
+          "problem": "The map has red or black spots.",
+          "fix": "Raise Extrusion a little. The rays start too close to the surface."
+        },
+        {
+          "problem": "The light looks wrong.",
+          "fix": "Color Space must be Non-Color. The picture holds directions, not colors."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What can a normal map not change?",
+      "options": [
+        "The outline of the model",
+        "The way light falls on it",
+        "How detailed it looks"
+      ],
+      "correct": 0,
+      "explanation": "Look at the edge of the hair: it stays smooth. The strands are only in the light.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Bake from Selected to Active?",
+      "options": [
+        "3D Viewport ▸ Tab ▸ Edit Mode",
+        "3D Viewport ▸ Object ▸ Set Origin ▸ Origin to 3D Cursor",
+        "Properties ▸ Render ▸ Bake"
+      ],
+      "correct": 2,
+      "explanation": "Blender: Properties ▸ Render ▸ Bake. It is in the Properties.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Go back to Layout and select the hair.",
+        "In Edit Mode, press A, U, and choose Smart UV Project.",
+        "Make the lower area larger and press Shift+F3 until it is the Shader Editor. Add an Image Texture and a Normal Map.",
+        "Click New, and name the picture HairNormal. Connect Color to Color, and Normal to Normal. Set Color Space to Non-Color."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Go back to Layout and select the hair. 2. In Edit Mode, press A, U, and choose Smart UV Project. 3. Make the lower area larger and press Shift+F3 until it is the Shader Editor. Add an Image Texture and a Normal Map. 4. Click New, and name the picture HairNormal. Connect Color to Color, and Normal to Normal. Set Color Space to Non-Color.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/character-modeling-in-blender-7-s2.zip"
+}

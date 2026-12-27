@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 764 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 786 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 953 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 979 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course Character Modeling in Blender** (checkpoint 067)
+
+- The 21 Blender tasks were worked through one after the other, from the empty scene to the export, only with simulated keys and clicks. After each task the sizes, faces, modifiers, bones and keys were read from the file.
+- All 22 videos were looked at from start to end. Six recordings were made again: combined keys were shown wrongly, the clean lines could be seen too briefly, a leg went backward, and the talking figure was not in view.
+- The weights: before the repair, lifting the leg by 80 degrees moved the front corner of the shirt by 5.1 cm, and afterwards not at all.
+- The export: a first file had only half of the body and the dense sculpture in it. Now it has 4,804 triangles, six materials, two textures and one animation, and it was played in Godot without a message.
+- All 42 Blender files in the downloads were opened, and their pictures are inside of them. The two Godot projects run.
+- A check before the commit found the path of a personal folder in every Blender file. They were cleaned, the recorder cleans each new one, and the downloads cannot be built from a file that names a folder.
+- The search did not find "retopology" at first, because the word was missing in the description of the lesson. The first full run was cut off by its time limit on phone size, so that half was run again completely.
 
 **Course about subtitles, and subtitles in the Cinematics Lab** (checkpoint 066)
 

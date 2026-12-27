@@ -1,0 +1,91 @@
+// The last video of the course Character Modeling in Blender: Pip comes into Godot.
+import {
+  filesOf,
+  lively,
+  renderer,
+} from "../../../learning-content/characters.mjs";
+import { part, rename, run, say, stop } from "../moves.mjs";
+
+const lines = (from, to) => part(lively, from, to).replace(/^\n/, "");
+export default {
+  renderer: renderer(),
+  files: filesOf("11-s2"),
+  place: [480, 300, 960, 540],
+  before: [
+    ["scene", "main.tscn"],
+    ["wait", 1],
+    ["click", { tab: "3D" }],
+    ["wait", 0.6],
+    ["click", { item: "Camera" }],
+    ["wait", 0.5],
+    ["click", { text: "Preview", cls: "CheckBox" }],
+    ["wait", 0.5],
+    ["click", { item: "Main" }],
+    ["wait", 0.5],
+  ],
+  steps: [
+    say(
+      "pip.glb lies in the folder of a Godot project. Godot has already read it, with bones, shapes and textures.",
+      "يقع pip.glb في مجلد مشروع Godot. قرأه Godot مسبقًا مع العظام والأشكال والأنسجة.",
+      1,
+    ),
+    ["click", { item: "pip.glb" }, "pip.glb"],
+    ["wait", 0.8],
+    say(
+      "Select Main, and click the chain, Instantiate Child Scene. Choose pip.glb.",
+      "حدد Main وانقر السلسلة Instantiate Child Scene. اختر pip.glb.",
+      2,
+    ),
+    ["click", { item: "Main" }],
+    ["click", { tip: "Instantiate" }, "Instantiate Child Scene"],
+    ["wait", 1],
+    ["type", "pip"],
+    ["wait", 0.8],
+    ["key", "Enter"],
+    ["wait", 1],
+    say(
+      "The node is named after the collection. Press F2, and call it Pip.",
+      "سُمّيت العقدة باسم المجموعة. اضغط F2 وسمّها Pip.",
+      3,
+    ),
+    ["click", { item: "Collection" }],
+    ...rename("Pip"),
+    say(
+      "Pip stands there, 1.2 metres tall, as on the concept sheet. That is why we worked in real metres.",
+      "يقف بيب هناك بطول 1.2 متر كما في ورقة التصميم. لهذا عملنا بالأمتار الحقيقية.",
+    ),
+    ["read"],
+    say(
+      "Give Main a script. The AnimationPlayer came with Pip, and its animation is called Animation.",
+      "أعطِ Main سكربتًا. جاء AnimationPlayer مع بيب واسم حركته Animation.",
+      4,
+    ),
+    ["click", { item: "Main" }],
+    ["click", { tip: "Attach a new or existing script" }, "Attach Script"],
+    ["wait", 0.8],
+    ["click", { at: [804, 401] }],
+    ["click", { text: "Create", cls: "Button" }],
+    ["wait", 1],
+    ["click", { tip: "Toggle distraction-free mode" }],
+    ["wait", 0.5],
+    ["caret", 1, -1],
+    ["code", "\n" + lines(2, 4)],
+    say("Let it repeat, and play it.", "اجعلها تتكرر وشغّلها.", 5),
+    ["code", lines(5, 6)],
+    say(
+      "Run it. Pip waves, talks and blinks, and you made all of it.",
+      "شغّله. يلوّح بيب ويتكلم ويرمش، وأنت صنعت كل ذلك.",
+      6,
+    ),
+    ...run,
+    ["wait", 5],
+    ["read"],
+    ...stop,
+    say(
+      "When you change something in Blender, press Export All again. Godot reads the new file by itself.",
+      "عندما تغيّر شيئًا في Blender اضغط Export All من جديد. يقرأ Godot الملف الجديد تلقائيًا.",
+    ),
+  ],
+  makes: { "main.gd": lively },
+  has: { "main.tscn": ['[node name="Pip" parent="."'] },
+};

@@ -2,13 +2,12 @@
 
 ## Exact next task
 
-Make a recorder for Blender, and with it a course about character modeling, the part of step 11 in section 32 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md) that is still open. Read its section 13 first.
+Write and record a course about animation in Blender, with the recorder in `scripts/videos/blender`. Read section 19 (animation optimization) and the open part of section 18 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md) first.
 
-1. Use the installed Blender with its own Python and a separate folder for its settings (`BLENDER_USER_RESOURCES`). The owner's Blender files, add-ons, settings and an open session stay as they are.
-2. First one short trial: open a new file, move one point with real mouse and key events, and record the window. Only when that works, write the lessons.
-3. Make a list of the points of section 13, and one task for each. Everything that is modeled has to be our own.
-4. The same recorder then serves sections 18 and 19: reducing polygons, decimation, retopology and animation.
-5. After recording, look at the whole video. A black film and a menu that changed by mistake were only found this way.
+1. Begin with the finished Pip (`scripts/learning-content/characters/8-s2.blend`), so that nobody has to model again: idle, walk, run and jump, and then fewer keyframes, fewer bones and a look at the size of the export.
+2. Work through the steps with `--try` first. It saves the Blender file for the next task, so the tasks are tried in their order.
+3. Never open the workspace Shading, or File > Open. They show folders of this computer, and the recorder stops there.
+4. Say only what the video shows. Measure before writing a number, as for the hem of the shirt.
 
 Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for Audacity (installed here), LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
@@ -22,4 +21,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 067.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 068.

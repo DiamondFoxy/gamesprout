@@ -49,6 +49,16 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Character Modeling in Blender**
+
+- Recorded and tested with Blender 5.3.1 and Godot 4.8 on Windows only. In Blender 4, some menus and names are different.
+- The videos use a number pad. The lessons tell how to do without one.
+- Pip has mittens instead of fingers, and one mouth shape. Hands with fingers and full lip sync are not shown.
+- The star is painted once for both halves of the body, so writing on the shirt would be mirrored. The quiz of that task says so.
+- The weights are repaired only at the front of the shirt. The lesson asks the learner to do the back in the same way.
+- The import was recorded in Godot. Unity and Unreal Engine can read glTF or FBX, but this was not tried with Pip.
+- The downloads of this course are about 38 MB, because every task has two Blender files.
+
 **Course Subtitles in Godot, and subtitles in the Cinematics Lab**
 
 - When a downloaded project with translations (tasks of lesson 7) is opened for the first time, Godot writes red messages that it cannot find the translations. It makes them in the same moment. They are gone at the next start.
