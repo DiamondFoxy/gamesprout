@@ -2,6 +2,7 @@
  * Packs the lessons, chapters, glossary and error guide into one offline
  * search file for the AI assistant. `--check` fails when the file is stale.
  */
+import { glossaryTerms } from "./glossary.mjs";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
@@ -26,6 +27,11 @@ const route = (item) => {
     ? `/chapters/${parent}/${step}`
     : `/lesson/${parent}?step=${step}`;
 };
+const also = new Map(
+  glossaryTerms
+    .filter((term) => term.also.length)
+    .map((term) => [term.id, term.also.join(" ")]),
+);
 const chunks = [];
 for (const folder of ["glossary", "tutorials", "chapters"])
   for (const file of readdirSync(
@@ -40,9 +46,16 @@ for (const folder of ["glossary", "tutorials", "chapters"])
       engine: "",
       version: "",
       to,
-      text: [item.what.goal, item.what.why, item.what.result]
+      text: [
+        item.what.goal,
+        item.detail,
+        item.example && "Example: " + item.example,
+        item.what.why,
+        item.what.result,
+      ]
         .filter(Boolean)
         .join(" "),
+      ...(also.has(item.id) ? { words: also.get(item.id) } : {}),
     });
     for (const [engine, version] of Object.entries(engines)) {
       const where = item.where[engine];

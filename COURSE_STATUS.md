@@ -11,7 +11,7 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Chapter sections                              | 16   |                   |
 | Tasks (guided tutorials and chapter sections) | 538  | about 1,200       |
 | Task videos                                   | 276  | one for each task |
-| Glossary terms                                | 49   | 500               |
+| Glossary terms                                | 594  | 500               |
 | Engine and software pictures                  | 2005 |                   |
 
 ## By category

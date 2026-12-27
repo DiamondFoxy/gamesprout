@@ -23,6 +23,8 @@ export interface IndexEntry {
   parent: string;
   order: number;
   search: string;
+  /** Glossary: the words that lessons underline. */
+  marked?: string[];
 }
 export const learningIndex = contentIndex as IndexEntry[];
 const byId = new Map(learningIndex.map((entry) => [entry.id, entry]));
@@ -138,7 +140,7 @@ export function usePreferredEngine() {
 export function useItemEngine(item: StructuredItem): EngineId {
   const preferred = usePreferredEngine();
   const engines = enginesOf(item);
-  return engines.includes(preferred) ? preferred : engines[0];
+  return engines.includes(preferred) ? preferred : (engines[0] ?? preferred);
 }
 export function setPreferredEngine(engine: EngineId) {
   currentEngine = engine;

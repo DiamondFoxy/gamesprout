@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 838 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 839 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,023 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,033 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Glossary** (checkpoint 071)
+
+- A unit test checks each of the 594 terms: definition, explanation, example, Arabic name, at least two related terms that exist, a course, and two questions with three different answers. All 594 are also found by their Arabic name.
+- Five new browser tests run on both screen sizes: all 15 topics with the right number of terms, a word in a lesson that opens its meaning without leaving the lesson or ticking the step, learning a term, following its links, and searching by other names and in Arabic.
+- All 95 diagrams were looked at. Some labels lay over lines and were moved.
+- The underlined words of all 522 lesson tasks were listed with the text around them. That showed wrong ones, such as "Start", "Drag", "round" and "floor", and "Normalize" for sound that led to the term from mathematics. They were removed.
+- The larger glossary changed one search of the assistant: "What does lod bias do" had no source before, and now finds the term level of detail, which explains it. The test was adjusted.
 
 **Course Sound Effects in Audacity** (checkpoint 070)
 

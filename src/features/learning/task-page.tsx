@@ -48,6 +48,9 @@ import {
   type Snippet,
   type StructuredItem,
 } from "./structured";
+import { useCatalog } from "./catalog";
+import type { Path } from "./model";
+import { useTermMarks } from "./terms";
 import {
   indexEntry,
   itemRoute,
@@ -499,6 +502,58 @@ export interface PassResult {
   total: number;
 }
 
+/** Where to go on from a glossary term: other terms, courses and tasks. */
+function TermLinks({
+  item,
+  paths,
+  withTasks,
+}: {
+  item: StructuredItem;
+  paths: Path[];
+  withTasks: boolean;
+}) {
+  const lists = [
+    [
+      tr("Related terms"),
+      (item.related ?? []).map((id) => [itemRoute(id), indexEntry(id)?.title]),
+    ],
+    [
+      tr("Related courses"),
+      (item.courses ?? []).map((id) => [
+        "/paths/" + id,
+        paths.find((path) => path.id === id)?.title,
+      ]),
+    ],
+    [
+      tr("Used in these tasks"),
+      withTasks
+        ? item.links.map((id) => [itemRoute(id), indexEntry(id)?.title])
+        : [],
+    ],
+  ] as const;
+  return (
+    <div className="term-links">
+      {lists.map(([title, links]) => {
+        const shown = links.filter(([, label]) => label);
+        return shown.length ? (
+          <div key={title}>
+            <h3>{title}</h3>
+            <ul className="task-used">
+              {shown.map(([to, label]) => (
+                <li key={to}>
+                  <Link to={to!} {...inEnglish}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null;
+      })}
+    </div>
+  );
+}
+
 /**
  * The shared page for a Tutorial task, Chapter step or Glossary term:
  * ① what · ② where · ③ how · ④ questions, with a sticky section menu.
@@ -543,8 +598,11 @@ export function TaskPage({
     (n) => n < steps.length,
   );
   const stepsDone = steps.length > 0 && checked.length === steps.length;
-  const unlocked = stepsDone || result.done || result.passed;
+  // A term without instructions for the engines: only an explanation and questions.
+  const plain = engines.length === 0;
+  const unlocked = plain || stepsDone || result.done || result.passed;
   const seed = item.id + ":" + engine;
+  const image = Boolean(item.what.image || !plain || editing);
   const [answers, setAnswers] = useState<Answer[]>(() =>
     item.questions.map((question, index) =>
       initialAnswer(question, item.id + ":" + index),
@@ -563,12 +621,31 @@ export function TaskPage({
     item: item.id,
     field,
   });
-  const sections = [
-    ["what", glossary ? tr("What it is") : tr("What to do"), Target],
-    ["where", tr("Where to find it"), MapPin],
-    ["how", glossary ? tr("How to use it") : tr("How to do it"), ListOrdered],
-    ["questions", tr("Questions"), CircleHelp],
-  ] as const;
+  const mark = useTermMarks(
+    [
+      item.what.goal,
+      item.what.why,
+      item.detail,
+      item.example,
+      item.what.result,
+      where?.notes,
+      ...steps.flatMap((step) => [step.action, step.see]),
+      how?.check,
+      ...(how?.mistakes ?? []).flatMap(({ problem, fix }) => [problem, fix]),
+    ],
+    glossary ? item.id : undefined,
+  );
+  const paths = useCatalog(glossary).data.paths;
+  const sections = (
+    [
+      ["what", glossary ? tr("What it is") : tr("What to do"), Target],
+      ["where", tr("Where to find it"), MapPin],
+      ["how", glossary ? tr("How to use it") : tr("How to do it"), ListOrdered],
+      ["questions", tr("Questions"), CircleHelp],
+    ] as const
+  ).filter(([key]) => !plain || key === "what" || key === "questions");
+  const number = (key: string) =>
+    "①②③④"[sections.findIndex(([name]) => name === key)];
   const progress =
     (checked.length + (result.passed ? total : 0)) /
     Math.max(1, steps.length + total);
@@ -637,7 +714,7 @@ export function TaskPage({
           <Progress value={progress * 100} label={tr("Task progress")} />
         </div>
         <ol className="task-menu-list">
-          {sections.map(([key, label, Icon], index) => {
+          {sections.map(([key, label, Icon]) => {
             const state =
               key === "how"
                 ? checked.length + "/" + steps.length
@@ -656,7 +733,7 @@ export function TaskPage({
                   onClick={() => focusSection(anchor(key))}
                 >
                   <span className="task-menu-num" aria-hidden>
-                    {"①②③④"[index]}
+                    {number(key)}
                   </span>
                   <Icon size={15} aria-hidden />
                   <span className="task-menu-label">{label}</span>
@@ -692,28 +769,52 @@ export function TaskPage({
             {glossary ? tr("WHAT IT IS") : tr("WHAT TO DO")}
           </h2>
           <p className="task-goal" {...inEnglish}>
-            {item.what.goal}
+            {mark(item.what.goal)}
           </p>
-          <div className="task-what-grid">
+          <div className={image ? "task-what-grid" : ""}>
             <div className="stack">
-              <div>
-                <h3>{tr("Why it matters")}</h3>
-                <p {...inEnglish}>{item.what.why}</p>
-              </div>
+              {glossary && item.arabic && (
+                <p className="muted small">
+                  {tr("In Arabic:")} <bdi lang="ar">{item.arabic}</bdi>
+                </p>
+              )}
+              {item.what.why && (
+                <div>
+                  <h3>{tr("Why it matters")}</h3>
+                  <p {...inEnglish}>{mark(item.what.why)}</p>
+                </div>
+              )}
+              {glossary && item.detail && (
+                <div>
+                  <h3>{tr("In more detail")}</h3>
+                  <p {...inEnglish}>{mark(item.detail)}</p>
+                </div>
+              )}
+              {glossary && item.example && (
+                <div>
+                  <h3>{tr("Example")}</h3>
+                  <p {...inEnglish}>{mark(item.example)}</p>
+                </div>
+              )}
               {!glossary && (
                 <div>
                   <h3>{tr("End result")}</h3>
-                  <p {...inEnglish}>{item.what.result}</p>
+                  <p {...inEnglish}>{mark(item.what.result)}</p>
                 </div>
               )}
             </div>
-            <EditorPhoto
-              target={photo("what/image")}
-              name={glossary ? "term_picture" : "end_result"}
-              size="1000×560"
-              src={item.what.image}
-            />
+            {image && (
+              <EditorPhoto
+                target={photo("what/image")}
+                name={glossary ? "term_picture" : "end_result"}
+                size="1000×560"
+                src={item.what.image}
+              />
+            )}
           </div>
+          {glossary && (
+            <TermLinks item={item} paths={paths} withTasks={plain} />
+          )}
           {!glossary && (
             <dl className="task-info">
               <div>
@@ -753,294 +854,324 @@ export function TaskPage({
           )}
         </section>
 
-        <section
-          className="card task-section"
-          aria-labelledby={anchor("where")}
-        >
-          <h2 className="task-section-title" id={anchor("where")} tabIndex={-1}>
-            <span className="task-num" aria-hidden>
-              ②
-            </span>
-            <MapPin size={18} aria-hidden />
-            {tr("WHERE TO FIND IT")}
-          </h2>
-          {engineMenu ? (
-            <p className="muted small">
-              {tr("Showing")}{" "}
-              <strong>
-                <bdi>{tr(engineNames[engine])}</bdi>
-              </strong>
-              . {tr("Change the engine in the task menu.")}
-            </p>
-          ) : engines.length > 1 ? (
-            <EngineTabs engine={engine} item={item} />
-          ) : (
-            <p className="muted small">
-              {tr("This lesson is only for")}{" "}
-              <strong>
-                <bdi>{tr(engineNames[engine])}</bdi>
-              </strong>
-              .
-            </p>
-          )}
-          {where && (
-            <div className="stack">
-              {!where.available && (
-                <p className="task-note">
+        {!plain && (
+          <>
+            <section
+              className="card task-section"
+              aria-labelledby={anchor("where")}
+            >
+              <h2
+                className="task-section-title"
+                id={anchor("where")}
+                tabIndex={-1}
+              >
+                <span className="task-num" aria-hidden>
+                  ②
+                </span>
+                <MapPin size={18} aria-hidden />
+                {tr("WHERE TO FIND IT")}
+              </h2>
+              {engineMenu ? (
+                <p className="muted small">
+                  {tr("Showing")}{" "}
                   <strong>
-                    {tr("Not built into {engine}.", {
-                      engine: tr(engineNames[engine]),
-                    })}
-                  </strong>{" "}
-                  {tr("Closest alternative:")}{" "}
-                  <span {...inEnglish}>{where.notes}</span>
+                    <bdi>{tr(engineNames[engine])}</bdi>
+                  </strong>
+                  . {tr("Change the engine in the task menu.")}
+                </p>
+              ) : engines.length > 1 ? (
+                <EngineTabs engine={engine} item={item} />
+              ) : (
+                <p className="muted small">
+                  {tr("This lesson is only for")}{" "}
+                  <strong>
+                    <bdi>{tr(engineNames[engine])}</bdi>
+                  </strong>
+                  .
                 </p>
               )}
-              <p className="task-name">
-                {glossary &&
-                  tr("In {engine} it is called", {
-                    engine: tr(engineNames[engine]),
-                  }) + " "}
-                <strong {...inEnglish}>{where.name}</strong>
-                {!where.verified && (
-                  <span className="task-warn">
-                    <TriangleAlert size={14} aria-hidden />{" "}
-                    {tr("Check in your version")}
-                  </span>
-                )}
-              </p>
-              <Breadcrumbs trails={where.breadcrumb} />
-              {where.available && where.notes && (
-                <p {...inEnglish}>{where.notes}</p>
-              )}
-              <figure className="task-shot">
-                <div className="task-shot-frame">
-                  <EditorPhoto
-                    target={photo("where/" + engine + "/image")}
-                    name={engine + "_panel"}
-                    size="1000×560"
-                    src={where.image}
-                    alt={tr("{engine} editor with the {panel} highlighted", {
-                      engine: tr(engineNames[engine]),
-                      panel: where.panel,
-                    })}
-                  />
-                  {where.image && <Highlights boxes={where.highlight} />}
+              {where && (
+                <div className="stack">
+                  {!where.available && (
+                    <p className="task-note">
+                      <strong>
+                        {tr("Not built into {engine}.", {
+                          engine: tr(engineNames[engine]),
+                        })}
+                      </strong>{" "}
+                      {tr("Closest alternative:")}{" "}
+                      <span {...inEnglish}>{where.notes}</span>
+                    </p>
+                  )}
+                  <p className="task-name">
+                    {glossary &&
+                      tr("In {engine} it is called", {
+                        engine: tr(engineNames[engine]),
+                      }) + " "}
+                    <strong {...inEnglish}>{where.name}</strong>
+                    {!where.verified && (
+                      <span className="task-warn">
+                        <TriangleAlert size={14} aria-hidden />{" "}
+                        {tr("Check in your version")}
+                      </span>
+                    )}
+                  </p>
+                  <Breadcrumbs trails={where.breadcrumb} />
+                  {where.available && where.notes && (
+                    <p {...inEnglish}>{mark(where.notes)}</p>
+                  )}
+                  <figure className="task-shot">
+                    <div className="task-shot-frame">
+                      <EditorPhoto
+                        target={photo("where/" + engine + "/image")}
+                        name={engine + "_panel"}
+                        size="1000×560"
+                        src={where.image}
+                        alt={tr(
+                          "{engine} editor with the {panel} highlighted",
+                          {
+                            engine: tr(engineNames[engine]),
+                            panel: where.panel,
+                          },
+                        )}
+                      />
+                      {where.image && <Highlights boxes={where.highlight} />}
+                    </div>
+                    <figcaption>
+                      <span className="task-highlight" aria-hidden />
+                      {tr("Highlighted panel:")}{" "}
+                      <strong {...inEnglish}>{where.panel}</strong>
+                    </figcaption>
+                  </figure>
+                  {where.docs && (
+                    <a href={where.docs} target="_blank" rel="noreferrer">
+                      {tr("Official {engine} documentation", {
+                        engine: tr(engineNames[engine]),
+                      })}
+                    </a>
+                  )}
                 </div>
-                <figcaption>
-                  <span className="task-highlight" aria-hidden />
-                  {tr("Highlighted panel:")}{" "}
-                  <strong {...inEnglish}>{where.panel}</strong>
-                </figcaption>
-              </figure>
-              {where.docs && (
-                <a href={where.docs} target="_blank" rel="noreferrer">
-                  {tr("Official {engine} documentation", {
-                    engine: tr(engineNames[engine]),
-                  })}
-                </a>
               )}
-            </div>
-          )}
-        </section>
+            </section>
 
-        <section className="card task-section" aria-labelledby={anchor("how")}>
-          <h2 className="task-section-title" id={anchor("how")} tabIndex={-1}>
-            <span className="task-num" aria-hidden>
-              ③
-            </span>
-            <ListOrdered size={18} aria-hidden />
-            {glossary ? tr("HOW TO USE IT") : tr("HOW TO DO IT")}
-          </h2>
-          <p className="muted small">
-            {tr("Steps for")}{" "}
-            <strong>
-              <bdi>{tr(engineNames[engine])}</bdi>
-            </strong>
-            . {tr("Tick each step as you finish it; your progress is saved.")}
-          </p>
-          <TaskVideo item={item} engine={engine} />
-          {item.project && <ProjectDownload file={item.project} />}
-          <ol className="task-steps">
-            {steps.map((step, index) => {
-              const done = checked.includes(index);
-              return (
-                <li
-                  key={seed + index}
-                  className={done ? "is-done" : ""}
-                  id={anchor("step-" + (index + 1))}
-                  tabIndex={-1}
-                >
-                  <label className="task-step-check">
-                    <input
-                      type="checkbox"
-                      checked={done}
-                      onChange={(event) =>
-                        toggleStep(item.id, engine, index, event.target.checked)
-                      }
-                    />
-                    <span className="task-step-num" aria-hidden>
-                      {index + 1}
-                    </span>
-                    <span {...inEnglish}>{step.action}</span>
-                  </label>
-                  <div className="task-step-body">
-                    <ol
-                      className="task-crumbs small"
-                      dir="ltr"
-                      aria-label={tr("Location")}
-                    >
-                      <MapPin size={13} aria-hidden />
-                      {chipsOf(step.where).map((part, n) => (
-                        <li key={n}>
-                          {n > 0 && (
-                            <span className="task-crumb-sep" aria-hidden>
-                              ▸
-                            </span>
-                          )}
-                          <span className="task-chip" {...inEnglish}>
-                            {part}
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
-                    {(step.image || editing) && (
-                      <figure className="task-step-photo">
-                        <div className="task-shot-frame">
-                          <EditorPhoto
-                            target={photo(
-                              "how/" + engine + "/steps/" + index + "/image",
-                            )}
-                            name={"step_" + (index + 1)}
-                            size="1000×560"
-                            src={step.image}
-                            alt={tr("Step {n}: {title}", {
-                              n: index + 1,
-                              title: step.action,
-                            })}
-                          />
-                          {step.image && <Highlights boxes={step.highlight} />}
-                        </div>
-                        <PhotoCaption lines={step.caption} />
-                      </figure>
-                    )}
-                    {step.more?.map((extra, n) => (
-                      <figure className="task-step-photo" key={extra.image}>
-                        <Slot
-                          name={"step_" + (index + 1) + "_" + (n + 2)}
-                          size="1000×560"
-                          src={extra.image}
-                          alt={tr("Step {n}, photo {photo}: {title}", {
-                            n: index + 1,
-                            photo: n + 2,
-                            title: extra.caption[0] ?? step.action,
-                          })}
-                        />
-                        <PhotoCaption lines={extra.caption} />
-                      </figure>
-                    ))}
-                    {step.code && <CodeSnippet snippet={step.code} />}
-                    {step.see && (
-                      <p className="task-see">
-                        <Check size={14} aria-hidden />{" "}
-                        <span>
-                          {tr("You should now see:")}{" "}
-                          <span {...inEnglish}>{step.see}</span>
-                        </span>
-                      </p>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          {how?.code && <CodeSnippet snippet={how.code} />}
-          {how?.video && (
-            <figure className="task-video">
-              <div className="video-box">
-                <VideoPlayer
-                  id={["task", item.id, engine].join(":")}
-                  title={tr("Video: {title}", { title: item.title })}
-                  sources={[{ src: localPicture(how.video.src)! }]}
-                  poster={localPicture(how.video.poster)}
-                  preload="metadata"
-                  item={{ id: item.id, engine }}
-                  silent
-                  onError={fallbackToWeb(how.video.src)}
-                />
-              </div>
-              <figcaption>
-                <strong>{tr("Watch the result.")}</strong>{" "}
-                <span {...inEnglish}>{how.video.caption}</span>
-              </figcaption>
-            </figure>
-          )}
-          {how?.check && (
-            <p className="task-see">
-              <Check size={14} aria-hidden />{" "}
-              <span>
-                <strong>{tr("Check it worked:")}</strong>{" "}
-                <span {...inEnglish}>{how.check}</span>
-              </span>
-            </p>
-          )}
-          <div className="task-steps-done">
-            <span role="status">
-              {tr("{count} of {total} steps done", {
-                count: checked.length,
-                total: steps.length,
-              })}
-            </span>
-            <Button
-              variant="primary"
-              disabled={stepsDone}
-              onClick={() => {
-                markDone(item.id, engine, steps.length);
-                focusSection(anchor("questions"));
-              }}
+            <section
+              className="card task-section"
+              aria-labelledby={anchor("how")}
             >
-              {tr("I've done it")}
-            </Button>
-          </div>
-          {how?.mistakes.length ? (
-            <div className="task-mistakes">
-              <h3>{tr("Common mistakes")}</h3>
-              <ul>
-                {how.mistakes.map((mistake, index) => (
-                  <li key={index}>
-                    <span className="task-problem" {...inEnglish}>
-                      {mistake.problem}
-                    </span>
-                    <ArrowRight size={14} aria-hidden />
-                    <span {...inEnglish}>{mistake.fix}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          {item.practice && (
-            <p className="task-practice">
-              <strong>{tr("Try it in the app:")}</strong>{" "}
-              <Link className="button" to={item.practice.to}>
-                <span {...inEnglish}>{item.practice.label}</span>
-              </Link>
-            </p>
-          )}
-          {glossary && links.length > 0 && (
-            <div>
-              <h3>{tr("Used in these tasks")}</h3>
-              <ul className="task-used">
-                {links.map(({ id, entry }) => (
-                  <li key={id}>
-                    <Link to={itemRoute(id)} {...inEnglish}>
-                      {entry?.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
+              <h2
+                className="task-section-title"
+                id={anchor("how")}
+                tabIndex={-1}
+              >
+                <span className="task-num" aria-hidden>
+                  ③
+                </span>
+                <ListOrdered size={18} aria-hidden />
+                {glossary ? tr("HOW TO USE IT") : tr("HOW TO DO IT")}
+              </h2>
+              <p className="muted small">
+                {tr("Steps for")}{" "}
+                <strong>
+                  <bdi>{tr(engineNames[engine])}</bdi>
+                </strong>
+                .{" "}
+                {tr("Tick each step as you finish it; your progress is saved.")}
+              </p>
+              <TaskVideo item={item} engine={engine} />
+              {item.project && <ProjectDownload file={item.project} />}
+              <ol className="task-steps">
+                {steps.map((step, index) => {
+                  const done = checked.includes(index);
+                  return (
+                    <li
+                      key={seed + index}
+                      className={done ? "is-done" : ""}
+                      id={anchor("step-" + (index + 1))}
+                      tabIndex={-1}
+                    >
+                      <label className="task-step-check">
+                        <input
+                          type="checkbox"
+                          checked={done}
+                          onChange={(event) =>
+                            toggleStep(
+                              item.id,
+                              engine,
+                              index,
+                              event.target.checked,
+                            )
+                          }
+                        />
+                        <span className="task-step-num" aria-hidden>
+                          {index + 1}
+                        </span>
+                        <span {...inEnglish}>{mark(step.action)}</span>
+                      </label>
+                      <div className="task-step-body">
+                        <ol
+                          className="task-crumbs small"
+                          dir="ltr"
+                          aria-label={tr("Location")}
+                        >
+                          <MapPin size={13} aria-hidden />
+                          {chipsOf(step.where).map((part, n) => (
+                            <li key={n}>
+                              {n > 0 && (
+                                <span className="task-crumb-sep" aria-hidden>
+                                  ▸
+                                </span>
+                              )}
+                              <span className="task-chip" {...inEnglish}>
+                                {part}
+                              </span>
+                            </li>
+                          ))}
+                        </ol>
+                        {(step.image || editing) && (
+                          <figure className="task-step-photo">
+                            <div className="task-shot-frame">
+                              <EditorPhoto
+                                target={photo(
+                                  "how/" +
+                                    engine +
+                                    "/steps/" +
+                                    index +
+                                    "/image",
+                                )}
+                                name={"step_" + (index + 1)}
+                                size="1000×560"
+                                src={step.image}
+                                alt={tr("Step {n}: {title}", {
+                                  n: index + 1,
+                                  title: step.action,
+                                })}
+                              />
+                              {step.image && (
+                                <Highlights boxes={step.highlight} />
+                              )}
+                            </div>
+                            <PhotoCaption lines={step.caption} />
+                          </figure>
+                        )}
+                        {step.more?.map((extra, n) => (
+                          <figure className="task-step-photo" key={extra.image}>
+                            <Slot
+                              name={"step_" + (index + 1) + "_" + (n + 2)}
+                              size="1000×560"
+                              src={extra.image}
+                              alt={tr("Step {n}, photo {photo}: {title}", {
+                                n: index + 1,
+                                photo: n + 2,
+                                title: extra.caption[0] ?? step.action,
+                              })}
+                            />
+                            <PhotoCaption lines={extra.caption} />
+                          </figure>
+                        ))}
+                        {step.code && <CodeSnippet snippet={step.code} />}
+                        {step.see && (
+                          <p className="task-see">
+                            <Check size={14} aria-hidden />{" "}
+                            <span>
+                              {tr("You should now see:")}{" "}
+                              <span {...inEnglish}>{mark(step.see)}</span>
+                            </span>
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+              {how?.code && <CodeSnippet snippet={how.code} />}
+              {how?.video && (
+                <figure className="task-video">
+                  <div className="video-box">
+                    <VideoPlayer
+                      id={["task", item.id, engine].join(":")}
+                      title={tr("Video: {title}", { title: item.title })}
+                      sources={[{ src: localPicture(how.video.src)! }]}
+                      poster={localPicture(how.video.poster)}
+                      preload="metadata"
+                      item={{ id: item.id, engine }}
+                      silent
+                      onError={fallbackToWeb(how.video.src)}
+                    />
+                  </div>
+                  <figcaption>
+                    <strong>{tr("Watch the result.")}</strong>{" "}
+                    <span {...inEnglish}>{how.video.caption}</span>
+                  </figcaption>
+                </figure>
+              )}
+              {how?.check && (
+                <p className="task-see">
+                  <Check size={14} aria-hidden />{" "}
+                  <span>
+                    <strong>{tr("Check it worked:")}</strong>{" "}
+                    <span {...inEnglish}>{mark(how.check)}</span>
+                  </span>
+                </p>
+              )}
+              <div className="task-steps-done">
+                <span role="status">
+                  {tr("{count} of {total} steps done", {
+                    count: checked.length,
+                    total: steps.length,
+                  })}
+                </span>
+                <Button
+                  variant="primary"
+                  disabled={stepsDone}
+                  onClick={() => {
+                    markDone(item.id, engine, steps.length);
+                    focusSection(anchor("questions"));
+                  }}
+                >
+                  {tr("I've done it")}
+                </Button>
+              </div>
+              {how?.mistakes.length ? (
+                <div className="task-mistakes">
+                  <h3>{tr("Common mistakes")}</h3>
+                  <ul>
+                    {how.mistakes.map((mistake, index) => (
+                      <li key={index}>
+                        <span className="task-problem" {...inEnglish}>
+                          {mark(mistake.problem)}
+                        </span>
+                        <ArrowRight size={14} aria-hidden />
+                        <span {...inEnglish}>{mark(mistake.fix)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {item.practice && (
+                <p className="task-practice">
+                  <strong>{tr("Try it in the app:")}</strong>{" "}
+                  <Link className="button" to={item.practice.to}>
+                    <span {...inEnglish}>{item.practice.label}</span>
+                  </Link>
+                </p>
+              )}
+              {glossary && links.length > 0 && (
+                <div>
+                  <h3>{tr("Used in these tasks")}</h3>
+                  <ul className="task-used">
+                    {links.map(({ id, entry }) => (
+                      <li key={id}>
+                        <Link to={itemRoute(id)} {...inEnglish}>
+                          {entry?.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          </>
+        )}
 
         <section
           className="card task-section"
@@ -1052,7 +1183,7 @@ export function TaskPage({
             tabIndex={-1}
           >
             <span className="task-num" aria-hidden>
-              ④
+              {number("questions")}
             </span>
             <CircleHelp size={18} aria-hidden />
             {tr("QUESTIONS")}
@@ -1100,7 +1231,7 @@ export function TaskPage({
                       ? anchor(
                           "step-" + Math.min(question.review, steps.length),
                         )
-                      : anchor("where"),
+                      : anchor(plain ? "what" : "where"),
                   )
                 }
               />
@@ -1140,11 +1271,11 @@ export function TaskPage({
               {item.what.goal}
             </p>
             <p className="muted small">
-              {tr("{count} of {total} steps", {
-                count: checked.length,
-                total: steps.length,
-              })}{" "}
-              ·{" "}
+              {!plain &&
+                tr("{count} of {total} steps", {
+                  count: checked.length,
+                  total: steps.length,
+                }) + " · "}
               {result.passed
                 ? tr("Questions passed ({count}/{total})", {
                     count: result.best,

@@ -110,7 +110,7 @@ test("the video of a task speaks Arabic on Arabic pages", async ({
 test("a video about sound can be heard, and muted", async ({ page }) => {
   await page.goto("/#/lesson/sound-in-godot-1");
   const player = box(page);
-  await expect(player.getByText(/has the sound of the game/)).toBeVisible();
+  await expect(player.getByText(/The video has sound\./)).toBeVisible();
   // Chrome counts the bytes of the sound that it decoded.
   const heard = () =>
     player.locator("video").evaluate(async (element: HTMLVideoElement) => {

@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 071 (27 December 2026)
+
+**Glossary** (section 22 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 594 terms in the 15 topics of the brief, 545 of them new. Each one has all that the section asks for: definition, technical explanation, example, related terms and related courses. It also has an Arabic name and two questions.
+- 264 terms have a picture: 95 diagrams of our own, results of our lessons, and photos of the editors. No picture is used for two of the new terms.
+- The list shows 72 terms at a time. It can be filtered by topic, and searched by the name, other names and the Arabic name.
+- Lessons underline a term where it comes first, on average 2 to 3 in a task. The meaning opens in the lesson. Words with other meanings, such as "face" or "cut", are left out.
+- The assistant knows the terms, too.
+
+**Also:** new pages begin at their top, and the text under videos with sound also fits videos that show no game.
+
 ## Checkpoint 070 (27 December 2026)
 
 **Course: Sound Effects in Audacity** (section 12 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

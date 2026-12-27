@@ -2,14 +2,12 @@
 
 ## Exact next task
 
-Expand the glossary, section 22 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md): 49 of at least 500 terms are done. It needs no recordings, and it makes all courses easier to understand.
+Make the first courses complete, section 3 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md). 14 courses already have a video, pictures, questions and files for every task (`courses` in `e2e/video-courses.spec.ts`), but no course has all parts of section 3. It needs no recordings and no downloads.
 
-1. Read section 22 first, and one finished term in `scripts/learning-content/glossary.mjs`. A term counts only when it has everything that the section asks for.
-2. Collect the terms from the courses that exist, by topic, and check for doubles. Write them in groups of about 50, each group with its checks.
-3. Take pictures from our own videos and lessons where they show the term. Do not use the same picture for many terms.
-4. Link each term to a lesson that teaches it, and test the search with a few of them.
-5. Small: under every video with sound, the text says "The video has the sound of the game". For Audacity, "The video has sound" is better.
-6. The explanations are written in English. The Arabic names need the review of a fluent speaker, like all Arabic texts.
+1. Read section 3, and compare it with one of these courses. Write down which parts are missing.
+2. Add them to the course page and its data: an introduction, what you will learn, the software and knowledge you need, the time, a summary for each lesson, a final test, and a final project with a list to check your own work. The words of the glossary can be linked.
+3. Write the texts for one course first, and look at it as a guest, a learner and an admin. Then write the others.
+4. Let `scripts/content-status.mjs` count a course as complete only when all parts are there and tested.
 
 Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
@@ -23,4 +21,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 071.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 072.

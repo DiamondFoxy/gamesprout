@@ -673,6 +673,9 @@ h2 {
 .red {
   color: var(--danger) !important;
 }
+.glossary-grid .card {
+  align-content: start;
+}
 .glossary-grid .slot {
   margin-top: 10px;
 }
@@ -751,11 +754,15 @@ h2 {
   color: var(--text);
 }
 .term-tooltip {
-  display: none;
+  display: grid;
+  gap: 4px;
   position: absolute;
   inset-inline-start: 0;
   bottom: 100%;
-  width: min(230px, 70vw);
+  width: min(250px, 80vw);
+  text-align: start;
+  font-weight: 400;
+  font-size: 0.85rem;
   padding: 10px;
   background: var(--side);
   border: 1px solid var(--border);
@@ -766,10 +773,9 @@ h2 {
 .term-tooltip a {
   text-decoration: underline;
 }
-.term:hover .term-tooltip,
-.term:focus-within .term-tooltip {
-  display: grid;
-  gap: 4px;
+.term-tooltip.below {
+  top: 100%;
+  bottom: auto;
 }
 pre {
   overflow: auto;
@@ -799,10 +805,6 @@ video {
   }
   .search input {
     width: 100%;
-  }
-  .term-tooltip {
-    inset-inline-start: auto;
-    inset-inline-end: -35px;
   }
   .home-hero .slot {
     min-height: 150px;

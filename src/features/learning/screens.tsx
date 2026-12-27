@@ -1,4 +1,4 @@
-import { rtl, tr } from "../../i18n";
+import { tr } from "../../i18n";
 import { memo } from "react";
 import { useArabicSearch } from "../arabic-search";
 import { useCourseLock } from "../rewards/earned";
@@ -11,15 +11,12 @@ import { InlineText } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
 import { LessonContent } from "./lesson-content";
 import { TaskPage } from "./task-page";
-import {
-  indexEntry,
-  usePreferredEngine,
-  useStructuredItem,
-} from "./structured-content";
-import { engineNames, type EngineId } from "./structured";
+import { GlossaryText } from "./terms";
+import { useInlineEditor } from "../admin/inline";
+import { indexEntry, useStructuredItem } from "./structured-content";
 import { awardGlossary, useRewardWallet } from "../rewards/service";
 import { certificate } from "../pro/downloads";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Check, ChevronRight, Clock, Search } from "lucide-react";
 import "highlight.js/styles/github-dark.css";
@@ -30,12 +27,11 @@ import {
   Heading,
   Locked,
   Progress,
-  Slot,
   Status,
   inEnglish,
 } from "../../components/ui";
 import { useCatalog } from "./catalog";
-import { canRead, categories, type Path, type Term, type Role } from "./model";
+import { canRead, categories, type Path, type Role } from "./model";
 import { activityKey, useProgress } from "./progress";
 
 export function SearchBox({
@@ -396,42 +392,6 @@ export function PathDetail({ role }: { role: Role }) {
     </>
   );
 }
-const escapeRegex = (value: string) => value.replace(/[^a-z0-9 ]/gi, "\\$&");
-export function GlossaryText({ text, terms }: { text: string; terms: Term[] }) {
-  const prefix = useId();
-  const preferred = usePreferredEngine();
-  if (!terms.length) return <>{text}</>;
-  const words = new Map(terms.map((t) => [t.term.toLowerCase(), t]));
-  const pattern = new RegExp(
-    "(?<![a-z0-9])(" +
-      [...words.keys()]
-        .filter(Boolean)
-        .sort((a, b) => b.length - a.length)
-        .map(escapeRegex)
-        .join("|") +
-      ")(?![a-z0-9])",
-    "gi",
-  );
-  return (
-    <>
-      {text.split(pattern).map((part, index) => {
-        const term =
-          index % 2 === 1 ? words.get(part.toLowerCase()) : undefined;
-        return term ? (
-          <TermTip
-            key={index}
-            term={term}
-            label={part}
-            tipId={prefix + index}
-            engine={preferred}
-          />
-        ) : (
-          part
-        );
-      })}
-    </>
-  );
-}
 export function LessonPage({ role }: { role: Role }) {
   const { id = "" } = useParams();
   const [params] = useSearchParams();
@@ -448,53 +408,6 @@ export function LessonPage({ role }: { role: Role }) {
         <GlossaryText text={text} terms={terms} />
       )}
     />
-  );
-}
-function TermTip({
-  term,
-  label,
-  tipId,
-  engine,
-}: {
-  term: Term;
-  label: string;
-  tipId: string;
-  engine: EngineId;
-}) {
-  const { item } = useStructuredItem(term.id);
-  const where = item?.where[engine];
-  return (
-    <span className="term">
-      <button type="button" aria-describedby={tipId}>
-        {label}
-      </button>
-      <span
-        className="term-tooltip"
-        id={tipId}
-        role="tooltip"
-        lang={rtl() ? "ar" : "en"}
-        dir={rtl() ? "rtl" : "ltr"}
-      >
-        <strong {...inEnglish}>{term.term}</strong>
-        <span {...inEnglish}>{term.definition}</span>
-        <Slot
-          name="tooltip_image"
-          size="320×180"
-          src={item?.what.image || term.image}
-        />
-        {where && (
-          <span>
-            <strong>{tr("Where to find it")}</strong> ({tr(engineNames[engine])}
-            ) ·{" "}
-            <span {...inEnglish}>
-              {where.name} · {where.breadcrumb[0].join(" ▸ ")}
-            </span>
-            {!where.verified && " · ⚠ " + tr("Check in your version")}
-          </span>
-        )}
-        <Link to={"/glossary/" + term.id}>{tr("Learn more")}</Link>
-      </span>
-    </span>
   );
 }
 export function Glossary() {
@@ -550,6 +463,7 @@ function GlossaryTerm({ id }: { id: string }) {
     />
   );
 }
+const pageSize = 72;
 function GlossaryList() {
   const [params, setParams] = useSearchParams();
   const search = params.get("term") ?? "";
@@ -575,6 +489,10 @@ function GlossaryList() {
       arabic.match ? arabic.match(b.term) - arabic.match(a.term) : 0,
     );
   const learned = terms.filter((t) => claims.includes("glossary:" + t.id));
+  const editor = useInlineEditor();
+  const list = category + "\n" + search;
+  const [more, setMore] = useState({ list, count: pageSize });
+  const count = more.list === list ? more.count : pageSize;
   return (
     <>
       <Heading
@@ -619,48 +537,59 @@ function GlossaryList() {
       ) : isError ? (
         <Status error>{tr("Could not load glossary.")}</Status>
       ) : filtered.length ? (
-        <div className="split glossary-grid">
-          {filtered.map((t) => (
-            <Card key={t.id} className="stack">
-              <div className="row">
-                <h3 {...inEnglish}>{t.term}</h3>
-                <span className="tag">{tr(t.category)}</span>
-              </div>
-              <p className="small" {...inEnglish}>
-                <InlineText
-                  target={{
-                    scope: "glossary",
-                    item: t.id,
-                    field: "definition",
-                  }}
-                  value={t.definition}
-                />
-              </p>
-              <EditorPhoto
-                target={{ scope: "glossary", item: t.id, field: "image" }}
-                name="tooltip_image"
-                size="320×180"
-                src={t.image}
-              />
-              <div className="row">
-                {claims.includes("glossary:" + t.id) ? (
-                  <span className="term-learned">{tr("Learned ✓")}</span>
-                ) : (
-                  <span className="muted small">
-                    {tr("2 questions · +5 XP")}
-                  </span>
+        <>
+          <div className="split glossary-grid">
+            {filtered.slice(0, count).map((t) => (
+              <Card key={t.id} className="stack">
+                <div className="row">
+                  <h3 {...inEnglish}>{t.term}</h3>
+                  <span className="tag">{tr(t.category)}</span>
+                </div>
+                <p className="small" {...inEnglish}>
+                  <InlineText
+                    target={{
+                      scope: "glossary",
+                      item: t.id,
+                      field: "definition",
+                    }}
+                    value={t.definition}
+                  />
+                </p>
+                {(t.image || (editor && !editor.preview)) && (
+                  <EditorPhoto
+                    target={{ scope: "glossary", item: t.id, field: "image" }}
+                    name="tooltip_image"
+                    size="320×180"
+                    src={t.image}
+                  />
                 )}
-                <Link
-                  className="button"
-                  to={"/glossary/" + t.id}
-                  aria-label={tr("Open {name}", { name: t.term })}
-                >
-                  {tr("Open term")} <ChevronRight size={15} aria-hidden />
-                </Link>
-              </div>
-            </Card>
-          ))}
-        </div>
+                <div className="row">
+                  {claims.includes("glossary:" + t.id) ? (
+                    <span className="term-learned">{tr("Learned ✓")}</span>
+                  ) : (
+                    <span className="muted small">
+                      {tr("2 questions · +5 XP")}
+                    </span>
+                  )}
+                  <Link
+                    className="button"
+                    to={"/glossary/" + t.id}
+                    aria-label={tr("Open {name}", { name: t.term })}
+                  >
+                    {tr("Open term")} <ChevronRight size={15} aria-hidden />
+                  </Link>
+                </div>
+              </Card>
+            ))}
+          </div>
+          {filtered.length > count && (
+            <Button onClick={() => setMore({ list, count: count + pageSize })}>
+              {tr("Show more terms ({count} left)", {
+                count: filtered.length - count,
+              })}
+            </Button>
+          )}
+        </>
       ) : (
         <Status>{tr("No glossary terms match.")}</Status>
       )}

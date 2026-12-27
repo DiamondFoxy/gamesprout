@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import words from "../../content/ai/arabic.json";
 import { arabicMatch } from "./arabic-match";
@@ -76,11 +77,12 @@ describe("Arabic searches", () => {
       word,
       match: arabicMatch(word.arabic[0]),
     }));
-    for (const { title } of terms)
-      expect(
-        matches.some(({ match }) => match(title) === 2),
-        title,
-      ).toBe(true);
+    for (const { id, term } of data.glossary) {
+      const { arabic } = JSON.parse(
+        readFileSync(`content/learning/glossary/${id}.json`, "utf8"),
+      ) as { arabic: string };
+      expect(find(terms, arabic), term).toContain(term);
+    }
     for (const { title } of paths)
       expect(
         matches.some(

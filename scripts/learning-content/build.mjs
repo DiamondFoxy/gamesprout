@@ -28,12 +28,32 @@ import { chapters } from "./chapters.mjs";
 import { glossary } from "./glossary.mjs";
 import { withMedia, withWhereMaps } from "./media.mjs";
 import { coursePhotos } from "./engine-photos.mjs";
+import { glossaryTerms } from "../glossary.mjs";
+import { termPictures } from "./term-pictures.mjs";
 import {
   courses,
   chapterRewards,
 } from "../../src/features/chapters/catalog.ts";
 
 const root = "content/learning";
+// For terms that no course uses by name: the courses about the topic.
+const topicCourses = {
+  Programming: ["c-for-game-developers", "gdscript-for-beginners"],
+  "Game engines": ["unity-2d-starter-path", "godot-4-fundamentals"],
+  Mathematics: ["c-for-game-developers", "build-your-own-engine"],
+  Physics: ["hitboxes-in-godot", "unity-3d-third-person-game"],
+  Animation: ["animation-in-blender-and-godot", "2d-game-art-animation"],
+  Modeling: ["character-modeling-in-blender", "blender-for-games"],
+  Textures: ["model-and-texture-optimization", "shaders-vfx"],
+  Lighting: ["3d-lighting-in-godot", "2d-lighting-in-godot"],
+  Audio: ["sound-effects-in-audacity", "sound-in-godot"],
+  "Game mechanics": ["game-design-basics", "level-design-101"],
+  "Artificial intelligence": ["enemy-ai-behavior-trees", "boss-battle-design"],
+  Multiplayer: ["multiplayer-basics"],
+  Optimization: ["optimization-in-godot", "optimization-performance"],
+  Cinematics: ["subtitles-in-godot", "shaders-vfx"],
+  "Game publishing": ["publishing-monetization", "your-first-game-jam"],
+};
 const data = JSON.parse(
   readFileSync("src/features/learning/device-data.json", "utf8"),
 );
@@ -382,11 +402,90 @@ chapterSpecs.forEach((spec, index) => {
   });
 });
 
+// ---------- Where the lessons use a term ----------
+const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const lessonTexts = output
+  .filter((item) => item.kind === "tutorial" && !rewardLessons.has(item.parent))
+  .map((item) => {
+    const path = data.paths.find((p) => item.parent.startsWith(p.id + "-"));
+    return {
+      id: item.id,
+      path,
+      title: item.title,
+      goal: [item.what.goal, item.what.result].join(" "),
+      text: Object.values(item.how)
+        .flatMap((entry) => [
+          ...entry.steps.map((step) => step.action + " " + step.where),
+          entry.check,
+        ])
+        .join(" "),
+    };
+  });
+/** Every lesson that uses the term, with how much it is about it. */
+const uses = Object.fromEntries(
+  glossaryTerms.map((term) => {
+    const names = [term.term, ...term.also].map(escaped).join("|");
+    const pattern = new RegExp(`(?<![\\w-])(${names})(?![\\w-])`, "gi");
+    const count = (text) => (text.match(pattern) ?? []).length;
+    return [
+      term.id,
+      lessonTexts
+        .map((lesson) => ({
+          ...lesson,
+          points:
+            count(lesson.title) * 6 +
+            count(lesson.goal) * 3 +
+            Math.min(3, count(lesson.text)),
+        }))
+        .filter((lesson) => lesson.points > 0)
+        .sort((a, b) => b.points - a.points),
+    ];
+  }),
+);
+/** Up to four free lessons that use the term. A word with other meanings has to
+ * be in the title or the goal. */
+const enough = (term) => (term.marked.includes(term.term) ? 1 : 3);
+const tasksOf = (term) => {
+  const seen = new Set();
+  return uses[term]
+    .filter(({ id, points, path }) => {
+      const lesson = id.replace(/-s\d+$/, "");
+      if (points < enough(written.get(term)) || path.pro || seen.has(lesson))
+        return false;
+      seen.add(lesson);
+      return true;
+    })
+    .slice(0, 4)
+    .map(({ id }) => id);
+};
+/** The courses that use the term most, or those of its topic. */
+function coursesOf(id) {
+  const points = new Map();
+  for (const lesson of uses[id])
+    points.set(
+      lesson.path.id,
+      (points.get(lesson.path.id) ?? 0) + lesson.points,
+    );
+  const found = [...points]
+    .filter(([, value]) => value >= enough(written.get(id)))
+    .sort(([, a], [, b]) => b - a)
+    .map(([course]) => course);
+  return [
+    ...new Set([...found, ...topicCourses[written.get(id).category]]),
+  ].slice(0, 3);
+}
+
 // ---------- Glossary ----------
-const termSpecs = data.glossary.map((term) => ({
-  ...term,
-  ...(glossary[term.id] ?? missing("glossary", term.id)),
-}));
+const written = new Map(glossaryTerms.map((term) => [term.id, term]));
+/** What every term has, whether it has steps in the engines or not. */
+const describe = (id) => {
+  const { arabic, detail, example, related } = written.get(id);
+  return { arabic, detail, example, related, courses: coursesOf(id) };
+};
+// The first terms also show where to find the thing in each engine, and how.
+const termSpecs = data.glossary
+  .filter((term) => glossary[term.id])
+  .map((term) => ({ ...term, ...glossary[term.id] }));
 termSpecs.forEach((spec, index) => {
   const others = termSpecs.filter((other) => other.id !== spec.id);
   const sameCategory = others.filter(
@@ -465,8 +564,78 @@ termSpecs.forEach((spec, index) => {
       locationQuestion(spec.id, engineEntries(spec), engine, termSpecs),
     ],
     links: [...new Set([...(spec.links ?? []), ...links])],
+    ...describe(spec.id),
   });
 });
+glossaryTerms
+  .filter((term) => !glossary[term.id])
+  .forEach((term, index) => {
+    const others = glossaryTerms.filter(
+      (other) => other.id !== term.id && other.category === term.category,
+    );
+    const from = hashOf(term.id) % others.length;
+    const pool = [...others.slice(from), ...others.slice(0, from)];
+    // The example must not name its own term.
+    const names = [term.term, ...term.also].sort((a, b) => b.length - a.length);
+    const riddle = term.example.replace(
+      new RegExp(
+        `(?<![\\w-])(${names.map(escaped).join("|")})s?(?![\\w-])`,
+        "gi",
+      ),
+      "…",
+    );
+    // Terms that belong together may fit the same example, so they are not offered.
+    const strangers = pool.filter(
+      (other) =>
+        !term.related.includes(other.id) && !other.related.includes(term.id),
+    );
+    output.push({
+      id: term.id,
+      kind: "glossary",
+      title: term.term,
+      parent: term.category,
+      order: termSpecs.length + index,
+      what: {
+        goal: term.definition,
+        why: "",
+        result: "",
+        image: termPictures[term.id] ?? "",
+        difficulty: "Beginner",
+        minutes: 2,
+        reward: { xp: 5, gems: 1 },
+        prerequisites: [],
+      },
+      engines: [],
+      where: {},
+      how: {},
+      questions: [
+        {
+          type: "choice",
+          prompt: `What does “${term.term}” mean?`,
+          ...arrange(
+            term.definition,
+            strangers.map((other) => other.definition),
+            term.id,
+          ),
+          explanation: `${term.term}: ${term.definition}`,
+          review: 0,
+        },
+        {
+          type: "choice",
+          prompt: `Which term fits this example? “${riddle}”`,
+          ...arrange(
+            term.term,
+            strangers.map((other) => other.term),
+            term.id + "-example",
+          ),
+          explanation: `${term.term}: ${term.definition}`,
+          review: 0,
+        },
+      ],
+      links: tasksOf(term.id),
+      ...describe(term.id),
+    });
+  });
 
 // ---------- Projects to download (projects.mjs) ----------
 for (const item of output) {
@@ -500,13 +669,19 @@ writeFileSync(
       order,
       // Engine names and location chips, so search finds "Box Collider 2D" or "Add Component".
       search: [
-        ...new Set(
-          Object.values(where).flatMap((entry) => [
+        ...new Set([
+          ...(kind === "glossary" ? written.get(id).also : []),
+          ...(kind === "glossary" ? [written.get(id).arabic] : []),
+          ...Object.values(where).flatMap((entry) => [
             entry.name,
             ...entry.breadcrumb.flat(),
           ]),
-        ),
+        ]),
       ].join(" "),
+      // The words that lessons underline.
+      ...(kind === "glossary" && written.get(id).marked.length
+        ? { marked: written.get(id).marked }
+        : {}),
     })),
     null,
     2,

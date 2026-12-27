@@ -22,12 +22,12 @@ const items = ["tutorials", "chapters", "glossary"].flatMap((folder) =>
 );
 
 describe("structured learning content", () => {
-  it("covers every tutorial task, chapter step and at least 40 glossary terms", () => {
+  it("covers every tutorial task, chapter step and 594 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
     expect(count("tutorial")).toBe(522);
     expect(count("chapter")).toBe(16);
-    expect(count("glossary")).toBeGreaterThanOrEqual(40);
+    expect(count("glossary")).toBe(594);
   });
 
   it("links step photos and videos to files in public/learning, with captions", () => {
@@ -68,14 +68,16 @@ describe("structured learning content", () => {
 
   it("fills the ① and ② picture of every item and engine", () => {
     for (const item of items) {
-      expect(item.what.image, item.id + " what").not.toBe("");
+      // Terms without instructions only have a picture where one helps.
+      if (item.kind !== "glossary" || enginesOf(item).length)
+        expect(item.what.image, item.id + " what").not.toBe("");
       for (const engine of enginesOf(item))
         expect(item.where[engine].image, item.id + " " + engine).not.toBe("");
     }
   });
 
   it("keeps the Roblox, GameMaker, Clickteam, Blender, own-engine, VS Code and Audacity courses to their own engine", () => {
-    const own = items.filter((item) => item.engines);
+    const own = items.filter((item) => item.engines?.length);
     expect(own).toHaveLength(332);
     for (const item of own) {
       const [engine] = item.engines!;
@@ -169,11 +171,29 @@ describe("structured learning content", () => {
   });
 
   it("asks a location question in every question set", () => {
-    for (const item of items)
+    for (const item of items.filter((entry) => enginesOf(entry).length))
       expect(
         item.questions.filter((question) => question.type === "location"),
         item.id,
       ).not.toHaveLength(0);
+  });
+
+  it("explains every glossary term and leads on from it", () => {
+    const terms = items.filter((item) => item.kind === "glossary");
+    const ids = new Set(terms.map((item) => item.id));
+    const pictures = terms.map((item) => item.what.image).filter(Boolean);
+    expect(pictures.length).toBeGreaterThan(250);
+    const plain = terms.filter((item) => !enginesOf(item).length);
+    const own = plain.map((item) => item.what.image).filter(Boolean);
+    expect(new Set(own).size).toBe(own.length);
+    for (const term of terms) {
+      for (const id of term.related!) expect(ids, term.id).toContain(id);
+      expect(term.arabic, term.id).toMatch(/[\u0600-\u06ff]/);
+      expect(term.detail!.split(" ").length, term.id).toBeGreaterThan(5);
+      expect(term.courses!.length, term.id).toBeGreaterThan(0);
+      expect(new Set(term.questions[1].options).size, term.id).toBe(3);
+    }
+    expect(new Set(terms.map((term) => term.parent)).size).toBe(15);
   });
 
   it("reports a missing section", () => {

@@ -164,11 +164,18 @@ export interface StructuredItem {
   project?: string;
   /** Glossary: ids of tutorials and chapters that use the term. */
   links: string[];
+  /** Glossary: the Arabic name, the technical explanation and an example. */
+  arabic?: string;
+  detail?: string;
+  example?: string;
+  /** Glossary: ids of other terms, and of courses. */
+  related?: string[];
+  courses?: string[];
 }
 
-/** The engines an item has instructions for. */
+/** The engines an item has instructions for. A term can do without any. */
 export const enginesOf = (item: StructuredItem): readonly EngineId[] =>
-  item.engines?.length ? item.engines : engineIds;
+  item.engines ?? engineIds;
 
 export const requiredQuestions = (kind: ItemKind) =>
   kind === "glossary" ? 2 : 3;
@@ -185,7 +192,17 @@ export function itemProblems(item: StructuredItem): string[] {
   const text = (value: unknown) =>
     typeof value === "string" && value.trim().length > 0;
   if (!text(item.what?.goal)) problems.push("① missing goal/definition");
-  if (!text(item.what?.why)) problems.push("① missing why it matters");
+  const plainTerm = item.kind === "glossary" && !enginesOf(item).length;
+  if (!plainTerm && !text(item.what?.why))
+    problems.push("① missing why it matters");
+  if (item.kind === "glossary") {
+    if (!text(item.detail)) problems.push("① missing explanation");
+    if (!text(item.example)) problems.push("① missing example");
+    if (!text(item.arabic)) problems.push("① missing Arabic name");
+    if ((item.related ?? []).length < 2)
+      problems.push("① needs 2 related terms");
+    if (!item.courses?.length) problems.push("① has no related course");
+  }
   if (item.kind !== "glossary" && !text(item.what?.result))
     problems.push("① missing result");
   for (const engine of enginesOf(item)) {
@@ -219,7 +236,7 @@ export function itemProblems(item: StructuredItem): string[] {
   const questions = item.questions ?? [];
   if (questions.length !== requiredQuestions(item.kind))
     problems.push(`④ needs ${requiredQuestions(item.kind)} questions`);
-  if (!questions.some((question) => question.type === "location"))
+  if (!plainTerm && !questions.some((question) => question.type === "location"))
     problems.push("④ needs a location question");
   for (const question of questions) {
     if (
@@ -307,6 +324,12 @@ export function keepPictures(
   const item = structuredClone(replaced);
   if (!item.what?.image && base.what?.image)
     item.what = { ...item.what, image: base.what.image };
+  // Older feeds do not know the parts that terms have today.
+  item.arabic ??= base.arabic;
+  item.detail ??= base.detail;
+  item.example ??= base.example;
+  item.related ??= base.related;
+  item.courses ??= base.courses;
   for (const engine of enginesOf(base)) {
     const where = item.where?.[engine];
     const builtIn = base.where?.[engine];

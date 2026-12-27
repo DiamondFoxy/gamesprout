@@ -1,5 +1,7 @@
 import { makeExercises, makeQuestions } from "./seed-checks.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { glossaryTerms } from "./glossary.mjs";
+import { termPictures } from "./learning-content/term-pictures.mjs";
 import { tutorials } from "./learning-content/tutorials.mjs";
 const read = (name) =>
   readFileSync(new URL("../content/" + name, import.meta.url), "utf8")
@@ -96,20 +98,11 @@ const paths = read("paths.txt").map((line, position) => {
     lessons,
   };
 });
-const glossary = read("glossary.txt")
-  .flatMap((line) => {
-    const [category, items] = line.split("|");
-    return items.split(";").map((item) => {
-      const [term, definition] = item.split("=");
-      return {
-        id: slug(term),
-        term,
-        definition: definition + ".",
-        category,
-        image: pictures.get("term:" + slug(term)) ?? "",
-      };
-    });
-  })
+const glossary = glossaryTerms
+  .map(({ id, term, definition, category }) => ({
+    ...{ id, term, definition, category },
+    image: termPictures[id] ?? pictures.get("term:" + id) ?? "",
+  }))
   .sort((a, b) => a.term.localeCompare(b.term));
 const summaries = paths.map(({ lessons, ...path }) => ({
   ...path,

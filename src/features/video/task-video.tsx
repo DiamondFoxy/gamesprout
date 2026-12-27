@@ -84,7 +84,7 @@ export function TaskVideo({
         <p className="small muted">
           {video.sound
             ? tr(
-                "The video has the sound of the game. Words in [ ] tell what can be heard. The program in the video is in English.",
+                "The video has sound. Words in [ ] tell what can be heard. The program in the video is in English.",
               )
             : tr(
                 "The video has no sound. The program in the video is in English.",

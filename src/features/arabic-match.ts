@@ -55,9 +55,12 @@ export function arabicMatch(query: string) {
   const typed = wanted
     .filter((item) => !item.kind && /[\p{L}\p{N}]/u.test(item.english))
     .map((item) => item.english.toLowerCase());
+  const whole = ` ${normalize(query).toLowerCase().trim()} `;
   return (text: string): 0 | 1 | 2 => {
-    if (other || !(words.length + typed.length)) return 0;
     const content = look(text);
+    // The Arabic name of a term, as the glossary has it.
+    if (whole.trim() && ` ${content.text} `.includes(whole)) return 1;
+    if (other || !(words.length + typed.length)) return 0;
     if (
       !words.every((word) => has(content.words, word)) ||
       !typed.every((word) => content.text.includes(word))

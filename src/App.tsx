@@ -57,6 +57,7 @@ import {
   Routes,
   useLocation,
   useNavigate,
+  useNavigationType,
 } from "react-router-dom";
 import {
   Atom,
@@ -320,6 +321,11 @@ function AppShell({
   const [preview, setPreview] = useState<Role | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
   const location = useLocation();
+  const arrival = useNavigationType();
+  // A new page begins at its top. Going back keeps the place you came from.
+  useLayoutEffect(() => {
+    if (arrival === "PUSH") window.scrollTo(0, 0);
+  }, [location.pathname, arrival]);
   const [studyEnabled, setStudyEnabled] = useState(
     () => new URLSearchParams(window.location.search).get("test") === "1",
   );

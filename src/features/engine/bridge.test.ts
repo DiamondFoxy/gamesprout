@@ -100,7 +100,7 @@ describe("engine bridge snapshot", () => {
     expect(Object.keys(allowed.tasks)).toEqual(["unity", "unreal"]);
     expect(allowed.progress.tasksPassed).toBe(1);
     expect(allowed.progress.tasksTotal).toBe(538);
-    expect(allowed.progress.termsTotal).toBe(49);
+    expect(allowed.progress.termsTotal).toBe(594);
     const locked = bridgeSnapshot({ ...base, allowed: false });
     expect(locked.tasks).toEqual({});
     expect(locked.learner.allowed).toBe(false);

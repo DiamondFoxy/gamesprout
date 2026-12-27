@@ -621,7 +621,7 @@ function Conversation({
                   [{index + 1}]{" "}
                   {chunk.to ? (
                     <Link className="text-link" to={chunk.to}>
-                      {sourceName(chunk)}
+                      <bdi dir="auto">{sourceName(chunk)}</bdi>
                     </Link>
                   ) : (
                     <bdi dir="auto">{sourceName(chunk)}</bdi>

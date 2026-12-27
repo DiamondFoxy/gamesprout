@@ -90,7 +90,7 @@ for (const role of ["guest", "free", "pro", "admin"] as const) {
     await expectAllPictures(page, role + " tutorial", 2);
 
     await open(page, "/glossary");
-    await expectAllPictures(page, role + " glossary", 49);
+    await expectAllPictures(page, role + " glossary", 41);
 
     await open(page, "/paths");
     await expectAllPictures(page, role + " tutorials", 4);
