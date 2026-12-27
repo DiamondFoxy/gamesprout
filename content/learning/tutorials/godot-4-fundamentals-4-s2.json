@@ -1,0 +1,154 @@
+{
+  "id": "godot-4-fundamentals-4-s2",
+  "kind": "tutorial",
+  "title": "Scenes and copies: Change one, change all",
+  "parent": "godot-4-fundamentals-4",
+  "order": 2,
+  "what": {
+    "goal": "Let every coin grow and be collected, by changing one file.",
+    "why": "This is why scenes are so useful: you repair or improve a thing once, and it is right everywhere.",
+    "result": "Larger coins that disappear when the hero touches them.",
+    "image": "/learning/tasks/godot-4-fundamentals-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Walk with the arrow keys"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "body_entered",
+      "breadcrumb": [["Scene dock", "Coin", "Open in Editor"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/godot-4-fundamentals-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html",
+      "highlight": [
+        {
+          "label": "Scale",
+          "box": [88.75, 67.36, 7.73, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Click the film icon beside Coin. Its scene opens.",
+          "where": "Scene dock ▸ Coin ▸ Open in Editor",
+          "image": "/learning/photo/godot/godot-4-fundamentals-4-s2-step1.jpg",
+          "caption": [
+            "Three coins, and all are too small. Do not change them one by one. Open their scene with the film icon."
+          ]
+        },
+        {
+          "action": "Select Look, open Transform, and set both numbers of Scale to 1.5.",
+          "where": "Inspector ▸ Transform ▸ Scale",
+          "image": "/learning/photo/godot/godot-4-fundamentals-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Scale",
+              "box": [88.75, 67.36, 7.73, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Select Coin, press the button with the scroll, switch Template off, and press Create.",
+          "where": "Scene dock ▸ Attach Script",
+          "image": "/learning/photo/godot/godot-4-fundamentals-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write the script, and save. body_entered is sent when a body comes in.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/godot-4-fundamentals-4-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Area2D\n\nfunc _ready():\n\tbody_entered.connect(_on_body_entered)\n\nfunc _on_body_entered(_body):\n\tqueue_free()"
+          },
+          "caption": [
+            "When a body comes in, the function is called, and the coin removes itself."
+          ]
+        },
+        {
+          "action": "Go back to main, press F6, and collect the coins.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/godot-4-fundamentals-4-s2-3.jpg",
+          "see": "All three are larger, and all three disappear.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You never touched Coin2 and Coin3, and they work as well.",
+      "mistakes": [
+        {
+          "problem": "Only one coin changed.",
+          "fix": "You changed the copy in main. Open the scene of the coin with the film icon."
+        },
+        {
+          "problem": "Nothing happens at a touch.",
+          "fix": "The line with connect is missing, or the function has another name than in this line."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You change coin.tscn. What happens to the copies in main?",
+      "options": [
+        "All of them change",
+        "Only the first one changes",
+        "They have to be placed again"
+      ],
+      "correct": 0,
+      "explanation": "They come from this file. A value that you change at one copy stays its own.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find body_entered?",
+      "options": [
+        "Scene dock ▸ + ▸ AudioStreamPlayer",
+        "Scene dock ▸ Coin ▸ Open in Editor",
+        "Project ▸ Export…"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene dock ▸ Coin ▸ Open in Editor. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Click the film icon beside Coin. Its scene opens.",
+        "Select Look, open Transform, and set both numbers of Scale to 1.5.",
+        "Select Coin, press the button with the scroll, switch Template off, and press Create.",
+        "Write the script, and save. body_entered is sent when a body comes in."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Click the film icon beside Coin. Its scene opens. 2. Select Look, open Transform, and set both numbers of Scale to 1.5. 3. Select Coin, press the button with the scroll, switch Template off, and press Create. 4. Write the script, and save. body_entered is sent when a body comes in.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/godot-4-fundamentals-4-s2.zip"
+}

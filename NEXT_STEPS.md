@@ -2,12 +2,13 @@
 
 ## Exact next task
 
-Bring the two short Godot and Blender starter courses to the same level, because their recorders exist: Godot 4 Fundamentals and Blender for Games. After that, 16 courses are complete.
+Complete the course Blender for Games. It has 7 lessons with 14 tasks, and no video yet. After that, 16 courses are complete.
 
-1. Godot 4 Fundamentals has videos for all 6 tasks, but only 3 lessons. Add lessons 4 to 8: scenes and instances, input, a level with tiles, a menu, and the export. Blender for Games has 7 lessons, and no video yet.
-2. Record a video for every task with the recorders in `scripts/videos/godot` and `scripts/videos/blender`, with English and Arabic subtitles.
-3. Write `content/courses/<course id>.txt` for both, and run `node scripts/content-status.mjs`. It names every part that is missing.
+1. Work through the 14 tasks in Blender, and compare them with the written steps. The recorder in `scripts/videos/blender` works with a copy of its own.
+2. Record a video for each task with English and Arabic subtitles, and make the files to download.
+3. Write `content/courses/blender-for-games.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing.
 4. Then make new complete courses in the categories that have none: cutscenes, planning, and physics.
+5. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program.
 
 Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
@@ -21,4 +22,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 073.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 074.

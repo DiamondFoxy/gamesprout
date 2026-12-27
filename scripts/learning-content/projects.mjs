@@ -20,6 +20,9 @@ import * as captions from "./captions.mjs";
 import * as characters from "./characters.mjs";
 import * as animation from "./animation.mjs";
 import * as audacity from "./audacity.mjs";
+import * as firstGame from "./first-game.mjs";
+import jumping from "../videos/godot/lessons/godot-4-fundamentals-3-s1.mjs";
+import clicking from "../videos/godot/lessons/godot-4-fundamentals-2-s1.mjs";
 import * as props from "./props.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
@@ -114,6 +117,7 @@ for (const task of Object.keys(light3d.projects)) {
   };
 }
 for (const [course, { projects, filesOf, renderer, settingsOf }] of [
+  ["godot-4-fundamentals", firstGame],
   ["hitboxes-in-godot", hitboxes],
   ["sound-in-godot", sound],
   ["optimization-in-godot", optimize],
@@ -136,6 +140,39 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
       use: use.godot,
     };
   }
+// The first three lessons show every engine, and their files are for Godot.
+for (const [lesson, scene, start, made] of [
+  [1, "player", {}, firstGame.basics.player],
+  [2, "control", {}, { ...firstGame.basics.control, ...clicking.makes }],
+  [3, "main", jumping.files, jumping.makes],
+]) {
+  const empty = {
+    ...godot,
+    "project.godot": godot["project.godot"].replace(
+      "main.tscn",
+      scene + ".tscn",
+    ),
+  };
+  const finished = { ...empty, ...start, ...made };
+  const id = `godot-4-fundamentals-${lesson}-s`;
+  tasks[id + 1] = {
+    start: {
+      ...empty,
+      ...start,
+      ...(lesson < 3
+        ? {
+            "project.godot": empty["project.godot"].replace(
+              /run\/main_scene=.*\n/,
+              "",
+            ),
+          }
+        : {}),
+    },
+    finished,
+    use: use.godot,
+  };
+  tasks[id + 2] = { start: finished, finished, use: use.godot };
+}
 for (const [course, { blender, filesFor }] of [
   ["character-modeling-in-blender", characters],
   ["animation-in-blender-and-godot", animation],

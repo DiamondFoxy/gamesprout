@@ -26,7 +26,7 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 6. Game Planner with draw.io files, 18 diagrams and 23 kinds of games: done. A video for each of these 41 remains. There is one video about the planner.
 7. Plans and diagrams from an idea, and changes of a diagram with words: done. A video about them remains.
 8. 2D and 3D lighting in Godot: done, with a video for each task. Lighting in the other engines remains. Hitboxes in Godot: done, with an interactive part in the Physics Lab. Character modeling in Blender: done, from the concept sheet to Godot. Sound in Godot: done, with videos you can hear. Sound effects in Audacity: done, also with sound. LMMS and REAPER remain, and need a download. Optimization in Godot: done, with numbers before and after. Large worlds in Godot: done. Subtitles in Godot: done, also in the Cinematics Lab; the other engines remain. Animation in Blender and Godot: done, with measured crowds; Cascadeur and the other engines remain. Model and texture optimization in Blender and Godot: done, with measured before and after; the other engines remain. See [COURSE_STATUS.md](COURSE_STATUS.md).
-9. A video for every task. The way of working is ready for Godot, Blender, Audacity, VS Code and Roblox Studio, and 276 are done. Other programs need their own recorder. See [VIDEO_STATUS.md](VIDEO_STATUS.md).
+9. A video for every task. The way of working is ready for Godot, Blender, Audacity, VS Code and Roblox Studio, and 286 are done. Other programs need their own recorder. See [VIDEO_STATUS.md](VIDEO_STATUS.md).
 10. Glossary: done, 594 terms. The Arabic names need a fluent reader.
 11. Figma pages for the new screens.
 

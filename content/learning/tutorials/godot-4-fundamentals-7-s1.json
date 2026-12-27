@@ -1,0 +1,175 @@
+{
+  "id": "godot-4-fundamentals-7-s1",
+  "kind": "tutorial",
+  "title": "Points and a menu: Count and show the coins",
+  "parent": "godot-4-fundamentals-7",
+  "order": 1,
+  "what": {
+    "goal": "Show a number in the corner that grows with each coin.",
+    "why": "A game has to tell the player what has changed. Numbers in a corner are the simplest way.",
+    "result": "“Coins: 3” at the top left, wherever the camera is.",
+    "image": "/learning/tasks/godot-4-fundamentals-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Walk with the arrow keys, and jump with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "CanvasLayer",
+      "breadcrumb": [["Scene dock", "Main", "+", "CanvasLayer"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/godot-4-fundamentals-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/canvas_layers.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and collect a coin.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/godot-4-fundamentals-7-s1-1.jpg",
+          "see": "Nobody counts.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Main, add a CanvasLayer, and name it Hud.",
+          "where": "Scene dock ▸ Main ▸ +",
+          "image": "/learning/photo/godot/godot-4-fundamentals-7-s1-step2.jpg",
+          "caption": [
+            "Main is selected. Add a CanvasLayer, and name it Hud. What lies in it does not move with the camera."
+          ]
+        },
+        {
+          "action": "Add a Label to Hud, name it Points, and write Coins: 0 into Text.",
+          "where": "Scene dock ▸ Hud ▸ +",
+          "image": "/learning/photo/godot/godot-4-fundamentals-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Text",
+              "box": [78.13, 29.86, 18.05, 18.33]
+            }
+          ]
+        },
+        {
+          "action": "Set Position to 24 and 16, and in Theme Overrides the Font Size to 32.",
+          "where": "Inspector ▸ Layout ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/godot-4-fundamentals-7-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [89.22, 92.92, 9.45, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/godot-4-fundamentals-7-s1-4.jpg",
+              "caption": ["Font Size"]
+            }
+          ]
+        },
+        {
+          "action": "Write main.gd. It connects all coins with one function.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/godot-4-fundamentals-7-s1-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Node2D\n\nvar points := 0\n\nfunc _ready():\n\tfor coin in $Coins.get_children():\n\t\tcoin.taken.connect(_on_coin_taken)\n\nfunc _on_coin_taken():\n\tpoints += 1\n\t$Hud/Points.text = \"Coins: %d\" % points"
+          },
+          "highlight": [
+            {
+              "label": "Text",
+              "box": [23.83, 49.86, 29.84, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and collect a few coins.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/godot-4-fundamentals-7-s1-6.jpg",
+          "see": "The number grows, and stays in its corner.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Walk to the end of the world. The number is still at the same place of the window.",
+      "mistakes": [
+        {
+          "problem": "The number moves away with the world.",
+          "fix": "The Label has to be a child of the CanvasLayer."
+        },
+        {
+          "problem": "The game stops with “null instance”.",
+          "fix": "The names in the script are Coins, Hud and Points. The nodes need exactly these names."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the Label lie in a CanvasLayer?",
+      "options": [
+        "So the camera does not move it",
+        "So it is drawn faster",
+        "Labels work only there"
+      ],
+      "correct": 0,
+      "explanation": "A CanvasLayer belongs to the window, and not to the world.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find CanvasLayer?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ CanvasLayer",
+        "Script ▸ crates.gd",
+        "Script ▸ ruin.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ Main ▸ + ▸ CanvasLayer. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and collect a coin.",
+        "Select Main, add a CanvasLayer, and name it Hud.",
+        "Add a Label to Hud, name it Points, and write Coins: 0 into Text.",
+        "Set Position to 24 and 16, and in Theme Overrides the Font Size to 32."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and collect a coin. 2. Select Main, add a CanvasLayer, and name it Hud. 3. Add a Label to Hud, name it Points, and write Coins: 0 into Text. 4. Set Position to 24 and 16, and in Theme Overrides the Font Size to 32.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/godot-4-fundamentals-7-s1.zip"
+}

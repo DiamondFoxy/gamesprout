@@ -109,6 +109,7 @@ const longerCourses = [
   ["animation-in-blender-and-godot", 1],
   ["model-and-texture-optimization", 1],
   ["sound-effects-in-audacity", 1],
+  ["godot-4-fundamentals", 4],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");

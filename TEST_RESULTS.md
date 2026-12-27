@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 856 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 867 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,069 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,083 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Godot 4 Fundamentals** (checkpoint 073)
+
+- All 10 new tasks were done in Godot 4.8 with simulated clicks and keys. After each one, the scripts, scenes and settings were compared with the plan. The painted level was read from its file: 36 squares in the right places, and all three kinds of tiles are solid.
+- All videos were looked at from start to end. This showed that the hero could not reach the platforms: a jump was 104 pixels high, and a platform 128. The jump was made stronger, and all 10 videos were filmed again. Now the hero climbs both platforms, jumps over the gap and collects four coins.
+- The 16 downloads of this course hold 28 projects. 26 of them were run in Godot without a window, and showed no error or warning. The other two are empty projects with which a lesson begins.
+- The ZIP that the last lesson exports was opened and started without the editor. It holds all scenes, scripts and pictures.
 
 **Complete courses** (checkpoint 072)
 

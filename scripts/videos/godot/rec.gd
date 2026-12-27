@@ -124,6 +124,27 @@ func press(double := false):
 	if double:
 		await wait(0.06); button(true, MOUSE_BUTTON_LEFT, true); await wait(0.06); button(false)
 
+## A click for parts of the editor that ask Windows where the mouse is. The mouse of the
+## computer stays where it is. Instead, the whole picture of Godot lies there for a moment,
+## and this moment is not filmed.
+func touch():
+	var watched := filming
+	filming = false
+	var real := Vector2(DisplayServer.mouse_get_position() - root.position)
+	root.canvas_transform = Transform2D(0, real - at)
+	var move := InputEventMouseMotion.new()
+	move.position = real; move.global_position = real; move.relative = Vector2.ONE
+	Input.parse_input_event(move)
+	for down in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.position = real; e.global_position = real; e.button_index = MOUSE_BUTTON_LEFT; e.pressed = down
+		if down: e.button_mask = MOUSE_BUTTON_MASK_LEFT
+		Input.parse_input_event(e)
+	Input.flush_buffered_events()
+	root.canvas_transform = Transform2D.IDENTITY
+	await wait(0.15)
+	filming = watched
+
 func key(code: Key, unicode := 0, ctrl := false, shift := false):
 	for down in [true, false]:
 		var e := InputEventKey.new()
@@ -242,6 +263,16 @@ func find(t: Dictionary) -> Rect2:
 			# Some sections have a switch at the right.
 			if t.has("check"): return screen(c, Rect2(c.size.x - 72, 2, 62, 34))
 			return screen(c, Rect2(0, 0, 200, 40))
+		if t.has("entry"): # A line of a list, such as the pictures of a TileSet.
+			if not c is ItemList: continue
+			var list: ItemList = c
+			var line := range(list.item_count).filter(func(i): return list.get_item_text(i) == t.entry)
+			if line.is_empty(): continue
+			var spot := list.get_item_rect(line[0])
+			var bar := list.get_v_scroll_bar()
+			if bar.visible: bar.value = spot.position.y - 8
+			spot.position.y -= bar.value if bar.visible else 0.0
+			return screen(c, spot.intersection(Rect2(Vector2(0, 0), c.size)))
 		if t.has("text"):
 			var text = c.get("text")
 			if not text is String or text.strip_edges() != t.text: continue
@@ -381,6 +412,11 @@ func act(op: Array):
 			await go(spot.position + Vector2(-24, spot.size.y / 2) if op[1].has("prop") else spot.get_center())
 			await wait(op[2] if op.size() > 2 and not op[2] is String else 1.2)
 			hide_ring()
+		"touch":
+			await go(await place(op[1]))
+			await wait(0.4)
+			await touch()
+			await wait(0.35)
 		"click", "double":
 			var to := await place(op[1])
 			if label_of(op): await mark(find(op[1]), label_of(op))
@@ -464,7 +500,7 @@ func act(op: Array):
 			var parts: PackedStringArray = op[1].split("+")
 			await key(OS.find_keycode_from_string(parts[-1]), 0, "Ctrl" in parts, "Shift" in parts)
 			await wait(0.3)
-		"drag":
+		"drag", "sweep": # Sweeping only holds the button, for example to paint.
 			await go(await place(op[1]))
 			await wait(0.2)
 			button(true)
@@ -474,7 +510,7 @@ func act(op: Array):
 			button(false)
 			await wait(0.4)
 			# The 2D view asks Windows where the mouse is, and that is not here.
-			if op[2].has("canvas"):
+			if what == "drag" and op[2].has("canvas"):
 				for made in EditorInterface.get_selection().get_selected_nodes():
 					made.position = Vector2(op[2].canvas[0], op[2].canvas[1])
 		"dump":

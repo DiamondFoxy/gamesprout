@@ -1151,6 +1151,27 @@ export const diagrams = {
     text(180, 332, "born", O, 18) +
     text(560, 120, "gone", D, 18),
   // Diagrams for the chapters of the courses
+  "export-template":
+    box(40, 60, 170, 90, "your game", G) +
+    text(125, 190, "scenes, scripts, pictures", D, 15) +
+    ["Windows", "Linux", "Android"]
+      .map(
+        (n, i) =>
+          box(290, 40 + i * 100, 130, 64, n, B) +
+          arrow(216, 105, 282, 72 + i * 100, D, 3) +
+          arrow(426, 72 + i * 100, 486, 72 + i * 100, G, 3) +
+          box(
+            494,
+            46 + i * 100,
+            110,
+            52,
+            ["game.exe", "game", "game.apk"][i],
+            O,
+          ),
+      )
+      .join("") +
+    text(355, 26, "templates", B, 16) +
+    text(549, 26, "for players", O, 16),
   script:
     box(60, 130, 150, 90, "index.html", G) +
     ["player.js", "star.js", "game.js"]

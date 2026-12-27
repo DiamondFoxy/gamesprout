@@ -6,14 +6,14 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| **Complete courses**                          | 14   | 100 to 150        |
+| **Complete courses**                          | 15   | 100 to 150        |
 | All courses that can be learned               | 43   |                   |
-| Lessons in the courses                        | 261  |                   |
+| Lessons in the courses                        | 266  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 538  | about 1,200       |
-| Task videos                                   | 276  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 548  | about 1,200       |
+| Task videos                                   | 286  | one for each task |
 | Glossary terms                                | 594  | 500               |
-| Engine and software pictures                  | 2005 |                   |
+| Engine and software pictures                  | 2069 |                   |
 
 ## By category
 
@@ -23,7 +23,7 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Programming                    | 0        | 5   | 16   | C# for Game Developers, Roguelike Dungeons, Inventory & Crafting, Mobile Game Development, Build Your Own Engine     |
 | Unity                          | 0        | 2   | 9    | Unity 2D Starter Path, Unity 3D Third-Person Game                                                                    |
 | Unreal Engine                  | 0        | 2   | 9    | Unreal Engine 5 Blueprints, Enemy AI & Behavior Trees                                                                |
-| Godot                          | 1        | 2   | 10   | Godot 4 Fundamentals, **GDScript for Beginners**                                                                     |
+| Godot                          | 2        | 2   | 10   | **Godot 4 Fundamentals**, **GDScript for Beginners**                                                                 |
 | Roblox Studio                  | 1        | 2   | 10   | Roblox Studio Starter, **Luau for Beginners**                                                                        |
 | GameMaker                      | 0        | 1   | 8    | GameMaker Starter                                                                                                    |
 | Clickteam Fusion 2.5           | 0        | 1   | 8    | Clickteam Fusion Starter                                                                                             |
@@ -39,4 +39,4 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Publishing and marketing       | 0        | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                        |
 | Subtitles and accessibility    | 1        | 1   | 3    | **Subtitles in Godot**                                                                                               |
 | Visual Studio Code             | 1        | 1   | 2    | **Visual Studio Code for Games**                                                                                     |
-| **Total**                      | 14       | 43  | 152  |                                                                                                                      |
+| **Total**                      | 15       | 43  | 152  |                                                                                                                      |

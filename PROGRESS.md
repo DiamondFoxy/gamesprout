@@ -1,6 +1,6 @@
 # Progress
 
-Work on the "AI-powered game development learning platform" brief. Last updated 27 December 2026, checkpoint 072.
+Work on the "AI-powered game development learning platform" brief. Last updated 27 December 2026, checkpoint 073.
 
 This is a large brief that needs several sessions. The first session added the local AI assistant and set up the checkpoints. The app was already at version 0.9.12 with lessons, chapters, a glossary, rewards, accounts, an admin panel and Unity, Unreal and Godot plugins.
 
@@ -14,7 +14,7 @@ This is a large brief that needs several sessions. The first session added the l
 | 6. Safe AI code changes (compare, back up, undo) | Done on Windows                                                                                                                                                                                                                                                                                                                               |
 | 7. Arabic and right-to-left layout               | All screens done. Lesson text is English. Not reviewed                                                                                                                                                                                                                                                                                        |
 | 8. Free-resource directory                       | Done                                                                                                                                                                                                                                                                                                                                          |
-| 9. More engines, courses and visual workspaces   | Physics, Animation and Cinematics Labs, Roblox, GameMaker, Clickteam, Blender, own-engine, VS Code, GDScript, Luau, 2D and 3D lighting, hitbox, sound, optimization, large-world, subtitle, character, animation, model and Audacity courses, a glossary of 594 terms, 14 complete courses, and the Game Planner with plans from an idea done |
+| 9. More engines, courses and visual workspaces   | Physics, Animation and Cinematics Labs, Roblox, GameMaker, Clickteam, Blender, own-engine, VS Code, GDScript, Luau, 2D and 3D lighting, hitbox, sound, optimization, large-world, subtitle, character, animation, model and Audacity courses, a glossary of 594 terms, 15 complete courses, and the Game Planner with plans from an idea done |
 | 10. New pricing and more Linux packages          | Pricing done as a demo, packages not started                                                                                                                                                                                                                                                                                                  |
 
 Nothing from this work has been pushed, released or published.

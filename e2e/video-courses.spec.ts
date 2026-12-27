@@ -5,7 +5,14 @@ import { signInAs } from "./sign-in";
 import { openArabic } from "./open-arabic";
 
 /** Courses in which every task has a video. */
-const courses = [
+const courses: {
+  course: string;
+  engine: string;
+  lessons: number;
+  /** The lessons before this one show every engine. */
+  first?: number;
+}[] = [
+  { course: "godot-4-fundamentals", engine: "Godot", lessons: 8, first: 4 },
   { course: "visual-studio-code-for-games", engine: "VS Code", lessons: 12 },
   { course: "gdscript-for-beginners", engine: "Godot", lessons: 12 },
   { course: "luau-for-beginners", engine: "Roblox Studio", lessons: 12 },
@@ -27,18 +34,18 @@ const tutorialOf = (id: string) =>
     engines: string[];
     how: Record<string, { steps: unknown[] }>;
   };
-const code = courses[0].course;
+const code = "visual-studio-code-for-games";
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
 
-for (const { course, engine, lessons } of courses)
+for (const { course, engine, lessons, first = 1 } of courses)
   for (const role of ["guest", "free", "admin"] as const)
     test(`${course}, ${role}: every task has its goal, pictures and video`, async ({
       page,
     }, info) => {
       test.setTimeout(150_000);
       if (role !== "guest") await signInAs(page, role);
-      for (let index = 0; index < lessons; index++)
+      for (let index = first - 1; index < lessons; index++)
         for (const number of [0, 1]) {
           const task = `${index + 1}-s${number + 1}`;
           const { what, engines } = tutorialOf(`${course}-${task}`);
@@ -190,6 +197,8 @@ for (const [words, title] of [
   ["retargeting", "Retargeting and memory"],
   ["npcs", "Crowds"],
   ["hlod", "LOD and HLOD"],
+  ["tilemap", "A level from tiles"],
+  ["export", "Finish and export"],
   ["audacity", "Sound Effects in Audacity"],
   ["compressor", "Loudness"],
   ["impostors", "Impostors"],

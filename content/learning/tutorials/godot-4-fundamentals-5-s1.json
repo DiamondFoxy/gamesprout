@@ -1,0 +1,159 @@
+{
+  "id": "godot-4-fundamentals-5-s1",
+  "kind": "tutorial",
+  "title": "Own keys and a camera: Give jumping its own keys",
+  "parent": "godot-4-fundamentals-5",
+  "order": 1,
+  "what": {
+    "goal": "Make an action named jump, and let two keys start it.",
+    "why": "Players want other keys, or play with a gamepad. With actions you never have to change the code for that.",
+    "result": "A hero who jumps with Space and with W.",
+    "image": "/learning/tasks/godot-4-fundamentals-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Walk with the arrow keys"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Input Map",
+      "breadcrumb": [["Project", "Project Settings", "Input Map"]],
+      "panel": "Project",
+      "image": "/learning/photo/godot/godot-4-fundamentals-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html",
+      "highlight": [
+        {
+          "label": "Add New Action",
+          "box": [10.86, 21.53, 55.7, 5.14]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open hero.gd, and find the line that asks for ui_up.",
+          "where": "FileSystem dock ▸ hero.gd",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s1-step1.jpg",
+          "caption": [
+            "The hero jumps with the arrow up. Many players want the space bar. Look at the script."
+          ]
+        },
+        {
+          "action": "Open the Project Settings, and choose the tab Input Map.",
+          "where": "Project ▸ Project Settings ▸ Input Map",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s1-step2.jpg",
+          "caption": [
+            "Do not write a key into the code. Open Project Settings, and the tab Input Map."
+          ]
+        },
+        {
+          "action": "Write jump into Add New Action, and press Add.",
+          "where": "Project ▸ Project Settings ▸ Input Map ▸ Add New Action",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Add New Action",
+              "box": [10.86, 21.53, 55.7, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press the plus beside jump, then the space bar, and OK. Do it again with W.",
+          "where": "Project ▸ Project Settings ▸ Input Map ▸ jump ▸ +",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s1-step4.jpg",
+          "see": "Two keys below jump.",
+          "caption": [
+            "Do it again with W. One action can have many keys, and a button of a gamepad as well."
+          ]
+        },
+        {
+          "action": "In the script, replace ui_up by jump.",
+          "where": "Script editor",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "Input.is_action_just_pressed(\"jump\")"
+          },
+          "caption": [
+            "Now ask for jump in the script, and no longer for ui_up."
+          ]
+        },
+        {
+          "action": "Press F6, and jump with both keys.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The arrow up does nothing any more, because it does not belong to jump.",
+      "mistakes": [
+        {
+          "problem": "The Output says that the action does not exist.",
+          "fix": "The name in the script and in the Input Map must be the same, letter by letter."
+        },
+        {
+          "problem": "The hero flies up while the key is held.",
+          "fix": "Ask with is_action_just_pressed and is_on_floor, not with is_action_pressed."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the script ask for jump, and not for the space bar?",
+      "options": [
+        "So the keys can change without new code",
+        "Because Space is too long a word",
+        "So the hero jumps higher"
+      ],
+      "correct": 0,
+      "explanation": "One action can hold keys, mouse buttons and buttons of a gamepad.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Input Map?",
+      "options": [
+        "Project ▸ Project Settings ▸ Input Map",
+        "Inspector ▸ Stream ▸ New AudioStreamRandomizer",
+        "Scene dock ▸ + ▸ AudioStreamPlayer3D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Project ▸ Project Settings ▸ Input Map. It is in the Project.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open hero.gd, and find the line that asks for ui_up.",
+        "Open the Project Settings, and choose the tab Input Map.",
+        "Write jump into Add New Action, and press Add.",
+        "Press the plus beside jump, then the space bar, and OK. Do it again with W."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open hero.gd, and find the line that asks for ui_up. 2. Open the Project Settings, and choose the tab Input Map. 3. Write jump into Add New Action, and press Add. 4. Press the plus beside jump, then the space bar, and OK. Do it again with W.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/godot-4-fundamentals-5-s1.zip"
+}

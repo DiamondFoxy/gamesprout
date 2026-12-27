@@ -1,0 +1,50 @@
+intro: Godot is a free game engine for Windows, macOS and Linux. In this course you build your first complete game with it, step by step: a hero, coins, a level made of tiles, points, a menu and a package for your friends.
+learn: Build things from nodes, and save them as scenes | Connect a signal, and move a character | Let one file change a hundred copies | Give the game its own keys, a camera and a painted level | Show points, build a menu, and prepare the export
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps | For a finished program at the end: the export templates of Godot, about one gigabyte
+before: Nothing. All code can be copied, and each line is explained. The course GDScript for Beginners teaches the language itself
+# Nodes, signals and movement | 1-3 | parent-and-child | node, signal, character-controller
+what: A node does one thing: draw a picture, play a sound or hold a shape. A tree of nodes is a scene.
+when: Begin each new thing with one question: what does it have to do? Then choose the node that already does it.
+how: Children move with their parent. A signal tells other nodes that something has happened, and connect names the function that answers.
+stuck: A yellow triangle beside a node is a warning. Point at it, and Godot tells what is missing, mostly a shape.
+fast: Give nodes clear names at once. Scripts use these names, and a later change breaks them.
+sum: Every node has one job | A signal needs a function that answers | A character moves in _physics_process, and jumps only from the floor
+work: Build a door from nodes: a body, a picture and a shape. Add a second picture for the open door, and hide it.
+# Scenes, keys and a camera | 4-5 | class | scene, input-action, camera
+what: A scene can be placed as often as you like. An action is a name for keys, and a camera decides what can be seen.
+when: Make a scene of everything that appears more than once. Use an action for every key of your game.
+how: A copy only remembers what is different from its file. So a change in the file reaches all copies.
+stuck: Only one coin changed? You changed the copy and not the file. A camera shows gray places? Its limits are missing.
+fast: Few scenes with good names are easier to find than many. Put coins, enemies and levels into folders of their own.
+sum: Change one file, and all copies follow | Code asks for an action, and never for a key | Limits keep the camera inside of the world
+work: Make a second thing to collect, such as a gem, as a scene. It is worth more, and it looks different.
+# The level, points and a menu | 6-7 | tilemap | tilemap, tileset, hud
+what: A TileMapLayer is a sheet of squares, and a TileSet is the box of colors. A CanvasLayer holds what belongs to the window and not to the world.
+when: Use tiles for ground, walls and platforms. Use single scenes for things that move or can be collected.
+how: The shape belongs to the kind of tile, and not to the square. A new square is solid as soon as it is painted.
+stuck: The hero falls through one kind of stone? This tile has no shape yet. The number moves away? The Label is not a child of the CanvasLayer.
+fast: Thousands of tiles cost less than hundreds of single bodies, because Godot draws and tests them together.
+sum: Tile Size comes first, and pictures second | One script counts all coins, because each of them tells it | change_scene_to_file goes from the menu to the level
+work: Paint a second level with a gap that needs a long jump. Let the menu offer both levels.
+# The finished game | 8 | export-template | project-settings, build, export-template
+what: The settings tell Godot the name of the game, where it begins, and how it fills a window. The export makes a program of it.
+when: Set the main scene as soon as you have a menu. Export early, and not on the last evening.
+how: Templates are ready-made programs for each system. Godot puts your scenes, scripts and pictures into them.
+stuck: Export Project is gray? The templates are missing, or belong to another version. The wrong scene starts? F5 starts the main scene, and F6 the open one.
+fast: Leave out what the game does not need, such as large source pictures. A filter in the preset does that.
+sum: F5 tests the game as players see it | canvas_items lets the picture grow with the window | Try the export on another computer
+work: Set an icon of your own. Give the game to somebody, or let them play at your computer, and write down where they stop.
+? What is a scene in Godot? | A saved tree of nodes | A picture of the level | A list of all scripts | It can be a level, a coin or a menu. | 1
+? A body shows a yellow triangle. What is mostly missing? | A shape as its child | A name for the scene | A script with a comment | Without a shape, it cannot touch anything. | 1
+? What does connect do with a signal? | It names the function that answers | It joins two pictures | It starts the game again | After that, the function runs each time the signal is sent. | 2
+? Why does the script ask is_on_floor before a jump? | So nobody can jump in the air | So the jump gets higher | So the floor becomes solid | Without it, the hero could climb into the sky. | 3
+? You place a coin scene 50 times and want larger coins. What do you change? | The coin scene | Each of the 50 copies | The size of the window | All copies follow their file. | 4
+? Where do you give an action a second key? | In the Input Map | In the script of the hero | In the FileSystem dock | The code stays as it is. | 5
+? The camera shows a gray place beside the world. What helps? | Its limits | A larger sky | A second camera | At a limit, the camera stops. | 5
+? You painted the ground, and the hero falls through it. What is missing? | A shape in the TileSet | A script for the ground | More squares of grass | Tiles are only pictures until then. | 6
+? Why does the number of coins lie in a CanvasLayer? | So the camera does not move it | So it can count faster | So it is saved | It belongs to the window and not to the world. | 7
+? What do export templates contain? | Programs for each system | Finished example levels | Settings of your friends | Godot puts your game into them. | 8
+project: Your first complete game | godot-4-fundamentals-8-s2
+brief: Turn Coin Run into a small game of your own. It has another hero, another place and one idea that the course did not show. Somebody should be able to play it from the menu to the end without your help.
+must: The hero, the thing to collect and the tiles are your own pictures, or free ones with a license that allows it | The level is at least three windows wide, and the camera never shows a gray place | Everything that appears more than once is a scene of its own | Jumping and one more action are in the Input Map | The game shows points, and it can be won | The menu starts the game, and the game leads back to the menu | The project runs with F5 from start to end without a red message
+extra: An enemy or a danger that sends the hero back | A second level | A finished program for your own system, tried on another computer

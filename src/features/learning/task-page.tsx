@@ -988,7 +988,10 @@ export function TaskPage({
                 {tr("Tick each step as you finish it; your progress is saved.")}
               </p>
               <TaskVideo item={item} engine={engine} />
-              {item.project && <ProjectDownload file={item.project} />}
+              {/* Lessons for all engines have files for Godot only. */}
+              {item.project && (item.engines || engine === "godot") && (
+                <ProjectDownload file={item.project} />
+              )}
               <ol className="task-steps">
                 {steps.map((step, index) => {
                   const done = checked.includes(index);

@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 538   |
-| Recorded task videos                             | 276   |
-| Checked task videos                              | 276   |
+| Tasks                                            | 548   |
+| Recorded task videos                             | 286   |
+| Checked task videos                              | 286   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -20,6 +20,16 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `godot-4-fundamentals-2-s2`: Connect a signal: Test and improve (55 s)
 - `godot-4-fundamentals-3-s1`: Move a CharacterBody2D: Move and jump with CharacterBody2D (65 s)
 - `godot-4-fundamentals-3-s2`: Move a CharacterBody2D: Test and improve (56 s)
+- `godot-4-fundamentals-4-s1`: Scenes and copies: Make a coin and place copies (84 s)
+- `godot-4-fundamentals-4-s2`: Scenes and copies: Change one, change all (54 s)
+- `godot-4-fundamentals-5-s1`: Own keys and a camera: Give jumping its own keys (53 s)
+- `godot-4-fundamentals-5-s2`: Own keys and a camera: Let a camera follow (80 s)
+- `godot-4-fundamentals-6-s1`: A level from tiles: Paint a level with tiles (71 s)
+- `godot-4-fundamentals-6-s2`: A level from tiles: Make the tiles solid (57 s)
+- `godot-4-fundamentals-7-s1`: Points and a menu: Count and show the coins (79 s)
+- `godot-4-fundamentals-7-s2`: Points and a menu: Build a start menu (66 s)
+- `godot-4-fundamentals-8-s1`: Finish and export: Give the game a name and a start (39 s)
+- `godot-4-fundamentals-8-s2`: Finish and export: Prepare the export (48 s)
 - `visual-studio-code-for-games-1-s1`: Set up VS Code: Install it and look around (69 s)
 - `visual-studio-code-for-games-1-s2`: Set up VS Code: Make it comfortable (65 s)
 - `visual-studio-code-for-games-2-s1`: Make your first project: Make a folder and a page (84 s)

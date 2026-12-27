@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 073 (27 December 2026)
+
+**Godot 4 Fundamentals is complete**
+
+- 5 new lessons with 10 tasks and 10 videos, recorded in Godot 4.8. They belong together: the game of one lesson is the start of the next one.
+- The lessons 1 to 3 show every engine as before. They now also have files for Godot, and the button for them only appears there.
+- An introduction, 4 chapters, a final test and a final project. This is the 15th complete course.
+- The recorder for Godot can now paint with tiles and choose from lists. Some panels ask Windows where the mouse is. For them, the picture inside of Godot is moved for one moment, so the mouse of the computer is never touched.
+
 ## Checkpoint 072 (27 December 2026)
 
 **The first 14 complete courses** (section 3 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

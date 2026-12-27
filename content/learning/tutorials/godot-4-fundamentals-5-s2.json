@@ -1,0 +1,176 @@
+{
+  "id": "godot-4-fundamentals-5-s2",
+  "kind": "tutorial",
+  "title": "Own keys and a camera: Let a camera follow",
+  "parent": "godot-4-fundamentals-5",
+  "order": 2,
+  "what": {
+    "goal": "Add a camera to the hero that stays inside of the world.",
+    "why": "Worlds are larger than the window. The camera decides what the player sees, and what stays a secret.",
+    "result": "A camera that follows softly, and stops at the edges.",
+    "image": "/learning/tasks/godot-4-fundamentals-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Walk with the arrow keys, and jump with Space"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Camera2D",
+      "breadcrumb": [["Scene dock", "Hero", "+", "Camera2D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_transforms.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and walk to the right.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-1.jpg",
+          "see": "The hero leaves the window.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open the scene of the hero with the film icon. Add a Camera2D, name it Camera, and save.",
+          "where": "Scene dock ▸ Hero ▸ +",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-step2.jpg",
+          "caption": [
+            "Open the scene of the hero, and add a Camera2D to it. A child moves with its parent."
+          ]
+        },
+        {
+          "action": "Run main again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-2.jpg",
+          "see": "The camera follows, but shows gray places.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Camera and open Limit. Write 0 for Left and Top, 2560 for Right, and 540 for Bottom.",
+          "where": "Inspector ▸ Limit",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Left",
+              "box": [88.75, 64.44, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-4.jpg",
+              "caption": ["Top"]
+            },
+            {
+              "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-5.jpg",
+              "caption": ["Right"]
+            }
+          ]
+        },
+        {
+          "action": "Switch Position Smoothing on, and save.",
+          "where": "Inspector ▸ Position Smoothing",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Enabled",
+              "box": [94.61, 86.39, 3.52, 3.75]
+            }
+          ]
+        },
+        {
+          "action": "Run main, and walk to the end of the world.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/godot-4-fundamentals-5-s2-8.jpg",
+          "see": "The camera stops at the edge, and the hero walks on.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "There is no gray to be seen, neither at the left nor at the right end.",
+      "mistakes": [
+        {
+          "problem": "The camera does not move.",
+          "fix": "It has to be a child of Hero, not of Main."
+        },
+        {
+          "problem": "The camera lags far behind.",
+          "fix": "Raise Speed below Position Smoothing. 5 is the usual value."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the camera follow without any code?",
+      "options": [
+        "It is a child of the hero",
+        "Cameras always follow the mouse",
+        "It has the same name"
+      ],
+      "correct": 0,
+      "explanation": "Children move with their parent.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Camera2D?",
+      "options": [
+        "Scene dock ▸ Hero ▸ + ▸ Camera2D",
+        "Inspector ▸ Range ▸ Layer Min",
+        "Inspector ▸ Material ▸ New CanvasItemMaterial"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ Hero ▸ + ▸ Camera2D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and walk to the right.",
+        "Open the scene of the hero with the film icon. Add a Camera2D, name it Camera, and save.",
+        "Run main again.",
+        "Select Camera and open Limit. Write 0 for Left and Top, 2560 for Right, and 540 for Bottom."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and walk to the right. 2. Open the scene of the hero with the film icon. Add a Camera2D, name it Camera, and save. 3. Run main again. 4. Select Camera and open Limit. Write 0 for Left and Top, 2560 for Right, and 540 for Bottom.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/godot-4-fundamentals-5-s2.zip"
+}
