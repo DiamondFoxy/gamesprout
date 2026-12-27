@@ -1,37 +1,40 @@
 {
   "id": "blender-for-games-7-s1",
   "kind": "tutorial",
-  "title": "Export to your engine: Put it in your game",
+  "title": "Export to your engine: Export the crate",
   "parent": "blender-for-games-7",
   "order": 1,
   "what": {
-    "goal": "Export the crate and open it in Unity or Godot, with its picture and its animation.",
-    "why": "Engines do not all read the same file. Godot likes glTF and Unity reads FBX. A few settings decide whether size and picture arrive.",
-    "result": "Your own crate in a game scene, with a lid that opens.",
-    "image": "/learning/photo/unity/crate-open.jpg",
+    "goal": "Write shape, colours, picture and animation of the crate into one file for your game.",
+    "why": "A game engine does not need your camera, your light or your trials. A collection holds only what belongs to the model.",
+    "result": "The file crate.glb, and an exporter that writes it again with one click.",
+    "image": "/learning/tasks/blender-for-games-7-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 18,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Animate a lid"]
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "A mouse with a wheel. Without a number pad, switch on Edit ▸ Preferences ▸ Input ▸ Emulate Numpad"
+    ]
   },
   "engines": ["blender"],
   "where": {
     "blender": {
       "available": true,
-      "name": "Export",
-      "breadcrumb": [["File", "Export"]],
-      "panel": "File menu and export window",
-      "image": "/learning/photo/blender/filemenu.jpg",
-      "notes": "Do step 2 and 3 for Unity, or step 4 and 5 for Godot. For Unreal, use the FBX file and drag it into the Content Browser. We tested Unity 6.3 and Godot 4.8, but not Unreal.",
+      "name": "Exporters",
+      "breadcrumb": [["Properties", "Collection", "Exporters", "glTF 2.0"]],
+      "panel": "Properties",
+      "image": "/learning/photo/blender/blender-for-games-7-s1-8.jpg",
+      "notes": "Godot reads glTF. For Unity, select the three parts and use File ▸ Export ▸ FBX: Path Mode Copy, Selected Objects on, and Apply Scalings FBX All. Save it in the Assets folder, and drag Lid|Open onto the crate in the scene. For Unreal, drag the FBX file into the Content Browser. We tried Unity 6.3 and Godot 4.8, but not Unreal.",
       "verified": true,
-      "docs": "https://docs.blender.org/manual/en/latest/files/import_export/fbx.html",
+      "docs": "https://docs.blender.org/manual/en/latest/files/import_export/index.html",
       "highlight": [
         {
-          "label": "Export",
-          "box": [1, 51.04, 16.38, 2.92]
+          "label": "glTF 2.0",
+          "box": [78.67, 83.33, 19.77, 2.08]
         }
       ]
     }
@@ -40,85 +43,92 @@
     "blender": {
       "steps": [
         {
-          "action": "Go to frame 1. Click the crate, then Shift+click the lid.",
-          "where": "Layout tab ▸ 3D Viewport",
-          "image": "/learning/photo/blender/e1.jpg",
+          "action": "Go to frame 1. Click the crate, then Shift+click the lid and the lock.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/blender-for-games-7-s1-1.jpg",
           "highlight": [
             {
-              "label": "Crate and lid",
-              "box": [82.38, 6.25, 17.37, 14.58]
+              "label": "Crate",
+              "box": [30.08, 63.19, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/blender-for-games-7-s1-2.jpg",
+              "caption": ["Lid"]
+            },
+            {
+              "image": "/learning/photo/blender/blender-for-games-7-s1-3.jpg",
+              "caption": ["Lock"]
             }
           ]
         },
         {
-          "action": "Unity: choose FBX. Set Path Mode to Copy, turn on Selected Objects and set Apply Scalings to FBX All. Save it as crate.fbx in the Assets folder of your project.",
-          "where": "File ▸ Export ▸ FBX",
-          "image": "/learning/photo/blender/export.jpg",
-          "see": "The crate is in the Project window of Unity.",
+          "action": "Press M and choose New Collection. Name it Crate.",
+          "where": "Object ▸ Collection ▸ Move to Collection",
+          "image": "/learning/photo/blender/blender-for-games-7-s1-4.jpg",
+          "see": "In the Outliner the crate lies in its own collection.",
           "highlight": [
             {
-              "label": "Path Mode",
-              "box": [35.83, 6.67, 30.42, 4.5]
-            },
-            {
-              "label": "Selected Objects",
-              "box": [46.25, 25.5, 20, 4.33]
-            },
-            {
-              "label": "Apply Scalings",
-              "box": [34.38, 90.17, 31.88, 4.5]
+              "label": "New Collection",
+              "box": [11.48, 69.31, 9.38, 2.08]
             }
           ]
         },
         {
-          "action": "Unity: drag crate into the scene. Open the small arrow next to it in the Project window, drag Lid|Open onto the crate in the Hierarchy and press Play.",
-          "where": "Unity ▸ Project ▸ Assets",
-          "image": "/learning/photo/unity/crate-open.jpg",
-          "see": "Unity adds an Animator, and the lid opens.",
-          "caption": ["The crate in Unity with its lid open."]
-        },
-        {
-          "action": "Godot: choose glTF 2.0. Open Include and turn on Selected Objects. Save it as crate.glb in the folder of your project.",
-          "where": "File ▸ Export ▸ glTF 2.0",
-          "image": "/learning/photo/blender/filemenu.jpg",
-          "see": "The crate is in the FileSystem dock of Godot.",
+          "action": "Click the collection in the Outliner and open the Collection tab. Press + under Exporters and choose glTF 2.0.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/blender-for-games-7-s1-5.jpg",
           "highlight": [
             {
-              "label": "Export",
-              "box": [1, 51.04, 16.38, 2.92]
+              "label": "Collection Crate",
+              "box": [78.67, 12.64, 4.69, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/blender-for-games-7-s1-6.jpg",
+              "caption": ["Collection"]
+            },
+            {
+              "image": "/learning/photo/blender/blender-for-games-7-s1-7.jpg",
+              "caption": ["+"]
             }
           ]
         },
         {
-          "action": "Godot: drag crate.glb into a 3D scene. Right-click it and turn on Editable Children. Select AnimationPlayer and play Open.",
-          "where": "Godot ▸ Animation panel",
-          "image": "/learning/photo/godot/crate-animation.jpg",
-          "see": "The lid opens.",
+          "action": "Set File Path to //crate.glb. The two slashes mean: beside this Blender file.",
+          "where": "Properties ▸ Collection ▸ glTF 2.0",
+          "image": "/learning/photo/blender/blender-for-games-7-s1-9.jpg",
           "highlight": [
             {
-              "label": "AnimationPlayer",
-              "box": [3.61, 32.11, 17.36, 3.68]
-            },
+              "label": "File Path",
+              "box": [86.56, 41.39, 8.83, 2.22]
+            }
+          ]
+        },
+        {
+          "action": "Press Export All, and save.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/blender-for-games-7-s1-10.jpg",
+          "see": "The file crate.glb lies beside crate.blend.",
+          "highlight": [
             {
-              "label": "Play",
-              "box": [32.92, 54.21, 2.22, 4.21]
-            },
-            {
-              "label": "Open",
-              "box": [49.72, 54.21, 11.11, 4.21]
+              "label": "Export All",
+              "box": [79.14, 33.19, 18.75, 2.22]
             }
           ]
         }
       ],
-      "check": "The crate is one metre wide in your engine, shows your planks, and its lid opens.",
+      "check": "Your folder holds crate.glb, and it is larger than zero bytes.",
       "mistakes": [
         {
-          "problem": "The crate has no planks in Unity.",
-          "fix": "Save the picture with Image ▸ Save As in Blender. Then export again with Path Mode on Copy."
+          "problem": "A camera and a light came along.",
+          "fix": "You exported the whole file, or the wrong collection. Click the collection Crate first."
         },
         {
-          "problem": "A camera and a light came along.",
-          "fix": "Turn on Selected Objects in the export window."
+          "problem": "The planks are missing in Unity.",
+          "fix": "An FBX file needs the picture as a file. Use Image ▸ Save As in Texture Paint, and export again with Path Mode on Copy."
         }
       ]
     }
@@ -126,11 +136,11 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why do you turn on Selected Objects?",
+      "prompt": "Why does the crate get a collection of its own?",
       "options": [
-        "So the camera and the light of Blender stay out of your game",
-        "So the file has better colours",
-        "So the lid stays closed"
+        "So the camera and the light of Blender stay out of the game",
+        "So the file gets better colours and a sharper picture",
+        "So nobody else can open the model"
       ],
       "correct": 0,
       "explanation": "Every new Blender file has a camera and a light. Your game has its own.",
@@ -138,29 +148,30 @@
     },
     {
       "type": "location",
-      "prompt": "In Blender, where do you find Export?",
+      "prompt": "In Blender, where do you find Exporters?",
       "options": [
         "3D Viewport ▸ Object ▸ Animation ▸ Insert Keyframe",
-        "File ▸ Export",
+        "Properties ▸ Collection ▸ Exporters ▸ glTF 2.0",
         "Layout tab ▸ 3D Viewport"
       ],
       "correct": 1,
-      "explanation": "Blender: File ▸ Export. It is in the File menu and export window.",
+      "explanation": "Blender: Properties ▸ Collection ▸ Exporters ▸ glTF 2.0. It is in the Properties.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Blender steps in order.",
       "options": [
-        "Go to frame 1. Click the crate, then Shift+click the lid.",
-        "Unity: choose FBX. Set Path Mode to Copy, turn on Selected Objects and set Apply Scalings to FBX All. Save it as crate.fbx in the Assets folder of your project.",
-        "Unity: drag crate into the scene. Open the small arrow next to it in the Project window, drag Lid|Open onto the crate in the Hierarchy and press Play.",
-        "Godot: choose glTF 2.0. Open Include and turn on Selected Objects. Save it as crate.glb in the folder of your project."
+        "Go to frame 1. Click the crate, then Shift+click the lid and the lock.",
+        "Press M and choose New Collection. Name it Crate.",
+        "Click the collection in the Outliner and open the Collection tab. Press + under Exporters and choose glTF 2.0.",
+        "Set File Path to //crate.glb. The two slashes mean: beside this Blender file."
       ],
       "correct": 0,
-      "explanation": "In Blender: 1. Go to frame 1. Click the crate, then Shift+click the lid. 2. Unity: choose FBX. Set Path Mode to Copy, turn on Selected Objects and set Apply Scalings to FBX All. Save it as crate.fbx in the Assets folder of your project. 3. Unity: drag crate into the scene. Open the small arrow next to it in the Project window, drag Lid|Open onto the crate in the Hierarchy and press Play. 4. Godot: choose glTF 2.0. Open Include and turn on Selected Objects. Save it as crate.glb in the folder of your project.",
+      "explanation": "In Blender: 1. Go to frame 1. Click the crate, then Shift+click the lid and the lock. 2. Press M and choose New Collection. Name it Crate. 3. Click the collection in the Outliner and open the Collection tab. Press + under Exporters and choose glTF 2.0. 4. Set File Path to //crate.glb. The two slashes mean: beside this Blender file.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/blender-for-games-7-s1.zip"
 }

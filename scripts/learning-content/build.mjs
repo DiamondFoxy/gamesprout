@@ -218,11 +218,10 @@ data.lessons.forEach((lesson, position) => {
               "Your notes",
             ],
             [
-              start.words?.start ??
-                `Start a test run with ${trail(start.at[0])}.`,
+              `Start a test run with ${trail(start.at[0])}.`,
               trail(start.at[0]),
               {
-                see: start.words?.see ?? "The game runs and responds to input.",
+                see: "The game runs and responds to input.",
               },
             ],
             [
@@ -241,13 +240,12 @@ data.lessons.forEach((lesson, position) => {
                       ),
                   )?.[1] ?? source.panel;
               return [
-                `${start.words?.stop ?? "Stop the run and change"} one value you set in the previous task, in ${edited}.`,
+                `Stop the run and change one value you set in the previous task, in ${edited}.`,
                 edited,
               ];
             })(),
             [
-              start.words?.again ??
-                "Run it again and write down what changed. Keep the version that plays better.",
+              "Run it again and write down what changed. Keep the version that plays better.",
               trail(start.at[0]),
             ],
           ],
@@ -312,7 +310,7 @@ data.lessons.forEach((lesson, position) => {
       },
       {
         type: "location",
-        prompt: `In ${engineTitle[reviewEngine]}, ${play[reviewEngine].words?.prompt ?? "where do you start a test run?"}`,
+        prompt: `In ${engineTitle[reviewEngine]}, where do you start a test run?`,
         ...arrange(
           trail(play[reviewEngine].at[0]),
           play[reviewEngine].others ??
@@ -330,7 +328,7 @@ data.lessons.forEach((lesson, position) => {
         prompt: "Put the testing routine in order.",
         options: [
           "Write what you expect to see",
-          play[reviewEngine].words?.routine ?? "Start a test run",
+          "Start a test run",
           "Compare the result with what you expected",
           "Change one value and run again",
         ],

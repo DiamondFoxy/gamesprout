@@ -1,70 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { signInAs } from "./sign-in";
 import { openArabic } from "./open-arabic";
 
-const goals = [
-  "Open Blender, turn the view around the cube, and save your first file.",
-  "Turn the grey cube into an open wooden crate that is one metre wide.",
-  "Make a lid as its own object that turns around the back edge of the crate.",
-  "Give the crate and the lid their own wood colour.",
-  "Unfold the crate into a flat picture and paint wooden planks on it.",
-  "Make the lid open in about one second.",
-  "Export the crate and open it in Unity or Godot, with its picture and its animation.",
-];
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
-
-for (const role of ["guest", "free", "admin"] as const)
-  test(`${role}: every Blender lesson opens and saves its progress`, async ({
-    page,
-  }, info) => {
-    test.setTimeout(90_000);
-    if (role !== "guest") await signInAs(page, role);
-    for (const [index, goal] of goals.entries()) {
-      await page.goto(`/#/lesson/blender-for-games-${index + 1}?step=1`);
-      await expect(page.getByText(goal).first()).toBeVisible();
-      await expect(page.getByText("This lesson is only for")).toContainText(
-        "Blender",
-      );
-      await expect(page.getByRole("group", { name: "Engine" })).toHaveCount(0);
-      await expect(page.locator("main div.slot")).toHaveCount(0);
-      const broken = await page.evaluate(async () => {
-        const images = [
-          ...document.querySelectorAll<HTMLImageElement>(
-            "main .task-section img:not(.term-tooltip img)",
-          ),
-        ];
-        for (const image of images) image.loading = "eager";
-        await Promise.all(
-          images.map((image) => image.decode().catch(() => undefined)),
-        );
-        return images
-          .filter((image) => image.isConnected && !image.naturalWidth)
-          .map((image) => image.src);
-      });
-      expect(broken, goal).toEqual([]);
-      // A phone screen stretches to fit, so compare with the size we asked for.
-      const wide =
-        (await page.evaluate(() => document.documentElement.scrollWidth)) -
-        page.viewportSize()!.width;
-      expect(wide, goal).toBeLessThanOrEqual(0);
-      if (role === "guest")
-        await page.screenshot({
-          path: info.outputPath(index + 1 + ".png"),
-          fullPage: true,
-        });
-      await page.locator(".task-steps input").first().check();
-      await expect(menu(page)).toContainText(/1\/(5|6|7|10)/);
-    }
-    // Saving is grouped for half a second before it is written.
-    await page.waitForTimeout(700);
-    await page.reload();
-    for (const index of goals.keys()) {
-      await page.goto(`/#/lesson/blender-for-games-${index + 1}?step=1`);
-      await expect(page.locator(".task-steps input").first()).toBeChecked();
-      await expect(page.locator(".task-steps input").nth(1)).not.toBeChecked();
-    }
-  });
 
 test("a learner finds the course, passes a lesson and keeps the pass", async ({
   page,
@@ -86,16 +24,6 @@ test("a learner finds the course, passes a lesson and keeps the pass", async ({
   await page.waitForTimeout(700);
   await page.reload();
   await expect(menu(page)).toContainText("Complete ✓");
-});
-
-test("the second task asks to look at the model, not to run a game", async ({
-  page,
-}) => {
-  await page.goto("/#/lesson/blender-for-games-2?step=2");
-  await expect(
-    page.getByText("look at your work from every side").first(),
-  ).toBeVisible();
-  await expect(page.locator("main")).not.toContainText("test run");
 });
 
 for (const [words, title] of [

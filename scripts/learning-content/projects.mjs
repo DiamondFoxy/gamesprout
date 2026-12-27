@@ -18,6 +18,7 @@ import * as optimize from "./optimize.mjs";
 import * as worlds from "./worlds.mjs";
 import * as captions from "./captions.mjs";
 import * as characters from "./characters.mjs";
+import * as crate from "./crate.mjs";
 import * as animation from "./animation.mjs";
 import * as audacity from "./audacity.mjs";
 import * as firstGame from "./first-game.mjs";
@@ -123,6 +124,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["optimization-in-godot", optimize],
   ["large-worlds-in-godot", worlds],
   ["subtitles-in-godot", captions],
+  ["blender-for-games", crate],
   ["character-modeling-in-blender", characters],
   ["animation-in-blender-and-godot", animation],
   ["model-and-texture-optimization", props],
@@ -174,6 +176,7 @@ for (const [lesson, scene, start, made] of [
   tasks[id + 2] = { start: finished, finished, use: use.godot };
 }
 for (const [course, { blender, filesFor }] of [
+  ["blender-for-games", crate],
   ["character-modeling-in-blender", characters],
   ["animation-in-blender-and-godot", animation],
   ["model-and-texture-optimization", props],

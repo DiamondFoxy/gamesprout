@@ -7,9 +7,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
 | Tasks                                            | 548   |
-| Recorded task videos                             | 286   |
-| Checked task videos                              | 286   |
-| Tasks without a video                            | 262   |
+| Recorded task videos                             | 300   |
+| Checked task videos                              | 300   |
+| Tasks without a video                            | 248   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -30,6 +30,20 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `godot-4-fundamentals-7-s2`: Points and a menu: Build a start menu (66 s)
 - `godot-4-fundamentals-8-s1`: Finish and export: Give the game a name and a start (39 s)
 - `godot-4-fundamentals-8-s2`: Finish and export: Prepare the export (48 s)
+- `blender-for-games-1-s1`: Move around in Blender: Look around the cube (36 s)
+- `blender-for-games-1-s2`: Move around in Blender: Build a tower from three blocks (45 s)
+- `blender-for-games-2-s1`: Model a crate: Model a crate (62 s)
+- `blender-for-games-2-s2`: Model a crate: Add two handles (62 s)
+- `blender-for-games-3-s1`: Make a lid with a hinge: Add a lid with a hinge (62 s)
+- `blender-for-games-3-s2`: Make a lid with a hinge: Add a lock that follows the lid (65 s)
+- `blender-for-games-4-s1`: Colour your model: Give it colour (43 s)
+- `blender-for-games-4-s2`: Colour your model: Make metal parts (41 s)
+- `blender-for-games-5-s1`: Unwrap and paint: Paint a picture on it (102 s)
+- `blender-for-games-5-s2`: Unwrap and paint: Paint nails and an arrow (55 s)
+- `blender-for-games-6-s1`: Animate a lid: Animate the lid (54 s)
+- `blender-for-games-6-s2`: Animate a lid: Let the lid swing (60 s)
+- `blender-for-games-7-s1`: Export to your engine: Export the crate (40 s)
+- `blender-for-games-7-s2`: Export to your engine: Open the crate in Godot (72 s)
 - `visual-studio-code-for-games-1-s1`: Set up VS Code: Install it and look around (69 s)
 - `visual-studio-code-for-games-1-s2`: Set up VS Code: Make it comfortable (65 s)
 - `visual-studio-code-for-games-2-s1`: Make your first project: Make a folder and a page (84 s)

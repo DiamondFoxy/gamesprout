@@ -24,7 +24,7 @@ def now():
 NAMES = {
     **{str(i): n for i, n in enumerate("ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE".split())},
     ".": "PERIOD", ",": "COMMA", "-": "MINUS", "/": "SLASH", " ": "SPACE", "Enter": "RET", "Escape": "ESC", "Esc": "ESC",
-    "Tab": "TAB", "Numpad .": "NUMPAD_PERIOD", "Right click": "RIGHTMOUSE", "Delete": "DEL", "Backspace": "BACK_SPACE", "Home": "HOME", "Space": "SPACE",
+    "Tab": "TAB", "Numpad .": "NUMPAD_PERIOD", "Numpad /": "NUMPAD_SLASH", "Right click": "RIGHTMOUSE", "Delete": "DEL", "Backspace": "BACK_SPACE", "Home": "HOME", "Space": "SPACE",
     "Down": "DOWN_ARROW", "Up": "UP_ARROW", "Left": "LEFT_ARROW", "Right": "RIGHT_ARROW", "`": "ACCENT_GRAVE",
 }
 
@@ -125,6 +125,8 @@ def place(target):
         at = location_3d_to_region_2d(region, space, Vector(target["co"]))
         if at is None:
             raise Exception("Behind the view: %s" % target)
+        if not (0 < at.x < region.width and 0 < at.y < region.height):
+            raise Exception("Outside of the view: %s" % target)
         x, y = region.x + at.x, 1080 - region.y - at.y
         x, y = x + target.get("dx", 0), y + target.get("dy", 0)
         return [x - 14, y - 14, 28, 28]

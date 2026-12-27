@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 074 (27 December 2026)
+
+**Blender for Games is complete**
+
+- All 14 tasks were worked through and filmed: 13 in Blender 5.3.1, and the last one in Godot 4.8. Each lesson now has a second task of its own instead of a general one: a tower with exact numbers, handles, a lock, metal, nails and an arrow, a lid that swings, and the crate in a game.
+- The crate goes on from task to task. Every task has the Blender file before and after it to download, and the last lesson has a Godot project.
+- An introduction, 3 chapters, a final test and a final project. This is the 16th complete course.
+- Some written steps were changed, because they did not fit any more or were hard to follow: the picture is packed into the Blender file, the export uses an exporter that remembers its settings, and the way to Unity stands in the notes.
+- The recorder for Blender now stops when a click would land outside of the view.
+
 ## Checkpoint 073 (27 December 2026)
 
 **Godot 4 Fundamentals is complete**

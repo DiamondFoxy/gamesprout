@@ -1,37 +1,40 @@
 {
   "id": "blender-for-games-2-s2",
   "kind": "tutorial",
-  "title": "Model a crate: Test and improve",
+  "title": "Model a crate: Add two handles",
   "parent": "blender-for-games-2",
   "order": 2,
   "what": {
-    "goal": "Test your “model a crate” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested model a crate result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/crate-open.jpg",
+    "goal": "Pull a handle out of a bar, and mirror it to the other side.",
+    "why": "Extrude makes new faces out of old ones. It is the tool behind most game models. Mirror saves you half of the work.",
+    "result": "A crate with a handle on the left and on the right.",
+    "image": "/learning/tasks/blender-for-games-2-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Model a crate: Model a crate"]
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "A mouse with a wheel. Without a number pad, switch on Edit ▸ Preferences ▸ Input ▸ Emulate Numpad"
+    ]
   },
   "engines": ["blender"],
   "where": {
     "blender": {
       "available": true,
-      "name": "Turn the view",
-      "breadcrumb": [["3D Viewport", "Middle mouse button"]],
+      "name": "Extrude Faces",
+      "breadcrumb": [["3D Viewport", "Edit Mode", "Face", "Extrude Faces"]],
       "panel": "3D Viewport",
-      "image": "/learning/photo/blender/home.jpg",
+      "image": "/learning/photo/blender/blender-for-games-2-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.blender.org/manual/en/latest/editors/3dview/navigate/navigation.html",
+      "docs": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/extrude_faces.html",
       "highlight": [
         {
-          "label": "Drag to turn",
-          "box": [74.38, 13.02, 6.38, 11.46]
+          "label": "One end",
+          "box": [24.38, 46.81, 1.48, 2.64]
         }
       ]
     }
@@ -40,70 +43,92 @@
     "blender": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The crate is open at the top, has thick walls and a panel on each side.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Hold the middle mouse button in the 3D Viewport and look at your work from every side.",
-          "where": "3D Viewport ▸ Middle mouse button",
-          "image": "/learning/photo/blender/home.jpg",
-          "see": "You can see the front, the back and the top.",
-          "highlight": [
-            {
-              "label": "Drag to turn",
-              "box": [74.38, 13.02, 6.38, 11.46]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
+          "action": "Add a cube with Shift+A and name it Handle. Press S 0.2 Enter, S X 0.1 Enter and S Z 0.15 Enter.",
           "where": "3D Viewport",
-          "image": "/learning/photo/blender/home.jpg",
-          "see": "The crate is open at the top, has thick walls and a panel on each side.",
+          "image": "/learning/photo/blender/blender-for-games-2-s2-step1.jpg",
+          "see": "A flat bar, 40 centimetres long.",
+          "caption": [
+            "The crate gets handles. Add a cube, call it Handle, and scale it to a flat bar, 40 centimetres long."
+          ]
+        },
+        {
+          "action": "Press G X 0.56 Enter and G Z 0.7 Enter. Then Ctrl+A ▸ All Transforms.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/blender-for-games-2-s2-step2.jpg",
+          "see": "The orange dot is in the middle of the crate again.",
+          "caption": [
+            "Move it in front of the right side: X 0.56, and Z 0.7. Then apply all transforms, so its center is the center of the crate."
+          ]
+        },
+        {
+          "action": "Press / on the number pad to see only the bar. Look from the left with Ctrl+Numpad 3, and press Tab.",
+          "where": "View ▸ Local View",
+          "image": "/learning/photo/blender/blender-for-games-2-s2-step3.jpg",
+          "caption": [
+            "The slash on the number pad shows only this object. Look at it from the left, and open Edit Mode."
+          ]
+        },
+        {
+          "action": "Press Ctrl+R over the bar and turn the wheel once. Click, and then press the right mouse button.",
+          "where": "Edge ▸ Loop Cut and Slide",
+          "image": "/learning/photo/blender/blender-for-games-2-s2-step4.jpg",
+          "see": "Two cuts make three equal parts.",
+          "caption": [
+            "Ctrl and R cuts around the bar. One turn of the wheel makes two cuts. Click, and then the right button keeps them in place."
+          ]
+        },
+        {
+          "action": "Press 3, click the left end and Shift+click the right end. Press E, type 0.09 and press Enter.",
+          "where": "Face ▸ Extrude Faces",
+          "image": "/learning/photo/blender/blender-for-games-2-s2-1.jpg",
+          "see": "Two feet that reach into the wood.",
           "highlight": [
             {
-              "label": "Drag to turn",
-              "box": [74.38, 13.02, 6.38, 11.46]
+              "label": "One end",
+              "box": [24.38, 46.81, 1.48, 2.64]
             }
           ]
         },
         {
-          "action": "Change one value you set in the previous task, in Mesh ▸ Transform ▸ Shrink/Fatten.",
-          "where": "Mesh ▸ Transform ▸ Shrink/Fatten",
-          "image": "/learning/photo/blender/c11.jpg",
+          "action": "Press Tab and Numpad / again. Add the modifier Mirror, open its small arrow and choose Apply.",
+          "where": "Properties ▸ Modifiers ▸ Add Modifier ▸ Generate ▸ Mirror",
+          "image": "/learning/photo/blender/blender-for-games-2-s2-2.jpg",
+          "see": "The same handle on the left side.",
           "highlight": [
             {
-              "label": "Your crate",
-              "box": [28.25, 27.29, 25, 44.79]
+              "label": "Add Modifier",
+              "box": [81.88, 31.53, 17.11, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/blender-for-games-2-s2-3.jpg",
+              "caption": ["Arrow"]
             }
           ]
         },
         {
-          "action": "Look at it from every side again and write down what changed. Keep the version that looks better.",
-          "where": "3D Viewport ▸ Middle mouse button",
-          "image": "/learning/photo/blender/home.jpg",
+          "action": "Shift+click the crate and press Ctrl+J. Save.",
+          "where": "Object ▸ Join",
+          "image": "/learning/photo/blender/blender-for-games-2-s2-4.jpg",
+          "see": "The Outliner shows only one object, called Crate.",
           "highlight": [
             {
-              "label": "Drag to turn",
-              "box": [74.38, 13.02, 6.38, 11.46]
+              "label": "Crate",
+              "box": [23.52, 35.28, 1.48, 2.64]
             }
           ]
         }
       ],
-      "check": "The crate is open at the top, has thick walls and a panel on each side.",
+      "check": "Look from the front. Both handles are at the same height and touch the wood.",
       "mistakes": [
         {
-          "problem": "The frame goes around all four sides together.",
-          "fix": "Press I a second time before you type the number. That makes a frame for each face."
+          "problem": "The second handle is in the wrong place, or there is none.",
+          "fix": "Mirror works around the orange dot. Apply All Transforms first, so the dot is in the middle of the crate."
         },
         {
-          "problem": "The panels move the wrong way.",
-          "fix": "Type -0.03 with the minus sign."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The joined object is called Handle.",
+          "fix": "Click the crate last. The last one keeps its name."
         }
       ]
     }
@@ -111,41 +136,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Blender, what should you see when “model a crate” works?",
+      "prompt": "What does Extrude do with a face?",
       "options": [
-        "The frame goes around all four sides together.",
-        "The crate is open at the top, has thick walls and a panel on each side.",
-        "You can look at the cube from the front, the side and the top."
+        "It pulls the face out and builds new sides around it",
+        "It copies the face and leaves a gap between both",
+        "It makes the face smaller, but keeps it in its place"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The crate is open at the top, has thick walls and a panel on each side.",
-      "review": 3
+      "correct": 0,
+      "explanation": "The new part stays connected with the rest of the model.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Blender, how do you look at your model from every side?",
+      "prompt": "In Blender, where do you find Extrude Faces?",
       "options": [
-        "File ▸ Save",
-        "3D Viewport ▸ Middle mouse button",
-        "Object ▸ Apply ▸ All Transforms"
+        "3D Viewport ▸ Object ▸ Set Origin ▸ Origin to 3D Cursor",
+        "Properties ▸ Material ▸ Surface ▸ Base Color",
+        "3D Viewport ▸ Edit Mode ▸ Face ▸ Extrude Faces"
       ],
-      "correct": 1,
-      "explanation": "Blender: 3D Viewport ▸ Middle mouse button (Turn the view).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Blender: 3D Viewport ▸ Edit Mode ▸ Face ▸ Extrude Faces. It is in the 3D Viewport.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Blender steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Look at your model from every side",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Add a cube with Shift+A and name it Handle. Press S 0.2 Enter, S X 0.1 Enter and S Z 0.15 Enter.",
+        "Press G X 0.56 Enter and G Z 0.7 Enter. Then Ctrl+A ▸ All Transforms.",
+        "Press / on the number pad to see only the bar. Look from the left with Ctrl+Numpad 3, and press Tab.",
+        "Press Ctrl+R over the bar and turn the wheel once. Click, and then press the right mouse button."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Blender: 1. Add a cube with Shift+A and name it Handle. Press S 0.2 Enter, S X 0.1 Enter and S Z 0.15 Enter. 2. Press G X 0.56 Enter and G Z 0.7 Enter. Then Ctrl+A ▸ All Transforms. 3. Press / on the number pad to see only the bar. Look from the left with Ctrl+Numpad 3, and press Tab. 4. Press Ctrl+R over the bar and turn the wheel once. Click, and then press the right mouse button.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/blender-for-games-2-s2.zip"
 }

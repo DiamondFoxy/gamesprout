@@ -9,7 +9,7 @@ const taken = (engine) =>
       "utf8",
     ),
   );
-/** The best picture of a place that has no button of its own. */
+/** The best picture of a place that has no button of its own: a label, or a step. */
 const shows = {
   "Go to Definition": "starIsCaught",
   "Start Debugging": "Paused here",
@@ -27,6 +27,17 @@ const shows = {
   "Typed variables": "Four types",
   "and, or and match": "Both must be true",
   "Resource and @export": "Item",
+  // Blender for Games
+  "3D Viewport": 2,
+  "Move, Rotate, Scale": 3,
+  "Edit Mode": "The top",
+  "Bevel Edges": 3,
+  "Material slots": "Second slot",
+  "Stroke Method": 4,
+  "Insert Keyframe": 3,
+  "Action Editor": "Frame 30",
+  Exporters: "glTF 2.0",
+  "Imported scene": "Instantiate Child Scene",
 };
 const percent = ([x, y, w, h]) =>
   [
@@ -55,6 +66,7 @@ export function mediaOfVideos(engine, tutorials) {
       const boxed = pictures.filter(({ box }) => box);
       // The picture that shows the named button, when there is one.
       const place =
+        pictures.find(({ step }) => step === shows[name]) ??
         boxed.find(({ label }) => label === (shows[name] ?? name)) ??
         boxed.find(({ label }) => label.endsWith(name)) ??
         boxed.find(({ label }) => name.includes(label)) ??

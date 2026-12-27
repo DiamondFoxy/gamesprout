@@ -13,6 +13,7 @@ const courses: {
   first?: number;
 }[] = [
   { course: "godot-4-fundamentals", engine: "Godot", lessons: 8, first: 4 },
+  { course: "blender-for-games", engine: "Blender", lessons: 7 },
   { course: "visual-studio-code-for-games", engine: "VS Code", lessons: 12 },
   { course: "gdscript-for-beginners", engine: "Godot", lessons: 12 },
   { course: "luau-for-beginners", engine: "Roblox Studio", lessons: 12 },

@@ -87,10 +87,10 @@ describe("structured learning content", () => {
           gamemaker: /^gamemaker-starter-\d-s[12]$/,
           clickteam: /^clickteam-fusion-starter-\d-s[12]$/,
           blender:
-            /^(blender-for-games-\d|character-modeling-in-blender-\d+|animation-in-blender-and-godot-[1-5]|model-and-texture-optimization-[1-3])-s[12]$|^model-and-texture-optimization-[46]-s1$/,
+            /^(blender-for-games-[1-6]|character-modeling-in-blender-\d+|animation-in-blender-and-godot-[1-5]|model-and-texture-optimization-[1-3])-s[12]$|^(blender-for-games-7|model-and-texture-optimization-[46])-s1$/,
           custom: /^build-your-own-engine-\d-s[12]$/,
           godot:
-            /^godot-4-fundamentals-[4-8]-s[12]$|^(gdscript-for-beginners|[23]d-lighting-in-godot|hitboxes-in-godot|sound-in-godot|optimization-in-godot|large-worlds-in-godot|subtitles-in-godot)-\d+-s[12]$|^character-modeling-in-blender-11-s2$|^animation-in-blender-and-godot-([6-9]|10)-s[12]$|^model-and-texture-optimization-([578]-s[12]|[46]-s2)$/,
+            /^godot-4-fundamentals-[4-8]-s[12]$|^(gdscript-for-beginners|[23]d-lighting-in-godot|hitboxes-in-godot|sound-in-godot|optimization-in-godot|large-worlds-in-godot|subtitles-in-godot)-\d+-s[12]$|^(blender-for-games-7|character-modeling-in-blender-11)-s2$|^animation-in-blender-and-godot-([6-9]|10)-s[12]$|^model-and-texture-optimization-([578]-s[12]|[46]-s2)$/,
           vscode: /^visual-studio-code-for-games-\d+-s[12]$/,
           audacity: /^sound-effects-in-audacity-[1-8]-s[12]$/,
         }[

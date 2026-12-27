@@ -191,25 +191,6 @@ export const play = {
     docs: "https://learn.microsoft.com/en-us/cpp/build/vscpp-step-2-build",
     others: ["File ▸ Save All", "Build ▸ Clean Solution"],
   },
-  // Blender makes models, so "testing" means looking at the result from all sides.
-  blender: {
-    name: "Turn the view",
-    at: [["3D Viewport", "Middle mouse button"]],
-    panel: "3D Viewport",
-    v: true,
-    docs: "https://docs.blender.org/manual/en/latest/editors/3dview/navigate/navigation.html",
-    others: ["File ▸ Save", "Object ▸ Apply ▸ All Transforms"],
-    words: {
-      start:
-        "Hold the middle mouse button in the 3D Viewport and look at your work from every side.",
-      see: "You can see the front, the back and the top.",
-      stop: "Change",
-      again:
-        "Look at it from every side again and write down what changed. Keep the version that looks better.",
-      prompt: "how do you look at your model from every side?",
-      routine: "Look at your model from every side",
-    },
-  },
   visual: {
     name: "Play",
     at: [["Create", "Your project", "Play"]],

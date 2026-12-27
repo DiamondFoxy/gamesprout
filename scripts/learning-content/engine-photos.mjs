@@ -467,30 +467,6 @@ const clickteamViews = [
   [/frame/, F("frame", ct.frame)],
 ];
 
-/* ---------- Blender: whole windows of 1600 x 960 ---------- */
-const B = shots("blender", [1600, 960]);
-const blenderViews = [
-  [
-    /^godot/,
-    shots("godot", [1440, 760])("crate-animation", [
-      "Animation panel",
-      [328, 410, 784, 292],
-    ]),
-  ],
-  [
-    /^3d viewport$|middle mouse/,
-    B("home", ["Drag to turn", [1190, 125, 102, 110]]),
-  ],
-  [/viewpoint/, B("front", ["Front view", [4, 38, 1306, 822]])],
-  [/edit mode|mesh/, B("c11", ["Your crate", [452, 262, 400, 430]])],
-  [/modifiers/, B("c7", ["Thickness", [1375, 423, 215, 26]])],
-  [/material/, B("m3", ["Base Color", [1370, 595, 215, 26]])],
-  [/texture paint|image editor/, B("p3", ["Paint here", [780, 260, 400, 420]])],
-  [/sidebar/, B("l7", ["Rotation", [930, 300, 262, 84]])],
-  [/animation tab|timeline/, B("k5", ["Name", [724, 558, 100, 28]])],
-  [/apply ▸ scale/, B("l2", ["The lid", [424, 230, 450, 200]])],
-];
-
 /* ---------- Your own engine: Visual Studio, 1426 x 850 ---------- */
 const VS = shots("custom", [1426, 850]);
 const customViews = [
@@ -510,7 +486,6 @@ export function wherePhoto(engine, panel) {
     roblox: robloxViews,
     gamemaker: gamemakerViews,
     clickteam: clickteamViews,
-    blender: blenderViews,
     custom: customViews,
   }[engine];
   if (own)
@@ -609,7 +584,7 @@ export const coursePhotos = {
   "roblox-studio-starter": photo("roblox", "play"),
   "gamemaker-starter": photo("gamemaker", "play"),
   "clickteam-fusion-starter": photo("clickteam", "play"),
-  "blender-for-games": photo("unity", "crate-open"),
+  "blender-for-games": "/learning/tasks/blender-for-games-5-s2.jpg",
   "build-your-own-engine": photo("custom", "w6"),
   "gdscript-for-beginners": "/learning/tasks/gdscript-for-beginners-9-s2.jpg",
   "luau-for-beginners": "/learning/tasks/luau-for-beginners-12-s1.jpg",

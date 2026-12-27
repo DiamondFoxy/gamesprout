@@ -6,7 +6,7 @@ import { wherePicture } from "../art/make-where.mjs";
 import mediaAi from "./media-ai.mjs";
 import mediaNet from "./media-net.mjs";
 import mediaSound from "./media-sound.mjs";
-import mediaBlender from "./media-blender.mjs";
+import blender from "./tutorials-blender.mjs";
 import mediaOwnEngine from "./media-own-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
 import vscode from "./tutorials-vscode.mjs";
@@ -86,7 +86,6 @@ export const media = {
   ...mediaAi,
   ...mediaNet,
   ...mediaSound,
-  ...mediaBlender,
   ...mediaOwnEngine,
   ...mediaOfVideos("vscode", vscode),
   ...mediaOfVideos("audacity", audacity),
@@ -100,12 +99,18 @@ export const media = {
     ...optimize,
     ...worlds,
     ...captions,
+    ...blender,
     ...characters,
     ...animation,
     ...props,
   }),
   ...mediaOfVideos("roblox", luau),
-  ...mediaOfVideos("blender", { ...characters, ...animation, ...props }),
+  ...mediaOfVideos("blender", {
+    ...blender,
+    ...characters,
+    ...animation,
+    ...props,
+  }),
   "unity-2d-starter-path-1-s1": {
     what: unity("u5-play"),
     where: { unity: unity("u3b-collider-added") },

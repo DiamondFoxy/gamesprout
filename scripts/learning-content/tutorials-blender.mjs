@@ -1,10 +1,42 @@
-// Tutorials: Blender for Games. Every lesson here is for Blender only.
-// Shorthand is documented in common.mjs. Every step was done in Blender 5.3.1
-// with factory settings on 25 December 2026, and the finished crate was opened in
-// Unity 6.3 and Godot 4.8.
+// Tutorials: Blender for Games. Shorthand is documented in common.mjs, and `second` is
+// the other task of a lesson. Every step was done in Blender 5.3.1 with factory settings
+// on 27 December 2026 and filmed (scripts/videos/blender), and the result was opened in
+// Godot 4.8. The FBX settings for Unity were tried with the first crate in Unity 6.3.
+import { chest } from "./crate.mjs";
+
 const D = "https://docs.blender.org/manual/en/latest/";
 const VIEW = "3D Viewport";
 const SAVE = "File ▸ Save";
+const ITEM = "Sidebar ▸ Item";
+const MATERIAL = "Properties ▸ Material";
+const PAINT = "Texture Paint ▸ 3D Viewport";
+const ACTIONS = "Action Editor";
+const pre = [
+  "Blender 5 or newer, and the file of this task. You can download it above the steps",
+  "A mouse with a wheel. Without a number pad, switch on Edit ▸ Preferences ▸ Input ▸ Emulate Numpad",
+];
+const blender = (name, at, docs, steps, check, mistakes, more = {}) => ({
+  ...{ name, at: [at], panel: at[0], docs: D + docs, steps, check, mistakes },
+  ...more,
+});
+const quiz = (question, right, wrong, why, place = 2) => [
+  "choice",
+  question,
+  [right, ...wrong],
+  0,
+  why,
+  place,
+];
+/** The lines of the script, counted from 1. */
+const code = (from, to) => ({
+  code: [
+    "gdscript",
+    chest
+      .split("\n")
+      .slice(from - 1, to)
+      .join("\n"),
+  ],
+});
 
 const course = {
   "blender-for-games-1": {
@@ -12,7 +44,10 @@ const course = {
     goal: "Open Blender, turn the view around the cube, and save your first file.",
     why: "In Blender you work on a model from all sides. Turning the view should feel easy before you change anything.",
     result: "A saved file named crate.blend, and a view you can turn.",
-    pre: ["Blender, free from blender.org. A mouse with a wheel helps a lot"],
+    pre: [
+      "Blender 5 or newer, free from blender.org",
+      "A mouse with a wheel. Without a number pad, switch on Edit ▸ Preferences ▸ Input ▸ Emulate Numpad",
+    ],
     blender: {
       name: "3D Viewport",
       at: [["Layout tab", "3D Viewport"]],
@@ -35,12 +70,14 @@ const course = {
           VIEW,
         ],
         [
-          "Press 1 on the number pad to look from the front. Press 3 for the right side and 7 for the top.",
+          "Press 7 on the number pad to look from the top. Press 3 for the right side and 1 for the front.",
           "View ▸ Viewpoint",
-          { see: "The cube looks like a flat square." },
+          {
+            see: "The cube looks like a flat square. Home shows everything again.",
+          },
         ],
         [
-          "Press Ctrl+S and save the file as crate.blend.",
+          "Press Ctrl+S. The first time, choose a folder and the name crate.blend.",
           SAVE,
           { see: "The name crate.blend at the top of the window." },
         ],
@@ -69,6 +106,73 @@ const course = {
       "Blender sends keys to the area under the mouse, not to the one you clicked last.",
       1,
     ],
+    second: {
+      task: "Build a tower from three blocks",
+      goal: "Move, turn, scale and copy with exact numbers.",
+      why: "G, R and S are the three keys you press most in Blender. With numbers, things fit together without a gap.",
+      result:
+        "Three blocks on top of each other. Each one is half as large as the one below.",
+      blender: blender(
+        "Move, Rotate, Scale",
+        ["3D Viewport", "Object", "Transform"],
+        "scene_layout/object/editing/transform/introduction.html",
+        [
+          [
+            "Click the cube and press G. Move the mouse and click. Ctrl+Z takes it back.",
+            "Object ▸ Transform ▸ Move",
+          ],
+          [
+            "Press G, Z, type 1 and press Enter.",
+            VIEW,
+            { see: "The cube stands on the grid." },
+          ],
+          [
+            "Press Shift+D, Z, type 1.5 and press Enter. Then press S, type 0.5 and press Enter.",
+            "Object ▸ Duplicate Objects",
+            { see: "A block of half the size stands on the first one." },
+          ],
+          [
+            "Press R, Z, type 45 and press Enter.",
+            "Object ▸ Transform ▸ Rotate",
+            { see: "The upper block is turned by an eighth." },
+          ],
+          [
+            "Copy it once more with Shift+D, Z, 0.75, Enter. Then S, 0.5, Enter.",
+            VIEW,
+          ],
+          [
+            "Look from the front with Numpad 1. Save the tower as tower.blend with Shift+Ctrl+S.",
+            "File ▸ Save As",
+            { see: "The blocks touch, without a gap." },
+          ],
+        ],
+        "From the front there is no gap between the blocks, and the lowest one stands on the red line.",
+        [
+          [
+            "The block moves in all directions.",
+            "Press Z after G. Then it only moves up and down.",
+          ],
+          [
+            "There is a second block at the same place.",
+            "You pressed Shift+D and stopped. Even Escape keeps the copy. Press X to delete it.",
+          ],
+        ],
+        {
+          notes:
+            "Use Save As here, so crate.blend stays as it is. The next lesson goes on with it.",
+        },
+      ),
+      q: quiz(
+        "What does G, Z, 2, Enter do?",
+        "It moves the object two metres up",
+        [
+          "It makes the object two times as large",
+          "It turns the object by two degrees around Z",
+        ],
+        "G is for grab, Z is the upright axis, and the number is the distance.",
+        1,
+      ),
+    },
   },
 
   "blender-for-games-2": {
@@ -84,7 +188,7 @@ const course = {
       notes:
         "Typing numbers works while you move, turn or scale. S, then 0.5, then Enter makes something half as big.",
       steps: [
-        ["Click the cube, press F2 and name it Crate.", VIEW + " ▸ F2"],
+        ["Click the cube, press F2 and name it Crate.", VIEW],
         [
           "Press S, type 0.5 and press Enter. Then press G, Z, type 0.5 and press Enter.",
           VIEW,
@@ -114,7 +218,7 @@ const course = {
           { see: "The modifier is gone and the walls stay thick." },
         ],
         [
-          "Press Tab and 3. Click one outer side, then Shift+click the other three. Turn the view to reach them.",
+          "Press Tab and 3. Click one outer side, then Shift+click the other three. Numpad 1 and 3 turn the view, and Ctrl shows the opposite side.",
           VIEW + " ▸ Edit Mode",
         ],
         [
@@ -150,6 +254,74 @@ const course = {
       "Without it Blender remembers “half of a two-metre cube”. Thickness and frames then come out in the wrong size.",
       2,
     ],
+    second: {
+      task: "Add two handles",
+      goal: "Pull a handle out of a bar, and mirror it to the other side.",
+      why: "Extrude makes new faces out of old ones. It is the tool behind most game models. Mirror saves you half of the work.",
+      result: "A crate with a handle on the left and on the right.",
+      blender: blender(
+        "Extrude Faces",
+        ["3D Viewport", "Edit Mode", "Face", "Extrude Faces"],
+        "modeling/meshes/editing/face/extrude_faces.html",
+        [
+          [
+            "Add a cube with Shift+A and name it Handle. Press S 0.2 Enter, S X 0.1 Enter and S Z 0.15 Enter.",
+            VIEW,
+            { see: "A flat bar, 40 centimetres long." },
+          ],
+          [
+            "Press G X 0.56 Enter and G Z 0.7 Enter. Then Ctrl+A ▸ All Transforms.",
+            VIEW,
+            { see: "The orange dot is in the middle of the crate again." },
+          ],
+          [
+            "Press / on the number pad to see only the bar. Look from the left with Ctrl+Numpad 3, and press Tab.",
+            "View ▸ Local View",
+          ],
+          [
+            "Press Ctrl+R over the bar and turn the wheel once. Click, and then press the right mouse button.",
+            "Edge ▸ Loop Cut and Slide",
+            { see: "Two cuts make three equal parts." },
+          ],
+          [
+            "Press 3, click the left end and Shift+click the right end. Press E, type 0.09 and press Enter.",
+            "Face ▸ Extrude Faces",
+            { see: "Two feet that reach into the wood." },
+          ],
+          [
+            "Press Tab and Numpad / again. Add the modifier Mirror, open its small arrow and choose Apply.",
+            "Properties ▸ Modifiers ▸ Add Modifier ▸ Generate ▸ Mirror",
+            { see: "The same handle on the left side." },
+          ],
+          [
+            "Shift+click the crate and press Ctrl+J. Save.",
+            "Object ▸ Join",
+            { see: "The Outliner shows only one object, called Crate." },
+          ],
+        ],
+        "Look from the front. Both handles are at the same height and touch the wood.",
+        [
+          [
+            "The second handle is in the wrong place, or there is none.",
+            "Mirror works around the orange dot. Apply All Transforms first, so the dot is in the middle of the crate.",
+          ],
+          [
+            "The joined object is called Handle.",
+            "Click the crate last. The last one keeps its name.",
+          ],
+        ],
+      ),
+      q: quiz(
+        "What does Extrude do with a face?",
+        "It pulls the face out and builds new sides around it",
+        [
+          "It copies the face and leaves a gap between both",
+          "It makes the face smaller, but keeps it in its place",
+        ],
+        "The new part stays connected with the rest of the model.",
+        1,
+      ),
+    },
   },
 
   "blender-for-games-3": {
@@ -217,6 +389,64 @@ const course = {
       "The origin is the small orange dot. That is why a door or lid needs it on the hinge.",
       4,
     ],
+    second: {
+      task: "Add a lock that follows the lid",
+      goal: "Give the lid a lock with soft edges, and make it a child of the lid.",
+      why: "Children move with their parents. So a chain of parts works by itself: move the crate, and lid and lock come along.",
+      result: "A lock that opens together with the lid.",
+      blender: blender(
+        "Bevel Edges",
+        ["3D Viewport", "Edit Mode", "Edge", "Bevel Edges"],
+        "modeling/meshes/editing/edge/bevel.html",
+        [
+          [
+            "Press Shift+C. It puts the 3D cursor back into the middle, because new objects appear there.",
+            "Object ▸ Snap ▸ Cursor to World Origin",
+          ],
+          [
+            "Add a cube and name it Lock. Set Dimensions to 0.16, 0.06 and 0.2, Location Y to -0.58 and Z to 1. Press Ctrl+A ▸ Scale.",
+            ITEM,
+            { see: "A small block at the front edge of the lid." },
+          ],
+          [
+            "Press Tab and A. Press Ctrl+B, type 0.015, turn the wheel up two steps and press Enter. Press Tab.",
+            "Edge ▸ Bevel Edges",
+            { see: "The edges are round and catch the light." },
+          ],
+          [
+            "Shift+click the lid, press Ctrl+P and choose Object.",
+            "Object ▸ Parent ▸ Object",
+            { see: "In the Outliner the lock is inside the lid." },
+          ],
+          [
+            "Click only the lid. Set Rotation X to -110, look at the lock, and set it back to 0. Save.",
+            ITEM,
+            { see: "The lock goes up with the lid." },
+          ],
+        ],
+        "Turn the lid and move the crate. The lock always stays at the edge of the lid.",
+        [
+          [
+            "The lock appears at the back of the crate.",
+            "The 3D cursor was still at the hinge. Press Shift+C before you add something.",
+          ],
+          [
+            "The round edges are wide on one side and narrow on the other.",
+            "The scale was not applied. Undo the bevel, press Ctrl+A ▸ Scale, and try again.",
+          ],
+        ],
+      ),
+      q: quiz(
+        "The lock is a child of the lid, and the lid is a child of the crate. You move the crate. What happens?",
+        "Lid and lock move with it",
+        [
+          "Only the lid moves with it",
+          "Lid and lock stay where they are, and the crate leaves",
+        ],
+        "A movement goes down through the whole family.",
+        0,
+      ),
+    },
   },
 
   "blender-for-games-4": {
@@ -231,7 +461,7 @@ const course = {
       docs: D + "render/materials/introduction.html",
       steps: [
         [
-          "Click the crate and open the Material tab. The first cube already has a material. Name it Wood.",
+          "Click the crate and open the Material tab. The first cube already had a material. Name it Wood.",
           "Properties ▸ Material",
         ],
         [
@@ -277,6 +507,61 @@ const course = {
       "Rough surfaces spread the light, so they do not shine. The shape does not change.",
       1,
     ],
+    second: {
+      task: "Make metal parts",
+      goal: "Give the lock and the handles one metal material.",
+      why: "One object can have several materials, and one material can be used by several objects. Both save work, and fewer materials keep a game fast.",
+      result:
+        "A lock and two handles that look like metal, on a crate of wood.",
+      blender: blender(
+        "Material slots",
+        ["Properties", "Material", "Material Slots"],
+        "render/materials/assignment.html",
+        [
+          ["Click the lock, press New and name the material Metal.", MATERIAL],
+          [
+            "Choose a light grey. Set Metallic to 1 and Roughness to 0.3.",
+            "Properties ▸ Material ▸ Surface",
+            { see: "The lock shines and mirrors its surroundings." },
+          ],
+          [
+            "Click the crate. It has two slots, because the handles brought an empty one along. Click the second slot.",
+            "Properties ▸ Material ▸ Material Slots",
+          ],
+          [
+            "Open the list beside New and choose Metal.",
+            MATERIAL,
+            { see: "Only the handles become metal." },
+          ],
+          [
+            "Set Roughness to 0.5 and save.",
+            "Properties ▸ Material ▸ Surface",
+            { see: "Lock and handles change together." },
+          ],
+        ],
+        "The wood is dull, the metal shines a little, and the lock looks like the handles.",
+        [
+          [
+            "The whole crate becomes metal.",
+            "The first slot was selected. Undo with Ctrl+Z, and click the empty slot first.",
+          ],
+          [
+            "There is no second slot.",
+            "Press + beside the slots. In Edit Mode, select the handles with L, click the new slot and press Assign.",
+          ],
+        ],
+      ),
+      q: quiz(
+        "Which value of Metallic fits to old, dull iron?",
+        "1, with a high Roughness",
+        [
+          "0.5, because it only shines a little",
+          "0, because old iron does not shine at all",
+        ],
+        "A surface is metal or it is not. How much it shines is the job of Roughness.",
+        1,
+      ),
+    },
   },
 
   "blender-for-games-5": {
@@ -284,7 +569,7 @@ const course = {
     goal: "Unfold the crate into a flat picture and paint wooden planks on it.",
     why: "A picture on a 3D model needs a flat plan, like a paper box that you fold open. This plan is called a UV map.",
     result:
-      "A crate with painted planks and a picture file named CratePicture.png.",
+      "A crate with painted planks. The picture lies inside of the Blender file.",
     blender: {
       name: "UV Editing",
       at: [["UV Editing tab", "3D Viewport", "U", "Smart UV Project"]],
@@ -303,10 +588,12 @@ const course = {
         [
           "Open the Texture Paint tab.",
           "Texture Paint tab",
-          { see: "The crate is pink. That means: no picture yet." },
+          {
+            see: "The crate is pink. That means: this part has no picture yet.",
+          },
         ],
         [
-          "Open Texture Slots, press + and choose Base Color. Name it CratePicture, choose a brown colour and press Add.",
+          "Open Texture Slots, choose Wood, press + and choose Base Color. Name it CratePicture, choose a light brown and press Add.",
           "Texture Paint ▸ Texture Slots ▸ + ▸ Base Color",
         ],
         [
@@ -314,21 +601,20 @@ const course = {
           "Texture Paint ▸ Color and Size",
         ],
         [
-          "Paint lines across each side with the left mouse button. Turn the view to reach every side.",
-          "Texture Paint ▸ " + VIEW,
+          "Paint three lines across each side with the left mouse button. Turn the view to reach every side.",
+          PAINT,
           { see: "The lines also show up in the flat picture on the left." },
         ],
         [
-          "Save the picture as CratePicture.png next to crate.blend. Then press Ctrl+S.",
-          "Image Editor ▸ Image ▸ Save As",
+          "Choose Pack. It puts the picture into the Blender file. Then press Ctrl+S.",
+          "Image Editor ▸ Image ▸ Pack",
         ],
       ],
-      check:
-        "The crate has plank lines, and CratePicture.png is in your folder.",
+      check: "Close the file and open it again. The planks are still there.",
       mistakes: [
         [
-          "The paint is gone when you open the file again, or it is missing in Unity.",
-          "The picture was not saved. Saving crate.blend is not enough: use Image ▸ Save As.",
+          "The paint is gone when you open the file again.",
+          "The picture was not packed. Saving crate.blend alone is not enough: use Image ▸ Pack first.",
         ],
         [
           "A line shows up on two sides.",
@@ -348,6 +634,67 @@ const course = {
       "It works like a paper box that you fold open, paint and fold back.",
       1,
     ],
+    second: {
+      task: "Paint nails and an arrow",
+      goal: "Paint nails with single clicks, and a straight arrow with the stroke method Line.",
+      why: "Small signs tell a story: somebody built this crate, and somebody wants it to stand upright. They cost no faces at all.",
+      result: "A front side with eight nails and an arrow.",
+      blender: blender(
+        "Stroke Method",
+        ["Texture Paint", "3D Viewport", "Alt+E", "Stroke Method"],
+        "sculpt_paint/brush/stroke.html",
+        [
+          [
+            "Stay in the Texture Paint tab. If the menu at the top left of the view says Object Mode, choose Texture Paint there. Press Numpad 1. Choose a dark grey and a Size of 20 px.",
+            "Texture Paint ▸ Color and Size",
+          ],
+          [
+            "Click once at both ends of each plank.",
+            PAINT,
+            { see: "Eight nails." },
+          ],
+          [
+            "Choose a light colour and a Size of 40 px.",
+            "Texture Paint ▸ Color and Size",
+          ],
+          [
+            "Press Alt+E over the view and choose Line.",
+            "Brush Settings ▸ Stroke ▸ Stroke Method",
+          ],
+          [
+            "Drag one long line from the bottom to the top, and two short ones for the tip.",
+            PAINT,
+            { see: "An arrow that points up." },
+          ],
+          [
+            "Press Alt+E and choose Space. With the mouse over the picture on the left, press Alt+S. Then save the file with Ctrl+S.",
+            "Image Editor ▸ Image ▸ Save",
+            { see: "The star beside the word Image is gone." },
+          ],
+        ],
+        "The arrow points up, and it is still there after you open the file again.",
+        [
+          [
+            "A click selects the crate and paints nothing.",
+            "The view is in Object Mode. Choose Texture Paint in the menu at its top left.",
+          ],
+          [
+            "The colour does not arrive on the handles.",
+            "They have the material Metal, which has no picture. That is right: here only the wood is painted.",
+          ],
+        ],
+      ),
+      q: quiz(
+        "Why do you paint the nails, and do not model them?",
+        "A picture costs no additional faces",
+        [
+          "Blender cannot make things as small as nails",
+          "Painted nails throw a real shadow in the game",
+        ],
+        "Small, flat details belong into the picture. Model only what changes the outline.",
+        2,
+      ),
+    },
   },
 
   "blender-for-games-6": {
@@ -377,12 +724,12 @@ const course = {
           { see: "The lid opens again and again." },
         ],
         [
-          "Press Space to stop. Open the Animation tab and change Dope Sheet to Action Editor.",
-          "Animation tab ▸ Dope Sheet ▸ Action Editor",
+          "Press Space to stop. Pull the timeline up and press Shift+F12. Change Dope Sheet to Action Editor.",
+          "Timeline ▸ Dope Sheet ▸ Action Editor",
         ],
         [
           "Change the name LidAction to Open. Go back to frame 1 and save.",
-          "Animation tab ▸ Action Editor",
+          ACTIONS,
         ],
       ],
       check: "The lid opens smoothly from frame 1 to frame 30.",
@@ -409,73 +756,208 @@ const course = {
       "You save a few positions, and Blender fills in the movement between them.",
       2,
     ],
+    second: {
+      task: "Let the lid swing",
+      goal: "Open the lid faster, a little too far, and let it come to rest.",
+      why: "Heavy things do not stop at once. Two more keyframes tell the player how heavy the lid is.",
+      result: "An animation with weight, which ends after 42 frames.",
+      blender: blender(
+        "Action Editor",
+        ["Dope Sheet", "Action Editor"],
+        "editors/dope_sheet/modes/action.html",
+        [
+          [
+            "Click the lid and go to frame 30. Set Rotation X to -118 and press I over the 3D Viewport.",
+            ITEM,
+            { see: "The box is yellow: the keyframe has a new value." },
+          ],
+          ["Go to frame 36, set -105 and press I.", ITEM],
+          [
+            "Go to frame 42, set -110 and press I. Set End to 42, and play it with Space.",
+            ITEM,
+            { see: "The lid swings back and rests." },
+          ],
+          [
+            "Click the key of frame 30 in the Action Editor. Press G, type -8 and press Enter.",
+            ACTIONS,
+            { see: "The key is at frame 22 now." },
+          ],
+          [
+            "Play it once more. Go back to frame 1 and save.",
+            "Timeline ▸ Current Frame",
+          ],
+        ],
+        "The lid flies open, goes a little too far, comes back and rests.",
+        [
+          [
+            "The value jumps back when you go to another frame.",
+            "Press I before you leave the frame. The mouse must be over the 3D Viewport.",
+          ],
+          [
+            "The lid goes through the back of the crate.",
+            "The angle is too large. Stay between -100 and -120.",
+          ],
+        ],
+      ),
+      q: quiz(
+        "The lid should open faster. What do you do with its second keyframe?",
+        "Move it closer to the first one",
+        [
+          "Move it further away from the first one",
+          "Give it a larger angle, but leave it where it is in time",
+        ],
+        "The same way in less time means more speed.",
+        2,
+      ),
+    },
   },
 
   "blender-for-games-7": {
-    task: "Put it in your game",
-    goal: "Export the crate and open it in Unity or Godot, with its picture and its animation.",
-    why: "Engines do not all read the same file. Godot likes glTF and Unity reads FBX. A few settings decide whether size and picture arrive.",
-    result: "Your own crate in a game scene, with a lid that opens.",
-    blender: {
-      name: "Export",
-      at: [["File", "Export"]],
-      panel: "File menu and export window",
-      docs: D + "files/import_export/fbx.html",
-      notes:
-        "Do step 2 and 3 for Unity, or step 4 and 5 for Godot. For Unreal, use the FBX file and drag it into the Content Browser. We tested Unity 6.3 and Godot 4.8, but not Unreal.",
-      steps: [
+    task: "Export the crate",
+    goal: "Write shape, colours, picture and animation of the crate into one file for your game.",
+    why: "A game engine does not need your camera, your light or your trials. A collection holds only what belongs to the model.",
+    result:
+      "The file crate.glb, and an exporter that writes it again with one click.",
+    pre,
+    blender: blender(
+      "Exporters",
+      ["Properties", "Collection", "Exporters", "glTF 2.0"],
+      "files/import_export/index.html",
+      [
         [
-          "Go to frame 1. Click the crate, then Shift+click the lid.",
-          "Layout tab ▸ " + VIEW,
+          "Go to frame 1. Click the crate, then Shift+click the lid and the lock.",
+          VIEW,
         ],
         [
-          "Unity: choose FBX. Set Path Mode to Copy, turn on Selected Objects and set Apply Scalings to FBX All. Save it as crate.fbx in the Assets folder of your project.",
-          "File ▸ Export ▸ FBX",
-          { see: "The crate is in the Project window of Unity." },
+          "Press M and choose New Collection. Name it Crate.",
+          "Object ▸ Collection ▸ Move to Collection",
+          { see: "In the Outliner the crate lies in its own collection." },
         ],
         [
-          "Unity: drag crate into the scene. Open the small arrow next to it in the Project window, drag Lid|Open onto the crate in the Hierarchy and press Play.",
-          "Unity ▸ Project ▸ Assets",
-          { see: "Unity adds an Animator, and the lid opens." },
+          "Click the collection in the Outliner and open the Collection tab. Press + under Exporters and choose glTF 2.0.",
+          "Properties ▸ Collection ▸ Exporters",
         ],
         [
-          "Godot: choose glTF 2.0. Open Include and turn on Selected Objects. Save it as crate.glb in the folder of your project.",
-          "File ▸ Export ▸ glTF 2.0",
-          { see: "The crate is in the FileSystem dock of Godot." },
+          "Set File Path to //crate.glb. The two slashes mean: beside this Blender file.",
+          "Properties ▸ Collection ▸ glTF 2.0",
         ],
         [
-          "Godot: drag crate.glb into a 3D scene. Right-click it and turn on Editable Children. Select AnimationPlayer and play Open.",
-          "Godot ▸ Animation panel",
-          { see: "The lid opens." },
+          "Press Export All, and save.",
+          "Properties ▸ Collection ▸ Exporters",
+          { see: "The file crate.glb lies beside crate.blend." },
         ],
       ],
-      check:
-        "The crate is one metre wide in your engine, shows your planks, and its lid opens.",
-      mistakes: [
-        [
-          "The crate has no planks in Unity.",
-          "Save the picture with Image ▸ Save As in Blender. Then export again with Path Mode on Copy.",
-        ],
+      "Your folder holds crate.glb, and it is larger than zero bytes.",
+      [
         [
           "A camera and a light came along.",
-          "Turn on Selected Objects in the export window.",
+          "You exported the whole file, or the wrong collection. Click the collection Crate first.",
+        ],
+        [
+          "The planks are missing in Unity.",
+          "An FBX file needs the picture as a file. Use Image ▸ Save As in Texture Paint, and export again with Path Mode on Copy.",
         ],
       ],
-    },
-    q: [
-      "choice",
-      "Why do you turn on Selected Objects?",
+      {
+        notes:
+          "Godot reads glTF. For Unity, select the three parts and use File ▸ Export ▸ FBX: Path Mode Copy, Selected Objects on, and Apply Scalings FBX All. Save it in the Assets folder, and drag Lid|Open onto the crate in the scene. For Unreal, drag the FBX file into the Content Browser. We tried Unity 6.3 and Godot 4.8, but not Unreal.",
+      },
+    ),
+    q: quiz(
+      "Why does the crate get a collection of its own?",
+      "So the camera and the light of Blender stay out of the game",
       [
-        "So the camera and the light of Blender stay out of your game",
-        "So the file has better colours",
-        "So the lid stays closed",
+        "So the file gets better colours and a sharper picture",
+        "So nobody else can open the model",
       ],
-      0,
       "Every new Blender file has a camera and a light. Your game has its own.",
       1,
-    ],
+    ),
+    second: {
+      engines: ["godot"],
+      task: "Open the crate in Godot",
+      goal: "Put the crate into a Godot scene, and open and close it with the space bar.",
+      why: "Only in the game do you see if size, origin, picture and animation are right.",
+      result: "Your own crate in a game. Its lid opens and closes.",
+      pre: [
+        "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      ],
+      godot: {
+        name: "Imported scene",
+        at: [["Scene dock", "Instantiate Child Scene"]],
+        panel: "Scene dock",
+        docs: "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/index.html",
+        steps: [
+          [
+            "Put crate.glb into the folder of the project. In our project it is already there.",
+            "FileSystem",
+            { see: "A picture appears beside it: your planks." },
+          ],
+          [
+            "Select Main, click Instantiate Child Scene, and choose crate.glb.",
+            "Scene dock",
+            { see: "The crate stands on the grass." },
+          ],
+          [
+            "The new node is called Crate2, because the box inside is already a Crate. Rename it to Crate with F2.",
+            "Scene dock",
+          ],
+          [
+            "Give Main a script. A variable remembers if the crate is open.",
+            "Script ▸ main.gd",
+            code(2, 3),
+          ],
+          [
+            "Turn the variable around each time the space bar is pressed.",
+            "Script ▸ main.gd ▸ _unhandled_input",
+            code(5, 7),
+          ],
+          [
+            "Play the animation Open, or play it backwards.",
+            "Script ▸ main.gd ▸ _unhandled_input",
+            code(8, 11),
+          ],
+          [
+            "Press F6, and then the space bar.",
+            "Run bar ▸ Run Current Scene (F6)",
+            { see: "The lid opens, swings and rests. Space closes it again." },
+          ],
+        ],
+        check:
+          "Change a colour in Blender and press Export All again. Godot shows the new colour without any other step.",
+        mistakes: [
+          [
+            "Attempt to call function 'play' on a null instance.",
+            "The name in the script and the name of the node are different. Is the node called Crate, or still Crate2?",
+          ],
+          [
+            "The animation Open does not exist.",
+            "Look at the name in the Action Editor of Blender. It must be Open, with a large O. Then export again.",
+          ],
+        ],
+      },
+      q: quiz(
+        "How does the lid close without a second animation?",
+        "The same animation is played backwards",
+        [
+          "Godot turns the lid by itself",
+          "The scene is loaded again from the file",
+        ],
+        "play_backwards begins at the last keyframe and ends at the first one.",
+        0,
+      ),
+    },
   },
 };
 
-for (const lesson of Object.values(course)) lesson.engines = ["blender"];
-export default course;
+export default Object.fromEntries(
+  Object.entries(course).map(([id, { second, ...lesson }]) => [
+    id,
+    {
+      engines: ["blender"],
+      pre,
+      ...lesson,
+      second: { engines: ["blender"], pre, ...second },
+    },
+  ]),
+);

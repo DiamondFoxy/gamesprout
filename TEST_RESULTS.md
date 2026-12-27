@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 867 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 882 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,083 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,085 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Blender for Games** (checkpoint 074)
+
+- All 13 tasks for Blender were done in Blender 5.3.1 with simulated clicks and keys. After each one, a script read the sizes, origins, parents, materials and keyframes from the file.
+- All videos were looked at from start to end. This showed that the two cuts of the handle were missing, although nothing had failed: the handle was a plain bar. The task was corrected, and it and all later ones were filmed again.
+- The exported file was read: one crate with a lid and a lock, three materials, one picture and the animation Open. In Godot, the space bar opens and closes it. A script pressed the key three times and measured the lid: it opens to 118 degrees, rests at 110, and closes to 0.
+- The Blender files are checked for folders of the computer that made them. This found one that Blender itself had left in the first material. The cleaning script removes it now, and all 14 files are free of it.
+- In the full run, one of the 1,085 browser tests failed: pulling a bone with a finger. The computer was busy with two builds at that time. Repeated on its own, it passed 10 of 10 times.
+- The test of the Windows app failed once, because the small AI model explained an error without the words that the test expects. Its answer was not wrong. Repeated with the final build, the test passed 3 of 3 times.
+- After the full run, only the picture of the place was changed in 11 tasks. The 40 browser tests for the Blender courses were repeated and passed.
 
 **Godot 4 Fundamentals** (checkpoint 073)
 

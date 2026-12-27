@@ -48,6 +48,12 @@ const courses = {
     retargeting: "8-s1",
     npc: "10-s2",
   },
+  "blender-for-games": {
+    transform: "1-s2",
+    face: "2-s1",
+    hinge: "3-s1",
+    metallic: "4-s2",
+  },
   "character-modeling-in-blender": {
     primitive: "1-s1",
     "mirror-modifier": "1-s2",

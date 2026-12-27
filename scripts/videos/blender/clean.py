@@ -27,6 +27,14 @@ for path in sys.argv[sys.argv.index("--") + 1 :]:
             library.filepath = "//" + os.path.basename(library.filepath.replace("\\", "/"))
         else:
             bpy.data.libraries.remove(library)
+    # The first material of a new file remembers the file of Blender that it came from.
+    # A copy does not.
+    for old in [m for m in bpy.data.materials if m.library_weak_reference]:
+        name, new = old.name, old.copy()
+        new.use_fake_user = old.use_fake_user
+        old.user_remap(new)
+        bpy.data.materials.remove(old)
+        new.name = name
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, check_existing=False)
     print("CLEAN", os.path.basename(path))

@@ -1,0 +1,42 @@
+intro: Blender is a free program for 3D models, and many game studios use it. In this course you build one wooden crate from beginning to end: shape, lid, colors, a painted picture, an animation, and at last the way into a game.
+learn: Look around, and move, turn and scale with exact numbers | Model with faces: inset, extrude, bevel and mirror | Build moving parts with an origin, parents and children | Give wood and metal their own look, and paint on a model | Animate with keyframes, and bring the result into Godot
+need: Blender 5 or newer, which is free | A mouse with a wheel, and best a keyboard with a number pad | Godot 4.3 or newer for the last task | The Blender file of each task, which you download above the steps
+before: Nothing. This is the first course about 3D models. The course Character Modeling in Blender goes on from here
+# Shape and moving parts | 1-3 | parent-and-child | extrude, bevel, transform
+what: A model is made of points, edges and faces. Several objects can belong together like a family.
+when: Begin with a cube of the right size. Make a new object only for parts that move, such as a lid or a wheel.
+how: G moves, R turns and S scales, each with an axis and a number. Extrude pulls new parts out of a face, and an object turns around its origin.
+stuck: A shortcut does nothing? The mouse was over another area. Frames and bevels get uneven? Apply the scale with Ctrl+A.
+fast: Type numbers instead of guessing with the mouse. Then parts fit, and you can repeat them.
+sum: One metre in Blender is one metre in the game | The origin of a lid belongs on its hinge | The object that you click last becomes the parent
+work: Model a small cupboard with a door that turns around its hinge. Give the door a handle, and make it a child of the door.
+# Colors and a picture | 4-5 | quad | material, uv-unwrapping, texture-painting
+what: A material holds the color of a surface, and how it shines. A picture adds details that need no faces.
+when: Use plain materials for areas of one color. Paint a picture when a color ends in the middle of a face.
+how: Unwrapping lays the model flat like a paper box. What you paint on the box then lands in the flat picture.
+stuck: The crate is pink? This material has no picture yet. Two sides change together? They lie on top of each other in the flat picture, so unwrap again.
+fast: Let several parts share one material. Every material is one more order to the graphics card.
+sum: Metallic is 0 or 1, and Roughness does the rest | An Island Margin keeps colors from running into the next side | Pack the picture, or it is lost with the program
+work: Paint the lid as well: planks, a crack and a number. Look at it from three metres away, and remove what cannot be seen.
+# Movement and the game | 6-7 | in-between | keyframe, animation-clip, gltf
+what: A keyframe saves a value at one moment. An export writes model, picture and movement into one file.
+when: Animate parts that always move in the same way. Let code move what depends on the player.
+how: You set a few keyframes, and Blender fills in the rest. The game finds the animation by the name that you give it in the Action Editor.
+stuck: The movement is gone in another frame? Press I before you leave the frame. The game does not find the animation? Compare its name, letter by letter.
+fast: Let an exporter in the Collection tab remember its settings. After a change, one click is enough.
+sum: Less time between two keys means more speed | A small swing at the end gives weight | Camera and light of Blender stay out of the game
+work: Give the lid a second kind of opening: very slow, as if something heavy lies on top. Compare both in the game.
+? You press a key and the wrong part of Blender reacts. Why? | The mouse is over another area | The object has no name yet | The file was not saved for a long time | Blender sends keys to the area under the mouse. | 1
+? What happens after S, 0.5 and Enter? | The object is half as large | The object moves by half a metre | The object turns by half a circle | S is for scale, and the number says how much. | 1
+? Why do you apply the scale before a bevel? | So it is equally wide on all edges | So Blender works faster with it | So the object can never be scaled again | Without it, Blender still counts with the stretched size. | 2
+? Which tool pulls a new part out of a face? | Extrude | Inset, with a small number | The Solidify modifier | Inset only makes a smaller face inside of the old one. | 2
+? Where does the origin of a door belong? | On its hinge | In the middle of the door | At the handle, where a hand pulls | An object turns around its origin. | 3
+? You select a lock, then a lid, and press Ctrl+P. Who is the parent? | The lid | The lock | The larger one of both | The object that was clicked last becomes the parent. | 3
+? A crate has two material slots. What decides which part gets which? | Each face belongs to one slot | The order in which you painted | The distance to the camera | In Edit Mode, Assign gives the chosen faces to a slot. | 4
+? What does it mean when a model turns pink in Texture Paint? | It has no picture yet | It has too many faces to paint on | Its colors do not fit to each other | Add a Base Color under Texture Slots. | 5
+? A keyframe moves closer to the one before it. What changes? | The movement gets faster | The movement goes further | The movement runs backwards | The same way has to be done in less time. | 6
+? Why does the crate get a collection of its own? | Only its parts are exported | Its colors stay brighter there | Godot can open it only then | The camera and the light of Blender stay behind. | 7
+project: A treasure chest of your own | blender-for-games-7-s2
+brief: Build a chest, a cupboard or a machine with at least one part that opens. It begins as a cube, and at the end somebody opens it in your Godot scene with a key. The ZIP holds the scene with the crate, which you can replace.
+must: The model stands on the ground, and has the right size in metres | At least one part moves, and turns around its own origin on a hinge | Small parts are children of the part they move with | There are two or more materials, and one of them is metal | One picture is painted by you, and packed or saved | The animation has a name, and at least three keyframes | The model is exported with a collection of its own, without a camera and a light | In Godot, a key opens it and closes it again
+extra: Something lies inside, and can only be seen when it is open | A sound plays when the lid opens | A second picture of the same model, for example old and new
