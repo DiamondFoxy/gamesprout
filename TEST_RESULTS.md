@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 839 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 856 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,033 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,069 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Complete courses** (checkpoint 072)
+
+- A unit test reads each of the 14 course files and checks every part: lessons in the right order without a gap, explanations, summaries, terms that exist, diagrams, ten different questions with a lesson for each, and a project with files that exist.
+- One test looks at the length of the answers. At first, the right answer was the longest one in 72 percent of the questions, so it could be guessed. Most wrong answers were rewritten.
+- 18 browser tests run on both screen sizes: all 14 courses with their test and project, failing, repeating and passing a test, finishing a project, assignments that stay ticked, courses without these parts, and the page in Arabic.
+- The pages were looked at on a computer and on a phone. Diagrams that were cut off, cards without a gap and lists without dots were corrected.
 
 **Glossary** (checkpoint 071)
 

@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 072 (27 December 2026)
+
+**The first 14 complete courses** (section 3 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- Section 3 was compared with what the courses had. Videos, pictures, steps, code, files, common mistakes and questions were there. The other parts are new, for 14 courses: 52 chapters, 140 test questions and 14 final projects.
+- Each chapter explains what it is, when to use it, how it works, what to do when it does not work, and how to make it faster. Why it matters and how to do it stand in the tasks. Then come the lessons, a summary, terms of the glossary and an assignment.
+- The final test has ten questions in a new order each time, and is passed with seven. The final project has a goal, files to begin with, a checklist and ideas for more.
+- `scripts/content-status.mjs` counts a course as complete only when each of these parts exists.
+- 11 new diagrams. They are also in the glossary.
+
 ## Checkpoint 071 (27 December 2026)
 
 **Glossary** (section 22 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

@@ -134,7 +134,13 @@ function EventRows({ text }: { text: string }) {
 }
 
 /** The project of a task, so nobody has to build the scenes of older lessons. */
-function ProjectDownload({ file }: { file: string }) {
+export function ProjectDownload({
+  file,
+  note,
+}: {
+  file: string;
+  note?: string;
+}) {
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
   const download = async () => {
@@ -156,9 +162,10 @@ function ProjectDownload({ file }: { file: string }) {
         <Download size={16} aria-hidden /> {tr("Download the project")}
       </Button>
       <span className="small">
-        {tr(
-          "A ZIP file with the project at the start of this task, and finished.",
-        )}
+        {note ??
+          tr(
+            "A ZIP file with the project at the start of this task, and finished.",
+          )}
       </span>
       {problem && (
         <span role="alert" className="status error">
@@ -366,7 +373,7 @@ const isCorrect = (question: Question, answer: Answer) =>
     ? Array.isArray(answer) && answer.every((value, index) => value === index)
     : answer === question.correct;
 
-function QuestionCard({
+export function QuestionCard({
   question,
   index,
   name,
@@ -375,6 +382,7 @@ function QuestionCard({
   graded,
   disabled,
   onReview,
+  review,
 }: {
   question: Question;
   index: number;
@@ -383,7 +391,9 @@ function QuestionCard({
   setAnswer: (answer: Answer) => void;
   graded: boolean;
   disabled: boolean;
-  onReview: () => void;
+  onReview?: () => void;
+  /** Where to read it again, when that is not on the same page. */
+  review?: ReactNode;
 }) {
   const right = graded && isCorrect(question, answer);
   const typeLabel = {
@@ -482,8 +492,8 @@ function QuestionCard({
       {graded && (
         <div className="task-feedback" role="status">
           <strong>{right ? tr("✓ Correct.") : tr("✗ Not quite.")}</strong>{" "}
-          <span {...inEnglish}>{question.explanation}</span>{" "}
-          {!right && (
+          <span {...inEnglish}>{question.explanation}</span> {!right && review}
+          {!right && onReview && (
             <button type="button" className="task-link" onClick={onReview}>
               {question.review > 0
                 ? tr("Review step {n}", { n: question.review })

@@ -1,0 +1,50 @@
+intro: Many people play without sound, in another language, or cannot hear at all. Good subtitles let all of them into your story. You begin with a readable box, and end with Arabic, captions for sounds and settings that are saved.
+learn: Design a box that can be read on every picture | Give each line the right time | Read JSON, SRT and WebVTT files | Subtitle films and cutscenes | Translate, show Arabic correctly, and describe sounds
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps. The voices speak a made-up language
+before: You know nodes, scenes and signals in Godot | You can read GDScript with loops and functions
+# Read with ease | 1-2 | visual-hierarchy | subtitles, contrast, accessibility
+what: A subtitle has to be read in a moment, while something else happens. Size, contrast and time decide whether that works.
+when: Show every spoken word that matters. Name the speaker when more than one can be heard.
+how: The box waits for the longer of two times: the voice, or the time for reading. One second and one more for every 15 letters is a good start.
+stuck: The box grows out of the window? Let it grow upward. All lines appear at once? Then await is missing.
+fast: Shorten the text before you make it stay longer.
+sum: White on dark, half see-through, can be read on every picture | A color alone is not enough, so write the name | Two lines are the limit
+work: Read the dialogue from three metres away. Change what you could not read.
+# Files and timing | 3-5 | timeline | json, cutscene, serialization
+what: Texts belong in files. SRT and WebVTT hold a start, an end and a text for each subtitle.
+when: Use JSON for dialogues that you start yourself, and SRT or WebVTT for finished films and long recordings.
+how: The file is cut at its empty lines. Times become seconds, and in each frame the subtitle is shown whose time fits.
+stuck: The word WEBVTT appears? Skip each block without an arrow. The subtitles run on during a pause? They have a clock of their own, so ask the voice instead.
+fast: Read the file once at the start, and not in every frame.
+sum: JSON allows no comma after the last entry | SRT writes a comma in its times, and code needs a dot | Voice and text need one clock
+work: Write an SRT file for 20 seconds of a video of your own. Play it with the script of the course.
+# Choice and languages | 6-8 | dictionary | localization, user-interface, string
+what: Players differ. Size, background and language are their choice, and Arabic runs from right to left.
+when: Offer the settings before the first word is spoken.
+how: The script only knows a key, such as HEAR. A table holds the text for each language, and Godot takes the right one.
+stuck: The label shows the key? The translation was not added in the Project Settings. Letters are boxes? The font has no Arabic.
+fast: Never build sentences from pieces. Other languages have another order.
+sum: Changing the see-through value of the box must not change the letters | Whole sentences go into the table | Cut long speeches where a part ends
+work: Add a fourth language with five lines. Ask somebody who speaks it to read them.
+# Captions and settings | 9 | audio-attenuation | accessibility, save-system, sound-effect
+what: Captions also tell what can be heard: a door, a bell, steps from the left.
+when: Write a caption when a sound changes what the player knows. Leave out what can be seen anyway.
+how: Words in square brackets describe the sound, and an arrow shows its side.
+stuck: Two captions replace each other? Give each one a label of its own. Nothing is saved? The file has to lie in user://.
+fast: Write the settings only when they have changed.
+sum: Subtitles are for words, and captions are for sounds too | Direction matters in a game | Settings must still be there after a restart
+work: Play your scene without sound. Write a caption for everything that you missed.
+? How long should a line of 45 letters without a voice stay? | About four seconds | One second | Until the game ends | One second, and one more for every 15 letters. | 2
+? A voice takes 5 seconds, and reading takes 3. How long does the line stay? | 5 seconds | 3 seconds | 8 seconds | The longer of both times counts. | 2
+? Why is a color for each speaker not enough? | Some people cannot tell the colors apart | Labels can only have one color in Godot | Colored letters take longer to load | Write the name as well. | 2
+? What is wrong with ["a", "b",] in JSON? | The comma after the last entry | The double quotes around the letters | The space after the first comma | JSON is strict about it. | 3
+? What tells you that a block in a WebVTT file is a subtitle? | It has an arrow between two times | It begins with the word WEBVTT | It has more than one line of text | All other blocks are left out. | 4
+? The voice is paused, and the text runs on. What is the mistake? | Two clocks | A wrong font | Too many letters | Ask the voice for its time. | 4
+? Why does the box of a film lie in a CanvasLayer? | So that it is drawn above the film | So that it is hidden when the film ends | So that it moves with the camera | Otherwise the film covers it. | 5
+? Only the box should get invisible. What do you change? | The a of its background color | The Font Size of the text inside | The modulate value of the box | modulate would fade the letters, too. | 6
+? What stands in the script when texts are translated? | A key for each text | Each text in all languages | The number of the language | The table holds the texts. | 7
+? What does [A door creaks] with an arrow to the left tell? | A sound comes from the left | The door is on the right and opens to the left | The text runs from right to left | Captions give the direction of a sound. | 9
+project: A scene that everyone understands | subtitles-in-godot-9-s2
+brief: Make a scene of 30 to 60 seconds with at least two speakers. It must be understood without sound, in two languages, and by someone who sees it for the first time.
+must: Each line can be read on the brightest and on the darkest picture | Speakers have a name and a color | No line is shorter than its reading time | The texts lie in a file and not in the script | Two languages can be exchanged during the scene | Important sounds have a caption | Size and background can be set, and are still there after a restart | Somebody watched it without sound, and could tell you the story
+extra: Arabic with the box on the correct side | A list with all lines that were spoken | Subtitles for a finished film as SRT

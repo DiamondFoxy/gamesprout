@@ -917,7 +917,7 @@ function AppShell({
                     element={<Paths key={location.search} role={visualRole} />}
                   />
                   <Route
-                    path="/paths/:id"
+                    path="/paths/:id/:part?"
                     element={<PathDetail role={visualRole} />}
                   />
                   <Route

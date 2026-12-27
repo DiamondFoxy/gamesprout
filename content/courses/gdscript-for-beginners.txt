@@ -1,0 +1,50 @@
+intro: GDScript is the language that was made for Godot. It is short and easy to read, and you see the result at once. You begin with a single line, and end with a coin game that has a clock, a victory and a best result.
+learn: Keep values in variables, and give them a type | Make decisions, and repeat work with loops | Write functions, lists and dictionaries | Change nodes, move a player and use signals | Find mistakes with the debugger, and save a result
+need: Godot 4.3 or newer, which is free | About 200 megabytes of space | The project of each task, which you download above the steps
+before: Nothing. This course begins with the first line of code
+# Values and decisions | 1-3 | flowchart | variable, condition, data-type
+what: A variable keeps a value under a name. A condition asks something about it, and decides which lines run.
+when: Use a variable for everything that can change, and a constant for what never does. Use if when the game has to choose.
+how: Godot reads the script from top to bottom. The Tab at the start of a line says to which block it belongs.
+stuck: A red line often has its reason in the line before: a missing colon, bracket or quotation mark. Compare with ==, because a single = stores a value.
+fast: Give types to your variables. Godot then finds more mistakes before the start, and the code runs faster.
+sum: A name without quotation marks is a variable, and with them it is text | Exactly one branch of if, elif and else runs | and needs both things, and or needs only one
+work: Write a script for a door that opens only with a key or with more than 10 strength. Print what happens for three different players.
+# Loops, functions and lists | 4-6 | for-loop | for-loop, function, array
+what: A loop repeats lines, a function gives them a name, and a list keeps many values together.
+when: Write a loop when you would copy a line, and a function when you need the same lines in two places.
+how: for takes each value in turn. A function gets values in brackets, and return gives an answer back.
+stuck: The window hangs? Then nothing in the while loop changes its condition. A missing thing in a list often comes from counting: the first place is 0.
+fast: Look things up in a dictionary instead of searching a list. That stays quick with a thousand entries.
+sum: range(1, 11) ends at 10 | A function runs only when it is called | Use an array for an order, and a dictionary for names
+work: Write a function that takes a list of prices and gives back the sum. Test it with an empty list as well.
+# Nodes, movement and signals | 7-9 | observer-pattern | node, signal, delta-time
+what: Scripts change nodes. Signals tell other nodes that something has happened.
+when: Use _process for pictures and _physics_process for bodies. Use a signal when the sender should not know who listens.
+how: Godot calls _process in every picture and hands over delta, the time since the last one. Speed times delta gives the same way on each computer.
+stuck: "null instance" means that a name after $ is not the name in the scene. Nothing happens at a coin? Then a collision shape or the connection is missing.
+fast: Do not look for nodes in every picture. Find them once with @onready, and keep them.
+sum: A scene can be copied as often as you like | delta makes movement independent of the frame rate | connect needs the name of the function without brackets
+work: Add a second kind of coin that counts five. Both kinds use the same script, with a different number in the Inspector.
+# Classes, mistakes and the game | 10-12 | inheritance | class, inheritance, breakpoint
+what: A class describes what many things have in common. A child class changes only what is different.
+when: Write a class when you have several enemies or items. Use a resource when somebody should fill in values in the Inspector.
+how: The child has everything of its parent. super calls the version of the parent.
+stuck: Set a breakpoint in front of the wrong result, and go on line by line with F10. The first value that surprises you is near the reason.
+fast: Save only what you need, such as the best result, and only when it has changed.
+sum: extends takes over everything another class can do | The line of a crash is where it was noticed, and the reason can be earlier | user:// is the place for saved files
+work: Add an enemy class with two children. Print what each of them does with a hit of 20.
+? health = 100, and then health -= 30. What is health now? | 70 | 30 | 130 | -= takes the value away from what is there. | 2
+? What does 7 / 2 give in GDScript? | 3 | 3.5 | 4 | Two whole numbers give a whole number. 7 / 2.0 gives 3.5. | 2
+? Which sign compares two values? | == | = | := | A single = stores a value. | 3
+? How many rounds does for i in 8 have? | 8, from 0 to 7 | 8, from 1 to 8 | 9, from 0 to 8 | Counting begins at 0. | 4
+? A function is written, but nothing happens. Why? | It was never called | Its name is too short | It has no comment | Its name with brackets has to stand somewhere. | 5
+? items has three things. How do you get the last one? | items[2] | items[3] | items[1] | The first one is items[0]. | 6
+? Why do you multiply the speed by delta? | So that it is equally fast at each frame rate | So that the player gets faster and faster | So that the player stops in front of walls | delta is the time since the last picture. | 8
+? A coin should disappear when the player touches it. What helps? | A signal of the Area2D | A constant with its price | A second Sprite2D as a child | body_entered is sent when something comes in. | 9
+? What does super() do in a function of a child class? | It runs the version of the parent | It makes a second object of this class | It runs the function again at the end | So the child only adds what is different. | 10
+? Where should a game save the best result? | In user:// | In res:// | In the script | An exported game may not write into its own files. | 12
+project: A small collecting game | gdscript-for-beginners-12-s2
+brief: Build a game of your own from the coin game. The player moves, collects something and has to avoid something else. It begins, it ends, and it remembers the best result.
+must: The player moves with keys and stops at walls | There are at least two kinds of things to collect, and they use one script with different values | Something takes points or time away | A signal tells the main scene what was collected | The game shows points and time, and says whether you won | The best result is still there after a restart | The Debugger shows no red message during a whole game
+extra: Three levels that get harder | A menu with a start button | A sound for each kind of thing

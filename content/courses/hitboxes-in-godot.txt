@@ -1,0 +1,50 @@
+intro: Whether a fight feels fair is decided by invisible boxes. In this course you give a hero, a sword, arrows and an enemy their shapes, measure them, and end with a small fight that can be won or lost.
+learn: Choose collision shapes for bodies | Separate hitboxes and hurtboxes, and sort them into layers | Hit only at the right moment, and make a strike feel heavy | Stop fast arrows from flying through targets | Test, measure and finish a fight against an enemy
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps
+before: You know nodes and scenes in Godot | You can read a short function in GDScript. The course GDScript for Beginners teaches it
+# Shapes and layers | 1-3 | bounding-box | collider, hitbox, hurtbox
+what: The body stops at walls. The hurtbox can be hit, and the hitbox hits. They are three different shapes.
+when: Every figure that takes damage gets a hurtbox. Every weapon, spike and arrow gets a hitbox.
+how: A layer says what something is, and a mask says what it looks for. A hit needs the mask of the one to fit the layer of the other.
+stuck: Nobody is hit? Compare the number in the mask of the hitbox with the layer of the hurtbox. The hero hits itself? Then both are in the same group.
+fast: Fewer pairs are less work. Let only the hitbox look, and let hurtboxes wait.
+sum: A capsule slides over small steps, and a box gets stuck | A hurtbox a little smaller than the picture feels fair | Layer is what I am, and mask is what I look for
+work: Add a trap that hurts both the hero and the dummy. Change only layers and masks for it.
+# Damage and timing | 4-6 | active-frames | active-frames, invincibility-frames, hit-stop
+what: A strike has a wind-up, a dangerous moment and a way back. Only the middle part may hit.
+when: Protect a figure for a moment after each hit, and give strong attacks a long way back.
+how: The shape of the hitbox sleeps until the strike begins. A key in the animation wakes it at exactly the right picture.
+stuck: Godot refuses to change a shape inside a signal? Use set_deferred. One arrow does double damage? Two hurtboxes overlap.
+fast: Put the timing into the animation. Then you can change it without touching the code.
+sum: Touching is harmless, and only the strike counts | A flash, a push and a very short stop make a hit feel strong | Weak points are a second hurtbox with a factor
+work: Give the hero a slow, heavy strike as well. It has a longer wind-up, more damage and a longer stop.
+# Fast shots, 3D and tests | 7-8 | tunneling | tunneling, raycast, collision-detection
+what: Fast things jump from place to place, and can miss thin targets. A ray checks the way between.
+when: Use a ray when something moves further in one step than the target is wide.
+how: The arrow sends a ray along the way of this step before it moves. So nothing on this way can be missed.
+stuck: The ray hits nothing? Rays skip areas until collide_with_areas is true. You see no shapes? The switch in Debug works from the next start.
+fast: Switch Monitoring off for hurtboxes. They do not have to look for anything.
+sum: Visible shapes show most mistakes at once | The rules are the same in 3D, only the nodes have other names | Measure with many enemies, because few hide the cost
+work: Raise the speed of the arrow to 40,000. Explain why it still hits.
+# Fair play and the fight | 9 | ping | lag-compensation, telegraph, boss-fight
+what: On the internet, you see others a little in the past. The server can look back to the moment of your shot.
+when: Look back only a short time. Otherwise, players are hit behind a wall.
+how: The server keeps the last places with their times. It finds the one that you saw, and tests the shot there.
+stuck: The enemy never hurts you? Its hitbox needs the mask of the player, and its shape has to wake up in the strike.
+fast: Keep only the last second of places. Older ones are never needed.
+sum: Warn before an attack, so that players can react | A rest after the attack gives a chance to strike back | Fair is what feels fair to both sides
+work: Change three numbers of the enemy: warning, speed and rest. Find values with which a friend wins about every second fight.
+? What does the hurtbox do? | It is the area that can be hit | It is the area that deals the damage | It is the shape that stops at walls | The hitbox hits, and the body stops. | 2
+? Why does a capsule help a walking hero? | It slides over small edges | It is lighter than a box | It can only stand upright | A box gets stuck at each small step. | 1
+? The sword should find only enemies. What do you set? | The mask of the hitbox | The color of the sword | The layer of the ground | The mask says what is looked for. | 3
+? Walking against the dummy hurts it. What is wrong? | The hitbox is always awake | The dummy has two hurtboxes | The layer has no name yet | Wake it only during the strike. | 4
+? What do invincibility frames prevent? | Several hits from one strike | Attacks from two enemies far away | Jumps during a long strike | After a hit, the figure is safe for a moment. | 4
+? The head should take double damage. How is it built? | A second hurtbox with a factor | A larger hitbox at the arrow | A second script on the hero | Both send the damage to the same figure. | 5
+? What happens in a hit stop? | Time nearly stands still for a moment | The hero cannot move until a key is pressed | The enemy gets back a part of its health | 0.08 seconds are enough to feel it. | 6
+? An arrow moves 180 pixels per step, and the target is 40 wide. What can happen? | It passes through without a hit | It hits the target twice in one step | It stops exactly in front of the target | Before and after the step it does not touch the target. | 7
+? Which setting may be off for a hurtbox? | Monitoring | Monitorable | Its shape | It does not have to look for others, but must be found. | 8
+? Why does the server look back in time? | Because you saw the enemy a little later than it was there | Because the clock of the server runs a little slower than yours | Because old places need less memory than new ones | The shot is tested against what you saw. | 9
+project: A duel | hitboxes-in-godot-9-s2
+brief: Build a fight between the hero and one enemy with its own character. It should be hard at first and fair after three tries.
+must: Hero and enemy have a body, a hurtbox and a hitbox, and the layers have names | The enemy has two attacks, and each one shows a warning | Every attack can be avoided. Prove it by avoiding each one five times in a row | A hit has a flash, a push and a short stop | Nobody can be hurt twice by one strike | The fight begins, ends and can be started again | You looked at it once with visible shapes, and repaired what was wrong
+extra: A second phase at half health | A weak point that is open only for a moment | A shield that blocks from one side

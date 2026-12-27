@@ -1,0 +1,50 @@
+intro: You build one character from beginning to end. Pip starts as three blocks, gets arms, a face, hair, colors and bones, and at the end waves, talks and blinks in a real game engine.
+learn: Turn a concept sheet into a model with the right proportions | Work with mirror, loops and extrusions | Sculpt details, and bring them into a light model | Unfold, paint and bake textures | Give the model bones, movements and a face, and export it
+need: Blender 5.3 or newer, which is free | A mouse with a wheel, and best a keyboard with a number pad | Godot for the last task | The Blender file of each task, which you download above the steps
+before: The course Blender for Games, or the same knowledge: moving, turning, scaling and Edit Mode
+# The body | 1-3 | vertex | mirror-modifier, extrude, edge-loop
+what: A body grows out of simple blocks. New parts are pulled out of faces, so that everything is one mesh.
+when: Block out the sizes first. Details come only when the outline is right from every side.
+how: The Mirror modifier builds the second half while you work on the first. Extrude pulls a face out, and a loop cut adds points where something bends.
+stuck: A gap in the middle? The cut was not at the center. A second eye inside the first? Apply All Transforms, because the mirror stands at the origin.
+fast: Learn keys instead of menus: G, S, R, E and Ctrl+R do most of the work.
+sum: Compare with the concept sheet from the front and from the side | Pressing E twice makes hidden faces | Joints need a loop to bend
+work: Block out a figure of your own with three to six blocks. Show it as a black shape, and ask what it is.
+# Shape and detail | 4-5 | quad | sculpting, retopology, polygon-count
+what: A detailed model shows how it should look. A light model is what the game can draw.
+when: Sculpt hair and folds. Then lay a light mesh over it, by hand for parts that move, or with a tool for the rest.
+how: Subdivision rounds a mesh, and a crease keeps an edge sharp. QuadriFlow makes new, even faces, and Decimate only removes some.
+stuck: Nothing happens after Remesh? Tiny edges or holes are mostly the reason. Holes after Decimate? The ratio is too small.
+fast: Hide the sculpture while you work. It has more faces than all the rest.
+sum: Quads bend well, and can be divided evenly | 16,000 faces of hair become about 1,300 triangles | The outline matters more than the number
+work: Make two light versions of one thing, with QuadriFlow and with Decimate. Say which one you would animate, and why.
+# Colors and textures | 6-7 | seam | uv-unwrapping, normal-map, texture-baking
+what: A material gives a color. For a picture, the surface has to be laid flat first.
+when: Use plain materials for a simple style. Paint when a color ends in the middle of a face.
+how: Seams tell Blender where to cut. A normal map stores the direction of each point of the sculpture, so that light falls on the simple model as on the detailed one.
+stuck: A squeezed piece needs one more seam. The star is gone after opening the file? The picture was not saved. No active image? Click the Image Texture before you bake.
+fast: Put seams where nobody looks: at the back, inside the legs and below the arms.
+sum: A tube needs one seam along its length | Baking brings details of a heavy model into a picture | Pack or save pictures, because Blender does not do it with the file
+work: Paint a sign of your own on the back of the shirt.
+# Bones, face and export | 8-11 | inverse-kinematics | skeleton, weight-painting, blend-shape
+what: Bones move the skin, and weights say how strongly. Shape keys change a face without bones.
+when: Use bones for limbs, and shape keys for eyes and mouth.
+how: Automatic weights are a good start, and a brush repairs them. A loop needs the same pose at its first and its last frame.
+stuck: Half of the body is missing in the engine? Apply Modifiers was off. The eyes are always closed? You changed Basis instead of Key 1.
+fast: Name bones with .L and .R. Then Blender builds the second side by itself.
+sum: The hem has to stay when the leg goes up | Small, unequal movements make a mouth alive | The names in the engine are those of the Blender file
+work: Let Pip nod or shake the head, export it, and play it in Godot.
+? What does the Mirror modifier use as its middle? | The origin of the object | The middle of the picture | The point you clicked last | That is why All Transforms is applied first. | 1
+? Which tool pulls an arm out of the shoulder? | Extrude | Decimate | Shade Smooth | E pulls the chosen face out. | 2
+? Why does an elbow need an additional loop? | So that it can bend | So that it gets heavier | For the color | Without points in the middle, it breaks. | 2
+? What does Subdivision do? | It rounds the mesh with more faces | It cuts the mesh into two equal halves | It lays the surface flat for a picture | Creases keep chosen edges sharp. | 4
+? A sculpture has 16,000 faces. What does the game get? | A light mesh that follows its shape | The same mesh with fewer materials | A photo of the sculpture from the front | Details come back as a normal map. | 5
+? What is a seam? | A cut for laying the surface flat | An edge that always stays sharp | A place where two bones meet | At a seam, the picture can be interrupted. | 6
+? The painted star is gone after a restart. Why? | The picture was not saved or packed | Texture Paint only shows a preview | The brush had a strength below 1 | Pictures are files of their own. | 7
+? What does a weight of 0 mean? | The bone does not move this point | The point follows all bones equally | The bone cannot be turned any more | Weights go from 0 to 1. | 9
+? How is Pip's blink made? | With a shape key | With a second head | With a light | A value from 0 to 1 closes the eyes. | 10
+? Only half of Pip arrives in Godot. What was forgotten? | Apply Modifiers in the export | Shade Smooth before the export | The number pad during the export | Otherwise, the mirrored half is not in the file. | 11
+project: Your own character | character-modeling-in-blender-11-s2
+brief: Design and build a small character of your own. It can be an animal, a robot or a person, but not one from an existing game. At the end it moves in Godot.
+must: A drawing from the front and from the side exists before the model | The character can be recognized as a black shape | It has less than 8,000 triangles | Every part has a material or a texture, without holes or black faces | It has a skeleton, and arms and legs bend without breaking | It has two movements that repeat without a jump, for example breathing and waving | It plays in Godot, with the right size and direction
+extra: A face that talks or blinks | A second set of clothes as a texture | A thing that it can hold

@@ -1,0 +1,158 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import { readCourse } from "../src/features/learning/course";
+import { openArabic } from "./open-arabic";
+
+const plans = readdirSync("content/courses").map((file) =>
+  readCourse(
+    file.replace(".txt", ""),
+    readFileSync("content/courses/" + file, "utf8"),
+  ),
+);
+const plan = plans.find(({ id }) => id === "sound-effects-in-audacity")!;
+const wide = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth);
+
+for (const { id, chapters, learn, test: questions, project } of plans)
+  test(`${id} shows its introduction, chapters, test and project`, async ({
+    page,
+  }, info) => {
+    await page.goto("/#/paths/" + id);
+    await expect(
+      page.getByRole("heading", { name: "About this course" }),
+    ).toBeVisible();
+    await expect(page.getByText(learn[0], { exact: true })).toBeVisible();
+    await expect(page.locator(".course-chapter")).toHaveCount(chapters.length);
+    await expect(page.locator("main div.slot")).toHaveCount(0);
+    // Every lesson stands in exactly one chapter.
+    await expect(page.getByRole("link", { name: "Open lesson" })).toHaveCount(
+      chapters.at(-1)!.to,
+    );
+    await page
+      .locator(".course-chapter details")
+      .evaluateAll((all: HTMLDetailsElement[]) =>
+        all.forEach((details) => (details.open = true)),
+      );
+    const drawings = page.locator(".course-explain img");
+    await expect(drawings).toHaveCount(chapters.length);
+    for (const drawing of await drawings.all()) {
+      await drawing.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          drawing.evaluate((image: HTMLImageElement) => image.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+    }
+    expect(await wide(page), id).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+    await page.screenshot({
+      path: info.outputPath("course.png"),
+      fullPage: true,
+    });
+    await page.goto(`/#/paths/${id}/test`);
+    await expect(page.locator(".task-question")).toHaveCount(questions.length);
+    await page.goto(`/#/paths/${id}/project`);
+    await expect(page.locator(".course-checks input")).toHaveCount(
+      project.must.length,
+    );
+    expect(existsSync(`public/learning/files/${project.start}.zip`)).toBe(true);
+    expect(await wide(page), id).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+  });
+
+test("the final test can be failed, repeated and passed, and is kept", async ({
+  page,
+}, info) => {
+  await page.goto("/#/paths/" + plan.id);
+  await page.getByRole("link", { name: "Open the final test" }).click();
+  const check = page.getByRole("button", { name: "Check answers" });
+  await expect(check).toBeDisabled();
+  const answer = async (right: number) => {
+    const cards = page.locator(".task-question");
+    for (let index = 0; index < plan.test.length; index++) {
+      const card = cards.nth(index);
+      const prompt = await card.locator(".task-question-prompt").innerText();
+      const { options } = plan.test.find((entry) => entry.prompt === prompt)!;
+      await card
+        .getByLabel(options[index < right ? 0 : 1], { exact: true })
+        .check();
+    }
+    await check.click();
+  };
+  await answer(6);
+  await expect(page.getByText("6 of 10 correct")).toBeVisible();
+  await expect(page.locator(".status")).toContainText("You need 7 of 10");
+  await expect(
+    page.locator(".task-feedback").getByRole("link").first(),
+  ).toHaveAttribute("href", /#\/lesson\/sound-effects-in-audacity-\d/);
+  await page.screenshot({ path: info.outputPath("test.png"), fullPage: true });
+  await page.getByRole("button", { name: "Try again" }).click();
+  await answer(7);
+  await expect(page.locator(".status")).toContainText("Passed! +100 XP");
+  await page.waitForTimeout(700);
+  await page.reload();
+  await page.goto("/#/paths/" + plan.id);
+  await expect(page.getByText("Best result: 7 of 10")).toBeVisible();
+});
+
+test("the final project ends only when every point is ticked", async ({
+  page,
+}, info) => {
+  await page.goto(`/#/paths/${plan.id}/project`);
+  const finish = page.getByRole("button", { name: "My project is finished" });
+  const points = page.locator(".course-checks input");
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download the project" }).click(),
+  ]);
+  expect(file.suggestedFilename()).toBe(plan.project.start + ".zip");
+  for (const [index] of plan.project.must.entries()) {
+    await expect(finish).toBeDisabled();
+    await points.nth(index).check();
+  }
+  await finish.click();
+  await expect(page.locator(".status")).toContainText("You finished");
+  await page.screenshot({
+    path: info.outputPath("project.png"),
+    fullPage: true,
+  });
+  await page.waitForTimeout(700);
+  await page.reload();
+  await expect(points.first()).toBeDisabled();
+  await expect(finish).toHaveCount(0);
+});
+
+test("an assignment stays ticked, and a course without a plan still works", async ({
+  page,
+}) => {
+  await page.goto("/#/paths/" + plan.id);
+  const box = page.locator(".course-chapter .course-work input").nth(1);
+  await box.check();
+  await page.waitForTimeout(700);
+  await page.reload();
+  await expect(box).toBeChecked();
+  await page.goto("/#/paths/unity-2d-starter-path");
+  await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
+  await expect(page.locator(".course-chapter")).toHaveCount(0);
+  await page.goto("/#/paths/unity-2d-starter-path/test");
+  await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
+});
+
+test("the course page is translated, and reads from right to left", async ({
+  page,
+}, info) => {
+  await openArabic(page, "/paths/" + plan.id);
+  await expect(page.getByText("عن هذه الدورة")).toBeVisible();
+  await expect(page.getByText("الاختبار النهائي").first()).toBeVisible();
+  await expect(page.locator(".course-chapter").first()).toHaveCSS(
+    "direction",
+    "rtl",
+  );
+  expect(await wide(page)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.screenshot({
+    path: info.outputPath("arabic.png"),
+    fullPage: true,
+  });
+});

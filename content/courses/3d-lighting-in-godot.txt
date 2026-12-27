@@ -1,0 +1,50 @@
+intro: In 3D, light makes the difference between boxes in a row and a place that you believe. You light a room, a yard and a film scene, bounce light from wall to wall, and learn which effects cost much and which cost little.
+learn: Place lamps, spotlights and a sun | Describe gold, plastic and clay with a material | Make shadows sharp or soft, and darken corners | Use bounced light, live or baked | Finish the picture with tone mapping, glow and film light
+need: Godot 4.8 or newer, because one task uses the AreaLight3D | A graphics card that runs the Forward+ renderer | The project of each task, which you download above the steps
+before: You can move in the 3D view and choose a node | Two tasks use a few lines of GDScript, which you can copy
+# Lamps, sun and sky | 1-2 | light-attenuation | point-light, spotlight, directional-light
+what: An OmniLight3D shines to all sides, a SpotLight3D in a cone, and a DirectionalLight3D from one direction everywhere.
+when: Use Omni for bulbs, Spot for torches and stages, and Directional for the sun. The sky fills the shadows.
+how: A lamp gets weaker with the distance, and ends completely at its Range. The sun has no distance, so only its rotation counts.
+stuck: No light from a spotlight? At a rotation of zero it looks along -Z, and not down. Black corners mean that Range is too small.
+fast: Lamps with shadows are costly. Switch them on only where someone sees the shadow.
+sum: Range is the end of the light, whatever its Energy is | Ambient light keeps shadows from being black | A sun with a negative X rotation shines from above
+work: Light the same room for a birthday and for a horror game, with at most three lights each.
+# Materials and shadows | 3-4 | shadow-cascade | roughness, shadow-map, ambient-occlusion
+what: Metallic and Roughness say how a surface answers to light. Shadows show where things stand.
+when: Set Metallic to 1 only for real metal. Lower Max Distance whenever the player cannot see far.
+how: All shadows of the sun share one picture. If it has to hold 600 meters, little is left for the fence in front of you.
+stuck: Metal looks black? There is nothing to reflect, so it needs a sky or a probe. SSAO does nothing? It only darkens ambient light.
+fast: A shorter shadow distance is free, and makes shadows sharper at the same time.
+sum: Roughness 0 is a mirror, and 1 is chalk | Large lights give soft shadows | Shadow quality is mostly a question of distance
+work: Make three balls that look like ice, rubber and old brass. Ask somebody to guess what they are.
+# Bounced light | 5-7 | global-illumination | global-illumination, lightmap, reflection-probe
+what: Real light is thrown back by walls and takes their color along. Engines calculate it live, bake it, or save it in probes.
+when: Bake when lamp and room stand still. Use SDFGI when the light moves and the graphics card is strong.
+how: Baking writes the light into a picture, the lightmap. In the game it is only read, and that costs hardly any time.
+stuck: Nothing to bake? The meshes must be static and have a place in the lightmap. A mirror ball stays black? It has to lie inside the box of the probe.
+fast: Baked light is nearly free in the game. Give large walls more texels, and small things fewer.
+sum: A red wall colors the things beside it | Bake what does not move, and light live what moves | Fog that shows beams needs Forward+
+work: Bake a room with two windows. Then move the sun in the editor, and explain why the light in the room does not change.
+# The finished picture | 8-9 | tone-mapping | tone-mapping, bloom, three-point-lighting
+what: Tone mapping fits bright light to the screen. Key, fill and rim light make a figure stand out.
+when: Choose the tone mapper early, because it changes all colors. Use three lights for menus and cutscenes.
+how: The scene has values far beyond white. A curve presses them together, so that you still see the colors in a bright lamp.
+stuck: A flat figure means that fill is as strong as key. A night as bright as day means that the sky still gives light.
+fast: Glow and adjustments cost little. Volumetric fog and SDFGI cost much, so offer a switch.
+sum: AgX and Filmic keep details in bright places | The rim light separates the figure from the background | One time value moves sun, sky and lamps
+work: Take a picture of a figure of yours with three lights. Then switch each light off once, and write down what it does.
+? The corners of a room stay black although Energy is very high. What do you change? | Range | The color | The name of the lamp | At its Range, the light ends completely. | 1
+? What counts for a DirectionalLight3D? | Its rotation | Its position | Its Range | It shines in one direction everywhere. | 2
+? Shadows outside are completely black. What helps? | Ambient light from the sky | A second sun from below | More Contrast in the picture | The sky fills the shadows with soft light. | 2
+? How do you describe gold? | Metallic 1 and a low Roughness | Metallic 0 and a high Roughness | A yellow lamp close to it | Metals color what they reflect. | 3
+? The shadow of a near fence is blurry. What is the best first step? | Lower Max Distance | Raise the Energy of the sun | Add a lamp beside the fence | The shadow picture then covers less space. | 4
+? Where does SSAO darken the picture? | In corners, on ambient light | On all surfaces in direct sun | Only on things made of metal | A place without ambient light has nothing to darken. | 4
+? Why is the crate beside the red wall reddish? | The wall throws red light back | Red materials glow by themselves | The crate has the wrong normals | That is bounced light. | 5
+? When is baked light the right choice? | When light and room do not move | When the sun travels over the sky | When the lamp swings | Baked light is a picture, and does not change. | 6
+? A lamp is only a white spot. What gives its colors back? | Tone mapping | A larger Range | More lamps | It fits bright values to the screen. | 8
+? What does the rim light do? | It draws a bright edge around the figure | It makes the shadow on the floor softer | It lights the face from the front | It stands behind the figure at the side. | 9
+project: Light a scene for a game | 3d-lighting-in-godot-9-s2
+brief: Light one 3D place, inside or outside, for a real moment in a game: an arrival, a hiding place or a discovery. You decide what the player should feel.
+must: You wrote one sentence about the mood before you began | One main light has a clear direction, and every other light supports it | Shadows are sharp near the camera, without stripes or gaps | At least three materials can be told apart only by their shine | Bounced light is in the picture, live or baked | The tone mapper, glow and contrast were chosen on purpose, and nothing is only white or only black | You know the drawing time, and one switch makes the scene faster
+extra: Let the time of day change | A camera that shows the place in ten seconds | The same place in winter

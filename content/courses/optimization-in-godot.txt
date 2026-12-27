@@ -1,0 +1,50 @@
+intro: A slow game loses players, however good it is. You get ruined scenes with thousands of crates, blades of grass and mills, and make each of them fast. Every step is measured, so you see what really helps.
+learn: Measure the time of a frame, and find the slow part | Save draw calls with shared materials, MultiMesh and joined meshes | Show less in the distance and behind walls | Shrink textures, and replace calculations with pictures | Load without a stop, and find leaks
+need: Godot 4.3 or newer with the Forward+ renderer | The project of each task, which you download above the steps | Your numbers will differ from ours, so compare only before and after on the same computer
+before: You know nodes and scenes in Godot | You can read GDScript with loops and functions
+# Measure first | 1 | bottleneck | frame-time, profiler, bottleneck
+what: A frame has a processor part and a graphics part. Only the slower one decides how fast the game is.
+when: Measure before each change, and after it. Without numbers you only guess.
+how: Switch VSync off, or you measure the screen and not the game. Then smooth the values, because single frames jump.
+stuck: The time is always 16.6? VSync is still on. The number jumps? Wait some seconds and take the usual value.
+fast: Spread work over several frames. A sheep that looks around every 20th frame is still clever enough.
+sum: Milliseconds are better to compare than frames per second | The slower side is the bottleneck | A loop inside a loop grows very quickly
+work: Measure a project of your own. Write down the frame time, the graphics time and the draw calls, and say which side is slower.
+# Fewer orders and triangles | 2-5 | frustum-culling | draw-call, instancing, level-of-detail
+what: Each draw call is an order to the graphics card. Fewer orders and fewer triangles leave time for the rest.
+when: Use one material for equal things, a MultiMesh for thousands of copies, and joined meshes for what stands still.
+how: Things with the same mesh and the same material can be drawn together. Far things get a simpler shape, and hidden things are left out.
+stuck: The draw calls stay high? The meshes are not shared, but made anew for each thing. Houses disappear? Begin and End are not the same number.
+fast: Cut very large meshes into parts. Then the engine can leave out what lies behind you.
+sum: Alpha Scissor is cheaper than real transparency | One huge mesh is always drawn completely | Occluders help behind walls, and hardly in open land
+work: Build a street with 500 lamps, and bring it below 20 draw calls.
+# Textures and shaders | 6-7 | overdraw | texture-compression, mipmap, texture-atlas
+what: Textures fill the memory of the graphics card, and shaders use its time.
+when: Compress large 3D textures. Use mipmaps when a texture is seen from far away. Read a picture instead of calculating the same thing for each pixel.
+how: VRAM compression stores blocks that the graphics card reads directly. Mipmaps are smaller copies, so they need a third more memory, but stop the flickering.
+stuck: Every gem shows all six pictures? region_enabled is missing. Clouds are white? The picture for the noise is empty.
+fast: Half the width and height is a quarter of the memory. Try it, and look whether anybody sees a difference.
+sum: An atlas lets many pictures share one draw call | A loop with 600 rounds in a shader runs for every pixel | Limit the size of a picture on import
+work: Look for the largest picture in a project of yours. Make it smaller until you see it, and then go one step back.
+# Loading, memory and choice | 8-9 | thread | asynchronous-loading, memory-leak, render-scale
+what: Loading, forgotten nodes and things that work unseen steal time over the whole game.
+when: Load in the background when the player waits at a door. Let things sleep that nobody sees.
+how: load waits for the whole file. load_threaded_request returns at once, and you ask later whether it is ready.
+stuck: Memory grows and grows? remove_child takes a node out, but does not delete it. Mills at the edge stand still? The box of the enabler is too small.
+fast: Offer levels of quality. A render scale of 0.5 draws only a quarter of the pixels.
+sum: queue_free deletes, and remove_child only takes out | Entering a scene can take time as well | Players with weak computers are glad about a choice
+work: Let your game run for ten minutes, and note the memory each minute. It should stand still.
+? Why is VSync switched off while measuring? | Otherwise you measure the screen | Otherwise the graphics card is switched off | It hides the number of draw calls | With VSync the game waits for the next picture of the screen. | 1
+? The processor needs 4 ms and the graphics card 22 ms. What helps? | Less work for the graphics card | Shorter functions in the scripts | More memory for the processor | Only the slower side decides. | 1
+? 2,000 equal crates have 2,000 materials. What do you do? | Let them share one | Make the crates smaller | Add a light | Then they can be drawn together. | 2
+? 20,000 blades of grass should be drawn. What fits? | A MultiMesh | 20,000 nodes | A Timer | One order draws all blades. | 2
+? Which transparency is cheap for leaves? | Alpha Scissor | Full transparency | Glass | Each pixel is drawn fully or not at all. | 3
+? A house changes to a box at 45 metres. Which numbers must be equal? | The end of the house and the begin of the box | The width of the house and the width of the box | The materials of the house and of the box | Otherwise there is a gap or both are visible. | 4
+? Why is a huge land cut into parts? | Parts behind you are left out | Small meshes have no shadows | Each part gets its own colors | A single mesh is always drawn completely. | 5
+? A floor flickers in the distance. What do you switch on? | Mipmaps | Shadows | VSync | Smaller copies are used far away. | 6
+? A node was removed with remove_child. Is it gone from memory? | No, it still exists | Yes, at the next frame | Yes, if it has no children | queue_free deletes it. | 8
+? A render scale of 0.5 draws how many of the pixels? | A quarter | Half | All | Half of the width times half of the height. | 9
+project: Make a slow scene fast | optimization-in-godot-9-s2
+brief: Take a scene that is too slow: your own, or one that you fill with thousands of things. Make it at least twice as fast, and prove it with a table.
+must: A table shows frame time, graphics time, draw calls and triangles before you began | You named the bottleneck before you changed anything | Each change has its own row with the new numbers | The frame time is at most half of the first value | Two pictures from the same place show that nobody sees a difference | The memory stands still after five minutes | The player can choose between two levels of quality
+extra: Test it on a weaker computer or a phone | Find a change that made it slower, and explain why | A camera ride that measures by itself

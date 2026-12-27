@@ -11,14 +11,28 @@ import { InlineText } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
 import { LessonContent } from "./lesson-content";
 import { TaskPage } from "./task-page";
+import {
+  CourseChapters,
+  CourseFinish,
+  CourseIntro,
+  CourseProject,
+  CourseTest,
+  LessonRow,
+  testId,
+  useCoursePlan,
+} from "./course-page";
 import { GlossaryText } from "./terms";
 import { useInlineEditor } from "../admin/inline";
-import { indexEntry, useStructuredItem } from "./structured-content";
+import {
+  indexEntry,
+  useItemResult,
+  useStructuredItem,
+} from "./structured-content";
 import { awardGlossary, useRewardWallet } from "../rewards/service";
 import { certificate } from "../pro/downloads";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { Check, ChevronRight, Clock, Search } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 import "highlight.js/styles/github-dark.css";
 import {
   Badge,
@@ -31,7 +45,13 @@ import {
   inEnglish,
 } from "../../components/ui";
 import { useCatalog } from "./catalog";
-import { canRead, categories, type Path, type Role } from "./model";
+import {
+  canRead,
+  categories,
+  type LessonSummary,
+  type Path,
+  type Role,
+} from "./model";
 import { activityKey, useProgress } from "./progress";
 
 export function SearchBox({
@@ -300,19 +320,41 @@ export function Paths({ role }: { role: Role }) {
 export function PathDetail({ role }: { role: Role }) {
   const learner = useSession((state) => state.user?.name);
   const [certificateMessage, setCertificateMessage] = useState("");
-  const { id } = useParams();
+  const { id = "", part } = useParams();
   const { data, isPending } = useCatalog();
+  const { plan, isPending: planPending } = useCoursePlan(id);
+  const test = useItemResult(testId(id));
   const { activities } = useProgress();
   const locked = useCourseLock();
   const path = data?.paths.find((p) => p.id === id);
   const gemLocked = locked(path);
-  if (isPending)
+  if (isPending || planPending)
     return <div className="skeleton" aria-label={tr("Loading path")} />;
   if (!path) return <Heading title={tr("Path not found")} />;
-  const count = path.lessons.filter(
-    (l) =>
+  const done = (l: LessonSummary) =>
+    Boolean(
       activities[activityKey({ lesson: l.id, kind: "complete", index: 0 })],
-  ).length;
+    );
+  const count = path.lessons.filter(done).length;
+  const allowed = canRead(role, path.pro) && !gemLocked;
+  if (part && plan && allowed)
+    return part === "test" ? (
+      <CourseTest plan={plan} path={path} />
+    ) : (
+      <CourseProject plan={plan} path={path} />
+    );
+  const row = (l: LessonSummary) => (
+    <LessonRow
+      key={l.id}
+      lesson={l}
+      done={done(l)}
+      allowed={canRead(role, path.pro || l.pro) && !gemLocked}
+      gems={gemLocked}
+    />
+  );
+  // A course with a final test is finished only after it.
+  const finished =
+    count > 0 && count === path.lessons.length && (!plan || test.passed);
   return (
     <>
       <Link to="/paths" className="muted small">
@@ -323,24 +365,23 @@ export function PathDetail({ role }: { role: Role }) {
         <Badge pro={path.pro} />
       </Heading>
       {gemLocked && <CourseUnlock path={path} />}
+      {plan && <CourseIntro plan={plan} path={path} />}
       <Card>
         <div className="row">
-          <h2>{tr("Lessons")}</h2>
-          {hasFeature(role, "certificates") &&
-            count === path.lessons.length &&
-            count > 0 && (
-              <Button
-                onClick={() =>
-                  void certificate(path.id, {
-                    name: learner ?? "Game developer",
-                    path: path.title,
-                    date: new Date().toLocaleDateString(),
-                  }).catch((error) => setCertificateMessage(error.message))
-                }
-              >
-                {tr("Download certificate")}
-              </Button>
-            )}
+          <h2>{plan ? tr("Your progress") : tr("Lessons")}</h2>
+          {hasFeature(role, "certificates") && finished && (
+            <Button
+              onClick={() =>
+                void certificate(path.id, {
+                  name: learner ?? "Game developer",
+                  path: path.title,
+                  date: new Date().toLocaleDateString(),
+                }).catch((error) => setCertificateMessage(error.message))
+              }
+            >
+              {tr("Download certificate")}
+            </Button>
+          )}
         </div>
         {certificateMessage && <Status error>{certificateMessage}</Status>}
         <p>
@@ -353,42 +394,10 @@ export function PathDetail({ role }: { role: Role }) {
           value={path.lessons.length ? (100 * count) / path.lessons.length : 0}
           label={tr("Path progress")}
         />
-        {path.lessons.map((l) => {
-          const allowed = canRead(role, path.pro || l.pro) && !gemLocked;
-          return (
-            <div className="row list-item" key={l.id}>
-              <div>
-                <h3 lang="en" dir="auto">
-                  {l.title}
-                </h3>
-                <span className="bar muted small">
-                  <Clock size={14} />
-                  {tr("{minutes} min", { minutes: l.duration })}{" "}
-                  {activities[
-                    activityKey({ lesson: l.id, kind: "complete", index: 0 })
-                  ] && <Check size={16} />}
-                </span>
-              </div>
-              {gemLocked ? (
-                <span className="button" aria-disabled="true">
-                  <Locked>{tr("Gem course")}</Locked>
-                </span>
-              ) : (
-                <Link
-                  className="button"
-                  to={allowed ? "/lesson/" + l.id : "/pro"}
-                >
-                  {allowed ? (
-                    tr("Open lesson")
-                  ) : (
-                    <Locked>{tr("Plus or Pro")}</Locked>
-                  )}
-                </Link>
-              )}
-            </div>
-          );
-        })}
+        {!plan && path.lessons.map(row)}
       </Card>
+      {plan && <CourseChapters {...{ plan, path, row, done }} />}
+      {plan && allowed && <CourseFinish plan={plan} />}
     </>
   );
 }

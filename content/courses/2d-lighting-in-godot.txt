@@ -1,0 +1,42 @@
+intro: Light tells players where to look and how a place feels. With the same pictures, a room can be cosy, sad or dangerous. You light a cellar, a camp and a cave, and at the end you measure what your light costs.
+learn: Make a scene dark, and light it with lamps | Throw hard and soft shadows | Give flat pictures depth with normal maps | Light single layers and objects, and let things glow | Let day and night pass, and keep the light fast
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps
+before: You can open a Godot project and choose a node. The course Godot 4 Fundamentals shows it | Two tasks use a few lines of GDScript, which you can copy
+# Darkness, lamps and shadows | 1-3 | light-attenuation | light-source, occluder, shadow
+what: A CanvasModulate colors the whole picture dark. Lights add brightness to it, and occluders block the light.
+when: Use a PointLight2D for lamps and torches, and a DirectionalLight2D for the sun or the moon.
+how: The picture in Texture gives a light its shape. White parts shine, and black parts do not. Without a texture there is no light at all.
+stuck: The crate itself is dark? Its outline was drawn the other way round, so change the Cull Mode. A light that does not move with the hero lies below the wrong node.
+fast: Switch shadows on only for lights that need them. Soft filters look better, but cost more.
+sum: Dark blue looks like night, and black only hides things | Shadows need a light with Shadow on and an occluder | The rotation of a DirectionalLight2D counts, and its position does not
+work: Light a scene for three moods with the same pictures: a safe home, a place of danger, and an early morning.
+# Surfaces, layers and glow | 4-5 | sorting-layer | normal-map, bloom, sorting-layer
+what: Normal maps tell the light how a surface is shaped. Masks and layers decide which things a light reaches.
+when: Use a mask when only the hero should be bright, and a CanvasLayer when the background has a light of its own.
+how: A light and an object need the same number in their masks. Glow only appears where colors are brighter than white, so HDR has to be on.
+stuck: Nothing glows? Check HDR 2D, the intensity, the Canvas mode and Glow. The wall turns black with a normal map? Then the Height of the light is 0.
+fast: One light that reaches three groups is cheaper than three lights.
+sum: Red and green in a normal map store directions | The mask decides who gets light | Glow needs values above white
+work: Put a second hero into the scene that no lamp can light, like a ghost, and let only its eyes glow.
+# Time, air and speed | 6-7 | blending | blending, lerp, emission
+what: Scripts change light over time. Beams and dust make the air visible.
+when: Let light change when time or danger changes. Use beams at windows and holes in the roof.
+how: lerp mixes two colors by a number from 0 to 1. A picture with the Blend Mode Add only makes things brighter, as light does.
+stuck: The beam looks like white paint? Its Blend Mode is still Mix. Lamps are missing on a large picture? Godot gives each one at most 16 lights.
+fast: Cut large pictures into pieces, so that each piece has few lights. Measure before and after with the same view.
+sum: A bright picture is not a lamp, and needs a light as a child | One time value can control the sky, the lamps and the color | Fewer shadows and smaller lights save the most
+work: Let a storm pass over the scene: it gets darker, there are two flashes, and the light comes back.
+? What does a PointLight2D always need? | A texture | A script | A collision shape | The bright parts of the picture give the light. | 1
+? A CanvasModulate is white. What changes? | Nothing | Everything gets black | Only the hero gets bright | White leaves all colors as they are. | 1
+? What throws a shadow in 2D? | An occluder in the way of a light | Every sprite that is brighter than its background | A normal map on the wall behind it | The LightOccluder2D holds the outline. | 2
+? How do you turn the direction of moonlight? | With the rotation of the DirectionalLight2D | With the position of the DirectionalLight2D | With the size of its texture | It shines from the same side everywhere. | 3
+? What do the colors of a normal map store? | Directions of the surface | Colors that the lamp gives to the wall | Heights of the lamps above the wall | Red stands for left and right, green for up and down. | 4
+? Only the hero should get a light. What do you use? | The masks of the light and the hero | The size of the texture of the light | The order of the nodes in the scene | Both need the same number. | 4
+? HDR 2D is off. What happens to Glow? | Nothing begins to glow | Everything on the screen glows | Only the shadows get softer | Without HDR, no color can be brighter than white. | 5
+? A crystal is unshaded and bright, but the wall stays dark. What is missing? | A light below the crystal | A darker color for the wall | A script that makes it blink | A bright picture lights nothing. | 6
+? Which Blend Mode suits a beam of light? | Add | Mix | Subtract | Add only makes things brighter. | 7
+? Some lamps on a large wall are missing. Why? | One picture gets at most 16 lights | Two lamps with the same color cancel out | The wall has no normal map | Cut the wall into several pieces. | 7
+project: One place, day and night | 2d-lighting-in-godot-7-s2
+brief: Light one place of your own, such as a village, a cellar or a ship. It has to work by day and by night, and lead the player to one important spot without a word.
+must: The scene is dark, and still shows everything the player needs | At least three kinds of light: for example a lamp, the moon and something that glows | One light has shadows that move | One surface has a normal map | Day changes to night, by itself or with a key | The important place is the first one that a new viewer looks at. Ask somebody | You wrote down the drawing time before and after you made it faster
+extra: Dust or rain in a beam of light | A torch that the hero can switch off | A second place with the opposite mood

@@ -1,0 +1,50 @@
+intro: No computer can hold an endless world. The trick is to build only what is near, and to forget the rest at the right moment. You make worlds in 2D and 3D that never end, and that still run smoothly.
+learn: Split a world into chunks that come and go | Grow terrain from noise, and make it solid | Spread building over threads and frames | Hide the end of the world, and thin out grass, lamps and characters | Keep the memory within a budget, and measure a whole ride
+need: Godot 4.3 or newer with the Forward+ renderer | The project of each task, which you download above the steps
+before: The course GDScript for Beginners, or the same knowledge | The course Optimization in Godot helps, but is not needed
+# Chunks and terrain | 1-2 | noise-function | level-streaming, noise-function, terrain
+what: A chunk is a square piece of the world. Noise gives each place a height that is always the same.
+when: Use chunks when the world is larger than the view. Use noise when nobody can build it by hand.
+how: Divide the place of the player by the size of a chunk and round down. That is the number of the chunk. Build what is missing around it, and remove what is far.
+stuck: Empty places at the edge? Too few chunks are built around the player. The land looks like needles? The frequency of the noise is too high.
+fast: Only store what the player has changed. The rest can be built again from the noise.
+sum: The same seed gives the same world | A dictionary remembers gems that were taken | The shape for the physics needs the same heights as the picture
+work: Give each chunk its own color by its number. Walk, and watch which ones appear and disappear.
+# Without a jerk | 3-4 | thread | thread, level-of-detail, fog
+what: Building takes time. Threads and small portions keep it out of the way of the game.
+when: Use a thread for long calculations, and a time budget for many small steps that need the scene.
+how: A thread may work with its own values, but not with the nodes of the scene. It hands over its result with call_deferred.
+stuck: The game crashes at random? A thread has touched the scene. Gaps between chunks? A fine edge and a coarse one do not fit exactly.
+fast: Land that is far away needs a third of the triangles or less. Fog hides where it ends.
+sum: Watch the longest frame, and not only the average | Work until a millisecond is over, and go on in the next frame | Fog in the color of the sky makes the end invisible
+work: Double the distance of the view, and bring the frame time back to the old value.
+# Many things, far away | 5-7 | delta-time | object-pool, floating-origin, npc
+what: Grass, sparks, balls and villagers are only needed near the player.
+when: Thin out everything that the player cannot tell apart from a distance.
+how: Far villagers live only in every 30th frame, with 30 times the delta. So they get as far as the others.
+stuck: Far things move too slowly? delta was not multiplied. The robot trembles far from the center? Numbers get coarse there, so move the world back.
+fast: Use things again instead of making new ones, and set all of their values back.
+sum: Grass can end at 60 metres | Numbers are only exact near the middle of the world | Finding a way costs much, so do it rarely
+work: Put 3,000 villagers into a world, and keep the time for them below one millisecond.
+# Memory, light and numbers | 8-9 | level-streaming | memory, culling, benchmark
+what: A budget says how much may be in memory. A border with two distances keeps things from being loaded again and again.
+when: Set a budget before the world is finished. Measure a whole ride after each large change.
+how: Load at 20 metres and remove at 30. Between both, nothing happens, however often the player goes back and forth.
+stuck: Memory still grows? A variable or a list holds the picture, so it is not freed.
+fast: Let lamps fade with the distance, and switch their shadows off earlier.
+sum: The oldest map goes when the budget is full | Two distances prevent constant loading | The worst percent of the frames tells what players feel
+work: Drive through your world for one minute with a script. Write down the average and the worst percent.
+? How do you find the chunk in which the player stands? | Divide the position by the chunk size, and round down | Count the chunks from the start to the player in each frame | Multiply the position by the number of chunks | Rounding down also works for negative places. | 1
+? The player took a gem and comes back later. What remembers it? | A dictionary with the taken gems | The noise that made the land | A second camera above the chunk | The world itself is built anew each time. | 1
+? What does a lower frequency of the noise do? | It makes hills wider | It makes hills higher | It makes the game louder | High values give needles. | 2
+? What may a thread not do? | Change nodes of the scene | Calculate the heights of the land | Use variables of its own | Only the game itself may do that. | 3
+? A forest should grow in without a stop. How? | Plant trees until a millisecond is over, and go on later | Plant all trees in the first frame, before anyone can see it | Plant every tree in a thread of its own at the same time | The rest waits in a list. | 3
+? Which color should the fog have? | That of the sky at the horizon | A white that is brighter than the sky | That of the grass at your feet | Then nobody sees where the land ends. | 4
+? Villagers live only in every 30th frame. What else is needed? | 30 times the delta | 30 times the villagers | A thread for each | Otherwise they walk much too slowly. | 7
+? Why does a robot tremble 10,000 kilometres away? | Numbers get coarse far from the middle | The physics engine rests far from the camera | There are too many chunks between you and it | Move the world back to the player. | 6
+? Why is a village loaded at 20 and removed at 30 metres? | So that it does not come and go all the time | So that it needs less memory than its neighbors | So that the player sees it from further away | Between the two borders, nothing changes. | 8
+? What does the worst percent of the frames show? | Jerks that the average hides | How many frames were lost on the way | The part of the world that is too large | Players feel the slow frames. | 9
+project: A world without an end | large-worlds-in-godot-9-s2
+brief: Build an endless world in 2D or 3D that is worth a walk. After five minutes there should still be something new, and the game should still run smoothly.
+must: Chunks appear before the player sees the gap, and disappear behind them | The same seed gives the same world twice | The world has at least three kinds of places, for example forest, water and mountains | Something can be taken or changed, and it stays that way | The end of the view is hidden | The memory stands still during a walk of five minutes | A ride of one minute shows the average and the worst percent
+extra: Save the changes to a file | Characters who live in the world | A map that shows where you have been

@@ -2,12 +2,12 @@
 
 ## Exact next task
 
-Make the first courses complete, section 3 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md). 14 courses already have a video, pictures, questions and files for every task (`courses` in `e2e/video-courses.spec.ts`), but no course has all parts of section 3. It needs no recordings and no downloads.
+Bring the two short Godot and Blender starter courses to the same level, because their recorders exist: Godot 4 Fundamentals and Blender for Games. After that, 16 courses are complete.
 
-1. Read section 3, and compare it with one of these courses. Write down which parts are missing.
-2. Add them to the course page and its data: an introduction, what you will learn, the software and knowledge you need, the time, a summary for each lesson, a final test, and a final project with a list to check your own work. The words of the glossary can be linked.
-3. Write the texts for one course first, and look at it as a guest, a learner and an admin. Then write the others.
-4. Let `scripts/content-status.mjs` count a course as complete only when all parts are there and tested.
+1. Godot 4 Fundamentals has videos for all 6 tasks, but only 3 lessons. Add lessons 4 to 8: scenes and instances, input, a level with tiles, a menu, and the export. Blender for Games has 7 lessons, and no video yet.
+2. Record a video for every task with the recorders in `scripts/videos/godot` and `scripts/videos/blender`, with English and Arabic subtitles.
+3. Write `content/courses/<course id>.txt` for both, and run `node scripts/content-status.mjs`. It names every part that is missing.
+4. Then make new complete courses in the categories that have none: cutscenes, planning, and physics.
 
 Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
@@ -21,4 +21,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 072.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 073.

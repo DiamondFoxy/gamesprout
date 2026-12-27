@@ -49,10 +49,18 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Complete courses**
+
+- Nobody checks a final project or an assignment. Learners tick the points themselves, and the page says so.
+- The final projects were planned from the lessons, but not built from start to end by a person.
+- The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
+- The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
+- The other 29 courses can be learned, but are not complete. Most lack videos.
+
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 330 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 323 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

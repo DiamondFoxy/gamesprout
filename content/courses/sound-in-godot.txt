@@ -1,0 +1,42 @@
+intro: Switch the sound of a game off, and half of it is gone. You add everything that can be heard to a small game: coins, steps, a menu, a forest, an echo in a cave, and music that notices danger.
+learn: Play sounds at the right moment, and vary them | Give menus, doors and fights their sounds | Mix with buses, and let music make room for voices | Place sounds in 2D and in 3D | Let music react, and keep everything small and clean
+need: Godot 4.3 or newer, which is free | Headphones or speakers | The project of each task, which you download above the steps
+before: You know nodes, scenes and signals in Godot | You can read a short function in GDScript
+# Sounds for actions | 1-4 | sample-rate | sound-effect, pitch-variation, audio-source
+what: An AudioStreamPlayer plays a sound when your code says so. It is the answer of the game to the player.
+when: Every action that matters needs an answer. Play a hit only when something was really hit.
+how: A sound is a long row of numbers, 22,050 or more for each second. A new pitch plays them faster or slower.
+stuck: The sound is cut off? The player was a child of the coin and disappeared with it. It clicks at the end? The wave stops suddenly, so let it fade.
+fast: Use one player with several voices instead of many players.
+sum: Small changes in pitch hide the repetition | A rising row of tones feels like success | A sound without silence at its start feels quick
+work: Give three things in your own project a sound: one good, one bad and one neutral. Ask a friend to guess which is which without the picture.
+# Places and mixing | 5-7 | audio-attenuation | ambience, audio-bus, reverb
+what: Loops and single sounds make a place. Buses group sounds, so that you can set their volume together.
+when: Use a bus for music, one for effects and one for voices from the first day.
+how: A bus adds up its sounds, sends them through its effects, and hands them on. A compressor with a sidechain listens to another bus.
+stuck: The slider changes nothing? The player still uses the bus Master. The wind stops after some seconds? Loop was set, but Reimport was not pressed.
+fast: One reverb on a bus serves all sounds in the cave.
+sum: Random pauses make a forest natural | Music steps back when somebody speaks | A 2D player gets quieter with the distance, and a plain one does not
+work: Make a rainy street: a loop for the rain, a car now and then, and a voice for which everything else gets quieter.
+# 3D, music and size | 8-10 | crossfade | spatial-audio, adaptive-music, audio-format
+what: In 3D, a sound has a direction and a distance. Music can add layers, or change to another piece.
+when: Add drums when danger grows slowly. Change the piece on the beat when a fight begins.
+how: Both layers run at the same time from the start, and only their volume changes. So they are always in time.
+stuck: Two pieces are not in time? They need the same length and speed. A sound stays in the middle? The player is not a child of the thing that moves.
+fast: Store music as OGG in mono if both sides are equal. Limit the voices, so that a hundred coins do not crackle.
+sum: Unit Size decides how far a sound carries | Change music at the next bar, and not at once | WAV for short sounds, and OGG for long ones
+work: Write down the size of all sounds in a project. Make it half as large without a difference that you can hear.
+? A coin plays its sound and is removed at once. What do you hear? | Nothing, or only the beginning | The whole sound, but more quietly | The sound twice in a row | The player disappears together with the coin. | 1
+? Why do steps get a random pitch? | So that the repetition is not noticed | So that they are heard from further away | So that the files on the disk get smaller | The ear finds exact copies at once. | 2
+? A menu ticks twice with the mouse. Why? | Two signals play the same sound | The sound file contains two clicks | The mouse sends its position twice | Use only focus_entered, and give the focus with the mouse. | 3
+? When should the hit be heard? | Only when something was hit | At the start of every strike | A moment before the sword moves | The whoosh belongs to the strike, and the knock to the hit. | 4
+? What does a bus do? | It handles a group of sounds together | It loads all sounds before the game begins | It turns WAV files into OGG files | One slider then changes all music. | 6
+? Music gets quiet while a voice speaks. How is that called? | Ducking | Panning | Clipping | A compressor on the music listens to the voice. | 6
+? Which player gets quieter with the distance? | AudioStreamPlayer2D | AudioStreamPlayer | Timer | The plain one has no place in the world. | 7
+? The robot walks, but its hum stays in the middle. Why? | The player is not a child of the robot | The hum is too short for its way | The robot has no collision shape | Children move with their parent. | 8
+? Drums should come in when danger grows. How does it stay in time? | Both pieces run, and only the volume changes | The drums start from the beginning when danger comes | The calm piece stops, and the drums play alone | Equal length and speed are needed. | 9
+? A hundred coins crackle. What helps? | A limit for the voices and a lower volume | A longer pause at the end of the coin sound | A bus of its own for each of the coins | Many loud sounds together go beyond the maximum. | 10
+project: Sound for a whole scene | sound-in-godot-10-s2
+brief: Take a scene without sound, from this course or your own, and give it everything that can be heard. Someone with closed eyes should be able to tell what happens.
+must: Every action of the player has an answer that comes at once | Nothing that repeats sounds exactly the same twice | There is a background that you could listen to for five minutes | Music, effects and voices have their own bus | One place has a different room sound | The music reacts to something in the game | Nothing crackles, even when everything happens at the same time
+extra: Sliders for the volume that are saved | All sounds made by yourself, as in the course Sound Effects in Audacity | A captions switch for people who cannot hear

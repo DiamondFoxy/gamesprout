@@ -1,0 +1,50 @@
+intro: Luau is the language of Roblox. Your scripts run on a server that many players share, and that makes it special. You begin with a message, and end with a game with rounds in which everyone sees the same clock.
+learn: Use variables, conditions, loops and functions in Luau | Build and change the world with scripts | React to touches, keys and new players | Share code with modules and classes | Send messages between screen and server, and never trust the client
+need: Roblox Studio, which is free, on Windows or macOS | A free Roblox account to sign in
+before: Nothing. If you know another language, look out for two things: lists begin at 1, and blocks close with end
+# The language | 1-3 | for-loop | variable, loop, luau
+what: Variables keep values, conditions choose, and loops repeat. Each block begins with a word such as then or do, and closes with end.
+when: Use a number loop when you know how often, and while when you wait for something.
+how: Luau reads the script from top to bottom. --!strict in the first line lets Studio check the types.
+stuck: A red line at the very end of a script means that an end is missing above. Studio wants a second end? You wrote else if in two words.
+fast: Every endless loop needs task.wait. Without it, Studio stops answering.
+sum: Backticks with curly brackets put values into a text | elseif is one word | Both numbers of for i = 1, 3 are included
+work: Write a countdown from 10 to 1 with a pause of one second, and a message at the end.
+# Functions, tables and the world | 4-6 | dictionary | function, dictionary, index
+what: A function gives lines a name. A table is a list or a dictionary, and with loops both can build a world.
+when: Write a function when you need something twice. Build with a script when there are many similar parts.
+how: The first place in a list is 1. A new part appears only when it gets a parent, and that should be the last step.
+stuck: "Attempt to call a nil value" means that the function stands below the call. A name with a space needs square brackets.
+fast: Set size, color and place before the parent. Then the part is sent to the players only once.
+sum: # tells how many things are in a list | or gives a second value when the first is nil | Anchored parts do not fall
+work: Build a round wall of 20 parts with a loop. Change one number, so that it becomes a wall of 40.
+# Events, players and classes | 7-9 | class | event, library, class
+what: An event calls your function when something happens. Modules and classes keep code that many scripts use.
+when: Use an event instead of asking again and again. Use a module when two scripts need the same prices.
+how: Connect takes the name of the function without brackets. A colon hands the object itself to its method.
+stuck: One touch gives many events, because two feet touch many times. A variable such as busy lets only the first one through.
+fast: Tags find all things of one kind. One script then serves a hundred coins.
+sum: leaderstats must be written exactly like this | A Humanoid belongs to a character, so it tells players from other things | A module has to return exactly one value
+work: Make a pad that heals the player by 10 each second while they stand on it.
+# Server, safety and rounds | 10-12 | client-server-model | server, client, cheating
+what: The server decides and the screen shows. A RemoteEvent carries a message from one to the other.
+when: Everything that is worth something belongs to the server: coins, prices, damage and victory.
+how: The first value in an event on the server is always the player who sent it. Roblox adds it, so it cannot be faked. All other values can.
+stuck: Coins change on the screen, but not for the server? You changed them in a LocalScript. A button hangs? Then OnServerInvoke gave no answer.
+fast: Send only wishes, and not the whole state. Delete the things of a round with one folder.
+sum: The client may ask, and the server decides | Load and save inside pcall, because the network can fail | Never save when loading has failed
+work: Add a fourth item to the shop. Then try to buy it without enough coins, and check that the server refuses.
+? How do you close a block in Luau? | With end | With a curly bracket | With a colon | then, do and function all need an end. | 1
+? What does {"sword", "key"}[1] give? | sword | key | nil | Lists begin at 1 in Luau. | 5
+? How do you join two texts? | With .. | With + | With & | The plus sign is only for numbers. | 2
+? Studio does not answer any more. What is the likely reason? | An endless loop without task.wait | Too many comments in one script | A variable without a type | The loop never gives control back. | 3
+? A part was made by a script, but cannot be seen. What is missing? | Its Parent | Its name | A comment | Without a parent it is not in the world. | 6
+? A pad answers ten times to one step. What helps? | A variable that remembers that it is busy | A second script that listens as well | A pad that is larger than both feet | Both feet touch the pad several times. | 7
+? How must the folder for the leaderboard be named? | leaderstats | Leaderboard | stats | Roblox looks for exactly this name. | 8
+? What is the difference between cat.feed() and cat:feed()? | The colon hands cat to the function | The colon runs the function in the background | The colon is only another way to write a dot | Inside the function, cat is then called self. | 9
+? The client sends a price together with a wish. What does the server do? | It ignores it and uses its own price | It takes the price, because it was sent safely | It takes the lower one of the two prices | Players can change what their computer sends. | 11
+? Loading the coins has failed. What should not happen when the player leaves? | Saving | A message | Removing the character | Otherwise the old coins would be replaced by the start value. | 11
+project: A round-based game for friends | luau-for-beginners-12-s2
+brief: Build a game with rounds in which several players collect or avoid something. It has a small shop, and the server decides everything that counts.
+must: Rounds begin and end by themselves, and everyone sees the same time | The things of a round are removed when it ends | Points appear in the leaderboard | A shop sells at least two items, and the server checks the money | A pad or a tool changes something about the player for a limited time | At least one ModuleScript holds values that two scripts use | Output shows no red line during three rounds
+extra: Save the coins in a published game | A map that is built by a script | A second kind of round

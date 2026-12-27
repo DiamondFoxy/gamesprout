@@ -1150,6 +1150,158 @@ export const diagrams = {
     ) +
     text(180, 332, "born", O, 18) +
     text(560, 120, "gone", D, 18),
+  // Diagrams for the chapters of the courses
+  script:
+    box(60, 130, 150, 90, "index.html", G) +
+    ["player.js", "star.js", "game.js"]
+      .map(
+        (n, i) =>
+          box(400, 40 + i * 100, 160, 64, n, B) +
+          arrow(216, 175, 392, 72 + i * 100, D, 3) +
+          text(300, 86 + i * 78, i + 1, G, 18),
+      )
+      .join(""),
+  breakpoint:
+    range(
+      5,
+      (i) =>
+        `<rect x="150" y="${70 + i * 48}" width="${[260, 330, 300, 220, 280][i]}" height="22" rx="6" fill="${i === 2 ? G : D}" fill-opacity="${i > 2 ? 0.35 : 1}"/>` +
+        text(112, 88 + i * 48, i + 1, D, 18),
+    ) +
+    dot(76, 177, "#FF6B6B", 12) +
+    text(500, 184, "stops here", G, 18) +
+    text(320, 332, "before this line runs", T, 18),
+  "light-attenuation":
+    range(
+      5,
+      (i) =>
+        `<circle cx="150" cy="180" r="${130 - i * 26}" fill="${O}" fill-opacity="${r(0.08 + i * 0.05)}"/>`,
+    ) +
+    dot(150, 180, T, 9) +
+    axes(330, 280, 270, 210, "distance", "light") +
+    path("M330 90 C350 220 420 265 540 278", G, 6) +
+    line(540, 100, 540, 280, D, 2, "6 8") +
+    text(540, 90, "range", D, 16),
+  blending: [
+    ["Mix", "#A9782F", 170],
+    ["Add", "#FFF0C2", 470],
+  ]
+    .map(
+      ([n, c, x]) =>
+        `<circle cx="${x - 36}" cy="170" r="72" fill="${n === "Add" ? "#C98A2B" : O}"/><circle cx="${x + 36}" cy="170" r="72" fill="${n === "Add" ? "#3F78B5" : B}"/>` +
+        path(
+          `M${x} 107.6 A72 72 0 0 1 ${x} 232.4 A72 72 0 0 1 ${x} 107.6 Z`,
+          c,
+          0,
+          n === "Add" ? c : "#B5B4A9",
+          1,
+        ) +
+        text(x, 300, n, n === "Add" ? G : D),
+    )
+    .join(""),
+  "shadow-cascade":
+    dot(70, 180, T, 9) +
+    [
+      [160, G, "sharp"],
+      [310, B, ""],
+      [570, D, "rough"],
+    ]
+      .map(([x, c, n], i) => {
+        const p = [70, 160, 310][i];
+        const h = (v) => (v - 70) * 0.27;
+        return (
+          path(
+            `M${p} ${180 - h(p)} L${x} ${r(180 - h(x))} V${r(180 + h(x))} L${p} ${180 + h(p)} Z`,
+            c,
+            3,
+            c,
+            0.2,
+          ) + text((p + x) / 2 + (i ? 0 : 6), 344, n, c, 18)
+        );
+      })
+      .join("") +
+    text(70, 220, "camera", D, 16),
+  timeline:
+    line(80, 280, 580, 280, D, 3) +
+    [
+      ["voice", 90, 210, B, 60],
+      ["text", 90, 228, G, 120],
+      ["voice", 330, 180, B, 60],
+      ["text", 330, 200, G, 120],
+    ]
+      .map(([n, x, w, c, y]) => box(x, y, w, 44, n, c))
+      .join("") +
+    arrow(260, 200, 260, 276, O, 3) +
+    text(260, 316, "now", O, 18) +
+    text(580, 310, "time", D, 16),
+  seam:
+    [
+      [1, 0],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [3, 1],
+      [1, 2],
+    ]
+      .map(([x, y]) =>
+        box(330 + x * 66, 70 + y * 66, 66, 66, "", y === 1 && x === 1 ? G : B),
+      )
+      .join("") +
+    path(
+      "M80 150 L160 110 L240 150 V240 L160 280 L80 240 Z M80 150 L160 190 L240 150 M160 190 V280",
+      B,
+      4,
+      B,
+      0.15,
+    ) +
+    path("M160 190 L240 150 V240", G, 6) +
+    arrow(262, 196, 316, 196, D, 3),
+  "draw-call": [
+    ["6 materials", 6, 80],
+    ["1 material", 1, 370],
+  ]
+    .map(
+      ([n, c, x]) =>
+        range(
+          6,
+          (i) =>
+            `<rect x="${x + (i % 3) * 64}" y="${70 + Math.floor(i / 3) * 64}" width="54" height="54" rx="6" fill="${c === 1 ? G : [G, B, O, D, T, "#FF6B6B"][i]}"/>`,
+        ) +
+        text(x + 92, 236, n) +
+        text(
+          x + 92,
+          280,
+          c + (c > 1 ? " orders" : " order"),
+          c > 1 ? O : G,
+          24,
+        ),
+    )
+    .join(""),
+  "global-illumination":
+    line(90, 70, 90, 300, "#FF6B6B", 12) +
+    line(90, 300, 560, 300, T, 8) +
+    dot(330, 60, O, 18) +
+    arrow(316, 78, 104, 190, O, 4) +
+    arrow(104, 196, 330, 292, "#FF6B6B", 4, "10 8") +
+    box(330, 230, 80, 66, "", "#FF6B6B", 0.35) +
+    text(470, 190, "red light", "#FF6B6B", 18) +
+    text(470, 214, "from the wall", "#FF6B6B", 18),
+  "level-streaming":
+    ring(260, 180, 90, G, 4) +
+    ring(260, 180, 145, O, 4, "10 8") +
+    dot(260, 180, T, 10) +
+    text(440, 150, "load: 20 m", G, 20, "start") +
+    text(440, 220, "remove: 30 m", O, 20, "start") +
+    arrow(300, 206, 400, 250, D, 3) +
+    arrow(400, 262, 300, 218, D, 3),
+  "tone-mapping":
+    axes(110, 290, 460, 240, "light in the scene", "screen") +
+    line(110, 110, 560, 110, D, 2, "6 8") +
+    text(560, 98, "white", D, 16, "end") +
+    path("M110 290 L200 110 H540", O, 4) +
+    path("M110 290 C190 150 300 122 540 114", G, 6) +
+    text(250, 86, "cut off", O, 18) +
+    text(400, 168, "keeps details", G, 18),
   // Publishing
   roadmap:
     line(80, 180, 560, 180, D, 5) +

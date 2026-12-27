@@ -3,6 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, globSync, readFileSync, writeFileSync } from "node:fs";
 import { format } from "prettier";
+import { planProblems, readCourse } from "../src/features/learning/course.ts";
 
 const json = (file) => JSON.parse(readFileSync(file, "utf8"));
 /** What the owner wants, and the courses that count for it now. */
@@ -159,18 +160,68 @@ const pictures = globSync("public/learning/photo/**/*.{jpg,png,webp}").length;
 const extras = globSync("public/{tours,learning/video}/*.mp4").length;
 const lessons = courses.reduce((sum, course) => sum + course.lessons, 0);
 const chapters = tasks.filter(({ kind }) => kind === "chapter").length;
+
+/**
+ * Why a course is not complete by section 3 of the brief. It needs its plan, and each
+ * task needs a checked video, pictures, steps, mistakes and questions.
+ */
+const checked = new Set(done.map(({ id }) => id));
+const missing = (path) => {
+  const file = `content/courses/${path.id}.txt`;
+  if (!existsSync(file)) return ["introduction, chapters, final test, project"];
+  const plan = readCourse(path.id, readFileSync(file, "utf8"));
+  const problems = planProblems(plan, path.lessons.length);
+  for (const [index, lesson] of path.lessons.entries())
+    for (const step of [1, 2]) {
+      const task = json(
+        `content/learning/tutorials/${lesson.id}-s${step}.json`,
+      );
+      const name = `${index + 1}-s${step}`;
+      if (!checked.has(task.id)) problems.push(`${name}: video`);
+      if (!task.what.image.startsWith("/learning/"))
+        problems.push(`${name}: picture`);
+      if (task.questions.length < 3) problems.push(`${name}: questions`);
+      for (const how of Object.values(task.how)) {
+        if (how.steps.length < 3) problems.push(`${name}: steps`);
+        if (!how.mistakes.length) problems.push(`${name}: mistakes`);
+      }
+    }
+  for (const chapter of plan.chapters)
+    if (
+      !path.lessons
+        .slice(chapter.from - 1, chapter.to)
+        .some(({ id }) => existsSync(`public/learning/files/${id}-s1.zip`))
+    )
+      problems.push(`${chapter.title}: files`);
+  if (!existsSync(`public/learning/files/${plan.project.start}.zip`))
+    problems.push("files of the project");
+  return problems;
+};
+const states = json("src/features/learning/device-data.json").paths.map(
+  (path) => ({ title: path.title, problems: missing(path) }),
+);
+const complete = states.filter(({ problems }) => !problems.length);
+for (const { title, problems } of states)
+  if (
+    problems.length &&
+    existsSync("content/courses") &&
+    problems[0] !== "introduction, chapters, final test, project"
+  )
+    console.log(`Not complete: ${title}: ${problems.slice(0, 5).join("; ")}`);
 const table = (rows) => rows.map((row) => `| ${row.join(" | ")} |`).join("\n");
 
+const isComplete = new Set(complete.map(({ title }) => title));
 const course = `# Course status
 
 Made by \`node scripts/content-status.mjs\`. Do not edit by hand.
 
-**No course is complete by the new brief yet.** It asks for a video for every task, a final test, a final project, starter files and more. The courses below can be learned from start to end, but lack those parts.
+A course is **complete** when it has all parts of section 3 of the brief: an introduction, goals, requirements, chapters with an explanation, a diagram, a summary and an assignment, a checked video with subtitles for every task, steps with pictures, common mistakes, questions, files to download, a final test and a final project. The script checks each part.
 
 ${table([
   ["What", "Now", "Goal"],
   ["---", "---", "---"],
-  ["Courses", courses.length, "100 to 150"],
+  ["**Complete courses**", complete.length, "100 to 150"],
+  ["All courses that can be learned", courses.length, ""],
   ["Lessons in the courses", lessons, ""],
   ["Chapter sections", chapters, ""],
   [
@@ -186,16 +237,20 @@ ${table([
 ## By category
 
 ${table([
-  ["Category", "Now", "Goal", "Courses"],
-  ["---", "---", "---", "---"],
+  ["Category", "Complete", "All", "Goal", "Courses"],
+  ["---", "---", "---", "---", "---"],
   ...plan.map(([name, goal, titles]) => [
     name,
+    titles.filter((title) => isComplete.has(title)).length,
     titles.length,
     goal,
-    titles.join(", ") || "none",
+    titles
+      .map((title) => (isComplete.has(title) ? `**${title}**` : title))
+      .join(", ") || "none",
   ]),
   [
     "**Total**",
+    complete.length,
     courses.length,
     plan.reduce((sum, [, goal]) => sum + goal, 0),
     "",
@@ -246,5 +301,5 @@ for (const [name, text] of Object.entries(files)) {
   } else writeFileSync(name, next);
 }
 console.log(
-  `${courses.length} courses, ${tasks.length} tasks, ${done.length} task videos, ${glossary} terms.`,
+  `${courses.length} courses, ${complete.length} complete, ${tasks.length} tasks, ${done.length} task videos, ${glossary} terms.`,
 );

@@ -1,0 +1,50 @@
+intro: Movement tells who a figure is before it says a word. You teach Pip to breathe, walk, run and jump in Blender. Then you bring everything into Godot, blend it, and make a crowd of 1000 figures fast.
+learn: Make a loop from a few strong poses | Shape time with animation curves | Export many movements in one file, and blend them | Keep feet on the ground, and share movements between figures | Animate a crowd without a slow game
+need: Blender 5.3 or newer, and Godot 4.3 or newer. Both are free | A mouse, and best a keyboard with a number pad | The files of each task, which you download above the steps
+before: You can choose and turn a bone in Blender. The last chapter of Character Modeling in Blender shows it | The second half uses GDScript that you can copy
+# Poses and loops | 1-2 | in-between | keyframe, walk-cycle, anticipation
+what: An animation is a row of poses. The computer calculates the pictures between them.
+when: Plan the most important poses first: the contact of a step, the crouch before a jump, the landing.
+how: A walk is two poses that are mirrored and repeated. The last pose is the first one again, so the loop has no jump.
+stuck: A foot drags through the ground? The passing leg needs a stronger bend. A movement is gone after opening the file? Click the shield, because Blender forgets what nobody uses.
+fast: Copy a pose and paste it mirrored. That is half of the work for a walk.
+sum: In a run, both feet leave the ground | A crouch announces the jump | Root carries the whole body up and down
+work: Make a tired walk: slower, with a bent back and lower feet.
+# Curves and keys | 3-4 | easing | animation-curve, root-motion, easing
+what: Curves show how a value changes between two keys. Their shape decides whether a jump looks real.
+when: Open them when the poses are right, but the movement still looks like a machine.
+how: A body leaves the ground quickly, gets slower at the top and falls faster and faster. In the curve this is a rounded hill.
+stuck: Feet sink into the ground between two keys? Look at each frame, and set a key only for Root.
+fast: Reduce the keys when the movement is finished. A walk with 468 keys looks like one with 5,040.
+sum: Two good poses can have a bad way between them | Ease out begins quickly, and ends slowly | A leap that carries the figure moves Root itself
+work: Let a ball bounce three times with curves only, each time lower.
+# Into the engine | 5-8 | lerp | gltf, blend-tree, retargeting
+what: One file holds the figure and all its movements. The engine blends between them.
+when: Blend by speed for walking and running, and with a short time for jumps.
+how: The faster the figure moves, the faster the steps are played. So the feet stay on their place.
+stuck: A movement is missing? It had no shield. Pip walks one step and stops? The loop mode is not set. The leap goes the wrong way? Turn it with the figure.
+fast: Remove bones that never move, and switch compression on in the import.
+sum: Movements that are blended need the same length | Measure how far a foot goes back, and you know the speed | Another figure needs its way scaled to its legs
+work: Add a sixth movement to the file, such as waving, and give it a key in Godot.
+# Crowds | 9-10 | frustum-culling | level-of-detail, npc, instancing
+what: Bones cost time on the processor. A crowd needs fewer of them, less often.
+when: Think about it from about 50 figures on. For three, it does not matter.
+how: Near figures move in each frame, and far ones in every fourth, with four times the time. The furthest ones are frozen poses in a MultiMesh.
+stuck: All walk in step? Let each group begin with another pose. Figures at the edge stand still? The box around them is too small.
+fast: Measure first whether triangles or bones are the brake.
+sum: What nobody sees does not have to move | Eight frozen poses are enough for a walking crowd | 1000 figures can take a tenth of the time
+work: Show 300 figures that do three different things, and note the frame time.
+? What does the computer calculate in an animation? | The pictures between two keys | The most important poses of the figure | The number of bones that it needs | You set the poses, and it fills the rest. | 1
+? Why does a loop jump at its end? | First and last pose are different | It has more than 24 frames in a second | Both feet touch the ground | They have to be the same. | 1
+? What tells a run from a fast walk? | A moment without a foot on the ground | Arms that swing against the legs | Steps that are longer than a meter | In a walk, one foot always stands. | 2
+? What is the crouch before a jump good for? | It prepares the viewer and gives strength | It hides that keys are missing in the flight | It makes the file of the movement smaller | That is called anticipation. | 2
+? A falling body gets faster. What does its curve do? | It gets steeper | It gets flatter | It repeats itself | Steep means that much changes in little time. | 3
+? Blender forgets a movement that nobody uses. What protects it? | The shield beside its name | A key in every single frame | A name in capital letters | It keeps the action in the file. | 1
+? Feet slide over the ground. What do you adjust? | The speed of the steps to that of the figure | The size of the figure to that of the ground | The number of bones in each of the legs | Measure how far a foot goes back. | 7
+? What does root motion do? | The animation moves the figure itself | The code moves the figure to its goal | The first bone is locked in its place | The way of the root bone is added to its position. | 7
+? Mo has longer legs than Pip and sinks into the ground. What helps? | Scale the ways of his skeleton | Give him a shorter animation | Play the jump more slowly | The lowering of Root fits only Pip. | 8
+? Far figures move in every fourth frame. What else do they need? | Four times the time | Four times the bones | A light | Otherwise they walk in slow motion. | 10
+project: A figure with a life of its own | animation-in-blender-and-godot-10-s2
+brief: Give a figure a character through movement alone: proud, shy, old or crazy. Someone who sees it without sound should find the right word.
+must: You chose one word for the character, and wrote it down before you began | Standing, walking and running are your own movements, and fit this word | Each of them repeats without a jump | The jump has a preparation, a flight and a landing | In Godot, the movements blend, and the feet do not slide at any speed | Two of three viewers name your word or one like it | 50 copies run without a jerk
+extra: A movement that is only played sometimes, such as scratching the head | The same movements on a second figure | A small dance

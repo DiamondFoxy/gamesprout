@@ -1,0 +1,42 @@
+intro: Many beautiful models cannot be used in a game, because they are wasteful. You get a well with 46,592 triangles and make it light, step by step. Then you fill a village, a town and a forest with such models, and measure the difference.
+learn: Read what a model costs | Remove what nobody sees, and dissolve flat areas | Bring many materials into one | Make shapes for the distance, and export them together | Replace far things with pictures, and pack and stream textures
+need: Blender 5.3 or newer, and Godot 4.3 or newer with the Forward+ renderer. Both are free | The files of each task, which you download above the steps
+before: You know Edit Mode in Blender, for example from Blender for Games | A few tasks use GDScript that you can copy
+# A light model | 1-2 | quad | vertex, polygon-count, mesh
+what: Every point of a model costs memory and time. Many of them lie doubled, under the ground or in flat areas.
+when: Clean a model when its shape is finished, and before you give it textures.
+how: Merge by Distance joins points in the same place. Limited Dissolve removes edges between faces that lie flat.
+stuck: Small parts melt together? The distance is too large. Round parts get corners? The angle is larger than the one between two sides.
+fast: Begin with what costs most. Statistics shows it at once.
+sum: The outline has to stay, and everything else may go | 32 sides are enough for a round wall | What lies under the ground is never seen
+work: Take a model that you have downloaded with a license that allows it, and halve its triangles without a visible change.
+# One material and far shapes | 3-5 | draw-call | draw-call, level-of-detail, hlod
+what: Each material is an own order to the graphics card. Shapes for the distance save triangles.
+when: Use one material when a model has only plain colors. Make far shapes for models that stand there often.
+how: The colors move into the corners of the faces. Three shapes lie in one file, and the engine shows the one that fits the distance.
+stuck: Baked colors are dark? Direct and Indirect were still on. Wells disappear? The end of one shape has to be the beginning of the next.
+fast: Join whole blocks of houses for the distance. A town then has 542 draw calls instead of 2,771.
+sum: Six materials are six orders for each copy | Compare numbers with the same view | Far shapes only have to be right from far away
+work: Give a model of your own two far shapes. Find the distance at which nobody notices the change.
+# Pictures and shaders | 6-8 | backface-culling | impostor, texture-resolution, normal-map
+what: A picture can stand for a tree, one texture can hold three, and a budget keeps all of it under control.
+when: Use impostors for forests, and streaming when large pictures are only needed nearby.
+how: Red, green and blue of one picture hold occlusion, roughness and metal. The graphics card then reads one picture instead of three.
+stuck: Metal and rust are exchanged? The order of the colors is wrong. A gray box around the tree? The background was not transparent.
+fast: Height and clearcoat cost much, and a normal map costs little.
+sum: An impostor always turns to the camera | Memory depends on what is near, and not on the size of the game | A list of the most expensive models tells you where to begin
+work: Set a budget for your project: triangles per model, materials per model and the size of textures. List what breaks it.
+? Vertices of a model lie doubled. What removes them? | Merge by Distance | Limited Dissolve | Shade Auto Smooth | Points in the same place become one. | 1
+? What may be deleted without a visible change? | Faces under the ground | Every second edge of the outline | The front of the roof | Nobody ever sees them. | 1
+? What does Limited Dissolve remove? | Edges in flat areas | Points that lie in the same place | Faces that nobody can see | Its angle says how flat they must be. | 2
+? Why do six materials cost more than one? | Each one needs its own draw call | Each one needs its own light in the scene | Each one doubles the number of triangles | 200 wells then need many more orders. | 3
+? Baked colors have shadows in them. What was wrong? | Direct and Indirect were switched on | The render engine was set to Cycles | The model had only one material | Only Color may be chosen. | 3
+? What does a far shape need? | The right outline from far away | The same number of triangles as before | A texture that is twice as large | The change should not be noticed. | 5
+? What is HLOD? | One mesh for a whole group in the distance | One texture for all models in the project | One light that reaches the whole town at once | It saves draw calls and triangles together. | 5
+? How many triangles does an impostor of a tree have? | Two | 2,000 | None | It is a flat square with a picture. | 6
+? Occlusion, roughness and metal are gray pictures. How are they packed? | Into red, green and blue of one picture | One below the other in a picture three times as high | Into three materials that share one shader | One picture is read instead of three. | 7
+? Which effect was expensive in the street? | Height | Normal Map | The color | It calculates several steps for each pixel. | 8
+project: A place with a budget | model-and-texture-optimization-8-s2
+brief: Build a small place, such as a market, a harbor or a camp, from at least five different models. It has a budget, and your report proves that you keep it.
+must: You wrote the budget down first: triangles, materials and memory | Each model has one material, or a reason for a second one | No model has faces that can never be seen | Models that stand there more than ten times have far shapes or an impostor | A list shows the cost of each model, and none is above the budget | Numbers before and after are in a table, measured from the same place | Two pictures show that the place looks the same
+extra: Night with lamps that fade out with distance | One picture for all props | A version for phones with half the budget
