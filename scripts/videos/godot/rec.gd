@@ -450,7 +450,7 @@ func act(op: Array):
 				edit.select(hit.y, hit.x, hit.y, hit.x + op[1].length())
 				await wait(0.6)
 				return
-			edit.select(int(op[1]) - 1, int(op[2]), int(op[3]) - 1, int(op[4]) if op[4] >= 0 else edit.get_line(int(op[3]) - 1).length())
+			edit.select(int(op[1]) - 1, int(op[2]) if op[2] >= 0 else edit.get_line(int(op[1]) - 1).length(), int(op[3]) - 1, int(op[4]) if op[4] >= 0 else edit.get_line(int(op[3]) - 1).length())
 			await wait(0.6)
 		"plain": hide_ring()
 		"output": # The panel below, where print writes.

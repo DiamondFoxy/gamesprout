@@ -1,0 +1,145 @@
+{
+  "id": "large-worlds-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Memory and borders: Give memory a budget",
+  "parent": "large-worlds-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Keep only the newest maps, and forget the oldest ones.",
+    "why": "What is loaded has to go away again. Otherwise each game crashes at some point, only later on a large computer.",
+    "result": "Memory that grows and then stands still.",
+    "image": "/learning/tasks/large-worlds-in-godot-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Memory budget",
+      "breadcrumb": [["Script", "maps.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-8-s1-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the pictures in memory ended at about 113 instead of 181 MB. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_performance.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and watch Pictures in memory.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-8-s1-1.jpg",
+          "see": "The number grows with every map.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open maps.gd. Each map has 1024 by 1024 points, which are 4 megabytes.",
+          "where": "Script ▸ maps.gd ▸ draw_map",
+          "image": "/learning/photo/godot/large-worlds-in-godot-8-s1-step2.jpg",
+          "caption": ["So set a budget. Here it is 8 maps, about 32 megabytes."]
+        },
+        {
+          "action": "When there are more than 8, free the oldest one and take it out of the list.",
+          "where": "Script ▸ maps.gd ▸ _process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-8-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif maps.size() > 8:\n\t\tvar oldest: int = maps.keys()[0]\n\t\tmaps[oldest].queue_free()\n\t\tmaps.erase(oldest)"
+          },
+          "highlight": [
+            {
+              "label": "The budget",
+              "box": [23.83, 53.19, 27.81, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-8-s1-3.jpg",
+          "see": "It stops at 8 maps.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The number stays the same, however long you fly.",
+      "mistakes": [
+        {
+          "problem": "The memory still grows.",
+          "fix": "Something else holds the picture, for example a variable or an array. It is only freed when nobody uses it."
+        },
+        {
+          "problem": "Maps disappear in front of me.",
+          "fix": "The budget is smaller than what the camera sees. Raise it, or make the maps smaller."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How do you find the right budget?",
+      "options": [
+        "Test on the weakest device that you want to support",
+        "Take all memory of your own computer",
+        "Ask the graphics card at night"
+      ],
+      "correct": 0,
+      "explanation": "Other programs need memory as well. Leave clearly more room than you think you need.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Memory budget?",
+      "options": [
+        "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ Default Texture Filter",
+        "Project ▸ Project Settings ▸ Rendering ▸ Environment ▸ Defaults ▸ Default Clear Color",
+        "Script ▸ maps.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ maps.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and watch Pictures in memory.",
+        "Open maps.gd. Each map has 1024 by 1024 points, which are 4 megabytes.",
+        "When there are more than 8, free the oldest one and take it out of the list.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and watch Pictures in memory. 2. Open maps.gd. Each map has 1024 by 1024 points, which are 4 megabytes. 3. When there are more than 8, free the oldest one and take it out of the list. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-8-s1.zip"
+}

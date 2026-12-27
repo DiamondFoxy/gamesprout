@@ -1,0 +1,162 @@
+{
+  "id": "large-worlds-in-godot-9-s2",
+  "kind": "tutorial",
+  "title": "Night and numbers: Measure a whole ride",
+  "parent": "large-worlds-in-godot-9",
+  "order": 2,
+  "what": {
+    "goal": "Record ten seconds of a flight, and show the average, the worst percent and the longest frame.",
+    "why": "An average hides jerks. With three numbers and the same ride each time, you can compare honestly.",
+    "result": "A small test that you can use for every world.",
+    "image": "/learning/tasks/large-worlds-in-godot-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Frame-time analysis",
+      "breadcrumb": [["Script", "ride.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-9-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the average was 0.59 ms, the worst percent 1.39 ms, and the longest frame 46 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_performance.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and look at Frame.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-9-s2-1.jpg",
+          "see": "A short time, although the flight jerks.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add a Node named Ride to Main, with a script without a template. Write down the time of each frame.",
+          "where": "Script ▸ ride.gd",
+          "image": "/learning/photo/godot/large-worlds-in-godot-9-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var frames: Array[float] = []\nvar time := 0.0\n\nfunc _process(delta):\n\ttime += delta\n\tif time < 1.0 or time > 11.0:\n\t\treturn\n\tframes.append(delta * 1000.0)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "After each hundred frames, sort the times and work out average and worst percent.",
+          "where": "Script ▸ ride.gd ▸ _process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-9-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif frames.size() % 100 == 0:\n\t\tvar sorted := frames.duplicate()\n\t\tsorted.sort()\n\t\tvar sum: float = sorted.reduce(func(a, b): return a + b)\n\t\tvar worst: float = sorted[int(sorted.size() * 0.99)]"
+          },
+          "highlight": [
+            {
+              "label": "The worst 1 %",
+              "box": [23.83, 63.19, 41.33, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Show all three values.",
+          "where": "Script ▸ ride.gd ▸ _process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-9-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t$\"../Hud/Result\".text = \"Average: %.2f ms\\nWorst 1 %%: %.2f ms\\nLongest: %.0f ms\" % [\n\t\t\tsum / sorted.size(), worst, sorted[-1]]"
+          },
+          "caption": [
+            "Show the average, the worst percent, and the longest frame together."
+          ]
+        },
+        {
+          "action": "Press F6 and wait for ten seconds.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-9-s2-4.jpg",
+          "see": "A very good average, and a longest frame that is many times longer.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Two runs in a row give similar numbers.",
+      "mistakes": [
+        {
+          "problem": "The first second ruins everything.",
+          "fix": "Loading does not belong to the ride. The script begins to count after one second."
+        },
+        {
+          "problem": "The numbers differ from run to run.",
+          "fix": "Close other programs, and take the middle of three runs."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Average 2 ms, longest frame 80 ms. What does the player feel?",
+      "options": ["Jerks", "A perfectly smooth game", "Nothing at all"],
+      "correct": 0,
+      "explanation": "80 ms are five missing pictures at 60 pictures in a second. Everybody sees this.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Frame-time analysis?",
+      "options": [
+        "Scene dock ▸ Right-click node ▸ Attach Script",
+        "Script ▸ ride.gd",
+        "Scene dock ▸ + ▸ TileMapLayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ ride.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and look at Frame.",
+        "Add a Node named Ride to Main, with a script without a template. Write down the time of each frame.",
+        "After each hundred frames, sort the times and work out average and worst percent.",
+        "Show all three values."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and look at Frame. 2. Add a Node named Ride to Main, with a script without a template. Write down the time of each frame. 3. After each hundred frames, sort the times and work out average and worst percent. 4. Show all three values.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-9-s2.zip"
+}

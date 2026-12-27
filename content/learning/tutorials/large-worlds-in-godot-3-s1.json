@@ -1,0 +1,160 @@
+{
+  "id": "large-worlds-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Without a jerk: Build in the background",
+  "parent": "large-worlds-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Let another thread build new chunks while the game goes on.",
+    "why": "One slow frame is felt more than a slightly lower average. New chunks are the most common reason for it.",
+    "result": "A smooth flight over an endless land.",
+    "image": "/learning/tasks/large-worlds-in-godot-3-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "WorkerThreadPool",
+      "breadcrumb": [["Script", "land.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-3-s1-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the longest frame went from about 50 to 3 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and wait for the flight.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s1-1.jpg",
+          "see": "It jerks each time a new row begins.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open land.gd and find order. It builds the chunk at once.",
+          "where": "Script ▸ land.gd ▸ order",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Everything waits",
+              "box": [23.83, 49.86, 24.45, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Add a list of running tasks, and tidy it up in each frame.",
+          "where": "Script ▸ land.gd ▸ above _ready, and at the beginning of _process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var tasks: Array[int] = []\n\n# at the beginning of _process:\n\tfor task in tasks.duplicate():\n\t\tif WorkerThreadPool.is_task_completed(task):\n\t\t\tWorkerThreadPool.wait_for_task_completion(task)\n\t\t\ttasks.erase(task)"
+          },
+          "caption": ["In each frame, take the finished ones off the list."]
+        },
+        {
+          "action": "Hand the work over. Only the game itself may add nodes, so show_chunk is called deferred.",
+          "where": "Script ▸ land.gd ▸ order",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func order(place: Vector2i):\n\ttasks.append(WorkerThreadPool.add_task(func():\n\t\tshow_chunk.call_deferred(place, build(place))))"
+          },
+          "highlight": [
+            {
+              "label": "In the background",
+              "box": [23.83, 77.92, 37.97, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s1-4.jpg",
+          "see": "The longest frame is many times shorter.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The flight is smooth, and new land still appears in time.",
+      "mistakes": [
+        {
+          "problem": "The game crashes at random.",
+          "fix": "The thread touches nodes of the scene. It may only work with its own values, and hand over the result."
+        },
+        {
+          "problem": "I see holes in front of me.",
+          "fix": "The chunks are ready too late. Raise NEAR, so that they are ordered earlier."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What may a thread not do by itself?",
+      "options": [
+        "Add nodes to the running scene",
+        "Work with numbers",
+        "Build a mesh"
+      ],
+      "correct": 0,
+      "explanation": "The scene belongs to the main thread. call_deferred lets it do the last step.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find WorkerThreadPool?",
+      "options": [
+        "Inspector ▸ Distance Fade",
+        "Script ▸ land.gd",
+        "Scene dock ▸ + ▸ StaticBody2D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ land.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and wait for the flight.",
+        "Open land.gd and find order. It builds the chunk at once.",
+        "Add a list of running tasks, and tidy it up in each frame.",
+        "Hand the work over. Only the game itself may add nodes, so show_chunk is called deferred."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and wait for the flight. 2. Open land.gd and find order. It builds the chunk at once. 3. Add a list of running tasks, and tidy it up in each frame. 4. Hand the work over. Only the game itself may add nodes, so show_chunk is called deferred.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-3-s1.zip"
+}

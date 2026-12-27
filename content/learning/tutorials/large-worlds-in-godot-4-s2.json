@@ -1,0 +1,163 @@
+{
+  "id": "large-worlds-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "The view: Hide the end of the world",
+  "parent": "large-worlds-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Use fog, so that nobody sees where the land ends.",
+    "why": "Every world ends somewhere. Fog makes the end look like distance.",
+    "result": "Hills that disappear softly.",
+    "image": "/learning/tasks/large-worlds-in-godot-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Fog and Far",
+      "breadcrumb": [["Inspector", "Environment", "Fog"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/large-worlds-in-godot-4-s2-2.jpg",
+      "notes": "Here the fog is for the eye. In our small scene, the numbers did not change. In a large world, everything behind Far is saved.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "highlight": [
+        {
+          "label": "Fog",
+          "box": [94.3, 94.86, 3.52, 3.75]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and look behind the last hills.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-4-s2-1.jpg",
+          "see": "The land ends in the dark.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select World, click Environment, and switch Fog on.",
+          "where": "Inspector ▸ Environment ▸ Fog",
+          "image": "/learning/photo/godot/large-worlds-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Fog",
+              "box": [94.3, 94.86, 3.52, 3.75]
+            }
+          ]
+        },
+        {
+          "action": "Set Mode to Depth, Light Color to a3a8ad, Depth Begin to 60 and Depth End to 170.",
+          "where": "Inspector ▸ Environment ▸ Fog",
+          "image": "/learning/photo/godot/large-worlds-in-godot-4-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Mode",
+              "box": [88.75, 80.28, 9.61, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/large-worlds-in-godot-4-s2-4.jpg",
+              "caption": ["Light Color"]
+            },
+            {
+              "image": "/learning/photo/godot/large-worlds-in-godot-4-s2-5.jpg",
+              "caption": ["Depth Begin"]
+            }
+          ]
+        },
+        {
+          "action": "Select Camera and set Far to 180. Nothing behind it is drawn.",
+          "where": "Inspector ▸ Far",
+          "image": "/learning/photo/godot/large-worlds-in-godot-4-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Far",
+              "box": [88.28, 80.28, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-4-s2-8.jpg",
+          "see": "The last hills fade into the sky.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "There is no line between the land and the sky.",
+      "mistakes": [
+        {
+          "problem": "The fog has another color than the sky.",
+          "fix": "Take the color of the sky at the horizon, or raise Sky Affect."
+        },
+        {
+          "problem": "Hills are cut off.",
+          "fix": "Far of the camera is smaller than Depth End. It has to be a little larger."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which number should be larger: Depth End or Far?",
+      "options": ["Far", "Depth End", "They must be equal to 0"],
+      "correct": 0,
+      "explanation": "First the fog has to hide everything. Only then may the camera stop drawing.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Fog and Far?",
+      "options": [
+        "Inspector ▸ Environment ▸ Fog",
+        "Inspector ▸ Range ▸ Layer Min",
+        "Inspector ▸ Material ▸ New CanvasItemMaterial"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Inspector ▸ Environment ▸ Fog. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and look behind the last hills.",
+        "Select World, click Environment, and switch Fog on.",
+        "Set Mode to Depth, Light Color to a3a8ad, Depth Begin to 60 and Depth End to 170.",
+        "Select Camera and set Far to 180. Nothing behind it is drawn."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and look behind the last hills. 2. Select World, click Environment, and switch Fog on. 3. Set Mode to Depth, Light Color to a3a8ad, Depth Begin to 60 and Depth End to 170. 4. Select Camera and set Far to 180. Nothing behind it is drawn.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-4-s2.zip"
+}

@@ -57,7 +57,11 @@ const plan = [
   [
     "Optimization and large maps",
     8,
-    ["Optimization & Performance", "Optimization in Godot"],
+    [
+      "Optimization & Performance",
+      "Optimization in Godot",
+      "Large Worlds in Godot",
+    ],
   ],
   ["Multiplayer development", 5, ["Multiplayer Basics"]],
   ["Planning and game architecture", 5, ["UI/UX for Games"]],

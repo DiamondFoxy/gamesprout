@@ -1,0 +1,160 @@
+{
+  "id": "large-worlds-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Many things: Use sparks again",
+  "parent": "large-worlds-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Hide things and use them again, instead of deleting and making them.",
+    "why": "Making a node costs more than moving one. With hundreds in a second, this is felt.",
+    "result": "The same sparks for less than half of the time.",
+    "image": "/learning/tasks/large-worlds-in-godot-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Object pooling",
+      "breadcrumb": [["Script", "sparks.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-5-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the sparks went from about 4.6 to 2 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/cpu_optimization.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read “Sparks”.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-5-s2-1.jpg",
+          "see": "Making and deleting takes a few milliseconds in each step.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open sparks.gd and add a list for sparks that wait.",
+          "where": "Script ▸ sparks.gd",
+          "image": "/learning/photo/godot/large-worlds-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var waiting: Array[Node3D] = []"
+          },
+          "caption": [
+            "New nodes are made, and old ones are deleted, all the time. Instead, keep the old ones in a list."
+          ]
+        },
+        {
+          "action": "In take, use a waiting one first.",
+          "where": "Script ▸ sparks.gd ▸ beginning of take",
+          "image": "/learning/photo/godot/large-worlds-in-godot-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif waiting:\n\t\tvar old: Node3D = waiting.pop_back()\n\t\told.visible = true\n\t\treturn old"
+          },
+          "caption": [
+            "take first looks whether an old spark is waiting. Only if not, it makes a new one."
+          ]
+        },
+        {
+          "action": "In give, hide the spark and put it into the list.",
+          "where": "Script ▸ sparks.gd ▸ give",
+          "image": "/learning/photo/godot/large-worlds-in-godot-5-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tspark.visible = false\n\twaiting.append(spark)"
+          },
+          "caption": [
+            "give does not delete it any more. It hides the spark, and puts it back."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-5-s2-2.jpg",
+          "see": "Less than half of the time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The sparks look exactly as before.",
+      "mistakes": [
+        {
+          "problem": "Old sparks have strange values.",
+          "fix": "A used thing keeps everything: color, speed, size. Set all of it back in take."
+        },
+        {
+          "problem": "Hidden things still hit something.",
+          "fix": "visible only hides the picture. Switch the shape and the script off, too."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where is a pool not worth it?",
+      "options": [
+        "For the three doors of a house",
+        "For the bullets of a machine gun",
+        "For the drops of a fountain"
+      ],
+      "correct": 0,
+      "explanation": "A pool makes the code longer. Use it only where many things come and go all the time.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Object pooling?",
+      "options": [
+        "Script ▸ sparks.gd",
+        "Scene ▸ New Scene ▸ Other Node ▸ CharacterBody2D",
+        "Scene dock ▸ + ▸ Button"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ sparks.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read “Sparks”.",
+        "Open sparks.gd and add a list for sparks that wait.",
+        "In take, use a waiting one first.",
+        "In give, hide the spark and put it into the list."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read “Sparks”. 2. Open sparks.gd and add a list for sparks that wait. 3. In take, use a waiting one first. 4. In give, hide the spark and put it into the list.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-5-s2.zip"
+}

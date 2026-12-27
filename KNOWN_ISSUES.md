@@ -49,6 +49,14 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Large Worlds in Godot**
+
+- All times are from one fast computer (Ryzen 9 7900X, RTX 5070 Ti) at 960 × 540, and they change from run to run. A phone or an old computer was not measured.
+- Where fine and coarse land meet, thin gaps can be seen. The lesson names them and tells how games hide them, but does not build it.
+- In the forest, old chunks are still removed at once. The video says so.
+- The worlds are saved nowhere. The lesson about collected gems points to the course about GDScript for that.
+- Recorded and tested with Godot 4.8 on Windows only.
+
 **Course Optimization in Godot**
 
 - All times are from one fast computer (Ryzen 9 7900X, RTX 5070 Ti) at 960 × 540. A phone or an old computer was not measured. The lessons say so, and that learners should compare only their own numbers.

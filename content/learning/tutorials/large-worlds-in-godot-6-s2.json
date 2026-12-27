@@ -1,0 +1,144 @@
+{
+  "id": "large-worlds-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Far from the middle: Let far things rest",
+  "parent": "large-worlds-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Freeze moving bodies that are far away from the camera.",
+    "why": "The physics works for everything that moves, also for things that nobody sees.",
+    "result": "Balls that only move near the camera.",
+    "image": "/learning/tasks/large-worlds-in-godot-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Freeze",
+      "breadcrumb": [["Script", "bowls.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-6-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the physics went from about 6.3 to 1.6 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rigidbody3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read “Moving” and “Physics”.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-6-s2-1.jpg",
+          "see": "700 balls are moving.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open bowls.gd and find the loop over all balls.",
+          "where": "Script ▸ bowls.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-6-s2-step2.jpg",
+          "caption": [
+            "freeze lets a ball stand still, without any work. Its place and its shape stay."
+          ]
+        },
+        {
+          "action": "Freeze each ball that is more than 40 metres away.",
+          "where": "Script ▸ bowls.gd ▸ beginning of the loop",
+          "image": "/learning/photo/godot/large-worlds-in-godot-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tball.freeze = $\"../Camera\".position.distance_to(ball.position) > 40.0"
+          },
+          "caption": [
+            "Freeze every ball that is more than 40 metres away from the camera."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-6-s2-2.jpg",
+          "see": "Fewer than 200 are moving.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The balls near you roll as before.",
+      "mistakes": [
+        {
+          "problem": "A frozen ball hangs in the air.",
+          "fix": "It stopped in the middle of a jump. Let it fall for a moment, or freeze it only when it is slow."
+        },
+        {
+          "problem": "It does not get faster.",
+          "fix": "Your bodies are asleep already. Godot does this by itself when something lies still."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which body costs nothing, even without freeze?",
+      "options": [
+        "A crate that lies still",
+        "A ball that rolls",
+        "A flag that a script moves"
+      ],
+      "correct": 0,
+      "explanation": "Bodies that rest fall asleep until something touches them.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Freeze?",
+      "options": [
+        "Script ▸ bowls.gd",
+        "Project ▸ Project Settings ▸ Application ▸ Run ▸ Main Scene",
+        "Scene dock ▸ + ▸ ProgressBar"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ bowls.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read “Moving” and “Physics”.",
+        "Open bowls.gd and find the loop over all balls.",
+        "Freeze each ball that is more than 40 metres away.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read “Moving” and “Physics”. 2. Open bowls.gd and find the loop over all balls. 3. Freeze each ball that is more than 40 metres away. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-6-s2.zip"
+}

@@ -1,0 +1,163 @@
+{
+  "id": "large-worlds-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Without a jerk: Work in small portions",
+  "parent": "large-worlds-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Plant trees for one millisecond in each frame, instead of all at once.",
+    "why": "Some work cannot move to another thread. Then it helps to spread it over several frames.",
+    "result": "A forest that grows in without a long stop.",
+    "image": "/learning/tasks/large-worlds-in-godot-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "A budget of time",
+      "breadcrumb": [["Script", "forest.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-3-s2-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the longest frame went from about 12 to 5 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_time.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read the longest frame.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s2-1.jpg",
+          "see": "Each new row plants hundreds of trees at once.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open forest.gd and add a list for the work.",
+          "where": "Script ▸ forest.gd",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var jobs: Array[Callable] = []"
+          },
+          "caption": [
+            "So do it in small portions. A list keeps the trees that still have to be planted."
+          ]
+        },
+        {
+          "action": "Write a function that works until a millisecond is over.",
+          "where": "Script ▸ forest.gd ▸ at the end",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func work():\n\tvar start := Time.get_ticks_usec()\n\twhile jobs and Time.get_ticks_usec() - start < 1000:\n\t\tjobs.pop_back().call()"
+          },
+          "caption": [
+            "work plants trees for one millisecond. Then it stops, and goes on in the next frame."
+          ]
+        },
+        {
+          "action": "Write each tree onto the list instead of planting it, and call work in each frame.",
+          "where": "Script ▸ forest.gd ▸ order, and the beginning of _process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tjobs.append(plant.bind(chunk))\n\n# at the beginning of _process:\n\twork()"
+          },
+          "highlight": [
+            {
+              "label": "In each frame",
+              "box": [23.83, 19.86, 10.7, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-3-s2-3.jpg",
+          "see": "The longest frame is much shorter.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Trees far away appear a little later, and nobody notices.",
+      "mistakes": [
+        {
+          "problem": "Near trees appear too late.",
+          "fix": "pop_back takes the newest work first. Sort the list by distance, or raise the budget."
+        },
+        {
+          "problem": "An error says that the chunk was freed.",
+          "fix": "The chunk is gone before its trees were planted. is_instance_valid checks this."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why a budget in milliseconds, and not “20 trees in each frame”?",
+      "options": [
+        "It fits to fast and to slow computers",
+        "Trees cannot be counted",
+        "It plants more trees"
+      ],
+      "correct": 0,
+      "explanation": "A fast computer plants more in a millisecond. The frame stays equally short on both.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find A budget of time?",
+      "options": [
+        "Scene dock ▸ + ▸ NavigationRegion3D",
+        "Script ▸ forest.gd",
+        "Script editor"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ forest.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read the longest frame.",
+        "Open forest.gd and add a list for the work.",
+        "Write a function that works until a millisecond is over.",
+        "Write each tree onto the list instead of planting it, and call work in each frame."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read the longest frame. 2. Open forest.gd and add a list for the work. 3. Write a function that works until a millisecond is over. 4. Write each tree onto the list instead of planting it, and call work in each frame.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-3-s2.zip"
+}

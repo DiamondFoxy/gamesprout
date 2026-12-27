@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 428   |
-| Recorded task videos                             | 166   |
-| Checked task videos                              | 166   |
+| Tasks                                            | 446   |
+| Recorded task videos                             | 184   |
+| Checked task videos                              | 184   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -180,6 +180,24 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `optimization-in-godot-8-s2`: Loading and memory: Find a leak in memory (41 s)
 - `optimization-in-godot-9-s1`: Sleep and choice: Let unseen things sleep (61 s)
 - `optimization-in-godot-9-s2`: Sleep and choice: Give the player a choice (70 s)
+- `large-worlds-in-godot-1-s1`: Chunks in 2D: Build only what is near (57 s)
+- `large-worlds-in-godot-1-s2`: Chunks in 2D: Let the world remember (56 s)
+- `large-worlds-in-godot-2-s1`: Terrain: Grow mountains from noise (54 s)
+- `large-worlds-in-godot-2-s2`: Terrain: Make the land solid (48 s)
+- `large-worlds-in-godot-3-s1`: Without a jerk: Build in the background (61 s)
+- `large-worlds-in-godot-3-s2`: Without a jerk: Work in small portions (56 s)
+- `large-worlds-in-godot-4-s1`: The view: Make distant land coarser (41 s)
+- `large-worlds-in-godot-4-s2`: The view: Hide the end of the world (53 s)
+- `large-worlds-in-godot-5-s1`: Many things: Show grass only nearby (45 s)
+- `large-worlds-in-godot-5-s2`: Many things: Use sparks again (45 s)
+- `large-worlds-in-godot-6-s1`: Far from the middle: Bring the world to the player (50 s)
+- `large-worlds-in-godot-6-s2`: Far from the middle: Let far things rest (35 s)
+- `large-worlds-in-godot-7-s1`: Characters: Let villagers live by distance (44 s)
+- `large-worlds-in-godot-7-s2`: Characters: Find ways less often (42 s)
+- `large-worlds-in-godot-8-s1`: Memory and borders: Give memory a budget (47 s)
+- `large-worlds-in-godot-8-s2`: Memory and borders: Load once, not again and again (46 s)
+- `large-worlds-in-godot-9-s1`: Night and numbers: Light a whole city (39 s)
+- `large-worlds-in-godot-9-s2`: Night and numbers: Measure a whole ride (75 s)
 
 ## Recorded, but not complete
 

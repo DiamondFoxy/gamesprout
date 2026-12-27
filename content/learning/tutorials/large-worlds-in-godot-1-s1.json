@@ -1,0 +1,157 @@
+{
+  "id": "large-worlds-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Chunks in 2D: Build only what is near",
+  "parent": "large-worlds-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Cut a 2D world into chunks, and keep only those around the hero.",
+    "why": "No computer can hold a whole world at once. Nearly every large game works with chunks.",
+    "result": "A 2D world without an end, from about 50 chunks.",
+    "image": "/learning/tasks/large-worlds-in-godot-1-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer",
+      "Move the hero with the arrow keys"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Chunks",
+      "breadcrumb": [["Script", "world.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-1-s1-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the frame went from about 13 to 0.7 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/index.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and walk.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s1-1.jpg",
+          "see": "2500 chunks, and a very long frame.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open world.gd and replace WORLD by NEAR.",
+          "where": "Script ▸ world.gd",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const NEAR := 3"
+          },
+          "caption": [
+            "You only see six of them. Open world.gd. NEAR says how many chunks around the hero are needed."
+          ]
+        },
+        {
+          "action": "Delete _ready. The world is no longer built at the start.",
+          "where": "Script ▸ world.gd",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s1-step3.jpg",
+          "caption": [
+            "Delete the loop that builds the whole world at the start."
+          ]
+        },
+        {
+          "action": "Find the chunk below the hero, add what is missing around it, and remove what is far away.",
+          "where": "Script ▸ world.gd ▸ _process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(_delta):\n\tvar here := Vector2i(($\"../Hero\".position / SIZE).floor())\n\tfor x in range(here.x - NEAR, here.x + NEAR + 1):\n\t\tfor y in range(here.y - NEAR, here.y + NEAR + 1):\n\t\t\tif not chunks.has(Vector2i(x, y)):\n\t\t\t\tadd_chunk(Vector2i(x, y))\n\tfor place in chunks.keys():\n\t\tif maxi(absi(place.x - here.x), absi(place.y - here.y)) > NEAR + 1:\n\t\t\tchunks[place].queue_free()\n\t\t\tchunks.erase(place)\n\t$\"../Hud/Count\".text = \"Chunks: %d\" % chunks.size()"
+          },
+          "caption": [
+            "In each frame, find the chunk below the hero. Add what is missing around it, and remove what is far away."
+          ]
+        },
+        {
+          "action": "Press F6 and walk for a while.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s1-2.jpg",
+          "see": "About 50 chunks, wherever you go.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You never see an edge, also when you walk diagonally.",
+      "mistakes": [
+        {
+          "problem": "I see empty places at the edge.",
+          "fix": "NEAR is too small for your window. Raise it by one."
+        },
+        {
+          "problem": "The world is different each time.",
+          "fix": "Every chunk has to be made from its place alone. Do not use randf without a fixed seed."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a chunk need to know so that it always looks the same?",
+      "options": [
+        "Its place in the world",
+        "The time of day",
+        "How many chunks there are"
+      ],
+      "correct": 0,
+      "explanation": "Noise gives the same value for the same place every time. So nothing has to be stored.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Chunks?",
+      "options": [
+        "Scene dock ▸ Attach Script",
+        "Script ▸ main.gd",
+        "Script ▸ world.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ world.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and walk.",
+        "Open world.gd and replace WORLD by NEAR.",
+        "Delete _ready. The world is no longer built at the start.",
+        "Find the chunk below the hero, add what is missing around it, and remove what is far away."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and walk. 2. Open world.gd and replace WORLD by NEAR. 3. Delete _ready. The world is no longer built at the start. 4. Find the chunk below the hero, add what is missing around it, and remove what is far away.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-1-s1.zip"
+}

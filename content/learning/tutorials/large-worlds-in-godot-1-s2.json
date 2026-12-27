@@ -1,0 +1,159 @@
+{
+  "id": "large-worlds-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Chunks in 2D: Let the world remember",
+  "parent": "large-worlds-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Keep collected gems collected, also when their chunk was removed.",
+    "why": "Players feel cheated when a chest is full again behind the next hill. The world must not forget what they did.",
+    "result": "A gem that stays taken.",
+    "image": "/learning/tasks/large-worlds-in-godot-1-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer",
+      "Move the hero with the arrow keys"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Remember changes",
+      "breadcrumb": [["Script", "world.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, take a gem, walk five screens away and come back.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s2-1.jpg",
+          "see": "The gem is there again.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open world.gd and add a dictionary.",
+          "where": "Script ▸ world.gd",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var taken := {}"
+          },
+          "caption": [
+            "So the world has to remember. Add a dictionary for the places where a gem was taken."
+          ]
+        },
+        {
+          "action": "Hide the gem when a chunk is built whose gem was taken.",
+          "where": "Script ▸ world.gd ▸ end of add_chunk",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif taken.has(place):\n\t\tchunk.get_node(\"Gem\").visible = false"
+          },
+          "caption": [
+            "When a chunk is built, look it up. If the gem is gone, hide it."
+          ]
+        },
+        {
+          "action": "Write down each gem that is taken.",
+          "where": "Script ▸ world.gd ▸ collect",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\ttaken[place] = true"
+          },
+          "caption": ["And when the hero takes one, write it down."]
+        },
+        {
+          "action": "Press F6 and go the same way again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-1-s2-2.jpg",
+          "see": "Its place stays empty, and it is counted once.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Every gem can be counted only once.",
+      "mistakes": [
+        {
+          "problem": "Everything is back after a restart.",
+          "fix": "The dictionary lives only as long as the game. Save it to a file, as in the course GDScript for Beginners."
+        },
+        {
+          "problem": "Chunks have more than one gem.",
+          "fix": "Then use the place of the gem as the key, and not the place of the chunk."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What belongs into a save file of an endless world?",
+      "options": [
+        "The seed, and what the player has changed",
+        "All chunks with all tiles",
+        "Only the place of the player"
+      ],
+      "correct": 0,
+      "explanation": "Everything that nobody touched can be built again. This keeps save files small.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Remember changes?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ player.gd",
+        "Script ▸ world.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ world.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, take a gem, walk five screens away and come back.",
+        "Open world.gd and add a dictionary.",
+        "Hide the gem when a chunk is built whose gem was taken.",
+        "Write down each gem that is taken."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, take a gem, walk five screens away and come back. 2. Open world.gd and add a dictionary. 3. Hide the gem when a chunk is built whose gem was taken. 4. Write down each gem that is taken.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-1-s2.zip"
+}

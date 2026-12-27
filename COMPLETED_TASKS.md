@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 065 (27 December 2026)
+
+**Course: Large Worlds in Godot** (section 20 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 9 lessons with two tasks each, free for everyone, and 18 task videos recorded in Godot 4.8, one at a time.
+- Together with the course Optimization in Godot it covers these points of section 20 for Godot: world partitioning and chunks, scene streaming, terrain, procedural terrain, floating origin, loading by distance, instancing, culling, object pooling, LOD and HLOD, loading and work in the background, navigation, physics, distance for characters, foliage, lights, a budget for memory, and the analysis of frame times. It has 2D and 3D tasks.
+- All scenes, pictures and scripts are our own, in `scripts/learning-content/worlds.mjs`. Each task gives its project as a ZIP, at the start and finished.
+
+Not done from this section: Unreal World Partition, scenes and loading in Unity, streaming in Roblox Studio, large rooms in GameMaker, texture streaming, and large landscapes from Blender.
+
 ## Checkpoint 064 (27 December 2026)
 
 **Course: Optimization in Godot** (section 18 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

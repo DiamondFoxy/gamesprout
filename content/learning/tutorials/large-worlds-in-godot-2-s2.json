@@ -1,0 +1,142 @@
+{
+  "id": "large-worlds-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Terrain: Make the land solid",
+  "parent": "large-worlds-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Give the hills a shape for the physics.",
+    "why": "Players have to stand on the land. A shape from triangles would work, but there is a better one for heights.",
+    "result": "Balls that roll down into the valleys.",
+    "image": "/learning/tasks/large-worlds-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "HeightMapShape3D",
+      "breadcrumb": [["Script", "valley.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_heightmapshape3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and watch the balls.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-2-s2-1.jpg",
+          "see": "They fall through the hills.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open valley.gd. The heights are already collected in a list.",
+          "where": "Script ▸ valley.gd ▸ _ready",
+          "image": "/learning/photo/godot/large-worlds-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "The heights",
+              "box": [23.83, 63.19, 40, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Make a shape from them, and put it into a body.",
+          "where": "Script ▸ valley.gd ▸ end of _ready",
+          "image": "/learning/photo/godot/large-worlds-in-godot-2-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar shape := HeightMapShape3D.new()\n\tshape.map_width = SIZE + 1\n\tshape.map_depth = SIZE + 1\n\tshape.map_data = heights\n\tvar body := StaticBody3D.new()\n\tvar collision := CollisionShape3D.new()\n\tcollision.shape = shape\n\tbody.add_child(collision)\n\tadd_child(body)"
+          },
+          "caption": [
+            "There is a shape just for this: HeightMapShape3D. It needs the size and the heights, and no triangles."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-2-s2-3.jpg",
+          "see": "The balls roll downhill and stay in the valleys.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "No ball sinks in, and none floats.",
+      "mistakes": [
+        {
+          "problem": "The shape is moved to the side.",
+          "fix": "The middle of the shape lies at 0. The picture has to be centred in the same way."
+        },
+        {
+          "problem": "Godot reports a wrong size.",
+          "fix": "The list needs map_width times map_depth values, one more than there are squares on each side."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "64 squares lie side by side. How many heights are in one row?",
+      "options": ["65", "64", "128"],
+      "correct": 0,
+      "explanation": "Each square has a corner on both sides. This is the most common mistake with terrain.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find HeightMapShape3D?",
+      "options": [
+        "Script ▸ meadow.gd",
+        "Script ▸ valley.gd",
+        "Script ▸ far.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ valley.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and watch the balls.",
+        "Open valley.gd. The heights are already collected in a list.",
+        "Make a shape from them, and put it into a body.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and watch the balls. 2. Open valley.gd. The heights are already collected in a list. 3. Make a shape from them, and put it into a body. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-2-s2.zip"
+}

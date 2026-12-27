@@ -14,6 +14,7 @@ const courses = [
   { course: "hitboxes-in-godot", engine: "Godot", lessons: 9 },
   { course: "sound-in-godot", engine: "Godot", lessons: 10 },
   { course: "optimization-in-godot", engine: "Godot", lessons: 9 },
+  { course: "large-worlds-in-godot", engine: "Godot", lessons: 9 },
 ];
 const goalOf = (id: string) =>
   (
@@ -170,6 +171,8 @@ for (const [words, title] of [
   ["reverb", "Sounds with a place"],
   ["multimesh", "Fewer orders"],
   ["occlusion", "What nobody sees"],
+  ["chunks", "Chunks in 2D"],
+  ["floating origin", "Far from the middle"],
   ["reflectionprobe", "Mirrors and beams"],
   ["الإشارات", "Signals"],
   ["git branch", "Keep every version with Git"],

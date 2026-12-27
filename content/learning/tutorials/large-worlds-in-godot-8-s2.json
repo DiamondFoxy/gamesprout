@@ -1,0 +1,146 @@
+{
+  "id": "large-worlds-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Memory and borders: Load once, not again and again",
+  "parent": "large-worlds-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Use two borders for loading and removing a village.",
+    "why": "Players often walk along a border. With only one, everything is loaded again and again.",
+    "result": "A village that is loaded once.",
+    "image": "/learning/tasks/large-worlds-in-godot-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Two borders (hysteresis)",
+      "breadcrumb": [["Script", "border.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and watch “Loaded”.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-8-s2-1.jpg",
+          "see": "The village comes and goes.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open border.gd. LOAD and REMOVE have the same value.",
+          "where": "Script ▸ border.gd",
+          "image": "/learning/photo/godot/large-worlds-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "The same border",
+              "box": [23.83, 23.19, 14.3, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Remove the village only at 30 metres.",
+          "where": "Script ▸ border.gd",
+          "image": "/learning/photo/godot/large-worlds-in-godot-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const REMOVE := 30.0"
+          },
+          "caption": [
+            "Remove it only at 30 metres. Between the two borders, everything stays as it is."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-8-s2-3.jpg",
+          "see": "Loaded: 1 times.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The village stays while the ball walks back and forth.",
+      "mistakes": [
+        {
+          "problem": "The village is never removed.",
+          "fix": "The player does not go further than REMOVE. This is fine, as long as the memory is enough."
+        },
+        {
+          "problem": "Loading still jerks once.",
+          "fix": "Load in the background with load_threaded_request. The course Optimization in Godot shows it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which pair of borders is a good choice?",
+      "options": [
+        "Load at 100 metres, remove at 130",
+        "Load at 100, remove at 100",
+        "Load at 130, remove at 100"
+      ],
+      "correct": 0,
+      "explanation": "Between the two borders nothing happens. With the last pair, the village would be removed as soon as it is loaded.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Two borders (hysteresis)?",
+      "options": [
+        "Project ▸ Project Settings ▸ Rendering ▸ Environment ▸ Defaults ▸ Default Clear Color",
+        "Scene dock ▸ + ▸ AnimatedSprite2D",
+        "Script ▸ border.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ border.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and watch “Loaded”.",
+        "Open border.gd. LOAD and REMOVE have the same value.",
+        "Remove the village only at 30 metres.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and watch “Loaded”. 2. Open border.gd. LOAD and REMOVE have the same value. 3. Remove the village only at 30 metres. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-8-s2.zip"
+}

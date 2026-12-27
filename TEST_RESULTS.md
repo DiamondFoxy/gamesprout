@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 716 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 734 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 927 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 941 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course about large worlds** (checkpoint 065)
+
+- Every project was measured at the start and at the end before the lessons were written. The videos were recorded one at a time, and the numbers in the lessons were read from the finished videos.
+- Clear effects, start and end as in the videos: 12.9 and 0.7 ms for a frame (chunks in 2D), 49 and 3 ms for the longest frame (building in the background), 12.3 and 2.4 million triangles (grass), 15.4 and 3.1 ms (villagers), 2.4 and 0.2 ms (finding ways).
+- 12 of the 18 videos were recorded again after a close look. Yellow frames marked wrong lines, four projects showed a warning about an unused variable, balls sank through the ground, the 2D view showed only a face, and two scripts showed an error while they were typed. The recorder finds lines by their text now. All frames in the six newest Godot courses were checked in the same way, and the others were right.
+- The 36 projects from the ZIP downloads were opened and drawn in Godot without an error or warning.
 
 **Optimization course** (checkpoint 064)
 

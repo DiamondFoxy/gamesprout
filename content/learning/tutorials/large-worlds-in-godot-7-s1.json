@@ -1,0 +1,150 @@
+{
+  "id": "large-worlds-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Characters: Let villagers live by distance",
+  "parent": "large-worlds-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Work out near characters in every frame, and far ones only now and then.",
+    "why": "A living world has thousands of characters. But the player only looks at a few of them.",
+    "result": "2000 villagers for a fraction of the time.",
+    "image": "/learning/tasks/large-worlds-in-godot-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The game shows its numbers in the corner. Yours will differ from ours, so compare only before and after on the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Simulation distance",
+      "breadcrumb": [["Script", "people.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/large-worlds-in-godot-7-s1-1.jpg",
+      "notes": "In our recording (Ryzen 9 7900X, RTX 5070 Ti, 960 × 540) the villagers went from about 15 to 3 ms. Times change a little from run to run, and on an older computer or a phone they are longer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/cpu_optimization.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read “Villagers”.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-7-s1-1.jpg",
+          "see": "They need most of the frame.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open people.gd. All of them live in every frame.",
+          "where": "Script ▸ people.gd ▸ _process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "All alike",
+              "box": [23.83, 73.19, 21.02, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Let the far ones live in every 30th frame, with 30 times the delta.",
+          "where": "Script ▸ people.gd ▸ _process",
+          "image": "/learning/photo/godot/large-worlds-in-godot-7-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar far: bool = $\"../Camera\".position.distance_to(people[i].position) > 40.0\n\t\tif not far:\n\t\t\tlive(people[i], delta)\n\t\telif (Engine.get_process_frames() + i) % 30 == 0:\n\t\t\tlive(people[i], delta * 30.0)"
+          },
+          "highlight": [
+            {
+              "label": "Near and far",
+              "box": [23.83, 69.86, 57.58, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/large-worlds-in-godot-7-s1-4.jpg",
+          "see": "Less than half of the time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The villagers in front of you walk smoothly.",
+      "mistakes": [
+        {
+          "problem": "Far villagers are too slow.",
+          "fix": "delta was not multiplied by 30, so they walk only a thirtieth of the way."
+        },
+        {
+          "problem": "I see them jump.",
+          "fix": "40 metres are too near for your game. Add a middle step, for example every 5th frame up to 80 metres."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the + i in the check for?",
+      "options": [
+        "So that not all far villagers live in the same frame",
+        "So that they walk faster",
+        "So that each gets a name"
+      ],
+      "correct": 0,
+      "explanation": "Without it, every 30th frame would be very long, and the game would jerk.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Simulation distance?",
+      "options": [
+        "Inspector ▸ Collision ▸ Layer",
+        "Inspector ▸ Disabled",
+        "Script ▸ people.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ people.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read “Villagers”.",
+        "Open people.gd. All of them live in every frame.",
+        "Let the far ones live in every 30th frame, with 30 times the delta.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read “Villagers”. 2. Open people.gd. All of them live in every frame. 3. Let the far ones live in every 30th frame, with 30 times the delta. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/large-worlds-in-godot-7-s1.zip"
+}

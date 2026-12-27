@@ -57,7 +57,7 @@ const pictures = {
   "tiles.png": () => tiles(1024),
 };
 const picture = (name) => (made[name] ??= pictures[name]());
-const svg = (w, h, body) =>
+export const svg = (w, h, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>\n`;
 const leaves = svg(
   128,
@@ -99,7 +99,7 @@ func _process(delta):
 	text = "Frame: %.2f ms\\nGraphics card: %.2f ms\\nDraw calls: %d\\nTriangles: %d" % [
 		frame, card, calls, triangles]
 `;
-const extra = (line) => numbers.trimEnd() + "\n\ttext += " + line + "\n";
+export const extra = (line) => numbers.trimEnd() + "\n\ttext += " + line + "\n";
 const memoryNumbers = extra(
   '"\\nPictures in memory: %.1f MB" % (Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0)',
 );
@@ -485,7 +485,7 @@ func _unhandled_key_input(event):
 `;
 
 // ---------- Scenes ----------
-const label = (name, y, script, text = "") =>
+export const label = (name, y, script, text = "") =>
   node(
     name,
     "Label",
@@ -501,20 +501,20 @@ const label = (name, y, script, text = "") =>
     ],
     "Hud",
   );
-const hudLayer = node("Hud", "CanvasLayer");
-const hud = [hudLayer, label("Numbers", 12, "numbers")];
-const ground = three.thing(
+export const hudLayer = node("Hud", "CanvasLayer");
+export const hud = [hudLayer, label("Numbers", 12, "numbers")];
+export const ground = three.thing(
   "Ground",
   "box",
   [140, 0.2, 160],
   [0, -0.1, -40],
   "grass",
 );
-const world = [three.world, three.sun()];
-const eye = (at = [0, 3, 8], rot = [-12, 0, 0], more) =>
+export const world = [three.world, three.sun()];
+export const eye = (at = [0, 3, 8], rot = [-12, 0, 0], more) =>
   three.camera(at, rot, more);
 /** three.scene, with a type for every file that the nodes name. */
-const scene = (items, { own = [], root, sky } = {}) => {
+export const scene = (items, { own = [], root, sky } = {}) => {
   const text = three.scene(items, {
     own: [...three.skyWorld(sky), ...own],
     root,
@@ -537,9 +537,13 @@ const resource = (id) => {
   const [type, path] = files[id] ?? ["Script", id + ".gd"];
   return `[ext_resource type="${type}" path="res://${path}" id="${id}"]`;
 };
-const group = (name, script) =>
+export const group = (name, script) =>
   node(name, "Node3D", [`script = ExtResource("${script}")`]);
-const plain = (kind, props, color) => `[gd_resource type="${kind}" format=3]
+export const plain = (
+  kind,
+  props,
+  color,
+) => `[gd_resource type="${kind}" format=3]
 
 [sub_resource type="StandardMaterial3D" id="look"]
 albedo_color = Color(${color}, 1)
@@ -663,12 +667,12 @@ const tilesImport = (mipmaps) =>
   importOf("tiles.png", ["compress/mode=0", `mipmaps/generate=${mipmaps}`]);
 
 /** One world with a script that fills it. */
-const filled = (script, view = [], more = [], options) =>
+export const filled = (script, view = [], more = [], options) =>
   scene(
     [eye(...view), ...world, ground, group("Things", script), ...more, ...hud],
     options,
   );
-const both = (same, start, end) => ({
+export const both = (same, start, end) => ({
   start: { "numbers.gd": numbers, ...same, ...start },
   end: { "numbers.gd": numbers, ...same, ...end },
 });
