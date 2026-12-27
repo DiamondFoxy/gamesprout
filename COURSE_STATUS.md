@@ -6,13 +6,13 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| Courses                                       | 40   | 100 to 150        |
-| Lessons in the courses                        | 235  |                   |
+| Courses                                       | 41   | 100 to 150        |
+| Lessons in the courses                        | 245  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 486  | about 1,200       |
-| Task videos                                   | 224  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 506  | about 1,200       |
+| Task videos                                   | 244  | one for each task |
 | Glossary terms                                | 49   | 500               |
-| Engine and software pictures                  | 1572 |                   |
+| Engine and software pictures                  | 1725 |                   |
 
 ## By category
 
@@ -27,7 +27,7 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | GameMaker                      | 1   | 8    | GameMaker Starter                                                                                                |
 | Clickteam Fusion 2.5           | 1   | 8    | Clickteam Fusion Starter                                                                                         |
 | Blender and character modeling | 2   | 10   | Blender for Games, Character Modeling in Blender                                                                 |
-| Cascadeur and animation        | 1   | 8    | 2D Game Art & Animation                                                                                          |
+| Cascadeur and animation        | 2   | 8    | 2D Game Art & Animation, Animation in Blender and Godot                                                          |
 | Physics and game mechanics     | 1   | 8    | Hitboxes in Godot                                                                                                |
 | Lighting, graphics and shaders | 5   | 8    | Shaders & VFX, Intro to Pixel Art, Tilemaps & World Building, 2D Lighting in Godot, 3D Lighting in Godot         |
 | Cutscenes and cinematics       | 0   | 8    | none                                                                                                             |
@@ -38,4 +38,4 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Publishing and marketing       | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                    |
 | Subtitles and accessibility    | 1   | 3    | Subtitles in Godot                                                                                               |
 | Visual Studio Code             | 1   | 2    | Visual Studio Code for Games                                                                                     |
-| **Total**                      | 40  | 152  |                                                                                                                  |
+| **Total**                      | 41  | 152  |                                                                                                                  |

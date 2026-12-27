@@ -1,0 +1,158 @@
+{
+  "id": "animation-in-blender-and-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Retargeting and memory: Compress movements when importing",
+  "parent": "animation-in-blender-and-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Halve the memory of animations with two switches.",
+    "why": "One figure needs little. Large games have thousands of movements, and they all want to lie in the memory.",
+    "result": "25 kilobytes instead of 48, and Pip walks as before.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Animation compression",
+      "breadcrumb": [
+        ["Advanced Import Settings", "AnimationPlayer", "Compression"]
+      ],
+      "panel": "Advanced Import Settings",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s2-1.jpg",
+      "notes": "Animation memory management in short: share one library between figures, compress it, and load rare movements such as a cutscene only when they are needed, with load() instead of preload().",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/advanced_import_settings.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. The label saves every movement, and shows its size.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s2-1.jpg",
+          "see": "All: 48.2 kB.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Double-click pip-moves.glb.",
+          "where": "FileSystem dock",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s2-step2.jpg",
+          "caption": [
+            "48 kilobytes. That is little for one Pip. A big game has thousands of movements. Double-click pip-moves.glb."
+          ]
+        },
+        {
+          "action": "Select the AnimationPlayer. Leave the Optimizer switched on.",
+          "where": "Advanced Import Settings ▸ Scene",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Optimizer",
+              "box": [0, 0, 0.31, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "Switch Compression on, and click Reimport.",
+          "where": "Advanced Import Settings ▸ Compression ▸ Enabled",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Compression",
+              "box": [0, 0, 0.31, 0.56]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s2-4.jpg",
+              "caption": ["Reimport"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s2-5.jpg",
+          "see": "All: 25.3 kB.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Look at the feet and hands of Pip from close up. They must not tremble.",
+      "mistakes": [
+        {
+          "problem": "The size did not change.",
+          "fix": "Click Reimport, and not Close. Then run the scene again."
+        },
+        {
+          "problem": "A hand trembles.",
+          "fix": "Compression stores fewer digits. Leave it off for movements that players see from very close."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does compression cost?",
+      "options": ["A little exactness", "Bones", "The names of the movements"],
+      "correct": 0,
+      "explanation": "The keys are stored with fewer digits. On most movements, nobody sees it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Animation compression?",
+      "options": [
+        "Advanced Import Settings ▸ AnimationPlayer ▸ Compression",
+        "Scene dock ▸ + ▸ Parallax2D",
+        "Scene dock ▸ Attach Script"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Advanced Import Settings ▸ AnimationPlayer ▸ Compression. It is in the Advanced Import Settings.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. The label saves every movement, and shows its size.",
+        "Double-click pip-moves.glb.",
+        "Select the AnimationPlayer. Leave the Optimizer switched on.",
+        "Switch Compression on, and click Reimport."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. The label saves every movement, and shows its size. 2. Double-click pip-moves.glb. 3. Select the AnimationPlayer. Leave the Optimizer switched on. 4. Switch Compression on, and click Reimport.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-8-s2.zip"
+}

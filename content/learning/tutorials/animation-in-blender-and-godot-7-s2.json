@@ -1,0 +1,156 @@
+{
+  "id": "animation-in-blender-and-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Feet and ground: Let the animation move the figure",
+  "parent": "animation-in-blender-and-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Use root motion for a leap.",
+    "why": "The leap travels in the animation. If the game does not know that, the figure jumps back at the end.",
+    "result": "Pip leaps 80 centimetres, and stays there.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Root motion optimization",
+      "breadcrumb": [["AnimationMixer", "Root Motion", "Track"]],
+      "panel": "AnimationMixer",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s2-1.jpg",
+      "notes": "Root motion is only worth it where the speed changes within a movement, such as a leap, a dodge or an attack. A walk with a constant speed is cheaper and easier to control in code, without a root motion track.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_animationmixer.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and press Space.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s2-1.jpg",
+          "see": "After the leap, Pip jumps back.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd. Only the bones move here, and the node Pip never does.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s2-step2.jpg",
+          "caption": [
+            "He jumps back. Only the bones went forward, and the node Pip never left its place."
+          ]
+        },
+        {
+          "action": "Name the root bone as root motion track.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tplayer.root_motion_track = \"Armature/Skeleton3D:Root\""
+          },
+          "caption": [
+            "Name the root bone as root motion track. Now this bone stays in the middle, and Godot tells you its way."
+          ]
+        },
+        {
+          "action": "Add the way of this bone to the position of Pip, in every frame.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(_delta):\n\t# What the root bone travels, Pip travels.\n\t$Pip.position += $Pip.basis * player.get_root_motion_position()"
+          },
+          "caption": [
+            "In every frame, add this way to the position of Pip. basis turns it, so he also leaps forward when he looks elsewhere."
+          ]
+        },
+        {
+          "action": "Press F6, and leap twice.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s2-2.jpg",
+          "see": "The second leap begins where the first one ended.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Turn Pip by 90 degrees in the Inspector. He leaps to the side where he looks.",
+      "mistakes": [
+        {
+          "problem": "Pip leaps in the wrong direction.",
+          "fix": "Multiply the way with $Pip.basis, so that it turns with him."
+        },
+        {
+          "problem": "Pip leaps through a wall.",
+          "fix": "Use a CharacterBody3D. Divide the way by delta, set it as velocity, and call move_and_slide."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "For which movement is root motion the best choice?",
+      "options": [
+        "A dodge that starts fast and ends slowly",
+        "Standing",
+        "A walk with a constant speed"
+      ],
+      "correct": 0,
+      "explanation": "The animation knows its own speed in every frame. For a constant speed, one number is enough.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Root motion optimization?",
+      "options": [
+        "AnimationMixer ▸ Root Motion ▸ Track",
+        "Script editor",
+        "Scene dock ▸ + ▸ MultiplayerSpawner"
+      ],
+      "correct": 0,
+      "explanation": "Godot: AnimationMixer ▸ Root Motion ▸ Track. It is in the AnimationMixer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and press Space.",
+        "Open main.gd. Only the bones move here, and the node Pip never does.",
+        "Name the root bone as root motion track.",
+        "Add the way of this bone to the position of Pip, in every frame."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and press Space. 2. Open main.gd. Only the bones move here, and the node Pip never does. 3. Name the root bone as root motion track. 4. Add the way of this bone to the position of Pip, in every frame.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-7-s2.zip"
+}

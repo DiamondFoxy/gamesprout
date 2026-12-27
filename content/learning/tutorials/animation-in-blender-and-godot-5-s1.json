@@ -1,0 +1,193 @@
+{
+  "id": "animation-in-blender-and-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Fewer bones and export: Remove bones that never move",
+  "parent": "animation-in-blender-and-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Find unnecessary bones, delete them, and share the skin anew.",
+    "why": "A game calculates every bone, for every figure, in every frame. With 300 figures, five bones are 1500 calculations.",
+    "result": "Pip with 16 bones instead of 21, and the same movements.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The course Character Modeling in Blender, or a figure of your own with bones"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Reducing unnecessary bones",
+      "breadcrumb": [["Armature", "Delete", "Bones"]],
+      "panel": "Armature",
+      "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-1.jpg",
+      "notes": "Candidates in larger figures: fingers of people in a crowd, bones at the tips, and helpers that are only for the animator. Keep them in the Blender file for close-ups, and export a second version.",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/delete.html",
+      "highlight": [
+        {
+          "label": "Shoulder.L",
+          "box": [36.72, 29.58, 1.48, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Play all movements, and look for bones that never turn.",
+          "where": "Pose Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-step1.jpg",
+          "see": "Shoulders, hips and neck stay still.",
+          "caption": [
+            "21 bones. In a game, every bone is calculated for every figure, in every frame. Which ones never move?"
+          ]
+        },
+        {
+          "action": "Press Tab. Click these five bones, with Shift held.",
+          "where": "Edit Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Shoulder.L",
+              "box": [36.72, 29.58, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-2.jpg",
+              "caption": ["Shoulder.R"]
+            },
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-3.jpg",
+              "caption": ["Neck"]
+            }
+          ]
+        },
+        {
+          "action": "Press X and choose Bones.",
+          "where": "Armature ▸ Delete ▸ Bones",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-step3.jpg",
+          "see": "Arms and legs now hang directly on chest and root.",
+          "caption": ["X, Bones. The arm now hangs directly on the chest."]
+        },
+        {
+          "action": "Go to Object Mode. Click the body, and then the bones with Shift.",
+          "where": "Object Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-6.jpg",
+          "highlight": [
+            {
+              "label": "Pip",
+              "box": [37.89, 34.72, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-7.jpg",
+              "caption": ["Armature"]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+P, and choose With Automatic Weights.",
+          "where": "Object ▸ Parent",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-8.jpg",
+          "highlight": [
+            {
+              "label": "With Automatic Weights",
+              "box": [25.7, 55.14, 10.39, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-9.jpg",
+              "caption": ["Armature"]
+            }
+          ]
+        },
+        {
+          "action": "Go back to Pose Mode, choose the action Run, and play it.",
+          "where": "Dope Sheet ▸ Action Editor",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-10.jpg",
+          "see": "The run looks as before.",
+          "highlight": [
+            {
+              "label": "Actions",
+              "box": [42.19, 70.97, 1.56, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-11.jpg",
+              "caption": ["End"]
+            },
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s1-12.jpg",
+              "caption": ["Frame"]
+            }
+          ]
+        }
+      ],
+      "check": "Compare a few frames of every movement with the file from before.",
+      "mistakes": [
+        {
+          "problem": "Parts of the body stay behind.",
+          "fix": "They still listen to a deleted bone. Repeat the automatic weights with the body selected first."
+        },
+        {
+          "problem": "An arm bends in a wrong place.",
+          "fix": "You removed a bone that moves. Go back, and only take those that never turn."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which bones may go?",
+      "options": [
+        "Those that no movement ever turns",
+        "Always the smallest ones",
+        "Those in the middle of the body"
+      ],
+      "correct": 0,
+      "explanation": "A small bone can be important, such as a jaw. What counts is whether it moves.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Reducing unnecessary bones?",
+      "options": [
+        "Properties ▸ Material",
+        "Armature ▸ Delete ▸ Bones",
+        "Top bar ▸ Texture Paint"
+      ],
+      "correct": 1,
+      "explanation": "Blender: Armature ▸ Delete ▸ Bones. It is in the Armature.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Play all movements, and look for bones that never turn.",
+        "Press Tab. Click these five bones, with Shift held.",
+        "Press X and choose Bones.",
+        "Go to Object Mode. Click the body, and then the bones with Shift."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Play all movements, and look for bones that never turn. 2. Press Tab. Click these five bones, with Shift held. 3. Press X and choose Bones. 4. Go to Object Mode. Click the body, and then the bones with Shift.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-5-s1.zip"
+}

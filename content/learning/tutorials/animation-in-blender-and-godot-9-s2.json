@@ -1,0 +1,156 @@
+{
+  "id": "animation-in-blender-and-godot-9-s2",
+  "kind": "tutorial",
+  "title": "Level of detail: Pause animations nobody sees",
+  "parent": "animation-in-blender-and-godot-9",
+  "order": 2,
+  "what": {
+    "goal": "Stop the movements of figures outside of the picture.",
+    "why": "Godot does not draw what the camera cannot see. But without your help, it still moves all bones there.",
+    "result": "The frame needs less than half of the time, and the picture is the same.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Offscreen animation optimization",
+      "breadcrumb": [["VisibleOnScreenEnabler3D"]],
+      "panel": "VisibleOnScreenEnabler3D",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_visibleonscreenenabler3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, wait a few seconds, and note the frame time.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s2-1.jpg",
+          "see": "300 figures stand on all sides of the camera.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open crowd.gd, which makes the figures.",
+          "where": "Script ▸ crowd.gd",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s2-step2.jpg",
+          "caption": [
+            "Godot does not draw the others. But it still moves all their bones, and nobody sees it."
+          ]
+        },
+        {
+          "action": "Give every figure a VisibleOnScreenEnabler3D with a box around it.",
+          "where": "Script ▸ crowd.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t# Only what the camera sees has to move.\n\t\tvar eye := VisibleOnScreenEnabler3D.new()\n\t\teye.aabb = AABB(Vector3(-0.5, 0, -0.5), Vector3(1, 1.6, 1))\n\t\tone.add_child(eye)"
+          },
+          "caption": [
+            "A VisibleOnScreenEnabler3D is a box around the figure. While the camera sees the box, a node is switched on."
+          ]
+        },
+        {
+          "action": "Tell it which node to switch.",
+          "where": "Script ▸ crowd.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\teye.enable_node_path = \"../AnimationPlayer\""
+          },
+          "caption": [
+            "This node is the AnimationPlayer. Outside of the picture, it stops."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s2-2.jpg",
+          "see": "The frame time is far lower.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "In our measurement, the frame went from 6.2 to 2.3 milliseconds. The video shows a little more, because filming costs time, too. Your numbers are different, but the direction is the same.",
+      "mistakes": [
+        {
+          "problem": "Figures at the edge stand still.",
+          "fix": "The box is too small. It has to hold the figure with stretched arms."
+        },
+        {
+          "problem": "Important events do not happen.",
+          "fix": "Only switch off the movement, and not the thinking. An enemy behind the player still has to come closer."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What may stop when nobody sees a figure?",
+      "options": [
+        "Its animation",
+        "Its health and its position",
+        "Everything, always"
+      ],
+      "correct": 0,
+      "explanation": "The rules of the game go on behind the player. Only what is for the eyes may pause.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Offscreen animation optimization?",
+      "options": [
+        "Script ▸ arrow.gd",
+        "Debug ▸ Visible Collision Shapes",
+        "VisibleOnScreenEnabler3D"
+      ],
+      "correct": 2,
+      "explanation": "Godot: VisibleOnScreenEnabler3D. It is in the VisibleOnScreenEnabler3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, wait a few seconds, and note the frame time.",
+        "Open crowd.gd, which makes the figures.",
+        "Give every figure a VisibleOnScreenEnabler3D with a box around it.",
+        "Tell it which node to switch."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, wait a few seconds, and note the frame time. 2. Open crowd.gd, which makes the figures. 3. Give every figure a VisibleOnScreenEnabler3D with a box around it. 4. Tell it which node to switch.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-9-s2.zip"
+}

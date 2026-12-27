@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and at least 40 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(470);
+    expect(count("tutorial")).toBe(490);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBeGreaterThanOrEqual(40);
   });
@@ -76,7 +76,7 @@ describe("structured learning content", () => {
 
   it("keeps the Roblox, GameMaker, Clickteam, Blender, own-engine and VS Code courses to their own engine", () => {
     const own = items.filter((item) => item.engines);
-    expect(own).toHaveLength(280);
+    expect(own).toHaveLength(300);
     for (const item of own) {
       const [engine] = item.engines!;
       expect(item.id).toMatch(
@@ -85,10 +85,10 @@ describe("structured learning content", () => {
           gamemaker: /^gamemaker-starter-\d-s[12]$/,
           clickteam: /^clickteam-fusion-starter-\d-s[12]$/,
           blender:
-            /^(blender-for-games-\d|character-modeling-in-blender-\d+)-s[12]$/,
+            /^(blender-for-games-\d|character-modeling-in-blender-\d+|animation-in-blender-and-godot-[1-5])-s[12]$/,
           custom: /^build-your-own-engine-\d-s[12]$/,
           godot:
-            /^(gdscript-for-beginners|[23]d-lighting-in-godot|hitboxes-in-godot|sound-in-godot|optimization-in-godot|large-worlds-in-godot|subtitles-in-godot)-\d+-s[12]$|^character-modeling-in-blender-11-s2$/,
+            /^(gdscript-for-beginners|[23]d-lighting-in-godot|hitboxes-in-godot|sound-in-godot|optimization-in-godot|large-worlds-in-godot|subtitles-in-godot)-\d+-s[12]$|^character-modeling-in-blender-11-s2$|^animation-in-blender-and-godot-([6-9]|10)-s[12]$/,
           vscode: /^visual-studio-code-for-games-\d+-s[12]$/,
         }[
           engine as

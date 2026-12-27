@@ -19,6 +19,7 @@ import optimize from "./tutorials-optimize.mjs";
 import worlds from "./tutorials-worlds.mjs";
 import captions from "./tutorials-captions.mjs";
 import characters from "./tutorials-characters.mjs";
+import animation from "./tutorials-animation.mjs";
 import luau from "./tutorials-luau.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
@@ -95,9 +96,10 @@ export const media = {
     ...worlds,
     ...captions,
     ...characters,
+    ...animation,
   }),
   ...mediaOfVideos("roblox", luau),
-  ...mediaOfVideos("blender", characters),
+  ...mediaOfVideos("blender", { ...characters, ...animation }),
   "unity-2d-starter-path-1-s1": {
     what: unity("u5-play"),
     where: { unity: unity("u3b-collider-added") },

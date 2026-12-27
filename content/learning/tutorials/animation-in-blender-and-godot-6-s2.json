@@ -1,0 +1,176 @@
+{
+  "id": "animation-in-blender-and-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Play and blend: Blend walking into running by speed",
+  "parent": "animation-in-blender-and-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Mix three movements for every speed with a blend space.",
+    "why": "A figure on a gamepad has every speed between standing and running. Three animations are enough for all of them.",
+    "result": "Pip goes from standing over walking to running, without a step in between.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Animation blending optimization",
+      "breadcrumb": [
+        ["AnimationTree", "Tree Root", "AnimationNodeBlendSpace1D"]
+      ],
+      "panel": "AnimationTree",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s2-1.jpg",
+      "notes": "Every mixed movement costs time. Where a figure only stands, or is far away, play a single movement with an AnimationPlayer instead of a tree.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
+      "highlight": [
+        {
+          "label": "Create",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add an AnimationTree to Main, and name it Blend.",
+          "where": "Scene dock",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Give it a script, and make a blend space from 0 to 2.3 metres per second.",
+          "where": "Script ▸ blend.gd",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends AnimationTree\n# Mixes idle, walk and run by the speed. The arrow keys up and down change it.\nvar speed := 0.0\n\nfunc _ready():\n\tvar space := AnimationNodeBlendSpace1D.new()\n\tspace.max_space = 2.3\n\tspace.sync = true"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Go through the three movements and their speeds.",
+          "where": "Script ▸ blend.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor entry in [[\"Idle\", 0.0], [\"Walk\", 0.9], [\"Run\", 2.3]]:\n\t\tvar move := AnimationNodeAnimation.new()\n\t\tmove.animation = entry[0]"
+          },
+          "caption": [
+            "Three movements lie on this line: standing at 0, walking at 0.9, and running at 2.3."
+          ]
+        },
+        {
+          "action": "Stretch all movements to one second, and add them.",
+          "where": "Script ▸ blend.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t# All take one second, so that the same foot steps at the same time.\n\t\tmove.use_custom_timeline = true\n\t\tmove.timeline_length = 1.0\n\t\tmove.stretch_time_scale = true\n\t\tmove.loop_mode = Animation.LOOP_LINEAR\n\t\tspace.add_blend_point(move, entry[1], -1, entry[0])\n\ttree_root = space\n\tanim_player = \"../Pip/AnimationPlayer\"\n\tactive = true"
+          },
+          "caption": [
+            "Walking takes a whole second, running only two thirds. Stretch them to one length. Otherwise the left foot of one mixes with the right foot of the other."
+          ]
+        },
+        {
+          "action": "Change the speed with the arrow keys, and give it to the tree.",
+          "where": "Script ▸ blend.gd ▸ _process",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tspeed = clampf(speed + Input.get_axis(\"ui_down\", \"ui_up\") * delta, 0.0, 2.3)\n\tset(\"parameters/blend_position\", speed)\n\t$\"../Hud/Speed\".text = \"Speed: %.1f\" % speed"
+          },
+          "caption": [
+            "The arrow keys change the speed, and the tree gets it as its blend position."
+          ]
+        },
+        {
+          "action": "Press F6, and hold the arrow key up.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s2-3.jpg",
+          "see": "Standing becomes walking, and walking becomes running.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Remove the four lines that stretch the movements. At a speed of 1.6, the legs get mixed up.",
+      "mistakes": [
+        {
+          "problem": "The legs hardly move at some speeds.",
+          "fix": "The movements have different lengths, so a left foot mixes with a right one. Stretch them to one length."
+        },
+        {
+          "problem": "Nothing moves.",
+          "fix": "active has to be true, and anim_player needs the way to the AnimationPlayer."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are walk and run stretched to the same length?",
+      "options": [
+        "So that the same foot touches the ground at the same time",
+        "So that Pip is always equally fast",
+        "Because Godot only knows one length"
+      ],
+      "correct": 0,
+      "explanation": "Two movements can only be mixed well when they are in the same phase.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Animation blending optimization?",
+      "options": [
+        "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ Default Texture Filter",
+        "AnimationTree ▸ Tree Root ▸ AnimationNodeBlendSpace1D",
+        "Project ▸ Project Settings ▸ Rendering ▸ Environment ▸ Defaults ▸ Default Clear Color"
+      ],
+      "correct": 1,
+      "explanation": "Godot: AnimationTree ▸ Tree Root ▸ AnimationNodeBlendSpace1D. It is in the AnimationTree.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add an AnimationTree to Main, and name it Blend.",
+        "Give it a script, and make a blend space from 0 to 2.3 metres per second.",
+        "Go through the three movements and their speeds.",
+        "Stretch all movements to one second, and add them."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add an AnimationTree to Main, and name it Blend. 2. Give it a script, and make a blend space from 0 to 2.3 metres per second. 3. Go through the three movements and their speeds. 4. Stretch all movements to one second, and add them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-6-s2.zip"
+}

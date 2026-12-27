@@ -1,0 +1,156 @@
+{
+  "id": "animation-in-blender-and-godot-9-s1",
+  "kind": "tutorial",
+  "title": "Level of detail: Draw far figures with simpler shapes",
+  "parent": "animation-in-blender-and-godot-9",
+  "order": 1,
+  "what": {
+    "goal": "Lower the triangles of a crowd with mesh LODs.",
+    "why": "A figure in the distance is ten pixels high. 4800 triangles for it are wasted.",
+    "result": "A third of the triangles, and the crowd looks the same.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-9-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Skeletal mesh LODs",
+      "breadcrumb": [["GeometryInstance3D", "Geometry", "LOD Bias"]],
+      "panel": "GeometryInstance3D",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, wait a few seconds, and note the triangles.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s1-1.jpg",
+          "see": "About 1.2 million.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open crowd.gd. Godot already made simpler shapes when it imported the file.",
+          "where": "Import dock ▸ Meshes ▸ Generate LODs",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s1-step2.jpg",
+          "caption": [
+            "1.2 million. Godot makes simpler shapes of every mesh when it imports a file, and takes them for far figures. That is called LOD, and it also works for meshes with bones."
+          ]
+        },
+        {
+          "action": "Let every part take the simpler shapes earlier.",
+          "where": "Script ▸ crowd.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tfor part: MeshInstance3D in one.find_children(\"*\", \"MeshInstance3D\", true, false):\n\t\t\t# Simpler shapes sooner than usual.\n\t\t\tpart.lod_bias = 0.25"
+          },
+          "caption": [
+            "By default it is careful. lod_bias 0.25 takes the simpler shapes at a quarter of the distance."
+          ]
+        },
+        {
+          "action": "Hide eyes and mouth beyond 10 metres.",
+          "where": "Script ▸ crowd.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\t# Nobody sees eyes and mouth from far away.\n\t\t\tif part.name == \"Eyes\" or part.name == \"Mouth\":\n\t\t\t\tpart.visibility_range_end = 10.0"
+          },
+          "caption": [
+            "And beyond 10 metres, nobody sees eyes and a mouth. visibility_range_end hides them there."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-9-s1-2.jpg",
+          "see": "About 0.4 million.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set lod_bias to 0.02 and look at the figures in front. Now you see what the simpler shapes look like.",
+      "mistakes": [
+        {
+          "problem": "The frame did not get faster.",
+          "fix": "Then triangles are not the brake. Here, the bones are. Measure first, and then change something."
+        },
+        {
+          "problem": "Figures change their shape visibly.",
+          "fix": "The bias is too low. Go up in small steps until you no longer see it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The triangles fall to a third, but the frame stays the same. What does that mean?",
+      "options": [
+        "Something else is the brake here",
+        "LODs do not work with bones",
+        "The number of triangles is never important"
+      ],
+      "correct": 0,
+      "explanation": "On a phone or a weak graphics card, the same change can help a lot. That is why you measure there, too.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Skeletal mesh LODs?",
+      "options": [
+        "Script ▸ dummy.gd",
+        "Script ▸ arrow.gd",
+        "GeometryInstance3D ▸ Geometry ▸ LOD Bias"
+      ],
+      "correct": 2,
+      "explanation": "Godot: GeometryInstance3D ▸ Geometry ▸ LOD Bias. It is in the GeometryInstance3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, wait a few seconds, and note the triangles.",
+        "Open crowd.gd. Godot already made simpler shapes when it imported the file.",
+        "Let every part take the simpler shapes earlier.",
+        "Hide eyes and mouth beyond 10 metres."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, wait a few seconds, and note the triangles. 2. Open crowd.gd. Godot already made simpler shapes when it imported the file. 3. Let every part take the simpler shapes earlier. 4. Hide eyes and mouth beyond 10 metres.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-9-s1.zip"
+}

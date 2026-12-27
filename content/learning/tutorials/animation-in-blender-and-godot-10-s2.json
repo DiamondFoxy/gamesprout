@@ -1,0 +1,184 @@
+{
+  "id": "animation-in-blender-and-godot-10-s2",
+  "kind": "tutorial",
+  "title": "Crowds: Show a crowd of 1000 NPCs",
+  "parent": "animation-in-blender-and-godot-10",
+  "order": 2,
+  "what": {
+    "goal": "Draw far figures as frozen poses, without any bones.",
+    "why": "Every figure with bones costs time on the processor. For a stadium or an army, you need another idea.",
+    "result": "1000 walking figures in about a tenth of the time.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-10-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 23,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Optimizing crowds",
+      "breadcrumb": [["MultiMeshInstance3D"]],
+      "panel": "MultiMeshInstance3D",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s2-1.jpg",
+      "notes": "A good crowd has three rings: real figures near the camera, figures with fewer updates behind them, and frozen poses in the distance.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_multimeshinstance3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, wait a few seconds, and note the frame time.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s2-1.jpg",
+          "see": "1000 figures, about 30 milliseconds on our computer.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open crowd.gd, delete everything, and begin with two lists.",
+          "where": "Script ▸ crowd.gd",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Node3D\n# 1000 figures. Eight poses of the walk are made once, and then only exchanged.\nvar poses: Array[Mesh] = []\nvar groups: Array[MultiMesh] = []"
+          },
+          "caption": [
+            "Too slow for a large crowd. Far figures need no bones. Eight frozen poses are enough. Write the script anew."
+          ]
+        },
+        {
+          "action": "Write a function that freezes a figure into one mesh.",
+          "where": "Script ▸ crowd.gd ▸ pose",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func pose(model: Node3D) -> Mesh:\n\tvar whole := ArrayMesh.new()\n\tfor part: MeshInstance3D in model.find_children(\"*\", \"MeshInstance3D\", true, false):\n\t\tvar mesh := part.mesh\n\t\tif part.skin:\n\t\t\tmesh = part.bake_mesh_from_current_skeleton_pose()\n\t\tfor n in mesh.get_surface_count():\n\t\t\tvar tool := SurfaceTool.new()\n\t\t\ttool.append_from(mesh, n, part.global_transform)\n\t\t\ttool.commit(whole)\n\t\t\tvar look := part.mesh.surface_get_material(n)\n\t\t\twhole.surface_set_material(whole.get_surface_count() - 1, look)\n\treturn whole"
+          },
+          "caption": [
+            "This function freezes a figure: bake_mesh_from_current_skeleton_pose gives the skin as it looks now, without bones."
+          ]
+        },
+        {
+          "action": "Freeze eight moments of the walk of one Pip.",
+          "where": "Script ▸ crowd.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tseed(1)\n\tvar model := preload(\"res://pip-moves.glb\").instantiate()\n\tadd_child(model)\n\tfor i in 8:\n\t\tmodel.get_node(\"AnimationPlayer\").play(\"Walk\")\n\t\tmodel.get_node(\"AnimationPlayer\").seek(i / 8.0, true)\n\t\tposes.append(pose(model))\n\tmodel.queue_free()"
+          },
+          "caption": [
+            "One Pip walks through eight moments of his walk, and each is frozen. Then he goes."
+          ]
+        },
+        {
+          "action": "Make eight MultiMeshes with 125 figures each.",
+          "where": "Script ▸ crowd.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor i in 8:\n\t\tvar many := MultiMesh.new()\n\t\tmany.transform_format = MultiMesh.TRANSFORM_3D\n\t\tmany.mesh = poses[i]\n\t\tmany.instance_count = 125\n\t\tfor n in 125:\n\t\t\tvar place := Vector3(randf_range(-30, 30), 0, randf_range(-60, 0))\n\t\t\tmany.set_instance_transform(n, Transform3D(Basis(), place))\n\t\tvar one := MultiMeshInstance3D.new()\n\t\tone.multimesh = many\n\t\tadd_child(one)\n\t\tgroups.append(many)"
+          },
+          "caption": [
+            "Eight MultiMeshes draw 125 figures each, every one of them in a single go."
+          ]
+        },
+        {
+          "action": "Give every group the next pose, eight times a second.",
+          "where": "Script ▸ crowd.gd ▸ _process",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s2-step6.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(_delta):\n\tvar step := int(Time.get_ticks_msec() * 0.008)\n\tfor i in 8:\n\t\tgroups[i].mesh = poses[(i + step) % 8]"
+          },
+          "caption": [
+            "And the walk itself: eight times a second, every group takes the next pose."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s2-2.jpg",
+          "see": "The same crowd, about 3 milliseconds.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Go up to 10,000 figures: 1250 in each group. Watch the time of the graphics card now.",
+      "mistakes": [
+        {
+          "problem": "All figures walk in step.",
+          "fix": "Every group has to start with another pose: (i + step) % 8."
+        },
+        {
+          "problem": "The graphics card is slow now.",
+          "fix": "A MultiMesh has no simpler shapes by itself here. Switch the shadows of the groups off, or freeze a simpler model."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is a MultiMesh so much faster here?",
+      "options": [
+        "No bones are calculated, and 125 figures are drawn at once",
+        "The figures have no colors",
+        "Godot leaves out every second figure"
+      ],
+      "correct": 0,
+      "explanation": "The price is that a whole group shows the same pose, and nobody can react for himself.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Optimizing crowds?",
+      "options": [
+        "Script ▸ world.gd",
+        "Script ▸ land.gd",
+        "MultiMeshInstance3D"
+      ],
+      "correct": 2,
+      "explanation": "Godot: MultiMeshInstance3D. It is in the MultiMeshInstance3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, wait a few seconds, and note the frame time.",
+        "Open crowd.gd, delete everything, and begin with two lists.",
+        "Write a function that freezes a figure into one mesh.",
+        "Freeze eight moments of the walk of one Pip."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, wait a few seconds, and note the frame time. 2. Open crowd.gd, delete everything, and begin with two lists. 3. Write a function that freezes a figure into one mesh. 4. Freeze eight moments of the walk of one Pip.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-10-s2.zip"
+}

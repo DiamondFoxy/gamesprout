@@ -1,0 +1,156 @@
+{
+  "id": "animation-in-blender-and-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Root motion and fewer keys: Make a leap that really goes forward",
+  "parent": "animation-in-blender-and-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Copy an action, and move only the root bone.",
+    "why": "Walks usually stay on the spot, and code moves the figure. For a leap, an attack or a dodge, the animation knows better how fast the body moves.",
+    "result": "Pip leaps 80 centimetres forward, but only while he is in the air.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-4-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The course Character Modeling in Blender, or a figure of your own with bones"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Root motion",
+      "breadcrumb": [["Dope Sheet", "Action Editor", "New Action"]],
+      "panel": "Dope Sheet",
+      "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/animation/actions.html",
+      "highlight": [
+        {
+          "label": "New Action",
+          "box": [51.8, 70.97, 1.33, 2.36]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Click New Action beside the name Jump. This copies it. Name the copy Leap, and click the shield.",
+          "where": "Dope Sheet ▸ Action Editor",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "New Action",
+              "box": [51.8, 70.97, 1.33, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-2.jpg",
+              "caption": ["Name"]
+            },
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-3.jpg",
+              "caption": ["Fake User"]
+            }
+          ]
+        },
+        {
+          "action": "Go to frame 16, click Root, press G Y -0.4 Enter, and I.",
+          "where": "Pose Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Frame",
+              "box": [50.78, 93.47, 4.69, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-5.jpg",
+              "caption": ["Frame"]
+            },
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-6.jpg",
+              "caption": ["Frame"]
+            }
+          ]
+        },
+        {
+          "action": "Go to the frames 21, 23 and 26. Move Root in each with G Y -0.8 Enter, and press I.",
+          "where": "Pose Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-step3.jpg",
+          "see": "Until frame 11, the feet stay where they are.",
+          "caption": [
+            "Until frame 11, there is no way at all, because the feet still push. In 21, 23 and 26 it is 80 centimetres."
+          ]
+        },
+        {
+          "action": "Press Space.",
+          "where": "Timeline",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s1-step4.jpg",
+          "see": "Pip leaps forward, and starts again from the beginning.",
+          "caption": [
+            "A movement that travels with the root bone is called root motion. In Godot, it will really move the figure."
+          ]
+        }
+      ],
+      "check": "Jump is still on the spot. Choose it in the list of actions and play it.",
+      "mistakes": [
+        {
+          "problem": "Jump leaps forward, too.",
+          "fix": "You changed the original. Undo, click New Action first, and check the name."
+        },
+        {
+          "problem": "The feet slide before the take-off.",
+          "fix": "The key of frame 11 has to keep the way 0. The way begins in the air."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which bone carries the way in root motion?",
+      "options": ["Only the root bone", "Both feet", "All bones together"],
+      "correct": 0,
+      "explanation": "All other bones hang on it. So an engine has to read only one bone to move the figure.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Root motion?",
+      "options": [
+        "Properties ▸ Modifiers ▸ Add Modifier ▸ Generate",
+        "Edit Mode ▸ Edge ▸ Edge Crease",
+        "Dope Sheet ▸ Action Editor ▸ New Action"
+      ],
+      "correct": 2,
+      "explanation": "Blender: Dope Sheet ▸ Action Editor ▸ New Action. It is in the Dope Sheet.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Click New Action beside the name Jump. This copies it. Name the copy Leap, and click the shield.",
+        "Go to frame 16, click Root, press G Y -0.4 Enter, and I.",
+        "Go to the frames 21, 23 and 26. Move Root in each with G Y -0.8 Enter, and press I.",
+        "Press Space."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Click New Action beside the name Jump. This copies it. Name the copy Leap, and click the shield. 2. Go to frame 16, click Root, press G Y -0.4 Enter, and I. 3. Go to the frames 21, 23 and 26. Move Root in each with G Y -0.8 Enter, and press I. 4. Press Space.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-4-s1.zip"
+}

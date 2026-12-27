@@ -73,9 +73,11 @@ async function alone(work) {
 
 for (const id of ids) {
   const [, course, task] = /^(.+?)-(\d+-s\d)$/.exec(id);
-  const lesson = (
-    await import(pathToFileURL(resolve(here, `lessons/${course}.mjs`)))
-  ).default[task];
+  // Courses share a folder, so the files of one can begin with a letter.
+  const { default: lessons, prefix = "" } = await import(
+    pathToFileURL(resolve(here, `lessons/${course}.mjs`))
+  );
+  const lesson = lessons[task];
   const {
     start,
     before = [],
@@ -158,7 +160,8 @@ for (const id of ids) {
     );
   }
   for (const line of said.split(/\r?\n/))
-    if (/^PY|Error|FAIL|Traceback|^ {2}File/.test(line)) console.log(line);
+    if (/^PY|Error|Exception|FAIL|Traceback|^ {2}File/.test(line))
+      console.log(line);
   if (code !== 0) throw Error(id + " failed");
   // The next task goes on with this file, also in a try.
   if (save) {
@@ -171,7 +174,7 @@ for (const id of ids) {
       ],
       { stdio: "ignore" },
     );
-    fs.copyFileSync(made, `${models}/${task}.blend`);
+    fs.copyFileSync(made, `${models}/${prefix}${task}.blend`);
   }
   for (const file of gives)
     fs.copyFileSync(`${work}/${file}`, `${models}/${file}`);

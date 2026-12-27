@@ -18,6 +18,7 @@ import * as optimize from "./optimize.mjs";
 import * as worlds from "./worlds.mjs";
 import * as captions from "./captions.mjs";
 import * as characters from "./characters.mjs";
+import * as animation from "./animation.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
@@ -115,6 +116,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["large-worlds-in-godot", worlds],
   ["subtitles-in-godot", captions],
   ["character-modeling-in-blender", characters],
+  ["animation-in-blender-and-godot", animation],
 ])
   for (const task of Object.keys(projects)) {
     const settings = (when) => ({
@@ -129,11 +131,12 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
       use: use.godot,
     };
   }
-for (const task of characters.blender)
-  tasks["character-modeling-in-blender-" + task] = {
-    ...characters.filesFor(task),
-    use: use.blender,
-  };
+for (const [course, { blender, filesFor }] of [
+  ["character-modeling-in-blender", characters],
+  ["animation-in-blender-and-godot", animation],
+])
+  for (const task of blender)
+    tasks[`${course}-${task}`] = { ...filesFor(task), use: use.blender };
 for (const [task, { start, finished }] of Object.entries(luauPlaces))
   tasks["luau-for-beginners-" + task] = {
     start: { "game.rbxlx": start },

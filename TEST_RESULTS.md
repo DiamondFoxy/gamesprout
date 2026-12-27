@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 786 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 806 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 979 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 995 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,18 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course Animation in Blender and Godot** (checkpoint 068)
+
+- The 10 Blender tasks were worked through one after the other, only with simulated keys and clicks. After each task the keys were read, and the lowest point of the feet was measured in every frame. That is how the feet under the grass before the take-off were found (5.7 cm); they are now the subject of a lesson.
+- Fewer keys: 5,040 to 468, and the lowest point of the feet moved by one millimetre at most. Fewer bones: 21 to 16, with the feet at the same height in the run as before.
+- The first export began one frame late, so the walk lasted 1.04 seconds. With the right switch it is 1.00 seconds, measured in Godot.
+- The speeds of walk (0.9 m/s) and run (2.3 m/s) come from the movement of the feet in Godot.
+- Crowds, measured without filming: animations outside of the picture paused, 6.2 to 2.3 ms per frame; far figures in every fourth frame, 8.7 to 6.2 ms; 1,000 figures as frozen poses, 29.0 to 2.6 ms. Simpler shapes: 1.23 to 0.41 million triangles, but no faster frame here.
+- Compression: 48.2 to 25.3 kB for five movements.
+- All 20 videos were looked at from start to end. Three were recorded again: twice Pip left the picture, and once the measured values had not settled. One other recording stopped by itself and worked the second time; the reason is not known.
+- All 20 Godot projects run without a message, and no Blender file names a folder of this computer.
+- A unit test found one Arabic subtitle without an Arabic word. It was rewritten.
 
 **Course Character Modeling in Blender** (checkpoint 067)
 

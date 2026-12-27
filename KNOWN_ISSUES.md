@@ -49,6 +49,16 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Animation in Blender and Godot**
+
+- Recorded and measured with Blender 5.3.1 and Godot 4.8 on one Windows computer. The numbers of the crowds are different on every computer; the lessons say so.
+- Cascadeur is only mentioned. It is not installed here, so nothing about it was recorded.
+- The walk is simple: the foot on the ground does not move at exactly the same speed all the time, so a very small slide remains at 0.9 metres per second.
+- With simpler shapes (LOD) the triangles fell to a third, but the frame did not get faster here. The lesson says this openly, and why.
+- The frozen crowd has eight poses. Close to the camera this looks choppy, and a whole group moves alike.
+- Retargeting is shown between figures with the same bone names. Renaming bones with a BoneMap is only described.
+- Tested on a computer, not on a phone.
+
 **Course Character Modeling in Blender**
 
 - Recorded and tested with Blender 5.3.1 and Godot 4.8 on Windows only. In Blender 4, some menus and names are different.

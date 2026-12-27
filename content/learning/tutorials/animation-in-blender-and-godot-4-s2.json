@@ -1,0 +1,166 @@
+{
+  "id": "animation-in-blender-and-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Root motion and fewer keys: Take away nine of ten keyframes",
+  "parent": "animation-in-blender-and-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Reduce the keys of a dense animation, and keep how it looks.",
+    "why": "Motion capture and other programs, such as Cascadeur, can deliver one key per frame. Nobody can change that by hand.",
+    "result": "A walk with 468 keys instead of 5040, which looks the same.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The course Character Modeling in Blender, or a figure of your own with bones"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Keyframe reduction",
+      "breadcrumb": [
+        ["Graph Editor", "Key", "Density", "Decimate (Allowed Change)"]
+      ],
+      "panel": "Graph Editor",
+      "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s2-1.jpg",
+      "notes": "For the game file, this matters less than you may think: the glTF exporter reads every frame anyway and leaves out what is not needed. Fewer keys are for the people who change the animation. The next lessons make the game faster.",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/editing.html",
+      "highlight": [
+        {
+          "label": "End",
+          "box": [67.19, 93.47, 4.69, 2.36]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Choose the action Walk, and press A. Press F3, write bake action, press Enter, and click OK.",
+          "where": "Pose ▸ Animation ▸ Bake Action",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s2-1.jpg",
+          "see": "A new action with a key in every frame.",
+          "highlight": [
+            {
+              "label": "End",
+              "box": [67.19, 93.47, 4.69, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s2-2.jpg",
+              "caption": ["OK"]
+            }
+          ]
+        },
+        {
+          "action": "Press Shift+F6 with the mouse over the lower area, then Home and A.",
+          "where": "Graph Editor",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s2-step2.jpg",
+          "see": "Every curve is full of dots: 5040 keys.",
+          "caption": [
+            "Look at the curves. 5040 keys, and nobody can change this by hand."
+          ]
+        },
+        {
+          "action": "Press F3, write decimate, and choose Decimate (Allowed Change).",
+          "where": "Graph Editor ▸ Key ▸ Density",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s2-step3.jpg",
+          "caption": [
+            "Search for Decimate, Allowed Change. It removes every key that the curve does not need."
+          ]
+        },
+        {
+          "action": "Open the small panel Decimate Keyframes, and set Max Error Margin to 0.01.",
+          "where": "Panel at the lower left",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Decimate Keyframes",
+              "box": [20.08, 92.08, 10.39, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s2-4.jpg",
+              "caption": ["Max Error Margin"]
+            }
+          ]
+        },
+        {
+          "action": "Press Space, and compare.",
+          "where": "Timeline",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-4-s2-5.jpg",
+          "see": "468 keys are left, and the walk looks the same.",
+          "highlight": [
+            {
+              "label": "Actions",
+              "box": [42.19, 70.97, 1.56, 2.36]
+            }
+          ]
+        }
+      ],
+      "check": "The lowest point of the feet moves by one millimetre at most.",
+      "mistakes": [
+        {
+          "problem": "The feet slide or tremble now.",
+          "fix": "The margin is too large. Try 0.005, or leave out the leg bones."
+        },
+        {
+          "problem": "Nothing disappears.",
+          "fix": "The margin is 0. Open the panel directly after the command, before you click anything else."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the main gain of fewer keys in Blender?",
+      "options": [
+        "People can change the animation again",
+        "The figure gets fewer triangles",
+        "The game needs no bones any more"
+      ],
+      "correct": 0,
+      "explanation": "468 keys are still many, but the curves show again where something happens.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Keyframe reduction?",
+      "options": [
+        "Edit Mode ▸ Edge ▸ Edge Crease",
+        "Graph Editor ▸ Key ▸ Density ▸ Decimate (Allowed Change)",
+        "Properties ▸ Data ▸ Remesh ▸ Quad"
+      ],
+      "correct": 1,
+      "explanation": "Blender: Graph Editor ▸ Key ▸ Density ▸ Decimate (Allowed Change). It is in the Graph Editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Choose the action Walk, and press A. Press F3, write bake action, press Enter, and click OK.",
+        "Press Shift+F6 with the mouse over the lower area, then Home and A.",
+        "Press F3, write decimate, and choose Decimate (Allowed Change).",
+        "Open the small panel Decimate Keyframes, and set Max Error Margin to 0.01."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Choose the action Walk, and press A. Press F3, write bake action, press Enter, and click OK. 2. Press Shift+F6 with the mouse over the lower area, then Home and A. 3. Press F3, write decimate, and choose Decimate (Allowed Change). 4. Open the small panel Decimate Keyframes, and set Max Error Margin to 0.01.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-4-s2.zip"
+}

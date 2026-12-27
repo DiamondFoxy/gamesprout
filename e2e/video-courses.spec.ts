@@ -17,13 +17,13 @@ const courses = [
   { course: "large-worlds-in-godot", engine: "Godot", lessons: 9 },
   { course: "subtitles-in-godot", engine: "Godot", lessons: 9 },
   { course: "character-modeling-in-blender", engine: "Blender", lessons: 11 },
+  { course: "animation-in-blender-and-godot", engine: "Blender", lessons: 10 },
 ];
-const goalOf = (id: string) =>
-  (
-    JSON.parse(
-      readFileSync(`content/learning/tutorials/${id}.json`, "utf8"),
-    ) as { what: { goal: string } }
-  ).what.goal;
+const tutorialOf = (id: string) =>
+  JSON.parse(readFileSync(`content/learning/tutorials/${id}.json`, "utf8")) as {
+    what: { goal: string };
+    engines: string[];
+  };
 const code = courses[0].course;
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
@@ -38,14 +38,15 @@ for (const { course, engine, lessons } of courses)
       for (let index = 0; index < lessons; index++)
         for (const number of [0, 1]) {
           const task = `${index + 1}-s${number + 1}`;
-          const goal = goalOf(`${course}-${task}`);
+          const { what, engines } = tutorialOf(`${course}-${task}`);
+          const { goal } = what;
           await page.goto(
             `/#/lesson/${course}-${index + 1}?step=${number + 1}`,
           );
           await expect(page.getByText(goal).first()).toBeVisible();
           await expect(page.getByText("This lesson is only for")).toContainText(
-            // The last task brings the character into Godot.
-            goal.includes("into a scene") ? "Godot" : engine,
+            // Some tasks of the Blender courses take place in Godot.
+            engines[0] === "godot" ? "Godot" : engine,
           );
           await expect(page.locator("main div.slot")).toHaveCount(0);
           const video = page.locator(".video-box video");
@@ -80,7 +81,7 @@ for (const { course, engine, lessons } of courses)
             });
         }
       await page.locator(".task-steps input").first().check();
-      await expect(menu(page)).toContainText(/1\/[56]/);
+      await expect(menu(page)).toContainText(/1\/[567]/);
     });
 
 test("a video of the course plays with subtitles", async ({ page }) => {
@@ -180,6 +181,9 @@ for (const [words, title] of [
   ["right to left", "Arabic and long texts"],
   ["retopology", "Fewer faces"],
   ["weight paint", "Weights and movement"],
+  ["root motion", "Root motion and fewer keys"],
+  ["retargeting", "Retargeting and memory"],
+  ["npcs", "Crowds"],
   ["reflectionprobe", "Mirrors and beams"],
   ["الإشارات", "Signals"],
   ["git branch", "Keep every version with Git"],

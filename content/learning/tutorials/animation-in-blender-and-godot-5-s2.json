@@ -1,0 +1,194 @@
+{
+  "id": "animation-in-blender-and-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Fewer bones and export: Export all movements in one file",
+  "parent": "animation-in-blender-and-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Send the figure with all its actions to a game engine.",
+    "why": "One wrong setting, and half a body or a stumbling loop arrives in the engine.",
+    "result": "The file pip-moves.glb with one figure, 16 bones and five movements.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The course Character Modeling in Blender, or a figure of your own with bones"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "glTF exporter",
+      "breadcrumb": [["Properties", "Collection", "Exporters", "glTF 2.0"]],
+      "panel": "Properties",
+      "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-1.jpg",
+      "notes": "Unity and Unreal Engine can also read glTF, or FBX from File ▸ Export. The names of the actions stay the same.",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html",
+      "highlight": [
+        {
+          "label": "Collection",
+          "box": [74.61, 55.56, 1.48, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Click the collection of Pip, open its tab, and add the exporter glTF 2.0.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Collection",
+              "box": [74.61, 55.56, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-2.jpg",
+              "caption": ["+"]
+            },
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-3.jpg",
+              "caption": ["glTF 2.0"]
+            }
+          ]
+        },
+        {
+          "action": "Write //pip-moves.glb as File Path.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ File Path",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "File Path",
+              "box": [83.83, 40.97, 8.83, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Switch Apply Modifiers on.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ Data ▸ Mesh",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Data",
+              "box": [78.67, 61.39, 10.39, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-6.jpg",
+              "caption": ["Mesh"]
+            },
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-7.jpg",
+              "caption": ["Apply Modifiers"]
+            }
+          ]
+        },
+        {
+          "action": "Leave Animation Mode on Actions.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ Animation",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-8.jpg",
+          "see": "Every action becomes its own movement.",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [78.67, 64.31, 1.02, 2.08]
+            }
+          ]
+        },
+        {
+          "action": "Switch on Set All glTF Animation Starting at 0.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ Animation ▸ Rest & Ranges",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-9.jpg",
+          "highlight": [
+            {
+              "label": "Rest & Ranges",
+              "box": [78.67, 85.83, 10.39, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-10.jpg",
+              "caption": ["Set All glTF Animation Starting at 0"]
+            }
+          ]
+        },
+        {
+          "action": "Click Export All.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/animation-in-blender-and-godot-5-s2-11.jpg",
+          "see": "pip-moves.glb lies beside the Blender file.",
+          "highlight": [
+            {
+              "label": "Export All",
+              "box": [79.14, 32.92, 18.75, 2.36]
+            }
+          ]
+        }
+      ],
+      "check": "In the engine, Walk lasts exactly 1.00 seconds. Without the last switch it is 1.04 seconds.",
+      "mistakes": [
+        {
+          "problem": "A movement is missing.",
+          "fix": "It has no user and no shield, so Blender forgot it. Click the shield of every action."
+        },
+        {
+          "problem": "Every loop stumbles.",
+          "fix": "The movements begin at frame 1 and not at 0. The switch under Rest & Ranges repairs it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why Set All glTF Animation Starting at 0?",
+      "options": [
+        "Otherwise every movement waits for one frame at its start",
+        "Otherwise the file has no bones",
+        "Otherwise the figure is too large"
+      ],
+      "correct": 0,
+      "explanation": "Our keys begin at frame 1. In the file, that would be a wait of 0.04 seconds.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find glTF exporter?",
+      "options": [
+        "Properties ▸ Collection ▸ Exporters ▸ glTF 2.0",
+        "Top bar ▸ Texture Paint",
+        "3D Viewport ▸ Add ▸ Armature"
+      ],
+      "correct": 0,
+      "explanation": "Blender: Properties ▸ Collection ▸ Exporters ▸ glTF 2.0. It is in the Properties.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Click the collection of Pip, open its tab, and add the exporter glTF 2.0.",
+        "Write //pip-moves.glb as File Path.",
+        "Switch Apply Modifiers on.",
+        "Leave Animation Mode on Actions."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Click the collection of Pip, open its tab, and add the exporter glTF 2.0. 2. Write //pip-moves.glb as File Path. 3. Switch Apply Modifiers on. 4. Leave Animation Mode on Actions.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-5-s2.zip"
+}

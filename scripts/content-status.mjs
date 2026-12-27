@@ -43,7 +43,11 @@ const plan = [
     10,
     ["Blender for Games", "Character Modeling in Blender"],
   ],
-  ["Cascadeur and animation", 8, ["2D Game Art & Animation"]],
+  [
+    "Cascadeur and animation",
+    8,
+    ["2D Game Art & Animation", "Animation in Blender and Godot"],
+  ],
   ["Physics and game mechanics", 8, ["Hitboxes in Godot"]],
   [
     "Lighting, graphics and shaders",

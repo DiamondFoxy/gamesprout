@@ -1,0 +1,159 @@
+{
+  "id": "animation-in-blender-and-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Retargeting and memory: Share movements between figures",
+  "parent": "animation-in-blender-and-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Use the movements of Pip for a figure with longer legs.",
+    "why": "Nobody makes a new walk for each of 50 people. One library serves all of them, and lies in the memory only once.",
+    "result": "Pip and Mo jump together, and both land on the ground.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Animation retargeting",
+      "breadcrumb": [["Skeleton3D", "Motion Scale"]],
+      "panel": "Skeleton3D",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html",
+      "highlight": [
+        {
+          "label": "One library for both",
+          "box": [23.83, 26.53, 57.58, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open main.gd. Mo gets an AnimationPlayer, and the library of Pip.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar player := AnimationPlayer.new()\n\t$Mo.add_child(player)\n\tplayer.add_animation_library(\"\", $Pip/AnimationPlayer.get_animation_library(\"\"))"
+          },
+          "highlight": [
+            {
+              "label": "One library for both",
+              "box": [23.83, 26.53, 57.58, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and look at Mo when he lands.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s1-2.jpg",
+          "see": "His feet hang in the air.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Find the reason: Root goes down 11 centimetres. That fits Pip, but Mo has longer legs.",
+          "where": "Scene ▸ Mo",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s1-step3.jpg",
+          "caption": [
+            "Turning a knee fits every leg. But the root bone goes down 11 centimetres, and for long legs, that is too little."
+          ]
+        },
+        {
+          "action": "Stretch all ways of the skeleton of Mo by the length of his legs.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Mo/Armature/Skeleton3D.motion_scale = 1.55"
+          },
+          "caption": [
+            "Mo's legs are 1.55 times as long. motion_scale of his skeleton stretches all ways by that number."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-8-s1-3.jpg",
+          "see": "Both land on the ground.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set motion_scale to 0.5 and to 3. You see at once what it does.",
+      "mistakes": [
+        {
+          "problem": "Mo does not move.",
+          "fix": "The names of the bones have to be the same, and so has the way to the Skeleton3D."
+        },
+        {
+          "problem": "The bones have other names.",
+          "fix": "Double-click the file, select the Skeleton3D, and give it a BoneMap. Godot then renames the bones when it imports the file."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does not fit by itself when a figure has longer legs?",
+      "options": [
+        "Ways, such as the height of the root bone",
+        "The turning of the knees",
+        "The names of the movements"
+      ],
+      "correct": 0,
+      "explanation": "Angles fit every size. Lengths have to be stretched.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Animation retargeting?",
+      "options": [
+        "Skeleton3D ▸ Motion Scale",
+        "Inspector ▸ TileSet ▸ Terrain Sets ▸ Add Element",
+        "Scene dock ▸ + ▸ Parallax2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Skeleton3D ▸ Motion Scale. It is in the Skeleton3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open main.gd. Mo gets an AnimationPlayer, and the library of Pip.",
+        "Press F6, and look at Mo when he lands.",
+        "Find the reason: Root goes down 11 centimetres. That fits Pip, but Mo has longer legs.",
+        "Stretch all ways of the skeleton of Mo by the length of his legs."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open main.gd. Mo gets an AnimationPlayer, and the library of Pip. 2. Press F6, and look at Mo when he lands. 3. Find the reason: Root goes down 11 centimetres. That fits Pip, but Mo has longer legs. 4. Stretch all ways of the skeleton of Mo by the length of his legs.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-8-s1.zip"
+}

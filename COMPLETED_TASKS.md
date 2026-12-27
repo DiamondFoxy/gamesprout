@@ -1,5 +1,18 @@
 # Completed tasks
 
+## Checkpoint 068 (27 December 2026)
+
+**Course: Animation in Blender and Godot** (section 19 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 10 lessons with two tasks each, free for everyone, and 20 task videos: 10 recorded in Blender 5.3.1 and 10 in Godot 4.8.
+- It covers all points of section 19: fewer bones, compression, keyframe reduction, retargeting, curves, skeletal mesh LODs, update frequency, offscreen animation, blending, CPU overhead, crowds, many NPCs, root motion and animation memory.
+- Before and after, measured on the owner's computer: 5,040 keys to 468, 21 bones to 16, 48 kB of movements to 25 kB, 1.2 million triangles to 0.4 million, and 1,000 walking figures from about 29 to 2.6 milliseconds per frame.
+- All movements, the second figure Mo and all files are our own.
+
+**Recorder for Blender:** it can now click a bone wherever its pose has moved it, and stops when another bone was chosen.
+
+Not done from section 19: Cascadeur, because it is not installed, and the same tasks in Unity, Unreal Engine and Roblox Studio.
+
 ## Checkpoint 067 (27 December 2026)
 
 **Course: Character Modeling in Blender** (section 13 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

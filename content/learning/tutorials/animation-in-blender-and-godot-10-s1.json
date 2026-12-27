@@ -1,0 +1,159 @@
+{
+  "id": "animation-in-blender-and-godot-10-s1",
+  "kind": "tutorial",
+  "title": "Crowds: Move far figures less often",
+  "parent": "animation-in-blender-and-godot-10",
+  "order": 1,
+  "what": {
+    "goal": "Lower the animation update frequency with the distance.",
+    "why": "A figure that is 30 pixels high needs no 60 new poses in a second. 15 are enough.",
+    "result": "A shorter frame for a crowd in which everyone is visible.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-10-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 23,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Animation update frequency",
+      "breadcrumb": [["AnimationMixer", "Callback Mode", "Process", "Manual"]],
+      "panel": "AnimationMixer",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s1-1.jpg",
+      "notes": "This is the same idea as the update rate optimization of Unreal Engine. It is good for reducing CPU animation overhead, because the bones are calculated by the processor.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_animationmixer.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, wait a few seconds, and note the frame time.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Collect the AnimationPlayers in a list.",
+          "where": "Script ▸ crowd.gd",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var players: Array[AnimationPlayer] = []\nvar frame := 0"
+          },
+          "caption": [
+            "But a small figure in the distance does not need new bones in every frame. First, collect all players."
+          ]
+        },
+        {
+          "action": "Let the players move only when your code says so.",
+          "where": "Script ▸ crowd.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tplayer.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL\n\t\tplayers.append(player)"
+          },
+          "caption": [
+            "MANUAL means: a player moves only when your code says so."
+          ]
+        },
+        {
+          "action": "Move near figures in every frame, and far ones in every fourth.",
+          "where": "Script ▸ crowd.gd ▸ _process",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tframe += 1\n\tfor i in players.size():\n\t\t# Far figures move only in every fourth frame, not all in the same one.\n\t\tvar far: bool = players[i].get_parent().position.z < -8.0\n\t\tif not far:\n\t\t\tplayers[i].advance(delta)\n\t\telif (i + frame) % 4 == 0:\n\t\t\tplayers[i].advance(delta * 4.0)"
+          },
+          "caption": [
+            "Near figures move in every frame. Far ones take turns, and make up for the time: one step in four frames, four times as long."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-10-s1-2.jpg",
+          "see": "The frame time is lower.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "In our measurement, the frame went from 8.7 to 6.2 milliseconds, and a little more in the video, because filming costs time. Look at the figures behind 8 metres: can you see it?",
+      "mistakes": [
+        {
+          "problem": "Far figures walk in slow motion.",
+          "fix": "They have to make up for the time. Advance them by delta times the number of frames."
+        },
+        {
+          "problem": "Every fourth frame is slow.",
+          "fix": "All far figures move in the same frame. Add i to the frame number, so that they take turns."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is it (i + frame) % 4, and not only frame % 4?",
+      "options": [
+        "So that a quarter of the figures moves in each frame",
+        "So that they walk in different directions",
+        "So that near figures move faster"
+      ],
+      "correct": 0,
+      "explanation": "Without i, three frames would be empty, and the fourth would do all the work.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Animation update frequency?",
+      "options": [
+        "Scene dock ▸ Mill ▸ + ▸ VisibleOnScreenEnabler3D",
+        "Script ▸ world.gd",
+        "AnimationMixer ▸ Callback Mode ▸ Process ▸ Manual"
+      ],
+      "correct": 2,
+      "explanation": "Godot: AnimationMixer ▸ Callback Mode ▸ Process ▸ Manual. It is in the AnimationMixer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, wait a few seconds, and note the frame time.",
+        "Collect the AnimationPlayers in a list.",
+        "Let the players move only when your code says so.",
+        "Move near figures in every frame, and far ones in every fourth."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, wait a few seconds, and note the frame time. 2. Collect the AnimationPlayers in a list. 3. Let the players move only when your code says so. 4. Move near figures in every frame, and far ones in every fourth.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-10-s1.zip"
+}

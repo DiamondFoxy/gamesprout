@@ -1,0 +1,171 @@
+{
+  "id": "animation-in-blender-and-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Play and blend: Play movements and blend them",
+  "parent": "animation-in-blender-and-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Start movements with keys, and mix the old one with the new one.",
+    "why": "Without blending, a figure snaps from one pose to the next one. 0.2 seconds are enough to hide it.",
+    "result": "Pip stands, walks, runs and jumps, with the keys 1 to 4.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "AnimationPlayer",
+      "breadcrumb": [["Scene", "Pip", "AnimationPlayer"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_animationplayer.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Give Main a script, and find the AnimationPlayer that came with the file.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "# Keys 1 to 4 choose what Pip does.\n@onready var player: AnimationPlayer = $Pip/AnimationPlayer"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Let three movements repeat, and play Idle.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tfor move in [\"Idle\", \"Walk\", \"Run\"]:\n\t\tplayer.get_animation(move).loop_mode = Animation.LOOP_LINEAR\n\tplayer.play(\"Idle\")"
+          },
+          "caption": [
+            "Standing, walking and running have to repeat. A jump must not. Then play Idle."
+          ]
+        },
+        {
+          "action": "Give every movement a key.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_key_input(event):\n\tvar names := {KEY_1: \"Idle\", KEY_2: \"Walk\", KEY_3: \"Run\", KEY_4: \"Jump\"}\n\tif event.is_pressed() and names.has(event.keycode):"
+          },
+          "caption": ["Four keys choose the movement."]
+        },
+        {
+          "action": "Play the movement with a blend time of 0.2 seconds.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t# The old and the new movement mix for 0.2 seconds.\n\t\tplayer.play(names[event.keycode], 0.2)"
+          },
+          "caption": [
+            "The second number is the blend time. For 0.2 seconds, the old and the new movement mix, so nothing snaps."
+          ]
+        },
+        {
+          "action": "Let Idle follow the jump.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif event.keycode == KEY_4:\n\t\t\tplayer.queue(\"Idle\")"
+          },
+          "caption": ["After the jump, Idle waits in the queue."]
+        },
+        {
+          "action": "Press F6, and try the keys 1 to 4.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-6-s1-2.jpg",
+          "see": "Pip changes his movement without a snap.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change 0.2 to 0.0 and compare. Then try 1.0, which looks like slow motion.",
+      "mistakes": [
+        {
+          "problem": "Pip walks one step, and stops.",
+          "fix": "Set the loop mode of this movement to LOOP_LINEAR."
+        },
+        {
+          "problem": "Animation not found.",
+          "fix": "The names come from the actions in Blender, with the same large letters."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the 0.2 in play(name, 0.2) do?",
+      "options": [
+        "The old and the new movement mix for 0.2 seconds",
+        "The movement plays at a fifth of its speed",
+        "It waits before it starts"
+      ],
+      "correct": 0,
+      "explanation": "The speed is the third value, and it is 1.0 if you leave it out.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find AnimationPlayer?",
+      "options": [
+        "Script editor",
+        "Scene ▸ Pip ▸ AnimationPlayer",
+        "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ Default Texture Filter"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene ▸ Pip ▸ AnimationPlayer. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Give Main a script, and find the AnimationPlayer that came with the file.",
+        "Let three movements repeat, and play Idle.",
+        "Give every movement a key.",
+        "Play the movement with a blend time of 0.2 seconds."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Give Main a script, and find the AnimationPlayer that came with the file. 2. Let three movements repeat, and play Idle. 3. Give every movement a key. 4. Play the movement with a blend time of 0.2 seconds.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-6-s1.zip"
+}

@@ -1,0 +1,155 @@
+{
+  "id": "animation-in-blender-and-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Feet and ground: Stop feet from sliding",
+  "parent": "animation-in-blender-and-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Match the speed of the steps to the speed of the figure.",
+    "why": "Sliding feet are the most common animation error in games. One line repairs it.",
+    "result": "The feet stay on their place on the ground, at every speed.",
+    "image": "/learning/tasks/animation-in-blender-and-godot-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, and the project of this task. You can download it above the steps",
+      "Pip with his five movements. The file pip-moves.glb is part of the project"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "speed_scale",
+      "breadcrumb": [["AnimationPlayer", "Playback Options", "Speed Scale"]],
+      "panel": "AnimationPlayer",
+      "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_animationplayer.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and watch the feet on the white lines.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Hold the arrow key up for a second.",
+          "where": "Game window",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s1-step2.jpg",
+          "see": "Pip is faster than his steps. The feet slide.",
+          "caption": [
+            "At 0.9 metres per second, all is well. Faster, and the feet slide like on ice."
+          ]
+        },
+        {
+          "action": "Look at the speed that fits the movement.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const WALK := 0.9"
+          },
+          "highlight": [
+            {
+              "label": "0.9",
+              "box": [23.83, 23.19, 12.27, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Play the steps as many times faster as the figure is faster.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tplayer.speed_scale = speed / WALK"
+          },
+          "caption": [
+            "So twice as fast needs twice as many steps. speed_scale does it, with one line."
+          ]
+        },
+        {
+          "action": "Press F6 again, and try it fast and slowly.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/animation-in-blender-and-godot-7-s1-3.jpg",
+          "see": "The feet hold on to the ground.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change WALK to 0.5. The feet slide backwards now, so the number matters.",
+      "mistakes": [
+        {
+          "problem": "Which number belongs to my walk?",
+          "fix": "Measure in Blender how far a foot on the ground goes back, and divide it by the time. For Pip it is 0.9 metres per second."
+        },
+        {
+          "problem": "Fast walking looks like an old film.",
+          "fix": "Above about twice the speed, blend into a run instead."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "WALK is 0.9, and Pip goes 1.8 metres per second. What is speed_scale?",
+      "options": ["2.0", "0.5", "0.9"],
+      "correct": 0,
+      "explanation": "1.8 divided by 0.9 is 2: twice as fast needs twice as many steps.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find speed_scale?",
+      "options": [
+        "AnimationPlayer ▸ Playback Options ▸ Speed Scale",
+        "Debug ▸ Customize Run Instances…",
+        "Script editor"
+      ],
+      "correct": 0,
+      "explanation": "Godot: AnimationPlayer ▸ Playback Options ▸ Speed Scale. It is in the AnimationPlayer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and watch the feet on the white lines.",
+        "Hold the arrow key up for a second.",
+        "Look at the speed that fits the movement.",
+        "Play the steps as many times faster as the figure is faster."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and watch the feet on the white lines. 2. Hold the arrow key up for a second. 3. Look at the speed that fits the movement. 4. Play the steps as many times faster as the figure is faster.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/animation-in-blender-and-godot-7-s1.zip"
+}

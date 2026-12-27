@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 486   |
-| Recorded task videos                             | 224   |
-| Checked task videos                              | 224   |
+| Tasks                                            | 506   |
+| Recorded task videos                             | 244   |
+| Checked task videos                              | 244   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -238,6 +238,26 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `character-modeling-in-blender-10-s2`: Facial animation: Let Pip talk (57 s)
 - `character-modeling-in-blender-11-s1`: Into the engine: Export Pip for a game (35 s)
 - `character-modeling-in-blender-11-s2`: Into the engine: Bring Pip into Godot (63 s)
+- `animation-in-blender-and-godot-1-s1`: Idle and walk: Make a figure breathe (56 s)
+- `animation-in-blender-and-godot-1-s2`: Idle and walk: Make a walk from two poses (97 s)
+- `animation-in-blender-and-godot-2-s1`: Run and jump: Make a run that flies (115 s)
+- `animation-in-blender-and-godot-2-s2`: Run and jump: Make a jump with a preparation (111 s)
+- `animation-in-blender-and-godot-3-s1`: Animation curves: Find errors between the keyframes (37 s)
+- `animation-in-blender-and-godot-3-s2`: Animation curves: Shape a jump with animation curves (46 s)
+- `animation-in-blender-and-godot-4-s1`: Root motion and fewer keys: Make a leap that really goes forward (50 s)
+- `animation-in-blender-and-godot-4-s2`: Root motion and fewer keys: Take away nine of ten keyframes (45 s)
+- `animation-in-blender-and-godot-5-s1`: Fewer bones and export: Remove bones that never move (54 s)
+- `animation-in-blender-and-godot-5-s2`: Fewer bones and export: Export all movements in one file (48 s)
+- `animation-in-blender-and-godot-6-s1`: Play and blend: Play movements and blend them (67 s)
+- `animation-in-blender-and-godot-6-s2`: Play and blend: Blend walking into running by speed (78 s)
+- `animation-in-blender-and-godot-7-s1`: Feet and ground: Stop feet from sliding (52 s)
+- `animation-in-blender-and-godot-7-s2`: Feet and ground: Let the animation move the figure (57 s)
+- `animation-in-blender-and-godot-8-s1`: Retargeting and memory: Share movements between figures (61 s)
+- `animation-in-blender-and-godot-8-s2`: Retargeting and memory: Compress movements when importing (49 s)
+- `animation-in-blender-and-godot-9-s1`: Level of detail: Draw far figures with simpler shapes (58 s)
+- `animation-in-blender-and-godot-9-s2`: Level of detail: Pause animations nobody sees (47 s)
+- `animation-in-blender-and-godot-10-s1`: Crowds: Move far figures less often (57 s)
+- `animation-in-blender-and-godot-10-s2`: Crowds: Show a crowd of 1000 NPCs (106 s)
 
 ## Recorded, but not complete
 

@@ -68,6 +68,45 @@ def view():
     return area, next(r for r in area.regions if r.type == "WINDOW"), area.spaces.active.region_3d
 
 
+def picks(bone):
+    """The place on the screen where a click chooses this bone. Asks Blender, and
+    puts the selection back before anything is drawn."""
+    rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    area, region, space = view()
+    bones = rig.pose.bones
+    before, active = [b.name for b in bones if b.select], rig.data.bones.active
+    ends = [
+        location_3d_to_region_2d(region, space, rig.matrix_world @ at)
+        for at in (bones[bone].head, bones[bone].tail)
+    ]
+    tried = [(part, 0) for part in (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8)]
+    tried += [(part, side) for side in (4, -4, 8, -8, 12, -12) for part in (0.5, 0.35, 0.65)]
+    across = Vector((ends[1].y - ends[0].y, ends[0].x - ends[1].x))
+    across = across.normalized() if across.length > 1 else Vector((1, 0))
+    found = None
+
+    def restore():
+        for b in bones:
+            b.select = b.name in before
+        rig.data.bones.active = active
+
+    with bpy.context.temp_override(window=window(), area=area, region=region):
+        for part, side in tried:
+            at = ends[0].lerp(ends[1], part) + across * side
+            # What was chosen before matters, and also where the last click was.
+            bpy.ops.view3d.select(location=(3, 3))
+            restore()
+            bpy.ops.view3d.select(location=(int(at.x), int(at.y)), deselect_all=True)
+            if [b.name for b in bones if b.select] == [bone]:
+                found = at
+                break
+        bpy.ops.view3d.select(location=(3, 3))
+        restore()
+    if found is None:
+        raise Exception("No click reaches " + bone)
+    return [region.x + found.x, 1080 - region.y - found.y]
+
+
 def place(target):
     """The box [x, y, width, height] of a target in the video."""
     if isinstance(target, dict) and "node" in target:  # A place in a node, in its own units.
@@ -78,8 +117,11 @@ def place(target):
         at = [(node.location.x + target["dx"]) * big, (node.location.y - target["dy"]) * big]
         x, y = region.view2d.view_to_region(*at, clip=False)
         return [region.x + x - 9, 1080 - region.y - y - 9, 18, 18]
-    if isinstance(target, dict):  # A point of the scene.
+    if isinstance(target, dict):  # A point of the scene, or of a bone in its pose.
         _, region, space = view()
+        if "bone" in target:
+            x, y = picks(target["bone"])
+            return [x - 14, y - 14, 28, 28]
         at = location_3d_to_region_2d(region, space, Vector(target["co"]))
         if at is None:
             raise Exception("Behind the view: %s" % target)
@@ -165,6 +207,10 @@ def act(op):
             send("LEFTMOUSE", "RELEASE", **more)
             yield 0.06
         yield 0.35
+        if isinstance(target, dict) and "bone" in target:
+            chosen = [b.name for b in bpy.context.selected_pose_bones or []]
+            if target["bone"] not in chosen:
+                raise Exception("Clicked %s, but chose %s" % (target["bone"], chosen))
     elif what == "drag":
         # ["drag", from, to, seconds, button or "LEFT", held]
         a, b, long, *other = [*rest, 0.8][:3] if len(rest) == 2 else rest
