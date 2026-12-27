@@ -1,0 +1,163 @@
+{
+  "id": "model-and-texture-optimization-8-s2",
+  "kind": "tutorial",
+  "title": "Shader cost and budget: Let the game list its expensive models",
+  "parent": "model-and-texture-optimization-8",
+  "order": 2,
+  "what": {
+    "goal": "Write a report that shows where to begin.",
+    "why": "In a large project, nobody remembers every model. A list finds the well with 46,592 triangles in a second.",
+    "result": "A list of all models by cost, with a mark above your budget.",
+    "image": "/learning/tasks/model-and-texture-optimization-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, and the project of this task. You can download it above the steps",
+      "Close other programs before you measure, and compare only numbers of the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Cost report",
+      "breadcrumb": [["Mesh", "surface_get_arrays"]],
+      "panel": "Mesh",
+      "image": "/learning/photo/godot/model-and-texture-optimization-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_mesh.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Give the label Report a script with a budget.",
+          "where": "Script ▸ report.gd",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Label\n# Lists what every model costs, the most expensive one first.\nconst BUDGET := 5000"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Go through all meshes, and count their triangles.",
+          "where": "Script ▸ report.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tvar rows := []\n\tfor part: MeshInstance3D in $\"../../Models\".find_children(\"*\", \"MeshInstance3D\", true, false):\n\t\tvar triangles := 0\n\t\tfor n in part.mesh.get_surface_count():\n\t\t\ttriangles += int(part.mesh.surface_get_arrays(n)[Mesh.ARRAY_INDEX].size() / 3.0)"
+          },
+          "caption": [
+            "Go through all meshes below Models, and count their triangles. Three indices make one."
+          ]
+        },
+        {
+          "action": "Remember the count, the name and the number of materials.",
+          "where": "Script ▸ report.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\trows.append([triangles, part.get_parent().name, part.mesh.get_surface_count()])"
+          },
+          "caption": [
+            "Remember the count, the name, and the number of materials."
+          ]
+        },
+        {
+          "action": "Sort the list, and write it into the label.",
+          "where": "Script ▸ report.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\trows.sort_custom(func(a, b): return a[0] > b[0])\n\tfor row in rows:\n\t\ttext += \"%s: %d triangles, %d materials\" % [row[1], row[0], row[2]]\n\t\ttext += \"  too much!\\n\" if row[0] > BUDGET else \"\\n\""
+          },
+          "caption": [
+            "Sort the list, so that the most expensive model comes first, and mark what is above the budget."
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s2-2.jpg",
+          "see": "OldWell is at the top, and NewWell at the bottom.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Put three of your own models under Models. Which one will you repair first?",
+      "mistakes": [
+        {
+          "problem": "The list is empty.",
+          "fix": "The models have to lie below the node Models, and the report looks for exactly this name."
+        },
+        {
+          "problem": "A model is marked, but I need it like that.",
+          "fix": "Then keep it. A budget is a question, and not a law. A hero may cost more than a well."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do you optimize first?",
+      "options": [
+        "What costs most, and is seen often",
+        "What you made first",
+        "Every model a little"
+      ],
+      "correct": 0,
+      "explanation": "One repaired well saved more here than a hundred small changes would.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Cost report?",
+      "options": [
+        "Script ▸ land.gd",
+        "Script ▸ view.gd",
+        "Mesh ▸ surface_get_arrays"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Mesh ▸ surface_get_arrays. It is in the Mesh.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Give the label Report a script with a budget.",
+        "Go through all meshes, and count their triangles.",
+        "Remember the count, the name and the number of materials.",
+        "Sort the list, and write it into the label."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Give the label Report a script with a budget. 2. Go through all meshes, and count their triangles. 3. Remember the count, the name and the number of materials. 4. Sort the list, and write it into the label.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-8-s2.zip"
+}

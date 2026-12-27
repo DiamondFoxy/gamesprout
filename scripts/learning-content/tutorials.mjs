@@ -19,6 +19,7 @@ import worlds from "./tutorials-worlds.mjs";
 import captions from "./tutorials-captions.mjs";
 import characters from "./tutorials-characters.mjs";
 import animation from "./tutorials-animation.mjs";
+import props from "./tutorials-props.mjs";
 import luau from "./tutorials-luau.mjs";
 import vscode from "./tutorials-vscode.mjs";
 import roblox from "./tutorials-roblox.mjs";
@@ -48,4 +49,5 @@ export const tutorials = {
   ...captions,
   ...characters,
   ...animation,
+  ...props,
 };

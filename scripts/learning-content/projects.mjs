@@ -19,6 +19,7 @@ import * as worlds from "./worlds.mjs";
 import * as captions from "./captions.mjs";
 import * as characters from "./characters.mjs";
 import * as animation from "./animation.mjs";
+import * as props from "./props.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
@@ -117,6 +118,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["subtitles-in-godot", captions],
   ["character-modeling-in-blender", characters],
   ["animation-in-blender-and-godot", animation],
+  ["model-and-texture-optimization", props],
 ])
   for (const task of Object.keys(projects)) {
     const settings = (when) => ({
@@ -134,6 +136,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
 for (const [course, { blender, filesFor }] of [
   ["character-modeling-in-blender", characters],
   ["animation-in-blender-and-godot", animation],
+  ["model-and-texture-optimization", props],
 ])
   for (const task of blender)
     tasks[`${course}-${task}`] = { ...filesFor(task), use: use.blender };

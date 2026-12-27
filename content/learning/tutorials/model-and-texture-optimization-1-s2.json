@@ -1,0 +1,127 @@
+{
+  "id": "model-and-texture-optimization-1-s2",
+  "kind": "tutorial",
+  "title": "Count and clean: Cut off what nobody sees",
+  "parent": "model-and-texture-optimization-1",
+  "order": 2,
+  "what": {
+    "goal": "Delete the part of a model that is under the ground.",
+    "why": "Hidden faces cost memory and work on each frame, and give nothing back.",
+    "result": "A well that ends at the ground, with 7,000 triangles less.",
+    "image": "/learning/tasks/model-and-texture-optimization-1-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The basics of Edit Mode, for example from Blender for Games"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Delete hidden parts",
+      "breadcrumb": [["3D Viewport", "Toggle X-Ray", "Box Select"]],
+      "panel": "3D Viewport",
+      "image": "/learning/photo/blender/model-and-texture-optimization-1-s2-step1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/delete.html"
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Press Numpad 1, Tab, 1 and Alt+Z. Now you look through the model from the front.",
+          "where": "Edit Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/model-and-texture-optimization-1-s2-step1.jpg",
+          "see": "Wall and posts go below the red line.",
+          "caption": [
+            "Look at the well from the front, in Edit Mode, with X-Ray. The wall and the posts go deep into the ground."
+          ]
+        },
+        {
+          "action": "Drag a box around everything under the red line.",
+          "where": "Edit Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/model-and-texture-optimization-1-s2-step2.jpg",
+          "see": "The lower part is orange.",
+          "caption": [
+            "The red line is the ground. Drag a box around everything below it."
+          ]
+        },
+        {
+          "action": "Press X, and choose Vertices.",
+          "where": "Edit Mode ▸ 3D Viewport ▸ Mesh ▸ Delete",
+          "image": "/learning/photo/blender/model-and-texture-optimization-1-s2-step3.jpg",
+          "caption": ["X, Vertices. In the game, nobody ever sees this part."]
+        },
+        {
+          "action": "Press Alt+Z and Tab.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/model-and-texture-optimization-1-s2-step4.jpg",
+          "see": "The well stands on the ground.",
+          "caption": [
+            "7,000 triangles less. Also look for faces inside of closed things, and behind furniture that never moves."
+          ]
+        }
+      ],
+      "check": "Look at the well from below. It is open there, and that is fine.",
+      "mistakes": [
+        {
+          "problem": "The back of the wall is still there.",
+          "fix": "X-Ray was off, so the box selected only what you saw. Undo, and press Alt+Z first."
+        },
+        {
+          "problem": "There is a gap at the ground.",
+          "fix": "The box went too high. Begin again, and stop just below the red line."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which faces may you delete?",
+      "options": [
+        "Those that no camera in the game can ever see",
+        "All that are small",
+        "All on the back of a figure"
+      ],
+      "correct": 0,
+      "explanation": "In a game with a free camera, players do see the back. Under the ground, they do not.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Delete hidden parts?",
+      "options": [
+        "Properties ▸ Collection ▸ Exporters ▸ glTF 2.0",
+        "Properties ▸ Render ▸ Film ▸ Transparent",
+        "3D Viewport ▸ Toggle X-Ray ▸ Box Select"
+      ],
+      "correct": 2,
+      "explanation": "Blender: 3D Viewport ▸ Toggle X-Ray ▸ Box Select. It is in the 3D Viewport.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Press Numpad 1, Tab, 1 and Alt+Z. Now you look through the model from the front.",
+        "Drag a box around everything under the red line.",
+        "Press X, and choose Vertices.",
+        "Press Alt+Z and Tab."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Press Numpad 1, Tab, 1 and Alt+Z. Now you look through the model from the front. 2. Drag a box around everything under the red line. 3. Press X, and choose Vertices. 4. Press Alt+Z and Tab.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-1-s2.zip"
+}

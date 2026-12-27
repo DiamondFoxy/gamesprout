@@ -69,6 +69,7 @@ const plan = [
       "Optimization & Performance",
       "Optimization in Godot",
       "Large Worlds in Godot",
+      "Model and Texture Optimization",
     ],
   ],
   ["Multiplayer development", 5, ["Multiplayer Basics"]],

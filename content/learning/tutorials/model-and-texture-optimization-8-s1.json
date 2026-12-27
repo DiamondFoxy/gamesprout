@@ -1,0 +1,158 @@
+{
+  "id": "model-and-texture-optimization-8-s1",
+  "kind": "tutorial",
+  "title": "Shader cost and budget: Switch off expensive looks",
+  "parent": "model-and-texture-optimization-8",
+  "order": 1,
+  "what": {
+    "goal": "Lower the shader complexity of a material.",
+    "why": "A material is a small program that runs for each point of the screen. Two switches can double its work.",
+    "result": "More than a quarter less work for the graphics card, and still round stones.",
+    "image": "/learning/tasks/model-and-texture-optimization-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, and the project of this task. You can download it above the steps",
+      "Close other programs before you measure, and compare only numbers of the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Shader complexity",
+      "breadcrumb": [["StandardMaterial3D", "Height", "Deep Parallax"]],
+      "panel": "StandardMaterial3D",
+      "image": "/learning/photo/godot/model-and-texture-optimization-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and write the time of the graphics card down.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Double-click look.tres.",
+          "where": "FileSystem dock ▸ look.tres",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "look.tres",
+              "box": [0.63, 78.75, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Switch Height off.",
+          "where": "Inspector ▸ Height",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s1-3.jpg",
+          "see": "The stones get a little flatter.",
+          "highlight": [
+            {
+              "label": "Height",
+              "box": [94.61, 86.25, 3.52, 3.75]
+            }
+          ]
+        },
+        {
+          "action": "Switch Clearcoat off.",
+          "where": "Inspector ▸ Clearcoat",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s1-4.jpg",
+          "see": "Nearly no difference.",
+          "highlight": [
+            {
+              "label": "Clearcoat",
+              "box": [94.61, 75.69, 3.52, 3.75]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-8-s1-5.jpg",
+          "see": "The time of the graphics card is lower.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "In our measurement, it went from 0.18 to 0.13 milliseconds. On a phone, such a step can decide.",
+      "mistakes": [
+        {
+          "problem": "The street is completely flat now.",
+          "fix": "You switched off Normal Map as well. It is cheap, so leave it on."
+        },
+        {
+          "problem": "The time did not change.",
+          "fix": "The street has to fill the screen. A material costs only where you see it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "On which surface does an expensive material cost most?",
+      "options": [
+        "On one that fills the screen",
+        "On a coin",
+        "On one with many triangles"
+      ],
+      "correct": 0,
+      "explanation": "The program of the material runs once for each point that you see of it.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Shader complexity?",
+      "options": [
+        "Script ▸ world.gd",
+        "Script ▸ land.gd",
+        "StandardMaterial3D ▸ Height ▸ Deep Parallax"
+      ],
+      "correct": 2,
+      "explanation": "Godot: StandardMaterial3D ▸ Height ▸ Deep Parallax. It is in the StandardMaterial3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and write the time of the graphics card down.",
+        "Double-click look.tres.",
+        "Switch Height off.",
+        "Switch Clearcoat off."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and write the time of the graphics card down. 2. Double-click look.tres. 3. Switch Height off. 4. Switch Clearcoat off.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-8-s1.zip"
+}

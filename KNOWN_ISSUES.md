@@ -49,6 +49,15 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Model and Texture Optimization**
+
+- Recorded and measured with Blender 5.3.1 and Godot 4.8 on one Windows computer with a fast graphics card. On a phone the differences can be larger or smaller; this was not measured.
+- Godot already draws simpler shapes far away, so the triangles of 1,500 wells fell only from 8.3 to 5.2 million. The lesson says so, and points to draw calls and memory instead.
+- The bucket, the beam and the rope of the well keep more sides than needed. The lesson names this as an exercise.
+- The far shape with 535 triangles is a little crooked from close up.
+- All impostor trees show the same side, and they do not work from above. The lesson says so.
+- The wasteful well alone has 2.5 MB, so three of the downloads are larger than most others.
+
 **Course Animation in Blender and Godot**
 
 - Recorded and measured with Blender 5.3.1 and Godot 4.8 on one Windows computer. The numbers of the crowds are different on every computer; the lessons say so.

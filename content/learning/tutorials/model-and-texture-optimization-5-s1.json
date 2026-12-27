@@ -1,0 +1,151 @@
+{
+  "id": "model-and-texture-optimization-5-s1",
+  "kind": "tutorial",
+  "title": "LOD and HLOD: Show your own shapes by distance",
+  "parent": "model-and-texture-optimization-5",
+  "order": 1,
+  "what": {
+    "goal": "Switch between three shapes with visibility ranges.",
+    "why": "The automatic shapes of Godot are good, but they cannot leave out a bucket, or replace a door by a box. Yours can.",
+    "result": "Less than a third of the triangles for 2,000 wells.",
+    "image": "/learning/tasks/model-and-texture-optimization-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, and the project of this task. You can download it above the steps",
+      "Close other programs before you measure, and compare only numbers of the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Level of detail (LOD)",
+      "breadcrumb": [["GeometryInstance3D", "Visibility Range"]],
+      "panel": "GeometryInstance3D",
+      "image": "/learning/photo/godot/model-and-texture-optimization-5-s1-1.jpg",
+      "notes": "Unreal Engine and Unity have the same idea: LODs in the Static Mesh Editor, and the component LOD Group.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and write the triangles down.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s1-1.jpg",
+          "see": "About 7 million.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open village.gd, and look at add_shape. It sets where a shape begins and ends.",
+          "where": "Script ▸ village.gd ▸ add_shape",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tone.visibility_range_begin = begin\n\tone.visibility_range_end = end"
+          },
+          "highlight": [
+            {
+              "label": "From … to",
+              "box": [23.83, 63.19, 26.48, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Add all three shapes, each for its own distance.",
+          "where": "Script ▸ village.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tadd_shape(model.get_node(\"Well\").mesh, place, 0, 20)\n\t\tadd_shape(model.get_node(\"Well_LOD1\").mesh, place, 20, 50)\n\t\tadd_shape(model.get_node(\"Well_LOD2\").mesh, place, 50, 0)"
+          },
+          "caption": [
+            "The good shape up to 20 metres, the next one up to 50, and the last one for the rest. 0 means without an end."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s1-3.jpg",
+          "see": "About 2.1 million.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change 20 to 5 and look closely. Now you see where the shapes change.",
+      "mistakes": [
+        {
+          "problem": "Wells disappear at some distance.",
+          "fix": "The end of one shape has to be the beginning of the next one. The last one ends with 0."
+        },
+        {
+          "problem": "Two shapes flicker into each other.",
+          "fix": "The ranges overlap. Set the same number on both sides, or use Fade Mode for a soft change."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When are your own far shapes worth the work?",
+      "options": [
+        "When far things should lose whole parts",
+        "Always, for every small thing",
+        "Only in 2D games"
+      ],
+      "correct": 0,
+      "explanation": "Try the automatic ones first. They cost you nothing.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Level of detail (LOD)?",
+      "options": [
+        "Scene ▸ New Scene ▸ Other Node ▸ CharacterBody2D",
+        "GeometryInstance3D ▸ Visibility Range",
+        "Scene dock ▸ + ▸ Button"
+      ],
+      "correct": 1,
+      "explanation": "Godot: GeometryInstance3D ▸ Visibility Range. It is in the GeometryInstance3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and write the triangles down.",
+        "Open village.gd, and look at add_shape. It sets where a shape begins and ends.",
+        "Add all three shapes, each for its own distance.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and write the triangles down. 2. Open village.gd, and look at add_shape. It sets where a shape begins and ends. 3. Add all three shapes, each for its own distance. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-5-s1.zip"
+}

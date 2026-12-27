@@ -87,6 +87,7 @@ const longerCourses = [
   ["subtitles-in-godot", 1],
   ["character-modeling-in-blender", 1],
   ["animation-in-blender-and-godot", 1],
+  ["model-and-texture-optimization", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");

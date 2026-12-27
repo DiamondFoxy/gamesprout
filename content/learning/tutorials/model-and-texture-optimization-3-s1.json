@@ -1,0 +1,226 @@
+{
+  "id": "model-and-texture-optimization-3-s1",
+  "kind": "tutorial",
+  "title": "One material and far shapes: Turn six materials into one",
+  "parent": "model-and-texture-optimization-3",
+  "order": 1,
+  "what": {
+    "goal": "Bake the colors into the corners of the model.",
+    "why": "Every material is an order of its own to the graphics card. Six materials are six orders, for every single well.",
+    "result": "One material with all six colors, and without a texture.",
+    "image": "/learning/tasks/model-and-texture-optimization-3-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The basics of Edit Mode, for example from Blender for Games"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Material optimization",
+      "breadcrumb": [["Properties", "Data", "Color Attributes"]],
+      "panel": "Properties",
+      "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-16.jpg",
+      "notes": "For pictures instead of plain colors, use a texture atlas: several models share one picture and one material. How this works in 2D is shown in Optimization in Godot, lesson 7.",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/render/cycles/baking.html",
+      "highlight": [
+        {
+          "label": "Material",
+          "box": [74.45, 82.22, 1.48, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Count the materials of the well.",
+          "where": "Properties ▸ Material",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-1.jpg",
+          "see": "Stone, Wood, Roof, Metal, Rope and Water.",
+          "highlight": [
+            {
+              "label": "Data",
+              "box": [74.45, 78.06, 1.48, 2.64]
+            }
+          ]
+        },
+        {
+          "action": "Add a Color Attribute. Choose Face Corner and Byte Color.",
+          "where": "Properties ▸ Data ▸ Color Attributes",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Color Attributes",
+              "box": [78.36, 79.31, 10.39, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-3.jpg",
+              "caption": ["+"]
+            },
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-4.jpg",
+              "caption": ["Face Corner"]
+            }
+          ]
+        },
+        {
+          "action": "Set Render Engine to Cycles.",
+          "where": "Properties ▸ Render",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-7.jpg",
+          "highlight": [
+            {
+              "label": "Render",
+              "box": [74.45, 26.39, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-8.jpg",
+              "caption": ["Render Engine"]
+            }
+          ]
+        },
+        {
+          "action": "Set Bake Type to Diffuse, switch Direct and Indirect off, and set Target to Active Color Attribute.",
+          "where": "Properties ▸ Render ▸ Bake",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-9.jpg",
+          "highlight": [
+            {
+              "label": "Search",
+              "box": [82.81, 15.83, 8.83, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-10.jpg",
+              "caption": ["Bake Type"]
+            },
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-11.jpg",
+              "caption": ["x"]
+            }
+          ]
+        },
+        {
+          "action": "Click Bake, and wait a moment.",
+          "where": "Properties ▸ Render ▸ Bake",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-15.jpg",
+          "highlight": [
+            {
+              "label": "Bake",
+              "box": [78.13, 40.83, 19.77, 2.08]
+            }
+          ]
+        },
+        {
+          "action": "Remove five materials with the minus button.",
+          "where": "Properties ▸ Material",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-16.jpg",
+          "see": "The whole well is blue.",
+          "highlight": [
+            {
+              "label": "Material",
+              "box": [74.45, 82.22, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-17.jpg",
+              "caption": ["−"]
+            },
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-18.jpg",
+              "caption": ["−"]
+            }
+          ]
+        },
+        {
+          "action": "Click the yellow dot of Base Color, and choose Color Attribute. Name the material Paint.",
+          "where": "Properties ▸ Material ▸ Surface",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-22.jpg",
+          "see": "All six colors are back.",
+          "highlight": [
+            {
+              "label": "Base Color",
+              "box": [85.94, 57.64, 1.02, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-23.jpg",
+              "caption": ["Color Attribute"]
+            },
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s1-24.jpg",
+              "caption": ["Name"]
+            }
+          ]
+        }
+      ],
+      "check": "The list of materials has one entry, and the well has six colors.",
+      "mistakes": [
+        {
+          "problem": "The colors are dark or have shadows.",
+          "fix": "Direct and Indirect were still on. Only Color may be chosen."
+        },
+        {
+          "problem": "One color runs into the next one.",
+          "fix": "The attribute lies on points. Make a new one for Face Corner, so that each face keeps its own color."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is one material faster than six?",
+      "options": [
+        "The graphics card gets one order for the whole model",
+        "One color needs less electricity",
+        "The model gets fewer triangles"
+      ],
+      "correct": 0,
+      "explanation": "These orders are called draw calls. The processor prepares each of them.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Material optimization?",
+      "options": [
+        "Properties ▸ Collection ▸ Exporters",
+        "Dope Sheet ▸ Action Editor",
+        "Properties ▸ Data ▸ Color Attributes"
+      ],
+      "correct": 2,
+      "explanation": "Blender: Properties ▸ Data ▸ Color Attributes. It is in the Properties.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Count the materials of the well.",
+        "Add a Color Attribute. Choose Face Corner and Byte Color.",
+        "Set Render Engine to Cycles.",
+        "Set Bake Type to Diffuse, switch Direct and Indirect off, and set Target to Active Color Attribute."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Count the materials of the well. 2. Add a Color Attribute. Choose Face Corner and Byte Color. 3. Set Render Engine to Cycles. 4. Set Bake Type to Diffuse, switch Direct and Indirect off, and set Target to Active Color Attribute.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-3-s1.zip"
+}

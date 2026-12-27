@@ -1,0 +1,173 @@
+{
+  "id": "model-and-texture-optimization-7-s1",
+  "kind": "tutorial",
+  "title": "Packed and streamed textures: Pack three pictures into one",
+  "parent": "model-and-texture-optimization-7",
+  "order": 1,
+  "what": {
+    "goal": "Put shadows, roughness and metal into the colors of one picture.",
+    "why": "A gray picture is stored three times: as red, green and blue. That is wasted memory.",
+    "result": "One picture instead of three, and the same look.",
+    "image": "/learning/tasks/model-and-texture-optimization-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, and the project of this task. You can download it above the steps",
+      "Close other programs before you measure, and compare only numbers of the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Channel packing for textures",
+      "breadcrumb": [["ORMMaterial3D", "ORM", "Texture"]],
+      "panel": "ORMMaterial3D",
+      "image": "/learning/photo/godot/model-and-texture-optimization-7-s1-1.jpg",
+      "notes": "Texture compression comes on top. Godot switches it on by itself for pictures that it finds in a 3D scene, and you can set it in the Import dock, as in Optimization in Godot, lesson 6. A size of 2048 instead of 1024 costs four times as much memory, so begin small. Unreal Engine and Unity use packed pictures in the same way.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_ormmaterial3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and write the memory down.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s1-1.jpg",
+          "see": "Pictures in memory: 83.0 MB, most of it for the screen itself.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Look at ao.png, rough.png and metal.png. All three are gray.",
+          "where": "FileSystem dock",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s1-step2.jpg",
+          "caption": [
+            "Remember the memory: 93 megabytes. Each gray picture is stored with red, green and blue, and all three are the same. What a waste."
+          ]
+        },
+        {
+          "action": "Open pack.gd, and write the script that packs them.",
+          "where": "Script ▸ pack.gd",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@tool\nextends EditorScript\n# Puts three gray pictures into the red, green and blue of one picture.\nfunc _run():\n\tvar ao := Image.load_from_file(\"res://ao.png\")\n\tvar rough := Image.load_from_file(\"res://rough.png\")\n\tvar metal := Image.load_from_file(\"res://metal.png\")\n\tvar packed := Image.create(1024, 1024, false, Image.FORMAT_RGB8)\n\tfor y in 1024:\n\t\tfor x in 1024:\n\t\t\tvar red := ao.get_pixel(x, y).r\n\t\t\tvar green := rough.get_pixel(x, y).r\n\t\t\tvar blue := metal.get_pixel(x, y).r\n\t\t\tpacked.set_pixel(x, y, Color(red, green, blue))\n\tpacked.save_png(\"res://orm.png\")\n\tEditorInterface.get_resource_filesystem().scan()"
+          },
+          "caption": [
+            "An EditorScript works in the editor, not in the game. This one puts each picture into one color of a new picture."
+          ]
+        },
+        {
+          "action": "Press Ctrl+S, and then Ctrl+Shift+X.",
+          "where": "Script ▸ File ▸ Run",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s1-2.jpg",
+          "see": "orm.png lies in the project, in strange colors.",
+          "highlight": [
+            {
+              "label": "packed.tres",
+              "box": [0.63, 90.83, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Double-click packed.tres. Drag orm.png onto Texture.",
+          "where": "Inspector ▸ ORM ▸ Texture",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Texture",
+              "box": [79.06, 57.64, 19.61, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Click Ball. Drag packed.tres onto Material Override, and press F6.",
+          "where": "Inspector ▸ Geometry ▸ Material Override",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s1-4.jpg",
+          "see": "Pictures in memory: 81.6 MB.",
+          "highlight": [
+            {
+              "label": "Material Override",
+              "box": [79.06, 50.42, 19.61, 9.44]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/model-and-texture-optimization-7-s1-5.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        }
+      ],
+      "check": "1.4 MB less sounds small. With 50 such materials it is 70 MB, and with larger pictures much more. The copper shines, the rust is dull, and the gaps are dark.",
+      "mistakes": [
+        {
+          "problem": "Metal and rust are exchanged.",
+          "fix": "The order has to be occlusion, roughness, metallic: red, green, blue."
+        },
+        {
+          "problem": "The memory did not fall.",
+          "fix": "Something still uses one of the old pictures. Look for look.tres in your scene."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does ORM mean?",
+      "options": [
+        "Occlusion, roughness, metallic",
+        "Only red materials",
+        "Original resolution mode"
+      ],
+      "correct": 0,
+      "explanation": "Three gray pictures fit into the red, green and blue of one picture.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Channel packing for textures?",
+      "options": [
+        "ORMMaterial3D ▸ ORM ▸ Texture",
+        "Script ▸ enemy.gd",
+        "Script ▸ Left of the line number"
+      ],
+      "correct": 0,
+      "explanation": "Godot: ORMMaterial3D ▸ ORM ▸ Texture. It is in the ORMMaterial3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and write the memory down.",
+        "Look at ao.png, rough.png and metal.png. All three are gray.",
+        "Open pack.gd, and write the script that packs them.",
+        "Press Ctrl+S, and then Ctrl+Shift+X."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and write the memory down. 2. Look at ao.png, rough.png and metal.png. All three are gray. 3. Open pack.gd, and write the script that packs them. 4. Press Ctrl+S, and then Ctrl+Shift+X.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-7-s1.zip"
+}

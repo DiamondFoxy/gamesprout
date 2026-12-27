@@ -1,0 +1,138 @@
+{
+  "id": "model-and-texture-optimization-4-s2",
+  "kind": "tutorial",
+  "title": "Export and compare: Compare the old model with the new one",
+  "parent": "model-and-texture-optimization-4",
+  "order": 2,
+  "what": {
+    "goal": "Measure 1,500 wells, before and after.",
+    "why": "Only numbers show if the work was worth it, and where to go on.",
+    "result": "55 draw calls instead of 204, and a shorter frame.",
+    "image": "/learning/tasks/model-and-texture-optimization-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, and the project of this task. You can download it above the steps",
+      "Close other programs before you measure, and compare only numbers of the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Draw-call reduction",
+      "breadcrumb": [["Script", "village.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/model-and-texture-optimization-4-s2-1.jpg",
+      "notes": "GPU instancing: Godot draws equal meshes with equal materials together. That is why 1,500 wells need only a few draw calls, and why one material is worth so much.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/index.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, wait a few seconds, and write the numbers down.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-4-s2-1.jpg",
+          "see": "204 draw calls, and about 8.3 million triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Think about which number belongs to which mistake: materials, triangles or memory.",
+          "where": "Game window",
+          "image": "/learning/photo/godot/model-and-texture-optimization-4-s2-step2.jpg",
+          "caption": [
+            "Godot already draws simpler shapes far away. Even so, there are eight million triangles, and 204 draw calls, because every well has six materials."
+          ]
+        },
+        {
+          "action": "Open village.gd, and load well.glb instead of well-heavy.glb.",
+          "where": "Script ▸ village.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar model := preload(\"res://well.glb\").instantiate()"
+          },
+          "caption": ["Open village.gd, and take the other file, well.glb."]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-4-s2-2.jpg",
+          "see": "55 draw calls, and about 5.2 million triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "In our measurement, the frame went from 2.3 to 1.0 milliseconds. Your numbers are different, but the direction is the same.",
+      "mistakes": [
+        {
+          "problem": "The triangles fell less than expected.",
+          "fix": "Godot already took simpler shapes of the old well far away. Draw calls and memory show the difference better."
+        },
+        {
+          "problem": "The numbers jump.",
+          "fix": "They need a few seconds to settle. Compare them always after the same time."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which mistake of the old well caused most draw calls?",
+      "options": ["Its six materials", "Its height", "Its double corners"],
+      "correct": 0,
+      "explanation": "Every material is drawn for itself. Double corners cost memory, but no draw calls.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Draw-call reduction?",
+      "options": [
+        "Scene dock ▸ + ▸ CharacterBody2D",
+        "Script ▸ village.gd",
+        "Scene dock ▸ + ▸ Area2D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ village.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, wait a few seconds, and write the numbers down.",
+        "Think about which number belongs to which mistake: materials, triangles or memory.",
+        "Open village.gd, and load well.glb instead of well-heavy.glb.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, wait a few seconds, and write the numbers down. 2. Think about which number belongs to which mistake: materials, triangles or memory. 3. Open village.gd, and load well.glb instead of well-heavy.glb. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-4-s2.zip"
+}

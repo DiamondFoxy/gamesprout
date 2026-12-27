@@ -1,0 +1,148 @@
+{
+  "id": "model-and-texture-optimization-2-s1",
+  "kind": "tutorial",
+  "title": "Fewer polygons: Dissolve flat areas",
+  "parent": "model-and-texture-optimization-2",
+  "order": 1,
+  "what": {
+    "goal": "Reduce polygons where they change nothing.",
+    "why": "A flat wall made of 1600 squares looks exactly like a flat wall made of one.",
+    "result": "2,427 triangles instead of 39,119.",
+    "image": "/learning/tasks/model-and-texture-optimization-2-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The basics of Edit Mode, for example from Blender for Games"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Polygon reduction with Limited Dissolve",
+      "breadcrumb": [["3D Viewport", "Mesh", "Delete", "Limited Dissolve"]],
+      "panel": "3D Viewport",
+      "image": "/learning/photo/blender/model-and-texture-optimization-2-s1-1.jpg",
+      "notes": "Faces with many corners are fine for flat things that never bend. A character needs clean quads instead: see Retopology in Character Modeling in Blender.",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/delete.html",
+      "highlight": [
+        {
+          "label": "Limited Dissolve",
+          "box": [6.8, 86.67, 10.39, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Press Tab and A, and look at the roof.",
+          "where": "Edit Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s1-step1.jpg",
+          "caption": [
+            "The roof is flat, but it is cut into thousands of squares. A flat area needs only one face."
+          ]
+        },
+        {
+          "action": "Press X, and choose Limited Dissolve.",
+          "where": "Edit Mode ▸ 3D Viewport ▸ Mesh ▸ Delete",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s1-step2.jpg",
+          "caption": [
+            "Select everything, press X, and choose Limited Dissolve. It joins neighbours that lie in one plane."
+          ]
+        },
+        {
+          "action": "Open the panel, and look at Max Angle.",
+          "where": "Panel at the lower left",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s1-1.jpg",
+          "see": "With 5 degrees, the round wall gets corners.",
+          "highlight": [
+            {
+              "label": "Limited Dissolve",
+              "box": [6.8, 86.67, 10.39, 1.81]
+            }
+          ]
+        },
+        {
+          "action": "Set Max Angle to 1.",
+          "where": "Panel at the lower left",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s1-2.jpg",
+          "see": "The roof is one face, and the wall is still round.",
+          "highlight": [
+            {
+              "label": "Max Angle",
+              "box": [17.5, 66.67, 8.36, 2.08]
+            }
+          ]
+        },
+        {
+          "action": "Press Tab, and read the triangles.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s1-step5.jpg",
+          "caption": [
+            "From 39,000 triangles to 2,427. Most of the waste was in flat areas."
+          ]
+        }
+      ],
+      "check": "The outline of the well did not change.",
+      "mistakes": [
+        {
+          "problem": "Round parts got corners.",
+          "fix": "The angle is larger than the one between two sides. A circle with 128 sides has 2.8 degrees from side to side."
+        },
+        {
+          "problem": "The colors are mixed up.",
+          "fix": "Choose Material under Delimit as well, so that faces with different materials stay apart."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does Limited Dissolve join?",
+      "options": [
+        "Neighbouring faces that lie almost in one plane",
+        "All small faces",
+        "Faces that nobody sees"
+      ],
+      "correct": 0,
+      "explanation": "So the shape stays, and only lines disappear that you could not see anyway.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Polygon reduction with Limited Dissolve?",
+      "options": [
+        "3D Viewport ▸ Add ▸ Mesh ▸ Cube",
+        "Edit Mode ▸ Face ▸ Extrude Faces",
+        "3D Viewport ▸ Mesh ▸ Delete ▸ Limited Dissolve"
+      ],
+      "correct": 2,
+      "explanation": "Blender: 3D Viewport ▸ Mesh ▸ Delete ▸ Limited Dissolve. It is in the 3D Viewport.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Press Tab and A, and look at the roof.",
+        "Press X, and choose Limited Dissolve.",
+        "Open the panel, and look at Max Angle.",
+        "Set Max Angle to 1."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Press Tab and A, and look at the roof. 2. Press X, and choose Limited Dissolve. 3. Open the panel, and look at Max Angle. 4. Set Max Angle to 1.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-2-s1.zip"
+}

@@ -1,0 +1,165 @@
+{
+  "id": "model-and-texture-optimization-4-s1",
+  "kind": "tutorial",
+  "title": "Export and compare: Export a model with its far shapes",
+  "parent": "model-and-texture-optimization-4",
+  "order": 1,
+  "what": {
+    "goal": "Write all three shapes into one .glb file.",
+    "why": "Without one switch, the modifiers are lost, and all three shapes arrive at full size.",
+    "result": "The file well.glb with 154 kilobytes. The wasteful one had 2.5 megabytes.",
+    "image": "/learning/tasks/model-and-texture-optimization-4-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The basics of Edit Mode, for example from Blender for Games"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "glTF exporter",
+      "breadcrumb": [["Properties", "Collection", "Exporters", "glTF 2.0"]],
+      "panel": "Properties",
+      "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html",
+      "highlight": [
+        {
+          "label": "Collection",
+          "box": [74.45, 52.22, 1.48, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Open the tab Collection, and add the exporter glTF 2.0.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Collection",
+              "box": [74.45, 52.22, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-2.jpg",
+              "caption": ["+"]
+            },
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-3.jpg",
+              "caption": ["glTF 2.0"]
+            }
+          ]
+        },
+        {
+          "action": "Write //well.glb as File Path.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ File Path",
+          "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "File Path",
+              "box": [86.72, 41.53, 8.83, 2.22]
+            }
+          ]
+        },
+        {
+          "action": "Switch Apply Modifiers on.",
+          "where": "Properties ▸ Collection ▸ Exporters ▸ Data ▸ Mesh",
+          "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-5.jpg",
+          "highlight": [
+            {
+              "label": "Data",
+              "box": [79.69, 61.39, 5.23, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-6.jpg",
+              "caption": ["Mesh"]
+            },
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-7.jpg",
+              "caption": ["Apply Modifiers"]
+            }
+          ]
+        },
+        {
+          "action": "Click Export All.",
+          "where": "Properties ▸ Collection ▸ Exporters",
+          "image": "/learning/photo/blender/model-and-texture-optimization-4-s1-8.jpg",
+          "see": "well.glb lies beside the Blender file.",
+          "highlight": [
+            {
+              "label": "Export All",
+              "box": [78.13, 33.19, 19.77, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Compare the size of the file with well-heavy.glb from the next task.",
+      "mistakes": [
+        {
+          "problem": "The colors are missing in the engine.",
+          "fix": "The material needs the Color Attribute in Base Color. Only then are the colors exported."
+        },
+        {
+          "problem": "All shapes have the same number of triangles.",
+          "fix": "Apply Modifiers is off. Switch it on, and export again."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happens without Apply Modifiers?",
+      "options": [
+        "The far shapes arrive with all their triangles",
+        "The file cannot be opened",
+        "The names are lost"
+      ],
+      "correct": 0,
+      "explanation": "Decimate is only a modifier. In the file, there would be three equal shapes.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find glTF exporter?",
+      "options": [
+        "Layout tab ▸ 3D Viewport",
+        "Properties ▸ Collection ▸ Exporters ▸ glTF 2.0",
+        "3D Viewport ▸ Tab ▸ Edit Mode"
+      ],
+      "correct": 1,
+      "explanation": "Blender: Properties ▸ Collection ▸ Exporters ▸ glTF 2.0. It is in the Properties.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Open the tab Collection, and add the exporter glTF 2.0.",
+        "Write //well.glb as File Path.",
+        "Switch Apply Modifiers on.",
+        "Click Export All."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Open the tab Collection, and add the exporter glTF 2.0. 2. Write //well.glb as File Path. 3. Switch Apply Modifiers on. 4. Click Export All.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-4-s1.zip"
+}

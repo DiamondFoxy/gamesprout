@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 506   |
-| Recorded task videos                             | 244   |
-| Checked task videos                              | 244   |
+| Tasks                                            | 522   |
+| Recorded task videos                             | 260   |
+| Checked task videos                              | 260   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -258,6 +258,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `animation-in-blender-and-godot-9-s2`: Level of detail: Pause animations nobody sees (47 s)
 - `animation-in-blender-and-godot-10-s1`: Crowds: Move far figures less often (57 s)
 - `animation-in-blender-and-godot-10-s2`: Crowds: Show a crowd of 1000 NPCs (106 s)
+- `model-and-texture-optimization-1-s1`: Count and clean: See what a model costs (28 s)
+- `model-and-texture-optimization-1-s2`: Count and clean: Cut off what nobody sees (22 s)
+- `model-and-texture-optimization-2-s1`: Fewer polygons: Dissolve flat areas (30 s)
+- `model-and-texture-optimization-2-s2`: Fewer polygons: Take sides from a circle (38 s)
+- `model-and-texture-optimization-3-s1`: One material and far shapes: Turn six materials into one (81 s)
+- `model-and-texture-optimization-3-s2`: One material and far shapes: Make simpler shapes for the distance (49 s)
+- `model-and-texture-optimization-4-s1`: Export and compare: Export a model with its far shapes (30 s)
+- `model-and-texture-optimization-4-s2`: Export and compare: Compare the old model with the new one (44 s)
+- `model-and-texture-optimization-5-s1`: LOD and HLOD: Show your own shapes by distance (51 s)
+- `model-and-texture-optimization-5-s2`: LOD and HLOD: Join whole blocks of houses far away (81 s)
+- `model-and-texture-optimization-6-s1`: Impostors: Take a picture of a tree (47 s)
+- `model-and-texture-optimization-6-s2`: Impostors: Plant a forest of pictures (47 s)
+- `model-and-texture-optimization-7-s1`: Packed and streamed textures: Pack three pictures into one (95 s)
+- `model-and-texture-optimization-7-s2`: Packed and streamed textures: Stream large pictures (76 s)
+- `model-and-texture-optimization-8-s1`: Shader cost and budget: Switch off expensive looks (47 s)
+- `model-and-texture-optimization-8-s2`: Shader cost and budget: Let the game list its expensive models (63 s)
 
 ## Recorded, but not complete
 

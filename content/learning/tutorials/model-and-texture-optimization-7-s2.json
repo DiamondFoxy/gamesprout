@@ -1,0 +1,160 @@
+{
+  "id": "model-and-texture-optimization-7-s2",
+  "kind": "tutorial",
+  "title": "Packed and streamed textures: Stream large pictures",
+  "parent": "model-and-texture-optimization-7",
+  "order": 2,
+  "what": {
+    "goal": "Keep large textures in memory only while they are near.",
+    "why": "A large game has more pictures than any graphics card can hold. So it only keeps those it needs now.",
+    "result": "The memory depends on what is near, and not on the size of the game.",
+    "image": "/learning/tasks/model-and-texture-optimization-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, and the project of this task. You can download it above the steps",
+      "Close other programs before you measure, and compare only numbers of the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Asset streaming and memory management",
+      "breadcrumb": [["ResourceLoader", "load_threaded_request"]],
+      "panel": "ResourceLoader",
+      "image": "/learning/photo/godot/model-and-texture-optimization-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and watch the memory while the camera walks.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s2-1.jpg",
+          "see": "337 MB, all the time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open gallery.gd. It loads all 16 large pictures at the start.",
+          "where": "Script ▸ gallery.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s2-step2.jpg",
+          "caption": [
+            "337 megabytes, all the time, although you see only a few pictures from close up."
+          ]
+        },
+        {
+          "action": "Begin with the small pictures, and remember boards and pictures.",
+          "where": "Script ▸ gallery.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var boards: Array[MeshInstance3D] = []\nvar small: Array[Texture2D] = []\n\nfunc _ready():\n\tfor i in 16:\n\t\tsmall.append(load(\"res://small_%d.png\" % i))\n\t\tvar board := MeshInstance3D.new()\n\t\tboard.mesh = QuadMesh.new()\n\t\tboard.mesh.size = Vector2(3, 3)\n\t\tboard.position = Vector3(-2.5 if i % 2 else 2.5, 1.8, -i * 3)\n\t\tboard.rotation_degrees.y = 60 if i % 2 else -60\n\t\tboard.material_override = StandardMaterial3D.new()\n\t\tboard.material_override.albedo_texture = small[i]\n\t\tadd_child(board)\n\t\tboards.append(board)"
+          },
+          "caption": [
+            "Every picture also exists with 64 pixels. Begin with the small ones, and remember the boards."
+          ]
+        },
+        {
+          "action": "Show the small picture while a board is far away.",
+          "where": "Script ▸ gallery.gd ▸ _process",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(_delta):\n\tfor i in 16:\n\t\tvar large := \"res://picture_%d.png\" % i\n\t\tvar look: StandardMaterial3D = boards[i].material_override\n\t\tif boards[i].position.distance_to($\"../Camera\".position) > 10.0:\n\t\t\tlook.albedo_texture = small[i]"
+          },
+          "caption": [
+            "Far away, a board shows the small picture. Then nobody uses the large one, and Godot removes it from memory."
+          ]
+        },
+        {
+          "action": "Load the large one in the background when it is near, and press F6.",
+          "where": "Script ▸ gallery.gd ▸ _process",
+          "image": "/learning/photo/godot/model-and-texture-optimization-7-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\telif look.albedo_texture == small[i]:\n\t\t\t# Loads in the background, and is shown when it is ready.\n\t\t\tmatch ResourceLoader.load_threaded_get_status(large):\n\t\t\t\tResourceLoader.THREAD_LOAD_INVALID_RESOURCE:\n\t\t\t\t\tResourceLoader.load_threaded_request(large)\n\t\t\t\tResourceLoader.THREAD_LOAD_LOADED:\n\t\t\t\t\tlook.albedo_texture = ResourceLoader.load_threaded_get(large)"
+          },
+          "see": "The memory goes up and down, far below 337 MB.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change 10.0 to 4.0. The memory falls again, but now you see the small pictures for a moment.",
+      "mistakes": [
+        {
+          "problem": "The game stops for a moment.",
+          "fix": "load() waits for the file. Use load_threaded_request, and ask later whether it is ready."
+        },
+        {
+          "problem": "The memory never falls.",
+          "fix": "Something still holds the large pictures, such as an array. A picture leaves the memory when nobody uses it any more."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When does Godot remove a picture from memory?",
+      "options": [
+        "When nothing uses it any more",
+        "After one minute",
+        "Only at the end of the game"
+      ],
+      "correct": 0,
+      "explanation": "That is why the boards go back to the small picture.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Asset streaming and memory management?",
+      "options": [
+        "ResourceLoader ▸ load_threaded_request",
+        "Script ▸ Left of the line number",
+        "Run bar ▸ Run Current Scene (F6)"
+      ],
+      "correct": 0,
+      "explanation": "Godot: ResourceLoader ▸ load_threaded_request. It is in the ResourceLoader.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and watch the memory while the camera walks.",
+        "Open gallery.gd. It loads all 16 large pictures at the start.",
+        "Begin with the small pictures, and remember boards and pictures.",
+        "Show the small picture while a board is far away."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and watch the memory while the camera walks. 2. Open gallery.gd. It loads all 16 large pictures at the start. 3. Begin with the small pictures, and remember boards and pictures. 4. Show the small picture while a board is far away.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-7-s2.zip"
+}

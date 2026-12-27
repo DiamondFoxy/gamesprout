@@ -2,17 +2,17 @@
 
 Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                                                                                |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 806 passed                                                                                                                                            |
-| Rust tests                            | 63 passed                                                                                                                                             |
-| Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 995 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
-| Relay tests                           | 5 passed                                                                                                                                              |
-| Lesson structure check                | Pass                                                                                                                                                  |
-| Search for the right guide            | 25 of 25                                                                                                                                              |
-| Secret scan of the web build          | Nothing found                                                                                                                                         |
+| Check                                 | Result                                                                                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
+| Unit tests (Vitest)                   | 822 passed                                                                                                                                              |
+| Rust tests                            | 63 passed                                                                                                                                               |
+| Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
+| Browser tests, desktop and phone size | 1,009 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Relay tests                           | 5 passed                                                                                                                                                |
+| Lesson structure check                | Pass                                                                                                                                                    |
+| Search for the right guide            | 25 of 25                                                                                                                                                |
+| Secret scan of the web build          | Nothing found                                                                                                                                           |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course Model and Texture Optimization** (checkpoint 069)
+
+- The 8 Blender tasks were worked through one after the other, only with simulated keys and clicks. After each task the vertices, faces, triangles, materials and colors were read from the file.
+- One well: 93,184 vertices and 46,592 triangles at the start, 1,295 and 2,143 at the end. The baked colors were compared with the six materials, and they are the same apart from rounding.
+- Measured in Godot, before and after: 1,500 wells 204 to 55 draw calls and 2.3 to 1.0 ms; 2,000 wells 7.1 to 2.1 million triangles; the town 2,771 to 542 draw calls and 2.8 to 0.9 ms; the forest 4.0 to 0.4 ms on the graphics card; the gallery 337 MB to between 177 and 193 MB; the street 0.18 to 0.13 ms on the graphics card.
+- All 16 videos were looked at from start to end, and the numbers on the screen were compared with the texts. Two texts were wrong and were corrected: the memory of the packed pictures (83.0 to 81.6 MB, because Godot compresses pictures by itself) and the share saved in the street.
+- All 16 Godot projects run without a message. The smoothing of the well also works without the file of the Blender installation.
+- The check of the downloads stopped two Blender files that named a folder. The cleaner now also handles links to files of Blender, and the recorder takes the folder out of rendered pictures.
+- A unit test found one subtitle that was too long for its time. It was shortened.
 
 **Course Animation in Blender and Godot** (checkpoint 068)
 

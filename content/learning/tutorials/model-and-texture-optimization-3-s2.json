@@ -1,0 +1,173 @@
+{
+  "id": "model-and-texture-optimization-3-s2",
+  "kind": "tutorial",
+  "title": "One material and far shapes: Make simpler shapes for the distance",
+  "parent": "model-and-texture-optimization-3",
+  "order": 2,
+  "what": {
+    "goal": "Make two far versions of a model with the Decimate modifier.",
+    "why": "A well far away is a few pixels high. 2,143 triangles for it are too many.",
+    "result": "Three shapes with 2,143, 857 and 535 triangles.",
+    "image": "/learning/tasks/model-and-texture-optimization-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The basics of Edit Mode, for example from Blender for Games"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Level of detail with Decimate",
+      "breadcrumb": [
+        ["Properties", "Modifiers", "Add Modifier", "Generate", "Decimate"]
+      ],
+      "panel": "Properties",
+      "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html",
+      "highlight": [
+        {
+          "label": "Well",
+          "box": [36.09, 28.19, 1.48, 2.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Click the well. Press Shift+D X 2.6 Enter, and name the copy Well_LOD1 with F2.",
+          "where": "3D Viewport",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Well",
+              "box": [36.09, 28.19, 1.48, 2.64]
+            }
+          ]
+        },
+        {
+          "action": "Add a Decimate modifier with a Ratio of 0.4.",
+          "where": "Properties ▸ Modifiers",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-2.jpg",
+          "see": "It still looks nearly the same.",
+          "highlight": [
+            {
+              "label": "Modifiers",
+              "box": [74.45, 61.81, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-3.jpg",
+              "caption": ["Add Modifier"]
+            },
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-4.jpg",
+              "caption": ["Ratio"]
+            }
+          ]
+        },
+        {
+          "action": "Copy this one with Shift+D X -5.2 Enter. Name it Well_LOD2, and set Ratio to 0.12.",
+          "where": "Properties ▸ Modifiers",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-5.jpg",
+          "see": "The shape breaks.",
+          "highlight": [
+            {
+              "label": "Well_LOD1",
+              "box": [60.16, 28.19, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-6.jpg",
+              "caption": ["Ratio"]
+            }
+          ]
+        },
+        {
+          "action": "Go up with the Ratio until the well holds again, here at 0.25.",
+          "where": "Properties ▸ Modifiers",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Ratio",
+              "box": [86.48, 39.31, 9.38, 2.08]
+            }
+          ]
+        },
+        {
+          "action": "Press A and Alt+G.",
+          "where": "Object ▸ Clear ▸ Location",
+          "image": "/learning/photo/blender/model-and-texture-optimization-3-s2-step5.jpg",
+          "see": "All three stand in the same place.",
+          "caption": [
+            "2,143, 857 and 535 triangles. Judge a far shape from far away, and not from close up."
+          ]
+        }
+      ],
+      "check": "Zoom out until the well is as large as a fingernail. You should not see which one it is.",
+      "mistakes": [
+        {
+          "problem": "The far shape has holes.",
+          "fix": "The Ratio is too low for this model. Go up, or build a simple shape by hand."
+        },
+        {
+          "problem": "It flickers in the end.",
+          "fix": "Three shapes lie in one place, so that is normal here. The game shows only one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How do you judge a far shape?",
+      "options": [
+        "From the distance at which the game will show it",
+        "As close as possible",
+        "By the number of its materials"
+      ],
+      "correct": 0,
+      "explanation": "From close up, every simple shape looks bad. Nobody will see it from there.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Level of detail with Decimate?",
+      "options": [
+        "Dope Sheet ▸ Action Editor",
+        "Properties ▸ Modifiers ▸ Add Modifier ▸ Generate ▸ Decimate",
+        "3D Viewport ▸ Pose Mode"
+      ],
+      "correct": 1,
+      "explanation": "Blender: Properties ▸ Modifiers ▸ Add Modifier ▸ Generate ▸ Decimate. It is in the Properties.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Click the well. Press Shift+D X 2.6 Enter, and name the copy Well_LOD1 with F2.",
+        "Add a Decimate modifier with a Ratio of 0.4.",
+        "Copy this one with Shift+D X -5.2 Enter. Name it Well_LOD2, and set Ratio to 0.12.",
+        "Go up with the Ratio until the well holds again, here at 0.25."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Click the well. Press Shift+D X 2.6 Enter, and name the copy Well_LOD1 with F2. 2. Add a Decimate modifier with a Ratio of 0.4. 3. Copy this one with Shift+D X -5.2 Enter. Name it Well_LOD2, and set Ratio to 0.12. 4. Go up with the Ratio until the well holds again, here at 0.25.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-3-s2.zip"
+}

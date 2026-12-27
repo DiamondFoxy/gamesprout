@@ -1,0 +1,169 @@
+{
+  "id": "model-and-texture-optimization-5-s2",
+  "kind": "tutorial",
+  "title": "LOD and HLOD: Join whole blocks of houses far away",
+  "parent": "model-and-texture-optimization-5",
+  "order": 2,
+  "what": {
+    "goal": "Replace groups of houses by one mesh in the distance.",
+    "why": "1,600 different houses cannot be drawn together. Even simple boxes become expensive then.",
+    "result": "542 draw calls instead of 2,771, in a third of the time.",
+    "image": "/learning/tasks/model-and-texture-optimization-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, and the project of this task. You can download it above the steps",
+      "Close other programs before you measure, and compare only numbers of the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Hierarchical level of detail (HLOD)",
+      "breadcrumb": [["GeometryInstance3D", "Visibility Range"]],
+      "panel": "GeometryInstance3D",
+      "image": "/learning/photo/godot/model-and-texture-optimization-5-s2-1.jpg",
+      "notes": "This is static batching, but only for the distance. Frustum culling still works, because every block is a mesh of its own: Godot leaves out blocks outside of the picture. Unreal Engine makes such groups for you under the name HLOD.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and write the draw calls down.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s2-1.jpg",
+          "see": "2,771 draw calls, but only 33,000 triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open town.gd. Every house has a size and a color of its own.",
+          "where": "Script ▸ town.gd ▸ add_block",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s2-step2.jpg",
+          "caption": [
+            "Only 33,000 triangles, but 2,771 draw calls. Different things cannot be drawn together. So join them, but only far away."
+          ]
+        },
+        {
+          "action": "Write join. It puts 16 houses into one mesh, and their colors into the corners.",
+          "where": "Script ▸ town.gd ▸ join",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func join(middle: Vector3, houses: Array[MeshInstance3D]):\n\t# One mesh for the whole block. The colors move into the corners.\n\tvar tool := SurfaceTool.new()\n\ttool.begin(Mesh.PRIMITIVE_TRIANGLES)\n\tfor house in houses:\n\t\tvar part := SurfaceTool.new()\n\t\tpart.create_from(house.mesh, 0)\n\t\tvar data := part.commit_to_arrays()\n\t\tvar colors := PackedColorArray()\n\t\tcolors.resize(data[Mesh.ARRAY_VERTEX].size())\n\t\tcolors.fill(house.mesh.material.albedo_color)\n\t\tdata[Mesh.ARRAY_COLOR] = colors\n\t\tvar painted := ArrayMesh.new()\n\t\tpainted.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)\n\t\ttool.append_from(painted, 0, Transform3D(Basis(), house.position - middle))"
+          },
+          "caption": [
+            "join makes one mesh out of a block of 16 houses. Each house writes its color into its corners, as the well did in Blender."
+          ]
+        },
+        {
+          "action": "Show the houses up to 40 metres, and the block from there on.",
+          "where": "Script ▸ town.gd ▸ join",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t# Near the camera, the houses. Far away, the block.\n\t\thouse.visibility_range_end = 40.0\n\tvar block := MeshInstance3D.new()\n\tblock.mesh = tool.commit()\n\tblock.position = middle\n\tblock.material_override = preload(\"res://painted.tres\")\n\tblock.visibility_range_begin = 40.0\n\tadd_child(block)"
+          },
+          "highlight": [
+            {
+              "label": "40 metres",
+              "box": [23.83, 61.25, 28.52, 3.89]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/model-and-texture-optimization-5-s2-3.jpg",
+              "caption": ["40 metres"]
+            }
+          ]
+        },
+        {
+          "action": "Call join at the end of add_block, and press F6.",
+          "where": "Script ▸ town.gd ▸ add_block",
+          "image": "/learning/photo/godot/model-and-texture-optimization-5-s2-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tjoin(middle, houses)"
+          },
+          "see": "542 draw calls.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "In our measurement, the frame went from 2.8 to 0.9 milliseconds.",
+      "mistakes": [
+        {
+          "problem": "Far houses are too bright.",
+          "fix": "The material of the block needs Vertex Color ▸ Is sRGB. painted.tres already has it."
+        },
+        {
+          "problem": "Everything became one block.",
+          "fix": "Do not join too much. A block is drawn completely, even if only one corner of it is in the picture."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why not join the whole town into one mesh?",
+      "options": [
+        "Then Godot could never leave out a part of it",
+        "A mesh may only have 16 houses",
+        "The colors would be lost"
+      ],
+      "correct": 0,
+      "explanation": "Groups of a middle size are best: few orders, and still parts that can be skipped.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Hierarchical level of detail (HLOD)?",
+      "options": [
+        "Scene dock ▸ + ▸ Button",
+        "GeometryInstance3D ▸ Visibility Range",
+        "Scene dock ▸ Player ▸ Inspector ▸ Script"
+      ],
+      "correct": 1,
+      "explanation": "Godot: GeometryInstance3D ▸ Visibility Range. It is in the GeometryInstance3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and write the draw calls down.",
+        "Open town.gd. Every house has a size and a color of its own.",
+        "Write join. It puts 16 houses into one mesh, and their colors into the corners.",
+        "Show the houses up to 40 metres, and the block from there on."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and write the draw calls down. 2. Open town.gd. Every house has a size and a color of its own. 3. Write join. It puts 16 houses into one mesh, and their colors into the corners. 4. Show the houses up to 40 metres, and the block from there on.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-5-s2.zip"
+}

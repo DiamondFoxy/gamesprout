@@ -1,0 +1,157 @@
+{
+  "id": "model-and-texture-optimization-6-s2",
+  "kind": "tutorial",
+  "title": "Impostors: Plant a forest of pictures",
+  "parent": "model-and-texture-optimization-6",
+  "order": 2,
+  "what": {
+    "goal": "Replace far trees by a picture that turns to the camera.",
+    "why": "1,500 trees with 10,472 triangles each are too much for many graphics cards.",
+    "result": "A tenth of the work for the graphics card, and the same forest.",
+    "image": "/learning/tasks/model-and-texture-optimization-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, and the project of this task. You can download it above the steps",
+      "Close other programs before you measure, and compare only numbers of the same computer"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Impostors and billboards",
+      "breadcrumb": [["StandardMaterial3D", "Billboard", "Mode"]],
+      "panel": "StandardMaterial3D",
+      "image": "/learning/photo/godot/model-and-texture-optimization-6-s2-1.jpg",
+      "notes": "All trees show the same side. In a real forest, use three or four different pictures. From a plane, use models with few triangles instead, because a picture has no top.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and write the time of the graphics card down.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-6-s2-1.jpg",
+          "see": "About 27 million triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Double-click card.tres. It is a flat square with your picture. Alpha Scissor cuts out the tree, and Billboard turns it.",
+          "where": "FileSystem dock ▸ card.tres",
+          "image": "/learning/photo/godot/model-and-texture-optimization-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "card.tres",
+              "box": [0.63, 75.42, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Let the model end at 25 metres.",
+          "where": "Script ▸ forest.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\ttree.visibility_range_end = 25.0"
+          },
+          "caption": ["The model ends at 25 metres."]
+        },
+        {
+          "action": "Let the picture begin there, in the same place.",
+          "where": "Script ▸ forest.gd ▸ _ready",
+          "image": "/learning/photo/godot/model-and-texture-optimization-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar card := MeshInstance3D.new()\n\t\tcard.mesh = preload(\"res://card.tres\")\n\t\tcard.position = place + Vector3(0, 2, 0)\n\t\tcard.visibility_range_begin = 25.0\n\t\tadd_child(card)"
+          },
+          "caption": [
+            "There, the picture begins, in the same place. It is two metres higher, because its middle is there."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/model-and-texture-optimization-6-s2-3.jpg",
+          "see": "About 1.5 million triangles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "In our measurement, the graphics card went from 4.0 to 0.4 milliseconds. Change 25 to 8, and you find the pictures.",
+      "mistakes": [
+        {
+          "problem": "The trees lie down when you look from above.",
+          "fix": "Set Billboard to Y-Billboard. Then they only turn around the upright axis."
+        },
+        {
+          "problem": "There are white lines around the trees.",
+          "fix": "Render with a transparent background, and use Alpha Scissor instead of Alpha."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where do pictures of trees not work?",
+      "options": [
+        "Close to the camera, and seen from above",
+        "At the horizon",
+        "Behind a house"
+      ],
+      "correct": 0,
+      "explanation": "A flat picture has only one side. As soon as you walk around it, you notice.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Impostors and billboards?",
+      "options": [
+        "StandardMaterial3D ▸ Billboard ▸ Mode",
+        "Inspector ▸ Range ▸ Layer Min",
+        "Inspector ▸ Material ▸ New CanvasItemMaterial"
+      ],
+      "correct": 0,
+      "explanation": "Godot: StandardMaterial3D ▸ Billboard ▸ Mode. It is in the StandardMaterial3D.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and write the time of the graphics card down.",
+        "Double-click card.tres. It is a flat square with your picture. Alpha Scissor cuts out the tree, and Billboard turns it.",
+        "Let the model end at 25 metres.",
+        "Let the picture begin there, in the same place."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and write the time of the graphics card down. 2. Double-click card.tres. It is a flat square with your picture. Alpha Scissor cuts out the tree, and Billboard turns it. 3. Let the model end at 25 metres. 4. Let the picture begin there, in the same place.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-6-s2.zip"
+}

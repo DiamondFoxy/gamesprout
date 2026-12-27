@@ -18,6 +18,7 @@ const courses = [
   { course: "subtitles-in-godot", engine: "Godot", lessons: 9 },
   { course: "character-modeling-in-blender", engine: "Blender", lessons: 11 },
   { course: "animation-in-blender-and-godot", engine: "Blender", lessons: 10 },
+  { course: "model-and-texture-optimization", engine: "Blender", lessons: 8 },
 ];
 const tutorialOf = (id: string) =>
   JSON.parse(readFileSync(`content/learning/tutorials/${id}.json`, "utf8")) as {
@@ -184,6 +185,9 @@ for (const [words, title] of [
   ["root motion", "Root motion and fewer keys"],
   ["retargeting", "Retargeting and memory"],
   ["npcs", "Crowds"],
+  ["hlod", "LOD and HLOD"],
+  ["impostors", "Impostors"],
+  ["shader cost", "Shader cost and budget"],
   ["reflectionprobe", "Mirrors and beams"],
   ["الإشارات", "Signals"],
   ["git branch", "Keep every version with Git"],

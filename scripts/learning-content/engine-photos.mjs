@@ -624,6 +624,8 @@ export const coursePhotos = {
     "/learning/tasks/character-modeling-in-blender-10-s2.jpg",
   "animation-in-blender-and-godot":
     "/learning/tasks/animation-in-blender-and-godot-2-s1.jpg",
+  "model-and-texture-optimization":
+    "/learning/tasks/model-and-texture-optimization-1-s1.jpg",
   "visual-studio-code-for-games":
     "/learning/tasks/visual-studio-code-for-games-3-s1.jpg",
 };

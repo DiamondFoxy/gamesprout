@@ -1,5 +1,18 @@
 # Completed tasks
 
+## Checkpoint 069 (27 December 2026)
+
+**Course: Model and Texture Optimization** (section 18 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 8 lessons with two tasks each, free for everyone, and 16 task videos: 8 recorded in Blender 5.3.1 and 8 in Godot 4.8.
+- Together with Optimization in Godot and Character Modeling in Blender, all points of section 18 now have a task. New here: polygon reduction, mesh simplification, one baked material, LODs from Blender, HLOD, impostors, channel packing, texture streaming, shader complexity and a cost report.
+- Before and after, measured on the owner's computer: one well from 46,592 to 2,143 triangles, 1,500 wells from 204 to 55 draw calls, a town from 2,771 to 542 draw calls, a forest from 4.0 to 0.4 ms on the graphics card, and one packed picture instead of three for a material.
+- The well, the tree, the town and all pictures are our own.
+
+**Recorder for Blender:** courses can now have their own folder for models and their own file name.
+
+Not done from section 18: the same tasks in Unity, Unreal Engine and Roblox Studio.
+
 ## Checkpoint 068 (27 December 2026)
 
 **Course: Animation in Blender and Godot** (section 19 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

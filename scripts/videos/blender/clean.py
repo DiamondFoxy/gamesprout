@@ -20,8 +20,13 @@ for path in sys.argv[sys.argv.index("--") + 1 :]:
     for brush in list(bpy.data.brushes):
         if brush.library:
             bpy.data.brushes.remove(brush)
+    # Node groups of Blender itself, such as Smooth by Angle, are packed into the file.
+    packed = {g.library for g in bpy.data.node_groups if g.library and g.is_linked_packed}
     for library in list(bpy.data.libraries):
-        bpy.data.libraries.remove(library)
+        if library in packed or library.name.startswith("geometry_nodes_essentials"):
+            library.filepath = "//" + os.path.basename(library.filepath.replace("\\", "/"))
+        else:
+            bpy.data.libraries.remove(library)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, check_existing=False)
     print("CLEAN", os.path.basename(path))

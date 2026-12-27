@@ -22,7 +22,6 @@ const base = process.env.BLENDER_REC ?? "C:/dev/gs-media/blender-rec";
 const exe =
   process.env.BLENDER_EXE ??
   "E:/SteamLibrary/steamapps/common/Blender/blender.exe";
-const models = resolve("scripts/learning-content/characters");
 const slot = /--slot=(\d)/.exec(process.argv.join(" "))?.[1] ?? "0";
 const only = process.argv.includes("--try");
 const look = process.argv.includes("--look");
@@ -71,13 +70,29 @@ async function alone(work) {
   }
 }
 
+/** Blender writes the folder of its file into a picture, as a text. */
+function withoutTexts(png) {
+  const kept = [png.subarray(0, 8)];
+  for (let at = 8; at < png.length;) {
+    const end = at + 12 + png.readUInt32BE(at);
+    if (!/^[tiz](EX|TX)t$/.test(png.toString("latin1", at + 4, at + 8)))
+      kept.push(png.subarray(at, end));
+    at = end;
+  }
+  return Buffer.concat(kept);
+}
+
 for (const id of ids) {
   const [, course, task] = /^(.+?)-(\d+-s\d)$/.exec(id);
-  // Courses share a folder, so the files of one can begin with a letter.
-  const { default: lessons, prefix = "" } = await import(
-    pathToFileURL(resolve(here, `lessons/${course}.mjs`))
-  );
+  // Courses can share a folder, so the files of one can begin with a letter.
+  const {
+    default: lessons,
+    prefix = "",
+    folder = "characters",
+    name = "pip",
+  } = await import(pathToFileURL(resolve(here, `lessons/${course}.mjs`)));
   const lesson = lessons[task];
+  const models = resolve("scripts/learning-content", folder);
   const {
     start,
     before = [],
@@ -100,7 +115,8 @@ for (const id of ids) {
   const work = `${base}/work/${id}`;
   fs.rmSync(work, { recursive: true, force: true });
   fs.mkdirSync(work, { recursive: true });
-  if (start) fs.copyFileSync(`${models}/${start}.blend`, work + "/pip.blend");
+  if (start)
+    fs.copyFileSync(`${models}/${start}.blend`, `${work}/${name}.blend`);
   fs.writeFileSync(
     out + ".in.json",
     JSON.stringify({
@@ -114,7 +130,7 @@ for (const id of ids) {
       ...["--factory-startup", "--enable-event-simulate", "--no-window-focus"],
       ...["--window-geometry", "100", "100", "1920", "1080"],
       ...["--python-exit-code", "4"],
-      ...(start ? [work + "/pip.blend"] : []),
+      ...(start ? [`${work}/${name}.blend`] : []),
       ...["--python", join(here, "look.py")],
       ...["--python", join(here, "rec.py"), "--", out + ".in.json"],
     ],
@@ -176,8 +192,13 @@ for (const id of ids) {
     );
     fs.copyFileSync(made, `${models}/${prefix}${task}.blend`);
   }
-  for (const file of gives)
-    fs.copyFileSync(`${work}/${file}`, `${models}/${file}`);
+  for (const file of gives) {
+    const bytes = fs.readFileSync(`${work}/${file}`);
+    fs.writeFileSync(
+      `${models}/${file}`,
+      file.endsWith(".png") ? withoutTexts(bytes) : bytes,
+    );
+  }
   const seen = JSON.parse(fs.readFileSync(out + ".json", "utf8"));
   if (!only) {
     fs.writeFileSync(out + ".ass", overlay(seen));

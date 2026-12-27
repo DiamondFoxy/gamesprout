@@ -7,7 +7,7 @@ const { node } = three;
 
 // ---------- Pictures ----------
 /** A PNG file from a function that gives [red, green, blue] for each pixel. */
-function png(size, pixel) {
+export function png(size, pixel) {
   const rows = Buffer.alloc(size * (size * 3 + 1));
   let at = 0;
   for (let y = 0; y < size; y++) {
@@ -100,7 +100,7 @@ func _process(delta):
 		frame, card, calls, triangles]
 `;
 export const extra = (line) => numbers.trimEnd() + "\n\ttext += " + line + "\n";
-const memoryNumbers = extra(
+export const memoryNumbers = extra(
   '"\\nPictures in memory: %.1f MB" % (Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0)',
 );
 const orphanNumbers = extra(

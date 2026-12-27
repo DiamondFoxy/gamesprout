@@ -1,0 +1,157 @@
+{
+  "id": "model-and-texture-optimization-2-s2",
+  "kind": "tutorial",
+  "title": "Fewer polygons: Take sides from a circle",
+  "parent": "model-and-texture-optimization-2",
+  "order": 2,
+  "what": {
+    "goal": "Make a round wall with fewer sides, and shade it smoothly.",
+    "why": "Round things swallow most triangles. With smooth shading, a few sides look round.",
+    "result": "A wall with 32 sides instead of 128 that still looks round.",
+    "image": "/learning/tasks/model-and-texture-optimization-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Blender 5 or newer, and the file of this task. You can download it above the steps",
+      "The basics of Edit Mode, for example from Blender for Games"
+    ]
+  },
+  "engines": ["blender"],
+  "where": {
+    "blender": {
+      "available": true,
+      "name": "Mesh simplification",
+      "breadcrumb": [["3D Viewport", "Select", "Checker Deselect"]],
+      "panel": "3D Viewport",
+      "image": "/learning/photo/blender/model-and-texture-optimization-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/checker_deselect.html",
+      "highlight": [
+        {
+          "label": "Checker Deselect",
+          "box": [6.8, 86.67, 10.39, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "blender": {
+      "steps": [
+        {
+          "action": "Press Tab, 2 and Alt+A. Now you work with edges.",
+          "where": "Edit Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s2-step1.jpg",
+          "caption": [
+            "The wall has 128 sides. Nobody needs that many for a circle of two metres."
+          ]
+        },
+        {
+          "action": "Hold Ctrl and Alt, and click an upright edge of the wall.",
+          "where": "Edit Mode ▸ 3D Viewport",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s2-step2.jpg",
+          "see": "All 128 upright edges are selected.",
+          "caption": [
+            "Press 2 for edges. A click with Ctrl and Alt on one upright edge selects the whole ring."
+          ]
+        },
+        {
+          "action": "Press F3, write checker, and press Enter. Open the panel, and set Selected to 3.",
+          "where": "Edit Mode ▸ 3D Viewport ▸ Select ▸ Checker Deselect",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s2-1.jpg",
+          "see": "Three edges are selected, and one is not.",
+          "highlight": [
+            {
+              "label": "Checker Deselect",
+              "box": [6.8, 86.67, 10.39, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-2-s2-2.jpg",
+              "caption": ["Selected"]
+            }
+          ]
+        },
+        {
+          "action": "Press Ctrl+X.",
+          "where": "Edit Mode ▸ 3D Viewport ▸ Mesh ▸ Delete ▸ Dissolve Edges",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s2-step4.jpg",
+          "caption": [
+            "Ctrl and X dissolves the chosen edges. 32 sides are left."
+          ]
+        },
+        {
+          "action": "Press Tab. Click the well with the right button, and choose Shade Auto Smooth.",
+          "where": "Object ▸ Shade Auto Smooth",
+          "image": "/learning/photo/blender/model-and-texture-optimization-2-s2-3.jpg",
+          "see": "The wall looks round.",
+          "highlight": [
+            {
+              "label": "Well",
+              "box": [36.09, 28.19, 1.48, 2.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/blender/model-and-texture-optimization-2-s2-4.jpg",
+              "caption": ["Shade Auto Smooth"]
+            }
+          ]
+        }
+      ],
+      "check": "Go close to the upper edge. There you see the 32 sides, and nowhere else.",
+      "mistakes": [
+        {
+          "problem": "Only a part of the wall was selected.",
+          "fix": "The ring stops at a face that is not a quad. Undo the last dissolve, and use 1 degree there."
+        },
+        {
+          "problem": "Everything looks like soap.",
+          "fix": "Shade Smooth rounds all edges. Shade Auto Smooth keeps those above 30 degrees sharp."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where do you still see that a circle has few sides?",
+      "options": ["At its outline", "In the middle of the wall", "Nowhere"],
+      "correct": 0,
+      "explanation": "Shading hides the edges on the area, but not the shape of the outline. So large things need more sides.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Blender, where do you find Mesh simplification?",
+      "options": [
+        "Edit Mode ▸ Face ▸ Extrude Faces",
+        "3D Viewport ▸ Select ▸ Checker Deselect",
+        "Properties ▸ Modifiers ▸ Add Modifier ▸ Generate"
+      ],
+      "correct": 1,
+      "explanation": "Blender: 3D Viewport ▸ Select ▸ Checker Deselect. It is in the 3D Viewport.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Blender steps in order.",
+      "options": [
+        "Press Tab, 2 and Alt+A. Now you work with edges.",
+        "Hold Ctrl and Alt, and click an upright edge of the wall.",
+        "Press F3, write checker, and press Enter. Open the panel, and set Selected to 3.",
+        "Press Ctrl+X."
+      ],
+      "correct": 0,
+      "explanation": "In Blender: 1. Press Tab, 2 and Alt+A. Now you work with edges. 2. Hold Ctrl and Alt, and click an upright edge of the wall. 3. Press F3, write checker, and press Enter. Open the panel, and set Selected to 3. 4. Press Ctrl+X.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/model-and-texture-optimization-2-s2.zip"
+}
