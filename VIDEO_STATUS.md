@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 446   |
-| Recorded task videos                             | 184   |
-| Checked task videos                              | 184   |
+| Tasks                                            | 464   |
+| Recorded task videos                             | 202   |
+| Checked task videos                              | 202   |
 | Tasks without a video                            | 262   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -198,6 +198,24 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `large-worlds-in-godot-8-s2`: Memory and borders: Load once, not again and again (46 s)
 - `large-worlds-in-godot-9-s1`: Night and numbers: Light a whole city (39 s)
 - `large-worlds-in-godot-9-s2`: Night and numbers: Measure a whole ride (75 s)
+- `subtitles-in-godot-1-s1`: The subtitle box: Design a subtitle box (55 s)
+- `subtitles-in-godot-1-s2`: The subtitle box: Show a line with its voice (52 s)
+- `subtitles-in-godot-2-s1`: Who and how long: Tell who is speaking (49 s)
+- `subtitles-in-godot-2-s2`: Who and how long: Give enough time to read (53 s)
+- `subtitles-in-godot-3-s1`: Subtitle files: Read a dialogue from JSON (43 s)
+- `subtitles-in-godot-3-s2`: Subtitle files: Play an SRT file (71 s)
+- `subtitles-in-godot-4-s1`: WebVTT and timing: Read WebVTT as well (61 s)
+- `subtitles-in-godot-4-s2`: WebVTT and timing: Keep text and voice together (46 s)
+- `subtitles-in-godot-5-s1`: Films and cutscenes: Subtitle a finished film (65 s)
+- `subtitles-in-godot-5-s2`: Films and cutscenes: Subtitle a live cutscene (60 s)
+- `subtitles-in-godot-6-s1`: Size and background: Let players choose the text size (48 s)
+- `subtitles-in-godot-6-s2`: Size and background: Let players choose the background (40 s)
+- `subtitles-in-godot-7-s1`: Languages: Translate subtitles with a table (75 s)
+- `subtitles-in-godot-7-s2`: Languages: Change the language while playing (49 s)
+- `subtitles-in-godot-8-s1`: Arabic and long texts: Show Arabic from right to left (47 s)
+- `subtitles-in-godot-8-s2`: Arabic and long texts: Cut long speeches into parts (69 s)
+- `subtitles-in-godot-9-s1`: Captions and settings: Describe sounds with captions (58 s)
+- `subtitles-in-godot-9-s2`: Captions and settings: Save the subtitle settings (61 s)
 
 ## Recorded, but not complete
 

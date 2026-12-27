@@ -49,6 +49,15 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Course Subtitles in Godot, and subtitles in the Cinematics Lab**
+
+- When a downloaded project with translations (tasks of lesson 7) is opened for the first time, Godot writes red messages that it cannot find the translations. It makes them in the same moment. They are gone at the next start.
+- The SRT and WebVTT readers are short on purpose. They know no styles, no positions and only the name of a speaker. The lessons say so.
+- The Arabic and Spanish lines were not checked by native speakers.
+- In the lab, each shot has one line. The size and the background are not saved with the work.
+- The short video of the Cinematics Lab was recorded before it had subtitles.
+- Only the way in Godot was tried. The names for Unity and Unreal come from their manuals.
+
 **Course Large Worlds in Godot**
 
 - All times are from one fast computer (Ryzen 9 7900X, RTX 5070 Ti) at 960 × 540, and they change from run to run. A phone or an old computer was not measured.

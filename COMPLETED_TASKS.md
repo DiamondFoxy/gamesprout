@@ -1,5 +1,20 @@
 # Completed tasks
 
+## Checkpoint 066 (27 December 2026)
+
+**Course: Subtitles in Godot** (section 21 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))
+
+- 9 lessons with two tasks each, free for everyone, and 18 task videos recorded in Godot 4.8, 11 of them with sound.
+- It covers all points of section 21 for Godot: design of the box, dialogue, films, live cutscenes, names of speakers, timing, synchronization, style, text size, background, translation, several languages, Arabic from right to left, captions for sounds, and saved settings. File formats: SRT, WebVTT, JSON, and the CSV tables of Godot.
+- The voices, the short film and all scenes are our own. The voices speak a made-up language. The film is drawn by Godot (`scripts/learning-content/films/make-film.mjs`).
+
+**Subtitles in the Cinematics Lab**
+
+- Each shot can have a speaker, a line and a delay. The lab shows the line in the picture, warns when it is too short to read, and saves SRT, WebVTT and JSON. Saved work keeps the words, and older saved work still opens.
+- The video player had subtitles already.
+
+Not done from this section: examples for Unity, Unreal Engine, Roblox Studio, GameMaker and Clickteam Fusion. The lab only names where subtitles are in Unity, Unreal and Godot.
+
 ## Checkpoint 065 (27 December 2026)
 
 **Course: Large Worlds in Godot** (section 20 of [EXPANSION_BRIEF.md](EXPANSION_BRIEF.md))

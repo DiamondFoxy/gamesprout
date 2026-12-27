@@ -103,10 +103,11 @@ func act(op: Array):
 			if get_viewport().use_hdr_2d: im.linear_to_srgb()
 			im.convert(Image.FORMAT_RGB8)
 			im.save_jpg(op[1], 0.9)
-		"tap":
+		"tap", "slide": # A slider is clicked at a part of its length, from 0 to 1.
 			var target: Control = get_tree().current_scene.get_node(op[1])
 			cursor.visible = true
 			var to := target.get_global_rect().get_center()
+			if op[0] == "slide": to.x = target.get_global_rect().position.x + target.size.x * float(op[2])
 			var move := create_tween()
 			move.tween_property(cursor, "position", to, 0.6 if at.distance_to(to) > 5 else 0.05).set_trans(Tween.TRANS_SINE)
 			await move.finished

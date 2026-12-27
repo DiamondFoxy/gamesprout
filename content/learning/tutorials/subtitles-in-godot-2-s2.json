@@ -1,0 +1,155 @@
+{
+  "id": "subtitles-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Who and how long: Give enough time to read",
+  "parent": "subtitles-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Keep every line on the screen as long as its text needs.",
+    "why": "A voice can be faster than the eye, and some lines have no voice at all.",
+    "result": "Lines that stay for at least one second and as long as they take to read.",
+    "image": "/learning/tasks/subtitles-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The voices speak a language that does not exist. So you need the subtitles, as many of your players do"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Reading time",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostream.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and watch closely.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s2-1.jpg",
+          "see": "Run! vanishes at once, and the next line is never readable.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd. The box waits only for the voice, and the second line has none.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Only the voice",
+              "box": [23.83, 79.86, 20.39, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Calculate the time for reading: one second, and one more for every 15 letters.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar time: float = 1.0 + line.text.length() / 15.0"
+          },
+          "caption": [
+            "People read about 15 letters in a second. Add one second, so that the eye can find the text."
+          ]
+        },
+        {
+          "action": "With a voice, take the longer time. Then wait for it, instead of the voice.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif line.voice:\n\t\t$Voice.stream = line.voice\n\t\t$Voice.play()\n\t\ttime = maxf(time, line.voice.get_length())\n\tawait get_tree().create_timer(time).timeout"
+          },
+          "caption": [
+            "With a voice, take the longer one of both times. And then wait for it."
+          ]
+        },
+        {
+          "action": "Press F6 again and read along.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s2-3.jpg",
+          "see": "The long line stays for about six seconds.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You finish each line before it vanishes, without waiting for long.",
+      "mistakes": [
+        {
+          "problem": "The dialogue feels slow.",
+          "fix": "Do not raise the time for all lines. Shorten the text instead."
+        },
+        {
+          "problem": "The voice is cut off.",
+          "fix": "Use maxf and not minf. The longer time has to win."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A voice needs 0.4 seconds and its text 1.3 seconds. How long should the line stay?",
+      "options": ["1.3 seconds", "0.4 seconds", "1.7 seconds"],
+      "correct": 0,
+      "explanation": "The longer one of both times counts. They run at the same moment, so nobody adds them.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Reading time?",
+      "options": [
+        "Scene dock ▸ + ▸ AudioStreamPlayer",
+        "Project ▸ Export…",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and watch closely.",
+        "Open main.gd. The box waits only for the voice, and the second line has none.",
+        "Calculate the time for reading: one second, and one more for every 15 letters.",
+        "With a voice, take the longer time. Then wait for it, instead of the voice."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and watch closely. 2. Open main.gd. The box waits only for the voice, and the second line has none. 3. Calculate the time for reading: one second, and one more for every 15 letters. 4. With a voice, take the longer time. Then wait for it, instead of the voice.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-2-s2.zip"
+}

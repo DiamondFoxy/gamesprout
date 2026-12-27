@@ -1,0 +1,147 @@
+{
+  "id": "subtitles-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Arabic and long texts: Cut long speeches into parts",
+  "parent": "subtitles-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Split a text so that no part has more than two short lines.",
+    "why": "Who reads a wall of text sees nothing of the scene. Two lines are read at one glance.",
+    "result": "Three parts instead of one block.",
+    "image": "/learning/tasks/subtitles-in-godot-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Two lines at a time",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_string.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-8-s2-1.jpg",
+          "see": "A block that covers the two figures.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd and add a function that collects words until a part would have more than 70 letters.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func parts_of(text: String) -> Array[String]:\n\tvar parts: Array[String] = []\n\tvar part := \"\"\n\tfor word in text.split(\" \"):\n\t\tif (part + \" \" + word).length() > 70:\n\t\t\tparts.append(part)\n\t\t\tpart = word\n\t\telse:\n\t\t\tpart = (part + \" \" + word).strip_edges()\n\tparts.append(part)\n\treturn parts"
+          },
+          "caption": [
+            "It adds word after word, and begins a new part before one becomes too long."
+          ]
+        },
+        {
+          "action": "Show one part after the other, each with its own time.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/subtitles-in-godot-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor part in parts_of(TEXT):\n\t\t$Subtitles/Box/Text.text = part\n\t\tawait get_tree().create_timer(1.0 + part.length() / 15.0).timeout"
+          },
+          "caption": [
+            "Show the parts one after the other. Each gets its own time for reading."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-8-s2-2.jpg",
+          "see": "Three parts of up to two lines.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The two figures can be seen all the time.",
+      "mistakes": [
+        {
+          "problem": "The last words are missing.",
+          "fix": "Append the last part after the loop."
+        },
+        {
+          "problem": "Chinese or Japanese is not cut.",
+          "fix": "These languages have no spaces. Use TextServer.string_get_word_breaks to find the words."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where is the best place to cut a long sentence?",
+      "options": [
+        "Where a thought ends, such as at a comma",
+        "After exactly 35 letters",
+        "In the middle of a word"
+      ],
+      "correct": 0,
+      "explanation": "The eye then gets a complete thought at a time. The function cuts by length, so check important scenes yourself.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Two lines at a time?",
+      "options": [
+        "Inspector ▸ Material ▸ Blend Mode",
+        "Scene dock ▸ Main ▸ + ▸ OmniLight3D",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read.",
+        "Open main.gd and add a function that collects words until a part would have more than 70 letters.",
+        "Show one part after the other, each with its own time.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read. 2. Open main.gd and add a function that collects words until a part would have more than 70 letters. 3. Show one part after the other, each with its own time. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-8-s2.zip"
+}

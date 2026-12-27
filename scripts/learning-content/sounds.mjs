@@ -85,22 +85,39 @@ const bird = (notes) =>
       );
     }),
   );
-/** A made-up language: a buzz that is shaped by a moving mouth. */
-const talk = () => {
-  const words = [0, 0.2, 0.36, 0.62, 0.8, 0.98, 1.3, 1.46, 1.7, 1.88];
-  return sum(
+/**
+ * A made-up language: a buzz that is shaped by a moving mouth. `words` are the
+ * times of the syllables, and `voice` is the pitch in hertz.
+ */
+const speech = (words, voice, length = 0.17) =>
+  sum(
     ...words.map((at, n) => {
       let turn = 0;
-      const pitch = 120 + 25 * Math.sin(n * 2.3);
-      const buzz = make(0.17, (t) => {
-        turn += (pitch - 60 * t) / RATE;
-        return ((turn % 1) * 2 - 1) * Math.sin((Math.PI * t) / 0.17);
+      const pitch = voice + (voice / 120) * 25 * Math.sin(n * 2.3);
+      const buzz = make(length, (t) => {
+        turn += (pitch - voice * 0.5 * t) / RATE;
+        return ((turn % 1) * 2 - 1) * Math.sin((Math.PI * t) / length);
       });
       const open = 500 + 350 * Math.sin(n * 1.7);
       return later(high(low(low(buzz, open * 2), open * 2.4), 180), at);
     }),
   );
+const talk = () =>
+  speech([0, 0.2, 0.36, 0.62, 0.8, 0.98, 1.3, 1.46, 1.7, 1.88], 120);
+/** One sentence with so many syllables. A comma makes a short pause. */
+const sentence = (counts, voice) => {
+  let at = 0;
+  return speech(
+    counts.flatMap((count) => {
+      const times = Array.from({ length: count }, (_, i) => at + i * 0.17);
+      at += count * 0.17 + 0.25;
+      return times;
+    }),
+    voice,
+  );
 };
+const MIRA = 215;
+const BLOB = 105;
 
 const wave = {
   coin: () =>
@@ -230,6 +247,22 @@ const wave = {
     });
   },
   talk,
+  // The sentences of the subtitle course. Mira has a high voice, and Blob a low one.
+  line1: () => sentence([5], MIRA),
+  line2: () => sentence([6], BLOB),
+  line3: () => sentence([8], MIRA),
+  line4: () => sentence([5, 8], BLOB),
+  shout: () => sentence([2], MIRA),
+  // A message on the radio: four sentences with pauses.
+  radio: () =>
+    [
+      [0.5, [4, 7]],
+      [4, [9]],
+      [7, [6, 6]],
+      [10.5, [8]],
+    ]
+      .map(([at, counts]) => later(sentence(counts, 150), at))
+      .reduce((all, part) => sum(all, part)),
   // The same as it came from a bad microphone: late and quiet.
   recording: () => loud(later(talk(), 1.2), 0.06),
   // All its tones fit into one second, so it has no seam.

@@ -1,0 +1,159 @@
+{
+  "id": "subtitles-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Subtitle files: Play an SRT file",
+  "parent": "subtitles-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Read the times and texts of an SRT file, and show them with a long recording.",
+    "why": "SRT is what video editors, translators and speech programs hand over. Your game should be able to use it as it is.",
+    "result": "A message on the radio with four subtitles from a file.",
+    "image": "/learning/tasks/subtitles-in-godot-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The voices speak a language that does not exist. So you need the subtitles, as many of your players do"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "SRT reader",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_fileaccess.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and listen to the radio.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-3-s2-1.jpg",
+          "see": "One long recording, without words.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Turn hours, minutes and seconds into one number. The comma has to become a dot.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func seconds(stamp: String) -> float:\n\tvar parts := stamp.replace(\",\", \".\").split(\":\")\n\treturn float(parts[0]) * 3600.0 + float(parts[1]) * 60.0 + float(parts[2])"
+          },
+          "caption": [
+            "First the time. Hours, minutes and seconds become one number. SRT writes a comma, where Godot wants a dot."
+          ]
+        },
+        {
+          "action": "Cut the file at its empty lines. In each block, line 1 is the number, line 2 has the times, and the rest is the text.",
+          "where": "Script ▸ main.gd ▸ read_file",
+          "image": "/learning/photo/godot/subtitles-in-godot-3-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func read_file(file: String) -> Array:\n\tvar found := []\n\tfor block in file.replace(\"\\r\", \"\").split(\"\\n\\n\", false):\n\t\tvar lines := block.strip_edges().split(\"\\n\")\n\t\tvar times := lines[1].split(\" --> \")\n\t\tfound.append({\n\t\t\t\"from\": seconds(times[0]),\n\t\t\t\"to\": seconds(times[1]),\n\t\t\t\"text\": \"\\n\".join(lines.slice(2)),\n\t\t})\n\treturn found"
+          },
+          "highlight": [
+            {
+              "label": "Blocks and lines",
+              "box": [23.83, 56.53, 42.03, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-3-s2-3.jpg",
+          "see": "Four subtitles, each exactly with its sentence.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "code": {
+        "lang": "text",
+        "text": "1\n00:00:00,500 --> 00:00:03,200\nThis is the valley radio.\nIt is six o'clock.\n\n2\n00:00:04,000 --> 00:00:06,200\nThe old tower is shining again."
+      },
+      "check": "The box is empty in the pauses, and it shows two lines where the file has two.",
+      "mistakes": [
+        {
+          "problem": "Godot stops with Out of bounds.",
+          "fix": "The file has more than one empty line in a row, or an empty line inside a text."
+        },
+        {
+          "problem": "Letters with accents look broken.",
+          "fix": "Save the file as UTF-8."
+        },
+        {
+          "problem": "It works in the editor but not in the exported game.",
+          "fix": "Godot does not export unknown files. Add *.srt in Project ▸ Export ▸ Resources ▸ Filters to export non-resource files."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does 00:00:04,000 --> 00:00:06,200 mean in an SRT file?",
+      "options": [
+        "The text is shown from second 4 to second 6.2",
+        "The text is shown for 4 minutes",
+        "The text number 4 is shown for 6.2 seconds"
+      ],
+      "correct": 0,
+      "explanation": "The order is hours, minutes, seconds, and thousandths after the comma.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find SRT reader?",
+      "options": [
+        "Scene dock ▸ Attach Script",
+        "Script ▸ player.gd",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and listen to the radio.",
+        "Turn hours, minutes and seconds into one number. The comma has to become a dot.",
+        "Cut the file at its empty lines. In each block, line 1 is the number, line 2 has the times, and the rest is the text.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and listen to the radio. 2. Turn hours, minutes and seconds into one number. The comma has to become a dot. 3. Cut the file at its empty lines. In each block, line 1 is the number, line 2 has the times, and the rest is the text. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-3-s2.zip"
+}

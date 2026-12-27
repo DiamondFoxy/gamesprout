@@ -5,7 +5,7 @@ import * as three from "./light-3d.mjs";
 import { soundFile } from "./sounds.mjs";
 
 const { at, box, GROUND, look, node, shape, svg, uses } = fight;
-const pictures = {
+export const pictures = {
   ...fight.pictures,
   "coin.svg": svg(
     40,
@@ -45,8 +45,9 @@ const kinds = {
   scene: ["PackedScene", "tscn"],
   wav: ["AudioStreamWAV", "wav"],
   ogg: ["AudioStreamOggVorbis", "ogg"],
+  ogv: ["VideoStreamTheora", "ogv"],
 };
-const scene = (
+export const scene = (
   nodes,
   { own = [], root = '[node name="Main" type="Node2D"]' } = {},
 ) => {
@@ -58,7 +59,8 @@ const scene = (
     [
       "[gd_scene format=3]",
       ...ids.map((id) => {
-        const [, name, kind] = /^(\w+)_(script|scene|wav|ogg)$/.exec(id) ?? [];
+        const [, name, kind] =
+          /^(\w+)_(script|scene|wav|ogg|ogv)$/.exec(id) ?? [];
         const [type, end] = kinds[kind] ?? ["Texture2D", "svg"];
         return `[ext_resource type="${type}" path="res://${name ?? id}.${end}" id="${id}"]`;
       }),
@@ -66,7 +68,7 @@ const scene = (
     ].join("\n\n") + "\n"
   );
 };
-const root = (script, type = "Node2D", more = "") =>
+export const root = (script, type = "Node2D", more = "") =>
   `[node name="Main" type="${type}"]${more && "\n" + more}\n${uses(script)}`;
 /** The picture of the sound in the corner, for eyes. */
 const meter = [
@@ -78,18 +80,18 @@ const meter = [
     "Meter",
   ),
 ];
-const words = (name, text, x, y, w, parent = ".", more = "") =>
+export const words = (name, text, x, y, w, parent = ".", more = "") =>
   node(
     name,
     "Label",
     `offset_left = ${x}.0\noffset_top = ${y}.0\noffset_right = ${x + w}.0\noffset_bottom = ${y + 36}.0\ntheme_override_colors/font_color = Color(0.1, 0.1, 0.15, 1)\ntheme_override_font_sizes/font_size = 24\ntext = "${text}"${more && "\n" + more}`,
     parent,
   );
-const stream = (id, more = "") =>
+export const stream = (id, more = "") =>
   `stream = ExtResource("${id}")${more && "\n" + more}`;
-const player = (name, props = "", parent = ".", kind = "") =>
+export const player = (name, props = "", parent = ".", kind = "") =>
   node(name, "AudioStreamPlayer" + kind, props, parent);
-const owned = (nodes) => [
+export const owned = (nodes) => [
   ...fight.own(nodes),
   ...[
     '[sub_resource type="CircleShape2D" id="coin_shape"]\nradius = 20.0',
@@ -427,7 +429,7 @@ const rowOfCoins = (script) =>
     [330, 390, 450, 510, 570, 630, 690].map((x) => [x, 400]),
     script,
   );
-const sprite = (name, file, x, y, more = "", parent = ".") =>
+export const sprite = (name, file, x, y, more = "", parent = ".") =>
   node(
     name,
     "Sprite2D",
@@ -533,7 +535,7 @@ const fireScene = (more = []) => [
   ...follow,
 ];
 const wideOwn = { own: [box("wide_box", 4000, 100)] };
-const screen = (name, text, more = "") => [
+export const screen = (name, text, more = "") => [
   node("Screen", "CanvasLayer"),
   words(name, text, 360, 28, 560, "Screen", more),
 ];
@@ -638,7 +640,7 @@ ${list
 `;
 const threeBuses = buses([["Music"], ["Effects"], ["Voice"]]);
 
-const both = (files, start, end) => ({
+export const both = (files, start, end) => ({
   start: { ...kit, ...files, ...start },
   end: { ...kit, ...files, ...end },
 });

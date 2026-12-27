@@ -6,13 +6,13 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| Courses                                       | 38   | 100 to 150        |
-| Lessons in the courses                        | 215  |                   |
+| Courses                                       | 39   | 100 to 150        |
+| Lessons in the courses                        | 224  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 446  | about 1,200       |
-| Task videos                                   | 184  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 464  | about 1,200       |
+| Task videos                                   | 202  | one for each task |
 | Glossary terms                                | 49   | 500               |
-| Engine and software pictures                  | 1279 |                   |
+| Engine and software pictures                  | 1366 |                   |
 
 ## By category
 
@@ -36,6 +36,6 @@ Made by `node scripts/content-status.mjs`. Do not edit by hand.
 | Multiplayer development        | 1   | 5    | Multiplayer Basics                                                                                               |
 | Planning and game architecture | 1   | 5    | UI/UX for Games                                                                                                  |
 | Publishing and marketing       | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                    |
-| Subtitles and accessibility    | 0   | 3    | none                                                                                                             |
+| Subtitles and accessibility    | 1   | 3    | Subtitles in Godot                                                                                               |
 | Visual Studio Code             | 1   | 2    | Visual Studio Code for Games                                                                                     |
-| **Total**                      | 38  | 152  |                                                                                                                  |
+| **Total**                      | 39  | 152  |                                                                                                                  |

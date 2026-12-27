@@ -17,6 +17,7 @@ import hitboxes from "./tutorials-hitboxes.mjs";
 import soundGodot from "./tutorials-sound-godot.mjs";
 import optimize from "./tutorials-optimize.mjs";
 import worlds from "./tutorials-worlds.mjs";
+import captions from "./tutorials-captions.mjs";
 import luau from "./tutorials-luau.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
@@ -91,6 +92,7 @@ export const media = {
     ...soundGodot,
     ...optimize,
     ...worlds,
+    ...captions,
   }),
   ...mediaOfVideos("roblox", luau),
   "unity-2d-starter-path-1-s1": {

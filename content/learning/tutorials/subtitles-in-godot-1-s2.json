@@ -1,0 +1,154 @@
+{
+  "id": "subtitles-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "The subtitle box: Show a line with its voice",
+  "parent": "subtitles-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Let the box appear when a voice begins, and vanish when it ends.",
+    "why": "Subtitles belong to the voice. When they come too early they spoil the joke, and when they stay too long they confuse.",
+    "result": "A dialogue of four lines, spoken and written.",
+    "image": "/learning/tasks/subtitles-in-godot-1-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The voices speak a language that does not exist. So you need the subtitles, as many of your players do"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Text and voice",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and listen.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-1-s2-1.jpg",
+          "see": "Two voices, but not a single word.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd. Each line has its text, but say only plays the voice.",
+          "where": "FileSystem ▸ main.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-1-s2-step2.jpg",
+          "caption": [
+            "Open main.gd. Each line already has its text. say only plays the voice."
+          ]
+        },
+        {
+          "action": "Write the text into the label and show the box, before the voice begins.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/subtitles-in-godot-1-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Subtitles/Box/Text.text = line.text\n\t$Subtitles/Box.visible = true"
+          },
+          "caption": ["Show the text in the moment in which the voice begins."]
+        },
+        {
+          "action": "Hide the box after the voice.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/subtitles-in-godot-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Subtitles/Box.visible = false"
+          },
+          "caption": [
+            "And hide the box when the voice is over. The short pause shows that a new line begins."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-1-s2-2.jpg",
+          "see": "Each line appears with its voice, with a short gap.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The box is gone between two lines and after the last one.",
+      "mistakes": [
+        {
+          "problem": "All lines appear at once.",
+          "fix": "Write await in front of say(line). Otherwise the loop does not wait."
+        },
+        {
+          "problem": "The box stays empty.",
+          "fix": "Set the text before you show the box, and check the path $Subtitles/Box/Text."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does await $Voice.finished do?",
+      "options": [
+        "It waits in this function until the voice is over",
+        "It stops the whole game until the voice is over",
+        "It ends the voice at once"
+      ],
+      "correct": 0,
+      "explanation": "Only this function waits. The rest of the game goes on.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Text and voice?",
+      "options": [
+        "Script ▸ main.gd",
+        "Debug ▸ Deploy with Remote Debug",
+        "Script editor"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and listen.",
+        "Open main.gd. Each line has its text, but say only plays the voice.",
+        "Write the text into the label and show the box, before the voice begins.",
+        "Hide the box after the voice."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and listen. 2. Open main.gd. Each line has its text, but say only plays the voice. 3. Write the text into the label and show the box, before the voice begins. 4. Hide the box after the voice.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-1-s2.zip"
+}

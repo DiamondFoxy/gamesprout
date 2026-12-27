@@ -19,12 +19,20 @@ export type Shot = {
   /** Seconds of a blend. It uses the end of this shot. */
   blend: number;
   pace: Pace;
+  /** Who speaks in this shot, and the words. */
+  who: string;
+  say: string;
+  /** Seconds from the start of the shot to the words. */
+  wait: number;
 };
 
 export const maxShots = 6;
 export const lengths = { min: 1, max: 6, step: 0.5 };
 export const blends = { min: 0.5, max: 3, step: 0.5 };
 export const blendStart = { blend: 1, pace: "both" } as const;
+export const lineStart = { who: "", say: "", wait: 0 } as const;
+/** The most letters. 84 are two lines. */
+export const letters = { who: 20, say: 84 };
 export const start: readonly Shot[] = [
   {
     id: 1,
@@ -34,6 +42,7 @@ export const start: readonly Shot[] = [
     length: 3,
     join: "cut",
     ...blendStart,
+    ...lineStart,
   },
   {
     id: 2,
@@ -43,6 +52,7 @@ export const start: readonly Shot[] = [
     length: 2,
     join: "fade",
     ...blendStart,
+    ...lineStart,
   },
   {
     id: 3,
@@ -52,6 +62,7 @@ export const start: readonly Shot[] = [
     length: 3,
     join: "cut",
     ...blendStart,
+    ...lineStart,
   },
 ];
 
@@ -179,6 +190,7 @@ export function addShot(shots: readonly Shot[], id: number): Shot[] {
   const index = shots.findIndex((shot) => shot.id === id);
   const copy = {
     ...shots[index],
+    ...lineStart,
     id: Math.max(...shots.map((shot) => shot.id)) + 1,
   };
   return [...shots.slice(0, index + 1), copy, ...shots.slice(index + 1)];

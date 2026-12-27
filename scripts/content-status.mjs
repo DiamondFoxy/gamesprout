@@ -74,7 +74,7 @@ const plan = [
       "Building a Game Dev Portfolio",
     ],
   ],
-  ["Subtitles and accessibility", 3, []],
+  ["Subtitles and accessibility", 3, ["Subtitles in Godot"]],
   ["Visual Studio Code", 2, ["Visual Studio Code for Games"]],
 ];
 const courses = readFileSync("content/paths.txt", "utf8")

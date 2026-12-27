@@ -1,0 +1,165 @@
+{
+  "id": "subtitles-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "WebVTT and timing: Read WebVTT as well",
+  "parent": "subtitles-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Teach the reader a second format, with notes, shorter times and names of speakers.",
+    "why": "WebVTT is the format of the web. It is close to SRT, so one reader can do both.",
+    "result": "One function that reads .srt and .vtt files.",
+    "image": "/learning/tasks/subtitles-in-godot-4-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The voices speak a language that does not exist. So you need the subtitles, as many of your players do"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "WebVTT reader",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://www.w3.org/TR/webvtt1/",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s1-1.jpg",
+          "see": "The subtitles of radio.srt.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd and read radio.vtt.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tcues = read_file(FileAccess.get_file_as_string(\"res://radio.vtt\"))"
+          },
+          "caption": ["Open main.gd, and read radio.vtt instead of radio.srt."]
+        },
+        {
+          "action": "Look for the line with the arrow, instead of counting lines. Leave out blocks without one, and turn <v Radio> into a name.",
+          "where": "Script ▸ main.gd ▸ read_file",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func read_file(file: String) -> Array:\n\tvar found := []\n\tfor block in file.replace(\"\\r\", \"\").split(\"\\n\\n\", false):\n\t\tvar lines := block.strip_edges().split(\"\\n\")\n\t\twhile lines and not \" --> \" in lines[0]:\n\t\t\tlines.remove_at(0)\n\t\tif lines.is_empty():\n\t\t\tcontinue\n\t\tvar times := lines[0].split(\" --> \")\n\t\tvar text := \"\\n\".join(lines.slice(1))\n\t\tif text.begins_with(\"<v \"):\n\t\t\ttext = text.trim_prefix(\"<v \").replace(\">\", \": \")\n\t\tfound.append({\"from\": seconds(times[0]), \"to\": seconds(times[1]), \"text\": text})\n\treturn found"
+          },
+          "highlight": [
+            {
+              "label": "Look for the arrow",
+              "box": [23.83, 56.53, 33.2, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Allow times without hours.",
+          "where": "Script ▸ main.gd ▸ seconds",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func seconds(stamp: String) -> float:\n\tvar total := 0.0\n\tfor part in stamp.replace(\",\", \".\").split(\":\"):\n\t\ttotal = total * 60.0 + float(part)\n\treturn total"
+          },
+          "caption": [
+            "Hours may be missing, too. With this loop, both forms are right."
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s1-3.jpg",
+          "see": "Radio: This is the valley radio.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "code": {
+        "lang": "text",
+        "text": "WEBVTT\n\nNOTE The voice is made by a script.\n\n00:00.500 --> 00:03.200\n<v Radio>This is the valley radio.\nIt is six o'clock."
+      },
+      "check": "Change the name back to radio.srt. The same script reads it, too.",
+      "mistakes": [
+        {
+          "problem": "The word WEBVTT appears as a subtitle.",
+          "fix": "Blocks without an arrow have to be left out with continue."
+        },
+        {
+          "problem": "Codes such as <i> can be seen in the text.",
+          "fix": "This reader knows only <v name>. Remove other codes, or use a RichTextLabel."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What can WebVTT say that plain SRT cannot?",
+      "options": [
+        "Who is speaking",
+        "When a text begins",
+        "That a text has two lines"
+      ],
+      "correct": 0,
+      "explanation": "The code <v Mira> names a voice. In SRT, people write the name into the text itself.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find WebVTT reader?",
+      "options": [
+        "Script editor",
+        "Script ▸ main.gd",
+        "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ Default Texture Filter"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "Open main.gd and read radio.vtt.",
+        "Look for the line with the arrow, instead of counting lines. Leave out blocks without one, and turn <v Radio> into a name.",
+        "Allow times without hours."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. Open main.gd and read radio.vtt. 3. Look for the line with the arrow, instead of counting lines. Leave out blocks without one, and turn <v Radio> into a name. 4. Allow times without hours.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-4-s1.zip"
+}

@@ -1,0 +1,146 @@
+{
+  "id": "subtitles-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Size and background: Let players choose the background",
+  "parent": "subtitles-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Connect a slider to the darkness of the box.",
+    "why": "A solid box is the easiest to read, but it hides a part of the picture. Players should decide.",
+    "result": "A box from invisible to solid black.",
+    "image": "/learning/tasks/subtitles-in-godot-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "StyleBoxFlat at runtime",
+      "breadcrumb": [["Script", "settings.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_styleboxflat.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Settings and attach a new script settings.gd.",
+          "where": "Scene dock ▸ Attach Script",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write a function that gets the look of the box, and changes the a of its color.",
+          "where": "Script ▸ settings.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func change_dark(value: float):\n\tvar look: StyleBoxFlat = $\"../../Subtitles/Box\".get_theme_stylebox(\"panel\")\n\tlook.bg_color.a = value"
+          },
+          "caption": [
+            "The look of the box is a StyleBoxFlat. The a of its color says how dark it is."
+          ]
+        },
+        {
+          "action": "Connect the signal of the slider to the function.",
+          "where": "Script ▸ settings.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\t$List/Dark.value_changed.connect(change_dark)"
+          },
+          "caption": [
+            "The slider goes from 0 to 1. Connect it to the function."
+          ]
+        },
+        {
+          "action": "Press F6 and try 0, 1 and something between them.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s2-2.jpg",
+          "see": "The box becomes invisible, solid, and transparent.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The text itself keeps its strength. Only the box changes.",
+      "mistakes": [
+        {
+          "problem": "The letters fade, too.",
+          "fix": "Change bg_color.a and not modulate.a, which changes everything inside."
+        },
+        {
+          "problem": "Other boxes change as well.",
+          "fix": "They share one StyleBoxFlat. Use duplicate() before you change it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the a of a color mean?",
+      "options": [
+        "How solid it is, from 0 to 1",
+        "How bright it is, from 0 to 255",
+        "The name of the color"
+      ],
+      "correct": 0,
+      "explanation": "a stands for alpha. 0 is invisible, and 1 is solid.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find StyleBoxFlat at runtime?",
+      "options": [
+        "Script ▸ settings.gd",
+        "Script ▸ dummy.gd",
+        "Script ▸ arrow.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ settings.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Settings and attach a new script settings.gd.",
+        "Write a function that gets the look of the box, and changes the a of its color.",
+        "Connect the signal of the slider to the function.",
+        "Press F6 and try 0, 1 and something between them."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Settings and attach a new script settings.gd. 2. Write a function that gets the look of the box, and changes the a of its color. 3. Connect the signal of the slider to the function. 4. Press F6 and try 0, 1 and something between them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-6-s2.zip"
+}

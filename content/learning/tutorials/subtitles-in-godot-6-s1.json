@@ -1,0 +1,158 @@
+{
+  "id": "subtitles-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Size and background: Let players choose the text size",
+  "parent": "subtitles-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Connect a slider to the font size of the subtitles.",
+    "why": "There is no size that is right for everybody. A phone, a television and tired eyes need different ones.",
+    "result": "A slider from 18 to 48 that works at once.",
+    "image": "/learning/tasks/subtitles-in-godot-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Font size at runtime",
+      "breadcrumb": [["Script", "settings.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_control.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and move the slider.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s1-1.jpg",
+          "see": "Nothing happens.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Settings and attach a new script settings.gd.",
+          "where": "Scene dock ▸ Attach Script",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write a function that changes the font size.",
+          "where": "Script ▸ settings.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func change_size(value: float):\n\t$\"../../Subtitles/Box/Text\".add_theme_font_size_override(\"font_size\", int(value))"
+          },
+          "caption": [
+            "This function changes the font size of the subtitles, while the game is running."
+          ]
+        },
+        {
+          "action": "Connect the signal of the slider to the function.",
+          "where": "Script ▸ settings.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\t$List/Size.value_changed.connect(change_size)"
+          },
+          "caption": [
+            "The slider sends a signal with its new value. Connect it to the function."
+          ]
+        },
+        {
+          "action": "Press F6 and move the slider again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-6-s1-3.jpg",
+          "see": "The text and its box grow and shrink.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Even at 48, no letter leaves the window.",
+      "mistakes": [
+        {
+          "problem": "The box is cut off at the bottom.",
+          "fix": "Set Grow Vertical of Box to Begin."
+        },
+        {
+          "problem": "Long words leave the box.",
+          "fix": "Set Autowrap Mode of the label to Word (Smart)."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the setting show a sample line?",
+      "options": [
+        "So that players see the result while they choose",
+        "Because sliders need a text",
+        "To test the translation"
+      ],
+      "correct": 0,
+      "explanation": "Otherwise everybody would have to leave the menu, wait for a dialogue and come back.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Font size at runtime?",
+      "options": [
+        "Script ▸ settings.gd",
+        "Script ▸ arrow.gd",
+        "Script ▸ dummy.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ settings.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and move the slider.",
+        "Select Settings and attach a new script settings.gd.",
+        "Write a function that changes the font size.",
+        "Connect the signal of the slider to the function."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and move the slider. 2. Select Settings and attach a new script settings.gd. 3. Write a function that changes the font size. 4. Connect the signal of the slider to the function.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-6-s1.zip"
+}

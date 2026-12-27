@@ -1,0 +1,169 @@
+{
+  "id": "subtitles-in-godot-9-s2",
+  "kind": "tutorial",
+  "title": "Captions and settings: Save the subtitle settings",
+  "parent": "subtitles-in-godot-9",
+  "order": 2,
+  "what": {
+    "goal": "Keep the choices of the player after the game was closed.",
+    "why": "Who needs large letters needs them every day. Nobody wants to look for the setting again.",
+    "result": "Settings that are still there after a restart.",
+    "image": "/learning/tasks/subtitles-in-godot-9-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 22,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "ConfigFile",
+      "breadcrumb": [["Script", "settings.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-9-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_configfile.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, choose a large size, close the game and start it again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-9-s2-1.jpg",
+          "see": "The size is 28 again.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/subtitles-in-godot-9-s2-2.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        },
+        {
+          "action": "Open settings.gd and add a file for the settings.",
+          "where": "Script ▸ settings.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-9-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const FILE := \"user://settings.cfg\"\n\nvar file := ConfigFile.new()"
+          },
+          "caption": [
+            "A ConfigFile keeps settings. user:// is a folder that every game may write into."
+          ]
+        },
+        {
+          "action": "Read both values at the start. The last value counts when there is no file yet.",
+          "where": "Script ▸ settings.gd ▸ _ready",
+          "image": "/learning/photo/godot/subtitles-in-godot-9-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfile.load(FILE)\n\t$List/Show.button_pressed = file.get_value(\"subtitles\", \"show\", true)\n\t$List/Size.value = file.get_value(\"subtitles\", \"size\", 28)"
+          },
+          "caption": [
+            "At the start, read both values. The last word is the value for the very first time."
+          ]
+        },
+        {
+          "action": "Write them down after each change.",
+          "where": "Script ▸ settings.gd ▸ apply",
+          "image": "/learning/photo/godot/subtitles-in-godot-9-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfile.set_value(\"subtitles\", \"show\", $List/Show.button_pressed)\n\tfile.set_value(\"subtitles\", \"size\", $List/Size.value)\n\tfile.save(FILE)"
+          },
+          "caption": ["After each change, write them down."]
+        },
+        {
+          "action": "Press F6, change something, and start the game again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-9-s2-3.jpg",
+          "see": "Your size is still there.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/subtitles-in-godot-9-s2-4.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        }
+      ],
+      "check": "Switch the subtitles off and restart. They stay off, until you switch them on again.",
+      "mistakes": [
+        {
+          "problem": "Nothing is saved.",
+          "fix": "Use user:// and not res://. An exported game may not write into its own files."
+        },
+        {
+          "problem": "Where is the file?",
+          "fix": "Project ▸ Open User Data Folder shows it. It is a text file."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are settings saved in user://?",
+      "options": [
+        "Every exported game may write there",
+        "It is faster than res://",
+        "It is sent to other computers"
+      ],
+      "correct": 0,
+      "explanation": "res:// lies inside of the finished game and can only be read.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find ConfigFile?",
+      "options": [
+        "Scene dock ▸ Fire ▸ + ▸ AudioStreamPlayer2D",
+        "Scene dock ▸ Robot ▸ + ▸ AudioStreamPlayer3D",
+        "Script ▸ settings.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ settings.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, choose a large size, close the game and start it again.",
+        "Open settings.gd and add a file for the settings.",
+        "Read both values at the start. The last value counts when there is no file yet.",
+        "Write them down after each change."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, choose a large size, close the game and start it again. 2. Open settings.gd and add a file for the settings. 3. Read both values at the start. The last value counts when there is no file yet. 4. Write them down after each change.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-9-s2.zip"
+}

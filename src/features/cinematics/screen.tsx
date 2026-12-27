@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useReducedMotionConfig } from "framer-motion";
 import { Button, Card, Heading } from "../../components/ui";
 import { tr } from "../../i18n";
@@ -24,6 +24,7 @@ import {
   cameraAt,
   cameraNow,
   lengths,
+  letters,
   maxShots,
   moveShot,
   removeShot,
@@ -32,7 +33,10 @@ import {
   total,
   type Shot,
 } from "./model";
+import { Choose } from "./choose";
 import { Scene } from "./scene";
+import { SubtitleCard, looks, type Look } from "./subtitle-card";
+import { cueAt, cuesOf, latest, tooShort, twoLines } from "./subtitles";
 import { SavedWork } from "../workspace/saved-work-card";
 import { Tour } from "../workspace/tour";
 import "./cinematics.css";
@@ -47,38 +51,6 @@ const describe = (shot: Shot) =>
     nameOf(sizes, shot.size),
     nameOf(moves, shot.move),
   ].join(" · ");
-
-function Choose<T extends string>({
-  name,
-  list,
-  value,
-  change,
-}: {
-  name: string;
-  list: readonly (readonly [T, string, string?])[];
-  value: T;
-  change: (value: T) => void;
-}) {
-  const about = list.find(([id]) => id === value)?.[2];
-  return (
-    <fieldset className="shot-choice">
-      <legend>{name}</legend>
-      <div className="actions">
-        {list.map(([id, label]) => (
-          <Button
-            className="chip"
-            key={id}
-            aria-pressed={id === value}
-            onClick={() => change(id)}
-          >
-            {tr(label)}
-          </Button>
-        ))}
-      </div>
-      {about && <p className="small">{tr(about)}</p>}
-    </fieldset>
-  );
-}
 
 export default function CinematicsLab() {
   const reduced = useReducedMotionConfig();
@@ -98,9 +70,17 @@ export default function CinematicsLab() {
     shots.findIndex((shot) => shot.id === chosen),
   );
   const shot = shots[index];
+  const [look, setLook] = useState<Look>(looks);
+  const cues = cuesOf(shots);
+  const spoken = cueAt(cues, time);
+  const own = cues.find((cue) => cue.shot === index);
 
-  /** `blend` shows the middle of the blend instead of the start of the shot. */
-  function update(next: readonly Shot[], id = shot.id, blend = false) {
+  /** `show` is the place to see: the start of the shot, its blend or its line. */
+  function update(
+    next: readonly Shot[],
+    id = shot.id,
+    show?: "blend" | "line",
+  ) {
     setShots(next);
     setChosen(id);
     setReached((old) => [
@@ -112,18 +92,24 @@ export default function CinematicsLab() {
     // While it is paused, show the start of the shot that is being changed.
     if (playing) return;
     const place = next.findIndex((item) => item.id === id);
-    const mixed = blend ? blendOf(next, place) : 0;
+    const mixed = show === "blend" ? blendOf(next, place) : 0;
+    const line =
+      show === "line" && cuesOf(next).find((cue) => cue.shot === place);
     setTime(
-      mixed ? startOf(next, place + 1) - mixed / 2 : startOf(next, place),
+      mixed
+        ? startOf(next, place + 1) - mixed / 2
+        : line
+          ? line.from
+          : startOf(next, place),
     );
   }
-  const set = (values: Partial<Shot>, blend = false) =>
+  const set = (values: Partial<Shot>, show?: "blend" | "line") =>
     update(
       shots.map((item) =>
         item.id === shot.id ? { ...item, ...values } : item,
       ),
       shot.id,
-      blend,
+      show,
     );
   const longest = Math.min(blends.max, shot.length);
   const mixed = blendOf(shots, index);
@@ -140,14 +126,34 @@ export default function CinematicsLab() {
       <div className="work-layout">
         <div className="stack work-view">
           <Card className="stack work-room">
-            <Scene
-              camera={cameraNow(shots, time)}
-              black={now.black}
-              label={tr("Shot {n}: {about}", {
-                n: now.index + 1,
-                about: describe(showing),
-              })}
-            />
+            <div className="scene-box">
+              <Scene
+                camera={cameraNow(shots, time)}
+                black={now.black}
+                label={tr("Shot {n}: {about}", {
+                  n: now.index + 1,
+                  about: describe(showing),
+                })}
+              />
+              {spoken && (
+                <div
+                  className="scene-line"
+                  dir="auto"
+                  data-size={look.size}
+                  data-back={look.back}
+                >
+                  <span>
+                    {spoken.who && <b>{spoken.who}: </b>}
+                    {twoLines(spoken.text).map((line, i) => (
+                      <Fragment key={i}>
+                        {i > 0 && <br />}
+                        {line}
+                      </Fragment>
+                    ))}
+                  </span>
+                </div>
+              )}
+            </div>
             <div className="shot-bar" dir="ltr" aria-hidden="true">
               {shots.map((item, i) => (
                 <span
@@ -251,13 +257,71 @@ export default function CinematicsLab() {
               onChange={(event) => set({ length: Number(event.target.value) })}
             />
           </label>
+          <label className="field">
+            <strong>{tr("Speaker")}</strong>
+            <input
+              value={shot.who}
+              maxLength={letters.who}
+              dir="auto"
+              onChange={(event) => set({ who: event.target.value }, "line")}
+            />
+          </label>
+          <label className="field">
+            <strong>{tr("What is said")}</strong>
+            <input
+              value={shot.say}
+              maxLength={letters.say}
+              dir="auto"
+              aria-describedby={own ? "line-about" : undefined}
+              onChange={(event) => set({ say: event.target.value }, "line")}
+            />
+          </label>
+          {own && (
+            <>
+              <label className="field">
+                <span>
+                  <strong>{tr("The line starts after")}</strong>{" "}
+                  {tr("{n} s", {
+                    n: number(Math.min(shot.wait, latest(shot))),
+                  })}
+                </span>
+                <input
+                  type="range"
+                  aria-label={tr("The line starts after")}
+                  min={0}
+                  max={latest(shot)}
+                  step={0.5}
+                  value={shot.wait}
+                  onChange={(event) =>
+                    set({ wait: Number(event.target.value) }, "line")
+                  }
+                />
+              </label>
+              <p
+                id="line-about"
+                className={tooShort(own) ? "small line-short" : "small"}
+              >
+                {tooShort(own)
+                  ? tr(
+                      "Too short: reading takes {needs} s, but the line has only {has} s. Make the shot longer or the text shorter.",
+                      {
+                        needs: number(own.needs),
+                        has: number(own.to - own.from),
+                      },
+                    )
+                  : tr("Reading takes {needs} s. There is enough time.", {
+                      needs: number(own.needs),
+                    })}
+              </p>
+            </>
+          )}
           {index < shots.length - 1 ? (
             <>
               <Choose
                 name={tr("Change to the next shot")}
                 list={joins}
                 value={shot.join}
-                change={(join) => set({ join }, true)}
+                change={(join) => set({ join }, "blend")}
               />
               {mixed > 0 && (
                 <>
@@ -274,7 +338,7 @@ export default function CinematicsLab() {
                       max={longest}
                       value={mixed}
                       onChange={(event) =>
-                        set({ blend: Number(event.target.value) }, true)
+                        set({ blend: Number(event.target.value) }, "blend")
                       }
                     />
                   </label>
@@ -287,7 +351,7 @@ export default function CinematicsLab() {
                     name={tr("Speed of the blend")}
                     list={paces}
                     value={shot.pace}
-                    change={(pace) => set({ pace }, true)}
+                    change={(pace) => set({ pace }, "blend")}
                   />
                 </>
               )}
@@ -341,6 +405,7 @@ export default function CinematicsLab() {
           </div>
         </Card>
       </div>
+      <SubtitleCard cues={cues} look={look} change={setLook} />
       <SavedWork
         lab="cinematics"
         current={shots}

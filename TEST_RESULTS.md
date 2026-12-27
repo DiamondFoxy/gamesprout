@@ -5,10 +5,10 @@ Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                  |
-| Unit tests (Vitest)                   | 734 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 764 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                             |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                           |
-| Browser tests, desktop and phone size | 941 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 953 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                              |
 | Lesson structure check                | Pass                                                                                                                                                  |
 | Search for the right guide            | 25 of 25                                                                                                                                              |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Course about subtitles, and subtitles in the Cinematics Lab** (checkpoint 066)
+
+- Every project was run in Godot, and its texts, times and loudness were read out: each line begins with its voice, the times of SRT, WebVTT and the film agree with the recording, and both clocks stay equal after a pause.
+- All 18 videos were looked at from start to end, and the 11 with sound were measured under each subtitle. Nine were recorded again: the film stayed black because its size was 0, the menu changed together with the subtitles, a single word stood alone on a second line, and three scripts showed an error while they were typed.
+- The 36 projects from the ZIP downloads were run in Godot. Three write messages about missing translations at the first start only (see KNOWN_ISSUES.md). Some report a sound in use, because the test ends the game while it plays.
+- Unit tests: the times follow the shots, a line never stays longer than its shot, no word is lost when a text becomes two lines, special signs do not break a WebVTT file, the video player of the app can read the file, and old saved work still opens.
+- Browser tests, desktop and phone size: write, move and save subtitles, read the three files, notice a text that is too long, choose size and background, and write Arabic from right to left.
 
 **Course about large worlds** (checkpoint 065)
 

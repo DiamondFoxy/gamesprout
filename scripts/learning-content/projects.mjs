@@ -16,6 +16,7 @@ import * as hitboxes from "./hitboxes.mjs";
 import * as sound from "./sound.mjs";
 import * as optimize from "./optimize.mjs";
 import * as worlds from "./worlds.mjs";
+import * as captions from "./captions.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
@@ -109,6 +110,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["sound-in-godot", sound],
   ["optimization-in-godot", optimize],
   ["large-worlds-in-godot", worlds],
+  ["subtitles-in-godot", captions],
 ])
   for (const task of Object.keys(projects)) {
     const settings = (when) => ({

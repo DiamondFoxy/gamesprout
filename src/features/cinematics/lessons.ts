@@ -7,6 +7,8 @@ import {
   blends,
   cameraAt,
   lengths,
+  letters,
+  lineStart,
   maxShots,
   total,
   type Join,
@@ -16,6 +18,7 @@ import {
   type Size,
   type Subject,
 } from "./model";
+import { cuesOf, tooShort } from "./subtitles";
 
 type Choice<T> = readonly (readonly [T, string, string])[];
 export const subjects: readonly (readonly [Subject, string])[] = [
@@ -111,6 +114,14 @@ export const words: readonly (readonly [string, string])[] = [
       "A dolly moves the camera and a zoom changes the lens. Watch the mountains to see the difference.",
     ),
   ],
+  [
+    msg("Subtitle"),
+    msg("What is said, written on the screen while it is said."),
+  ],
+  [
+    msg("Reading time"),
+    msg("One second to find the text, and one more for every 15 letters."),
+  ],
 ];
 
 export const engines: readonly (readonly [Engine, string])[] = [
@@ -121,7 +132,8 @@ export const engines: readonly (readonly [Engine, string])[] = [
 /**
  * Setting names were checked on 25 December 2026: Unity in the Timeline 1.8
  * and Cinemachine 3.1 manuals, Unreal in Epic's 5.9 documentation, and Godot
- * in the class list of 4.8.
+ * in the class list of 4.8. The row about subtitles was checked on 27 December
+ * 2026, and the way in Godot was tried and filmed for the course about them.
  */
 export const settings: readonly Setting[] = [
   {
@@ -184,6 +196,15 @@ export const settings: readonly Setting[] = [
       godot: "Black ColorRect > Color, with keyframes",
     },
   },
+  {
+    name: msg("Subtitles"),
+    where: {
+      unity: "Text (TMP) on a Canvas, shown by an Activation Track",
+      unreal:
+        "Edit > Plugins > Subtitles and Closed Captions, then right-click a Sound Wave > Scripted Actions > Sound > Add Blank Subtitle",
+      godot: "Label > Text, with keyframes in an AnimationPlayer",
+    },
+  },
 ];
 
 export const goals: readonly {
@@ -227,15 +248,23 @@ export const goals: readonly {
             JSON.stringify(cameraAt(shots[i + 1], 0)),
       ),
   },
+  {
+    name: msg("Write a line for two shots, with enough time to read both."),
+    hint: msg("Choose a shot and write what is said."),
+    done: (shots) => {
+      const cues = cuesOf(shots);
+      return cues.length >= 2 && !cues.some(tooShort);
+    },
+  },
 ];
 
 export function readShots(data: unknown): readonly Shot[] | undefined {
   if (!Array.isArray(data) || !data.length || data.length > maxShots) return;
   const has = (list: readonly (readonly string[])[], id: string) =>
     list.some((item) => item[0] === id);
-  // Cutscenes from before blends do not have these two values.
+  // Older cutscenes have no blends or no words.
   const shots = (data as (Shot | null)[]).map(
-    (shot) => shot && { ...blendStart, ...shot },
+    (shot) => shot && { ...blendStart, ...lineStart, ...shot },
   );
   const good = shots.every(
     (shot) =>
@@ -246,11 +275,20 @@ export function readShots(data: unknown): readonly Shot[] | undefined {
       has(joins, shot.join) &&
       has(paces, shot.pace) &&
       isNumber(shot.length, lengths.min, lengths.max) &&
-      isNumber(shot.blend, blends.min, blends.max),
+      isNumber(shot.blend, blends.min, blends.max) &&
+      isNumber(shot.wait, 0, lengths.max) &&
+      ([shot.who, shot.say] as unknown[]).every(
+        (words, i) =>
+          typeof words === "string" &&
+          words.length <= [letters.who, letters.say][i],
+      ),
   );
   if (!good) return;
   return (shots as Shot[]).map(
-    ({ subject, size, move, length, join, blend, pace }, i) => ({
+    (
+      { subject, size, move, length, join, blend, pace, who, say, wait },
+      i,
+    ) => ({
       id: i + 1,
       subject,
       size,
@@ -259,6 +297,10 @@ export function readShots(data: unknown): readonly Shot[] | undefined {
       join,
       blend,
       pace,
+      // A line break could end a subtitle too early.
+      who: who.replace(/\s+/g, " "),
+      say: say.replace(/\s+/g, " "),
+      wait,
     }),
   );
 }

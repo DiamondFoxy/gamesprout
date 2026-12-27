@@ -1,0 +1,151 @@
+{
+  "id": "subtitles-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Who and how long: Tell who is speaking",
+  "parent": "subtitles-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Write the name in front of each line, and give every speaker a color.",
+    "why": "Who does not hear the voices cannot tell them apart. Without a name, a dialogue is only a row of sentences.",
+    "result": "Mira in yellow and Blob in green, each with a name.",
+    "image": "/learning/tasks/subtitles-in-godot-2-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The voices speak a language that does not exist. So you need the subtitles, as many of your players do"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Speaker names",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_format_string.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and read.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s1-1.jpg",
+          "see": "Every word, but not who says it.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd and give each speaker a color.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const COLORS := {\"Mira\": Color(\"ffd95a\"), \"Blob\": Color(\"8fdc9c\")}"
+          },
+          "caption": [
+            "Give each speaker a color: yellow for Mira, and green for Blob."
+          ]
+        },
+        {
+          "action": "Write the name before the text, and use the color of the speaker.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Subtitles/Box/Text.text = \"%s: %s\" % [line.who, line.text]\n\t$Subtitles/Box/Text.add_theme_color_override(\"font_color\", COLORS[line.who])"
+          },
+          "highlight": [
+            {
+              "label": "Name and color",
+              "box": [23.83, 69.86, 54.92, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-2-s1-3.jpg",
+          "see": "Mira: Did you hear that?",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You can follow the dialogue with the sound switched off.",
+      "mistakes": [
+        {
+          "problem": "The game stops with Invalid access.",
+          "fix": "Every name in LINES needs a color in COLORS, written in exactly the same way."
+        },
+        {
+          "problem": "The colors are hard to read.",
+          "fix": "Use light colors on the dark box. Dark red and dark blue nearly disappear."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is a color alone not enough to tell who speaks?",
+      "options": [
+        "Some people cannot tell certain colors apart",
+        "Labels can have only one color",
+        "Colors make the text slower to read"
+      ],
+      "correct": 0,
+      "explanation": "About one in twelve men has difficulty telling red and green apart. A name works for everybody.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Speaker names?",
+      "options": [
+        "Scene dock ▸ + ▸ ColorRect",
+        "Scene dock ▸ + ▸ AudioStreamPlayer",
+        "Script ▸ main.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and read.",
+        "Open main.gd and give each speaker a color.",
+        "Write the name before the text, and use the color of the speaker.",
+        "Press F6 again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and read. 2. Open main.gd and give each speaker a color. 3. Write the name before the text, and use the color of the speaker. 4. Press F6 again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-2-s1.zip"
+}

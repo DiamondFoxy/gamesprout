@@ -1,0 +1,152 @@
+{
+  "id": "subtitles-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "WebVTT and timing: Keep text and voice together",
+  "parent": "subtitles-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Take the time from the voice itself, so that a pause cannot separate them.",
+    "why": "A second clock goes wrong as soon as somebody pauses, jumps or has a slow computer.",
+    "result": "Subtitles that stop and go on with the voice.",
+    "image": "/learning/tasks/subtitles-in-godot-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The voices speak a language that does not exist. So you need the subtitles, as many of your players do",
+      "Space stops and continues the voice"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "One clock",
+      "breadcrumb": [["Script", "main.gd"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/godot/subtitles-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/sync_with_audio.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. Press Space, wait two seconds, and press Space again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s2-1.jpg",
+          "see": "The two times at the top are no longer equal.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd and find the second clock.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\ttime += delta\n\tvar now := time"
+          },
+          "highlight": [
+            {
+              "label": "A second clock",
+              "box": [23.83, 46.53, 13.59, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Delete the variable time, and ask the voice where it is.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar now: float = $Radio.get_playback_position()"
+          },
+          "caption": [
+            "There may be only one clock: the voice itself. Ask it where it is."
+          ]
+        },
+        {
+          "action": "Press F6 and use Space again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-4-s2-3.jpg",
+          "see": "Both times are always equal.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You can pause as often as you like, and each text still appears with its sentence.",
+      "mistakes": [
+        {
+          "problem": "Godot says that delta is not used.",
+          "fix": "Name it _delta. The underscore tells Godot that you know."
+        },
+        {
+          "problem": "The subtitles jump a little.",
+          "fix": "The position moves in small steps. For music games, add AudioServer.get_time_since_last_mix()."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which clock should subtitles follow?",
+      "options": [
+        "The position of the voice",
+        "The time since the game was started",
+        "The number of drawn frames"
+      ],
+      "correct": 0,
+      "explanation": "Only the voice knows how much of it has been heard.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find One clock?",
+      "options": [
+        "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ Default Texture Filter",
+        "Script ▸ main.gd",
+        "Project ▸ Project Settings ▸ Rendering ▸ Environment ▸ Defaults ▸ Default Clear Color"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. Press Space, wait two seconds, and press Space again.",
+        "Open main.gd and find the second clock.",
+        "Delete the variable time, and ask the voice where it is.",
+        "Press F6 and use Space again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. Press Space, wait two seconds, and press Space again. 2. Open main.gd and find the second clock. 3. Delete the variable time, and ask the voice where it is. 4. Press F6 and use Space again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-4-s2.zip"
+}

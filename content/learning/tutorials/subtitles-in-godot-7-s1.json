@@ -1,0 +1,162 @@
+{
+  "id": "subtitles-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Languages: Translate subtitles with a table",
+  "parent": "subtitles-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Write keys into the dialogue, and let Godot look up the text of each language.",
+    "why": "Most players speak another language than you. When texts are keys, a new language needs no new code.",
+    "result": "The dialogue in Spanish, without a Spanish word in the script.",
+    "image": "/learning/tasks/subtitles-in-godot-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "The voices speak a language that does not exist. So you need the subtitles, as many of your players do"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "CSV translation",
+      "breadcrumb": [["Project Settings", "Localization"]],
+      "panel": "Project Settings",
+      "image": "/learning/photo/godot/subtitles-in-godot-7-s1-1.jpg",
+      "notes": "Godot also reads .po files, which many translation programs use. Keep Test empty when you publish.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html",
+      "highlight": [
+        {
+          "label": "Localization",
+          "box": [25, 10.97, 9.06, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at texts.csv: a key in the first column, and then one column for each language.",
+          "where": "FileSystem ▸ texts.csv",
+          "image": "/learning/photo/godot/subtitles-in-godot-7-s1-step1.jpg",
+          "caption": [
+            "texts.csv has the dialogue in three languages: a key, and then a column for each language."
+          ]
+        },
+        {
+          "action": "Open main.gd and write the keys instead of the texts.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/subtitles-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const LINES := [\n\t{\"who\": \"Mira\", \"text\": \"HEAR\", \"voice\": preload(\"res://line1.wav\")},\n\t{\"who\": \"Blob\", \"text\": \"WIND\", \"voice\": preload(\"res://line2.wav\")},\n\t{\"who\": \"Mira\", \"text\": \"DOORS\", \"voice\": preload(\"res://line3.wav\")},\n\t{\"who\": \"Blob\", \"text\": \"RUN\", \"voice\": preload(\"res://line4.wav\")},\n]"
+          },
+          "caption": ["Open main.gd, and write the keys instead of the texts."]
+        },
+        {
+          "action": "Click Add and choose all three files that end with .translation.",
+          "where": "Project ▸ Project Settings ▸ Localization ▸ Translations",
+          "image": "/learning/photo/godot/subtitles-in-godot-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Localization",
+              "box": [25, 10.97, 9.06, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/subtitles-in-godot-7-s1-2.jpg",
+              "caption": ["Three files"]
+            }
+          ]
+        },
+        {
+          "action": "Write es into Test, and close the window.",
+          "where": "Project Settings ▸ General ▸ Internationalization ▸ Locale",
+          "image": "/learning/photo/godot/subtitles-in-godot-7-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Test",
+              "box": [57.42, 22.36, 28.44, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/subtitles-in-godot-7-s1-4.jpg",
+          "see": "¿Has oído eso?",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "code": {
+        "lang": "text",
+        "text": "keys,en,ar,es\nHEAR,\"Did you hear that?\",\"هل سمعت ذلك؟\",\"¿Has oído eso?\"\nWIND,\"That was only the wind.\",\"كانت الريح فقط.\",\"Solo era el viento.\"\nDOORS,\"The wind does not open doors.\",\"الريح لا تفتح الأبواب.\",\"El viento no abre puertas.\"\nRUN,\"Then we should run!\",\"إذن يجب أن نهرب!\",\"¡Entonces hay que correr!\""
+      },
+      "check": "Write ar into Test and run again. The same script speaks Arabic.",
+      "mistakes": [
+        {
+          "problem": "The label shows HEAR.",
+          "fix": "The key is not in the table, or its translation was not added in the Project Settings."
+        },
+        {
+          "problem": "A comma cuts a text in two.",
+          "fix": "Put double quotes around every text in the table."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the script contain after this task?",
+      "options": [
+        "Keys such as HEAR",
+        "All sentences in three languages",
+        "The path of each translation"
+      ],
+      "correct": 0,
+      "explanation": "The label looks up the key in the language that is active.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find CSV translation?",
+      "options": [
+        "Project Settings ▸ Localization",
+        "Scene dock ▸ + ▸ AnimationPlayer",
+        "Inspector ▸ Texture ▸ New AtlasTexture"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Project Settings ▸ Localization. It is in the Project Settings.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at texts.csv: a key in the first column, and then one column for each language.",
+        "Open main.gd and write the keys instead of the texts.",
+        "Click Add and choose all three files that end with .translation.",
+        "Write es into Test, and close the window."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at texts.csv: a key in the first column, and then one column for each language. 2. Open main.gd and write the keys instead of the texts. 3. Click Add and choose all three files that end with .translation. 4. Write es into Test, and close the window.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/subtitles-in-godot-7-s1.zip"
+}
