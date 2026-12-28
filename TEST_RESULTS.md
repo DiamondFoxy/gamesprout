@@ -5,10 +5,10 @@ Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 985 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 1,002 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,179 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,197 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Inventory & Crafting** (checkpoint 081)
+
+- The rules of the bag were checked without a window: a full bag, no place for a new axe, splitting without an empty slot, saving and reading. After each of 3,000 random moves, nothing was lost or doubled, and no stack was too high.
+- All 32 projects were started, and the finished ones were used with a drawn mouse. The last game was played from the first piece of wood to the other side of the river.
+- Found and repaired while testing: a thing that was just picked up could be saved with the number 0, the raft was hidden behind the sky, and the words of the recipes were too small.
+- Pictures from the start to the end of all 16 videos were looked at. Three were made again: Godot showed a warning at two lines of the save code, and two videos ended with a closed bag.
+- A course for gems shows its introduction to everybody. Its lessons, test and project stay closed until it is unlocked. A new browser test checks this.
+- The full run passed at the first try: 1,197 browser tests, the Rust tests and the real Windows app.
 
 **Level Design 101** (checkpoint 080)
 

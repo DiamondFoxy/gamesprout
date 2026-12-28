@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { readCourse } from "../src/features/learning/course";
 import { openArabic } from "./open-arabic";
+import { ownCourse } from "./own-course";
 
 const plans = readdirSync("content/courses").map((file) =>
   readCourse(
@@ -17,6 +18,8 @@ for (const { id, chapters, learn, test: questions, project } of plans)
   test(`${id} shows its introduction, chapters, test and project`, async ({
     page,
   }, info) => {
+    // One of them has to be unlocked with gems.
+    await ownCourse(page, id);
     await page.goto("/#/paths/" + id);
     await expect(
       page.getByRole("heading", { name: "About this course" }),
@@ -122,6 +125,26 @@ test("the final project ends only when every point is ticked", async ({
   await page.reload();
   await expect(points.first()).toBeDisabled();
   await expect(finish).toHaveCount(0);
+});
+
+test("a gem course shows what it teaches, but opens only when it is unlocked", async ({
+  page,
+}) => {
+  const id = "inventory-crafting";
+  await page.goto("/#/paths/" + id);
+  await expect(
+    page.getByRole("heading", { name: "About this course" }),
+  ).toBeVisible();
+  await expect(page.getByText("is a reward course")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open lesson" })).toHaveCount(0);
+  for (const place of [`paths/${id}/test`, `paths/${id}/project`]) {
+    await page.goto("/#/" + place);
+    await expect(page.getByText("is a reward course")).toBeVisible();
+    await expect(page.locator(".course-checks, fieldset")).toHaveCount(0);
+  }
+  await page.goto(`/#/lesson/${id}-1?step=1`);
+  await expect(page.getByText("is a reward course")).toBeVisible();
+  await expect(page.locator("video")).toHaveCount(0);
 });
 
 test("an assignment stays ticked, and a course without a plan still works", async ({

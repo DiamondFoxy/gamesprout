@@ -1,0 +1,151 @@
+{
+  "id": "inventory-crafting-5-s1",
+  "kind": "tutorial",
+  "title": "A belt and its items: A belt with four places",
+  "parent": "inventory-crafting-5",
+  "order": 1,
+  "what": {
+    "goal": "Give the hero a second, small bag, and choose from it with the keys 1 to 4.",
+    "why": "In a hurry, nobody opens a bag. What you need often belongs on the belt.",
+    "result": "Four slots at the bottom, and the chosen thing in the hand of the hero.",
+    "image": "/learning/tasks/inventory-crafting-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions, arrays and signals in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Hotbar",
+      "breadcrumb": [["Script", "belt.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/inventory-crafting-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#inheritance",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at hero.tscn. The belt is a second bag with size 4, and uses the same script.",
+          "where": "Scene ▸ Hero ▸ Belt",
+          "image": "/learning/photo/godot/inventory-crafting-5-s1-step1.jpg",
+          "caption": [
+            "The belt of the hero is a second bag with four slots. It uses the same script as the big one."
+          ]
+        },
+        {
+          "action": "Open belt.gd. It extends view.gd, so it can draw slots already. Add the chosen slot and the keys.",
+          "where": "Script ▸ belt.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/inventory-crafting-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var chosen := 0\n@onready var hero := bag.get_parent()\n\nfunc _unhandled_key_input(event):\n\tif not event.pressed:\n\t\treturn\n\tif event.keycode >= KEY_1 and event.keycode <= KEY_4:\n\t\tchosen = event.keycode - KEY_1\n\t\trefresh()"
+          },
+          "caption": [
+            "This script draws the slots already, because it extends view.gd. Add which slot is chosen, and the keys 1 to 4."
+          ]
+        },
+        {
+          "action": "Make the other slots pale, and put the picture of the chosen thing into the hand.",
+          "where": "Script ▸ belt.gd ▸ refresh",
+          "image": "/learning/photo/godot/inventory-crafting-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func refresh():\n\tsuper()\n\tfor i in bag.size:\n\t\tget_child(i).modulate.a = 1.0 if i == chosen else 0.5\n\tvar slot = bag.slots[chosen]\n\thero.get_node(\"Hand\").texture = slot.item.icon if slot else null"
+          },
+          "caption": [
+            "The other slots become pale. And the hero holds the picture of what is chosen."
+          ]
+        },
+        {
+          "action": "Press F6. Drag apples and wood onto the belt.",
+          "where": "Game window ▸ Bag",
+          "image": "/learning/photo/godot/inventory-crafting-5-s1-1.jpg",
+          "see": "It works at once, because a slot does not care whose bag it is.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press 1 and 2.",
+          "where": "Game window ▸ key 1",
+          "image": "/learning/photo/godot/inventory-crafting-5-s1-step5.jpg",
+          "see": "The hero holds the wood, and then the apple.",
+          "caption": ["Press 1 for the wood, and 2 for the apples."]
+        }
+      ],
+      "check": "Take the chosen thing away from the belt. The hand is empty, too.",
+      "mistakes": [
+        {
+          "problem": "The slots of the belt are not drawn any more.",
+          "fix": "super() is missing. It calls refresh of view.gd first."
+        },
+        {
+          "problem": "The key 1 chooses the second place.",
+          "fix": "Counting starts at 0. So take KEY_1 away from the key."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does dragging work with the belt at once?",
+      "options": [
+        "It uses the same bag and the same slots",
+        "Godot adds it to every scene",
+        "The belt is a copy of the big bag"
+      ],
+      "correct": 0,
+      "explanation": "Small parts that know little about others can be used again.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Hotbar?",
+      "options": [
+        "Script ▸ belt.gd",
+        "Script ▸ level.gd ▸ ?",
+        "Script ▸ level.gd ▸ E"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ belt.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at hero.tscn. The belt is a second bag with size 4, and uses the same script.",
+        "Open belt.gd. It extends view.gd, so it can draw slots already. Add the chosen slot and the keys.",
+        "Make the other slots pale, and put the picture of the chosen thing into the hand.",
+        "Press F6. Drag apples and wood onto the belt."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at hero.tscn. The belt is a second bag with size 4, and uses the same script. 2. Open belt.gd. It extends view.gd, so it can draw slots already. Add the chosen slot and the keys. 3. Make the other slots pale, and put the picture of the chosen thing into the hand. 4. Press F6. Drag apples and wood onto the belt.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/inventory-crafting-5-s1.zip"
+}

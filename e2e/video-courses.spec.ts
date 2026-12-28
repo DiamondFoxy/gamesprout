@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { strFromU8, unzipSync } from "fflate";
 import { signInAs } from "./sign-in";
 import { openArabic } from "./open-arabic";
+import { ownCourse } from "./own-course";
 
 /** Courses in which every task has a video. */
 const courses: {
@@ -11,6 +12,8 @@ const courses: {
   lessons: number;
   /** The lessons before this one show every engine. */
   first?: number;
+  /** Learners unlock it with gems. */
+  gems?: true;
 }[] = [
   { course: "godot-4-fundamentals", engine: "Godot", lessons: 8, first: 4 },
   { course: "blender-for-games", engine: "Blender", lessons: 7 },
@@ -22,6 +25,7 @@ const courses: {
   { course: "hitboxes-in-godot", engine: "Godot", lessons: 9 },
   { course: "cutscenes-in-godot", engine: "Godot", lessons: 8 },
   { course: "level-design-101", engine: "Godot", lessons: 8 },
+  { course: "inventory-crafting", engine: "Godot", lessons: 8, gems: true },
   { course: "game-design-basics", engine: "Godot", lessons: 8 },
   { course: "multiplayer-in-godot", engine: "Godot", lessons: 8 },
   { course: "physics-in-godot", engine: "Godot", lessons: 8 },
@@ -45,13 +49,14 @@ const code = "visual-studio-code-for-games";
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
 
-for (const { course, engine, lessons, first = 1 } of courses)
+for (const { course, engine, lessons, first = 1, gems } of courses)
   for (const role of ["guest", "free", "admin"] as const)
     test(`${course}, ${role}: every task has its goal, pictures and video`, async ({
       page,
     }, info) => {
       test.setTimeout(150_000);
       if (role !== "guest") await signInAs(page, role);
+      if (gems && role !== "admin") await ownCourse(page, course);
       for (let index = first - 1; index < lessons; index++)
         for (const number of [0, 1]) {
           const task = `${index + 1}-s${number + 1}`;
@@ -214,6 +219,8 @@ for (const [words, title] of [
   ["difficulty curve", "Difficulty"],
   ["risk", "Risk and reward"],
   ["heat map", "Testing"],
+  ["hotbar", "A belt and its items"],
+  ["recipe", "Recipes"],
   ["shortcut", "Secrets and shortcuts"],
   ["wrecking ball", "Joints"],
   ["180-degree rule", "Dialogue"],

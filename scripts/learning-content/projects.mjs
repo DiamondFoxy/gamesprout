@@ -18,6 +18,7 @@ import * as optimize from "./optimize.mjs";
 import * as worlds from "./worlds.mjs";
 import * as cutscenes from "./cutscenes.mjs";
 import * as levels from "./level-design.mjs";
+import * as bag from "./inventory.mjs";
 import * as design from "./game-design.mjs";
 import * as multiplayer from "./multiplayer.mjs";
 import * as physics from "./physics.mjs";
@@ -132,6 +133,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["multiplayer-in-godot", multiplayer],
   ["game-design-basics", design],
   ["level-design-101", levels],
+  ["inventory-crafting", bag],
   ["physics-in-godot", physics],
   ["sound-in-godot", sound],
   ["optimization-in-godot", optimize],

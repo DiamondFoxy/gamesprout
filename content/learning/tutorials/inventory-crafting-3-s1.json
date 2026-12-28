@@ -1,281 +1,116 @@
 {
   "id": "inventory-crafting-3-s1",
   "kind": "tutorial",
-  "title": "Craft from a recipe: Craft from a recipe",
+  "title": "The bag on the screen: Show the slots",
   "parent": "inventory-crafting-3",
   "order": 1,
   "what": {
-    "goal": "Turn 2 Wood and 1 Stone into a Torch, only when the inventory has enough of both.",
-    "why": "Recipes give collected items a purpose. Checking every ingredient first prevents losing items on a failed craft.",
-    "result": "A Craft button that makes a Torch and removes exactly 2 Wood and 1 Stone.",
-    "image": "/learning/photo/unreal/widget-designer.jpg",
+    "goal": "Draw the bag as a grid that always shows what is inside.",
+    "why": "Players think in pictures. And if the grid only looks at the bag, both can never disagree.",
+    "result": "Eight slots with pictures and numbers that fill while you walk.",
+    "image": "/learning/tasks/inventory-crafting-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Stack items in slots"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions, arrays and signals in GDScript, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Button node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Button", "Add node"],
-        ["Create", "Your project", "Node", "And / Or", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Recipe asset",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ],
-        ["Project", "Right-click", "Create", "Items", "Recipe"]
-      ],
-      "panel": "Project window",
-      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html",
-      "highlight": [
-        {
-          "label": "Project window",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Data Table",
-      "breadcrumb": [["Content Browser", "Add", "Miscellaneous", "Data Table"]],
-      "panel": "Content Browser",
-      "image": "/learning/photo/unreal/level-crate.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-driven-gameplay-elements-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Content Browser",
-          "box": [0, 65.52, 79.77, 30.32]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Recipe resource",
-      "breadcrumb": [["FileSystem", "Right-click", "New", "Resource…"]],
-      "panel": "FileSystem dock",
-      "image": "/learning/where/godot-filesystem-dock.svg",
+      "name": "GridContainer",
+      "breadcrumb": [["Inspector", "Columns"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/inventory-crafting-3-s1-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/resources.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html",
+      "highlight": [
+        {
+          "label": "Columns",
+          "box": [88.28, 35.42, 10.39, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Add a Button labelled Craft Torch.",
-          "where": "Node ▸ Button ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Use Compare (wood ≥ 2) And Compare (stone ≥ 1).",
-          "where": "Node ▸ And / Or ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "If true, subtract the ingredients and add 1 to torches.",
-          "where": "Node ▸ Set Variable ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play, collect, then craft.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Crafting works only with enough ingredients, and uses exactly those.",
-      "mistakes": [
-        {
-          "problem": "Ingredients are lost when crafting fails.",
-          "fix": "Check both amounts before subtracting anything."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create a Recipe ScriptableObject with ingredients and a result.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Make a Torch recipe: 2 Wood + 1 Stone.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Items ▸ Recipe",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "In Craft, check Count for each ingredient, then Remove and Add.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "public bool Craft(Recipe r) {\n  foreach (var i in r.ingredients) if (Count(i.item) < i.amount) return false;\n  foreach (var i in r.ingredients) Remove(i.item, i.amount);\n  Add(r.result, 1); return true;\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play and press Craft.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "A Torch appears and exactly 2 Wood and 1 Stone are removed.",
-      "mistakes": [
-        {
-          "problem": "Crafting with a full inventory loses the torch.",
-          "fix": "Check Add's leftover before removing ingredients."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create an S_Recipe structure and a Data Table of recipes.",
-          "where": "Content Browser ▸ Add ▸ Miscellaneous ▸ Data Table",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "Add a Torch row: 2 Wood, 1 Stone.",
-          "where": "Data Table editor ▸ Add",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "In a Craft function, Get Data Table Row, check every ingredient count, then remove and add.",
-          "where": "My Blueprint ▸ Functions ▸ +",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Play and craft.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Crafting succeeds only with enough ingredients.",
-      "mistakes": [
-        {
-          "problem": "Row not found.",
-          "fix": "Use the exact Row Name, for example Torch."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write a Recipe resource with ingredients (Dictionary) and result.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Open slot.gd. A slot knows its bag and its number, and shows what is there.",
+          "where": "Script ▸ slot.gd ▸ refresh",
+          "image": "/learning/photo/godot/inventory-crafting-3-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func refresh():\n\tvar slot = bag.slots[number]\n\t$Icon.texture = slot.item.icon if slot else null\n\t$Count.text = str(slot.count) if slot and slot.count > 1 else \"\""
+          },
+          "caption": [
+            "A slot knows its bag and its number. It looks into the bag, and shows the picture and how many there are."
+          ]
         },
         {
-          "action": "Create torch_recipe.tres: {wood: 2, stone: 1} → torch.",
-          "where": "FileSystem ▸ Right-click ▸ New ▸ Resource…",
-          "image": ""
+          "action": "Open view.gd. Make one slot for each place in the bag.",
+          "where": "Script ▸ view.gd ▸ _ready",
+          "image": "/learning/photo/godot/inventory-crafting-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tfor i in bag.size:\n\t\tvar slot := SLOT.instantiate()\n\t\tslot.bag = bag\n\t\tslot.number = i\n\t\tadd_child(slot)\n\tbag.changed.connect(refresh)\n\trefresh()"
+          },
+          "caption": [
+            "The view makes one slot for each place in the bag, and tells it where it belongs."
+          ]
         },
         {
-          "action": "In craft(), check every count first, then remove and add.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Draw all slots again whenever the bag says that it has changed.",
+          "where": "Script ▸ view.gd ▸ refresh",
+          "image": "/learning/photo/godot/inventory-crafting-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func refresh():\n\tfor slot in get_children():\n\t\tslot.refresh()"
+          },
+          "caption": [
+            "The bag has a signal, changed. Whenever it comes, all slots look again."
+          ]
         },
         {
-          "action": "Run and craft.",
+          "action": "Select View in the scene, and set Columns to 4.",
+          "where": "Inspector ▸ Columns",
+          "image": "/learning/photo/godot/inventory-crafting-3-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Columns",
+              "box": [88.28, 35.42, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and collect everything.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/inventory-crafting-3-s1-2.jpg",
+          "see": "The slots fill. 11 pieces of wood need two of them.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The torch is made and the ingredients are used once.",
+      "check": "Set the size of the bag in hero.tscn to 6. The grid follows without any change.",
       "mistakes": [
         {
-          "problem": "Recipe keys don't match items.",
-          "fix": "Use the Item resources as keys, not strings."
+          "problem": "All slots are below each other, and leave the window.",
+          "fix": "Columns is still 1. Set it to 4."
+        },
+        {
+          "problem": "The slots stay empty when you collect something.",
+          "fix": "The view does not listen. Look for bag.changed.connect(refresh)."
         }
       ]
     }
@@ -283,41 +118,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What should a craft check before removing ingredients?",
+      "prompt": "Who keeps the items: the bag or the slots on the screen?",
       "options": [
-        "That every ingredient is available in the right amount",
-        "That the player has the result already",
-        "Nothing; remove first, check later"
+        "The bag. The slots only show it",
+        "The slots. The bag only counts",
+        "Both, to be safe"
       ],
       "correct": 0,
-      "explanation": "Checking first means a failed craft never loses items.",
+      "explanation": "One place for the truth. Everything else looks at it.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you find Button node?",
+      "prompt": "In Godot, where do you find GridContainer?",
       "options": [
-        "Create ▸ Your project ▸ Node ▸ On Collision ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Timer ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Button ▸ Add node"
+        "Inspector ▸ Theme Overrides ▸ Font Sizes",
+        "Inspector ▸ Columns",
+        "Bottom panel ▸ Debugger ▸ Profiler"
       ],
-      "correct": 2,
-      "explanation": "Our editor: Create ▸ Your project ▸ Node ▸ Button ▸ Add node. It is in the Node list.",
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Columns. It is in the Inspector.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Create a Recipe ScriptableObject with ingredients and a result.",
-        "Make a Torch recipe: 2 Wood + 1 Stone.",
-        "In Craft, check Count for each ingredient, then Remove and Add.",
-        "Play and press Craft."
+        "Open slot.gd. A slot knows its bag and its number, and shows what is there.",
+        "Open view.gd. Make one slot for each place in the bag.",
+        "Draw all slots again whenever the bag says that it has changed.",
+        "Select View in the scene, and set Columns to 4."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Create a Recipe ScriptableObject with ingredients and a result. 2. Make a Torch recipe: 2 Wood + 1 Stone. 3. In Craft, check Count for each ingredient, then Remove and Add. 4. Play and press Craft.",
+      "explanation": "In Godot: 1. Open slot.gd. A slot knows its bag and its number, and shows what is there. 2. Open view.gd. Make one slot for each place in the bag. 3. Draw all slots again whenever the bag says that it has changed. 4. Select View in the scene, and set Columns to 4.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/inventory-crafting-3-s1.zip"
 }

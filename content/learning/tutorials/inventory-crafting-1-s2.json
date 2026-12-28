@@ -1,342 +1,118 @@
 {
   "id": "inventory-crafting-1-s2",
   "kind": "tutorial",
-  "title": "Items as data: Test and improve",
+  "title": "Items as data: Lay items on the ground",
   "parent": "inventory-crafting-1",
   "order": 2,
   "what": {
-    "goal": "Test your “describe items as data” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested describe items as data result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/widget-designer.jpg",
+    "goal": "Use one scene for all things that a hero can pick up.",
+    "why": "If the scene asks for an item, you do not need a scene for apples, one for wood and one for stones.",
+    "result": "An apple, wood and a stone that disappear when the hero touches them.",
+    "image": "/learning/tasks/inventory-crafting-1-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Items as data: Describe items as data"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions, arrays and signals in GDScript, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "@export",
+      "breadcrumb": [["Inspector", "Item"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/inventory-crafting-1-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_exports.html",
+      "highlight": [
+        {
+          "label": "Item",
+          "box": [78.13, 25.83, 20.55, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Each item's limit is stored once and shown correctly.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "Each item's limit is stored once and shown correctly."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Node ▸ Show Text ▸ Add node.",
-          "where": "Node ▸ Show Text ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Each item's limit is stored once and shown correctly.",
-      "mistakes": [
-        {
-          "problem": "Values differ in two places.",
-          "fix": "Set each value once and read it with Get Variable everywhere else."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Three Item assets show their values in the Inspector.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Three Item assets show their values in the Inspector.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Three Item assets show their values in the Inspector.",
-      "mistakes": [
-        {
-          "problem": "The Items menu is missing.",
-          "fix": "Fix compile errors first and keep the CreateAssetMenu attribute."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Three item Data Assets hold names, icons and stack sizes.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Three item Data Assets hold names, icons and stack sizes.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel.",
-          "where": "Details panel",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Three item Data Assets hold names, icons and stack sizes.",
-      "mistakes": [
-        {
-          "problem": "Variables don't show in the asset.",
-          "fix": "Tick Instance Editable on each variable in PDA_Item."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Three .tres files show item values in the Inspector.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Open pickup.gd. It asks for an item, shows its picture, and waits for the hero.",
+          "where": "FileSystem ▸ pickup.gd",
+          "image": "/learning/photo/godot/inventory-crafting-1-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@export var item: Item\n\nfunc _ready():\n\t$Look.texture = item.icon\n\tbody_entered.connect(_on_body_entered)"
+          },
+          "caption": [
+            "Three things lie on the ground, but they do not know yet what they are. The script asks for an item, and shows its picture."
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Write what happens when the hero touches it.",
+          "where": "Script ▸ pickup.gd ▸ _on_body_entered",
+          "image": "/learning/photo/godot/inventory-crafting-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_body_entered(_body):\n\tprint(\"Found: \" + item.title)\n\tqueue_free()"
+          },
+          "caption": [
+            "When the hero touches it, say its title, and take it away."
+          ]
+        },
+        {
+          "action": "Save it. Select Thing1 in the scene, and drag apple.tres onto Item.",
+          "where": "Inspector ▸ Item",
+          "image": "/learning/photo/godot/inventory-crafting-1-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Item",
+              "box": [78.13, 25.83, 20.55, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Give wood.tres to Thing2, and stone.tres to Thing3.",
+          "where": "Inspector ▸ Item",
+          "image": "/learning/photo/godot/inventory-crafting-1-s2-step4.jpg",
+          "caption": [
+            "The others become wood and a stone. It is always the same scene."
+          ]
+        },
+        {
+          "action": "Press F6, and walk to the right with the arrow keys.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Three .tres files show item values in the Inspector."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/inventory-crafting-1-s2-2.jpg",
+          "see": "Found: Apple. Found: Wood. Found: Stone.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/inventory-crafting-1-s2-3.jpg",
+              "caption": ["What was found"]
+            }
+          ]
         }
       ],
-      "check": "Three .tres files show item values in the Inspector.",
+      "check": "Copy Thing3 with Ctrl+D, move it, and give it another item. It takes ten seconds.",
       "mistakes": [
         {
-          "problem": "Item isn't listed.",
-          "fix": "Save the script with class_name, then reopen the New Resource dialog."
+          "problem": "The game stops with “null instance” at item.icon.",
+          "fix": "One of the things has no item yet. Look at Item in the Inspector for each of them."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The hero walks past, and nothing happens.",
+          "fix": "The line with body_entered.connect is missing, or the name of the function is written in another way."
         }
       ]
     }
@@ -344,41 +120,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unity, what should you see when “describe items as data” works?",
-      "options": [
-        "The Items menu is missing.",
-        "The Player square falls and stops on the Ground square.",
-        "Three Item assets show their values in the Inspector."
-      ],
-      "correct": 2,
-      "explanation": "Expected result: Three Item assets show their values in the Inspector.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In our Visual Editor, where do you start a test run?",
-      "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
-      ],
+      "prompt": "How many scenes do you need for 50 different things on the ground?",
+      "options": ["One", "50", "One for each picture size"],
       "correct": 0,
-      "explanation": "Our Visual Editor: Create ▸ Your project ▸ Play (Play).",
+      "explanation": "The scene stays the same. Only the item that it holds is different.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find @export?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Run bar ▸ Run Current Scene (F6)",
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate",
+        "Inspector ▸ Item"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Item. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open pickup.gd. It asks for an item, shows its picture, and waits for the hero.",
+        "Write what happens when the hero touches it.",
+        "Save it. Select Thing1 in the scene, and drag apple.tres onto Item.",
+        "Give wood.tres to Thing2, and stone.tres to Thing3."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Open pickup.gd. It asks for an item, shows its picture, and waits for the hero. 2. Write what happens when the hero touches it. 3. Save it. Select Thing1 in the scene, and drag apple.tres onto Item. 4. Give wood.tres to Thing2, and stone.tres to Thing3.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/inventory-crafting-1-s2.zip"
 }

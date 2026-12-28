@@ -1,0 +1,138 @@
+{
+  "id": "inventory-crafting-4-s1",
+  "kind": "tutorial",
+  "title": "Drag and drop: Move things with the mouse",
+  "parent": "inventory-crafting-4",
+  "order": 1,
+  "what": {
+    "goal": "Pick up a stack with the mouse, and drop it on another slot.",
+    "why": "Players like to tidy up. Godot does the hardest part, and you only answer three questions.",
+    "result": "Stacks that change their places.",
+    "image": "/learning/tasks/inventory-crafting-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions, arrays and signals in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Drag and drop",
+      "breadcrumb": [["Script", "slot.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/inventory-crafting-4-s1-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_control.html#class-control-private-method-get-drag-data"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open slot.gd. First question: what is dragged? The slot itself, with its picture below the mouse.",
+          "where": "Script ▸ slot.gd ▸ _get_drag_data",
+          "image": "/learning/photo/godot/inventory-crafting-4-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _get_drag_data(_at):\n\tif bag.slots[number] == null:\n\t\treturn null\n\tvar picture := TextureRect.new()\n\tpicture.texture = $Icon.texture\n\tset_drag_preview(picture)\n\treturn self"
+          },
+          "caption": [
+            "Godot can drag things already. It only asks three questions. The first one: what is dragged?"
+          ]
+        },
+        {
+          "action": "Second question: may it be dropped here? Yes, if it comes from a slot.",
+          "where": "Script ▸ slot.gd ▸ _can_drop_data",
+          "image": "/learning/photo/godot/inventory-crafting-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _can_drop_data(_at, from):\n\treturn from is Slot"
+          },
+          "caption": [
+            "The second question: may it be dropped here? Yes, if it comes from a slot."
+          ]
+        },
+        {
+          "action": "Third question: what happens then? Both slots change what they have.",
+          "where": "Script ▸ slot.gd ▸ _drop_data",
+          "image": "/learning/photo/godot/inventory-crafting-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _drop_data(_at, from):\n\tvar mine = bag.slots[number]\n\tbag.slots[number] = from.bag.slots[from.number]\n\tfrom.bag.slots[from.number] = mine\n\tbag.changed.emit()\n\tfrom.bag.changed.emit()"
+          },
+          "caption": [
+            "And the third one: what happens then? Both slots change what they have, and both bags say that they changed."
+          ]
+        },
+        {
+          "action": "Press F6, and drag the wood into an empty slot, and then onto the apples.",
+          "where": "Game window ▸ Bag",
+          "image": "/learning/photo/godot/inventory-crafting-4-s1-1.jpg",
+          "see": "The stacks change their places.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Drop something beside the window. It stays where it was.",
+      "mistakes": [
+        {
+          "problem": "Nothing can be dragged.",
+          "fix": "The picture and the number catch the mouse. Set Mouse ▸ Filter of both to Ignore."
+        },
+        {
+          "problem": "The picture appears, but it cannot be dropped anywhere.",
+          "fix": "_can_drop_data has to return true. Look at class_name Slot in the first line, too."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which function decides whether a slot takes what is dropped?",
+      "options": ["_can_drop_data", "_get_drag_data", "_drop_data"],
+      "correct": 0,
+      "explanation": "Godot asks it while the mouse is above. Only after a yes, _drop_data is called.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Drag and drop?",
+      "options": [
+        "Script ▸ maps.gd",
+        "Script ▸ slot.gd",
+        "Inspector ▸ Distance Fade"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ slot.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open slot.gd. First question: what is dragged? The slot itself, with its picture below the mouse.",
+        "Second question: may it be dropped here? Yes, if it comes from a slot.",
+        "Third question: what happens then? Both slots change what they have.",
+        "Press F6, and drag the wood into an empty slot, and then onto the apples."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open slot.gd. First question: what is dragged? The slot itself, with its picture below the mouse. 2. Second question: may it be dropped here? Yes, if it comes from a slot. 3. Third question: what happens then? Both slots change what they have. 4. Press F6, and drag the wood into an empty slot, and then onto the apples.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/inventory-crafting-4-s1.zip"
+}

@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 632   |
-| Recorded task videos                             | 396   |
-| Checked task videos                              | 396   |
-| Tasks without a video                            | 236   |
+| Tasks                                            | 642   |
+| Recorded task videos                             | 412   |
+| Checked task videos                              | 412   |
+| Tasks without a video                            | 230   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -62,6 +62,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `level-design-101-7-s2`: Testing: Repair the worst place (61 s)
 - `level-design-101-8-s1`: The finished level: Dress the level (70 s)
 - `level-design-101-8-s2`: The finished level: Build a finale (61 s)
+- `inventory-crafting-1-s1`: Items as data: Describe an item (63 s)
+- `inventory-crafting-1-s2`: Items as data: Lay items on the ground (54 s)
+- `inventory-crafting-2-s1`: Stacks: Stack equal items (44 s)
+- `inventory-crafting-2-s2`: Stacks: When the bag is full (44 s)
+- `inventory-crafting-3-s1`: The bag on the screen: Show the slots (53 s)
+- `inventory-crafting-3-s2`: The bag on the screen: Open the bag, and explain items (58 s)
+- `inventory-crafting-4-s1`: Drag and drop: Move things with the mouse (43 s)
+- `inventory-crafting-4-s2`: Drag and drop: Join and split stacks (78 s)
+- `inventory-crafting-5-s1`: A belt and its items: A belt with four places (49 s)
+- `inventory-crafting-5-s2`: A belt and its items: Use an item (69 s)
+- `inventory-crafting-6-s1`: Recipes: Write a recipe (57 s)
+- `inventory-crafting-6-s2`: Recipes: A list for crafting (57 s)
+- `inventory-crafting-7-s1`: Chests and the ground: A chest (49 s)
+- `inventory-crafting-7-s2`: Chests and the ground: Throw things away (47 s)
+- `inventory-crafting-8-s1`: Saving and the finished game: Save the bag (82 s)
+- `inventory-crafting-8-s2`: Saving and the finished game: The way across the river (76 s)
 - `blender-for-games-1-s1`: Move around in Blender: Look around the cube (36 s)
 - `blender-for-games-1-s2`: Move around in Blender: Build a tower from three blocks (45 s)
 - `blender-for-games-2-s1`: Model a crate: Model a crate (62 s)

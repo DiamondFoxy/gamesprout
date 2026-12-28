@@ -18,6 +18,7 @@ import optimize from "./tutorials-optimize.mjs";
 import worlds from "./tutorials-worlds.mjs";
 import cutscenes from "./tutorials-cutscenes.mjs";
 import levels from "./tutorials-level.mjs";
+import bag from "./tutorials-inventory.mjs";
 import design from "./tutorials-design.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -58,6 +59,7 @@ export const tutorials = {
   ...multiplayer,
   ...design,
   ...levels,
+  ...bag,
   ...physics,
   ...captions,
   ...characters,

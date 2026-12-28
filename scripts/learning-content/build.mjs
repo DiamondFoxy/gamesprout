@@ -120,6 +120,7 @@ const longerCourses = [
   ["multiplayer-in-godot", 1],
   ["game-design-basics", 1],
   ["level-design-101", 1],
+  ["inventory-crafting", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
@@ -136,7 +137,8 @@ const mayQuote = (id, other) => group(id) >= group(other);
 const later = (lesson) => Math.max(group(lesson.id), 1);
 // These courses were written again. Their three old lessons keep their numbers, without
 // a lesson, so the questions of all other courses keep their engines.
-const oldLesson = /^(game-design-basics|level-design-101)-[1-3]$/;
+const oldLesson =
+  /^(game-design-basics|level-design-101|inventory-crafting)-[1-3]$/;
 const questionOrder = data.lessons
   .flatMap((lesson) => [
     ...(oldLesson.test(lesson.id) ? [{ id: "", at: 1 }] : []),

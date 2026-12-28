@@ -579,7 +579,7 @@ export const coursePhotos = {
   "puzzle-game-design": r("event-graph"),
   "roguelike-dungeons": u("tile-palette"),
   "boss-battle-design": r("ai-controller"),
-  "inventory-crafting": r("widget-designer"),
+  "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",
   "tilemaps-world-building": r("tile-map-editor"),
   "roblox-studio-starter": photo("roblox", "play"),
   "gamemaker-starter": photo("gamemaker", "play"),

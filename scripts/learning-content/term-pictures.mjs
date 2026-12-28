@@ -149,6 +149,10 @@ const courses = {
     gravity: "6-s2",
     "continuous-collision-detection": "7-s1",
   },
+  "inventory-crafting": {
+    instance: "1-s2",
+    serialization: "8-s1",
+  },
   "level-design-101": {
     graybox: "1-s1",
     level: "1-s2",

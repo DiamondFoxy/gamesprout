@@ -349,7 +349,10 @@ func choose(text: String):
 		await press()
 		await wait(0.3)
 		return
-	await fail("no menu with " + text)
+	var open := []
+	for node in found:
+		if node is PopupMenu: open.append(range(node.item_count).map(func(i): return node.get_item_text(i)))
+	await fail("no menu with %s, but %s" % [text, open])
 
 func editor() -> CodeEdit:
 	if shading: # The text of a shader, in the panel below.

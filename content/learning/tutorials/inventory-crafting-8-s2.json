@@ -1,0 +1,149 @@
+{
+  "id": "inventory-crafting-8-s2",
+  "kind": "tutorial",
+  "title": "Saving and the finished game: The way across the river",
+  "parent": "inventory-crafting-8",
+  "order": 2,
+  "what": {
+    "goal": "Join everything to a small game: make an axe, cut trees, build a raft, and leave.",
+    "why": "Now every part has a reason. Without the axe there is no wood, and without the wood no raft.",
+    "result": "A finished game that takes about a minute.",
+    "image": "/learning/tasks/inventory-crafting-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions, arrays and signals in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "The finished camp",
+      "breadcrumb": [["Script", "axe.gd", "use"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/inventory-crafting-8-s2-1.jpg",
+      "notes": "Saving is not switched on in this project. Add camp.gd from the last task, and think about the trees: a tree that was cut must not grow again after a restart.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/groups.html",
+      "highlight": [
+        {
+          "label": "Needs",
+          "box": [78.13, 25.83, 21.25, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open axe.gd. The axe cuts all trees that are near. It returns false, because it is not used up.",
+          "where": "Script ▸ axe.gd ▸ use",
+          "image": "/learning/photo/godot/inventory-crafting-8-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func use(hero) -> bool:\n\tfor tree in hero.get_tree().get_nodes_in_group(\"trees\"):\n\t\tif absf(tree.position.x - hero.position.x) < 90:\n\t\t\ttree.chop()\n\treturn false"
+          },
+          "caption": [
+            "The last lesson is a small game. Its goal is the other side of the river. The axe cuts all trees near the hero."
+          ]
+        },
+        {
+          "action": "Open raft_recipe.tres. Drag wood.tres onto Needs four times, and rope.tres once. Save it.",
+          "where": "Inspector ▸ Needs",
+          "image": "/learning/photo/godot/inventory-crafting-8-s2-1.jpg",
+          "see": "Needs has the size 5.",
+          "highlight": [
+            {
+              "label": "Needs",
+              "box": [78.13, 25.83, 21.25, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6. Make an axe, and put it onto the belt.",
+          "where": "Game window ▸ Axe",
+          "image": "/learning/photo/godot/inventory-crafting-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Cut both trees with Space, and take the rope out of the chest.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/inventory-crafting-8-s2-step4.jpg",
+          "see": "Six pieces of wood, and a rope.",
+          "caption": [
+            "With the axe, both trees give wood. And in the chest, there is a rope."
+          ]
+        },
+        {
+          "action": "Build the raft, take it into your hand, and press Space at the river.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/inventory-crafting-8-s2-step5.jpg",
+          "see": "You crossed the river!",
+          "caption": [
+            "Build the raft, take it into your hand, and use it at the river. Every item had a reason."
+          ]
+        }
+      ],
+      "check": "Let somebody play it who does not know it. Does this person find the way without your help?",
+      "mistakes": [
+        {
+          "problem": "The tree does not notice the axe.",
+          "fix": "It has to be in the group trees. Look at Node ▸ Groups. The hero has to stand close to it, too."
+        },
+        {
+          "problem": "There is not enough wood for the raft.",
+          "fix": "Somebody made two axes. Count what your world gives, and what all recipes need."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The world gives 8 wood. The axe needs 2, and the raft 4. What is left?",
+      "options": ["2 wood", "No wood", "4 wood"],
+      "correct": 0,
+      "explanation": "Always leave a little more than needed. Then a mistake does not end the game.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find The finished camp?",
+      "options": [
+        "Scene dock ▸ Right-click node ▸ Attach Script",
+        "Inspector ▸ Item",
+        "Script ▸ axe.gd ▸ use"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ axe.gd ▸ use. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open axe.gd. The axe cuts all trees that are near. It returns false, because it is not used up.",
+        "Open raft_recipe.tres. Drag wood.tres onto Needs four times, and rope.tres once. Save it.",
+        "Press F6. Make an axe, and put it onto the belt.",
+        "Cut both trees with Space, and take the rope out of the chest."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open axe.gd. The axe cuts all trees that are near. It returns false, because it is not used up. 2. Open raft_recipe.tres. Drag wood.tres onto Needs four times, and rope.tres once. Save it. 3. Press F6. Make an axe, and put it onto the belt. 4. Cut both trees with Space, and take the rope out of the chest.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/inventory-crafting-8-s2.zip"
+}

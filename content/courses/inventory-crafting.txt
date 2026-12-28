@@ -1,0 +1,54 @@
+intro: Every adventure needs a place for what you find. In this course, you build a bag with stacks, a window that you can tidy up with the mouse, a belt, recipes, a chest, and a file that remembers it all. At the end, you make an axe, cut trees, build a raft, and cross a river with it.
+learn: Describe items and recipes as files, so that new ones need no code | Stack, split, join and move items without losing a single one | Show a bag on the screen, and let it follow every change | Use the same parts for a bag, a belt and a chest | Save everything, and think of what must not be collected twice
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps | A mouse with two buttons
+before: You know variables, functions, arrays and signals, for example from GDScript for Beginners | Godot 4 Fundamentals helps, but is not needed
+# Things and stacks | 1-2 | inventory | inventory, array, instance
+what: An item is a file with a title, a picture and a limit. A bag is a list of slots, and each slot is empty or holds one kind of item and a number.
+when: Begin with the data, before you draw a single window. If the list is right, the rest is easy.
+how: Fill stacks first, and empty slots after that. Let the bag tell what did not fit, and leave it where it was.
+stuck: Things vanish? Count everything before and after. The function in which the sum changes has the mistake.
+fast: Print the bag as one line of text. You find mistakes faster than in a window with pictures.
+sum: One script for all items, one file for each | Stacks first, then empty slots | What does not fit stays with the giver
+work: Write down ten items for a game of your own. Give each one a limit, and say why it is so high.
+# The bag on the screen | 3-4 | observer-pattern | user-interface, signal, observer-pattern
+what: The window shows the bag, and never counts by itself. The mouse moves things in the bag, and the window follows.
+when: Draw the window when the bag works without it.
+how: The bag sends a signal when it changes, and every slot looks again. Dragging answers three questions: what, may it, and what then.
+stuck: The window shows something else than the bag? Somebody changed the bag, and did not send the signal.
+fast: Make one slot perfect, and copy it. Never build eight slots by hand.
+sum: The bag knows, the window shows | Change the bag, and never the picture | Equal things join, different things swap
+work: Open the bag in a game that you like. Write down everything that the mouse can do there.
+# Use and make | 5-6 | crafting | crafting, inheritance, dictionary
+what: An item can do something when it is used. A recipe turns some items into another one.
+when: Add use and recipes when collecting works. They are the reason to collect.
+how: Each kind of item decides itself what its use does. A recipe checks everything first, takes the things, and gives the new one.
+stuck: Something is paid, but nothing comes? The check came too late. An item does nothing? Look at which script its file uses.
+fast: Write all recipes on one page, and draw arrows. You see at once what nobody needs.
+sum: The item knows what it does | Check first, and pay after that | A pale button is a goal
+work: Draw the way from the first piece of wood to the best thing in your game. Count how many pieces of wood it costs.
+# Chests, and the finished game | 7-8 | save-system | save-system, json, core-loop
+what: A chest is a second bag. A save file is all bags as text. And a game is born when each item has a reason.
+when: Save early in a project. Later, there is much more to think of.
+how: Save the bags together with the world, after each change. Then nothing can be collected twice.
+stuck: Things are doubled after a restart? The bag was saved, but the world was not.
+fast: Look into the save file with a text editor. JSON can be read by people, too.
+sum: Reuse the bag for everything that holds things | Bag and world belong into one file | Every item needs a use, and every use needs an item
+work: Play the finished camp three times, and write down where you had to wait or to search. Change one number, and play again.
+? Why is each item its own file? | New items need no new code | Files are drawn faster | Each file has its own window | One script describes what all items have, and the files fill it in. | 1
+? One scene lies on the ground for apples, wood and stones. How does it know which one it is? | It has a place for an item | It looks at its own name | It asks the hero | The picture and the title come from the item. | 1
+? In which order does a bag take new things? | Equal stacks first, then empty slots | Empty slots first, then equal stacks | Always at the end of the list | Otherwise, half-full stacks take all the places. | 2
+? A stack holds 10. It has 7, and 5 come. What stays for another slot? | 2 | 5 | 3 | Three fit, and two are left. | 2
+? The bag is full. What happens with the rest? | It stays on the ground | It replaces the first slot | It disappears | Players must never lose things without a decision. | 2
+? Who knows how much wood there is? | The bag | The label in the slot | The window | The screen only shows it. | 3
+? The game is paused, but the window has to work. What helps? | Process Mode ▸ Always | A second game window | A faster computer | This node then works during the pause. | 3
+? You drop wood onto apples. What should happen? | They change their places | The apples are deleted | They become one stack | Only equal items join. | 4
+? Why does dragging between the bag and the belt need no new code? | Both use the same slots | The belt is a picture | Godot copies the bag | A slot does not care whose bag it is. | 5
+? Which part decides that an apple heals? | The script of the item | The belt | The window of the bag | So the belt never needs a list of all items. | 5
+? What comes first when something is made? | Check that everything is there | Take the wood away | Add the new item | Otherwise you pay, and get nothing. | 6
+? What is a chest for a programmer? | A second bag in the world | A special kind of item | A window without slots | It uses the same scripts. | 7
+? Why does the save file hold the path of an item, and not its picture? | The rest can be loaded again from the path | Pictures cannot be in a game | A path is easier to draw | The path is short, and tells which file it was. | 8
+? Things are saved in the bag only, and the world begins anew. What do players notice? | They can collect everything again and again | The bag becomes smaller | The game cannot be started | The world has to remember what is gone. | 8
+project: Your own workshop | inventory-crafting-8-s2
+brief: Build a small game in which people collect, make and use things to reach one goal. It takes two to five minutes. Take the finished camp as a start, or your own project.
+must: At least eight items, each with its own picture and text | At least four recipes, and one of them needs something that was made before | A bag that never loses or doubles anything, tested with a full bag, too | A belt or another quick way to use things | A chest, a shop, or somebody who trades | Saving that remembers the bags and the world | A goal that cannot be reached without making something
+extra: Sort the bag with one click | Give tools a number of uses, after which they break | Let people build a chair or a wall where they stand

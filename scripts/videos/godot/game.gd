@@ -100,6 +100,38 @@ func press(k: String, down: bool):
 	e.keycode = OS.find_keycode_from_string(k); e.physical_keycode = e.keycode; e.pressed = down
 	Input.parse_input_event(e)
 
+## The middle of a control, of its child with this number ("Bag/View:3"), or a place in the game.
+func spot(target) -> Vector2:
+	if target is Array: return Vector2(target[0], target[1])
+	var parts: PackedStringArray = target.split(":")
+	var control: Control = get_tree().current_scene.get_node(parts[0])
+	if parts.size() > 1: control = control.get_child(int(parts[1]))
+	return control.get_global_rect().get_center()
+
+## Moves the drawn mouse, and tells the game on the way where it is.
+func glide(to: Vector2, held := false):
+	cursor.visible = true
+	var from := at
+	var steps := 24 if from.distance_to(to) > 5 else 1
+	for i in range(1, steps + 1):
+		at = from.lerp(to, smoothstep(0.0, 1.0, float(i) / steps))
+		cursor.position = at
+		var m := InputEventMouseMotion.new()
+		# Events count in pixels of the window.
+		var real := get_viewport().get_final_transform() * at
+		m.position = real; m.global_position = real
+		if held: m.button_mask = MOUSE_BUTTON_MASK_LEFT
+		m.relative = (to - from) / steps
+		Input.parse_input_event(m)
+		await wait(0.025)
+
+func button(down: bool, which := MOUSE_BUTTON_LEFT):
+	var e := InputEventMouseButton.new()
+	e.position = get_viewport().get_final_transform() * at
+	e.global_position = e.position; e.button_index = which; e.pressed = down
+	if down: e.button_mask = MOUSE_BUTTON_MASK_RIGHT if which == MOUSE_BUTTON_RIGHT else MOUSE_BUTTON_MASK_LEFT
+	Input.parse_input_event(e)
+
 func act(op: Array):
 	match op[0]:
 		"shot":
@@ -108,25 +140,36 @@ func act(op: Array):
 			if get_viewport().use_hdr_2d: im.linear_to_srgb()
 			im.convert(Image.FORMAT_RGB8)
 			im.save_jpg(op[1], 0.9)
-		"tap", "slide": # A slider is clicked at a part of its length, from 0 to 1.
-			var target: Control = get_tree().current_scene.get_node(op[1])
-			cursor.visible = true
-			var to := target.get_global_rect().get_center()
-			if op[0] == "slide": to.x = target.get_global_rect().position.x + target.size.x * float(op[2])
-			var move := create_tween()
-			move.tween_property(cursor, "position", to, 0.6 if at.distance_to(to) > 5 else 0.05).set_trans(Tween.TRANS_SINE)
-			await move.finished
-			at = to
-			var m := InputEventMouseMotion.new()
-			# Events count in pixels of the window.
-			var real := get_viewport().get_final_transform() * at
-			m.position = real; m.global_position = real
-			Input.parse_input_event(m)
+		"tap", "slide", "right": # A slider is clicked at a part of its length, from 0 to 1.
+			var to := spot(op[1])
+			if op[0] == "slide":
+				var target: Control = get_tree().current_scene.get_node(op[1])
+				to.x = target.get_global_rect().position.x + target.size.x * float(op[2])
+			await glide(to)
+			var which := MOUSE_BUTTON_RIGHT if op[0] == "right" else MOUSE_BUTTON_LEFT
 			for down in [true, false]:
-				var e := InputEventMouseButton.new()
-				e.position = real; e.global_position = real; e.button_index = MOUSE_BUTTON_LEFT; e.pressed = down
-				Input.parse_input_event(e)
+				button(down, which)
 				await wait(0.12)
+		"point": # Only goes there, for example to read a help text.
+			await glide(spot(op[1]))
+		"carry": # Drags something to another place.
+			await glide(spot(op[1]))
+			await wait(0.15)
+			button(true)
+			await wait(0.15)
+			await glide(spot(op[2]), true)
+			await wait(0.25)
+			button(false)
+			await wait(0.3)
+		"walk": # Walks to this place from left to right: x, and the node.
+			var walker: Node2D = get_tree().current_scene.get_node(op[2] if op.size() > 2 else "Hero")
+			var side := signf(float(op[1]) - walker.position.x)
+			var k := "Right" if side > 0 else "Left"
+			var until := Time.get_ticks_msec() + 12000
+			press(k, true)
+			while (float(op[1]) - walker.position.x) * side > 0 and Time.get_ticks_msec() < until: await get_tree().physics_frame
+			press(k, false)
+			await wait(0.1)
 		"write": # Clicks a field, and writes into it.
 			await act(["tap", op[1]])
 			for typed in op[2]:

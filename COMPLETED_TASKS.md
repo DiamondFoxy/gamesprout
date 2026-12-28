@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 081 (28 December 2026)
+
+**Inventory & Crafting is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. It builds one small camp: items and recipes as files, a bag with stacks, a window with slots, a belt, a chest, and a save file. In the last lesson, learners make an axe, cut trees, build a raft and cross a river.
+- It replaces three short lessons that showed four engines without videos. They are still in the Git history. It is still a course that learners unlock with gems.
+- Every task has a project to download, at its start and at its end.
+- An introduction, 4 chapters, a final test and a final project. This is the 23rd complete course, and the first one in the category Programming.
+- The recorder can now drag things inside of a running game, use the right mouse button, rest on something to read its help text, and walk to a place.
+- Three new diagrams for the glossary: inventory, crafting and save system. Two more terms got a picture from this course.
+
 ## Checkpoint 080 (28 December 2026)
 
 **Level Design 101 is complete**

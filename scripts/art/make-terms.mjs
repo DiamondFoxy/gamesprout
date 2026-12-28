@@ -830,6 +830,47 @@ export const diagrams = {
     text(550, 316, "finish", G) +
     path("M560 210 V130 L590 142 L560 154", G, 4) +
     dot(100, 262, G, 10),
+  inventory:
+    [
+      ["wood", "10", G],
+      ["wood", "3", G],
+      ["apple", "3", O],
+      ["", "", D],
+      ["", "", D],
+      ["", "", D],
+    ]
+      .map(([name, count, color], i) => {
+        const [x, y] = [150 + (i % 3) * 116, 84 + Math.floor(i / 3) * 116];
+        return (
+          box(x, y, 104, 104, "", color, count ? 0.14 : 0.04) +
+          text(x + 52, y + 48, name, color) +
+          text(x + 92, y + 92, count, T, 22, "end")
+        );
+      })
+      .join("") +
+    text(320, 52, "one stack holds 10", B) +
+    text(320, 344, "empty slots", D, 18),
+  crafting:
+    box(50, 70, 150, 64, "2 wood", B) +
+    box(50, 220, 150, 64, "1 stone", B) +
+    arrow(208, 102, 286, 158, D) +
+    arrow(208, 252, 286, 196, D) +
+    box(292, 142, 120, 70, "recipe", O) +
+    arrow(420, 177, 484, 177) +
+    box(492, 145, 100, 64, "axe", G) +
+    text(352, 252, "enough?", O, 18),
+  "save-system":
+    box(40, 60, 150, 60, "bag", B) +
+    box(40, 150, 150, 60, "chest", B) +
+    box(40, 240, 150, 60, "world", B) +
+    arrow(200, 90, 268, 160, D) +
+    arrow(200, 180, 268, 180, D) +
+    arrow(200, 270, 268, 200, D) +
+    box(276, 130, 124, 100, "file", G) +
+    arrow(408, 180, 476, 180) +
+    box(484, 140, 126, 80, "next start", O) +
+    text(234, 60, "save", D, 18) +
+    text(442, 158, "read", D, 18),
   "core-loop":
     [
       ["act", 320, 62, G],

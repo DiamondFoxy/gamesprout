@@ -2,15 +2,14 @@
 
 ## Exact next task
 
-Complete a course about programming. The category has five courses, and none of them is complete.
+Complete the course Roguelike Dungeons. It belongs to the category Programming, has three short lessons without videos, and can be made in Godot with the recorder that exists.
 
-1. Choose between C# for Game Developers, which needs a way to run C# without a paid tool, and Inventory & Crafting, which can be made in Godot with the recorder that exists. The second one is quicker.
-2. Plan 8 lessons with two tasks each around one small game. For an inventory: items as resources, a bag with a size, stacks, a view of the bag, dragging, a hotbar, recipes, crafting, chests, and saving. The course GDScript for Beginners has a first bag, so go on from there.
-3. Record the videos with English and Arabic subtitles, and make the projects to download.
-4. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, and empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`.
-5. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program.
+1. Plan 8 lessons with two tasks each around one small game: random numbers and a seed, rooms, corridors, a check that everything can be reached, what lies where, enemies that grow with the depth, fog of war, going deeper, and a daily dungeon.
+2. Record the videos with English and Arabic subtitles, and make the projects to download.
+3. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, and empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`.
+4. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program. The course Your First Game Jam, for the category Publishing, needs them, too.
 
-Six categories have no complete course yet: programming, Unity, Unreal, GameMaker, Clickteam and publishing. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. The engines among them need their own recorder.
+Five categories have no complete course yet: Unity, Unreal, GameMaker, Clickteam and publishing. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. The engines among them need their own recorder.
 
 Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
@@ -24,4 +23,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 081.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 082.
