@@ -1,0 +1,50 @@
+intro: A good cutscene is short, says something, and gives the game back in time. In this course, two robots and a falling star show you how: with cuts, moving cameras, words, light and sound. In the end, the scene is part of a small game, and players can skip it.
+learn: Lead the eye with cuts and three sizes of shots | Move a camera softly, by code and with keyframes | Send figures to their marks, and let them talk | Change the mood with light, bars and a fade | Bring sound to the right moment, and start, end and skip a scene without a mistake
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps | Speakers or headphones for lesson 7
+before: You know nodes and scenes, for example from Godot 4 Fundamentals | You can read a short script. The course GDScript for Beginners teaches it
+# The camera tells | 1-2 | storyboard | shot, close-up, cut
+what: A shot is what one camera shows until the next cut. Its size says what is important: the place, the action or the feeling.
+when: Begin with a wide shot, so everybody knows where they are. Go close when somebody feels or finds something.
+how: make_current cuts to a camera at once. A tween moves it over time, and EASE_IN_OUT makes both ends of the way soft.
+stuck: The last shot is there from the beginning? An await is missing. The camera shows only grass? A camera looks along minus Z.
+fast: Draw the scene first, one small picture for each shot. That takes minutes, and saves hours.
+sum: Wide shows the place, and close shows the feeling | A good camera is not noticed | A small delay makes a camera feel human
+work: Draw six pictures for a scene in which somebody finds a letter. Write below each one why it needs its own shot.
+# Movement and actors | 3-4 | easing | keyframe, tween, animation-clip
+what: Keyframes hold values at fixed times. A tween works them out while the game runs. An actor follows calls such as walk_to.
+when: Use keys when a scene always looks the same. Use code when the places or the times can change.
+how: A function with await inside of it can be waited for. With await, things happen one after the other, and without it at the same time.
+stuck: There is no key beside a setting? Select the AnimationPlayer first. A robot turns the long way around? Use angle_difference.
+fast: Write small functions such as walk_to and turn_to once. After that, a scene is only a list of calls.
+sum: A switch jumps from key to key, and a number glides | Time is distance divided by speed | Figures who look at each other seem alive
+work: Let a third robot come in from the other side, while both others already look at him.
+# Words and mood | 5-6 | 180-degree-rule | dialogue, fade, cutscene
+what: A dialogue needs a name, a text and time to read. Bars, a fade and light tell the player how to feel.
+when: Cut to the one who speaks, or to the one who listens, when the answer is in the face. Fade when time passes.
+how: visible_ratio shows a growing part of the text. All cameras stay on one side of the line between the speakers.
+stuck: Both speakers look to the same side? One camera stands behind the line. The bars cover the text? The order in the Scene dock decides.
+fast: Keep lines short. If you need more than two lines at once, make two boxes of them.
+sum: 0.04 seconds for each letter, and then time to read | Night in a film is blue and not black | The same frame for all scenes teaches the player what happens
+work: Write a dialogue of six lines in which one of both lies. Show with the camera who knows it.
+# Weight and the way back | 7-8 | timeline | screen-shake, trigger, skip-button
+what: Sound, a flash, a shake and slow motion make one moment large. The frame around the scene connects it with the game.
+when: Use shaking and slow motion only once in a scene. Offer skipping in every scene that is longer than a few seconds.
+how: Start a sound with the movement, and the bang after await. To skip, let the time run faster, so that everything still happens.
+stuck: The game is too fast after skipping? time_scale was not put back to 1. The player walks during the scene? Take the control away first.
+fast: Test the skipping at many different moments, also in the middle of slow motion.
+sum: Control away, bars in, scene, camera back, bars out, control back | A skipped scene leaves the same world as a watched one | Shaking needs a switch in the settings
+work: Let the player press a key to go on in the dialogue, and show a small sign for it.
+? Which shot fits best to the beginning of a scene? | A wide shot of the place | A close-up of an eye | A shot of the ground | People first want to know where they are. | 1
+? What does await do before a function? | The next line waits until it is done | The function runs two times | The game stops completely | Everything else in the game goes on. | 1
+? A camera starts and stops with a jerk. What helps? | TRANS_SINE with EASE_IN_OUT | A larger Fov at the end | A second camera behind it | It makes both ends of a movement soft. | 2
+? Why does the track of Current jump between its keys? | It can only be on or off | Its keys are too close together | It belongs to another camera | There is no value in between. | 3
+? Two robots should walk at the same time. How? | Without await at the first call | With await at both calls | With one name for both robots | Then the script does not wait for the first one. | 4
+? What does the line between two speakers decide? | On which side all cameras stay | How long each line can be read | Where the light has to stand | This is the 180-degree rule. | 5
+? How do you show a night in which people still see something? | With weak, blue light | With a black picture | With a yellow sun | Blue light is understood as moonlight. | 6
+? When does the bang of the star have to be played? | After await, when it has landed | Together with the whistle | In the first line of the scene | Picture and sound meet in this moment. | 7
+? A timer should count real time in slow motion. What does it need? | The last value set to true | A time that is five times longer | Its own camera | Otherwise it gets slow together with the game. | 7
+? Why does a skipped scene run very fast, and not simply stop? | So everything in it still happens | So the player can read the text | So the sound gets louder | Afterwards, the world is the same as after watching. | 8
+project: A scene for your own game | cutscenes-in-godot-8-s2
+brief: Write and build a scene of 20 to 40 seconds for a small game. Something changes in it: somebody arrives, something is found, or a danger begins. The project of the last task is your start, and the robots may stay or go.
+must: A storyboard with at least six pictures, drawn before you begin | At least three sizes of shots, and one camera that moves softly | Two figures who walk, turn and talk to each other | All cameras of the dialogue stay on one side of the line | Light, a fade or bars that fit the mood | One moment with a sound that comes exactly with the picture | The scene starts in the game, and gives the control back in the end | Escape skips it, and the world is the same as after watching
+extra: Subtitles in a second language | A setting that switches the shaking off | A choice for the player in the middle of the scene

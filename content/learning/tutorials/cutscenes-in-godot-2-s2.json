@@ -1,0 +1,163 @@
+{
+  "id": "cutscenes-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Moving cameras: Follow somebody",
+  "parent": "cutscenes-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Let the camera look at a walking robot, like a calm person would do.",
+    "why": "When somebody moves, the camera should help the player to see it. If it follows too well, it makes people dizzy.",
+    "result": "A camera that turns with the robot, a little later than he does.",
+    "image": "/learning/tasks/cutscenes-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes, write a short script and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "look_at",
+      "breadcrumb": [["Script", "camera.gd", "look_at"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cutscenes-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_node3d.html#class-node3d-method-look-at",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cutscenes-in-godot-2-s2-1.jpg",
+          "see": "Bolt walks out of the picture on both sides.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Attach a script to Camera. Look at the chest of Bolt in every picture.",
+          "where": "Scene dock ▸ Camera ▸ Attach Script",
+          "image": "/learning/photo/godot/cutscenes-in-godot-2-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(_delta):\n\tlook_at($\"../Bolt\".position + Vector3.UP * 1.2)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cutscenes-in-godot-2-s2-3.jpg",
+          "see": "Bolt stays in the middle, but the turns are hard.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Remember the point that was seen last, and move it only a part of the way.",
+          "where": "Script ▸ camera.gd ▸ _process",
+          "image": "/learning/photo/godot/cutscenes-in-godot-2-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var seen := Vector3.UP\n\nfunc _process(delta):\n\tvar goal: Vector3 = $\"../Bolt\".position + Vector3.UP * 1.2\n\tseen = seen.lerp(goal, 1.0 - exp(-2.5 * delta))\n\tlook_at(seen)"
+          },
+          "caption": [
+            "A person behind a camera reacts a little later. So remember the point that was seen last, and move it only a part of the way."
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cutscenes-in-godot-2-s2-4.jpg",
+          "see": "The camera follows softly, and never jerks.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "When Bolt turns around, he moves away from the middle for a moment, and then comes back.",
+      "mistakes": [
+        {
+          "problem": "The camera follows much too late.",
+          "fix": "Make the 2.5 larger. With 8, it is nearly hard again."
+        },
+        {
+          "problem": "Red text about look_at and the same position.",
+          "fix": "The camera stands exactly at the point that it should look at. Move it away."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the camera not look straight at Bolt?",
+      "options": [
+        "A small delay feels like a person behind the camera",
+        "look_at is too slow for moving things",
+        "The robot would become too large in the picture"
+      ],
+      "correct": 0,
+      "explanation": "It also hides small, hard turns.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find look_at?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ CanvasLayer",
+        "Script ▸ camera.gd ▸ look_at",
+        "Project ▸ Project Settings ▸ General"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ camera.gd ▸ look_at. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "Attach a script to Camera. Look at the chest of Bolt in every picture.",
+        "Press F6.",
+        "Remember the point that was seen last, and move it only a part of the way."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. Attach a script to Camera. Look at the chest of Bolt in every picture. 3. Press F6. 4. Remember the point that was seen last, and move it only a part of the way.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cutscenes-in-godot-2-s2.zip"
+}

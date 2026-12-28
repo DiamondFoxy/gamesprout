@@ -127,6 +127,17 @@ const courses = {
     "memory-leak": "8-s2",
     "project-settings": "9-s2",
   },
+  "cutscenes-in-godot": {
+    cut: "1-s1",
+    "close-up": "1-s2",
+    camera: "2-s1",
+    "follow-camera": "2-s2",
+    "camera-path": "3-s1",
+    dialogue: "5-s1",
+    transition: "6-s1",
+    "screen-shake": "7-s2",
+    "skip-button": "8-s2",
+  },
   "physics-in-godot": {
     rigidbody: "1-s1",
     "gravity-scale": "1-s2",

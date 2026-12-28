@@ -55,7 +55,7 @@ const topicCourses = {
   "Artificial intelligence": ["enemy-ai-behavior-trees", "boss-battle-design"],
   Multiplayer: ["multiplayer-basics"],
   Optimization: ["optimization-in-godot", "optimization-performance"],
-  Cinematics: ["subtitles-in-godot", "shaders-vfx"],
+  Cinematics: ["cutscenes-in-godot", "subtitles-in-godot"],
   "Game publishing": ["publishing-monetization", "your-first-game-jam"],
 };
 const data = JSON.parse(
@@ -115,6 +115,7 @@ const longerCourses = [
   ["sound-effects-in-audacity", 1],
   ["godot-4-fundamentals", 4],
   ["physics-in-godot", 1],
+  ["cutscenes-in-godot", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");

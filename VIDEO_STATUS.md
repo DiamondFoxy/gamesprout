@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 564   |
-| Recorded task videos                             | 316   |
-| Checked task videos                              | 316   |
+| Tasks                                            | 580   |
+| Recorded task videos                             | 332   |
+| Checked task videos                              | 332   |
 | Tasks without a video                            | 248   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -330,6 +330,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `physics-in-godot-7-s2`: Fast and quiet bodies: Let bodies sleep (49 s)
 - `physics-in-godot-8-s1`: The cannon game: Build a cannon (48 s)
 - `physics-in-godot-8-s2`: The cannon game: Finish the game (72 s)
+- `cutscenes-in-godot-1-s1`: Cuts and shots: Cut to another camera (41 s)
+- `cutscenes-in-godot-1-s2`: Cuts and shots: Build three shot sizes (52 s)
+- `cutscenes-in-godot-2-s1`: Moving cameras: Move in softly (41 s)
+- `cutscenes-in-godot-2-s2`: Moving cameras: Follow somebody (58 s)
+- `cutscenes-in-godot-3-s1`: Keyframes: Fly with keyframes (42 s)
+- `cutscenes-in-godot-3-s2`: Keyframes: Put a cut into the animation (41 s)
+- `cutscenes-in-godot-4-s1`: Actors: Walk to a mark (52 s)
+- `cutscenes-in-godot-4-s2`: Actors: Turn to each other (48 s)
+- `cutscenes-in-godot-5-s1`: Dialogue: Let them talk (42 s)
+- `cutscenes-in-godot-5-s2`: Dialogue: Cut with the speaker (63 s)
+- `cutscenes-in-godot-6-s1`: Mood: Open the curtain (47 s)
+- `cutscenes-in-godot-6-s2`: Mood: Change day into night (45 s)
+- `cutscenes-in-godot-7-s1`: Sound and weight: Let picture and sound meet (41 s)
+- `cutscenes-in-godot-7-s2`: Sound and weight: Make it heavy (47 s)
+- `cutscenes-in-godot-8-s1`: In your game: From the game into the film (62 s)
+- `cutscenes-in-godot-8-s2`: In your game: Let players skip it (50 s)
 
 ## Recorded, but not complete
 

@@ -61,7 +61,7 @@ const plan = [
       "3D Lighting in Godot",
     ],
   ],
-  ["Cutscenes and cinematics", 8, []],
+  ["Cutscenes and cinematics", 8, ["Cutscenes in Godot"]],
   [
     "SFX and game audio",
     5,

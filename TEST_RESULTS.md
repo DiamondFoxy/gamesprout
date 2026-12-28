@@ -5,10 +5,10 @@ Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 899 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 916 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,103 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,119 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Cutscenes in Godot** (checkpoint 076)
+
+- The scenes were first run by a script that took pictures at chosen times. This showed two cameras that saw the back or the side of a head, and they were moved.
+- The skipping was tested with nine runs: once without, and eight times with Escape at different moments, also in slow motion and near the end. In all nine, both robots, the star, the camera, the time and the sound were the same in the end.
+- In a first version, Escape after the end of the scene would have left the screen black. The script now asks if the scene is still running, and the lesson explains why.
+- All videos were looked at from start to end. The four videos with sound were measured. The bang touched full level, so it was made quieter in the sound file and in the videos.
+- In the full run, one new test failed on both screen sizes: a search for "skip cutscene" did not find the lesson. Its description now has the word cutscene, and 86 related tests were repeated and passed.
 
 **Physics in Godot** (checkpoint 075)
 

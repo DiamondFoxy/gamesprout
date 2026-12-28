@@ -1,0 +1,173 @@
+{
+  "id": "cutscenes-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Dialogue: Cut with the speaker",
+  "parent": "cutscenes-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Show who is speaking, and keep both robots on their own side.",
+    "why": "In a dialogue, the picture changes between the speakers. There is one rule: never jump over the line between them. Otherwise nobody knows any more who looks at whom.",
+    "result": "A dialogue in which both robots really seem to look at each other.",
+    "image": "/learning/tasks/cutscenes-in-godot-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes, write a short script and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "180-degree rule",
+      "breadcrumb": [["Scene dock", "Main", "OnRust"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/cutscenes-in-godot-5-s2-3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/introduction_to_3d.html",
+      "highlight": [
+        {
+          "label": "Position",
+          "box": [92.11, 30.69, 6.56, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cutscenes-in-godot-5-s2-1.jpg",
+          "see": "Four lines, and always the same picture from far away.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Let say cut to the camera of the speaker.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/cutscenes-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tget_node(\"On\" + who).make_current()"
+          },
+          "caption": [
+            "There are two more cameras, OnBolt and OnRust. One new line in say cuts to the one who speaks."
+          ]
+        },
+        {
+          "action": "Press F6 and watch in which direction both look.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cutscenes-in-godot-5-s2-2.jpg",
+          "see": "Both look to the same side. This feels wrong.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Think of a line from Bolt to Rust. OnBolt stands before it, and OnRust behind it.",
+          "where": "3D view",
+          "image": "/learning/photo/godot/cutscenes-in-godot-5-s2-step4.jpg",
+          "caption": [
+            "Think of a line through both of them. All cameras have to stay on one side of it. This is the 180-degree rule."
+          ]
+        },
+        {
+          "action": "Select OnRust. Set Z of Position to 1.3, and Y of Rotation to -66.5.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/cutscenes-in-godot-5-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [92.11, 30.69, 6.56, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/cutscenes-in-godot-5-s2-4.jpg",
+              "caption": ["Rotation"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cutscenes-in-godot-5-s2-5.jpg",
+          "see": "Bolt looks to the right, and Rust to the left.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Bolt is always on the left side of the picture, and Rust on the right one, also when you see only one of them.",
+      "mistakes": [
+        {
+          "problem": "Red text: Node not found: OnBolt.",
+          "fix": "The name in the text has to be the name of the camera, with On before it. Large letters count."
+        },
+        {
+          "problem": "The camera shows the back of a head.",
+          "fix": "The rotation still belongs to the old place. Set both, position and rotation."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the 180-degree rule say?",
+      "options": [
+        "All cameras stay on one side of the line between the actors",
+        "A camera must never turn by more than half a circle",
+        "After each cut, the camera moves to the opposite side"
+      ],
+      "correct": 0,
+      "explanation": "So everybody keeps looking in the same direction, from cut to cut.",
+      "review": 0
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find 180-degree rule?",
+      "options": [
+        "Scene dock ▸ Main ▸ OnRust",
+        "Script ▸ crates.gd",
+        "Script ▸ ruin.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ Main ▸ OnRust. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "Let say cut to the camera of the speaker.",
+        "Press F6 and watch in which direction both look.",
+        "Think of a line from Bolt to Rust. OnBolt stands before it, and OnRust behind it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. Let say cut to the camera of the speaker. 3. Press F6 and watch in which direction both look. 4. Think of a line from Bolt to Rust. OnBolt stands before it, and OnRust behind it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cutscenes-in-godot-5-s2.zip"
+}

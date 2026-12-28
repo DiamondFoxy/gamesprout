@@ -187,6 +187,26 @@ const wave = {
       low(hiss(0.25, 63), 2600).map((v, i) => v * fade(i / RATE, 0.001, 0.02)),
     );
   },
+  // A falling star: a whistle that gets lower and louder for exactly 1.6 seconds.
+  fall: () => {
+    let turn = 0;
+    return make(1.6, (t) => {
+      turn += (1900 - 1250 * (t / 1.6) ** 2) / RATE;
+      return Math.sin(TAU * turn) * (0.15 + 0.85 * (t / 1.6) ** 2);
+    }).map((v, i, all) => v * Math.min(1, (all.length - i) / 200));
+  },
+  boom: () => {
+    let turn = 0;
+    return sum(
+      make(1.6, (t) => {
+        turn += (38 + 90 * Math.exp(-t / 0.05)) / RATE;
+        return 1.6 * Math.sin(TAU * turn) * fade(t, 0.001, 0.4);
+      }),
+      low(hiss(1.6, 87), (t) => 300 + 2600 * Math.exp(-t / 0.12)).map(
+        (v, i) => v * 2 * fade(i / RATE, 0.001, 0.35),
+      ),
+    );
+  },
   bell: () =>
     make(2.6, (t) =>
       [
@@ -281,6 +301,8 @@ const levels = {
   hover: 0.4,
   swing: 0.5,
   hit: 0.6,
+  fall: 0.3,
+  boom: 0.6,
   press: 0.45,
   wind: 0.35,
   bird1: 0.3,

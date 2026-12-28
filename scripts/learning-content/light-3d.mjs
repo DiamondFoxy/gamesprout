@@ -11,6 +11,7 @@ const materials = {
   wood: ["0.6, 0.38, 0.18", 0.8],
   dark: ["0.12, 0.12, 0.15", 0.6],
   robot: ["0.25, 0.5, 0.75", 0.45],
+  rust: ["0.8, 0.42, 0.18", 0.55],
   joint: ["0.85, 0.85, 0.88", 0.4],
   eye: ["0.1, 0.1, 0.1", 0.5, 0, "0.4, 1, 0.9", 2],
   grass: ["0.36, 0.52, 0.24", 1],
@@ -31,8 +32,8 @@ const material = (id) => {
       : "")
   );
 };
-const v = (list) => `Vector3(${list.join(", ")})`;
-const turn = (list) =>
+export const v = (list) => `Vector3(${list.join(", ")})`;
+export const turn = (list) =>
   v(list.map((degrees) => +((degrees * Math.PI) / 180).toFixed(5)));
 export const node = (name, type, props = [], parent = ".") =>
   [`[node name="${name}" type="${type}" parent="${parent}"]`, ...props].join(
@@ -217,7 +218,7 @@ const lamp = (energy = 3, more = []) =>
     ...more,
   ]);
 
-const tree = (n, x, z) => [
+export const tree = (n, x, z) => [
   thing("Trunk" + n, "tube", [0.35, 1.4], [x, 0.7, z], "wood"),
   thing("Leaves" + n, "cone", [2, 2.6], [x, 2.5, z], "leaf"),
 ];

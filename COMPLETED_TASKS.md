@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 076 (28 December 2026)
+
+**Cutscenes in Godot**
+
+- A new course with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8: cuts and sizes of shots, soft and following cameras, keyframes, actors with marks, dialogue and the 180-degree rule, bars, fades and night, sound, shaking and slow motion, and a scene that starts in a game and can be skipped.
+- Every task has a project to download, at its start and at its end. The robots, the yard and the two sounds of the star were made for this course.
+- An introduction, 4 chapters, a final test and a final project. This is the 18th complete course, and the first one about cutscenes.
+- Nine terms of the glossary got a picture from this course.
+
 ## Checkpoint 075 (28 December 2026)
 
 **Physics in Godot**

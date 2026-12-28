@@ -17,6 +17,7 @@ import hitboxes from "./tutorials-hitboxes.mjs";
 import soundGodot from "./tutorials-sound-godot.mjs";
 import optimize from "./tutorials-optimize.mjs";
 import worlds from "./tutorials-worlds.mjs";
+import cutscenes from "./tutorials-cutscenes.mjs";
 import physics from "./tutorials-physics.mjs";
 import captions from "./tutorials-captions.mjs";
 import characters from "./tutorials-characters.mjs";
@@ -99,6 +100,7 @@ export const media = {
     ...soundGodot,
     ...optimize,
     ...worlds,
+    ...cutscenes,
     ...physics,
     ...captions,
     ...blender,
