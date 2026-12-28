@@ -1,0 +1,159 @@
+{
+  "id": "physics-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Fast and quiet bodies: Let bodies sleep",
+  "parent": "physics-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Count how many of 40 crates Godot still works on.",
+    "why": "A level can hold hundreds of crates, as long as most of them rest. Those who know this do not wake them for nothing.",
+    "result": "A number that goes from 40 to nearly 0.",
+    "image": "/learning/tasks/physics-in-godot-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "sleeping",
+      "breadcrumb": [["Script", "main.gd", "sleeping"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/physics-in-godot-7-s2-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html#class-rigidbody2d-property-sleeping"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-7-s2-1.jpg",
+          "see": "40 crates fall and then lie still.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd and count the bodies that do not sleep.",
+          "where": "Script ▸ main.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-7-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\nfunc _physics_process(_delta):\n\tvar awake := 0\n\tfor body in get_children():\n\t\tif body is RigidBody2D and not body.sleeping:\n\t\t\tawake += 1"
+          },
+          "caption": [
+            "Go through all children. A rigid body that rests for a while falls asleep, and then sleeping is true."
+          ]
+        },
+        {
+          "action": "Write the number on the label.",
+          "where": "Script ▸ main.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-7-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Awake.text = \"Awake: %d\" % awake"
+          },
+          "caption": ["Write the number on the label."]
+        },
+        {
+          "action": "Push the last crate with the space bar.",
+          "where": "Script ▸ main.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-7-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif Input.is_action_just_pressed(\"ui_accept\"):\n\t\tget_child(-1).apply_central_impulse(Vector2(300, -500))"
+          },
+          "caption": ["The space bar pushes the last crate, the one on top."]
+        },
+        {
+          "action": "Press F6 and wait for three seconds.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-7-s2-2.jpg",
+          "see": "Awake: 40, and then nearly 0.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press the space bar.",
+          "where": "Game window",
+          "image": "/learning/photo/godot/physics-in-godot-7-s2-step6.jpg",
+          "see": "The number jumps to 5, the crates of this tower. One stays awake: it falls out of the picture and never rests.",
+          "caption": [
+            "One push wakes only this tower, because its crates touch each other. So never move bodies in every tick without a reason: they could never sleep."
+          ]
+        }
+      ],
+      "check": "The number stays low as long as nobody touches the towers.",
+      "mistakes": [
+        {
+          "problem": "The number stays at 40.",
+          "fix": "Something moves the bodies in every tick, or Can Sleep is off under Deactivation."
+        },
+        {
+          "problem": "A sleeping crate hangs in the air.",
+          "fix": "The thing below it was removed without a touch. Set sleeping to false for the crates around it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What wakes a sleeping body?",
+      "options": [
+        "A touch or a push",
+        "The next frame",
+        "A look at it with the camera"
+      ],
+      "correct": 0,
+      "explanation": "Until then, Godot leaves it out, and that saves time.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find sleeping?",
+      "options": [
+        "Scene dock ▸ + ▸ MultiplayerSpawner",
+        "Scene dock ▸ + ▸ MultiplayerSynchronizer",
+        "Script ▸ main.gd ▸ sleeping"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ sleeping. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "Open main.gd and count the bodies that do not sleep.",
+        "Write the number on the label.",
+        "Push the last crate with the space bar."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. Open main.gd and count the bodies that do not sleep. 3. Write the number on the label. 4. Push the last crate with the space bar.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-7-s2.zip"
+}

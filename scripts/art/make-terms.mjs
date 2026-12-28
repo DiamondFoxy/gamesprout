@@ -474,6 +474,50 @@ export const diagrams = {
       0.25,
     ) +
     `<rect x="230" y="90" width="200" height="180" fill="none" stroke="${G}" stroke-width="4" stroke-dasharray="10 8"/>`,
+  bounciness:
+    line(90, 290, 550, 290, D, 5) +
+    range(4, (i) => {
+      const [x, wide] = [
+        [150, 0],
+        [150, 150],
+        [300, 110],
+        [410, 80],
+      ][i];
+      const high = 210 * 0.6 ** i;
+      return i
+        ? plot(x, 290, wide, high, (t) => 4 * t * (1 - t), B) +
+            text(
+              x + wide / 2,
+              278 - high,
+              Math.round(100 * 0.6 ** i) + "%",
+              T,
+              18,
+            )
+        : line(x, 80, x, 280, G, 4, "8 10") + dot(x, 72, G, 13);
+    }) +
+    text(320, 330, "each jump is lower than the one before", D, 18),
+  impulse:
+    text(180, 60, "impulse", G) +
+    text(460, 60, "force", O) +
+    line(70, 270, 290, 270) +
+    line(350, 270, 570, 270) +
+    `<rect x="110" y="100" width="12" height="170" fill="${G}"/>` +
+    range(
+      12,
+      (i) =>
+        `<rect x="${362 + i * 17}" y="230" width="9" height="40" fill="${O}"/>`,
+    ) +
+    text(180, 304, "one kick", D, 18) +
+    text(460, 304, "a little in every tick", D, 18),
+  joint:
+    line(200, 60, 440, 60, D, 6) +
+    line(320, 60, 440, 230, B, 6) +
+    line(320, 60, 200, 230, D, 3, "8 10") +
+    dot(320, 60, G, 12) +
+    dot(440, 236, O, 26) +
+    `<circle cx="200" cy="236" r="26" fill="none" stroke="${D}" stroke-width="3" stroke-dasharray="8 8"/>` +
+    text(320, 38, "pin", G) +
+    text(320, 326, "the distance stays the same", D, 18),
   torque:
     dot(180, 180, D, 12) +
     line(180, 180, 480, 180, B, 14) +

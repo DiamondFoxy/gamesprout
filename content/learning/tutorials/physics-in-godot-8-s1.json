@@ -1,0 +1,154 @@
+{
+  "id": "physics-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "The cannon game: Build a cannon",
+  "parent": "physics-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Turn a cannon with two keys, load it with the space bar, and shoot.",
+    "why": "Aiming, loading and letting go is a complete small game. All that you learned about pushes comes together here.",
+    "result": "A cannon with a bar for its power.",
+    "image": "/learning/tasks/physics-in-godot-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "transform.x",
+      "breadcrumb": [["Script", "cannon.gd", "transform.x"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/physics-in-godot-8-s1-step4.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/matrices_and_transforms.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open cannon.gd. Turn the cannon with the up and down keys, between flat and steep.",
+          "where": "Script ▸ cannon.gd",
+          "image": "/learning/photo/godot/physics-in-godot-8-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const BALL := preload(\"res://ball.tscn\")\nvar power := 0.0\n\nfunc _physics_process(delta):\n\trotation += Input.get_axis(\"ui_up\", \"ui_down\") * delta\n\trotation = clampf(rotation, -1.2, 0.0)"
+          },
+          "caption": [
+            "Now a game: a cannon, crates and slimes. The up and down keys turn the barrel. clampf keeps it between flat and steep."
+          ]
+        },
+        {
+          "action": "Let the power grow while the space bar is held, and shoot when it is released.",
+          "where": "Script ▸ cannon.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif Input.is_action_pressed(\"ui_accept\"):\n\t\tpower = minf(power + 900.0 * delta, 1300.0)\n\telif power > 0.0:\n\t\tshoot()"
+          },
+          "caption": [
+            "While the space bar is held, the power grows. When it is released, the cannon shoots."
+          ]
+        },
+        {
+          "action": "Show the power with the red bar.",
+          "where": "Script ▸ cannon.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Power.scale.x = power / 1300.0"
+          },
+          "caption": [
+            "A red bar shows the power. It is only scaled in its width."
+          ]
+        },
+        {
+          "action": "Make a ball in front of the barrel, and give it its speed.",
+          "where": "Script ▸ cannon.gd ▸ shoot",
+          "image": "/learning/photo/godot/physics-in-godot-8-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func shoot():\n\tvar ball := BALL.instantiate()\n\tball.position = position + transform.x * 60.0\n\tball.linear_velocity = transform.x * power\n\tadd_sibling(ball)\n\tpower = 0.0"
+          },
+          "caption": [
+            "shoot makes a ball in front of the barrel. transform.x is the direction in which the cannon looks."
+          ]
+        },
+        {
+          "action": "Press F6. Shoot once with a short press, and once with a long one.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-8-s1-1.jpg",
+          "see": "The longer you hold, the further the ball flies.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The ball always leaves the cannon in the direction of its barrel.",
+      "mistakes": [
+        {
+          "problem": "The ball flies to the right, no matter where the cannon looks.",
+          "fix": "Use transform.x and not Vector2.RIGHT. It turns together with the cannon."
+        },
+        {
+          "problem": "The cannon shoots without an end.",
+          "fix": "The power is not set back to 0 after the shot."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is transform.x?",
+      "options": [
+        "The direction to which the node looks",
+        "The distance of the node from the left edge",
+        "The width of the node in pixels"
+      ],
+      "correct": 0,
+      "explanation": "It turns with the node. For a node that is not turned, it points to the right.",
+      "review": 0
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find transform.x?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ RigidBody2D",
+        "Script ▸ cannon.gd ▸ transform.x",
+        "Inspector ▸ Physics Material Override ▸ Bounce"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ cannon.gd ▸ transform.x. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open cannon.gd. Turn the cannon with the up and down keys, between flat and steep.",
+        "Let the power grow while the space bar is held, and shoot when it is released.",
+        "Show the power with the red bar.",
+        "Make a ball in front of the barrel, and give it its speed."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open cannon.gd. Turn the cannon with the up and down keys, between flat and steep. 2. Let the power grow while the space bar is held, and shoot when it is released. 3. Show the power with the red bar. 4. Make a ball in front of the barrel, and give it its speed.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-8-s1.zip"
+}

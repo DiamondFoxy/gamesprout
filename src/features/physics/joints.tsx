@@ -80,7 +80,12 @@ export function Joints({ shown }: { shown: boolean }) {
   const [joint, setJoint] = useState(start);
   const [run, setRun] = useState(0);
   const [reached, setReached] = useState<number[]>([]);
-  const pull = usePull<Point>();
+  const pull = usePull<
+    Point & {
+      /** The newest joint. On a busy phone, the picture is still older. */
+      joint: Joint;
+    }
+  >();
   const result = useMemo(() => letGo(joint), [joint]);
   const { time, setTime, playing, setPlaying } = usePlayback(
     seconds,
@@ -122,7 +127,8 @@ export function Joints({ shown }: { shown: boolean }) {
     return { x, y };
   }
   const drop = (event: PointerEvent) => {
-    if (pull.drop(event)) show(joint);
+    const from = pull.drop(event);
+    if (from) show(from.joint);
   };
 
   const spring = joint.kind === "spring";
@@ -195,20 +201,24 @@ export function Joints({ shown }: { shown: boolean }) {
                 onPointerDown={(event) => {
                   const { x, y } = place(event);
                   // The crate stays under the finger where it was taken.
-                  if (pull.take(event, () => ({ x: at.x - x, y: at.y - y })))
-                    show(change(joint, { x: at.x, y: at.y }), true);
+                  const taken = change(joint, { x: at.x, y: at.y });
+                  if (
+                    pull.take(event, () => ({
+                      ...{ x: at.x - x, y: at.y - y },
+                      joint: taken,
+                    }))
+                  )
+                    show(taken, true);
                 }}
                 onPointerMove={(event) => {
                   const from = pull.from(event);
                   if (!from) return;
                   const { x, y } = place(event);
-                  show(
-                    change(joint, {
-                      x: x + from.x,
-                      y: y + from.y,
-                    }),
-                    true,
-                  );
+                  from.joint = change(from.joint, {
+                    x: x + from.x,
+                    y: y + from.y,
+                  });
+                  show(from.joint, true);
                 }}
                 onPointerUp={drop}
                 onLostPointerCapture={drop}

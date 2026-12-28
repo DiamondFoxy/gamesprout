@@ -1,0 +1,146 @@
+{
+  "id": "physics-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Joints: Build a bridge with a script",
+  "parent": "physics-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Join nine planks into a bridge that gives way when something lands on it.",
+    "why": "Chains and bridges need the same joint again and again. A loop does this without a mistake, and a longer bridge is only another number.",
+    "result": "A hanging bridge that carries two crates.",
+    "image": "/learning/tasks/physics-in-godot-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "node_a and node_b",
+      "breadcrumb": [["Script", "main.gd", "PinJoint2D.new()"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/physics-in-godot-5-s2-step4.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_joint2d.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at plank.tscn: a RigidBody2D, 56 pixels wide. Then open main.gd.",
+          "where": "FileSystem dock ▸ plank.tscn",
+          "image": "/learning/photo/godot/physics-in-godot-5-s2-step1.jpg",
+          "caption": [
+            "A bridge between two walls is a chain of planks. Placing ten pins by hand is boring, so a script does it."
+          ]
+        },
+        {
+          "action": "Make nine planks side by side. The first neighbour is the left wall.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/physics-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PLANK := preload(\"res://plank.tscn\")\n\nfunc _ready():\n\tvar before: PhysicsBody2D = $Left\n\tfor i in 9:\n\t\tvar plank := PLANK.instantiate()\n\t\tplank.position = Vector2(256 + i * 56, 247)\n\t\tadd_child(plank)"
+          },
+          "caption": [
+            "Nine planks, each 56 pixels wide, side by side. The first neighbour is the left wall."
+          ]
+        },
+        {
+          "action": "Pin each plank to the one before it, and the last one to the right wall.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/physics-in-godot-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tpin(before, plank, 228 + i * 56)\n\t\tbefore = plank\n\tpin(before, $Right, 732)"
+          },
+          "caption": [
+            "Each plank is pinned to the one before it. The last one is pinned to the right wall."
+          ]
+        },
+        {
+          "action": "Write the function that makes one joint.",
+          "where": "Script ▸ main.gd ▸ pin",
+          "image": "/learning/photo/godot/physics-in-godot-5-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func pin(a: Node, b: Node, x: float):\n\tvar joint := PinJoint2D.new()\n\tjoint.position = Vector2(x, 247)\n\tadd_child(joint)\n\tjoint.node_a = a.get_path()\n\tjoint.node_b = b.get_path()"
+          },
+          "caption": [
+            "The function makes a PinJoint2D at the edge between both, and names the two bodies."
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-5-s2-1.jpg",
+          "see": "Two crates land on the bridge. It bends, and it holds.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The bridge hangs lower where the crates lie, and no plank falls down.",
+      "mistakes": [
+        {
+          "problem": "The planks fall down one by one.",
+          "fix": "The joint was not added to the scene, or node_a was set before add_child."
+        },
+        {
+          "problem": "The planks jump around wildly.",
+          "fix": "Two planks push each other away. Their shapes must be a little smaller than the distance, here 54 of 56 pixels."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Nine planks hang between two walls. How many joints are needed?",
+      "options": ["Ten", "Nine", "Eighteen"],
+      "correct": 0,
+      "explanation": "One before each plank, and one more after the last one.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find node_a and node_b?",
+      "options": [
+        "Script ▸ main.gd ▸ PinJoint2D.new()",
+        "Scene dock ▸ Sprite2D",
+        "Scene dock ▸ + ▸ AnimationPlayer"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ PinJoint2D.new(). It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at plank.tscn: a RigidBody2D, 56 pixels wide. Then open main.gd.",
+        "Make nine planks side by side. The first neighbour is the left wall.",
+        "Pin each plank to the one before it, and the last one to the right wall.",
+        "Write the function that makes one joint."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at plank.tscn: a RigidBody2D, 56 pixels wide. Then open main.gd. 2. Make nine planks side by side. The first neighbour is the left wall. 3. Pin each plank to the one before it, and the last one to the right wall. 4. Write the function that makes one joint.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-5-s2.zip"
+}

@@ -1,0 +1,158 @@
+{
+  "id": "physics-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Hits: Break it",
+  "parent": "physics-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let a vase burst into six shards, but only at a hard hit.",
+    "why": "Things that break make a world feel real. The trick is simple: take the whole thing away, and put pieces in its place.",
+    "result": "The vase from high up breaks, and the one from low down stays whole.",
+    "image": "/learning/tasks/physics-in-godot-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "call_deferred",
+      "breadcrumb": [["Script", "vase.gd", "call_deferred"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/physics-in-godot-4-s2-step4.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_callable.html#class-callable-method-call-deferred"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at shard.tscn: a small RigidBody2D. Then open vase.gd.",
+          "where": "FileSystem dock ▸ shard.tscn",
+          "image": "/learning/photo/godot/physics-in-godot-4-s2-step1.jpg",
+          "caption": [
+            "Two vases: one falls from high up, the other one from low. Only a hard hit should break one. The shard is a scene of its own."
+          ]
+        },
+        {
+          "action": "Load the shard below the first line.",
+          "where": "Script ▸ vase.gd",
+          "image": "/learning/photo/godot/physics-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SHARD := preload(\"res://shard.tscn\")"
+          },
+          "caption": ["Load the shard at the beginning of the script."]
+        },
+        {
+          "action": "Put this in the place of pass. A soft hit ends here.",
+          "where": "Script ▸ vase.gd ▸ _on_body_entered",
+          "image": "/learning/photo/godot/physics-in-godot-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif speed < 500.0:\n\t\treturn"
+          },
+          "caption": [
+            "Below 500, nothing happens. The vase from low down is slower."
+          ]
+        },
+        {
+          "action": "Make six shards, and let each one fly away from the middle.",
+          "where": "Script ▸ vase.gd ▸ _on_body_entered",
+          "image": "/learning/photo/godot/physics-in-godot-4-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor i in 6:\n\t\tvar way := Vector2.UP.rotated(-1.2 + i * 0.5)\n\t\tvar shard := SHARD.instantiate()\n\t\tshard.position = position + way * 20.0\n\t\tshard.linear_velocity = way * 250.0\n\t\tadd_sibling.call_deferred(shard)"
+          },
+          "caption": [
+            "Make six shards in a half circle, and give each one a speed away from the middle. call_deferred waits until the physics is ready."
+          ]
+        },
+        {
+          "action": "Remove the vase itself.",
+          "where": "Script ▸ vase.gd ▸ _on_body_entered",
+          "image": "/learning/photo/godot/physics-in-godot-4-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tqueue_free()"
+          },
+          "caption": ["The whole vase disappears."]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-4-s2-1.jpg",
+          "see": "Six blue shards fly apart. The other vase is whole.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "In the Remote view of the Scene dock, the first vase is gone while the game runs.",
+      "mistakes": [
+        {
+          "problem": "Red text: Can't change this state while flushing queries.",
+          "fix": "New bodies were added in the middle of the physics. Use add_sibling.call_deferred instead of add_sibling."
+        },
+        {
+          "problem": "Both vases break, or none.",
+          "fix": "Compare the 500 with the numbers from the first task, and choose one in between."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does call_deferred do?",
+      "options": [
+        "It waits with a call until the physics is ready",
+        "It makes a call two times as fast",
+        "It repeats a call until it works"
+      ],
+      "correct": 0,
+      "explanation": "While Godot works out hits, bodies must not be added.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find call_deferred?",
+      "options": [
+        "Script ▸ vase.gd ▸ call_deferred",
+        "Scene dock ▸ + ▸ TileMapLayer",
+        "Inspector ▸ Enemies By Depth ▸ New Curve"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ vase.gd ▸ call_deferred. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at shard.tscn: a small RigidBody2D. Then open vase.gd.",
+        "Load the shard below the first line.",
+        "Put this in the place of pass. A soft hit ends here.",
+        "Make six shards, and let each one fly away from the middle."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at shard.tscn: a small RigidBody2D. Then open vase.gd. 2. Load the shard below the first line. 3. Put this in the place of pass. A soft hit ends here. 4. Make six shards, and let each one fly away from the middle.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-4-s2.zip"
+}

@@ -1,0 +1,164 @@
+{
+  "id": "physics-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Falling: Let things fall differently",
+  "parent": "physics-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Make a safe heavy, let a balloon rise and a parcel glide.",
+    "why": "Everybody expects heavy things to fall faster. They do not, neither in Godot nor in a room without air. Three settings give each thing its own way of falling.",
+    "result": "Four things that begin at once, and move in three different ways.",
+    "image": "/learning/tasks/physics-in-godot-1-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Gravity Scale",
+      "breadcrumb": [["Inspector", "RigidBody2D", "Gravity Scale"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/physics-in-godot-1-s2-4.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html",
+      "highlight": [
+        {
+          "label": "Gravity Scale",
+          "box": [88.28, 34.58, 10.39, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and watch which thing is on the ground first.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-1-s2-1.jpg",
+          "see": "Safe, crate and parcel fall equally fast.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Safe, set Mass to 50, and run it again.",
+          "where": "Inspector ▸ Mass",
+          "image": "/learning/photo/godot/physics-in-godot-1-s2-2.jpg",
+          "see": "The safe is not faster than before.",
+          "highlight": [
+            {
+              "label": "Mass",
+              "box": [88.28, 25.83, 10.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-1-s2-3.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        },
+        {
+          "action": "Select Balloon and set Gravity Scale to -0.1.",
+          "where": "Inspector ▸ Gravity Scale",
+          "image": "/learning/photo/godot/physics-in-godot-1-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Gravity Scale",
+              "box": [88.28, 34.58, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Select Parcel, open Linear, and set Damp to 5.",
+          "where": "Inspector ▸ Linear ▸ Damp",
+          "image": "/learning/photo/godot/physics-in-godot-1-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Damp",
+              "box": [88.75, 65.97, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-1-s2-6.jpg",
+          "see": "Two fall together, one glides, and one flies away.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The safe and the crate land at the same moment, although one is fifty times heavier.",
+      "mistakes": [
+        {
+          "problem": "The balloon shoots up like a rocket.",
+          "fix": "The number is too large. -1 is as strong as normal gravity, only upwards. A balloon needs -0.1."
+        },
+        {
+          "problem": "The parcel hangs in the air.",
+          "fix": "The Damp is much too high. The final speed is about 980 divided by this number."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A safe has fifty times the mass of a crate. Both fall from the same height. What happens?",
+      "options": [
+        "Both land at the same time",
+        "The safe lands first",
+        "The crate lands first, because it is light"
+      ],
+      "correct": 0,
+      "explanation": "Gravity pulls harder at the safe, but the safe is also harder to move. Both cancel out.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Gravity Scale?",
+      "options": [
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D",
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight2D",
+        "Inspector ▸ RigidBody2D ▸ Gravity Scale"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ RigidBody2D ▸ Gravity Scale. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and watch which thing is on the ground first.",
+        "Select Safe, set Mass to 50, and run it again.",
+        "Select Balloon and set Gravity Scale to -0.1.",
+        "Select Parcel, open Linear, and set Damp to 5."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and watch which thing is on the ground first. 2. Select Safe, set Mass to 50, and run it again. 3. Select Balloon and set Gravity Scale to -0.1. 4. Select Parcel, open Linear, and set Damp to 5.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-1-s2.zip"
+}

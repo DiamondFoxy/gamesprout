@@ -28,42 +28,47 @@ export const pictures = {
 };
 
 /** Joins nodes to a scene, and finds the pictures, scripts and scenes that it needs. */
-const scene = (nodes, own = [], root = '[node name="Main" type="Node2D"]') => {
-  const text = [...own, root, ...nodes].join("\n\n");
-  const used = (end) => [
-    ...new Set(
-      [
-        ...text.matchAll(new RegExp(`ExtResource\\("(\\w+)${end}"\\)`, "g")),
-      ].map((match) => match[1]),
-    ),
-  ];
-  const line = (type, file, id) =>
-    `[ext_resource type="${type}" path="res://${file}" id="${id}"]`;
-  const needs = [
-    ...Object.keys(pictures)
-      .map((file) => file.slice(0, -4))
-      .filter((id) => text.includes(`ExtResource("${id}")`))
-      .map((id) => line("Texture2D", id + ".svg", id)),
-    ...used("_script").map((id) => line("Script", id + ".gd", id + "_script")),
-    ...used("_scene").map((id) =>
-      line("PackedScene", id + ".tscn", id + "_scene"),
-    ),
-  ];
-  return (
-    ["[gd_scene format=3]", needs.join("\n"), text]
-      .filter(Boolean)
-      .join("\n\n") + "\n"
-  );
-};
-const copy = (name, id, x, y, parent = ".") =>
+export const sceneWith =
+  (pictures) =>
+  (nodes, own = [], root = '[node name="Main" type="Node2D"]') => {
+    const text = [...own, root, ...nodes].join("\n\n");
+    const used = (end) => [
+      ...new Set(
+        [
+          ...text.matchAll(new RegExp(`ExtResource\\("(\\w+)${end}"\\)`, "g")),
+        ].map((match) => match[1]),
+      ),
+    ];
+    const line = (type, file, id) =>
+      `[ext_resource type="${type}" path="res://${file}" id="${id}"]`;
+    const needs = [
+      ...Object.keys(pictures)
+        .map((file) => file.slice(0, -4))
+        .filter((id) => text.includes(`ExtResource("${id}")`))
+        .map((id) => line("Texture2D", id + ".svg", id)),
+      ...used("_script").map((id) =>
+        line("Script", id + ".gd", id + "_script"),
+      ),
+      ...used("_scene").map((id) =>
+        line("PackedScene", id + ".tscn", id + "_scene"),
+      ),
+    ];
+    return (
+      ["[gd_scene format=3]", needs.join("\n"), text]
+        .filter(Boolean)
+        .join("\n\n") + "\n"
+    );
+  };
+const scene = sceneWith(pictures);
+export const copy = (name, id, x, y, parent = ".") =>
   `[node name="${name}" parent="${parent}" instance=ExtResource("${id}_scene")]\n${at(x, y)}`;
-const sky = (width) =>
+export const sky = (width) =>
   node(
     "Sky",
     "ColorRect",
     `offset_right = ${width}.0\noffset_bottom = 540.0\nmouse_filter = 2\ncolor = Color(0.62, 0.8, 0.93, 1)`,
   );
-const ground = (width) => [
+export const ground = (width) => [
   node("Ground", "StaticBody2D", at(width / 2, 490)),
   look(
     "ground",

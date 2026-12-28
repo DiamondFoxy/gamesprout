@@ -1,0 +1,177 @@
+{
+  "id": "physics-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "The cannon game: Finish the game",
+  "parent": "physics-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Let the slimes vanish at a hard hit, count them, and end the game.",
+    "why": "A game needs an aim. Here, every part tells the next one: the hit tells the slime, and the slime tells the game.",
+    "result": "A small game that you can win and begin again.",
+    "image": "/learning/tasks/physics-in-godot-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Signals of many nodes",
+      "breadcrumb": [["Script", "main.gd", "_ready"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/physics-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open slime.gd and add a signal.",
+          "where": "Script ▸ slime.gd",
+          "image": "/learning/photo/godot/physics-in-godot-8-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "signal gone"
+          },
+          "caption": [
+            "The slimes should feel a hit. In slime.gd, add a signal. It tells the game that this one is gone."
+          ]
+        },
+        {
+          "action": "Let the slime vanish when it was hit harder than 200. Write body instead of _body.",
+          "where": "Script ▸ slime.gd ▸ _on_body_entered",
+          "image": "/learning/photo/godot/physics-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_body_entered(body):\n\tif body is RigidBody2D:\n\t\tspeed = maxf(speed, body.linear_velocity.length())\n\tif speed > 200.0:\n\t\tvanish()\n\nfunc vanish():\n\tif not is_queued_for_deletion():\n\t\tgone.emit()\n\t\tqueue_free()"
+          },
+          "caption": [
+            "It counts if the slime was fast, or the thing that hit it. At more than 200, it vanishes."
+          ]
+        },
+        {
+          "action": "Let it vanish, too, when it falls out of the picture.",
+          "where": "Script ▸ slime.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif position.y > 600.0:\n\t\tvanish()"
+          },
+          "caption": [
+            "One that falls out of the picture is gone, too. Otherwise nobody could win."
+          ]
+        },
+        {
+          "action": "Attach a script to Main. Count the slimes, and listen to each of them.",
+          "where": "Scene dock ▸ Main ▸ Attach Script",
+          "image": "/learning/photo/godot/physics-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var left := 0\n\nfunc _ready():\n\tfor slime in $Slimes.get_children():\n\t\tslime.gone.connect(_on_slime_gone)\n\t\tleft += 1"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Count down, and show it.",
+          "where": "Script ▸ main.gd ▸ _on_slime_gone",
+          "image": "/learning/photo/godot/physics-in-godot-8-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_slime_gone():\n\tleft -= 1\n\t$Text.text = \"Slimes: %d\" % left\n\tif left == 0:\n\t\t$Text.text = \"You did it! Press R\""
+          },
+          "caption": ["One less, and a new text. With none left, you have won."]
+        },
+        {
+          "action": "Begin again with R. Then press F6 and play.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/physics-in-godot-8-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_key_input(event):\n\tif event.pressed and event.keycode == KEY_R:\n\t\tget_tree().reload_current_scene()"
+          },
+          "see": "You did it! Press R",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "With R, all crates and slimes are back in their places.",
+      "mistakes": [
+        {
+          "problem": "The slimes vanish at the start.",
+          "fix": "They fall a little when the game begins. Place them directly on the crates, or raise the 200."
+        },
+        {
+          "problem": "The game counts too far, down to -1.",
+          "fix": "A slime was counted twice. The question is_queued_for_deletion in vanish prevents this."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How does Main know that a slime is gone?",
+      "options": [
+        "The slime sends a signal",
+        "Main looks at all slimes in every frame",
+        "The ball tells it to Main"
+      ],
+      "correct": 0,
+      "explanation": "So a slime needs to know nothing about the game, and works in every level.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Signals of many nodes?",
+      "options": [
+        "Inspector ▸ Physics Material Override ▸ Bounce",
+        "Script ▸ main.gd ▸ _ready",
+        "Script ▸ ball.gd ▸ apply_central_impulse"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _ready. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open slime.gd and add a signal.",
+        "Let the slime vanish when it was hit harder than 200. Write body instead of _body.",
+        "Let it vanish, too, when it falls out of the picture.",
+        "Attach a script to Main. Count the slimes, and listen to each of them."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open slime.gd and add a signal. 2. Let the slime vanish when it was hit harder than 200. Write body instead of _body. 3. Let it vanish, too, when it falls out of the picture. 4. Attach a script to Main. Count the slimes, and listen to each of them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-8-s2.zip"
+}

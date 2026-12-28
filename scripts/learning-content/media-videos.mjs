@@ -27,6 +27,15 @@ const shows = {
   "Typed variables": "Four types",
   "and, or and match": "Both must be true",
   "Resource and @export": "Item",
+  // Physics in Godot
+  apply_central_impulse: 3,
+  apply_central_force: 2,
+  call_deferred: 4,
+  PinJoint2D: 2,
+  "node_a and node_b": 4,
+  get_slide_collision: 3,
+  sleeping: 2,
+  "transform.x": 4,
   // Blender for Games
   "3D Viewport": 2,
   "Move, Rotate, Scale": 3,

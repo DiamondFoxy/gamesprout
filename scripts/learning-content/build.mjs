@@ -41,7 +41,11 @@ const topicCourses = {
   Programming: ["c-for-game-developers", "gdscript-for-beginners"],
   "Game engines": ["unity-2d-starter-path", "godot-4-fundamentals"],
   Mathematics: ["c-for-game-developers", "build-your-own-engine"],
-  Physics: ["hitboxes-in-godot", "unity-3d-third-person-game"],
+  Physics: [
+    "physics-in-godot",
+    "hitboxes-in-godot",
+    "unity-3d-third-person-game",
+  ],
   Animation: ["animation-in-blender-and-godot", "2d-game-art-animation"],
   Modeling: ["character-modeling-in-blender", "blender-for-games"],
   Textures: ["model-and-texture-optimization", "shaders-vfx"],
@@ -110,6 +114,7 @@ const longerCourses = [
   ["model-and-texture-optimization", 1],
   ["sound-effects-in-audacity", 1],
   ["godot-4-fundamentals", 4],
+  ["physics-in-godot", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");

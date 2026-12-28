@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 075 (28 December 2026)
+
+**Physics in Godot**
+
+- A new course with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8: falling and mass, bounce and friction, impulses and forces, hits and breaking, joints, a hero who pushes and a wind that lifts, fast and sleeping bodies, and a cannon game.
+- Every task has a project to download, at its start and at its end. The pictures of crates, balls, vases and the cannon were drawn for this course.
+- An introduction, 4 chapters, a final test and a final project. This is the 17th complete course.
+- Three new diagrams for the glossary, and nine terms got a picture from this course.
+- A mistake in the app was found and corrected: a quick pull in the bones and joints labs was partly lost when the phone was busy.
+
 ## Checkpoint 074 (27 December 2026)
 
 **Blender for Games is complete**

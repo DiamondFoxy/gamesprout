@@ -1,0 +1,185 @@
+{
+  "id": "physics-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Hero and wind: Make a wind",
+  "parent": "physics-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Build a place in which everything is lifted up.",
+    "why": "Fans, water, deep space and magic all work in the same way: in this area, another gravity counts.",
+    "result": "A fan that throws a crate into the air.",
+    "image": "/learning/tasks/physics-in-godot-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Space Override",
+      "breadcrumb": [["Inspector", "Area2D", "Gravity", "Space Override"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/physics-in-godot-6-s2-5.jpg",
+      "notes": "Combine adds to the normal gravity, and Replace takes its place. For a level in space, use an area with Replace and a Gravity of 0.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area2d.html",
+      "highlight": [
+        {
+          "label": "Space Override",
+          "box": [88.75, 42.08, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add an Area2D to Main and name it Wind. Set its Position to 600 and 270.",
+          "where": "Scene dock ▸ Main ▸ +",
+          "image": "/learning/photo/godot/physics-in-godot-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-6-s2-2.jpg",
+              "caption": ["Position"]
+            }
+          ]
+        },
+        {
+          "action": "Add a CollisionShape2D with a RectangleShape2D. Its Size is 128 and 340.",
+          "where": "Scene dock ▸ Wind ▸ +",
+          "image": "/learning/photo/godot/physics-in-godot-6-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Shape",
+              "box": [96.33, 25.83, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-6-s2-4.jpg",
+              "caption": ["Size"]
+            }
+          ]
+        },
+        {
+          "action": "Select Wind, open Gravity, and set Space Override to Combine.",
+          "where": "Inspector ▸ Gravity ▸ Space Override",
+          "image": "/learning/photo/godot/physics-in-godot-6-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Space Override",
+              "box": [88.75, 42.08, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Set the Y of Direction to -1, and Gravity to 1500.",
+          "where": "Inspector ▸ Gravity ▸ Direction",
+          "image": "/learning/photo/godot/physics-in-godot-6-s2-6.jpg",
+          "highlight": [
+            {
+              "label": "Direction",
+              "box": [88.75, 55.42, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-6-s2-7.jpg",
+              "caption": ["Gravity"]
+            }
+          ]
+        },
+        {
+          "action": "Open Linear Damp. Set Space Override to Combine, and Linear Damp to 1.",
+          "where": "Inspector ▸ Linear Damp ▸ Space Override",
+          "image": "/learning/photo/godot/physics-in-godot-6-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "Linear Damp",
+              "box": [88.75, 71.81, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and push the crate onto the fan.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-6-s2-9.jpg",
+          "see": "The crate flies up and lands on the other side.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The hero can walk through the wind, and is not lifted.",
+      "mistakes": [
+        {
+          "problem": "The crate gets lighter, but does not rise.",
+          "fix": "The gravity of the area has to be larger than the normal 980."
+        },
+        {
+          "problem": "Nothing happens in the wind.",
+          "fix": "Space Override is still Disabled, or the area has no shape."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "An area should feel like deep space. What do you set?",
+      "options": [
+        "Replace, with a Gravity of 0",
+        "Combine, with a Gravity of 0",
+        "Disabled, with a Gravity of 980"
+      ],
+      "correct": 0,
+      "explanation": "Combine with 0 adds nothing, so everything would fall as before.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Space Override?",
+      "options": [
+        "Script ▸ main.gd",
+        "Scene dock ▸ Main ▸ + ▸ AudioStreamPlayer",
+        "Inspector ▸ Area2D ▸ Gravity ▸ Space Override"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Area2D ▸ Gravity ▸ Space Override. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add an Area2D to Main and name it Wind. Set its Position to 600 and 270.",
+        "Add a CollisionShape2D with a RectangleShape2D. Its Size is 128 and 340.",
+        "Select Wind, open Gravity, and set Space Override to Combine.",
+        "Set the Y of Direction to -1, and Gravity to 1500."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add an Area2D to Main and name it Wind. Set its Position to 600 and 270. 2. Add a CollisionShape2D with a RectangleShape2D. Its Size is 128 and 340. 3. Select Wind, open Gravity, and set Space Override to Combine. 4. Set the Y of Direction to -1, and Gravity to 1500.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-6-s2.zip"
+}

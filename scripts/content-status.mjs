@@ -49,7 +49,7 @@ const plan = [
     8,
     ["2D Game Art & Animation", "Animation in Blender and Godot"],
   ],
-  ["Physics and game mechanics", 8, ["Hitboxes in Godot"]],
+  ["Physics and game mechanics", 8, ["Hitboxes in Godot", "Physics in Godot"]],
   [
     "Lighting, graphics and shaders",
     8,

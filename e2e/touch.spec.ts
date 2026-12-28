@@ -93,6 +93,47 @@ test("a keyframe is moved with a finger", async ({ page }) => {
   expect(await value(page, "Keyframe time")).toBeGreaterThan(1.2);
 });
 
+/**
+ * A busy phone gets the last move and the letting go before it has drawn anything. The
+ * thing must stay where the finger was, and not jump back to the last picture.
+ */
+for (const [name, path, picture, target, slide] of [
+  ["arm", "animation?tab=bones", ".arm", ".limb", "Upper arm"],
+  ["crate", "physics?tab=joints", ".work-room svg", "svg .held", "Sideways"],
+])
+  test(`a quick pull of the ${name} is not lost`, async ({ page }) => {
+    await open(page, path, picture);
+    const before = await value(page, slide);
+    const thing = page.locator(target).first();
+    const from = await middle(thing);
+    await page.mouse.move(from.x, from.y);
+    await thing.evaluate((element) =>
+      element.addEventListener("pointerdown", (event) => {
+        const { pointerId, clientX, clientY } = event as PointerEvent;
+        setTimeout(() => {
+          for (const [type, moved] of [
+            ["pointermove", 20],
+            ["pointermove", 60],
+            ["pointerup", 60],
+          ] as const)
+            element.dispatchEvent(
+              new PointerEvent(type, {
+                ...{ pointerId, bubbles: true, isPrimary: true },
+                clientX: clientX + moved,
+                clientY: clientY - moved,
+              }),
+            );
+        }, 50);
+      }),
+    );
+    await page.mouse.down();
+    await page.waitForTimeout(300);
+    expect(Math.abs((await value(page, slide)) - before)).toBeGreaterThan(
+      slide === "Upper arm" ? 15 : 0.3,
+    );
+    await page.mouse.up();
+  });
+
 test("bones and the hand are pulled with a finger", async ({ page }) => {
   await open(page, "animation?tab=bones", ".arm");
   const finger = await touch(page);

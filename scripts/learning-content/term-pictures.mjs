@@ -127,6 +127,17 @@ const courses = {
     "memory-leak": "8-s2",
     "project-settings": "9-s2",
   },
+  "physics-in-godot": {
+    rigidbody: "1-s1",
+    "gravity-scale": "1-s2",
+    "physics-material": "2-s1",
+    friction: "2-s2",
+    force: "3-s2",
+    collision: "4-s1",
+    "kinematic-body": "6-s1",
+    gravity: "6-s2",
+    "continuous-collision-detection": "7-s1",
+  },
   "sound-effects-in-audacity": {
     waveform: "1-s1",
     transient: "2-s1",

@@ -1,0 +1,50 @@
+intro: Crates that tip over, balls that jump, bridges that bend: with physics, a world answers to the player. In this course you learn it in Godot, one number at a time, and end with a cannon game that can be won.
+learn: Build bodies that fall, bounce and slide as they should | Push things once with an impulse, or all the time with a force | Measure a hit, and let something break | Join bodies to ropes and bridges, and change gravity in one place | Stop bodies that are too fast, and let resting ones sleep
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps
+before: You know nodes, scenes and the Inspector, for example from Godot 4 Fundamentals | You can read a short script. The course GDScript for Beginners teaches it
+# Falling, bouncing and sliding | 1-2 | bounciness | rigidbody, mass, friction
+what: A rigid body is a thing that Godot moves by itself. You give it a picture, a shape and a few numbers.
+when: Use it for everything that falls, rolls or can be pushed. The ground and walls are static bodies, because they never move.
+how: Gravity makes all things equally fast, no matter how heavy they are. Bounce says how much speed is left after a hit, and the smaller friction of two surfaces decides if something slides.
+stuck: Something falls through the ground? One of both has no shape. Everything slides? You changed the ramp and not the block.
+fast: Simple shapes are cheap. A rectangle or a circle is mostly enough, also for a detailed picture.
+sum: Move the body, and never its children | Mass only counts when things push each other | Bounce and friction belong to a PhysicsMaterial
+work: Build a ramp with five things that behave differently: a stone, a rubber ball, a balloon, a feather and a piece of soap.
+# Pushes and hits | 3-4 | impulse | impulse, force, collision
+what: An impulse is one short kick. A force pushes again in every tick. A contact tells you that two bodies have touched.
+when: Kicks, jumps and explosions are impulses. Motors, wind and magnets are forces. Ask for contacts when a hit has to do something.
+how: An impulse is shared out over the mass. A force has to be larger than mass times 980 to lift something. The signal body_entered arrives after a hit, so remember the speed before it.
+stuck: The signal never comes? Contact Monitor needs Max Contacts Reported above 0. Red text about flushing queries? Add new bodies with call_deferred.
+fast: Switch contacts on only for bodies that need them. Take shards away again after a few seconds.
+sum: Up is minus in 2D | Three times the mass needs three times the kick | Break a thing by putting its pieces in its place
+work: Let the vase play a sound that is louder when the hit is harder.
+# Joints, heroes and wind | 5-6 | joint | joint, kinematic-body, gravity-scale
+what: A joint ties two bodies together at one point. A hero is moved by your script, and an area can have its own gravity.
+when: Doors, ropes, wheels and bridges need joints. Use an area for wind, water and magnets.
+how: The joint lies at the point around which things turn. After move_and_slide, the hero gets a list of all touches, and can push each of them.
+stuck: The ball falls in spite of its joint? One of both nodes is empty. The crate flies away with the hero? The limit for its speed is missing.
+fast: Build long chains with a loop. The fewer parts a rope has, the calmer it hangs.
+sum: Nine planks need ten joints | A CharacterBody2D pushes only what you tell it to push | Combine adds to gravity, and Replace takes its place
+work: Build a door that the hero can push open, and that falls shut by itself.
+# Speed, rest and the game | 7-8 | tunneling | tunneling, continuous-collision-detection, physics-engine
+what: Physics works in steps, 60 in each second. Between two steps, nobody looks.
+when: Think of it as soon as something flies faster than its target is thick, or when there are hundreds of bodies.
+how: Speed divided by 60 is the jump in one tick. Continuous CD also looks at the way in between. Bodies that rest fall asleep, and cost nearly nothing.
+stuck: Nothing sleeps? Something moves the bodies in every tick. A crate hangs in the air? It sleeps, and nobody touched it when its support was removed.
+fast: Use Continuous CD only for bullets and fast balls. Remove what falls out of the picture.
+sum: 9000 pixels in a second are 150 in a tick | A touch wakes a body | Signals tell the game what has happened
+work: Give your cannon only five balls. Show how many are left, and end the game when they are gone.
+? A crate falls through the ground. What is the most likely reason? | It has no shape | Its picture is too small | Its mass is too large | Only shapes can touch each other. | 1
+? How do you let a balloon rise slowly? | With a small negative Gravity Scale | With a Mass below 1 | With a Bounce above 1 | The minus turns gravity around, and a small number makes it soft. | 1
+? Two surfaces have a friction of 1 and 0.2. Which one counts? | 0.2 | 1 | 0.6, the middle of both | The smaller number decides. | 2
+? Which one fits to a jump? | An impulse | A force in every tick | A joint to the ground | A jump is one short push. | 3
+? A thing has a mass of 2. How strong must a force be to lift it? | More than 1960 | More than 490 | More than 2 | Gravity pulls with 980 for each unit of mass. | 3
+? Why is the speed of a body small inside of body_entered? | The hit is already over | The signal comes too early | Speed is only counted in the air | Remember it in every tick, before the hit. | 4
+? What does a PinJoint2D keep the same? | The distance of a body to the pin | The speed of both bodies | The angle between both bodies | So a body can only turn around this point. | 5
+? A hero walks against a crate, and it does not move. What is missing? | A push in the script of the hero | A larger picture for the crate | A Contact Monitor at the crate | A CharacterBody2D only stops at things. | 6
+? A ball flies through a thin wall. What helps? | Continuous CD at the ball | A higher mass of the wall | More friction between both | Then Godot also looks at the way between two ticks. | 7
+? What does it mean when a body sleeps? | Godot leaves it out until it is touched | It cannot be seen any more | It has been deleted from the scene | This saves time with many bodies. | 7
+project: A physics game of your own | physics-in-godot-8-s2
+brief: Turn the cannon game into your own. Build at least two levels in which players have to think, not only shoot. Somebody who does not know the game should understand it without your help.
+must: Each level needs another idea, such as a bridge, a wind or a wrecking ball | At least three kinds of material behave differently, for example stone, wood and ice | Something breaks at a hard hit, and stays whole at a soft one | At least one joint holds something together | The number of shots is limited, and can be seen | The game can be won and lost, and R begins again | No ball flies through a wall | The project runs with F5 from start to end without a red message
+extra: Sounds that get louder with the strength of a hit | A level in space, with another gravity | A slow camera at the last hit

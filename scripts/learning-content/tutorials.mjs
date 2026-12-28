@@ -16,6 +16,7 @@ import hitboxes from "./tutorials-hitboxes.mjs";
 import soundGodot from "./tutorials-sound-godot.mjs";
 import optimize from "./tutorials-optimize.mjs";
 import worlds from "./tutorials-worlds.mjs";
+import physics from "./tutorials-physics.mjs";
 import captions from "./tutorials-captions.mjs";
 import characters from "./tutorials-characters.mjs";
 import animation from "./tutorials-animation.mjs";
@@ -48,6 +49,7 @@ export const tutorials = {
   ...soundGodot,
   ...optimize,
   ...worlds,
+  ...physics,
   ...captions,
   ...characters,
   ...animation,

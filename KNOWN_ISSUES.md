@@ -49,6 +49,12 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Physics in Godot**
+
+- The course works in 2D. The same ideas count in 3D, but no task shows it.
+- Godot does not promise the same result on every computer. So a pile can tip over in another way than in the video.
+- Things that fall out of the picture are only removed in the last task.
+
 **Blender for Games**
 
 - The video for the export shows glTF and Godot. The FBX settings for Unity were tried with the first version of the crate, without handles and lock. Unreal was not tried.
@@ -71,7 +77,7 @@
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 319 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 308 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

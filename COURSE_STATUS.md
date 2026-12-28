@@ -6,14 +6,14 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| **Complete courses**                          | 16   | 100 to 150        |
-| All courses that can be learned               | 43   |                   |
-| Lessons in the courses                        | 266  |                   |
+| **Complete courses**                          | 17   | 100 to 150        |
+| All courses that can be learned               | 44   |                   |
+| Lessons in the courses                        | 274  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 548  | about 1,200       |
-| Task videos                                   | 300  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 564  | about 1,200       |
+| Task videos                                   | 316  | one for each task |
 | Glossary terms                                | 594  | 500               |
-| Engine and software pictures                  | 2172 |                   |
+| Engine and software pictures                  | 2272 |                   |
 
 ## By category
 
@@ -29,7 +29,7 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Clickteam Fusion 2.5           | 0        | 1   | 8    | Clickteam Fusion Starter                                                                                             |
 | Blender and character modeling | 2        | 2   | 10   | **Blender for Games**, **Character Modeling in Blender**                                                             |
 | Cascadeur and animation        | 1        | 2   | 8    | 2D Game Art & Animation, **Animation in Blender and Godot**                                                          |
-| Physics and game mechanics     | 1        | 1   | 8    | **Hitboxes in Godot**                                                                                                |
+| Physics and game mechanics     | 2        | 2   | 8    | **Hitboxes in Godot**, **Physics in Godot**                                                                          |
 | Lighting, graphics and shaders | 2        | 5   | 8    | Shaders & VFX, Intro to Pixel Art, Tilemaps & World Building, **2D Lighting in Godot**, **3D Lighting in Godot**     |
 | Cutscenes and cinematics       | 0        | 0   | 8    | none                                                                                                                 |
 | SFX and game audio             | 2        | 3   | 5    | Game Audio Basics, **Sound in Godot**, **Sound Effects in Audacity**                                                 |
@@ -39,4 +39,4 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Publishing and marketing       | 0        | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                        |
 | Subtitles and accessibility    | 1        | 1   | 3    | **Subtitles in Godot**                                                                                               |
 | Visual Studio Code             | 1        | 1   | 2    | **Visual Studio Code for Games**                                                                                     |
-| **Total**                      | 16       | 43  | 152  |                                                                                                                      |
+| **Total**                      | 17       | 44  | 152  |                                                                                                                      |

@@ -1,0 +1,169 @@
+{
+  "id": "physics-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Pushes: Fly a rocket",
+  "parent": "physics-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Push a rocket as long as a key is held, and steer it.",
+    "why": "A motor, the wind and a magnet push all the time. For them there is a force, which is added again in every tick.",
+    "result": "A rocket that you keep in the air with short bursts.",
+    "image": "/learning/tasks/physics-in-godot-3-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "apply_central_force",
+      "breadcrumb": [["Script", "rocket.gd", "apply_central_force"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/physics-in-godot-3-s2-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html#class-rigidbody2d-method-apply-central-force"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Rocket and attach a script without a template.",
+          "where": "Scene dock ▸ Rocket ▸ Attach Script",
+          "image": "/learning/photo/godot/physics-in-godot-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Push it up while the up key is held, and show the flame.",
+          "where": "Script ▸ rocket.gd",
+          "image": "/learning/photo/godot/physics-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const THRUST := 500.0\n\nfunc _physics_process(_delta):\n\tvar on := Input.is_action_pressed(\"ui_up\")\n\t$Flame.visible = on\n\tif on:\n\t\tapply_central_force(Vector2.UP * THRUST)"
+          },
+          "caption": [
+            "apply_central_force works in every tick of the physics. The flame shows when the motor is on."
+          ]
+        },
+        {
+          "action": "Press F6 and hold the up key.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-3-s2-2.jpg",
+          "see": "The flame burns, but the rocket stays on the ground.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Gravity pulls with 980. Set THRUST to 1600 and try again.",
+          "where": "Script ▸ rocket.gd",
+          "image": "/learning/photo/godot/physics-in-godot-3-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const THRUST := 1600.0"
+          },
+          "see": "The rocket takes off.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add two lines that push it to the side.",
+          "where": "Script ▸ rocket.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-3-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar side := Input.get_axis(\"ui_left\", \"ui_right\")\n\tapply_central_force(Vector2.RIGHT * side * 500.0)"
+          },
+          "caption": [
+            "Two more lines push it to the side, with the left and right keys."
+          ]
+        },
+        {
+          "action": "Press F6. Hold the up key only for short moments, and steer with left and right.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-3-s2-4.jpg",
+          "see": "The rocket hovers, and moves to the side.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "When you let go of all keys, the rocket still rises for a moment, and then falls.",
+      "mistakes": [
+        {
+          "problem": "The rocket does not take off.",
+          "fix": "The force has to be larger than its mass times 980."
+        },
+        {
+          "problem": "The rocket turns and lies down.",
+          "fix": "Lock Rotation is off. You find it in the Inspector under Deactivation."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the difference between an impulse and a force?",
+      "options": [
+        "An impulse works once, and a force in every tick",
+        "An impulse is for heavy things, and a force for light ones",
+        "An impulse goes up, and a force goes to the side"
+      ],
+      "correct": 0,
+      "explanation": "A kick is an impulse, and a motor is a force.",
+      "review": 0
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find apply_central_force?",
+      "options": [
+        "Script ▸ meadow.gd",
+        "Script ▸ rocket.gd ▸ apply_central_force",
+        "Script ▸ far.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ rocket.gd ▸ apply_central_force. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Rocket and attach a script without a template.",
+        "Push it up while the up key is held, and show the flame.",
+        "Press F6 and hold the up key.",
+        "Gravity pulls with 980. Set THRUST to 1600 and try again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Rocket and attach a script without a template. 2. Push it up while the up key is held, and show the flame. 3. Press F6 and hold the up key. 4. Gravity pulls with 980. Set THRUST to 1600 and try again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-3-s2.zip"
+}

@@ -28,11 +28,15 @@ export function usePull<T>() {
     /** What `take` kept, but only for the finger that pulls. */
     from: (event: PointerEvent) =>
       held.current?.finger === event.pointerId ? held.current.from : undefined,
-    /** Lets go. Also when a call or the browser takes the finger away. */
+    /**
+     * Lets go. Also when a call or the browser takes the finger away. Gives back
+     * what `take` kept, for the finger that pulled.
+     */
     drop(event: PointerEvent) {
-      if (held.current?.finger !== event.pointerId) return false;
+      if (held.current?.finger !== event.pointerId) return undefined;
+      const { from } = held.current;
       held.current = undefined;
-      return true;
+      return from;
     },
   };
 }

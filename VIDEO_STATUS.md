@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 548   |
-| Recorded task videos                             | 300   |
-| Checked task videos                              | 300   |
+| Tasks                                            | 564   |
+| Recorded task videos                             | 316   |
+| Checked task videos                              | 316   |
 | Tasks without a video                            | 248   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -314,6 +314,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `sound-effects-in-audacity-7-s2`: Loudness: Bring all sounds to one loudness (34 s)
 - `sound-effects-in-audacity-8-s1`: Export: Export for a game (36 s)
 - `sound-effects-in-audacity-8-s2`: Export: Export many sounds at once (31 s)
+- `physics-in-godot-1-s1`: Falling: Let crates fall (77 s)
+- `physics-in-godot-1-s2`: Falling: Let things fall differently (51 s)
+- `physics-in-godot-2-s1`: Bounce and friction: Make a ball bounce (41 s)
+- `physics-in-godot-2-s2`: Bounce and friction: Let things slide (46 s)
+- `physics-in-godot-3-s1`: Pushes: Kick a ball (67 s)
+- `physics-in-godot-3-s2`: Pushes: Fly a rocket (55 s)
+- `physics-in-godot-4-s1`: Hits: Measure a hit (46 s)
+- `physics-in-godot-4-s2`: Hits: Break it (40 s)
+- `physics-in-godot-5-s1`: Joints: Hang a wrecking ball (50 s)
+- `physics-in-godot-5-s2`: Joints: Build a bridge with a script (43 s)
+- `physics-in-godot-6-s1`: Hero and wind: Let the hero push crates (42 s)
+- `physics-in-godot-6-s2`: Hero and wind: Make a wind (66 s)
+- `physics-in-godot-7-s1`: Fast and quiet bodies: Stop a fast ball (55 s)
+- `physics-in-godot-7-s2`: Fast and quiet bodies: Let bodies sleep (49 s)
+- `physics-in-godot-8-s1`: The cannon game: Build a cannon (48 s)
+- `physics-in-godot-8-s2`: The cannon game: Finish the game (72 s)
 
 ## Recorded, but not complete
 

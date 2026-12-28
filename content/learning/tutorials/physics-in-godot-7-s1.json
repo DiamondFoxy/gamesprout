@@ -1,0 +1,154 @@
+{
+  "id": "physics-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Fast and quiet bodies: Stop a fast ball",
+  "parent": "physics-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Find out why a fast ball flies through a wall, and prevent it.",
+    "why": "This mistake is in nearly every game with bullets. It has a name, tunneling, and it can be explained with one division.",
+    "result": "A thin wall that holds the fastest ball.",
+    "image": "/learning/tasks/physics-in-godot-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Continuous CD",
+      "breadcrumb": [["Inspector", "RigidBody2D", "Solver", "Continuous CD"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/physics-in-godot-7-s1-3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html#class-rigidbody2d-property-continuous-cd",
+      "highlight": [
+        {
+          "label": "Continuous CD",
+          "box": [88.75, 53.47, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and then the space bar.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-7-s1-1.jpg",
+          "see": "The ball flies through the wall.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd and look at the speed: 9000 pixels in a second.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/physics-in-godot-7-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tball.linear_velocity = Vector2(9000, 0)"
+          },
+          "highlight": [
+            {
+              "label": "The speed",
+              "box": [23.83, 43.19, 32.58, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Divide it by the 60 ticks of a second. The ball jumps 150 pixels at once, and the wall has 8.",
+          "where": "Your notes",
+          "image": "/learning/photo/godot/physics-in-godot-7-s1-step3.jpg",
+          "caption": [
+            "So it jumps 150 pixels at once, and the wall has only 8. In one tick it is before the wall, and in the next one behind it."
+          ]
+        },
+        {
+          "action": "Open ball.tscn and select Ball. Open Solver, set Continuous CD to Cast Ray, and save.",
+          "where": "Inspector ▸ Solver ▸ Continuous CD",
+          "image": "/learning/photo/godot/physics-in-godot-7-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Continuous CD",
+              "box": [88.75, 53.47, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Go back to main, press F6, and shoot again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-7-s1-4.jpg",
+          "see": "The ball stops at the wall and falls down.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Shoot ten times. No ball gets through.",
+      "mistakes": [
+        {
+          "problem": "The ball still gets through.",
+          "fix": "ball.tscn was not saved. The star beside its name in the tab shows this."
+        },
+        {
+          "problem": "The game gets slower with many balls.",
+          "fix": "Use Continuous CD only for fast and small things. For real bullets, a ray is even cheaper."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A ball flies 6000 pixels in a second. How far does it jump in one of 60 ticks?",
+      "options": ["100 pixels", "60 pixels", "6000 pixels"],
+      "correct": 0,
+      "explanation": "6000 divided by 60. Every wall that is thinner can be missed.",
+      "review": 0
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Continuous CD?",
+      "options": [
+        "Script editor",
+        "Scene dock ▸ + ▸ MultiplayerSpawner",
+        "Inspector ▸ RigidBody2D ▸ Solver ▸ Continuous CD"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ RigidBody2D ▸ Solver ▸ Continuous CD. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and then the space bar.",
+        "Open main.gd and look at the speed: 9000 pixels in a second.",
+        "Divide it by the 60 ticks of a second. The ball jumps 150 pixels at once, and the wall has 8.",
+        "Open ball.tscn and select Ball. Open Solver, set Continuous CD to Cast Ray, and save."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and then the space bar. 2. Open main.gd and look at the speed: 9000 pixels in a second. 3. Divide it by the 60 ticks of a second. The ball jumps 150 pixels at once, and the wall has 8. 4. Open ball.tscn and select Ball. Open Solver, set Continuous CD to Cast Ray, and save.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-7-s1.zip"
+}

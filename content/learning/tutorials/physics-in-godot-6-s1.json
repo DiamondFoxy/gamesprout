@@ -1,0 +1,152 @@
+{
+  "id": "physics-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Hero and wind: Let the hero push crates",
+  "parent": "physics-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Give the hero the strength to move a crate, but not too fast.",
+    "why": "A CharacterBody2D follows your script and not the physics. So a crate is a wall for it, until you write the push yourself.",
+    "result": "A hero who pushes a crate in front of him at walking speed.",
+    "image": "/learning/tasks/physics-in-godot-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "get_slide_collision",
+      "breadcrumb": [["Script", "hero.gd", "get_slide_collision"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/physics-in-godot-6-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and walk to the right.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-6-s1-1.jpg",
+          "see": "The hero stops at the crate.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open hero.gd. Write down the strength of a push, and the highest speed.",
+          "where": "Script ▸ hero.gd",
+          "image": "/learning/photo/godot/physics-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PUSH := 20.0\nconst LIMIT := 150.0"
+          },
+          "caption": ["How strong is the hero, and how fast may a crate get?"]
+        },
+        {
+          "action": "After move_and_slide, go through everything that the hero has touched.",
+          "where": "Script ▸ hero.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor i in get_slide_collision_count():\n\t\tvar hit := get_slide_collision(i)\n\t\tvar body := hit.get_collider()"
+          },
+          "caption": [
+            "After move_and_slide, Godot knows everything that the hero has touched. Go through this list."
+          ]
+        },
+        {
+          "action": "Push it when it is a rigid body, and still slow.",
+          "where": "Script ▸ hero.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif body is RigidBody2D and body.linear_velocity.length() < LIMIT:\n\t\t\tbody.apply_central_impulse(Vector2(-hit.get_normal().x * PUSH, 0))"
+          },
+          "caption": [
+            "Is it a rigid body, and still slow? Then push it to the side. Without the limit, the crate would get faster and faster."
+          ]
+        },
+        {
+          "action": "Press F6 and push.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-6-s1-2.jpg",
+          "see": "The crate slides along in front of the hero.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The crate stops soon after you let go of the key, because of its friction.",
+      "mistakes": [
+        {
+          "problem": "The crate shoots out of the picture, and takes the hero along.",
+          "fix": "The part with LIMIT is missing. Each touch adds a push, and there are several in every tick."
+        },
+        {
+          "problem": "The crate jumps when the hero stands on it.",
+          "fix": "Only the sideways part may push. This is why the second number is 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does a CharacterBody2D not push a crate by itself?",
+      "options": [
+        "Your script moves it, and not the physics",
+        "It is lighter than every rigid body",
+        "It has no shape for hits"
+      ],
+      "correct": 0,
+      "explanation": "It only stops at things. Pushing them is up to you.",
+      "review": 0
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find get_slide_collision?",
+      "options": [
+        "Debug ▸ Visible Collision Shapes",
+        "Script ▸ main.gd",
+        "Script ▸ hero.gd ▸ get_slide_collision"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ hero.gd ▸ get_slide_collision. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and walk to the right.",
+        "Open hero.gd. Write down the strength of a push, and the highest speed.",
+        "After move_and_slide, go through everything that the hero has touched.",
+        "Push it when it is a rigid body, and still slow."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and walk to the right. 2. Open hero.gd. Write down the strength of a push, and the highest speed. 3. After move_and_slide, go through everything that the hero has touched. 4. Push it when it is a rigid body, and still slow.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-6-s1.zip"
+}

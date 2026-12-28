@@ -64,7 +64,14 @@ function Limb({
 export function Bones() {
   const [arm, setArm] = useState(start);
   const [reached, setReached] = useState<number[]>([]);
-  const pull = usePull<{ part: Part; x: number; y: number; angle: number }>();
+  const pull = usePull<{
+    part: Part;
+    x: number;
+    y: number;
+    angle: number;
+    /** The newest arm. On a busy phone, the picture is still older. */
+    arm: Arm;
+  }>();
   const { elbow, hand } = forward(arm);
   const pulling = arm.mode === "pull";
   const touching = touches(arm);
@@ -89,7 +96,8 @@ export function Bones() {
     return { x, y: -y };
   }
   const drop = (event: PointerEvent) => {
-    if (pull.drop(event)) show(arm);
+    const from = pull.drop(event);
+    if (from) show(from.arm);
   };
   const grab = (part: Part) => ({
     ref: noScroll,
@@ -98,6 +106,7 @@ export function Bones() {
       // The arm stays under the finger where it was taken.
       pull.take(event, () => ({
         part,
+        arm,
         x: hand.x - at.x,
         y: hand.y - at.y,
         angle:
@@ -110,11 +119,15 @@ export function Bones() {
       const from = pull.from(event);
       if (!from) return;
       const at = place(event);
-      if (pulling)
-        show(change(arm, { x: at.x + from.x, y: at.y + from.y }), true);
-      else if (from.part === "upper")
-        show(turnTo(arm, "upper", angle(shoulder, at) + from.angle), true);
-      else show(turnTo(arm, "lower", angle(elbow, at) + from.angle), true);
+      const upper = from.part === "upper";
+      from.arm = pulling
+        ? change(from.arm, { x: at.x + from.x, y: at.y + from.y })
+        : turnTo(
+            from.arm,
+            upper ? "upper" : "lower",
+            angle(upper ? shoulder : elbow, at) + from.angle,
+          );
+      show(from.arm, true);
     },
     onPointerUp: drop,
     onLostPointerCapture: drop,

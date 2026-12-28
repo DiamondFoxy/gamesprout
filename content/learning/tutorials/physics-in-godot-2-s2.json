@@ -1,0 +1,166 @@
+{
+  "id": "physics-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Bounce and friction: Let things slide",
+  "parent": "physics-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Put rubber, wood and ice on a ramp, and let each of them behave as it should.",
+    "why": "Friction decides if a ramp is a way up or a slide. Ice levels, brakes and moving boxes all work with this one number.",
+    "result": "Ice that shoots down, wood that follows slowly, and rubber that stays.",
+    "image": "/learning/tasks/physics-in-godot-2-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Friction",
+      "breadcrumb": [["Inspector", "Physics Material Override", "Friction"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/physics-in-godot-2-s2-3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_physicsmaterial.html",
+      "highlight": [
+        {
+          "label": "Friction",
+          "box": [88.28, 38.61, 10.08, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-2-s2-1.jpg",
+          "see": "Nothing slides, not even the ice.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Ice. Choose New PhysicsMaterial, and set Friction to 0.",
+          "where": "Inspector ▸ Physics Material Override ▸ Friction",
+          "image": "/learning/photo/godot/physics-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Physics Material",
+              "box": [96.33, 30.14, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-2-s2-3.jpg",
+              "caption": ["Friction"]
+            }
+          ]
+        },
+        {
+          "action": "Select Crate. Give it a material of its own, with a Friction of 0.3.",
+          "where": "Inspector ▸ Physics Material Override ▸ Friction",
+          "image": "/learning/photo/godot/physics-in-godot-2-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Physics Material",
+              "box": [96.33, 30.14, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-2-s2-5.jpg",
+              "caption": ["Friction"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-2-s2-6.jpg",
+          "see": "The ice is gone after a second. The crate needs about three.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Think about the ramp: it has a friction, too. The smaller one of both numbers counts.",
+          "where": "Scene dock ▸ Ramp",
+          "image": "/learning/photo/godot/physics-in-godot-2-s2-step5.jpg",
+          "caption": [
+            "Two surfaces touch, and the smaller friction counts. An icy ramp would let everything slide, the rubber too."
+          ]
+        }
+      ],
+      "check": "The rubber block does not move at all, and the ice is the first one at the bottom.",
+      "mistakes": [
+        {
+          "problem": "Everything slides.",
+          "fix": "The ramp got the material, and not the block. Then its small number counts for all."
+        },
+        {
+          "problem": "The wood slides as fast as the ice.",
+          "fix": "Both use the same material. Create a new one for each, and do not copy it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A rubber block with a friction of 1 lies on a ramp with a friction of 0. What happens?",
+      "options": [
+        "It slides, because the smaller number counts",
+        "It stays, because the larger number counts",
+        "It slides at half speed, because the middle counts"
+      ],
+      "correct": 0,
+      "explanation": "So one icy floor is enough, and you need not change every thing on it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Friction?",
+      "options": [
+        "Project Manager ▸ Create",
+        "Inspector ▸ Physics Material Override ▸ Friction",
+        "Project ▸ Export…"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Physics Material Override ▸ Friction. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "Select Ice. Choose New PhysicsMaterial, and set Friction to 0.",
+        "Select Crate. Give it a material of its own, with a Friction of 0.3.",
+        "Press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. Select Ice. Choose New PhysicsMaterial, and set Friction to 0. 3. Select Crate. Give it a material of its own, with a Friction of 0.3. 4. Press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-2-s2.zip"
+}

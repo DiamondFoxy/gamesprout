@@ -1,14 +1,14 @@
 # Test results
 
-Run on 27 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
+Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 882 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 899 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,085 passed. 45 skipped: some need a live server, some because the feature is not on phones, 14 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,103 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,18 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Physics in Godot** (checkpoint 075)
+
+- All 32 projects were run in Godot without a window before a video was made. A script pressed the keys, and wrote down where every body was. The numbers in the lessons come from there: the first jump of the ball reaches 59 percent of the height, a vase hits the ground with 754, and the smaller friction of two surfaces counts.
+- This showed that a hero who pushes in every tick makes the crate faster without an end, and is taken along by it. So the script has a limit, and the lesson explains why.
+- Ten balls were shot at a thin wall with Continuous CD, and none got through. Without it, the ball passes the wall.
+- All videos were looked at from start to end. In the task about sleeping bodies, a crate had fallen off before the push. The crates stand in eight towers now, and the video was made again.
+
+**Quick pulls in the labs** (checkpoint 075)
+
+- The finger test that failed once in checkpoint 074 failed again in the full run. This time the cause was looked for, and it was in the app: letting go took the arm from the last picture that was drawn. On a busy phone, newer moves were not drawn yet, so they were lost. The joints lab had the same mistake.
+- Two new tests send a move and the letting go at once. Before the repair, both the arm and the crate jumped back all the way. Now they stay.
 
 **Blender for Games** (checkpoint 074)
 

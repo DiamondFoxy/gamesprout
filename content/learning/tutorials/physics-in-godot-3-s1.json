@@ -1,0 +1,175 @@
+{
+  "id": "physics-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Pushes: Kick a ball",
+  "parent": "physics-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Give the ball one push with the space bar, and learn what its mass does.",
+    "why": "Kicks, jumps, explosions and shots are all the same: one short push. Afterwards, the physics does the rest.",
+    "result": "A ball that flies in an arc, and hits the crates.",
+    "image": "/learning/tasks/physics-in-godot-3-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "apply_central_impulse",
+      "breadcrumb": [["Script", "ball.gd", "apply_central_impulse"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/physics-in-godot-3-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html#class-rigidbody2d-method-apply-central-impulse"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Ball and attach a script without a template.",
+          "where": "Scene dock ▸ Ball ▸ Attach Script",
+          "image": "/learning/photo/godot/physics-in-godot-3-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write down the kick: 500 to the right and 400 up.",
+          "where": "Script ▸ ball.gd",
+          "image": "/learning/photo/godot/physics-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const KICK := Vector2(500, -400)"
+          },
+          "caption": [
+            "A kick has a direction and a strength. 500 to the right and 400 up. In Godot, up is minus."
+          ]
+        },
+        {
+          "action": "Use it when the space bar is pressed.",
+          "where": "Script ▸ ball.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/physics-in-godot-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _physics_process(_delta):\n\tif Input.is_action_just_pressed(\"ui_accept\"):\n\t\tapply_central_impulse(KICK)"
+          },
+          "caption": [
+            "When the space bar is pressed, apply_central_impulse gives the ball one single push."
+          ]
+        },
+        {
+          "action": "Press F6, and then the space bar.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-3-s1-2.jpg",
+          "see": "The ball flies in an arc and rolls against the crates.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Ball, set Mass to 3, and kick again.",
+          "where": "Inspector ▸ Mass",
+          "image": "/learning/photo/godot/physics-in-godot-3-s1-3.jpg",
+          "see": "The ball hardly gets off the ground.",
+          "highlight": [
+            {
+              "label": "Mass",
+              "box": [88.28, 25.83, 10.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-3-s1-4.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        },
+        {
+          "action": "Give the kick three times the strength, and try it.",
+          "where": "Script ▸ ball.gd",
+          "image": "/learning/photo/godot/physics-in-godot-3-s1-5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const KICK := Vector2(1500, -1200)"
+          },
+          "see": "The ball flies as before, and hits the crates harder.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "One press is one kick. Holding the key changes nothing.",
+      "mistakes": [
+        {
+          "problem": "The ball flies down into the ground.",
+          "fix": "In 2D, up is minus. The second number of the kick has to be negative."
+        },
+        {
+          "problem": "The ball gets faster and faster.",
+          "fix": "You used is_action_pressed. It is true in every tick, so the ball is kicked 60 times in a second."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A ball has a mass of 3 and gets an impulse of 600. How fast is it?",
+      "options": [
+        "200 pixels in a second",
+        "600 pixels in a second",
+        "1800 pixels in a second"
+      ],
+      "correct": 0,
+      "explanation": "An impulse is shared out over the mass: 600 divided by 3.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find apply_central_impulse?",
+      "options": [
+        "Script ▸ view.gd",
+        "Script ▸ ball.gd ▸ apply_central_impulse",
+        "Script ▸ meadow.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ ball.gd ▸ apply_central_impulse. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Ball and attach a script without a template.",
+        "Write down the kick: 500 to the right and 400 up.",
+        "Use it when the space bar is pressed.",
+        "Press F6, and then the space bar."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Ball and attach a script without a template. 2. Write down the kick: 500 to the right and 400 up. 3. Use it when the space bar is pressed. 4. Press F6, and then the space bar.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-3-s1.zip"
+}

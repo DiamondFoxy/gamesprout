@@ -1,0 +1,178 @@
+{
+  "id": "physics-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Falling: Let crates fall",
+  "parent": "physics-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Build a crate that falls by itself, and make a small pile of three.",
+    "why": "With a rigid body, Godot works out falling, hitting and tipping over. You only say what the thing looks like and how large it is.",
+    "result": "Three crates that fall, collide and tip over, without any code.",
+    "image": "/learning/tasks/physics-in-godot-1-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can add nodes and run a scene, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "RigidBody2D",
+      "breadcrumb": [["Scene dock", "Main", "+", "RigidBody2D"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/physics-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/rigid_body.html",
+      "highlight": [
+        {
+          "label": "Create",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add a RigidBody2D to Main, and name it Crate.",
+          "where": "Scene dock ▸ Main ▸ +",
+          "image": "/learning/photo/godot/physics-in-godot-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Add a Sprite2D named Look to it, and drag crate.svg onto Texture.",
+          "where": "Scene dock ▸ Crate ▸ +",
+          "image": "/learning/photo/godot/physics-in-godot-1-s1-step2.jpg",
+          "caption": [
+            "A rigid body is moved by the physics of Godot, not by your script. It needs a picture: a Sprite2D with crate.svg."
+          ]
+        },
+        {
+          "action": "Select Crate and add a CollisionShape2D named Shape. Give it a RectangleShape2D with a Size of 64 and 64.",
+          "where": "Scene dock ▸ Crate ▸ +",
+          "image": "/learning/photo/godot/physics-in-godot-1-s1-2.jpg",
+          "see": "The yellow triangle beside Crate is gone.",
+          "highlight": [
+            {
+              "label": "Shape",
+              "box": [96.33, 25.83, 2.34, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-1-s1-3.jpg",
+              "caption": ["Size"]
+            }
+          ]
+        },
+        {
+          "action": "Select Crate, and set its Position to 480 and 390.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/physics-in-godot-1-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [88.75, 85, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Copy it with Ctrl+D and set 500 and 260. Copy it once more and set 460 and 130.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/physics-in-godot-1-s1-5.jpg",
+          "see": "Crate, Crate2 and Crate3 in the Scene dock.",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [88.75, 85, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/physics-in-godot-1-s1-6.jpg",
+              "caption": ["Position"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/physics-in-godot-1-s1-7.jpg",
+          "see": "The crates fall, and the top one tips over.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "All three crates lie still in the end, and none is stuck inside of another one.",
+      "mistakes": [
+        {
+          "problem": "The crate falls through the ground.",
+          "fix": "It has no shape, or the shape is not a child of the crate. A yellow triangle shows this."
+        },
+        {
+          "problem": "Only the picture moves away from its shape.",
+          "fix": "You moved Look and not Crate. Always move the body, and leave its children at 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who moves a RigidBody2D?",
+      "options": [
+        "The physics of Godot",
+        "Its picture, from frame to frame",
+        "A script that you have to write"
+      ],
+      "correct": 0,
+      "explanation": "You give it a push or change its settings, and the physics works out the rest.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find RigidBody2D?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D",
+        "Scene dock ▸ Main ▸ + ▸ RigidBody2D"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene dock ▸ Main ▸ + ▸ RigidBody2D. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add a RigidBody2D to Main, and name it Crate.",
+        "Add a Sprite2D named Look to it, and drag crate.svg onto Texture.",
+        "Select Crate and add a CollisionShape2D named Shape. Give it a RectangleShape2D with a Size of 64 and 64.",
+        "Select Crate, and set its Position to 480 and 390."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add a RigidBody2D to Main, and name it Crate. 2. Add a Sprite2D named Look to it, and drag crate.svg onto Texture. 3. Select Crate and add a CollisionShape2D named Shape. Give it a RectangleShape2D with a Size of 64 and 64. 4. Select Crate, and set its Position to 480 and 390.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/physics-in-godot-1-s1.zip"
+}
