@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 662   |
-| Recorded task videos                             | 444   |
-| Checked task videos                              | 444   |
-| Tasks without a video                            | 218   |
+| Tasks                                            | 672   |
+| Recorded task videos                             | 460   |
+| Checked task videos                              | 460   |
+| Tasks without a video                            | 212   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -94,6 +94,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `roguelike-dungeons-7-s2`: Light and memory: Remember where you were (39 s)
 - `roguelike-dungeons-8-s1`: The daily dungeon: The dungeon of the day (49 s)
 - `roguelike-dungeons-8-s2`: The daily dungeon: Let a program play (94 s)
+- `boss-battle-design-1-s1`: Warnings: Warn before the blow (41 s)
+- `boss-battle-design-1-s2`: Warnings: Show the place, too (50 s)
+- `boss-battle-design-2-s1`: Openings: A health bar with a memory (54 s)
+- `boss-battle-design-2-s2`: Openings: An opening to strike (50 s)
+- `boss-battle-design-3-s1`: Attacks and answers: A second attack with another answer (54 s)
+- `boss-battle-design-3-s2`: Attacks and answers: Always leave a gap (56 s)
+- `boss-battle-design-4-s1`: Patterns: A pattern that can be learned (61 s)
+- `boss-battle-design-4-s2`: Patterns: Answer what the player does (53 s)
+- `boss-battle-design-5-s1`: Two phases: A second phase (51 s)
+- `boss-battle-design-5-s2`: Two phases: Show that something changes (60 s)
+- `boss-battle-design-6-s1`: Fair fights: Safe for a moment after a hit (42 s)
+- `boss-battle-design-6-s2`: Fair fights: Prove that it is fair (81 s)
+- `boss-battle-design-7-s1`: Weight and sound: Blows with weight (59 s)
+- `boss-battle-design-7-s2`: Weight and sound: Hear what is coming (65 s)
+- `boss-battle-design-8-s1`: Retry and tuning: At once again (83 s)
+- `boss-battle-design-8-s2`: Retry and tuning: A hundred fights in a second (80 s)
 - `inventory-crafting-1-s1`: Items as data: Describe an item (63 s)
 - `inventory-crafting-1-s2`: Items as data: Lay items on the ground (54 s)
 - `inventory-crafting-2-s1`: Stacks: Stack equal items (44 s)

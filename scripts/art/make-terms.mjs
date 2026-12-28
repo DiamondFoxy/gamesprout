@@ -830,6 +830,24 @@ export const diagrams = {
     text(550, 316, "finish", G) +
     path("M560 210 V130 L590 142 L560 154", G, 4) +
     dot(100, 262, G, 10),
+  "boss-fight":
+    text(170, 74, "phase 1", D) +
+    text(450, 74, "phase 2", D) +
+    [
+      [60, 70, 60, "warn", O],
+      [130, 30, 60, "", D],
+      [160, 100, 60, "strike!", G],
+      [330, 50, 60, "", O],
+      [380, 30, 60, "", D],
+      [410, 50, 60, "", G],
+      [460, 40, 60, "", O],
+      [500, 30, 60, "", D],
+      [530, 50, 60, "", G],
+    ]
+      .map(([x, w, h, word, color]) => box(x, 120, w, h, word, color))
+      .join("") +
+    line(300, 60, 300, 210, D, 3) +
+    box(60, 240, 520, 34, "health", B),
   "user-experience":
     line(60, 230, 580, 230, D, 3) +
     [

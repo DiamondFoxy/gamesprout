@@ -1,0 +1,152 @@
+{
+  "id": "boss-battle-design-7-s1",
+  "kind": "tutorial",
+  "title": "Weight and sound: Blows with weight",
+  "parent": "boss-battle-design-7",
+  "order": 1,
+  "what": {
+    "goal": "Stop the picture for a moment at each hit, and shake it.",
+    "why": "The rules are finished, but the sword feels like paper. Two tiny effects change that, without one new rule.",
+    "result": "A stop of 0.06 seconds for your blows, and a longer one for those of the golem.",
+    "image": "/learning/tasks/boss-battle-design-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Hit stop and shake",
+      "breadcrumb": [["Script", "main.gd", "_on_happened"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-7-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html#class-globalscope-method-randf-range"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and strike in the opening.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-7-s1-1.jpg",
+          "see": "The bar becomes shorter, but you do not feel anything.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "fight.gd sends a word whenever something happens. In _on_happened, choose a stop and a shake for it.",
+          "where": "Script ▸ main.gd ▸ _on_happened",
+          "image": "/learning/photo/godot/boss-battle-design-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_happened(what):\n\tif what == \"hit\":\n\t\tstill = 0.06\n\t\tshake = 5.0\n\tif what == \"hurt\":\n\t\tstill = 0.15\n\t\tshake = 14.0"
+          },
+          "caption": [
+            "The rules tell what happens. For a hit of yours, stop for a moment, and shake a little. When you are hit, stop longer, and shake more."
+          ]
+        },
+        {
+          "action": "At the top of _physics_process, move the picture by chance, less and less.",
+          "where": "Script ▸ main.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/boss-battle-design-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tshake = move_toward(shake, 0.0, 40.0 * delta)\n\t$View.position = Vector2(randf_range(-shake, shake), randf_range(-shake, shake))"
+          },
+          "caption": [
+            "The picture jumps around by chance, and calms down quickly."
+          ]
+        },
+        {
+          "action": "Below it, let the fight wait while still runs.",
+          "where": "Script ▸ main.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/boss-battle-design-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif still > 0.0:\n\t\tstill -= delta\n\t\treturn"
+          },
+          "caption": ["And while the picture stands still, the fight waits."]
+        },
+        {
+          "action": "Press F6, strike, and let the fist hit you once.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-7-s1-2.jpg",
+          "see": "Your blows are short and hard. The fist shakes the whole room.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set still to 0.5. Now it is annoying. An effect is right when people feel it, but do not notice it.",
+      "mistakes": [
+        {
+          "problem": "The game stops forever after the first blow.",
+          "fix": "still has to become smaller before the return."
+        },
+        {
+          "problem": "Some people feel sick.",
+          "fix": "Shake little, and offer a switch for it in the settings. Many games have one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the blow of the golem shake more than yours?",
+      "options": [
+        "Strength should be felt, and the golem is stronger",
+        "The picture is larger there",
+        "So that you do not see the hit"
+      ],
+      "correct": 0,
+      "explanation": "If everything shakes the same, nothing is strong.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Hit stop and shake?",
+      "options": [
+        "Scene dock ▸ + ▸ AnimationPlayer",
+        "Script ▸ main.gd ▸ _on_happened",
+        "Inspector ▸ Texture ▸ New AtlasTexture"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _on_happened. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and strike in the opening.",
+        "fight.gd sends a word whenever something happens. In _on_happened, choose a stop and a shake for it.",
+        "At the top of _physics_process, move the picture by chance, less and less.",
+        "Below it, let the fight wait while still runs."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and strike in the opening. 2. fight.gd sends a word whenever something happens. In _on_happened, choose a stop and a shake for it. 3. At the top of _physics_process, move the picture by chance, less and less. 4. Below it, let the fight wait while still runs.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-7-s1.zip"
+}

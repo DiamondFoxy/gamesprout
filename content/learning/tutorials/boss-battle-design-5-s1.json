@@ -1,0 +1,152 @@
+{
+  "id": "boss-battle-design-5-s1",
+  "kind": "tutorial",
+  "title": "Two phases: A second phase",
+  "parent": "boss-battle-design-5",
+  "order": 1,
+  "what": {
+    "goal": "Give the golem a new pattern and shorter warnings at half of its health.",
+    "why": "Just when players know everything, the boss changes the rules a little. All attacks are known, but the order and the speed are new.",
+    "result": "A boss with two phases, both written as data.",
+    "image": "/learning/tasks/boss-battle-design-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Phases",
+      "breadcrumb": [["Script", "attacks.gd", "PHASES"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-5-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#dictionary"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In attacks.gd, replace PATTERN by two phases. In the second one, warnings last only 0.6 of their time.",
+          "where": "Script ▸ attacks.gd",
+          "image": "/learning/photo/godot/boss-battle-design-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PHASES := [\n\t{\"pattern\": [\"fist\", \"fist\", \"wave\", \"rain\"], \"quick\": 1.0},"
+          },
+          "caption": [
+            "Write two phases as data. The attacks are the same, but the order is new, and the warnings are shorter."
+          ]
+        },
+        {
+          "action": "In phase, look at the health.",
+          "where": "Script ▸ fight.gd ▸ phase",
+          "image": "/learning/photo/godot/boss-battle-design-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func phase() -> Dictionary:\n\treturn Attacks.PHASES[1 if health <= FULL * 0.5 else 0]"
+          },
+          "caption": ["Which phase is it? Only the health decides."]
+        },
+        {
+          "action": "In choose, take the pattern from the phase.",
+          "where": "Script ▸ fight.gd ▸ choose",
+          "image": "/learning/photo/godot/boss-battle-design-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar pattern: Array = phase().pattern"
+          },
+          "caption": ["The pattern now comes from the phase."]
+        },
+        {
+          "action": "In begin, make the warning shorter.",
+          "where": "Script ▸ fight.gd ▸ begin",
+          "image": "/learning/photo/godot/boss-battle-design-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tleft = Attacks.ALL[name].warn * phase().quick"
+          },
+          "caption": ["And so does the speed."]
+        },
+        {
+          "action": "Press F6, and fight until the bar is half empty.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-5-s1-1.jpg",
+          "see": "The golem becomes red, and its arms go up faster.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a third phase as one more line, with only one attack. Now phase needs one more question.",
+      "mistakes": [
+        {
+          "problem": "fight.gd shows a red line after the first step.",
+          "fix": "It still asks for PATTERN, which is gone. The third step repairs it."
+        },
+        {
+          "problem": "The second phase begins at once.",
+          "fix": "The numbers 1 and 0 are the wrong way round, or FULL is compared without * 0.5."
+        },
+        {
+          "problem": "The second phase feels unfair.",
+          "fix": "Good that you notice it. Some warnings are really too short. In the next lesson, you prove it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What should be new in the second phase?",
+      "options": [
+        "The order and the speed of attacks that players know",
+        "Everything, so that all knowledge is lost",
+        "Only the name of the boss"
+      ],
+      "correct": 0,
+      "explanation": "Knowledge from the first phase must be worth something.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Phases?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ player.gd",
+        "Script ▸ attacks.gd ▸ PHASES"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ attacks.gd ▸ PHASES. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In attacks.gd, replace PATTERN by two phases. In the second one, warnings last only 0.6 of their time.",
+        "In phase, look at the health.",
+        "In choose, take the pattern from the phase.",
+        "In begin, make the warning shorter."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In attacks.gd, replace PATTERN by two phases. In the second one, warnings last only 0.6 of their time. 2. In phase, look at the health. 3. In choose, take the pattern from the phase. 4. In begin, make the warning shorter.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-5-s1.zip"
+}

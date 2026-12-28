@@ -1,0 +1,152 @@
+{
+  "id": "boss-battle-design-8-s1",
+  "kind": "tutorial",
+  "title": "Retry and tuning: At once again",
+  "parent": "boss-battle-design-8",
+  "order": 1,
+  "what": {
+    "goal": "Start the next try with one key, and show how near the last one was.",
+    "why": "People lose against a good boss ten or twenty times. If each time costs ten seconds of waiting, they stop after the third.",
+    "result": "“20 % were left. Best: 20 %.”, and R begins again at once.",
+    "image": "/learning/tasks/boss-battle-design-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Retry",
+      "breadcrumb": [["Script", "main.gd", "ended"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-8-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, lose, and press R.",
+          "where": "Game window ▸ key R",
+          "image": "/learning/photo/godot/boss-battle-design-8-s1-1.jpg",
+          "see": "GAME OVER. Nothing happens for six seconds.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In _unhandled_key_input, take the waiting out.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/boss-battle-design-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event.pressed and event.keycode == KEY_R:"
+          },
+          "caption": ["Take the waiting out."]
+        },
+        {
+          "action": "In ended, work out how much of the boss was left, and keep the best result.",
+          "where": "Script ▸ main.gd ▸ ended",
+          "image": "/learning/photo/godot/boss-battle-design-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func ended():\n\tif fight.health <= 0:\n\t\treturn\n\tvar rest := ceili(100.0 * fight.health / Fight.FULL)\n\tif rest < best:\n\t\tbest = rest\n\t\tFileAccess.open(FILE, FileAccess.WRITE).store_string(str(best))\n\t$Screen/News.text = \"%d %% were left. Best: %d %%. Press R.\" % [rest, best]"
+          },
+          "caption": [
+            "Do not write game over. Tell people how much of the boss was left, and remember their best try."
+          ]
+        },
+        {
+          "action": "In _ready, read the best result of earlier days.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/boss-battle-design-8-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif FileAccess.file_exists(FILE):\n\t\tbest = int(FileAccess.get_file_as_string(FILE))"
+          },
+          "caption": [
+            "Read it again at the start, so that it is still there tomorrow."
+          ]
+        },
+        {
+          "action": "Press F6, lose, and press R.",
+          "where": "Game window ▸ key R",
+          "image": "/learning/photo/godot/boss-battle-design-8-s1-2.jpg",
+          "see": "How much was left, and a new try in the same second.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Compare the two endings. GAME OVER says: you are bad. A number says: you are nearly there.",
+      "mistakes": [
+        {
+          "problem": "The best result is always 100.",
+          "fix": "Compare with <, and not with >. Less that is left is better."
+        },
+        {
+          "problem": "The text shows % and strange letters.",
+          "fix": "In a text with % at the end, a real percent sign is written as %%."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Somebody has just lost with 10 % left. What should happen?",
+      "options": [
+        "Show the 10 %, and start again with one key",
+        "Show a long film",
+        "Send them back to the menu"
+      ],
+      "correct": 0,
+      "explanation": "Nearly won is the strongest wish to try again.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Retry?",
+      "options": [
+        "Script ▸ main.gd ▸ ended",
+        "Skeleton3D ▸ Motion Scale",
+        "GeometryInstance3D ▸ Geometry ▸ LOD Bias"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ ended. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, lose, and press R.",
+        "In _unhandled_key_input, take the waiting out.",
+        "In ended, work out how much of the boss was left, and keep the best result.",
+        "In _ready, read the best result of earlier days."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, lose, and press R. 2. In _unhandled_key_input, take the waiting out. 3. In ended, work out how much of the boss was left, and keep the best result. 4. In _ready, read the best result of earlier days.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-8-s1.zip"
+}

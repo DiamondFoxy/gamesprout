@@ -1,342 +1,106 @@
 {
   "id": "boss-battle-design-2-s2",
   "kind": "tutorial",
-  "title": "Phases at thresholds: Test and improve",
+  "title": "Openings: An opening to strike",
   "parent": "boss-battle-design-2",
   "order": 2,
   "what": {
-    "goal": "Test your “add phases at health thresholds” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested add phases at health thresholds result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/ai-controller.jpg",
+    "goal": "Let blows count only while the golem is tired.",
+    "why": "Now the fight has a rhythm: watch, dodge, strike. Each blow of the boss is also a promise that your turn comes next.",
+    "result": "Blows that bounce off, and a crystal that shines when they do not.",
+    "image": "/learning/tasks/boss-battle-design-2-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Phases at thresholds: Add phases at health thresholds"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "Opening",
+      "breadcrumb": [["Script", "fight.gd", "is_open"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-2-s2-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The attack pattern speeds up once the bar is below half.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The attack pattern speeds up once the bar is below half."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Node ▸ Set Variable ▸ Add node.",
-          "where": "Node ▸ Set Variable ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The attack pattern speeds up once the bar is below half.",
-      "mistakes": [
-        {
-          "problem": "Phase 2 starts again and again.",
-          "fix": "Check phase = 1 in the If so the change happens once."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The boss switches to its phase 2 animation and pattern at half health.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The boss switches to its phase 2 animation and pattern at half health.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The boss switches to its phase 2 animation and pattern at half health.",
-      "mistakes": [
-        {
-          "problem": "The transition waits for the animation to end.",
-          "fix": "Untick Has Exit Time on the transition."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The boss uses its phase 2 attacks once below half health.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The boss uses its phase 2 attacks once below half health.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ Event AnyDamage.",
-          "where": "Event Graph ▸ Event AnyDamage",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The boss uses its phase 2 attacks once below half health.",
-      "mistakes": [
-        {
-          "problem": "Damage never arrives.",
-          "fix": "Call Apply Damage on the boss from the player's attack."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Attacks speed up and change at half health.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Press F6, stand beside the golem, and press Space without end.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-2-s2-1.jpg",
+          "see": "You win in a few seconds, without looking at anything.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "action": "In is_open, say when the golem can be hurt.",
+          "where": "Script ▸ fight.gd ▸ is_open",
+          "image": "/learning/photo/godot/boss-battle-design-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func is_open() -> bool:\n\treturn doing == \"rest\""
+          },
+          "caption": [
+            "Say when it can be hurt: only while it rests after a blow."
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Attacks speed up and change at half health."
+          "action": "In strike, let all other blows bounce off.",
+          "where": "Script ▸ fight.gd ▸ strike",
+          "image": "/learning/photo/godot/boss-battle-design-2-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif not is_open():\n\t\tbounced = 0.25\n\t\treturn"
+          },
+          "caption": ["All other blows bounce off a shield."]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Press F6, and strike while its arms are up.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-2-s2-2.jpg",
+          "see": "A blue shield. The bar does not move.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Dodge the fist, and strike when the golem hangs down and its crystal is green.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-2-s2-step5.jpg",
+          "see": "Three or four blows, and then it wakes up again.",
+          "caption": [
+            "So watch, step aside, and strike when it hangs down. Watch, dodge, strike. This is the rhythm of nearly every boss."
+          ]
         }
       ],
-      "check": "Attacks speed up and change at half health.",
+      "check": "Count your blows in one opening. If you are greedy and try one more, the next fist gets you.",
       "mistakes": [
         {
-          "problem": "Integer division hides the threshold.",
-          "fix": "Use max_health / 2.0 if health is a float."
+          "problem": "Nothing counts any more.",
+          "fix": "is_open has to compare with \"rest\", in the same letters as in tire."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Players do not notice that they can strike now.",
+          "fix": "Show it as clearly as the danger. Here, the whole body sinks down, and the crystal changes its color."
         }
       ]
     }
@@ -344,41 +108,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “add phases at health thresholds” works?",
+      "prompt": "What makes an opening exciting?",
       "options": [
-        "The boss uses its phase 2 attacks once below half health.",
-        "Damage never arrives.",
-        "Distant layers scroll slower than the play area."
+        "It is short, so you have to decide how much you risk",
+        "It lasts until you win",
+        "Nobody knows when it comes"
       ],
       "correct": 0,
-      "explanation": "Expected result: The boss uses its phase 2 attacks once below half health.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
-      "options": [
-        "Run bar ▸ Run Current Scene (F6)",
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play"
-      ],
-      "correct": 0,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
+      "explanation": "One more blow, or away? This question is the heart of the fight.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Opening?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Script ▸ fight.gd ▸ is_open",
+        "Inspector ▸ Material ▸ ShaderMaterial ▸ Shader",
+        "Scene dock ▸ + ▸ GPUParticles2D"
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "Godot: Script ▸ fight.gd ▸ is_open. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, stand beside the golem, and press Space without end.",
+        "In is_open, say when the golem can be hurt.",
+        "In strike, let all other blows bounce off.",
+        "Press F6, and strike while its arms are up."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, stand beside the golem, and press Space without end. 2. In is_open, say when the golem can be hurt. 3. In strike, let all other blows bounce off. 4. Press F6, and strike while its arms are up.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/boss-battle-design-2-s2.zip"
 }

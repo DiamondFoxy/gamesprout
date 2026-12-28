@@ -388,6 +388,43 @@ func act(op: Array):
 				# No better sword, so that every run ends some time.
 				await act(["tap", "Screen/Choice/Gift" + ("2" if "sword" in gifts[0] else "1")])
 				await wait(0.3)
+		"duel": # Fights against the boss: seconds, and what is different (slow, near, strike, dodge, always, until an attack).
+			var how: Dictionary = op[2] if op.size() > 2 else {}
+			var until := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var held := {}
+			var seen := 0
+			var pause := 0
+			var began = null
+			while Time.get_ticks_msec() < until:
+				await get_tree().physics_frame
+				var foe = get_tree().current_scene.fight
+				if began == null: began = foe.health
+				if foe.is_over(): break
+				if how.get("until", "") == foe.attack: how.near = 650.0 # It has brought the hero back.
+				var danger: bool = foe.doing in ["warn", "strike"]
+				seen = seen + 1 if danger else 0
+				var goal: float = how.get("near", 650.0) if not danger or seen < 2 else foe.x
+				if danger and seen <= how.get("slow", 0.25) * 60: goal = foe.x
+				var jump := false
+				if danger and how.get("dodge", true) and seen > how.get("slow", 0.25) * 60:
+					jump = foe.attack == "wave" and foe.doing == "warn" and foe.left < 0.12
+					for far in range(0, 700, 6):
+						var free: Array = [foe.x + far, foe.x - far].filter(func(place): return place > 30 and place < 690 and not foe.zones.any(func(z): return z.size.y > 100 and place > z.position.x - 26 and place < z.end.x + 26))
+						if free:
+							goal = free[0]
+							break
+				var want := {"Right": goal - foe.x > 6, "Left": goal - foe.x < -6, "Up": jump}
+				for k in want: if want[k] != held.get(k, false):
+					press(k, want[k])
+					held[k] = want[k]
+				pause -= 1
+				var open: bool = how.get("always", false) or foe.doing == "rest"
+				if how.get("strike", true) and open and foe.x >= 590 and pause <= 0:
+					press("Space", true)
+					pause = 23
+				elif pause == 20: press("Space", false)
+			for k in held: press(k, false)
+			press("Space", false)
 		"keys": # Presses arrow keys, such as RRDL: which, and seconds for each.
 			for one in str(op[1]):
 				var k: String = {"R": "Right", "L": "Left", "D": "Down", "U": "Up"}.get(one, one)

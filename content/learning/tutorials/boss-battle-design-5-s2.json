@@ -1,0 +1,152 @@
+{
+  "id": "boss-battle-design-5-s2",
+  "kind": "tutorial",
+  "title": "Two phases: Show that something changes",
+  "parent": "boss-battle-design-5",
+  "order": 2,
+  "what": {
+    "goal": "Let the golem roar between the phases, and give everybody a breath.",
+    "why": "Half of the boss is done! Celebrate this moment. And who does not notice the change thinks that the rules are broken.",
+    "result": "A break of 1.6 seconds with a roar, in which nobody can be hurt.",
+    "image": "/learning/tasks/boss-battle-design-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Roar",
+      "breadcrumb": [["Script", "fight.gd", "roar"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-5-s2-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and strike until half of the bar is gone.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-5-s2-1.jpg",
+          "see": "The phase changes in the middle of your blows.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In roar, stop everything: no areas, a break, and the new pattern from its beginning.",
+          "where": "Script ▸ fight.gd ▸ roar",
+          "image": "/learning/photo/godot/boss-battle-design-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tdoing = \"roar\"\n\tleft = 1.6\n\tturn = 0\n\tzones.clear()"
+          },
+          "caption": [
+            "A roar is a break. All red areas go away, and the new pattern begins from the start."
+          ]
+        },
+        {
+          "action": "In strike, compare the phase before and after the blow.",
+          "where": "Script ▸ fight.gd ▸ strike",
+          "image": "/learning/photo/godot/boss-battle-design-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar before := phase()\n\thealth -= 10\n\tif phase() != before:\n\t\troar()"
+          },
+          "caption": [
+            "Compare the phase before and after each blow. If it is another one, roar."
+          ]
+        },
+        {
+          "action": "In next, go on after the roar as after a rest.",
+          "where": "Script ▸ fight.gd ▸ next",
+          "image": "/learning/photo/godot/boss-battle-design-5-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"rest\", \"roar\":\n\t\t\tbegin(choose())"
+          },
+          "caption": ["After the roar, it goes on like after a rest."]
+        },
+        {
+          "action": "Press F6, and strike until half of the bar is gone again.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-5-s2-2.jpg",
+          "see": "“Now I am angry!”, and then the golem begins with a wave.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Close your eyes for a moment, and open them after the change. Can you tell in which phase you are? The color has to say it.",
+      "mistakes": [
+        {
+          "problem": "The golem roars at every blow.",
+          "fix": "before has to be read before health changes."
+        },
+        {
+          "problem": "After the roar, the golem stands still.",
+          "fix": "next does not know \"roar\". Add it beside \"rest\"."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does nothing hurt during the roar?",
+      "options": [
+        "Players should look at the change, and not at their feet",
+        "The golem is asleep",
+        "It saves computing time"
+      ],
+      "correct": 0,
+      "explanation": "It is a reward, a rest and a warning at the same time.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Roar?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ player.gd",
+        "Script ▸ fight.gd ▸ roar"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ fight.gd ▸ roar. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and strike until half of the bar is gone.",
+        "In roar, stop everything: no areas, a break, and the new pattern from its beginning.",
+        "In strike, compare the phase before and after the blow.",
+        "In next, go on after the roar as after a rest."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and strike until half of the bar is gone. 2. In roar, stop everything: no areas, a break, and the new pattern from its beginning. 3. In strike, compare the phase before and after the blow. 4. In next, go on after the roar as after a rest.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-5-s2.zip"
+}

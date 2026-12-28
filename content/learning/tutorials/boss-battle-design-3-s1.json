@@ -1,280 +1,99 @@
 {
   "id": "boss-battle-design-3-s1",
   "kind": "tutorial",
-  "title": "Openings to strike: Create an opening to strike back",
+  "title": "Attacks and answers: A second attack with another answer",
   "parent": "boss-battle-design-3",
   "order": 1,
   "what": {
-    "goal": "After each big attack, leave the boss open for 1.5 seconds so the player can deal extra damage.",
-    "why": "Openings reward players who learn the pattern. Without them a boss fight is only dodging.",
-    "result": "A boss that is stunned after its big attack and takes double damage while stunned.",
-    "image": "/learning/photo/unreal/ai-controller.jpg",
+    "goal": "Add a wave of spikes that you have to jump over.",
+    "why": "Three attacks with the same answer are one attack. A new one is only worth it when players have to do something else.",
+    "result": "A fist to walk away from, and a wave to jump over.",
+    "image": "/learning/tasks/boss-battle-design-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Phases at thresholds"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Set Variable node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Set Variable", "Add node"],
-        ["Create", "Your project", "Node", "Timer", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "WaitForSeconds",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Script",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/WaitForSeconds.html",
-      "highlight": [
-        {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Retriggerable Delay",
-      "breadcrumb": [["Event Graph", "Right-click", "Retriggerable Delay"]],
-      "panel": "Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "create_timer",
-      "breadcrumb": [["Scene dock", "Right-click node", "Attach Script"]],
-      "panel": "Script editor",
-      "image": "/learning/where/godot-script-editor.svg",
+      "name": "Second attack",
+      "breadcrumb": [["Script", "attacks.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-3-s1-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_scenetree.html#class-scenetree-method-create-timer"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "After the big attack, Set Variable (stunned = 1).",
-          "where": "Node ▸ Set Variable ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Add a Timer (1.5) that sets stunned back to 0.",
-          "where": "Node ▸ Timer ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "On Collision with the player's attack, If stunned = 1, damage the Health Bar twice.",
-          "where": "Node ▸ If ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play and strike during the stun.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Hits during the stun take twice as much health.",
-      "mistakes": [
-        {
-          "problem": "The stun never ends.",
-          "fix": "Connect the Timer's output to Set Variable (stunned = 0)."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "At the end of the attack coroutine, set stunned = true and change the sprite colour.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Wait 1.5 seconds, then set stunned = false.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "stunned = true;\nyield return new WaitForSeconds(1.5f);\nstunned = false;"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "In TakeDamage, double the amount while stunned.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play and hit the boss during the stun.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The boss takes double damage only while stunned.",
-      "mistakes": [
-        {
-          "problem": "Players can't tell it's stunned.",
-          "fix": "Change colour or play a dizzy animation during the opening."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "After the big attack, set a Stunned boolean to true.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Add Retriggerable Delay 1.5, then set Stunned to false.",
-          "where": "Event Graph ▸ Right-click ▸ Retriggerable Delay",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "In Event AnyDamage, multiply Damage by 2 when Stunned.",
-          "where": "Event Graph ▸ Event AnyDamage",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play and attack during the stun.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Damage doubles during the 1.5-second opening.",
-      "mistakes": [
-        {
-          "problem": "The stun is invisible.",
-          "fix": "Play a stun montage or Niagara effect at the same time."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "After the big attack, set stunned = true.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Press F6, and dodge a few times.",
+          "where": "Game window ▸ key Left",
+          "image": "/learning/photo/godot/boss-battle-design-3-s1-1.jpg",
+          "see": "Always the same: one step to the side.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Wait 1.5 seconds with a one-off timer, then clear it.",
-          "where": "Script editor",
-          "image": "",
+          "action": "In attacks.gd, give the wave its times.",
+          "where": "Script ▸ attacks.gd ▸ ALL",
+          "image": "/learning/photo/godot/boss-battle-design-3-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "stunned = true\nawait get_tree().create_timer(1.5).timeout\nstunned = false"
-          }
+            "text": "\t\"wave\": {\"warn\": 0.9, \"strike\": 0.2, \"rest\": 1.5},"
+          },
+          "caption": [
+            "Add a second attack. First its times: the warning, the blow and the rest."
+          ]
         },
         {
-          "action": "Double damage in take_damage() while stunned.",
-          "where": "Script editor",
-          "image": ""
+          "action": "In aim, tell where it hits: everywhere, but only 45 pixels high.",
+          "where": "Script ▸ fight.gd ▸ aim",
+          "image": "/learning/photo/godot/boss-battle-design-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"wave\":\n\t\t\tzones = [Rect2(0, -45, 960, 45)]"
+          },
+          "caption": [
+            "Then its shape. It is as wide as the whole room, but only 45 pixels high."
+          ]
         },
         {
-          "action": "Run and attack during the stun.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Press F6. Look at the shape of the red area, and walk or jump.",
+          "where": "Game window ▸ key Up",
+          "image": "/learning/photo/godot/boss-battle-design-3-s1-2.jpg",
+          "see": "A column: walk. A strip on the ground: jump.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Hits during the stun do double damage.",
+      "check": "Write one word for the answer beside each attack: walk, jump. If two attacks have the same word, change one of them.",
       "mistakes": [
         {
-          "problem": "The boss keeps attacking while stunned.",
-          "fix": "Stop the attack timer while stunned and restart it afterwards."
+          "problem": "The jump comes too late every time.",
+          "fix": "The spikes stay for 0.2 seconds, and the jump lasts 0.7. Jump shortly before they come."
+        },
+        {
+          "problem": "The game stops with an error in begin.",
+          "fix": "The name in attacks.gd and the one in aim have to be the same."
         }
       ]
     }
@@ -282,41 +101,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What does an opening after a big attack reward?",
+      "prompt": "When is a new attack worth the work?",
       "options": [
-        "Learning the boss's pattern",
-        "Button mashing",
-        "Running away"
+        "When it needs another answer from the player",
+        "When it has a new color",
+        "When it takes more hearts"
       ],
       "correct": 0,
-      "explanation": "Openings reward players who read the pattern and wait for the right moment.",
-      "review": 2
+      "explanation": "What players do makes the fight, and not what they see.",
+      "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find WaitForSeconds?",
+      "prompt": "In Godot, where do you find Second attack?",
       "options": [
-        "Project ▸ Select frames ▸ Drag into Scene",
-        "Inspector ▸ Add Component ▸ Audio Source",
-        "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script"
+        "Script ▸ attacks.gd ▸ ALL",
+        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D",
+        "Script editor ▸ Click left of the line number"
       ],
-      "correct": 2,
-      "explanation": "Unity: Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script. It is in the Script.",
+      "correct": 0,
+      "explanation": "Godot: Script ▸ attacks.gd ▸ ALL. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "After the big attack, set stunned = true.",
-        "Wait 1.5 seconds with a one-off timer, then clear it.",
-        "Double damage in take_damage() while stunned.",
-        "Run and attack during the stun."
+        "Press F6, and dodge a few times.",
+        "In attacks.gd, give the wave its times.",
+        "In aim, tell where it hits: everywhere, but only 45 pixels high.",
+        "Press F6. Look at the shape of the red area, and walk or jump."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. After the big attack, set stunned = true. 2. Wait 1.5 seconds with a one-off timer, then clear it. 3. Double damage in take_damage() while stunned. 4. Run and attack during the stun.",
+      "explanation": "In Godot: 1. Press F6, and dodge a few times. 2. In attacks.gd, give the wave its times. 3. In aim, tell where it hits: everywhere, but only 45 pixels high. 4. Press F6. Look at the shape of the red area, and walk or jump.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/boss-battle-design-3-s1.zip"
 }

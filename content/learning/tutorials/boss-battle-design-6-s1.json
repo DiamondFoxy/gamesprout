@@ -1,0 +1,150 @@
+{
+  "id": "boss-battle-design-6-s1",
+  "kind": "tutorial",
+  "title": "Fair fights: Safe for a moment after a hit",
+  "parent": "boss-battle-design-6",
+  "order": 1,
+  "what": {
+    "goal": "Make the hero safe for one second after each hit.",
+    "why": "One mistake should cost one heart. Without a safe time, a rock takes a heart in each picture, and that is sixty in a second.",
+    "result": "A blinking hero who loses one heart, and has time to get away.",
+    "image": "/learning/tasks/boss-battle-design-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Safe time",
+      "breadcrumb": [["Script", "fight.gd", "hurt"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-6-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and let the fist hit you. Watch it closely.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/boss-battle-design-6-s1-1.jpg",
+          "see": "The fist vanishes when it touches you. A trick, so that it hits only once.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In hurt, do not remove the area. Remember for how long the hero is safe.",
+          "where": "Script ▸ fight.gd ▸ hurt",
+          "image": "/learning/photo/godot/boss-battle-design-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tsafe = SAFE"
+          },
+          "caption": [
+            "Leave it there. Instead, the hero is safe for one second."
+          ]
+        },
+        {
+          "action": "In step, let this time run out.",
+          "where": "Script ▸ fight.gd ▸ step",
+          "image": "/learning/photo/godot/boss-battle-design-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tsafe -= STEP"
+          },
+          "caption": ["This time runs out in each step."]
+        },
+        {
+          "action": "In touch, nothing happens while the hero is safe.",
+          "where": "Script ▸ fight.gd ▸ touch",
+          "image": "/learning/photo/godot/boss-battle-design-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif safe > 0.0:\n\t\treturn"
+          },
+          "caption": ["And as long as it runs, nothing can hurt."]
+        },
+        {
+          "action": "Press F6, and let the fist hit you again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/boss-battle-design-6-s1-2.jpg",
+          "see": "The fist stays, one heart is gone, and the hero blinks.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set SAFE to 5. Now people run through all attacks on purpose. One second is long enough to escape, and too short to cheat.",
+      "mistakes": [
+        {
+          "problem": "All hearts are gone after one hit.",
+          "fix": "The question in touch is missing, so every picture counts."
+        },
+        {
+          "problem": "The hero can never be hurt again.",
+          "fix": "safe has to become smaller in step."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the hero blink after a hit?",
+      "options": [
+        "To show that nothing can hurt it right now",
+        "Because the picture is broken",
+        "To make it harder to see"
+      ],
+      "correct": 0,
+      "explanation": "A rule that nobody can see feels like a mistake of the game.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Safe time?",
+      "options": [
+        "Script editor",
+        "Script ▸ fight.gd ▸ hurt",
+        "Scene dock ▸ + ▸ TouchScreenButton"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ fight.gd ▸ hurt. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and let the fist hit you. Watch it closely.",
+        "In hurt, do not remove the area. Remember for how long the hero is safe.",
+        "In step, let this time run out.",
+        "In touch, nothing happens while the hero is safe."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and let the fist hit you. Watch it closely. 2. In hurt, do not remove the area. Remember for how long the hero is safe. 3. In step, let this time run out. 4. In touch, nothing happens while the hero is safe.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-6-s1.zip"
+}

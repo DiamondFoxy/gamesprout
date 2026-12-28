@@ -578,7 +578,7 @@ export const coursePhotos = {
   "building-a-game-dev-portfolio": u("project-settings-player"),
   "puzzle-game-design": "/learning/tasks/puzzle-game-design-4-s2.jpg",
   "roguelike-dungeons": "/learning/tasks/roguelike-dungeons-3-s1.jpg",
-  "boss-battle-design": r("ai-controller"),
+  "boss-battle-design": "/learning/tasks/boss-battle-design-3-s2.jpg",
   "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",
   "tilemaps-world-building": r("tile-map-editor"),
   "roblox-studio-starter": photo("roblox", "play"),

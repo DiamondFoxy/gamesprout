@@ -21,6 +21,7 @@ import levels from "./tutorials-level.mjs";
 import bag from "./tutorials-inventory.mjs";
 import design from "./tutorials-design.mjs";
 import puzzle from "./tutorials-puzzle.mjs";
+import bosses from "./tutorials-boss.mjs";
 import rogue from "./tutorials-roguelike.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -64,6 +65,7 @@ export const tutorials = {
   ...bag,
   ...rogue,
   ...puzzle,
+  ...bosses,
   ...physics,
   ...captions,
   ...characters,

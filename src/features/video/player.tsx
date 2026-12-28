@@ -110,6 +110,8 @@ function Player({
   const placed = useRef(false);
   /** The place of a jump that has not arrived yet. */
   const target = useRef<number>(undefined);
+  /** Somebody pressed play before the file was there. */
+  const waiting = useRef(false);
 
   /** Saves at most every few seconds while the video plays. */
   function save(now: number, done = false) {
@@ -187,7 +189,21 @@ function Player({
       if ((error as DOMException).name !== "AbortError") setFailed(true);
     });
   }
+  const latestPlay = useRef(play);
+  useEffect(() => {
+    latestPlay.current = play;
+  });
+  const ready = sources.length > 0;
+  useEffect(() => {
+    if (!ready || !waiting.current) return;
+    waiting.current = false;
+    latestPlay.current();
+  }, [ready]);
   function toggle() {
+    if (!ready) {
+      waiting.current = !waiting.current;
+      return;
+    }
     if (video.current?.paused) play();
     else video.current?.pause();
   }

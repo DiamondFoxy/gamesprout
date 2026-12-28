@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 084 (29 December 2026)
+
+**Boss Battle Design is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. One fight against a stone golem grows from task to task, with four attacks, two phases, sounds and music.
+- Learners write two programs. One proves that every attack can be escaped from every place, and the other one fights a hundred times and says how hard the boss is.
+- It replaces three short lessons that showed four engines without videos. They are still in the Git history. It is still a course that learners unlock with gems.
+- Every task has a project to download, at its start and at its end.
+- An introduction, 4 chapters, a final test and a final project. This is the 26th complete course, and the category Game development fundamentals has no unfinished course any more.
+- A new diagram for the glossary, boss fight, and a picture for invincibility frames.
+
 ## Release 0.9.13 (28 December 2026)
 
 - The owner asked to publish the app as GameSprout 0.9.13, and chose to keep all videos inside the app.

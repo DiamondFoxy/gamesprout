@@ -5,6 +5,9 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "boss-battle-design": {
+    "invincibility-frames": "6-s1",
+  },
   "2d-lighting-in-godot": {
     "2d-light": "1-s2",
     "light-source": "2-s1",

@@ -1,0 +1,150 @@
+{
+  "id": "boss-battle-design-7-s2",
+  "kind": "tutorial",
+  "title": "Weight and sound: Hear what is coming",
+  "parent": "boss-battle-design-7",
+  "order": 2,
+  "what": {
+    "goal": "Give each event its sound, and let the music become faster in the second phase.",
+    "why": "Eyes are at the hero, and ears are everywhere. A sound for the warning is the fairest help that you can give.",
+    "result": "A bell before each blow, a boom, and music that hurries.",
+    "image": "/learning/tasks/boss-battle-design-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Sounds of a fight",
+      "breadcrumb": [["Script", "main.gd", "SOUNDS"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-7-s2-step3.jpg",
+      "notes": "Not everybody can hear the bell. That is why the area and the raised arms are there, too. An important sign always needs two ways.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and listen.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/boss-battle-design-7-s2-1.jpg",
+          "see": "Music, but no blow makes a sound.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Write a list: which word belongs to which sound.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/boss-battle-design-7-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SOUNDS := {\n\t\"warn\": preload(\"res://bell.wav\"), \"strike\": preload(\"res://boom.wav\"),\n\t\"hit\": preload(\"res://hit.wav\"), \"hurt\": preload(\"res://fall.wav\"),\n}"
+          },
+          "caption": ["Write down which word belongs to which sound."]
+        },
+        {
+          "action": "In _on_happened, play the sound for this word, if there is one.",
+          "where": "Script ▸ main.gd ▸ _on_happened",
+          "image": "/learning/photo/godot/boss-battle-design-7-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif SOUNDS.has(what):\n\t\tplay(SOUNDS[what])"
+          },
+          "caption": ["When something happens, play its sound."]
+        },
+        {
+          "action": "At the roar, play the music a little faster.",
+          "where": "Script ▸ main.gd ▸ _on_happened",
+          "image": "/learning/photo/godot/boss-battle-design-7-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif what == \"roar\":\n\t\t$Music.pitch_scale = 1.12"
+          },
+          "caption": [
+            "After the roar, the music goes a little faster. Nobody notices it, but everybody feels it."
+          ]
+        },
+        {
+          "action": "Press F6, and fight until the second phase.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-7-s2-2.jpg",
+          "see": "A bell warns you, and after the roar the music hurries.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Look away from the screen, and jump or walk when the bell rings. How many blows do you escape only with your ears?",
+      "mistakes": [
+        {
+          "problem": "The bell is hardly heard.",
+          "fix": "Make the music quieter, and not the bell louder. volume_db of Music is -12 here."
+        },
+        {
+          "problem": "One sound cuts off another one.",
+          "fix": "Each needs its own player. The function play makes a new one every time."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which sound of a boss fight is the most important one?",
+      "options": [
+        "The warning, because it helps players",
+        "The music",
+        "The steps of the hero"
+      ],
+      "correct": 0,
+      "explanation": "All others are beautiful. This one saves a heart.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Sounds of a fight?",
+      "options": [
+        "Inspector ▸ Texture ▸ New AtlasTexture",
+        "Script ▸ main.gd ▸ SOUNDS",
+        "Bottom panel ▸ SpriteFrames ▸ Speed (FPS)"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ SOUNDS. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and listen.",
+        "Write a list: which word belongs to which sound.",
+        "In _on_happened, play the sound for this word, if there is one.",
+        "At the roar, play the music a little faster."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and listen. 2. Write a list: which word belongs to which sound. 3. In _on_happened, play the sound for this word, if there is one. 4. At the roar, play the music a little faster.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-7-s2.zip"
+}

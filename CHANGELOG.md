@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Boss Battle Design is new. It grew from 3 to 8 lessons with 16 tasks around one fight against a stone golem: warnings, openings, four attacks with four answers, patterns, two phases, a program that proves that every attack can be escaped, weight and sound, quick new tries, and a test player that fights a hundred times. It is still unlocked with gems. 26 courses are complete now, with 460 videos of tasks.
+- In the installed app, a video starts when you press Play while it is still loading. Before, this press was lost.
+- A new diagram for the glossary, boss fight, and a picture for invincibility frames.
+
 ## 0.9.13
 
 New:

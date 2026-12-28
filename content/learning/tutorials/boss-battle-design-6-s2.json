@@ -1,0 +1,181 @@
+{
+  "id": "boss-battle-design-6-s2",
+  "kind": "tutorial",
+  "title": "Fair fights: Prove that it is fair",
+  "parent": "boss-battle-design-6",
+  "order": 2,
+  "what": {
+    "goal": "Let a program look for places from which nobody can escape, and repair the attacks.",
+    "why": "Your own feeling is wrong here, because you know what comes. The program tries all ways out from 67 places in a moment.",
+    "result": "A table with zeros: from everywhere, there is a way out.",
+    "image": "/learning/tasks/boss-battle-design-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Fair or not",
+      "breadcrumb": [["Script", "check.gd", "can_escape"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-6-s2-5.jpg",
+      "notes": "A person needs about 0.25 seconds to react to a sign that is expected, and longer to a surprise. The check uses 0.25, so your numbers are the lowest limit, and not a good usual value.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rect2.html",
+      "highlight": [
+        {
+          "label": "Fair",
+          "box": [0.47, 62.22, 99.06, 31.67]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at works in check.gd. It plays one attack of the second phase, and moves only after a quarter of a second, like a person.",
+          "where": "Script ▸ check.gd ▸ works",
+          "image": "/learning/photo/godot/boss-battle-design-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "One try",
+              "box": [23.83, 43.19, 57.58, 43.89]
+            }
+          ]
+        },
+        {
+          "action": "In can_escape, try everything: stand still, jump, and walk to both sides, shorter and longer.",
+          "where": "Script ▸ check.gd ▸ can_escape",
+          "image": "/learning/photo/godot/boss-battle-design-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func can_escape(attack: String, x: float) -> bool:\n\tif works(attack, x, 0, 0) or works(attack, x, 0, 0, true):\n\t\treturn true\n\tfor steps in range(5, 100, 5):\n\t\tif works(attack, x, -1, steps) or works(attack, x, 1, steps):\n\t\t\treturn true\n\treturn false"
+          },
+          "caption": [
+            "Let it try everything: stand still, jump, and walk to both sides, shorter and longer."
+          ]
+        },
+        {
+          "action": "Press F6, and press C. Stop, and read the table.",
+          "where": "Bottom panel ▸ Output",
+          "image": "/learning/photo/godot/boss-battle-design-6-s2-2.jpg",
+          "see": "fist: no way out from 67 of 67 places.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/boss-battle-design-6-s2-3.jpg",
+              "caption": ["Not fair"]
+            }
+          ]
+        },
+        {
+          "action": "Give each attack a shortest warning in attacks.gd.",
+          "where": "Script ▸ attacks.gd ▸ ALL",
+          "image": "/learning/photo/godot/boss-battle-design-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"fist\": {\"warn\": 0.8, \"strike\": 0.25, \"rest\": 1.5, \"least\": 0.65},\n\t\"wave\": {\"warn\": 0.9, \"strike\": 0.2, \"rest\": 1.5, \"least\": 0.5},\n\t\"rain\": {\"warn\": 1.1, \"strike\": 0.4, \"rest\": 1.7, \"least\": 0.85},\n\t\"spear\": {\"warn\": 1.8, \"strike\": 0.3, \"rest\": 1.0, \"least\": 1.7},"
+          },
+          "caption": [
+            "So each attack gets its own shortest warning. The spear needs the most, because the way is long."
+          ]
+        },
+        {
+          "action": "In begin, never warn for less than that.",
+          "where": "Script ▸ fight.gd ▸ begin",
+          "image": "/learning/photo/godot/boss-battle-design-6-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tleft = maxf(Attacks.ALL[name].warn * phase().quick, Attacks.ALL[name].least)"
+          },
+          "caption": ["And begin never goes below it."]
+        },
+        {
+          "action": "Press F6, and press C again.",
+          "where": "Bottom panel ▸ Output",
+          "image": "/learning/photo/godot/boss-battle-design-6-s2-4.jpg",
+          "see": "Zero for all four attacks.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/boss-battle-design-6-s2-5.jpg",
+              "caption": ["Fair"]
+            }
+          ]
+        }
+      ],
+      "check": "Set the least time of the rain to 0.65. Three places are left, and all of them are in a corner. There, you can walk only to one side.",
+      "mistakes": [
+        {
+          "problem": "The program finds no way out for the wave.",
+          "fix": "The jump is missing. Its answer is works(attack, x, 0, 0, true)."
+        },
+        {
+          "problem": "The table says 0, but testers still lose at this attack.",
+          "fix": "Possible is not the same as easy. Zero means only that nobody can blame the game."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The fist warns for 0.48 seconds in the second phase. Why is that impossible, and not only hard?",
+      "options": [
+        "After the reaction, there is not enough time to walk out of the area",
+        "The golem cheats",
+        "Nobody can see red"
+      ],
+      "correct": 0,
+      "explanation": "0.23 seconds are left, and the way out needs 0.36.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Fair or not?",
+      "options": [
+        "Scene dock ▸ + ▸ TouchScreenButton",
+        "Script ▸ check.gd ▸ can_escape",
+        "Script editor"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ check.gd ▸ can_escape. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at works in check.gd. It plays one attack of the second phase, and moves only after a quarter of a second, like a person.",
+        "In can_escape, try everything: stand still, jump, and walk to both sides, shorter and longer.",
+        "Press F6, and press C. Stop, and read the table.",
+        "Give each attack a shortest warning in attacks.gd."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at works in check.gd. It plays one attack of the second phase, and moves only after a quarter of a second, like a person. 2. In can_escape, try everything: stand still, jump, and walk to both sides, shorter and longer. 3. Press F6, and press C. Stop, and read the table. 4. Give each attack a shortest warning in attacks.gd.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-6-s2.zip"
+}

@@ -1,0 +1,151 @@
+{
+  "id": "boss-battle-design-4-s2",
+  "kind": "tutorial",
+  "title": "Patterns: Answer what the player does",
+  "parent": "boss-battle-design-4",
+  "order": 2,
+  "what": {
+    "goal": "Throw a spear at players who stay far away for three seconds.",
+    "why": "There is always a safe corner, and people find it. Do not close it with a wall. Give them a reason to leave.",
+    "result": "A boss that lets you rest for a moment, and then brings you back.",
+    "image": "/learning/tasks/boss-battle-design-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Answer to the player",
+      "breadcrumb": [["Script", "fight.gd", "choose"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-4-s2-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and stay at the left edge.",
+          "where": "Game window ▸ key Left",
+          "image": "/learning/photo/godot/boss-battle-design-4-s2-1.jpg",
+          "see": "You can stand there for hours. Nobody wins.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In step, count how long the hero is far away. Near the boss, the time goes back to 0.",
+          "where": "Script ▸ fight.gd ▸ step",
+          "image": "/learning/photo/godot/boss-battle-design-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\taway = away + STEP if x < FAR else 0.0"
+          },
+          "caption": [
+            "Count how long the hero is far away. Near the boss, it goes back to zero."
+          ]
+        },
+        {
+          "action": "In choose, throw the spear after three seconds. It comes before the pattern.",
+          "where": "Script ▸ fight.gd ▸ choose",
+          "image": "/learning/photo/godot/boss-battle-design-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif away > 3.0:\n\t\taway = 0.0\n\t\treturn \"spear\""
+          },
+          "caption": [
+            "After three seconds, the spear comes, whatever the pattern says."
+          ]
+        },
+        {
+          "action": "Press F6, and stay at the left edge again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/boss-battle-design-4-s2-2.jpg",
+          "see": "The whole left side becomes red, and the only safe place is near the boss.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Run to the golem.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/boss-battle-design-4-s2-step5.jpg",
+          "see": "You are safe, and in the right place to strike.",
+          "caption": [
+            "There is only one safe place, and it is near the boss. The fight has brought you back."
+          ]
+        }
+      ],
+      "check": "The spear has the longest warning of all, because the way is long. In lesson 6, a program works out whether it is long enough.",
+      "mistakes": [
+        {
+          "problem": "The spear comes although I am near the boss.",
+          "fix": "away has to go back to 0.0 as soon as x is larger than FAR."
+        },
+        {
+          "problem": "After the spear, the pattern has moved on.",
+          "fix": "Leave choose with return before turn grows, as in the code."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Players hide in a corner. What does a good boss do?",
+      "options": [
+        "It makes the corner dangerous for a moment",
+        "It gets its health back",
+        "It ends the fight"
+      ],
+      "correct": 0,
+      "explanation": "The answer leads them back to where the fight is fun.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Answer to the player?",
+      "options": [
+        "Script ▸ land.gd",
+        "Script ▸ view.gd",
+        "Script ▸ fight.gd ▸ choose"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ fight.gd ▸ choose. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and stay at the left edge.",
+        "In step, count how long the hero is far away. Near the boss, the time goes back to 0.",
+        "In choose, throw the spear after three seconds. It comes before the pattern.",
+        "Press F6, and stay at the left edge again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and stay at the left edge. 2. In step, count how long the hero is far away. Near the boss, the time goes back to 0. 3. In choose, throw the spear after three seconds. It comes before the pattern. 4. Press F6, and stay at the left edge again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-4-s2.zip"
+}

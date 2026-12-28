@@ -1,0 +1,142 @@
+{
+  "id": "boss-battle-design-4-s1",
+  "kind": "tutorial",
+  "title": "Patterns: A pattern that can be learned",
+  "parent": "boss-battle-design-4",
+  "order": 1,
+  "what": {
+    "goal": "Replace chance by a fixed order of attacks.",
+    "why": "In the third try, players know what comes next. That is not boring. It is the moment in which they become better than the boss.",
+    "result": "Fist, fist, wave, rocks, and then from the beginning.",
+    "image": "/learning/tasks/boss-battle-design-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Pattern",
+      "breadcrumb": [["Script", "attacks.gd", "PATTERN"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-4-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and try to guess the next attack.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/boss-battle-design-4-s1-1.jpg",
+          "see": "Impossible. Chance chooses each one.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In attacks.gd, write the order. Two fists teach the easiest answer first.",
+          "where": "Script ▸ attacks.gd",
+          "image": "/learning/photo/godot/boss-battle-design-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PATTERN := [\"fist\", \"fist\", \"wave\", \"rain\"]"
+          },
+          "caption": [
+            "Write a fixed order. The easy fist comes twice, so that everybody finds the beginning."
+          ]
+        },
+        {
+          "action": "In choose, take one after the other. The % sign begins again at the end.",
+          "where": "Script ▸ fight.gd ▸ choose",
+          "image": "/learning/photo/godot/boss-battle-design-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar pattern := Attacks.PATTERN\n\tturn += 1\n\treturn pattern[(turn - 1) % pattern.size()]"
+          },
+          "caption": [
+            "Take one after the other. When the list is over, the percent sign leads back to its start."
+          ]
+        },
+        {
+          "action": "Press F6, and say the next attack aloud before it comes.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/boss-battle-design-4-s1-2.jpg",
+          "see": "Fist, fist, wave, rocks, fist, fist …",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Tap the pattern on the table like a drum. If it has a rhythm, people will remember it.",
+      "mistakes": [
+        {
+          "problem": "The same attack comes all the time.",
+          "fix": "turn does not grow. The line turn += 1 is missing."
+        },
+        {
+          "problem": "The fight is boring after two rounds.",
+          "fix": "Do not go back to chance. The next lessons give the pattern a surprise and a second half."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do many famous bosses have a fixed pattern?",
+      "options": [
+        "Players can learn it, and see how they improve",
+        "Chance is too hard to program",
+        "So that the fight takes longer"
+      ],
+      "correct": 0,
+      "explanation": "At first you react, then you know, and then you play with the boss.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Pattern?",
+      "options": [
+        "Script ▸ land.gd",
+        "Script ▸ view.gd",
+        "Script ▸ attacks.gd ▸ PATTERN"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ attacks.gd ▸ PATTERN. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and try to guess the next attack.",
+        "In attacks.gd, write the order. Two fists teach the easiest answer first.",
+        "In choose, take one after the other. The % sign begins again at the end.",
+        "Press F6, and say the next attack aloud before it comes."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and try to guess the next attack. 2. In attacks.gd, write the order. Two fists teach the easiest answer first. 3. In choose, take one after the other. The % sign begins again at the end. 4. Press F6, and say the next attack aloud before it comes.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/boss-battle-design-4-s1.zip"
+}

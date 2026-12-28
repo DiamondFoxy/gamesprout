@@ -1,267 +1,107 @@
 {
   "id": "boss-battle-design-2-s1",
   "kind": "tutorial",
-  "title": "Phases at thresholds: Add phases at health thresholds",
+  "title": "Openings: A health bar with a memory",
   "parent": "boss-battle-design-2",
   "order": 1,
   "what": {
-    "goal": "Change the boss's attack pattern when its health falls below 50%.",
-    "why": "Phases keep a long fight interesting and show the player they are making progress.",
-    "result": "A boss with a Health Bar that switches to a faster pattern at half health.",
-    "image": "/learning/photo/unreal/ai-controller.jpg",
+    "goal": "Take health from the boss, and show with a second bar how much it was.",
+    "why": "A boss has a lot of health. Without a bar, people do not know whether their sword does anything at all.",
+    "result": "A red bar that jumps, and a yellow one that follows slowly.",
+    "image": "/learning/tasks/boss-battle-design-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Telegraph attacks"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Health Bar node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Health Bar", "Add node"],
-        ["Create", "Your project", "Node", "Compare", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Animator parameter",
-      "breadcrumb": [
-        ["Window", "Animation", "Animator"],
-        ["Animator", "Parameters", "+", "Int"]
-      ],
-      "panel": "Animator window",
-      "image": "/learning/photo/unity/animator.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationParameters.html",
-      "highlight": [
-        {
-          "label": "Animator",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Enumeration",
-      "breadcrumb": [["Content Browser", "Add", "Blueprint", "Enumeration"]],
-      "panel": "Content Browser",
-      "image": "/learning/photo/unreal/level-crate.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-enumerations?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Content Browser",
-          "box": [0, 65.52, 79.77, 30.32]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "enum and match",
-      "breadcrumb": [["Scene dock", "Right-click node", "Attach Script"]],
-      "panel": "Script editor",
-      "image": "/learning/where/godot-script-editor.svg",
+      "name": "Health bar",
+      "breadcrumb": [["Script", "main.gd", "refresh"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/boss-battle-design-2-s1-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/gdscript/gdscript_basics.html#match"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_progressbar.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Add a Health Bar for the boss set to 100.",
-          "where": "Node ▸ Health Bar ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Use Compare (health < 50) into If.",
-          "where": "Node ▸ Compare ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "When true, Set Variable (phase = 2) and make Every X Seconds faster.",
-          "where": "Node ▸ Set Variable ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play and damage the boss.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The attack pattern speeds up once the bar is below half.",
-      "mistakes": [
-        {
-          "problem": "Phase 2 starts again and again.",
-          "fix": "Check phase = 1 in the If so the change happens once."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Open the boss's Animator Controller.",
-          "where": "Window ▸ Animation ▸ Animator",
-          "image": "/learning/photo/unity/animation.jpg",
-          "highlight": [
-            {
-              "label": "Animation",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Add an Int parameter Phase and a transition to the Phase 2 state when Phase equals 2.",
-          "where": "Animator ▸ Parameters ▸ + ▸ Int",
-          "image": "/learning/photo/unity/animator.jpg",
-          "highlight": [
-            {
-              "label": "Animator",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "In TakeDamage, set Phase to 2 when health drops below half.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "if (phase == 1 && health < maxHealth / 2) { phase = 2; animator.SetInteger(\"Phase\", 2); }"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play and damage the boss.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The boss switches to its phase 2 animation and pattern at half health.",
-      "mistakes": [
-        {
-          "problem": "The transition waits for the animation to end.",
-          "fix": "Untick Has Exit Time on the transition."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create an E_BossPhase enumeration with Phase1 and Phase2.",
-          "where": "Content Browser ▸ Add ▸ Blueprint ▸ Enumeration",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "In BP_Boss, add a Phase variable and switch on it before each attack.",
-          "where": "Event Graph ▸ Switch on E_BossPhase",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "After damage, set Phase to Phase2 when Health is below half.",
-          "where": "Event Graph ▸ Event AnyDamage",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play and damage the boss.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The boss uses its phase 2 attacks once below half health.",
-      "mistakes": [
-        {
-          "problem": "Damage never arrives.",
-          "fix": "Call Apply Damage on the boss from the player's attack."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Declare enum Phase { ONE, TWO } in the boss script.",
-          "where": "Scene dock ▸ Right-click node ▸ Attach Script",
-          "image": ""
+          "action": "Press F6, go to the golem, and press Space.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-2-s1-1.jpg",
+          "see": "The sword moves, but the bar does not.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "In take_damage(), switch to Phase.TWO below half health.",
-          "where": "Script editor",
-          "image": "",
+          "action": "In strike, a blow counts when the hero is near enough.",
+          "where": "Script ▸ fight.gd ▸ strike",
+          "image": "/learning/photo/godot/boss-battle-design-2-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "func take_damage(amount):\n\thealth -= amount\n\tif phase == Phase.ONE and health < max_health / 2:\n\t\tphase = Phase.TWO\n\t\t$AttackTimer.wait_time = 1.5"
-          }
+            "text": "\tif x < REACH:\n\t\treturn\n\thealth -= 10"
+          },
+          "caption": ["A blow counts when the hero is near enough."]
         },
         {
-          "action": "Use match phase to choose the attack.",
-          "where": "Script editor",
-          "image": ""
+          "action": "In main.gd, show the health at once in the red bar.",
+          "where": "Script ▸ main.gd ▸ refresh",
+          "image": "/learning/photo/godot/boss-battle-design-2-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func refresh(delta):\n\t$Screen/Hearts.text = \"Hearts %d\" % fight.hearts\n\t$Screen/Health.value = fight.health"
+          },
+          "caption": ["The red bar shows the health at once."]
         },
         {
-          "action": "Run and damage the boss.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Let the yellow bar behind it follow slowly.",
+          "where": "Script ▸ main.gd ▸ refresh",
+          "image": "/learning/photo/godot/boss-battle-design-2-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Screen/Late.value = move_toward($Screen/Late.value, fight.health, 60.0 * delta)"
+          },
+          "caption": [
+            "Behind it lies a yellow bar. It follows slowly, with sixty points in a second."
+          ]
+        },
+        {
+          "action": "Press F6, and strike four times.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/boss-battle-design-2-s1-2.jpg",
+          "see": "A yellow piece shows what these four blows were worth.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Attacks speed up and change at half health.",
+      "check": "Take the yellow bar away for a moment. The same four blows feel weaker.",
       "mistakes": [
         {
-          "problem": "Integer division hides the threshold.",
-          "fix": "Use max_health / 2.0 if health is a float."
+          "problem": "The boss loses health from far away.",
+          "fix": "The question for REACH is missing."
+        },
+        {
+          "problem": "The yellow bar goes down at the same time.",
+          "fix": "move_toward needs a small step. 60.0 * delta means 60 points in one second."
         }
       ]
     }
@@ -269,41 +109,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why give a boss phases?",
+      "prompt": "What does the slow yellow bar show?",
       "options": [
-        "To keep the fight fresh and show progress",
-        "To make the boss invincible",
-        "To skip the fight"
+        "How much the last blows were worth",
+        "The health of the hero",
+        "How long the fight will take"
       ],
       "correct": 0,
-      "explanation": "New patterns at thresholds keep players engaged and signal progress.",
-      "review": 1
+      "explanation": "The eye sees the piece that is missing, and not only a new length.",
+      "review": 3
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you find Health Bar node?",
+      "prompt": "In Godot, where do you find Health bar?",
       "options": [
-        "Create ▸ Your project ▸ Node ▸ Health Bar ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Timer ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Set Variable ▸ Add node"
+        "Script ▸ main.gd ▸ refresh",
+        "Inspector ▸ Material ▸ New ShaderMaterial",
+        "Inspector ▸ Material ▸ ShaderMaterial ▸ Shader"
       ],
       "correct": 0,
-      "explanation": "Our editor: Create ▸ Your project ▸ Node ▸ Health Bar ▸ Add node. It is in the Node list.",
+      "explanation": "Godot: Script ▸ main.gd ▸ refresh. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Open the boss's Animator Controller.",
-        "Add an Int parameter Phase and a transition to the Phase 2 state when Phase equals 2.",
-        "In TakeDamage, set Phase to 2 when health drops below half.",
-        "Play and damage the boss."
+        "Press F6, go to the golem, and press Space.",
+        "In strike, a blow counts when the hero is near enough.",
+        "In main.gd, show the health at once in the red bar.",
+        "Let the yellow bar behind it follow slowly."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Open the boss's Animator Controller. 2. Add an Int parameter Phase and a transition to the Phase 2 state when Phase equals 2. 3. In TakeDamage, set Phase to 2 when health drops below half. 4. Play and damage the boss.",
+      "explanation": "In Godot: 1. Press F6, go to the golem, and press Space. 2. In strike, a blow counts when the hero is near enough. 3. In main.gd, show the health at once in the red bar. 4. Let the yellow bar behind it follow slowly.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/boss-battle-design-2-s1.zip"
 }

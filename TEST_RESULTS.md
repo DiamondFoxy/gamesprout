@@ -1,14 +1,14 @@
 # Test results
 
-Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
+Run on 29 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,036 passed                                                                                                                                            |
-| Rust tests                            | 63 passed                                                                                                                                               |
+| Unit tests (Vitest)                   | 1,053 passed                                                                                                                                            |
+| Rust tests                            | 64 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,227 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,241 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Boss Battle Design** (checkpoint 084)
+
+- All 32 projects were started, and none of them reported an error or a warning of its scripts.
+- The check of the last lessons tries every way out from 67 places. In the finished game, none of the four attacks catches anybody without a way out. Before the last task of lesson 6, the fist did so everywhere, the spear in 16 places and the falling rocks in 3.
+- The test player won 16 to 21 of 100 fights with 1,000 health, and 47 to 62 with 600. A fight takes about 35 seconds then.
+- Pictures from the start to the end of the videos were looked at. Three things were repaired, and all videos were recorded again: a fist that vanished before anybody could see it, rocks that came too rarely, and a warning of Godot.
+- All 1,241 browser tests passed. The words "telegraph" and "boss phase" did not find the course at first. Now they do.
+- The check of the real Windows app found an old mistake: when somebody pressed Play while the app was still loading a video, nothing happened. The app remembers it now. The check presses Play at once since then, and passed. After this repair, all browser tests that play videos or use the planner were run again, and passed.
 
 **Release 0.9.13**
 

@@ -820,7 +820,11 @@ try {
     await go("#/" + path);
     await page.locator(".tour summary:visible").click();
     const video = page.locator(".tour video:visible");
-    await video.evaluate((element) => element.play());
+    // At once, while the app still loads the file.
+    await page
+      .locator(".tour:visible")
+      .getByRole("button", { name: "Play", exact: true })
+      .click();
     await expect
       .poll(() =>
         video.evaluate((element) => ({
