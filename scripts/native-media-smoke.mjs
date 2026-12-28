@@ -26,13 +26,15 @@ try {
     await new Promise((done) => setTimeout(done, 500));
   }
   const page = browser.contexts()[0].pages()[0];
+  // The first start makes the database, and can be slow.
+  await page.locator(".titlebar").waitFor({ timeout: 120_000 });
   await page.evaluate(() =>
     localStorage.setItem("gamedev:first-guide:v1", "done"),
   );
   await page.evaluate(
     () => (location.hash = "#/lesson/level-design-101-1?step=1"),
   );
-  await page.locator(".video-box video").waitFor({ timeout: 30_000 });
+  await page.locator(".video-box video").waitFor({ timeout: 60_000 });
   const folder = join(dirname(exe), "media", "learning");
   const files = ["tasks", "files", "photo"].flatMap((name) =>
     readdirSync(join(folder, name), { recursive: true })
@@ -86,6 +88,11 @@ try {
   )
     throw Error("Some lesson files are missing.");
   console.log("PASS");
+} catch (error) {
+  // Shows what was on the screen.
+  const page = browser?.contexts()[0]?.pages()[0];
+  if (picture) await page?.screenshot({ path: picture }).catch(() => {});
+  throw error;
 } finally {
   await browser?.close();
   app.kill();
