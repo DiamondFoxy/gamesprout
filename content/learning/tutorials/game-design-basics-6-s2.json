@@ -1,0 +1,160 @@
+{
+  "id": "game-design-basics-6-s2",
+  "kind": "tutorial",
+  "title": "Teach and guide: Lead the eye",
+  "parent": "game-design-basics-6",
+  "order": 2,
+  "what": {
+    "goal": "Show the way home with light and movement.",
+    "why": "A player has a second to find what matters. Eyes go to what is bright, large, or moving. So you can decide where they look.",
+    "result": "A darker room, and a ring that calls only when you carry something.",
+    "image": "/learning/tasks/game-design-basics-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and type a few lines into a script. All code stands below the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Modulate",
+      "breadcrumb": [["Inspector", "Visibility", "Modulate"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/game-design-basics-6-s2-2.jpg",
+      "notes": "Do not use color alone. About one of twelve men sees red and green nearly alike. Movement, brightness and shape work for everybody.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasitem.html#class-canvasitem-property-modulate",
+      "highlight": [
+        {
+          "label": "Modulate",
+          "box": [88.75, 88.75, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and collect everything.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-6-s2-1.jpg",
+          "see": "Nothing tells you where to go now.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Room, and set Modulate to a darker color, such as 9e9eb3.",
+          "where": "Inspector ▸ Visibility ▸ Modulate",
+          "image": "/learning/photo/godot/game-design-basics-6-s2-2.jpg",
+          "see": "The mouse, the cheese and the cat stand out.",
+          "highlight": [
+            {
+              "label": "Modulate",
+              "box": [88.75, 88.75, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Show the ring only while the mouse carries something.",
+          "where": "Script ▸ main.gd ▸ show_text",
+          "image": "/learning/photo/godot/game-design-basics-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Hole/Glow.visible = carried > 0"
+          },
+          "caption": [
+            "Show the ring around the hole only when the mouse carries something. It appears exactly when it is needed."
+          ]
+        },
+        {
+          "action": "Let the ring grow and shrink, without an end.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-design-basics-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar tween := create_tween().set_loops()\n\ttween.tween_property($Hole/Glow, \"scale\", Vector2(1.3, 1.3), 0.4)\n\ttween.tween_property($Hole/Glow, \"scale\", Vector2(1, 1), 0.4)"
+          },
+          "caption": [
+            "And let it breathe, without an end: larger and smaller, in 0.8 seconds."
+          ]
+        },
+        {
+          "action": "Press F6, and look where your eyes go.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-6-s2-3.jpg",
+          "see": "To the ring, as soon as you have a piece.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Close your eyes nearly, or look at the screen from three metres away. What do you still see? That is what players see first.",
+      "mistakes": [
+        {
+          "problem": "Everything glows.",
+          "fix": "Then nothing stands out. Only one thing may call at a time."
+        },
+        {
+          "problem": "The ring is visible all the time, and nobody looks at it any more.",
+          "fix": "Show it when it is needed, and hide it afterwards."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the eye notice first?",
+      "options": [
+        "Something that moves",
+        "A text in the corner",
+        "The darkest place"
+      ],
+      "correct": 0,
+      "explanation": "Movement, brightness and size win against everything else.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Modulate?",
+      "options": [
+        "Inspector ▸ Directional Shadow ▸ Max Distance",
+        "Inspector ▸ Environment ▸ SDFGI",
+        "Inspector ▸ Visibility ▸ Modulate"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Visibility ▸ Modulate. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and collect everything.",
+        "Select Room, and set Modulate to a darker color, such as 9e9eb3.",
+        "Show the ring only while the mouse carries something.",
+        "Let the ring grow and shrink, without an end."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and collect everything. 2. Select Room, and set Modulate to a darker color, such as 9e9eb3. 3. Show the ring only while the mouse carries something. 4. Let the ring grow and shrink, without an end.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/game-design-basics-6-s2.zip"
+}

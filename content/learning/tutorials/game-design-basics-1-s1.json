@@ -1,273 +1,111 @@
 {
   "id": "game-design-basics-1-s1",
   "kind": "tutorial",
-  "title": "Core loops: Design a core loop",
+  "title": "A goal and a danger: Turn a toy into a game",
   "parent": "game-design-basics-1",
   "order": 1,
   "what": {
-    "goal": "Write a verb, a goal and a reward for a 20-second game, then build it as a tiny prototype.",
-    "why": "The core loop is what the player does again and again. If it is fun in 20 seconds, the rest of the game has something solid to grow from.",
-    "result": "A one-line loop (e.g. “jump → reach coin → score”) and a playable 20-second prototype.",
-    "image": "/learning/photo/unreal/level-place-actors.jpg",
+    "goal": "Give the player a goal, and show how far away it is.",
+    "why": "Moving around is fun for ten seconds. A goal turns it into a game, because the player now wants something.",
+    "result": "A mouse that has to find five pieces of cheese, and a text that counts them.",
+    "image": "/learning/tasks/game-design-basics-1-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and type a few lines into a script. All code stands below the steps"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Clicker template",
-      "breadcrumb": [
-        ["Create", "Clicker"],
-        ["Create", "Your project", "Node", "Add Score", "Add node"]
-      ],
-      "panel": "Create and Node list",
-      "image": "/learning/where/visual-create-and-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Gray-box prototype",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "2D Object", "Sprites", "Square"]
-      ],
-      "panel": "Hierarchy and Scene view",
-      "image": "/learning/photo/unity/main-ground.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Hierarchy",
-          "box": [0.04, 7.76, 18.79, 50.65]
-        },
-        {
-          "label": "Scene view",
-          "box": [18.91, 7.76, 57.42, 50.65]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Gray-box prototype",
-      "breadcrumb": [
-        ["Quickly Add to the Project", "Place Actors", "Shapes", "Cube"]
-      ],
-      "panel": "Level viewport and Place Actors",
-      "image": "/learning/photo/unreal/level-place-actors.jpg",
-      "notes": "",
-      "verified": false,
-      "highlight": [
-        {
-          "label": "Place Actors",
-          "box": [0, 8.91, 18.44, 56.47]
-        },
-        {
-          "label": "Details",
-          "box": [79.88, 34.05, 20.12, 61.78]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Gray-box prototype",
-      "breadcrumb": [["Scene dock", "+", "ColorRect"]],
-      "panel": "Scene dock and 2D viewport",
-      "image": "/learning/where/godot-scene-dock-and-2d-viewport.svg",
-      "notes": "",
-      "verified": true
+      "name": "connect",
+      "breadcrumb": [["Script", "main.gd", "connect"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-design-basics-1-s1-step2.jpg",
+      "notes": "The ideas of this course work in every engine. We use Godot, because there you can change a number and play again within seconds.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write your loop: verb → goal → reward.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Open the Clicker template.",
-          "where": "Create ▸ Clicker",
-          "image": ""
-        },
-        {
-          "action": "Add On Click → Add Score so each click gives a reward.",
-          "where": "Node ▸ On Click ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play for 20 seconds and note if you want to keep going.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "code": {
-        "lang": "nodes",
-        "text": "On Click → Add Score (1)"
-      },
-      "check": "One action gives a clear reward you can repeat.",
-      "mistakes": [
-        {
-          "problem": "The loop has no goal.",
-          "fix": "Add a target score so the player knows what to aim for."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write your loop on paper: verb → goal → reward.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Block out the goal with squares (no art).",
-          "where": "Hierarchy ▸ Right-click ▸ 2D Object ▸ Sprites ▸ Square",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Reuse your movement and coin scripts for the verb and reward.",
-          "where": "Inspector ▸ Add Component",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play for 20 seconds.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "You can describe the loop in one line and play it.",
-      "mistakes": [
-        {
-          "problem": "The prototype keeps growing.",
-          "fix": "Cut anything that isn't the verb, the goal or the reward."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write the loop on paper.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start from the Third Person template.",
-          "where": "Unreal Project Browser ▸ Games ▸ Third Person",
-          "image": "/learning/photo/unreal/project-browser.jpg",
-          "highlight": [
-            {
-              "label": "New Project (Project Browser)",
-              "box": [20.94, 11.14, 58.01, 76.01]
-            }
-          ]
-        },
-        {
-          "action": "Block out the goal with cubes.",
-          "where": "Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Play for 20 seconds.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The loop is playable with gray shapes.",
-      "mistakes": [
-        {
-          "problem": "Time goes into art.",
-          "fix": "Use plain shapes until the loop is fun."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write the loop on paper.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Block out shapes with ColorRect nodes.",
-          "where": "Scene dock ▸ + ▸ ColorRect",
-          "image": ""
-        },
-        {
-          "action": "Reuse your movement and coin scenes.",
-          "where": "Scene dock ▸ Instantiate Child Scene",
-          "image": ""
-        },
-        {
-          "action": "Play for 20 seconds.",
+          "action": "Press F6, and walk with the arrow keys.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/game-design-basics-1-s1-1.jpg",
+          "see": "You can walk through the cheese, and nothing happens.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Count the cheese, and connect the signal of each piece.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-design-basics-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var left := 0\n\nfunc _ready():\n\tleft = $Cheeses.get_child_count()\n\tfor cheese in $Cheeses.get_children():\n\t\tcheese.body_entered.connect(_on_cheese_touched.bind(cheese))\n\tshow_text()"
+          },
+          "caption": [
+            "A game begins with a goal. First, count the cheese, and listen to every piece."
+          ]
+        },
+        {
+          "action": "Write the first rule: a touched piece disappears, and one less is left.",
+          "where": "Script ▸ main.gd ▸ _on_cheese_touched",
+          "image": "/learning/photo/godot/game-design-basics-1-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_cheese_touched(_body: Node2D, cheese: Area2D):\n\tcheese.queue_free()\n\tleft -= 1\n\tshow_text()"
+          },
+          "caption": [
+            "When the mouse touches a piece, it disappears, and one less is left. This is the first rule."
+          ]
+        },
+        {
+          "action": "Show the goal, the way to it, and the moment when it is reached.",
+          "where": "Script ▸ main.gd ▸ show_text",
+          "image": "/learning/photo/godot/game-design-basics-1-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_text():\n\t$Text.text = \"Find all cheese. Left: %d\" % left\n\tif left == 0:\n\t\t$Text.text = \"You did it! Press R\""
+          },
+          "caption": [
+            "Now tell the player the goal, how far it is, and when it is reached."
+          ]
+        },
+        {
+          "action": "Press F6 again, and collect everything.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-1-s1-2.jpg",
+          "see": "You did it!",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The loop is playable with plain shapes.",
+      "check": "Ask somebody to play it without a word from you. If they collect the cheese, the goal is clear.",
       "mistakes": [
         {
-          "problem": "No reward.",
-          "fix": "Show the score so the reward is visible."
+          "problem": "The text does not change.",
+          "fix": "show_text is called only in _ready. Call it each time a number changes, too."
+        },
+        {
+          "problem": "Red text: the signal is already connected.",
+          "fix": "The line stands twice in _ready. One connection for each piece is enough."
         }
       ]
     }
@@ -275,45 +113,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Which is a complete core loop?",
+      "prompt": "What does a toy need to become a game?",
       "options": [
-        "Jump → reach coin → score goes up",
-        "A cool title screen",
-        "A long story intro"
+        "A goal that the player wants to reach",
+        "Better pictures and music",
+        "A second player"
       ],
       "correct": 0,
-      "explanation": "A loop has a repeatable action, a goal and a reward.",
+      "explanation": "A ball is a toy. With a goal line, it becomes football.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you find Clicker template?",
+      "prompt": "In Godot, where do you find connect?",
       "options": [
-        "Create ▸ Clicker",
-        "Create ▸ Your project ▸ Node ▸ Set Variable ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ If ▸ Add node"
+        "Scene dock ▸ + ▸ RayCast3D",
+        "Script ▸ main.gd ▸ connect",
+        "Scene dock ▸ + ▸ NavigationAgent3D"
       ],
-      "correct": 0,
-      "explanation": "Our editor: Create ▸ Clicker. It is in the Create and Node list.",
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ connect. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write your loop on paper: verb → goal → reward.",
-        "Block out the goal with squares (no art).",
-        "Reuse your movement and coin scripts for the verb and reward.",
-        "Play for 20 seconds."
+        "Press F6, and walk with the arrow keys.",
+        "Count the cheese, and connect the signal of each piece.",
+        "Write the first rule: a touched piece disappears, and one less is left.",
+        "Show the goal, the way to it, and the moment when it is reached."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Write your loop on paper: verb → goal → reward. 2. Block out the goal with squares (no art). 3. Reuse your movement and coin scripts for the verb and reward. 4. Play for 20 seconds.",
+      "explanation": "In Godot: 1. Press F6, and walk with the arrow keys. 2. Count the cheese, and connect the signal of each piece. 3. Write the first rule: a touched piece disappears, and one less is left. 4. Show the goal, the way to it, and the moment when it is reached.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Open Create to prototype",
-    "to": "/create"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-design-basics-1-s1.zip"
 }

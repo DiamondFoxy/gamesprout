@@ -1,342 +1,110 @@
 {
   "id": "game-design-basics-1-s2",
   "kind": "tutorial",
-  "title": "Core loops: Test and improve",
+  "title": "A goal and a danger: Add a danger",
   "parent": "game-design-basics-1",
   "order": 2,
   "what": {
-    "goal": "Test your “design a core loop” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested design a core loop result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/level-place-actors.jpg",
+    "goal": "Put a cat into the room, and give it a rule.",
+    "why": "A goal without a danger is only work. When something can go wrong, each step becomes interesting.",
+    "result": "A cat that walks through the middle, and sends you back to the start.",
+    "image": "/learning/tasks/game-design-basics-1-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Core loops: Design a core loop"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and type a few lines into a script. All code stands below the steps"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "2D view",
+      "breadcrumb": [["Scene view", "2D"]],
+      "panel": "Scene view",
+      "image": "/learning/photo/godot/game-design-basics-1-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/instancing.html",
+      "highlight": [
+        {
+          "label": "cat.tscn",
+          "box": [0.63, 82.22, 11.8, 4.03]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: One action gives a clear reward you can repeat.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "One action gives a clear reward you can repeat."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Node ▸ On Click ▸ Add node.",
-          "where": "Node ▸ On Click ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "One action gives a clear reward you can repeat.",
-      "mistakes": [
-        {
-          "problem": "The loop has no goal.",
-          "fix": "Add a target score so the player knows what to aim for."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe the loop in one line and play it.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "You can describe the loop in one line and play it.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Add Component.",
-          "where": "Inspector ▸ Add Component",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "You can describe the loop in one line and play it.",
-      "mistakes": [
-        {
-          "problem": "The prototype keeps growing.",
-          "fix": "Cut anything that isn't the verb, the goal or the reward."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The loop is playable with gray shapes.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The loop is playable with gray shapes.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube.",
-          "where": "Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The loop is playable with gray shapes.",
-      "mistakes": [
-        {
-          "problem": "Time goes into art.",
-          "fix": "Use plain shapes until the loop is fun."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The loop is playable with plain shapes.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Select Main, and drag cat.tscn from the FileSystem into the middle of the room.",
+          "where": "FileSystem dock ▸ cat.tscn",
+          "image": "/learning/photo/godot/game-design-basics-1-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "cat.tscn",
+              "box": [0.63, 82.22, 11.8, 4.03]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Look at its Position. It should cross the way between the pieces, at about 480 and 235.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/game-design-basics-1-s2-step2.jpg",
+          "caption": [
+            "The place matters. It walks through the middle, at 480 and 235, right between the pieces of cheese."
+          ]
+        },
+        {
+          "action": "Press F6, and walk into the cat.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/game-design-basics-1-s2-2.jpg",
+          "see": "Nothing happens. It has no rule yet.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The loop is playable with plain shapes."
+          "action": "Connect the cat in _ready, and write what happens when it touches the mouse.",
+          "where": "Script ▸ main.gd ▸ _on_caught",
+          "image": "/learning/photo/godot/game-design-basics-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Cat.body_entered.connect(_on_caught)\n\nfunc _on_caught(_body: Node2D):\n\tget_tree().reload_current_scene.call_deferred()"
+          },
+          "caption": ["So write the rule: who touches the cat begins again."]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Scene dock ▸ Instantiate Child Scene.",
-          "where": "Scene dock ▸ Instantiate Child Scene",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Press F6, and try to get everything.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/game-design-basics-1-s2-3.jpg",
+          "see": "Now you wait, look and plan.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The loop is playable with plain shapes.",
+      "check": "Move the cat into a corner, and play again. The rule is the same, but the danger is gone. The place decides, and not only the rule.",
       "mistakes": [
         {
-          "problem": "No reward.",
-          "fix": "Show the score so the reward is visible."
+          "problem": "Red text: Node not found: Cat.",
+          "fix": "The cat has another name, or lies below another node. It has to be a child of Main with the name Cat."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The game begins again at once.",
+          "fix": "The cat stands on the mouse. Give it another place."
         }
       ]
     }
@@ -344,45 +112,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “design a core loop” works?",
+      "prompt": "Why does the cat make the game more interesting?",
       "options": [
-        "Time goes into art.",
-        "The loop is playable with gray shapes.",
-        "The printed health drops by 10 each press."
+        "The player has to decide when to go",
+        "The room has one more color",
+        "The game takes less time"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The loop is playable with gray shapes.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
-      "options": [
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
-      ],
-      "correct": 2,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
+      "correct": 0,
+      "explanation": "Goal and danger pull in different directions. In between, there are decisions.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find 2D view?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Scene dock ▸ + ▸ NavigationAgent3D",
+        "Scene view ▸ 2D",
+        "Scene dock ▸ + ▸ NavigationRegion3D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene view ▸ 2D. It is in the Scene view.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Main, and drag cat.tscn from the FileSystem into the middle of the room.",
+        "Look at its Position. It should cross the way between the pieces, at about 480 and 235.",
+        "Press F6, and walk into the cat.",
+        "Connect the cat in _ready, and write what happens when it touches the mouse."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Select Main, and drag cat.tscn from the FileSystem into the middle of the room. 2. Look at its Position. It should cross the way between the pieces, at about 480 and 235. 3. Press F6, and walk into the cat. 4. Connect the cat in _ready, and write what happens when it touches the mouse.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Open Create to prototype",
-    "to": "/create"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-design-basics-1-s2.zip"
 }

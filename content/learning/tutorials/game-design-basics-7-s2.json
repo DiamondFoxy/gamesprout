@@ -1,0 +1,152 @@
+{
+  "id": "game-design-basics-7-s2",
+  "kind": "tutorial",
+  "title": "Rhythm and choices: Offer a real choice",
+  "parent": "game-design-basics-7",
+  "order": 2,
+  "what": {
+    "goal": "Repair a choice in which one answer is always right.",
+    "why": "A choice makes a game personal. But if one answer is better in everything, it is only a test, and everybody gives the same answer.",
+    "result": "Fast paws or soft paws, and good reasons for both.",
+    "image": "/learning/tasks/game-design-basics-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and type a few lines into a script. All code stands below the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Choice",
+      "breadcrumb": [["Script", "main.gd", "choose"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-design-basics-7-s2-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/pausing_games.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. Choose one of both offers. This project begins at the second level.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Look at the numbers: speed, and how much less the cat sees.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-design-basics-7-s2-2.jpg",
+          "see": "50 and 0 against 80 and 80. Nobody would take the first one.",
+          "highlight": [
+            {
+              "label": "50 and 0, 80 and 80",
+              "box": [23.83, 46.53, 39.3, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Take the speed from the second one, and begin at the first level again.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-design-basics-7-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Choice/Fast.pressed.connect(choose.bind(50.0, 0.0))\n\t$Choice/Soft.pressed.connect(choose.bind(0.0, 80.0))"
+          },
+          "caption": [
+            "Take the speed away. Now one is good for running, and the other one for sneaking."
+          ]
+        },
+        {
+          "action": "Select Soft, and change its text. It has to tell what really happens.",
+          "where": "Inspector ▸ Soft ▸ Text",
+          "image": "/learning/photo/godot/game-design-basics-7-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Text",
+              "box": [78.13, 29.86, 18.05, 18.33]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, play until the choice, and try both in two games.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-7-s2-4.jpg",
+          "see": "Both work, but you play differently.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Ask some people what they chose, and why. If all have a reason, and not all have the same one, it is a real choice.",
+      "mistakes": [
+        {
+          "problem": "People choose without thinking.",
+          "fix": "They do not know what it means. Say what changes, in a few words."
+        },
+        {
+          "problem": "One of both is still better.",
+          "fix": "Do not make it equal in everything. Give each one a moment in which it is the best."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which one is a real choice?",
+      "options": [
+        "Run faster, or be seen less",
+        "10 coins, or 20 coins",
+        "Win, or lose"
+      ],
+      "correct": 0,
+      "explanation": "Each one is better in another situation, and for another kind of player.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Choice?",
+      "options": [
+        "Scene dock ▸ Right-click node ▸ Attach Script",
+        "Script ▸ main.gd ▸ choose",
+        "FileSystem ▸ Right-click ▸ New ▸ Resource…"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ choose. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. Choose one of both offers. This project begins at the second level.",
+        "Look at the numbers: speed, and how much less the cat sees.",
+        "Take the speed from the second one, and begin at the first level again.",
+        "Select Soft, and change its text. It has to tell what really happens."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. Choose one of both offers. This project begins at the second level. 2. Look at the numbers: speed, and how much less the cat sees. 3. Take the speed from the second one, and begin at the first level again. 4. Select Soft, and change its text. It has to tell what really happens.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/game-design-basics-7-s2.zip"
+}

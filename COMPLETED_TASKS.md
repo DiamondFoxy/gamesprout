@@ -1,5 +1,19 @@
 # Completed tasks
 
+## Checkpoint 079 (28 December 2026)
+
+**Game Design Basics is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. One small game, Cheese Run, grows from a toy to a complete game. Three videos have sound.
+- It replaces three short lessons that showed four engines without videos. They are still in the Git history.
+- Every task has a project to download, at its start and at its end. The room, the mouse, the cat and the cheese were drawn for this course.
+- A small program can play the game, for the videos and for measuring. It reacts after a quarter of a second, like a person.
+- An introduction, 4 chapters, a final test and a final project. This is the 21st complete course, and the first complete one about fundamentals.
+- Three new diagrams for the glossary, balancing, telegraph and pacing, and eight terms got a picture from this course.
+- The web version packs its lessons by course, and the glossary by letter. It stores 389 files for offline use instead of 1,531.
+- All 47 courses have a picture in the list of tutorials. Before, 23 newer ones had an empty box there.
+- The recorder tries again when another program holds the list of the videos for a moment. Before, it could stop there.
+
 ## Checkpoint 078 (28 December 2026)
 
 **Multiplayer in Godot**

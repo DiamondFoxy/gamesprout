@@ -17,6 +17,7 @@ import soundGodot from "./tutorials-sound-godot.mjs";
 import optimize from "./tutorials-optimize.mjs";
 import worlds from "./tutorials-worlds.mjs";
 import cutscenes from "./tutorials-cutscenes.mjs";
+import design from "./tutorials-design.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
 import captions from "./tutorials-captions.mjs";
@@ -54,6 +55,7 @@ export const tutorials = {
   ...worlds,
   ...cutscenes,
   ...multiplayer,
+  ...design,
   ...physics,
   ...captions,
   ...characters,

@@ -1,6 +1,7 @@
 // Makes the files of one task video from a recording.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readList, writeList } from "./lists.mjs";
 
 const folder = "public/learning/tasks";
 const list = "src/features/video/tasks.json";
@@ -75,21 +76,12 @@ export function finish({ id, engine, out, steps, shows, sound = false }) {
     ...["-i", file + ".mp4", "-frames:v", "1", "-vf", "scale=960:-1"],
     ...["-q:v", "5", file + ".jpg"],
   ]);
-  let all = {};
-  try {
-    all = JSON.parse(readFileSync(list, "utf8"));
-  } catch {
-    // The first video.
-  }
+  const all = readList(list);
   all[id] = { engine, seconds: long, ...(sound ? { sound } : {}) };
-  writeFileSync(
+  writeList(
     list,
-    JSON.stringify(
-      Object.fromEntries(
-        Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)),
-      ),
-      null,
-      2,
-    ) + "\n",
+    Object.fromEntries(
+      Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)),
+    ),
   );
 }

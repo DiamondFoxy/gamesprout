@@ -1,0 +1,159 @@
+{
+  "id": "game-design-basics-5-s2",
+  "kind": "tutorial",
+  "title": "Difficulty: Draw a difficulty curve",
+  "parent": "game-design-basics-5",
+  "order": 2,
+  "what": {
+    "goal": "Build four levels that get harder, with a rest in between.",
+    "why": "Players learn while they play. If the game does not grow with them, it is boring. If it grows too fast, they stop.",
+    "result": "Four levels, and one line that holds the whole curve.",
+    "image": "/learning/tasks/game-design-basics-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and type a few lines into a script. All code stands below the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Difficulty curve",
+      "breadcrumb": [["Script", "main.gd", "SPEEDS"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-design-basics-5-s2-1.jpg",
+      "notes": "Speed is only one screw. You can also use the sight of the cat, the length of the warning, the places, or a second cat. Turn only one at a time.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#static-variables",
+      "highlight": [
+        {
+          "label": "Easy, hard, easier, hardest",
+          "box": [23.83, 23.19, 29.84, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write down the speed of the cat for four levels.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/game-design-basics-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SPEEDS := [90.0, 160.0, 110.0, 220.0]"
+          },
+          "caption": [
+            "Players get better. A game that stays the same soon gets boring. Four levels need four speeds of the cat."
+          ]
+        },
+        {
+          "action": "Look at the third number. It is lower than the second one, on purpose.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/game-design-basics-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Easy, hard, easier, hardest",
+              "box": [23.83, 23.19, 29.84, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Keep points and level with static, and use the speed in _ready.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/game-design-basics-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static var points := 0\nstatic var level := 0"
+          },
+          "caption": [
+            "static keeps the points and the level when the scene starts again."
+          ]
+        },
+        {
+          "action": "At the end of a round, go to the next level. After the last one, show the result.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/game-design-basics-5-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish():\n\tleft = -1\n\tprint(\"Level %d: %d points, %d seconds, caught %d times\" % [level + 1, points, seconds, caught])\n\tif level == SPEEDS.size() - 1:\n\t\t$Text.text = \"%d of 60 points. Press R\" % points\n\t\treturn\n\tlevel += 1\n\t$Text.text = \"Well done! Level %d\" % (level + 1)\n\tawait get_tree().create_timer(1.5).timeout\n\tget_tree().reload_current_scene()"
+          },
+          "caption": [
+            "At the end of a round, go to the next level. After the last one, show the result."
+          ]
+        },
+        {
+          "action": "Press F6, and play some levels.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-5-s2-2.jpg",
+          "see": "The third level feels like a holiday.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw the four numbers as a line on paper. It should look like stairs with a small step down, and not like a wall.",
+      "mistakes": [
+        {
+          "problem": "The points are gone after each level.",
+          "fix": "The scene is loaded again. Only static variables stay."
+        },
+        {
+          "problem": "The last level is impossible.",
+          "fix": "You made it as hard as you can play yourself. Take a quarter away."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the third level easier than the second one?",
+      "options": [
+        "Players feel how good they have become",
+        "The designer made a mistake",
+        "The computer needs a break"
+      ],
+      "correct": 0,
+      "explanation": "After a hard part, an easier one is a reward, and it gives strength for the finale.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Difficulty curve?",
+      "options": [
+        "Script ▸ land.gd",
+        "Import dock ▸ Compress ▸ Mode",
+        "Script ▸ main.gd ▸ SPEEDS"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ SPEEDS. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write down the speed of the cat for four levels.",
+        "Look at the third number. It is lower than the second one, on purpose.",
+        "Keep points and level with static, and use the speed in _ready.",
+        "At the end of a round, go to the next level. After the last one, show the result."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write down the speed of the cat for four levels. 2. Look at the third number. It is lower than the second one, on purpose. 3. Keep points and level with static, and use the speed in _ready. 4. At the end of a round, go to the next level. After the last one, show the result.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/game-design-basics-5-s2.zip"
+}

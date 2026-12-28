@@ -149,6 +149,16 @@ const courses = {
     gravity: "6-s2",
     "continuous-collision-detection": "7-s1",
   },
+  "game-design-basics": {
+    reward: "2-s1",
+    "game-feel": "3-s1",
+    feedback: "3-s2",
+    "random-number": "4-s2",
+    progression: "5-s2",
+    tutorial: "6-s1",
+    contrast: "6-s2",
+    retention: "8-s1",
+  },
   "multiplayer-in-godot": {
     host: "1-s2",
     replication: "2-s1",

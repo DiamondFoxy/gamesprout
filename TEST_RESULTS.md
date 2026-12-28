@@ -5,10 +5,10 @@ Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 951 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 968 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,149 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,163 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Game Design Basics** (checkpoint 079)
+
+- All 16 projects were first played by a small program without a picture, at their start and at their end. It collects cheese, brings it to the hole, and gets out of the way when the cat shows its sign. A whole game was played from the title to the card, and started again with R.
+- Measured for the lesson about warnings: eight rounds of 35 seconds with nine shuffled places. With the sign, the program finished all eight, and without it only three. It needs a quarter of a second to react. This was a program, and not a person.
+- The sounds of the three videos with sound were measured. Their highest level is about 5 dB below full.
+- Pictures from the start to the end of all 16 videos were looked at. In one, a mark was on the wrong line, and in another one, the game ended before its result was shown. Both were made again.
+- The first full run failed in two tests on both screen sizes: with three old lessons gone, the questions of other courses had moved to other engines. The old numbers are kept free now, and those questions have their engines again. Some of their wrong answers are different ones.
+- A second full run found an empty box instead of the picture of the course. This showed that 23 newer courses had no picture in the full list of tutorials, because the tests only looked at its first six cards. All 47 have one now, and the test opens the whole list for guests, free, Pro and admin.
+- The test that opens a lesson offline failed in two of these runs, because the browser needed more than 30 seconds to store the app. It had to store 1,531 files one after the other, and each task and each term was a file of its own. The tasks of a course and the terms with the same first letter are now in one file each, so only 389 files are left.
 
 **Multiplayer in Godot** (checkpoint 078)
 

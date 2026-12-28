@@ -2114,7 +2114,7 @@ export const glossary = {
     ),
   },
   playtest: {
-    links: ["game-design-basics-3-s1", "your-first-game-jam-2-s1"],
+    links: ["game-design-basics-5-s1", "your-first-game-jam-2-s1"],
     why: "Playtests show what players actually do, which is often not what you planned.",
     visual: e(
       "Export to Web",

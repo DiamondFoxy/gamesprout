@@ -7,6 +7,19 @@ import { VitePWA } from "vite-plugin-pwa";
 const { productName } = JSON.parse(readFileSync("package.json", "utf8")) as {
   productName: string;
 };
+/**
+ * Puts the tasks of a course into one file, and the terms of the glossary by their first
+ * letter. As files of their own, the browser had to store more than 1,200 of them, one
+ * after the other, before the app worked offline.
+ */
+function lessonChunk(id: string) {
+  const [, kind, name] =
+    /\/content\/learning\/(\w+)\/([\w-]+)\.json/.exec(
+      id.replaceAll("\\", "/"),
+    ) ?? [];
+  if (kind === "glossary") return "glossary-" + name[0];
+  if (kind) return `${kind}-${name.replace(/-\d+(-s\d+)?$/, "")}`;
+}
 export default defineConfig(({ mode }) => ({
   base: mode === "standalone" ? "./" : process.env.MVP_BASE_PATH || "/",
   build:
@@ -17,7 +30,7 @@ export default defineConfig(({ mode }) => ({
           modulePreload: false,
           rollupOptions: { output: { inlineDynamicImports: true } },
         }
-      : undefined,
+      : { rollupOptions: { output: { manualChunks: lessonChunk } } },
   define: {
     "import.meta.env.VITE_RELAY_URL": JSON.stringify(
       mode === "standalone"

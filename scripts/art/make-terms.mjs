@@ -786,6 +786,36 @@ export const diagrams = {
     text(140, 92, "1", G, 26) +
     text(140, 166, "2", B, 22) +
     text(140, 256, "3", D, 18),
+  balancing:
+    path("M320 300 L290 340 H350 Z", D, 4) +
+    line(120, 262, 520, 262, T, 8) +
+    line(320, 262, 320, 300, D, 6) +
+    box(130, 176, 130, 80, "risk", "#FF6B6B") +
+    box(380, 176, 130, 80, "reward", G) +
+    text(320, 110, "both are worth it", T, 22) +
+    arrow(195, 130, 195, 168, D, 3) +
+    arrow(445, 130, 445, 168, D, 3),
+  telegraph:
+    arrow(60, 250, 590, 250, D, 3) +
+    text(586, 278, "time", D, 16, "end") +
+    box(90, 150, 90, 70, "sees", B) +
+    box(200, 150, 190, 70, "! sign", O) +
+    box(410, 150, 110, 70, "jumps", "#FF6B6B") +
+    line(200, 236, 390, 236, O, 6) +
+    text(295, 282, "0.5 s to get away", O, 20) +
+    text(320, 104, "first tell it, then do it", T, 22),
+  pacing:
+    axes(80, 300, 490, 240, "time", "tension") +
+    path(
+      "M80 270 C120 270 130 190 165 190 C200 190 200 262 235 262 C275 262 285 150 325 150 C365 150 365 250 400 250 C445 250 455 90 500 90 C530 90 535 180 560 200",
+      O,
+      6,
+    ) +
+    dot(235, 262, B) +
+    dot(400, 250, B) +
+    text(238, 288, "breathe", B, 18) +
+    text(404, 278, "breathe", B, 18) +
+    text(500, 72, "finale", O, 18),
   "core-loop":
     [
       ["act", 320, 62, G],

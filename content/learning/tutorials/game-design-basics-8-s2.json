@@ -1,0 +1,151 @@
+{
+  "id": "game-design-basics-8-s2",
+  "kind": "tutorial",
+  "title": "A finished game: Put a frame around it",
+  "parent": "game-design-basics-8",
+  "order": 2,
+  "what": {
+    "goal": "Give the game a title, an end, and a quick way back.",
+    "why": "The first and the last ten seconds stay in the mind. And each second between losing and playing again costs players.",
+    "result": "Cheese Run: a complete small game with a beginning and an end.",
+    "image": "/learning/tasks/game-design-basics-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and type a few lines into a script. All code stands below the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Title",
+      "breadcrumb": [["Script", "main.gd", "$Title"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-design-basics-8-s2-step1.jpg",
+      "notes": "Finish small games. Three finished small ones teach you more about design than a large one that is never done.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/pausing_games.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Remember if the game has started. Until then, show the title, and pause.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-design-basics-8-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Title/Go.pressed.connect(begin)\n\tif not started:\n\t\t$Title.show()\n\t\t$Title/Go.grab_focus()\n\t\tget_tree().paused = true"
+          },
+          "caption": [
+            "The last step is the frame around the game. It has a name, Cheese Run, and it waits until the player is ready."
+          ]
+        },
+        {
+          "action": "Write begin for the button Play.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/game-design-basics-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin():\n\tstarted = true\n\t$Title.hide()\n\tget_tree().paused = false"
+          },
+          "caption": [
+            "The button Play starts it. The title is shown only once, and not after every round."
+          ]
+        },
+        {
+          "action": "At the end, show the card with the result.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/game-design-basics-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t$Card/Result.text = \"%d of 60 points\\nMedal: %s\\nBest: %d\" % [points, medal(), maxi(points, record)]\n\t\t$Card.show()"
+          },
+          "caption": [
+            "At the end, a card shows the result. And the way back into the game is one single key."
+          ]
+        },
+        {
+          "action": "Press F6, and play from the title to the end.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-8-s2-1.jpg",
+          "see": "Title, four levels, a choice, and a card.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press R. Count the seconds until you can walk again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-8-s2-step5.jpg",
+          "see": "Less than one.",
+          "caption": [
+            "A goal, a danger, a question, a warning, a curve and a choice. You can find all of them in every good game."
+          ]
+        }
+      ],
+      "check": "Show it to somebody, and only say its name. Then watch, and write down what you will change next.",
+      "mistakes": [
+        {
+          "problem": "Nothing reacts any more after the pause.",
+          "fix": "Buttons have to work while the game is paused. Set Process Mode of Title to Always."
+        },
+        {
+          "problem": "The title comes after every round.",
+          "fix": "started has to be static, so that it stays when the scene is loaded again."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How long should the way back into the game be after losing?",
+      "options": [
+        "About one second",
+        "As long as the title music",
+        "Three menus"
+      ],
+      "correct": 0,
+      "explanation": "While the wish for one more try is there, the game should already have started.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Title?",
+      "options": [
+        "Script editor",
+        "Script ▸ main.gd ▸ $Title",
+        "Scene dock ▸ + ▸ MultiplayerSpawner"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ $Title. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Remember if the game has started. Until then, show the title, and pause.",
+        "Write begin for the button Play.",
+        "At the end, show the card with the result.",
+        "Press F6, and play from the title to the end."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Remember if the game has started. Until then, show the title, and pause. 2. Write begin for the button Play. 3. At the end, show the card with the result. 4. Press F6, and play from the title to the end.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/game-design-basics-8-s2.zip"
+}

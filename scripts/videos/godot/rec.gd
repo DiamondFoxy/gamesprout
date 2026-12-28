@@ -386,7 +386,7 @@ func game(op: Array, second := false):
 		if f == null: await wait(0.02)
 	f.store_string(JSON.stringify({"n": number, "op": op}))
 	f.close()
-	for i in 300:
+	for i in 1600:
 		await wait(0.05)
 		if FileAccess.file_exists(done) and FileAccess.get_file_as_string(done) == str(number): return
 		if not EditorInterface.is_playing_scene(): break

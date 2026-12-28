@@ -6,14 +6,30 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 612   |
-| Recorded task videos                             | 364   |
-| Checked task videos                              | 364   |
-| Tasks without a video                            | 248   |
+| Tasks                                            | 622   |
+| Recorded task videos                             | 380   |
+| Checked task videos                              | 380   |
+| Tasks without a video                            | 242   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
 
+- `game-design-basics-1-s1`: A goal and a danger: Turn a toy into a game (50 s)
+- `game-design-basics-1-s2`: A goal and a danger: Add a danger (51 s)
+- `game-design-basics-2-s1`: Risk and reward: Ask a good question (62 s)
+- `game-design-basics-2-s2`: Risk and reward: Give it a price (62 s)
+- `game-design-basics-3-s1`: Feedback: Make actions feel good (56 s)
+- `game-design-basics-3-s2`: Feedback: Warn before it hurts (58 s)
+- `game-design-basics-4-s1`: Fair play: Decide for the player (72 s)
+- `game-design-basics-4-s2`: Fair play: Use chance fairly (52 s)
+- `game-design-basics-5-s1`: Difficulty: Measure instead of guessing (72 s)
+- `game-design-basics-5-s2`: Difficulty: Draw a difficulty curve (75 s)
+- `game-design-basics-6-s1`: Teach and guide: Teach without words (64 s)
+- `game-design-basics-6-s2`: Teach and guide: Lead the eye (60 s)
+- `game-design-basics-7-s1`: Rhythm and choices: Give the game a rhythm (66 s)
+- `game-design-basics-7-s2`: Rhythm and choices: Offer a real choice (73 s)
+- `game-design-basics-8-s1`: A finished game: Give a reason to play again (114 s)
+- `game-design-basics-8-s2`: A finished game: Put a frame around it (101 s)
 - `godot-4-fundamentals-1-s1`: Build a node tree: Build a node tree (78 s)
 - `godot-4-fundamentals-1-s2`: Build a node tree: Test and improve (71 s)
 - `godot-4-fundamentals-2-s1`: Connect a signal: Connect a signal (102 s)

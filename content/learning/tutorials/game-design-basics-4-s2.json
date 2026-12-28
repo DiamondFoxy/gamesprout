@@ -1,0 +1,153 @@
+{
+  "id": "game-design-basics-4-s2",
+  "kind": "tutorial",
+  "title": "Fair play: Use chance fairly",
+  "parent": "game-design-basics-4",
+  "order": 2,
+  "what": {
+    "goal": "Make each round different, but never unfair.",
+    "why": "Chance brings surprise, and surprise brings people back. But pure chance also makes rounds that nobody can win.",
+    "result": "Five places out of nine that you chose yourself, in a new order each time.",
+    "image": "/learning/tasks/game-design-basics-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and type a few lines into a script. All code stands below the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "shuffle",
+      "breadcrumb": [["Script", "main.gd", "shuffle"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-design-basics-4-s2-step4.jpg",
+      "notes": "The same trick helps with rewards. When a chest has a chance of 10 percent, some people open 30 without luck. Put 1 prize and 9 blanks into a list, shuffle it, and take one each time.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html#class-array-method-shuffle"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and then R some times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-4-s2-1.jpg",
+          "see": "Some rounds are far too easy, and some look broken.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Look at randf_range. Every place is possible, also a bad one.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-design-basics-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Pure chance",
+              "box": [23.83, 46.53, 52.89, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Write down nine good places.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/game-design-basics-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PLACES := [Vector2(250, 120), Vector2(480, 90), Vector2(720, 130), Vector2(820, 330), Vector2(560, 400), Vector2(330, 390), Vector2(860, 110), Vector2(720, 440), Vector2(130, 200)]"
+          },
+          "caption": [
+            "Better: write down nine good places by hand. All of them are possible, and each one is a bit of work."
+          ]
+        },
+        {
+          "action": "Shuffle a copy of the list, and give each piece the next place.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-design-basics-4-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar places := PLACES.duplicate()\n\tplaces.shuffle()\n\tfor cheese in $Cheeses.get_children():\n\t\tcheese.position = places.pop_back()"
+          },
+          "caption": [
+            "Shuffle the list like a deck of cards, and give each piece the next one. No place comes twice."
+          ]
+        },
+        {
+          "action": "Press R some times again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-design-basics-4-s2-3.jpg",
+          "see": "Always different, and always good.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play ten rounds, and write down the worst one. If it is still fine, the list is good. If not, remove one place.",
+      "mistakes": [
+        {
+          "problem": "Red text: the array is read-only.",
+          "fix": "A const cannot be shuffled. Make a copy with duplicate first."
+        },
+        {
+          "problem": "Two pieces lie on top of each other.",
+          "fix": "Use pop_back. It takes a place out of the list, so nobody else gets it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is better about a shuffled list than about pure chance?",
+      "options": [
+        "The designer chose every result",
+        "It needs no code at all",
+        "The same round comes each time"
+      ],
+      "correct": 0,
+      "explanation": "Chance only decides about the order. What can happen is your work.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find shuffle?",
+      "options": [
+        "Script ▸ main.gd ▸ shuffle",
+        "ORMMaterial3D ▸ ORM ▸ Texture",
+        "StandardMaterial3D ▸ Height ▸ Deep Parallax"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ shuffle. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and then R some times.",
+        "Look at randf_range. Every place is possible, also a bad one.",
+        "Write down nine good places.",
+        "Shuffle a copy of the list, and give each piece the next place."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and then R some times. 2. Look at randf_range. Every place is possible, also a bad one. 3. Write down nine good places. 4. Shuffle a copy of the list, and give each piece the next place.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/game-design-basics-4-s2.zip"
+}

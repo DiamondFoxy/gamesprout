@@ -156,6 +156,36 @@ func act(op: Array):
 			for i in 60:
 				if scene.points.get(multiplayer.get_unique_id(), 0) >= int(op[1]): break
 				await act(["chase", "Stars", 0.4, "Players/me"])
+		"feed": # A mouse that fetches cheese: seconds, how much it carries, and if it dodges.
+			var stop := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var down := {}
+			var seen := 0
+			var over := 0
+			while Time.get_ticks_msec() < stop:
+				var scene := get_tree().current_scene
+				await get_tree().physics_frame
+				if scene == null or not is_instance_valid(scene) or get_tree().paused: continue
+				# The last level is over, when no other one begins after it.
+				over = over + 1 if scene.get("left") == -1 and scene.get("level") == 3 else 0
+				if over > 150: break
+				var me: Vector2 = scene.get_node("Mouse").position
+				var food := scene.get_node("Cheeses").get_children().filter(func(x): return x.monitoring and not x.is_queued_for_deletion())
+				food.sort_custom(func(a, b): return me.distance_to(a.position) < me.distance_to(b.position))
+				var goal := me
+				if food and int(str(scene.get_node("Mouse").get("carried"))) < int(op[2]): goal = food[0].position
+				elif scene.has_node("Hole"): goal = scene.get_node("Hole").position
+				var way := goal - me
+				var cat := scene.get_node_or_null("Cat")
+				if cat and op.size() > 3:
+					var gap: Vector2 = me - cat.position
+					# Like a person, it needs a quarter of a second to understand the sign.
+					seen = seen + 1 if cat.has_node("Sign") and cat.get_node("Sign").visible else 0
+					if seen > 15 or (cat.get("busy") and gap.length() < 120): way = gap.orthogonal() if absf(gap.orthogonal().dot(way)) > 0 else gap
+				var need := {"Right": way.x > 6, "Left": way.x < -6, "Down": way.y > 6, "Up": way.y < -6}
+				for k in need: if need[k] != down.get(k, false):
+					press(k, need[k])
+					down[k] = need[k]
+			for k in down: press(k, false)
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

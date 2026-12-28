@@ -1,14 +1,8 @@
 // The pictures of the written steps come from the task videos. They are listed in
 // scripts/videos/<program>/pictures.json. A box is in pixels of 1280 x 720.
 import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { readList, writeList } from "./lists.mjs";
 
 const listOf = (engine) => new URL(engine + "/pictures.json", import.meta.url);
 const folderOf = (engine) => "public/learning/photo/" + engine;
@@ -20,7 +14,7 @@ export function photos(engine, id, out, pictures) {
   mkdirSync(folder, { recursive: true });
   for (const file of readdirSync(folder))
     if (file.startsWith(id + "-")) rmSync(`${folder}/${file}`);
-  const all = existsSync(list) ? JSON.parse(readFileSync(list, "utf8")) : {};
+  const all = readList(list);
   all[id] = pictures.map(({ step, label, box, t, file }, i) => {
     const name = `${id}-${i + 1}`;
     execFileSync("ffmpeg", [
@@ -31,15 +25,11 @@ export function photos(engine, id, out, pictures) {
     ]);
     return { step, name, label, box: box.map(Math.round) };
   });
-  writeFileSync(
+  writeList(
     list,
-    JSON.stringify(
-      Object.fromEntries(
-        Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)),
-      ),
-      null,
-      2,
-    ) + "\n",
+    Object.fromEntries(
+      Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)),
+    ),
   );
 }
 
@@ -47,7 +37,7 @@ export function photos(engine, id, out, pictures) {
 export function fillSteps(engine, id) {
   const list = listOf(engine);
   const folder = folderOf(engine);
-  const all = JSON.parse(readFileSync(list, "utf8"));
+  const all = readList(list);
   const video = `public/learning/tasks/${id}`;
   const cues = [
     ...readFileSync(video + ".en.vtt", "utf8").matchAll(
@@ -79,5 +69,5 @@ export function fillSteps(engine, id) {
     plain.push({ step, name, caption: said.text });
   });
   all[id] = [...marked, ...plain];
-  writeFileSync(list, JSON.stringify(all, null, 2) + "\n");
+  writeList(list, all);
 }

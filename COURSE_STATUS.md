@@ -6,20 +6,20 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| **Complete courses**                          | 20   | 100 to 150        |
+| **Complete courses**                          | 21   | 100 to 150        |
 | All courses that can be learned               | 47   |                   |
-| Lessons in the courses                        | 298  |                   |
+| Lessons in the courses                        | 303  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 612  | about 1,200       |
-| Task videos                                   | 364  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 622  | about 1,200       |
+| Task videos                                   | 380  | one for each task |
 | Glossary terms                                | 594  | 500               |
-| Engine and software pictures                  | 2561 |                   |
+| Engine and software pictures                  | 2644 |                   |
 
 ## By category
 
 | Category                       | Complete | All | Goal | Courses                                                                                                              |
 | ------------------------------ | -------- | --- | ---- | -------------------------------------------------------------------------------------------------------------------- |
-| Game development fundamentals  | 0        | 4   | 8    | Game Design Basics, Level Design 101, Puzzle Game Design, Boss Battle Design                                         |
+| Game development fundamentals  | 1        | 4   | 8    | **Game Design Basics**, Level Design 101, Puzzle Game Design, Boss Battle Design                                     |
 | Programming                    | 0        | 5   | 16   | C# for Game Developers, Roguelike Dungeons, Inventory & Crafting, Mobile Game Development, Build Your Own Engine     |
 | Unity                          | 0        | 2   | 9    | Unity 2D Starter Path, Unity 3D Third-Person Game                                                                    |
 | Unreal Engine                  | 0        | 2   | 9    | Unreal Engine 5 Blueprints, Enemy AI & Behavior Trees                                                                |
@@ -39,4 +39,4 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Publishing and marketing       | 0        | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                        |
 | Subtitles and accessibility    | 1        | 1   | 3    | **Subtitles in Godot**                                                                                               |
 | Visual Studio Code             | 1        | 1   | 2    | **Visual Studio Code for Games**                                                                                     |
-| **Total**                      | 20       | 47  | 152  |                                                                                                                      |
+| **Total**                      | 21       | 47  | 152  |                                                                                                                      |

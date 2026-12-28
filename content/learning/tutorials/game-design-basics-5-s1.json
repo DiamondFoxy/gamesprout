@@ -1,0 +1,156 @@
+{
+  "id": "game-design-basics-5-s1",
+  "kind": "tutorial",
+  "title": "Difficulty: Measure instead of guessing",
+  "parent": "game-design-basics-5",
+  "order": 1,
+  "what": {
+    "goal": "Let the game write down how each round went.",
+    "why": "You are the worst tester of your own game, because you know every trick. Numbers show how it is for others.",
+    "result": "One line for each round, with points, seconds, and how often the mouse was caught.",
+    "image": "/learning/tasks/game-design-basics-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and type a few lines into a script. All code stands below the steps"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "print",
+      "breadcrumb": [["Script", "main.gd", "print"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-design-basics-5-s1-step3.jpg",
+      "notes": "Ask before you collect something about people, and write down no names. For a small test, a list on paper is enough.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/output_panel.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add two variables: caught and seconds.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/game-design-basics-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var caught := 0\nvar seconds := 0.0"
+          },
+          "caption": [
+            "Is the game too hard? You cannot say, because you have played it a hundred times. So let it measure."
+          ]
+        },
+        {
+          "action": "Count the seconds in _process, and the catches in _on_caught.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/game-design-basics-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tseconds += delta"
+          },
+          "caption": [
+            "Two values are enough: how often somebody was caught, and how many seconds a round took."
+          ]
+        },
+        {
+          "action": "At the end of a round, print all three numbers.",
+          "where": "Script ▸ main.gd ▸ show_text",
+          "image": "/learning/photo/godot/game-design-basics-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tprint(\"%d points, %d seconds, caught %d times\" % [points, seconds, caught])"
+          },
+          "caption": [
+            "At the end of a round, print writes them into the panel Output."
+          ]
+        },
+        {
+          "action": "Play three rounds, and read the panel Output. Then let somebody else play.",
+          "where": "Bottom panel ▸ Output",
+          "image": "/learning/photo/godot/game-design-basics-5-s1-1.jpg",
+          "see": "One line for each round.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/game-design-basics-5-s1-2.jpg",
+              "caption": ["Every round is one line"]
+            }
+          ]
+        },
+        {
+          "action": "Write down what you want to see for a new player, such as: caught two or three times, less than a minute.",
+          "where": "On paper",
+          "image": "/learning/photo/godot/game-design-basics-5-s1-step5.jpg",
+          "caption": [
+            "Decide before you test what is good. For example: a new player gets caught two or three times, and finishes in less than a minute."
+          ]
+        }
+      ],
+      "check": "Compare your own numbers with those of somebody who plays for the first time. The gap is mostly larger than you think.",
+      "mistakes": [
+        {
+          "problem": "You look for numbers after the test that prove you right.",
+          "fix": "Write down before the test what is good. Then the numbers can surprise you."
+        },
+        {
+          "problem": "Only the average is noted.",
+          "fix": "One person who was caught 20 times is more important than five who were fine. Look at each line."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are you a bad tester for your own game?",
+      "options": [
+        "You already know all the tricks",
+        "You play too slowly",
+        "Your computer is too fast"
+      ],
+      "correct": 0,
+      "explanation": "What is easy for you can be impossible for somebody who sees it for the first time.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find print?",
+      "options": [
+        "Script ▸ stones.gd",
+        "Script ▸ land.gd",
+        "Script ▸ main.gd ▸ print"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ print. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add two variables: caught and seconds.",
+        "Count the seconds in _process, and the catches in _on_caught.",
+        "At the end of a round, print all three numbers.",
+        "Play three rounds, and read the panel Output. Then let somebody else play."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add two variables: caught and seconds. 2. Count the seconds in _process, and the catches in _on_caught. 3. At the end of a round, print all three numbers. 4. Play three rounds, and read the panel Output. Then let somebody else play.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/game-design-basics-5-s1.zip"
+}

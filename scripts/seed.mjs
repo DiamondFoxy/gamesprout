@@ -1,6 +1,7 @@
 import { makeExercises, makeQuestions } from "./seed-checks.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { glossaryTerms } from "./glossary.mjs";
+import { coursePhotos } from "./learning-content/engine-photos.mjs";
 import { termPictures } from "./learning-content/term-pictures.mjs";
 import { tutorials } from "./learning-content/tutorials.mjs";
 const read = (name) =>
@@ -96,7 +97,7 @@ const paths = read("paths.txt").map((line, position) => {
     position,
     difficulty:
       pro || reward || needsScripting.has(id) ? "Intermediate" : "Beginner",
-    cover: pictures.get("path:" + id) ?? "",
+    cover: pictures.get("path:" + id) || coursePhotos[id] || "",
     ...(reward ? { reward: true } : {}),
     lessons,
   };

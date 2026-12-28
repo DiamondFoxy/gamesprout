@@ -560,7 +560,7 @@ export const termPhotos = {
 export const coursePhotos = {
   "unity-2d-starter-path": u("play-game-console"),
   "unreal-engine-5-blueprints": r("event-graph"),
-  "game-design-basics": r("level-place-actors"),
+  "game-design-basics": "/learning/tasks/game-design-basics-3-s2.jpg",
   "2d-game-art-animation": u("animation"),
   "publishing-monetization": u("build-profiles"),
   "c-for-game-developers": u("code-editor"),
