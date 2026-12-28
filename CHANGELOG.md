@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+## 0.9.13
+
+New:
+
+- 25 complete courses, with 444 videos of whole tasks in Godot, Blender, Audacity, Visual Studio Code, Roblox Studio and the Game Planner. The videos have English and Arabic subtitles and the words as text. Each complete course has chapters, projects to download, a final test and a project of your own.
+- Among them: Puzzle Game Design, Roguelike Dungeons, Inventory & Crafting, Level Design 101, Game Design Basics, Multiplayer, Physics, Cutscenes, Lighting, Sound, Hitboxes, Optimization, Character Modeling, Animation, GDScript and Luau.
+- Game Planner: draw your game as a diagram, start from templates for 23 kinds of games, or turn an idea into a plan.
+- AI Assistant: ask about game making, fix an error message or get a game idea. An optional AI runs on your own computer, so your questions stay there (Windows and Linux).
+- Labs you can play with: Physics, Animation, Bones, 3D basics and Cinematics. You can save your work.
+- A glossary with 594 terms, a page for Visual Studio Code, and 50 free websites and tools.
+- Arabic: every screen, with a right-to-left layout. The lessons are still in English, and a fluent speaker has not checked the text yet.
+
+Changed:
+
+- This version is a much larger download than the one before, because all videos are inside the app and work without internet. Use Wi-Fi, and keep some gigabytes free.
+- The plans are now Free, Student, Plus and Pro. What you unlocked stays unlocked, and payments are still a demo.
+- The top bar, its menus and the text are easier to use on phones and in small windows.
+
+Fixed:
+
+- Progress is saved properly again on computers and phones. Since 0.9.5, nothing more reached the app's database after your first passed tutorial or chapter check. The app kept it in a second place, and moves it back when you open this version.
+- Please make a new backup. Backups from 0.9.5 to 0.9.12 can miss progress for that reason, and those versions also refused to restore good backups.
+- An older online content update can no longer hide newer lessons.
+
+## 0.9.13 in detail
+
 - Show the top bar on phones and in narrow windows. Before, the window buttons could slide out of reach under it, and phones had no theme button in it.
 - On phones, a long press on Tutorials directly after the start opens its shortcuts, also when the courses are still loading.
 - Close a menu of the top bar when you press outside it, press Escape or open another one. The arrow keys move through it.
@@ -65,33 +91,6 @@
 - Long labels on step pictures, and lines of code in notes, stay inside the page on phones.
 - Code examples in JavaScript, HTML, JSON and terminal commands have colours and the right file ending.
 - After a jump to a sentence, the subtitles no longer show the sentence before it too.
-
-## 0.10.0
-
-New:
-
-- AI Assistant: ask about game making, fix an error message or get a game idea. An optional AI runs on your own computer, so your questions stay there (Windows and Linux).
-- Labs you can play with: Physics, Animation, Bones, 3D basics and Cinematics, with short videos. You can save your work.
-- New courses: Roblox Studio, GameMaker, Clickteam Fusion, Blender for Games, and Build Your Own Engine.
-- New lessons: four each about game AI, multiplayer and audio.
-- Arabic: every screen, with a right-to-left layout. The lessons are still in English, and a fluent speaker has not checked the text yet.
-- Free Resources: 50 websites and tools for art, sound and fonts, with their licences.
-- Project fixes: let the assistant change scripts in your own project. You compare every change first and can undo it.
-
-Changed:
-
-- The plans are now Free, Student, Plus and Pro. Plus was Learner Plus and Pro was Creator Tier. What you unlocked stays unlocked, and payments are still a demo.
-- Text, labels and icons are easier to read in every colour theme.
-
-Fixed:
-
-- Progress is saved properly again on computers and phones. Since 0.9.5, nothing more reached the app's database after your first passed tutorial or chapter check. The app kept it in a second place, and moves it back when you open this version.
-- Please make a new backup. Backups from 0.9.5 to 0.9.12 can miss progress for that reason, and those versions also refused to restore good backups.
-- Several pages were wider than a phone screen.
-- An older online content update can no longer hide newer lessons.
-
-## 0.10.0 in detail
-
 - Save the results of tutorial and chapter checks in the app's database. Their name was missing in a list, which stopped every later save of the account. A guest's results now also move into a new account.
 - Say so when a backup has no progress in it.
 - Ignore an online content update that is older than the lessons in the app.

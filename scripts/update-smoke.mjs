@@ -144,7 +144,7 @@ try {
   await go(page, "settings?tab=About&updates=1");
   await page.getByRole("button", { name: /^Update content to/ }).click();
   await expect(page.getByText("Content updated.")).toBeVisible({
-    // Versions before 0.10.0 download the files one by one.
+    // Versions before 0.9.13 download the files one by one.
     timeout: 400_000,
   });
   await wait(1500);
