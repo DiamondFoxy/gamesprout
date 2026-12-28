@@ -17,7 +17,7 @@ Also open: a second GDScript course, lighting, hitboxes, sound, optimization, la
 
 [VIDEO_STATUS.md](VIDEO_STATUS.md) lists the tasks without a video.
 
-Publishing version 0.10.0 is in [RELEASE_0.10.0.md](RELEASE_0.10.0.md) and waits for the owner.
+Version 0.9.13 was published on 28 December 2026. The number 0.10.0 was never used. The next release needs a new yes from the owner.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 

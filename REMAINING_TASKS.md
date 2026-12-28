@@ -30,7 +30,7 @@ In the suggested order. NEXT_STEPS.md names the exact next task.
 10. Glossary: done, 594 terms. The Arabic names need a fluent reader.
 11. Figma pages for the new screens.
 
-Publishing version 0.10.0 waits. The owner chose "Leave it for now" on 26 December 2026.
+Version 0.9.13 was published on 28 December 2026.
 
 Waiting for the owner:
 

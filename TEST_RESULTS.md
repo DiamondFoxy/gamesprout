@@ -22,6 +22,13 @@ Also passed with a test project: suggest a fix with the Standard model, compare,
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
 
+**Release 0.9.13**
+
+- The signed setup and the portable ZIP were started on a Windows machine of GitHub: 5,190 lesson files are there, every tenth one was compared by its size, a video plays, and jumping in it works.
+- The signed APK showed the pictures of a lesson and played its video on a virtual phone with Android 14.
+- The `.deb` did the same on Ubuntu 22.04 and 24.04, and the AppImage on 24.04.
+- Before that, all 1,227 browser tests passed with the new video player, and 64 Rust tests.
+
 **Puzzle Game Design** (checkpoint 083)
 
 - All levels were solved by two programs that were written separately, one in Godot and one outside of it. Both found the same number of steps for each of the ten levels.

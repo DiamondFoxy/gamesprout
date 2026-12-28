@@ -49,6 +49,13 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Version 0.9.13**
+
+- Each package has 550 to 900 MB, because all videos are inside. Android and Debian users of 0.9.12 have to download it once by hand, because the old update button refuses files over 256 MB.
+- The AppImage does not start on Ubuntu 22.04. The `.deb` does. Videos and pictures were tried on Ubuntu, a virtual Android 14 phone, and Windows, but not on a real phone or on ARM computers.
+- On a very narrow phone, the fields of the window for the first account reach the right edge.
+- There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
+
 **Puzzle Game Design**
 
 - Learners who used the three old lessons keep their progress for the lessons 1 to 3, although these teach something else now. The old version had short steps for Unity, Unreal and our editor, and the new one only shows Godot.
@@ -130,7 +137,7 @@
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.
-- An app of version 0.9.12 cannot show the new terms. Publish the content only together with version 0.10.0 or later.
+- An app of version 0.9.12 cannot show the new terms. Publish the content only for version 0.9.13 or later.
 
 **Course Sound Effects in Audacity**
 

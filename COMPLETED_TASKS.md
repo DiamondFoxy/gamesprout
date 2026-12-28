@@ -1,5 +1,12 @@
 # Completed tasks
 
+## Release 0.9.13 (28 December 2026)
+
+- The owner asked to publish the app as GameSprout 0.9.13, and chose to keep all videos inside the app.
+- 770 MB inside of the program was too much for the compiler. The lesson files are installed beside the program now, and the app finds them there (`src-tauri/src/media.rs`). The program itself shrank from 703 to 48 MB.
+- Jumping in a video works in the installed app now. The Linux packages bring the decoder for the videos.
+- New tests open a lesson and play its video with the signed packages on Windows, Android and Ubuntu.
+
 ## Checkpoint 083 (28 December 2026)
 
 **Puzzle Game Design is complete**
