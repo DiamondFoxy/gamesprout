@@ -90,7 +90,8 @@ jobs:
             xdotool mousemove 485 794 click 1
             sleep 3
             import -window root proof/guest.png
-            xdotool key Escape
+            # "Skip guide"
+            xdotool mousemove 535 621 click 1
             sleep 1
             xdotool key ctrl+k
             sleep 2
@@ -101,6 +102,11 @@ jobs:
             sleep 6
             for part in 1 2 3 4 5 6; do
               import -window root proof/lesson-$part.png
+              if [ $part = 4 ]; then
+                xdotool mousemove 700 560 click 1
+                sleep 8
+                import -window root proof/video.png
+              fi
               xdotool mousemove 800 500 click --repeat 5 --delay 60 5
               sleep 3
             done
