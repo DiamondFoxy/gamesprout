@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 580   |
-| Recorded task videos                             | 332   |
-| Checked task videos                              | 332   |
+| Tasks                                            | 596   |
+| Recorded task videos                             | 348   |
+| Checked task videos                              | 348   |
 | Tasks without a video                            | 248   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -346,6 +346,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `cutscenes-in-godot-7-s2`: Sound and weight: Make it heavy (47 s)
 - `cutscenes-in-godot-8-s1`: In your game: From the game into the film (62 s)
 - `cutscenes-in-godot-8-s2`: In your game: Let players skip it (50 s)
+- `plan-your-game-1-s1`: The idea: Say your game in one sentence (34 s)
+- `plan-your-game-1-s2`: The idea: Get a first plan from an idea (38 s)
+- `plan-your-game-2-s1`: Players and goals: Describe your players (44 s)
+- `plan-your-game-2-s2`: Players and goals: Give goals for now, soon and later (48 s)
+- `plan-your-game-3-s1`: Core loop on paper: Draw the core loop (44 s)
+- `plan-your-game-3-s2`: Core loop on paper: Make losing a part of the loop (42 s)
+- `plan-your-game-4-s1`: Features: Sort your features (57 s)
+- `plan-your-game-4-s2`: Features: Cut it down to a first version (34 s)
+- `plan-your-game-5-s1`: Screens and levels: Draw the way through the screens (56 s)
+- `plan-your-game-5-s2`: Screens and levels: Plan a level as a row of moments (46 s)
+- `plan-your-game-6-s1`: Prototype plan: Plan a prototype with one question (45 s)
+- `plan-your-game-6-s2`: Prototype plan: Test the rules on paper (58 s)
+- `plan-your-game-7-s1`: Milestones and time: Set milestones that can be played (49 s)
+- `plan-your-game-7-s2`: Milestones and time: Guess the time, and add room (32 s)
+- `plan-your-game-8-s1`: Test and change: Prepare a test with people (44 s)
+- `plan-your-game-8-s2`: Test and change: Change the plan after a test (67 s)
 
 ## Recorded, but not complete
 

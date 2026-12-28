@@ -78,7 +78,7 @@ const plan = [
     ],
   ],
   ["Multiplayer development", 5, ["Multiplayer Basics"]],
-  ["Planning and game architecture", 5, ["UI/UX for Games"]],
+  ["Planning and game architecture", 5, ["UI/UX for Games", "Plan Your Game"]],
   [
     "Publishing and marketing",
     4,

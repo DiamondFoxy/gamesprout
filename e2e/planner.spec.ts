@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { deflateSync, strToU8 } from "fflate";
 import { openArabic } from "./open-arabic";
@@ -335,4 +335,32 @@ test("the editor speaks Arabic", async ({ page }) => {
   await button(page, "سؤال").click();
   await expect(page.locator(".react-flow__node").last()).toContainText("سؤال");
   expect(await wide(page)).toBeLessThanOrEqual(0);
+});
+
+test("the diagrams of the course Plan Your Game open completely", async ({
+  page,
+}) => {
+  const folder = "scripts/learning-content/plans/";
+  const files = readdirSync(folder).filter((name) => name.endsWith(".drawio"));
+  expect(files).toHaveLength(17);
+  await page.goto("/#/planner?tab=editor");
+  await expect(page.locator(".plan-paper")).toBeVisible();
+  for (const name of files) {
+    const text = readFileSync(folder + name, "utf8");
+    await button(page, "Empty diagram").click();
+    await expect(page.locator(".react-flow__node")).toHaveCount(0);
+    await page.getByLabel("Open a draw.io file").setInputFiles(folder + name);
+    const parts = page.locator(".react-flow__node");
+    await expect(parts, name).toHaveCount(text.match(/vertex="1"/g)!.length);
+    await expect(page.locator(".react-flow__edge"), name).toHaveCount(
+      text.match(/edge="1"/g)?.length ?? 0,
+    );
+    // Every part got a text of its own while the videos were made.
+    for (const label of await parts.evaluateAll((all) =>
+      all.map((part) => part.getAttribute("aria-label")!),
+    )) {
+      const [shape, ...words] = label.split(": ");
+      expect(words.join(": "), name).not.toBe(shape);
+    }
+  }
 });

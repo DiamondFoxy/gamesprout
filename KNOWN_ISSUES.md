@@ -49,6 +49,12 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Plan Your Game**
+
+- The videos show the desktop size of the app. On a phone, the Game Planner looks different, and dragging parts from the list is not filmed there.
+- The numbers of Night Post, such as hours and turns, are an example. Nobody built this game, and nobody played the paper version in a group. The notes about testers in the last lesson are marked as an example.
+- Marks in a few pictures name what was made with a button, such as "Teach", and not the button itself.
+
 **Cutscenes in Godot**
 
 - The robots are built from simple shapes and have no bones. The course Animation in Blender and Godot shows figures that really move.
@@ -83,7 +89,7 @@
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 299 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 296 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

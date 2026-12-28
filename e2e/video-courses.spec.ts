@@ -30,6 +30,7 @@ const courses: {
   { course: "animation-in-blender-and-godot", engine: "Blender", lessons: 10 },
   { course: "model-and-texture-optimization", engine: "Blender", lessons: 8 },
   { course: "sound-effects-in-audacity", engine: "Audacity", lessons: 8 },
+  { course: "plan-your-game", engine: "Game Planner", lessons: 8 },
 ];
 const tutorialOf = (id: string) =>
   JSON.parse(readFileSync(`content/learning/tutorials/${id}.json`, "utf8")) as {
@@ -204,6 +205,7 @@ for (const [words, title] of [
   ["export", "Finish and export"],
   ["audacity", "Sound Effects in Audacity"],
   ["compressor", "Loudness"],
+  ["paper prototype", "Prototype plan"],
   ["wrecking ball", "Joints"],
   ["180-degree rule", "Dialogue"],
   ["skip cutscene", "In your game"],

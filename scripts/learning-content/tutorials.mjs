@@ -23,6 +23,7 @@ import characters from "./tutorials-characters.mjs";
 import animation from "./tutorials-animation.mjs";
 import props from "./tutorials-props.mjs";
 import audacity from "./tutorials-audacity.mjs";
+import planning from "./tutorials-planning.mjs";
 import firstGame from "./tutorials-first-game.mjs";
 import luau from "./tutorials-luau.mjs";
 import vscode from "./tutorials-vscode.mjs";
@@ -57,5 +58,6 @@ export const tutorials = {
   ...animation,
   ...props,
   ...audacity,
+  ...planning,
   ...firstGame,
 };

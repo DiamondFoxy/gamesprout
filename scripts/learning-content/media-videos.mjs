@@ -27,6 +27,11 @@ const shows = {
   "Typed variables": "Four types",
   "and, or and match": "Both must be true",
   "Resource and @export": "Item",
+  // Plan Your Game
+  Step: 2,
+  Data: 4,
+  "Start or end": 1,
+  Note: 3,
   // Cutscenes in Godot
   make_current: 3,
   "set_trans and set_ease": 4,

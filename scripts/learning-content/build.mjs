@@ -51,7 +51,7 @@ const topicCourses = {
   Textures: ["model-and-texture-optimization", "shaders-vfx"],
   Lighting: ["3d-lighting-in-godot", "2d-lighting-in-godot"],
   Audio: ["sound-effects-in-audacity", "sound-in-godot"],
-  "Game mechanics": ["game-design-basics", "level-design-101"],
+  "Game mechanics": ["game-design-basics", "plan-your-game"],
   "Artificial intelligence": ["enemy-ai-behavior-trees", "boss-battle-design"],
   Multiplayer: ["multiplayer-basics"],
   Optimization: ["optimization-in-godot", "optimization-performance"],
@@ -116,6 +116,7 @@ const longerCourses = [
   ["godot-4-fundamentals", 4],
   ["physics-in-godot", 1],
   ["cutscenes-in-godot", 1],
+  ["plan-your-game", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");

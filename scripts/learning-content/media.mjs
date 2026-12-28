@@ -24,6 +24,7 @@ import characters from "./tutorials-characters.mjs";
 import animation from "./tutorials-animation.mjs";
 import props from "./tutorials-props.mjs";
 import audacity from "./tutorials-audacity.mjs";
+import planning from "./tutorials-planning.mjs";
 import firstGame from "./tutorials-first-game.mjs";
 import luau from "./tutorials-luau.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
@@ -91,6 +92,7 @@ export const media = {
   ...mediaOwnEngine,
   ...mediaOfVideos("vscode", vscode),
   ...mediaOfVideos("audacity", audacity),
+  ...mediaOfVideos("planner", planning),
   ...mediaOfVideos("godot", {
     ...firstGame,
     ...gdscript,

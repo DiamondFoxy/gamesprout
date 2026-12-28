@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 077 (28 December 2026)
+
+**Plan Your Game**
+
+- A new course with 8 lessons, 16 tasks and 16 videos, recorded in the Game Planner of the app: the idea in one sentence, a first plan from an idea, players, goals, the core loop, losing, features, a first version, screens, a level, a prototype, rules on paper, milestones, time, a test with people, and changing the plan after it. An example game, Night Post, goes through all lessons.
+- A recorder for the Game Planner. It films three tasks at a time, and the whole course in about six minutes.
+- Every task has diagrams to download, saved by the Game Planner itself. Two tasks also have a PDF, one a text plan, and one a board to print.
+- An introduction, 4 chapters, a final test and a final project. This is the 19th complete course, and the first one about planning.
+- Two new diagrams for the glossary, core loop and difficulty curve, and six terms got a picture from this course.
+- The Game Planner now draws straight lines between parts that are nearly in one row.
+
 ## Checkpoint 076 (28 December 2026)
 
 **Cutscenes in Godot**

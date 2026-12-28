@@ -786,6 +786,38 @@ export const diagrams = {
     text(140, 92, "1", G, 26) +
     text(140, 166, "2", B, 22) +
     text(140, 256, "3", D, 18),
+  "core-loop":
+    [
+      ["act", 320, 62, G],
+      ["result", 500, 180, B],
+      ["reward", 320, 298, O],
+      ["choice", 140, 180, B],
+    ]
+      .map(([n, x, y, c]) => box(x - 65, y - 30, 130, 60, n, c))
+      .join("") +
+    path("M390 62 Q494 68 498 134", D, 4) +
+    arrow(498, 130, 499, 146, D, 4) +
+    path("M498 214 Q492 292 404 298", D, 4) +
+    arrow(406, 298, 390, 298, D, 4) +
+    path("M250 298 Q146 292 142 226", D, 4) +
+    arrow(142, 230, 141, 214, D, 4) +
+    path("M142 146 Q148 68 236 62", D, 4) +
+    arrow(234, 62, 250, 62, D, 4) +
+    text(320, 186, "again", T, 24),
+  "difficulty-curve":
+    axes(80, 300, 490, 240, "time", "difficulty") +
+    path(
+      "M80 280 C130 280 140 230 180 230 C200 230 205 255 230 255 C290 250 290 170 335 170 C360 170 365 205 390 205 C450 200 460 95 540 92",
+      G,
+      6,
+    ) +
+    dot(230, 255, B) +
+    dot(390, 205, B) +
+    text(236, 284, "rest", B, 18) +
+    text(396, 236, "rest", B, 18) +
+    text(306, 148, "test", O, 18) +
+    text(500, 76, "finale", O, 18) +
+    text(124, 226, "teach", T, 18),
   // Artificial intelligence
   pathfinding:
     grid(120, 40, 10, 7, 40) +

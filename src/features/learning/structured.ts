@@ -5,7 +5,7 @@
  * admin edits or by the public content feed.
  */
 export const engineIds = ["visual", "unity", "unreal", "godot"] as const;
-/** Roblox Studio, GameMaker, Clickteam Fusion, Blender, the learner's own engine, VS Code and Audacity have their own lessons; the shared lessons don't cover them. */
+/** Roblox Studio, GameMaker, Clickteam Fusion, Blender, the learner's own engine, VS Code, Audacity and the Game Planner of this app have their own lessons; the shared lessons don't cover them. */
 export type EngineId =
   | (typeof engineIds)[number]
   | "roblox"
@@ -14,7 +14,8 @@ export type EngineId =
   | "blender"
   | "custom"
   | "vscode"
-  | "audacity";
+  | "audacity"
+  | "planner";
 export const engineNames: Record<EngineId, string> = {
   gamemaker: "GameMaker",
   clickteam: "Clickteam Fusion",
@@ -22,6 +23,7 @@ export const engineNames: Record<EngineId, string> = {
   custom: "Visual Studio",
   vscode: "VS Code",
   audacity: "Audacity",
+  planner: "Game Planner",
   visual: "Our Visual Editor",
   unity: "Unity 6 LTS",
   unreal: "Unreal 5.4+",
@@ -35,6 +37,7 @@ export const engineShort: Record<EngineId, string> = {
   custom: "Visual Studio",
   vscode: "VS Code",
   audacity: "Audacity",
+  planner: "Game Planner",
   visual: "our editor",
   unity: "Unity",
   unreal: "Unreal",

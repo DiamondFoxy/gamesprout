@@ -14,6 +14,7 @@ import {
   without,
   wrap,
   type Diagram,
+  type Part,
 } from "./model";
 import { toSvg } from "./picture";
 import { change, openDiagram, redo, settle, undo, usePlan } from "./store";
@@ -176,6 +177,20 @@ describe("a diagram", () => {
       expect(file).not.toContain("<img");
       expect(file).not.toContain("\u0001");
     }
+  });
+  it("draws a straight line between parts that are nearly in one row", () => {
+    const at = (id: string, shape: Part["shape"], x: number, y: number) =>
+      ({ id, shape, color: "blue", text: id, x, y }) as Part;
+    const step = at("a", "step", 0, 0);
+    const link = { id: "l", from: "a", to: "b" };
+    // A question is higher than a step, so their middles differ by some points.
+    let [start, end] = ends(link, step, at("b", "choice", 300, -20));
+    expect(end.y).toBeCloseTo(start.y);
+    [start, end] = ends(link, step, at("b", "data", 5, 120));
+    expect(end.x).toBeCloseTo(start.x);
+    // Parts that are clearly apart keep the middle of their side.
+    [start, end] = ends(link, step, at("b", "step", 300, 40));
+    expect(end.y - start.y).toBe(40);
   });
 });
 

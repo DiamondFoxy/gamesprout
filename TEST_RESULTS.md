@@ -5,10 +5,10 @@ Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 916 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 934 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,119 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,133 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Plan Your Game** (checkpoint 077)
+
+- Each task was first worked through without filming. The recorder stops when a part does not land, a line does not hold or a text is not written. This found lines that ran through other parts, and the diagrams were arranged anew.
+- While filming, one line missed its part, because the page had moved a little. The recorder now looks again before it lets go, and the video was made again.
+- Pictures from the start to the end of all 16 videos were looked at. The last video said "Save it" without showing it, so it was made again.
+- A new browser test opens all 17 diagrams of the course in the Game Planner, on both screen sizes, and counts every part and line. The files were not opened in draw.io itself this time.
+- The full run passed at the first try: 1,131 browser tests, the Rust tests and the real Windows app. The new test was added after it, and passed together with the other 19 tests of the Game Planner.
+- The paper game was only planned and counted through: the shortest way to all five houses takes eight of the ten turns without wind. Nobody has played it.
 
 **Cutscenes in Godot** (checkpoint 076)
 

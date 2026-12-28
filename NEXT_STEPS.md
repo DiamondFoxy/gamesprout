@@ -2,13 +2,15 @@
 
 ## Exact next task
 
-Make the first complete course about planning a game. It is the only category without a complete course. The Game Planner of the app is ready for it, and draw.io has a recorder.
+Complete the course about multiplayer. Its category has no complete course yet, and Godot has a recorder.
 
-1. Plan 8 lessons with two tasks each for a course Plan Your Game: an idea in one sentence, players and goals, the core loop, a list of features and what to leave out, diagrams of levels and menus, a prototype on paper, milestones and time, and testing with people. It should work with any engine.
-2. Decide what each video shows: the Game Planner of the app, draw.io, or both. See `scripts/videos` for the recorders that exist.
-3. Write the tutorials, record the videos with English and Arabic subtitles, and make the files to download, such as templates.
+1. Look at the lessons of Multiplayer Basics in `scripts/learning-content/tutorials-net.mjs`. Decide whether they get videos in Godot, or whether a new course Multiplayer in Godot is clearer, with 8 lessons and two tasks each.
+2. Plan the lessons: a server and a client on one computer, joining, a player for everybody, moving without cheating, calls between computers, positions that arrive late, hits decided by the server, and leaving or losing the connection. End with a small game for two.
+3. Two copies of the game have to be filmed beside each other. `film.mjs` can already put windows on top of the picture. Use only this computer (127.0.0.1), and no other server.
 4. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing.
 5. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program.
+
+Seven other categories have no complete course either: fundamentals, programming, Unity, Unreal, GameMaker, Clickteam and publishing. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. The engines among them need their own recorder.
 
 Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
@@ -22,4 +24,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 077.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 078.

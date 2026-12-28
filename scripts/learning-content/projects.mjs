@@ -23,6 +23,7 @@ import * as characters from "./characters.mjs";
 import * as crate from "./crate.mjs";
 import * as animation from "./animation.mjs";
 import * as audacity from "./audacity.mjs";
+import * as planning from "./planning.mjs";
 import * as firstGame from "./first-game.mjs";
 import jumping from "../videos/godot/lessons/godot-4-fundamentals-3-s1.mjs";
 import clicking from "../videos/godot/lessons/godot-4-fundamentals-2-s1.mjs";
@@ -66,6 +67,8 @@ const use = {
     "Unpack this ZIP. In Roblox Studio choose File > Open from File and open\ngame.rbxlx from one of the two folders.",
   audacity:
     "Unpack this ZIP. The first folder holds the sounds a task begins with, and the\nsecond one the result. In Audacity choose File > Import > Audio.",
+  planner:
+    "Unpack this ZIP. In the app, open the Game Planner and choose the tab Editor. Below the\npaper, choose Open a draw.io file. The same files open in draw.io, too.",
   vscode:
     "Unpack this ZIP. In VS Code choose File > Open Folder and open one of the two\nfolders.",
 };
@@ -191,6 +194,11 @@ for (const task of audacity.tasks)
   tasks["sound-effects-in-audacity-" + task] = {
     ...audacity.filesFor(task),
     use: use.audacity,
+  };
+for (const task of planning.tasks)
+  tasks["plan-your-game-" + task] = {
+    ...planning.filesFor(task),
+    use: use.planner,
   };
 for (const [task, { start, finished }] of Object.entries(luauPlaces))
   tasks["luau-for-beginners-" + task] = {

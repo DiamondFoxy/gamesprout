@@ -149,6 +149,14 @@ const courses = {
     gravity: "6-s2",
     "continuous-collision-detection": "7-s1",
   },
+  "plan-your-game": {
+    "game-design-document": "1-s2",
+    "scope-creep": "4-s1",
+    "minimum-viable-product": "4-s2",
+    prototype: "6-s1",
+    milestone: "7-s1",
+    playtest: "8-s1",
+  },
   "sound-effects-in-audacity": {
     waveform: "1-s1",
     transient: "2-s1",

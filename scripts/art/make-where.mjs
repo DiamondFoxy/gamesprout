@@ -271,6 +271,7 @@ if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) {
             "custom",
             "vscode",
             "audacity",
+            "planner",
           ].includes(engine)
         )
           continue;

@@ -152,10 +152,16 @@ export function ends(link: Link, from: Part, to: Part, pair = 0): [End, End] {
   const overX = Math.abs(x) - (a.w + b.w) / 2;
   const overY = Math.abs(y) - (a.h + b.h) / 2;
   const at = 0.5 + pair * 0.22;
-  const between = (one: Side, other: Side): [End, End] => [
-    port(from, one, at),
-    port(to, other, at),
-  ];
+  const between = (one: Side, other: Side): [End, End] => {
+    const down = one === "top" || one === "bottom";
+    const off = down ? x : y;
+    // Parts that are nearly in one row get a straight line without a small step in it.
+    const straight = one !== other && !pair && Math.abs(off) < 12;
+    return [
+      port(from, one, at),
+      port(to, other, straight ? at - off / (down ? b.w : b.h) : at),
+    ];
+  };
   // Parts below each other with others in between: go around on the right.
   if (Math.abs(x) < 20 && overY > 90) return between("right", "right");
   if (overY >= 0 && (overX < 0 || overY > overX))

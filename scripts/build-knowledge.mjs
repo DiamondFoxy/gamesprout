@@ -19,6 +19,7 @@ const engines = {
   custom: "",
   vscode: "1.148",
   audacity: "3.7",
+  planner: "",
 };
 const route = (item) => {
   if (item.kind === "glossary") return "/glossary/" + item.id;
