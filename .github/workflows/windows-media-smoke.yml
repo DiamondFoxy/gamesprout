@@ -33,7 +33,9 @@ jobs:
       - name: Portable ZIP
         run: |
           mkdir -p portable proof
-          tar -xf "$(find packages -name '*portable.zip')" -C portable
+          zip="$(find packages -name '*portable.zip')"
+          file "$zip"
+          /c/Windows/System32/tar.exe -xf "$zip" -C portable
           ls portable
           node scripts/native-media-smoke.mjs "$PWD/portable/game-dev-learning.exe" proof/portable.png
       - name: Setup
