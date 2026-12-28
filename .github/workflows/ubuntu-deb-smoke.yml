@@ -32,12 +32,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@v4
       - name: Download the .deb
         run: |
           if [ -n "${{ inputs.run_id }}" ]; then
             gh run download "${{ inputs.run_id }}" -R ${{ github.repository }} -n game-dev-learning-linux-amd64 -D artifact
             mkdir -p deb
             find artifact -name '*_amd64.deb' -exec cp {} deb/ \;
+            find artifact -name '*.AppImage' -exec cp {} deb/app.AppImage \;
             ls -la deb
             exit 0
           fi
@@ -83,51 +85,24 @@ jobs:
         run: |
           mkdir -p proof
           set +e
-          xvfb-run -a -s "-screen 0 1440x900x24" dbus-run-session -- bash -c '
-            "$binary" > proof/run.log 2>&1 &
-            pid=$!
-            window="$(timeout 30 xdotool search --sync --onlyvisible --name "GameSprout" | head -1)"
-            echo "window=$window"
-            sleep 12
-            import -window root proof/screen.png
-            # A lesson with a picture and a video, which are installed beside the program.
-            xdotool windowfocus --sync "$window"
-            xdotool mousemove 485 794 click 1
-            sleep 3
-            import -window root proof/guest.png
-            xdotool key ctrl+k
-            sleep 2
-            xdotool type "Draw a gray level"
-            sleep 3
-            import -window root proof/search.png
-            xdotool key Return
-            sleep 6
-            # "Skip guide"
-            xdotool mousemove 535 621 click 1
-            sleep 1
-            for part in 1 2 3 4 5 6; do
-              import -window root proof/lesson-$part.png
-              if [ $part = 4 ]; then
-                xdotool mousemove 697 485 click 1
-                sleep 8
-                import -window root proof/video.png
-              fi
-              xdotool mousemove 800 500 click --repeat 5 --delay 60 5
-              sleep 3
-            done
-            ls /usr/lib/*/media 2>/dev/null | head
-            if kill -0 $pid 2>/dev/null; then echo "still running"; else echo "exited"; fi
-            ps -eo pid,comm,args | grep -i -E "webkit|game-dev" | grep -v grep
-            kill $pid 2>/dev/null
-            # How much of the screen is drawn: a blank or white page has almost no colours.
-            echo "colours=$(convert proof/screen.png -format %k info:)"
-          ' | tee proof/result.txt
+          xvfb-run -a -s "-screen 0 1440x900x24" dbus-run-session -- bash scripts/linux-smoke.sh "$binary" proof | tee proof/result.txt
           echo "--- program output"
           cat proof/run.log
           sudo dmesg 2>/dev/null | grep -i -E "apparmor|bwrap|userns" | tail -20 || true
           sudo journalctl -k --no-pager 2>/dev/null | grep -i -E "apparmor=\"DENIED\"" | tail -20 || true
           echo "--- startup.log"
           cat "$HOME/.local/share/com.gamedev.learning/startup.log" 2>/dev/null || echo "(no startup.log: release before 0.9.9)"
+      - name: Launch the AppImage without the installed package
+        if: inputs.run_id
+        run: |
+          sudo apt-get remove -y "$(dpkg-deb -f deb/*.deb Package)" gstreamer1.0-libav gstreamer1.0-plugins-bad || true
+          rm -rf "$HOME/.local/share/com.gamedev.learning"
+          chmod +x deb/app.AppImage
+          mkdir -p proof/appimage
+          export APPIMAGE_EXTRACT_AND_RUN=1
+          xvfb-run -a -s "-screen 0 1440x900x24" dbus-run-session -- bash scripts/linux-smoke.sh "$PWD/deb/app.AppImage" proof/appimage || true
+          tail -20 proof/appimage/run.log
+          sudo apt-get install -y -qq ./deb/*.deb
       - name: Launch from the menu entry on Wayland (Weston, EGL renderer)
         if: matrix.runner == 'ubuntu-24.04'
         run: |
