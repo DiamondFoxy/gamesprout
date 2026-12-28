@@ -18,6 +18,7 @@ import soundGodot from "./tutorials-sound-godot.mjs";
 import optimize from "./tutorials-optimize.mjs";
 import worlds from "./tutorials-worlds.mjs";
 import cutscenes from "./tutorials-cutscenes.mjs";
+import levels from "./tutorials-level.mjs";
 import design from "./tutorials-design.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -107,6 +108,7 @@ export const media = {
     ...cutscenes,
     ...multiplayer,
     ...design,
+    ...levels,
     ...physics,
     ...captions,
     ...blender,

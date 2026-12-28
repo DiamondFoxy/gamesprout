@@ -360,12 +360,12 @@ func editor() -> CodeEdit:
 	return EditorInterface.get_script_editor().get_current_editor().get_base_editor()
 
 ## Writes code letter by letter. The editor would add its own brackets to keys.
-func code(text: String):
+func code(text: String, pause := 0.035):
 	var edit := editor()
 	edit.grab_focus()
 	for letter in text:
 		edit.insert_text_at_caret(letter)
-		await wait(0.12 if letter == "\n" else 0.035)
+		await wait(0.12 if letter == "\n" else pause)
 	edit.cancel_code_completion()
 
 ## Between two runs, no window is the first one.
@@ -458,6 +458,7 @@ func act(op: Array):
 			if chain and chain.button_pressed: await act(["click", {"prop": op[1], "child": "TextureButton"}])
 		"menu": await choose(op[1])
 		"code": await code(op[1])
+		"quick": await code(op[1], 0.012) # Long lines, such as the map of a level.
 		"shader": shading = op[1]
 		"erase": # What is selected.
 			editor().delete_selection()

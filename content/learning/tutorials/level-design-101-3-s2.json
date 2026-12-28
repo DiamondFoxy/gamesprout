@@ -1,342 +1,111 @@
 {
   "id": "level-design-101-3-s2",
   "kind": "tutorial",
-  "title": "Measure traversal: Test and improve",
+  "title": "One idea at a time: Add a second idea",
   "parent": "level-design-101-3",
   "order": 2,
   "what": {
-    "goal": "Test your “measure traversal” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested measure traversal result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/level-place-actors.jpg",
+    "goal": "Bring in a moving platform, and combine it with the spikes.",
+    "why": "One idea gets boring some day. Two ideas that meet make many new moments, without a single new part.",
+    "result": "A platform over safe ground, then over a gap, and at last over spikes.",
+    "image": "/learning/tasks/level-design-101-3-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Measure traversal: Measure traversal"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and change a line in a script. The level is drawn with letters, and the list of letters stands at its top"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Moving platform",
+      "breadcrumb": [["Script", "level.gd", "M"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/level-design-101-3-s2-3.jpg",
+      "notes": "The letter M moves two blocks to each side. You find this in builder.gd, if you want to change it.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_animatablebody2d.html",
+      "highlight": [
+        {
+          "label": "A gap, and then spikes",
+          "box": [23.83, 63.19, 35.94, 3.89]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You know the largest gap and highest ledge.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You know the largest gap and highest ledge."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Create ▸ Assets.",
-          "where": "Create ▸ Assets",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You know the largest gap and highest ledge.",
-      "mistakes": [
-        {
-          "problem": "Gaps set by eye.",
-          "fix": "Count tiles."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You have measured limits.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "You have measured limits.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Code editor.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "You have measured limits.",
-      "mistakes": [
-        {
-          "problem": "Speed changes later.",
-          "fix": "Re-measure after changing speed or gravity."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You know which gaps work.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "You know which gaps work.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel ▸ Transform.",
-          "where": "Details panel ▸ Transform",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "You know which gaps work.",
-      "mistakes": [
-        {
-          "problem": "Mixing cm and m.",
-          "fix": "Unreal units are centimetres."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You know the largest clearable gap.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Press F6, and then M. Look at the fixed platforms.",
+          "where": "Game window ▸ key M",
+          "image": "/learning/photo/godot/level-design-101-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Let a platform move over safe ground, with two coins above it.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-3-s2-step2.jpg",
+          "code": {
+            "lang": "text",
+            "text": ".\n.\n.\n.\n.\n............oo\n.\n............M..................oo\n..S...................................M.........G\n#####################...M....######^^^^^^^^#########\n#####################........#######################"
+          },
+          "caption": [
+            "The second idea is a platform that moves. First it moves over safe ground, with two coins. Falling costs nothing here."
+          ]
+        },
+        {
+          "action": "Replace the other two as well: one over a gap, and one over spikes.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-3-s2-step3.jpg",
+          "caption": [
+            "Then over a gap. And in the end together with the first idea: spikes."
+          ]
+        },
+        {
+          "action": "Press F6. Wait for the platform, ride, and jump off.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/level-design-101-3-s2-2.jpg",
+          "see": "The same parts, and new moments.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "You know the largest clearable gap."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in 2D viewport.",
-          "where": "2D viewport",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Write down the order: alone and safe, alone and dangerous, and together.",
+          "where": "On paper",
+          "image": "/learning/photo/godot/level-design-101-3-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "A gap, and then spikes",
+              "box": [23.83, 63.19, 35.94, 3.89]
+            }
+          ]
         }
       ],
-      "check": "You know the largest clearable gap.",
+      "check": "Take the first, safe platform away, and let somebody play who does not know it. Watch how often they fall at the gap.",
       "mistakes": [
         {
-          "problem": "Gap too tight.",
-          "fix": "Leave a small safety margin."
+          "problem": "Players jump into the gap before the platform comes.",
+          "fix": "They did not see it. It has to be visible from the edge, during its whole way."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Waiting is boring.",
+          "fix": "One round of the platform should not take more than about four seconds. Or put something to do beside it."
         }
       ]
     }
@@ -344,41 +113,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In our Visual Editor, what should you see when “measure traversal” works?",
+      "prompt": "Where should players meet a new thing for the first time?",
       "options": [
-        "You know the largest gap and highest ledge.",
-        "Gaps set by eye.",
-        "Effects are clearly audible."
+        "Alone, and on safe ground",
+        "Together with all other things",
+        "Right before the goal"
       ],
       "correct": 0,
-      "explanation": "Expected result: You know the largest gap and highest ledge.",
-      "review": 3
+      "explanation": "First understand it, then need it, and then mix it.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
+      "prompt": "In Godot, where do you find Moving platform?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play"
+        "Script editor",
+        "Script ▸ level.gd ▸ M",
+        "Project ▸ Project Settings ▸ Application ▸ Run ▸ Main Scene"
       ],
-      "correct": 2,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
-      "review": 2
+      "correct": 1,
+      "explanation": "Godot: Script ▸ level.gd ▸ M. It is in the Script.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6, and then M. Look at the fixed platforms.",
+        "Let a platform move over safe ground, with two coins above it.",
+        "Replace the other two as well: one over a gap, and one over spikes.",
+        "Press F6. Wait for the platform, ride, and jump off."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and then M. Look at the fixed platforms. 2. Let a platform move over safe ground, with two coins above it. 3. Replace the other two as well: one over a gap, and one over spikes. 4. Press F6. Wait for the platform, ride, and jump off.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/level-design-101-3-s2.zip"
 }

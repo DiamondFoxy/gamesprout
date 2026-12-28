@@ -1,346 +1,112 @@
 {
   "id": "level-design-101-2-s2",
   "kind": "tutorial",
-  "title": "Guide player attention: Test and improve",
+  "title": "Finding the way: Draw jumps with coins",
   "parent": "level-design-101-2",
   "order": 2,
   "what": {
-    "goal": "Test your “guide the player's attention” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested guide the player's attention result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/level-place-actors.jpg",
+    "goal": "Show with coins where a jump begins, how high it goes, and where it ends.",
+    "why": "A jump into the unknown is no test of skill, but of luck. A line of coins shows the way through the air.",
+    "result": "Two arcs of coins, a high one and a flat one.",
+    "image": "/learning/tasks/level-design-101-2-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Guide player attention: Guide the player's attention"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and change a line in a script. The level is drawn with letters, and the list of letters stands at its top"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "Coin arc",
+      "breadcrumb": [["Script", "level.gd", "o"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/level-design-101-2-s2-3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "The arc",
+          "box": [23.83, 46.53, 10.7, 3.89]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The tester heads to the goal without help.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The tester heads to the goal without help."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Scene preview.",
-          "where": "Scene preview",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The tester heads to the goal without help.",
-      "mistakes": [
-        {
-          "problem": "Everything is bright.",
-          "fix": "Only the goal should stand out."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Testers head straight for the light.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Testers head straight for the light.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Hierarchy ▸ 3D Object ▸ Cylinder.",
-          "where": "Hierarchy ▸ 3D Object ▸ Cylinder",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Testers head straight for the light.",
-      "mistakes": [
-        {
-          "problem": "Light too weak.",
-          "fix": "Darken the surroundings so it stands out."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Testers find the goal.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Testers find the goal.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Place Actors ▸ Shapes ▸ Cylinder.",
-          "where": "Place Actors ▸ Shapes ▸ Cylinder",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Testers find the goal.",
-      "mistakes": [
-        {
-          "problem": "Light not visible.",
-          "fix": "Build lighting or use movable lights."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Testers find the goal.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, and walk over the edge without a jump.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/level-design-101-2-s2-1.jpg",
+          "see": "You land in the spikes.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Testers find the goal."
+          "action": "Draw the first arc: up at the edge, and then down to safe ground.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-2-s2-step2.jpg",
+          "code": {
+            "lang": "text",
+            "text": ".\n.\n.........o.o\n.\n..S..........o\n##########\n##########.........o.o\n##########....o........o\n##########^^^^......^^^.....G\n################################\n################################"
+          },
+          "caption": [
+            "Coins can draw a jump into the air. The first one hangs where the jump begins, and the last one where it ends."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Scene dock ▸ + ▸ CSGCylinder3D.",
-          "where": "Scene dock ▸ + ▸ CSGCylinder3D",
-          "image": ""
+          "action": "Draw a second one over the next spikes. It is lower and shorter.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-2-s2-step3.jpg",
+          "caption": [
+            "The second arc is flatter and shorter. So the player learns two different jumps, without a word."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Press F6, and look only at the coins.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/level-design-101-2-s2-2.jpg",
+          "see": "You jump at the right moment.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Check each arc: can one jump really collect most of it?",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-2-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "The arc",
+              "box": [23.83, 46.53, 10.7, 3.89]
+            }
+          ]
         }
       ],
-      "check": "Testers find the goal.",
+      "check": "Take the coins away again, and let somebody play. Then put them back, and let somebody else play. Count the falls.",
       "mistakes": [
         {
-          "problem": "Light too small.",
-          "fix": "Increase Omni Range."
+          "problem": "The arc looks nice, but nobody can fly like this.",
+          "fix": "Up are at most two and a half blocks, and the way down is as long as the way up. Jump yourself, and place the coins where you were."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The last coin hangs over the danger.",
+          "fix": "Then greedy players fall. Do this only on purpose, and never the first time."
         }
       ]
     }
@@ -348,41 +114,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “guide the player's attention” works?",
+      "prompt": "What does the first coin of an arc show?",
       "options": [
-        "Testers find the goal.",
-        "Light not visible.",
-        "No new bullets spawn during play."
+        "Where the jump begins",
+        "How many lives are left",
+        "Where the level ends"
       ],
       "correct": 0,
-      "explanation": "Expected result: Testers find the goal.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
-      "options": [
-        "Run bar ▸ Run Current Scene (F6)",
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play"
-      ],
-      "correct": 0,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
+      "explanation": "The first one says when, and the last one says where to.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Coin arc?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Script ▸ main.gd",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer",
+        "Script ▸ level.gd ▸ o"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ level.gd ▸ o. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and walk over the edge without a jump.",
+        "Draw the first arc: up at the edge, and then down to safe ground.",
+        "Draw a second one over the next spikes. It is lower and shorter.",
+        "Press F6, and look only at the coins."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and walk over the edge without a jump. 2. Draw the first arc: up at the edge, and then down to safe ground. 3. Draw a second one over the next spikes. It is lower and shorter. 4. Press F6, and look only at the coins.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/level-design-101-2-s2.zip"
 }

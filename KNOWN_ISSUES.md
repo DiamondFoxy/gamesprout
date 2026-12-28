@@ -49,6 +49,12 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Level Design 101**
+
+- Learners who used the three old lessons keep their progress for the lessons 1 to 3, although these teach something else now. The old version had short steps for Unity, Unreal and our editor, and the new one only shows Godot.
+- The course is about 2D levels seen from the side. Levels in 3D are only mentioned.
+- The numbers about checkpoints and repaired gaps come from a small program that plays, and not from people.
+
 **Game Design Basics**
 
 - Learners who used the three old lessons keep their progress for the lessons 1 to 3, although these teach something else now.
@@ -97,12 +103,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 26 courses can be learned, but are not complete. Most lack videos.
+- The other 25 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 279 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 275 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

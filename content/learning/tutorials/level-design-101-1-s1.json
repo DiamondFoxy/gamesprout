@@ -1,280 +1,114 @@
 {
   "id": "level-design-101-1-s1",
   "kind": "tutorial",
-  "title": "Graybox a route: Graybox a route",
+  "title": "A gray level: Draw a gray level",
   "parent": "level-design-101-1",
   "order": 1,
   "what": {
-    "goal": "Build a playable route from plain shapes before adding any art.",
-    "why": "Grayboxing tests layout and timing cheaply. Moving a gray block takes seconds; moving finished art takes hours.",
-    "result": "A start, a goal and a route between them made of plain blocks that you can play.",
-    "image": "/learning/photo/unreal/level-place-actors.jpg",
+    "goal": "Draw a first level with letters, and play it a few seconds later.",
+    "why": "A level is good when it is fun in gray. Pictures make it prettier, but they do not repair a boring way.",
+    "result": "A small level with a gap, steps and coins, made of gray blocks.",
+    "image": "/learning/tasks/level-design-101-1-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and change a line in a script. The level is drawn with letters, and the list of letters stands at its top"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Tile",
-      "breadcrumb": [
-        ["Create", "Platformer"],
-        ["Create", "Your project", "Assets"]
-      ],
-      "panel": "Assets and scene preview",
-      "image": "/learning/where/visual-assets-and-scene-preview.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "ProBuilder / primitives",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "3D Object", "Cube"],
-        ["Tools", "ProBuilder", "ProBuilder Window"]
-      ],
-      "panel": "Hierarchy and Scene view",
-      "image": "/learning/photo/unity/main-ground.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html",
-      "highlight": [
-        {
-          "label": "Hierarchy",
-          "box": [0.04, 7.76, 18.79, 50.65]
-        },
-        {
-          "label": "Scene view",
-          "box": [18.91, 7.76, 57.42, 50.65]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Cube Grid / Shapes",
-      "breadcrumb": [
-        ["Quickly Add to the Project", "Place Actors", "Shapes", "Cube"],
-        ["Modes", "Modeling"]
-      ],
-      "panel": "Place Actors and viewport",
-      "image": "/learning/photo/unreal/level-place-actors.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Place Actors",
-          "box": [0, 8.91, 18.44, 56.47]
-        },
-        {
-          "label": "Details",
-          "box": [79.88, 34.05, 20.12, 61.78]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "CSGBox3D",
-      "breadcrumb": [
-        ["Scene dock", "+", "CSGBox3D"],
-        ["Inspector", "Use Collision"]
-      ],
-      "panel": "Scene dock and Inspector",
-      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
-      "notes": "",
+      "name": "MAP",
+      "breadcrumb": [["Script", "level.gd", "MAP"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/level-design-101-1-s1-2.jpg",
+      "notes": "In your own projects, you can paint levels with a TileMapLayer. The course Godot 4 Fundamentals shows how. Letters are only the fastest way to try ideas.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/3d/csg_tools.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#literals",
+      "highlight": [
+        {
+          "label": "The letters",
+          "box": [23.83, 19.86, 53.52, 7.22]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open a Platformer project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Place tiles from Assets to make a route.",
-          "where": "Create ▸ Assets ▸ drag into the scene",
-          "image": ""
-        },
-        {
-          "action": "Press Play and reach the end.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can play from start to goal.",
-      "mistakes": [
-        {
-          "problem": "Jumps are impossible.",
-          "fix": "Lower gaps to what Jump height allows."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Place cubes for floor, walls and steps.",
-          "where": "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Snap them with grid snapping (hold Ctrl while moving).",
-          "where": "Scene view",
-          "image": "/learning/photo/unity/main-ground.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Scene view",
-              "box": [18.91, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Mark start and goal.",
-          "where": "Hierarchy ▸ Create Empty",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play the route.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The route is playable start to finish.",
-      "mistakes": [
-        {
-          "problem": "ProBuilder menu missing.",
-          "fix": "Install ProBuilder from the Package Manager."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Place cubes for the route.",
-          "where": "Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Use grid snapping in the viewport toolbar.",
-          "where": "Viewport toolbar ▸ grid snap",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Add a Player Start at the beginning.",
-          "where": "Place Actors ▸ Basic ▸ Player Start",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The route is playable.",
-      "mistakes": [
-        {
-          "problem": "Spawns in the wrong place.",
-          "fix": "Move the Player Start."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add CSGBox3D nodes for the route.",
-          "where": "Scene dock ▸ + ▸ CSGBox3D",
-          "image": ""
-        },
-        {
-          "action": "Tick Use Collision on each.",
-          "where": "Inspector ▸ Use Collision",
-          "image": ""
-        },
-        {
-          "action": "Place the player at the start.",
-          "where": "3D viewport",
-          "image": ""
-        },
-        {
-          "action": "Run.",
+          "action": "Press F6, and walk to the goal.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/level-design-101-1-s1-1.jpg",
+          "see": "Four seconds, and nothing to do.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open level.gd, and read the list of letters above the map.",
+          "where": "Script ▸ level.gd",
+          "image": "/learning/photo/godot/level-design-101-1-s1-2.jpg",
+          "see": "S is the start, G the goal, # ground, and . air.",
+          "highlight": [
+            {
+              "label": "The letters",
+              "box": [23.83, 19.86, 53.52, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Draw a gap, two steps, a goal that lies higher, and some coins.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-1-s1-step3.jpg",
+          "code": {
+            "lang": "text",
+            "text": ".\n.\n.\n.\n.\n...................o\n...........................G\n............oo........########\n..S..............#############\n#########..###################\n#########..###################"
+          },
+          "caption": [
+            "Draw a gap, two steps, and some coins. Do not think about pictures now. Gray blocks are changed in seconds."
+          ]
+        },
+        {
+          "action": "Press F6, and play it.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/level-design-101-1-s1-3.jpg",
+          "see": "Now there is something to do.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press M to see the whole level, and M again to go on.",
+          "where": "Game window ▸ key M",
+          "image": "/learning/photo/godot/level-design-101-1-s1-step5.jpg",
+          "see": "Something new every few steps.",
+          "caption": [
+            "With the key M, you see the whole level. Is there something new to do every few steps?"
+          ]
         }
       ],
-      "check": "The route is walkable.",
+      "check": "Close your eyes, and tell somebody the level from memory. What you forget was not important.",
       "mistakes": [
         {
-          "problem": "Player falls through.",
-          "fix": "Tick Use Collision."
+          "problem": "The hero falls into nothing at once.",
+          "fix": "There is no # below the S. All rows begin at the left edge, so count the letters."
+        },
+        {
+          "problem": "The ground is moved to the side.",
+          "fix": "A letter is missing in one row. Air in front of something has to be written with points. Only at the end of a row, you can leave it out."
         }
       ]
     }
@@ -282,40 +116,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why graybox first?",
+      "prompt": "Why do you begin a level in gray?",
       "options": [
-        "Layout changes are cheap before art",
-        "Gray looks better",
-        "Engines require it"
+        "You can change it in seconds",
+        "Gray levels load faster for players",
+        "Players like gray more than colors"
       ],
       "correct": 0,
-      "explanation": "Plain shapes are fast to move while you test.",
+      "explanation": "Each picture makes a change more expensive. So find the fun first.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Cube Grid / Shapes?",
+      "prompt": "In Godot, where do you find MAP?",
       "options": [
-        "Quickly Add to the Project ▸ Place Actors ▸ Lights ▸ Point Light",
-        "Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube",
-        "Viewport ▸ View Mode ▸ Top"
+        "Script ▸ main.gd ▸ create_tween",
+        "Inspector ▸ Transform ▸ Position ▸ Key",
+        "Script ▸ level.gd ▸ MAP"
       ],
-      "correct": 1,
-      "explanation": "Unreal: Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube. It is in the Place Actors and viewport.",
+      "correct": 2,
+      "explanation": "Godot: Script ▸ level.gd ▸ MAP. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these our Visual Editor steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Open a Platformer project.",
-        "Place tiles from Assets to make a route.",
-        "Press Play and reach the end."
+        "Press F6, and walk to the goal.",
+        "Open level.gd, and read the list of letters above the map.",
+        "Draw a gap, two steps, a goal that lies higher, and some coins.",
+        "Press F6, and play it."
       ],
       "correct": 0,
-      "explanation": "In our Visual Editor: 1. Open a Platformer project. 2. Place tiles from Assets to make a route. 3. Press Play and reach the end.",
+      "explanation": "In Godot: 1. Press F6, and walk to the goal. 2. Open level.gd, and read the list of letters above the map. 3. Draw a gap, two steps, a goal that lies higher, and some coins. 4. Press F6, and play it.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/level-design-101-1-s1.zip"
 }

@@ -149,6 +149,13 @@ const courses = {
     gravity: "6-s2",
     "continuous-collision-detection": "7-s1",
   },
+  "level-design-101": {
+    graybox: "1-s1",
+    level: "1-s2",
+    landmark: "2-s1",
+    flow: "4-s1",
+    checkpoint: "4-s2",
+  },
   "game-design-basics": {
     reward: "2-s1",
     "game-feel": "3-s1",

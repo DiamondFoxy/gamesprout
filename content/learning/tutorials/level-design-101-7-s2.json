@@ -1,0 +1,151 @@
+{
+  "id": "level-design-101-7-s2",
+  "kind": "tutorial",
+  "title": "Testing: Repair the worst place",
+  "parent": "level-design-101-7",
+  "order": 2,
+  "what": {
+    "goal": "Change only one thing, and compare with the same test.",
+    "why": "Who changes everything at once never learns what helped. One change and one test are slow, but every step is safe.",
+    "result": "Two gaps that are one block smaller, and far fewer falls.",
+    "image": "/learning/tasks/level-design-101-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and change a line in a script. The level is drawn with letters, and the list of letters stands at its top"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Compare",
+      "breadcrumb": [["Script", "level.gd", "MAP"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/level-design-101-7-s2-1.jpg",
+      "notes": "Our small program played eight rounds of 38 seconds with each version. Before the change, it finished five of them, with 42 falls in all. After it, it finished all eight, with 6 falls.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "Two gaps of four",
+          "box": [23.83, 63.19, 34.61, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at the dark place. The gap is four blocks wide, the longest jump there is.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Two gaps of four",
+              "box": [23.83, 63.19, 34.61, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Make both gaps three blocks wide, and the island longer. Change nothing else.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-7-s2-step2.jpg",
+          "code": {
+            "lang": "text",
+            "text": ".\n.\n.\n.\n.\n.\n.\n.\n..S.^...........E..................^^.........G\n########...########...######...########...########\n########...########...######...########...########"
+          },
+          "caption": [
+            "Make both gaps three blocks wide, and the island between them two blocks longer. Leave everything else as it is."
+          ]
+        },
+        {
+          "action": "Press F6, and test in the same way as before.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/level-design-101-7-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press M, and compare.",
+          "where": "Game window ▸ key M",
+          "image": "/learning/photo/godot/level-design-101-7-s2-step4.jpg",
+          "see": "Hardly any circles at the old place.",
+          "caption": [
+            "Look at the map. The dark place is gone, and the level is as long as before."
+          ]
+        },
+        {
+          "action": "Write down both numbers of falls, and look for the next place.",
+          "where": "On paper",
+          "image": "/learning/photo/godot/level-design-101-7-s2-step5.jpg",
+          "caption": [
+            "Change one place, and test. Then the next one. That is what level designers do most of the day."
+          ]
+        }
+      ],
+      "check": "Ask yourself: is it still interesting? A level without any fall may be too easy. A few red circles belong to it.",
+      "mistakes": [
+        {
+          "problem": "You make the whole level easier.",
+          "fix": "Only one place was unfair. The others were fine."
+        },
+        {
+          "problem": "After the change, you test it only yourself.",
+          "fix": "Use the same kind of test and the same number of rounds. Otherwise, you compare two different things."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do you change only one place before the next test?",
+      "options": [
+        "So you know what helped",
+        "Because Godot allows only one",
+        "So the test takes longer"
+      ],
+      "correct": 0,
+      "explanation": "With three changes at once, one could help, and another one could hurt.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Compare?",
+      "options": [
+        "Script ▸ ruin.gd",
+        "Script ▸ stones.gd",
+        "Script ▸ level.gd ▸ MAP"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ level.gd ▸ MAP. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at the dark place. The gap is four blocks wide, the longest jump there is.",
+        "Make both gaps three blocks wide, and the island longer. Change nothing else.",
+        "Press F6, and test in the same way as before.",
+        "Press M, and compare."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at the dark place. The gap is four blocks wide, the longest jump there is. 2. Make both gaps three blocks wide, and the island longer. Change nothing else. 3. Press F6, and test in the same way as before. 4. Press M, and compare.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/level-design-101-7-s2.zip"
+}

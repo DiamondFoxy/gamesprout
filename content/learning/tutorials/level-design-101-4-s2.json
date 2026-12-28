@@ -1,0 +1,155 @@
+{
+  "id": "level-design-101-4-s2",
+  "kind": "tutorial",
+  "title": "Rhythm and checkpoints: Set checkpoints",
+  "parent": "level-design-101-4",
+  "order": 2,
+  "what": {
+    "goal": "Decide how much a mistake costs.",
+    "why": "To repeat a part that you can already do is the most common reason to stop playing. A checkpoint says: this is done.",
+    "result": "Two flags, one in the quiet place, and one before the goal.",
+    "image": "/learning/tasks/level-design-101-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and change a line in a script. The level is drawn with letters, and the list of letters stands at its top"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Checkpoint",
+      "breadcrumb": [["Script", "level.gd", "C"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/level-design-101-4-s2-2.jpg",
+      "notes": "We let a small program play this level eight times, with small mistakes like a person makes. In a round with two falls, it needed 33 seconds without the flags, and 21 with them.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html",
+      "highlight": [
+        {
+          "label": "Two checkpoints",
+          "box": [23.83, 56.53, 36.64, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and fall near the end.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/level-design-101-4-s2-1.jpg",
+          "see": "Everything from the start again.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Put a C into the quiet place, and one behind the last gap.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-4-s2-step2.jpg",
+          "code": {
+            "lang": "text",
+            "text": ".\n.\n.\n.\n.\n.\n..................................ooo\n..................^.............C...................^\n..S............#######.........#########.........#######..........C..G\n######...###...#######...###...#########...###...#######...###...########\n######...###...#######...###...#########...###...#######...###...########"
+          },
+          "caption": [
+            "A checkpoint is a promise: this part is done. Its best place is the quiet one, before the next hard part."
+          ]
+        },
+        {
+          "action": "Look at the place: not at an edge, and before the hard part.",
+          "where": "Script ▸ level.gd ▸ MAP",
+          "image": "/learning/photo/godot/level-design-101-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Two checkpoints",
+              "box": [23.83, 56.53, 36.64, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and fall after the flag.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/level-design-101-4-s2-3.jpg",
+          "see": "You go on from the flag.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Count the seconds until you are back where you fell. Ten are fine.",
+          "where": "On paper",
+          "image": "/learning/photo/godot/level-design-101-4-s2-step5.jpg",
+          "caption": [
+            "Count the seconds from a mistake back to the same place. Ten are fine. Thirty are too many."
+          ]
+        }
+      ],
+      "check": "Take one flag away, and play five rounds. Then put it back, and play five more. Which rounds did you give up?",
+      "mistakes": [
+        {
+          "problem": "The flag stands directly before a jump that people miss.",
+          "fix": "Leave three blocks of ground, so that they can look before they go."
+        },
+        {
+          "problem": "There is a flag after every jump.",
+          "fix": "Then nothing is at stake any more. One for each part is enough."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where is the best place for a checkpoint?",
+      "options": [
+        "In the quiet place before a hard part",
+        "In the air over a gap",
+        "In the middle of the hard part"
+      ],
+      "correct": 0,
+      "explanation": "What you did stays done, and the next try begins with a calm look.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Checkpoint?",
+      "options": [
+        "Script ▸ robot.gd ▸ walk_to",
+        "Script ▸ level.gd ▸ C",
+        "Script ▸ main.gd ▸ say"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ level.gd ▸ C. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and fall near the end.",
+        "Put a C into the quiet place, and one behind the last gap.",
+        "Look at the place: not at an edge, and before the hard part.",
+        "Press F6, and fall after the flag."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and fall near the end. 2. Put a C into the quiet place, and one behind the last gap. 3. Look at the place: not at an edge, and before the hard part. 4. Press F6, and fall after the flag.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/level-design-101-4-s2.zip"
+}

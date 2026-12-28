@@ -566,7 +566,7 @@ export const coursePhotos = {
   "c-for-game-developers": u("code-editor"),
   "intro-to-pixel-art": u("inspector-import"),
   "game-audio-basics": u("audio-mixer"),
-  "level-design-101": r("level-place-actors"),
+  "level-design-101": "/learning/tasks/level-design-101-8-s2.jpg",
   "your-first-game-jam": r("project-browser"),
   "unity-3d-third-person-game": r("play-output-log"),
   "shaders-vfx": r("material-editor"),

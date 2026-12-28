@@ -2,12 +2,12 @@
 
 ## Exact next task
 
-Complete Level Design 101. It is the next course for beginners after Game Design Basics, and Godot has a recorder.
+Complete a course about programming. The category has five courses, and none of them is complete.
 
-1. Read its three lessons in `scripts/learning-content`. They show every engine and have no videos. Decide as with Game Design Basics: one engine, one small game, and videos for each task.
-2. Plan 8 lessons with two tasks each: a gray version of a level, sizes that fit to the jump, the way and landmarks, teaching one idea, places to breathe, secrets and shortcuts, enemies in a level, and testing a level with numbers. Do not repeat the lessons about difficulty, teaching and leading the eye from Game Design Basics. Go on from them.
+1. Choose between C# for Game Developers, which needs a way to run C# without a paid tool, and Inventory & Crafting, which can be made in Godot with the recorder that exists. The second one is quicker.
+2. Plan 8 lessons with two tasks each around one small game. For an inventory: items as resources, a bag with a size, stacks, a view of the bag, dragging, a hotbar, recipes, crafting, chests, and saving. The course GDScript for Beginners has a first bag, so go on from there.
 3. Record the videos with English and Arabic subtitles, and make the projects to download.
-4. Write `content/courses/level-design-101.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing.
+4. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, and empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`.
 5. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program.
 
 Six categories have no complete course yet: programming, Unity, Unreal, GameMaker, Clickteam and publishing. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. The engines among them need their own recorder.
@@ -24,4 +24,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 080.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 081.

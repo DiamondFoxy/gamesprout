@@ -816,6 +816,20 @@ export const diagrams = {
     text(238, 288, "breathe", B, 18) +
     text(404, 278, "breathe", B, 18) +
     text(500, 72, "finale", O, 18),
+  "level-design":
+    line(40, 280, 190, 280, T, 6) +
+    line(230, 280, 330, 280, T, 6) +
+    line(370, 250, 460, 250, T, 6) +
+    line(500, 210, 600, 210, T, 6) +
+    path("M100 272 Q210 150 270 272", D, 3) +
+    path("M300 272 Q360 170 410 242", D, 3) +
+    path("M440 242 Q490 130 545 202", D, 3) +
+    text(100, 316, "show", B) +
+    text(280, 316, "repeat", B) +
+    text(415, 316, "change", O) +
+    text(550, 316, "finish", G) +
+    path("M560 210 V130 L590 142 L560 154", G, 4) +
+    dot(100, 262, G, 10),
   "core-loop":
     [
       ["act", 320, 62, G],

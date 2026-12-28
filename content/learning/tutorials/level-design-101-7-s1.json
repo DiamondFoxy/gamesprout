@@ -1,0 +1,150 @@
+{
+  "id": "level-design-101-7-s1",
+  "kind": "tutorial",
+  "title": "Testing: Find the place where people fall",
+  "parent": "level-design-101-7",
+  "order": 1,
+  "what": {
+    "goal": "Let the level draw a red circle for each fall.",
+    "why": "People remember their last mistake, and not where most of them happened. A map of all falls cannot forget.",
+    "result": "A map in which the worst place is dark red.",
+    "image": "/learning/tasks/level-design-101-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a project, run a scene with F6, and change a line in a script. The level is drawn with letters, and the list of letters stands at its top"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Heat map",
+      "breadcrumb": [["Script", "level.gd", "_draw"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/level-design-101-7-s1-step3.jpg",
+      "notes": "In the video, a small program plays. It jumps a little early or late by chance, like people do. For your own level, real people are better.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add a list that stays when the level begins again.",
+          "where": "Script ▸ level.gd",
+          "image": "/learning/photo/godot/level-design-101-7-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static var places := []"
+          },
+          "caption": [
+            "Where do people fall? Ask them, and they say: everywhere. So let the level remember it."
+          ]
+        },
+        {
+          "action": "Connect the signal fell, and remember each place.",
+          "where": "Script ▸ level.gd ▸ _on_fell",
+          "image": "/learning/photo/godot/level-design-101-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfell.connect(_on_fell)\n\nfunc _on_fell(place: Vector2):\n\tplaces.append(place)\n\tqueue_redraw()"
+          },
+          "caption": [
+            "The signal fell gives the last place where the hero stood. static keeps the list when you press R."
+          ]
+        },
+        {
+          "action": "Draw a circle for each of them.",
+          "where": "Script ▸ level.gd ▸ _draw",
+          "image": "/learning/photo/godot/level-design-101-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tfor place in places:\n\t\tdraw_circle(place, 26, Color(1, 0, 0, 0.35))"
+          },
+          "caption": [
+            "Draw a red circle for each fall. Where many of them overlap, the red gets darker."
+          ]
+        },
+        {
+          "action": "Press F6, and let several people play. Press R after each round.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/level-design-101-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press M, and look for the darkest place.",
+          "where": "Game window ▸ key M",
+          "image": "/learning/photo/godot/level-design-101-7-s1-step5.jpg",
+          "see": "Most falls happen at the same gap.",
+          "caption": [
+            "Press M. One place is much darker than all others. There, you have to work, and nowhere else."
+          ]
+        }
+      ],
+      "check": "Guess before you look: where is the darkest place? Write it down, and compare.",
+      "mistakes": [
+        {
+          "problem": "The circles disappear after R.",
+          "fix": "The list has to be static, or it is empty in each new round."
+        },
+        {
+          "problem": "Only you have played.",
+          "fix": "Then you see your own mistakes. Three other people already show the pattern."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "One place on the map is dark red. What does it tell you?",
+      "options": [
+        "Many players fall there",
+        "The level is finished there",
+        "Nobody has ever been there"
+      ],
+      "correct": 0,
+      "explanation": "Begin your work at this place, and not where you feel like it.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Heat map?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ ReflectionProbe",
+        "Inspector ▸ Environment ▸ Tonemap",
+        "Script ▸ level.gd ▸ _draw"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ level.gd ▸ _draw. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add a list that stays when the level begins again.",
+        "Connect the signal fell, and remember each place.",
+        "Draw a circle for each of them.",
+        "Press F6, and let several people play. Press R after each round."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add a list that stays when the level begins again. 2. Connect the signal fell, and remember each place. 3. Draw a circle for each of them. 4. Press F6, and let several people play. Press R after each round.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/level-design-101-7-s1.zip"
+}

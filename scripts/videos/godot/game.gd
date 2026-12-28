@@ -129,9 +129,9 @@ func act(op: Array):
 				await wait(0.12)
 		"write": # Clicks a field, and writes into it.
 			await act(["tap", op[1]])
-			for sign in op[2]:
+			for typed in op[2]:
 				var e := InputEventKey.new()
-				e.keycode = OS.find_keycode_from_string(sign.to_upper()); e.unicode = sign.unicode_at(0); e.pressed = true
+				e.keycode = OS.find_keycode_from_string(typed.to_upper()); e.unicode = typed.unicode_at(0); e.pressed = true
 				Input.parse_input_event(e)
 				await wait(0.06)
 			await wait(0.3)
@@ -186,6 +186,100 @@ func act(op: Array):
 					press(k, need[k])
 					down[k] = need[k]
 			for k in down: press(k, false)
+		"runner": # Plays a level of letters: seconds, frames it may be late, columns where it jumps anyway, if it plays again, and how fast.
+			var stop := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var late: int = op[2] if op.size() > 2 else 0
+			var also: Array = op[3].map(func(n): return int(n)) if op.size() > 3 else []
+			var running := false
+			var wait_frames := -1
+			# Faster, with the same small steps as always.
+			var fast: float = op[5] if op.size() > 5 else 1.0
+			Engine.time_scale = fast
+			Engine.physics_ticks_per_second = int(60 * fast)
+			var used := {}
+			var leads := {}
+			while Time.get_ticks_msec() < stop:
+				await get_tree().physics_frame
+				var level := get_tree().current_scene
+				if level == null: continue
+				if level.done and op.size() > 4: # Plays it again and again.
+					press("Right", false)
+					running = false
+					await wait(0.5)
+					press("R", true); press("R", false)
+					await wait(0.3)
+					leads.clear()
+					continue
+				if not level.has_method("letter_at") or level.done: break
+				var hero: CharacterBody2D = level.hero
+				var x := hero.position.x
+				var row := int((hero.position.y + 40) / 48)
+				var next := int((x + 14) / 48)
+				var go := true
+				var jump := false
+				if hero.is_on_floor():
+					var mover: Node2D = null
+					for one in level.movers:
+						if absf(one.node.position.x - x) < 62 and absf(one.node.position.y - hero.position.y - 45) < 12: mover = one.node
+					if mover:
+						# Rides along until the next ground is near.
+						var land := next
+						while land < next + 12 and not level.letter_at(land, row) in "#-" and not level.letter_at(land, row + 1) == "#": land += 1
+						go = land * 48 - x < 150 or level.letter_at(next, row + 1) in "#"
+						jump = go and mover.position.x + 48 - x < 16
+					else:
+						var ground: bool = level.letter_at(next, row) in "#-?"
+						if level.letter_at(next, row - 1) == "^" or level.letter_at(int((x + 20) / 48), row - 1) in "#D": jump = true
+						if not ground:
+							var under := row
+							while under < 11 and level.letter_at(next, under) == ".": under += 1
+							if level.letter_at(next, under) in "^" or under >= 11: jump = true
+							var wide := 0
+							while wide < 12 and not range(row - 2, 11).any(func(y): return level.letter_at(next + wide, y) in "#-" and level.letter_at(next + wide, y - 1) != "^"): wide += 1
+							if jump and wide > 4 and level.movers:
+								var near := false
+								for one in level.movers:
+									# Where it will be when the jump ends, and how far that is.
+									var up: float = hero.position.y + 45 - one.node.position.y
+									var flight := 0.4 + sqrt(maxf(0.0, 120.0 - up) / 750.0)
+									var left: float = one.from.x + sin((level.seconds + flight) * 1.6) * 96.0 - 48.0 - x
+									near = near or (left > flight * 240 - 75 and left < flight * 240 - 20)
+								if not near:
+									go = false
+									jump = false
+						for one in level.enemies:
+							var gap: float = one.node.position.x - x
+							if gap > 0 and gap < 85 and absf(one.node.position.y - hero.position.y) < 50: jump = true
+						if late > 0 and go:
+							# People do not jump at the last moment, but somewhere in the middle of what works.
+							var here := int(x / 48)
+							for c in range(here, here + 4):
+								var pit := not range(row, 11).any(func(y): return level.letter_at(c, y) in "#-?" and level.letter_at(c, y - 1) != "^")
+								if not pit and level.letter_at(c, row - 1) != "^": continue
+								var long := 0
+								while long < 8 and (level.letter_at(c + long, row - 1) == "^" or not range(row, 11).any(func(y): return level.letter_at(c + long, y) in "#-?" and level.letter_at(c + long, y - 1) != "^")): long += 1
+								if long > 4: break
+								if not leads.has(c): leads[c] = clampf((200 - long * 48) / 2.0, 4, 60) + randf_range(-late, late) * 4
+								jump = c * 48 - x < leads[c]
+								break
+						if int(x / 48) in also and not used.has(int(x / 48)):
+							used[int(x / 48)] = true
+							jump = true
+				if not hero.is_on_floor(): leads.clear()
+				if go != running:
+					press("Right", go)
+					running = go
+				if jump and wait_frames < 0: wait_frames = 0
+				if wait_frames == 0:
+					press("Up", true)
+					await get_tree().physics_frame
+					await get_tree().physics_frame
+					press("Up", false)
+				wait_frames -= 1
+				wait_frames = maxi(wait_frames, -1)
+			press("Right", false)
+			Engine.time_scale = 1.0
+			Engine.physics_ticks_per_second = 60
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

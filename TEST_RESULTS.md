@@ -5,10 +5,10 @@ Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 968 passed                                                                                                                                              |
+| Unit tests (Vitest)                   | 985 passed                                                                                                                                              |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,163 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,179 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Level Design 101** (checkpoint 080)
+
+- All 32 projects were first played by a small program without a picture. This found places that nobody could pass: spikes right before a gap, a jump below a low roof, and a row of spikes that was wider than the longest jump. The maps were changed.
+- Measured for the lesson about repairing: eight rounds of up to 38 seconds with small mistakes. With gaps of four blocks, five rounds were finished, with 42 falls in all. With gaps of three, all eight were finished, with 6 falls.
+- Measured for the lesson about checkpoints: a round with two falls took 33 seconds without the flags, and 21 with them.
+- The warnings of Godot in `builder.gd` were removed.
+- Pictures from the start to the end of all 16 videos were looked at. The video about the map of falls did not show clearly where people fall, so it was made again with more rounds, three times as fast.
+- The full run passed at the first try: 1,179 browser tests, the Rust tests and the real Windows app. After it, only one sentence of the last task was corrected, and the related tests were repeated.
 
 **Game Design Basics** (checkpoint 079)
 

@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 080 (28 December 2026)
+
+**Level Design 101 is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. Learners draw a level with letters in a script, and a given script builds it: ground, platforms, spikes, coins, flags, moving platforms, enemies, secret walls, doors and switches. The key M shows the whole level.
+- It replaces three short lessons that showed four engines without videos. They are still in the Git history.
+- Every task has a project to download, at its start and at its end.
+- A small program can play these levels, for the videos and for measuring. It can jump a little early or late by chance, like people do.
+- An introduction, 4 chapters, a final test and a final project. This is the 22nd complete course.
+- A new diagram for the glossary, level design, and five terms got a picture from this course.
+
 ## Checkpoint 079 (28 December 2026)
 
 **Game Design Basics is complete**

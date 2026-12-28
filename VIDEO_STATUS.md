@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 622   |
-| Recorded task videos                             | 380   |
-| Checked task videos                              | 380   |
-| Tasks without a video                            | 242   |
+| Tasks                                            | 632   |
+| Recorded task videos                             | 396   |
+| Checked task videos                              | 396   |
+| Tasks without a video                            | 236   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -46,6 +46,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `godot-4-fundamentals-7-s2`: Points and a menu: Build a start menu (66 s)
 - `godot-4-fundamentals-8-s1`: Finish and export: Give the game a name and a start (39 s)
 - `godot-4-fundamentals-8-s2`: Finish and export: Prepare the export (48 s)
+- `level-design-101-1-s1`: A gray level: Draw a gray level (47 s)
+- `level-design-101-1-s2`: A gray level: Measure the jump (59 s)
+- `level-design-101-2-s1`: Finding the way: Show the right way (50 s)
+- `level-design-101-2-s2`: Finding the way: Draw jumps with coins (43 s)
+- `level-design-101-3-s1`: One idea at a time: Tell one idea in four steps (60 s)
+- `level-design-101-3-s2`: One idea at a time: Add a second idea (48 s)
+- `level-design-101-4-s1`: Rhythm and checkpoints: Make room to breathe (62 s)
+- `level-design-101-4-s2`: Rhythm and checkpoints: Set checkpoints (63 s)
+- `level-design-101-5-s1`: Secrets and shortcuts: Hide a secret (56 s)
+- `level-design-101-5-s2`: Secrets and shortcuts: Open a shortcut (60 s)
+- `level-design-101-6-s1`: Enemies in a level: Give each enemy a job (51 s)
+- `level-design-101-6-s2`: Enemies in a level: Let the ground work with the enemy (55 s)
+- `level-design-101-7-s1`: Testing: Find the place where people fall (60 s)
+- `level-design-101-7-s2`: Testing: Repair the worst place (61 s)
+- `level-design-101-8-s1`: The finished level: Dress the level (70 s)
+- `level-design-101-8-s2`: The finished level: Build a finale (61 s)
 - `blender-for-games-1-s1`: Move around in Blender: Look around the cube (36 s)
 - `blender-for-games-1-s2`: Move around in Blender: Build a tower from three blocks (45 s)
 - `blender-for-games-2-s1`: Model a crate: Model a crate (62 s)
