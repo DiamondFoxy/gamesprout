@@ -1,0 +1,157 @@
+{
+  "id": "puzzle-game-design-6-s1",
+  "kind": "tutorial",
+  "title": "How hard is it: Measure how hard it is",
+  "parent": "puzzle-game-design-6",
+  "order": 1,
+  "what": {
+    "goal": "Let the program measure all levels, and print a table.",
+    "why": "You know your own solutions, so everything looks easy to you. Numbers do not know them.",
+    "result": "A table with the steps and the places of all ten levels.",
+    "image": "/learning/tasks/puzzle-game-design-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "measure",
+      "breadcrumb": [["Script", "main.gd", "measure"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-6-s1-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The table",
+          "box": [0.47, 62.22, 99.06, 31.67]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write measure. It goes through all levels, and reads each one into new rules.",
+          "where": "Script ▸ main.gd ▸ measure",
+          "image": "/learning/photo/godot/puzzle-game-design-6-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func measure():\n\tfor level in Levels.ORDER:\n\t\tvar one := Rules.new()\n\t\tone.read(Levels.ALL[level])"
+          },
+          "caption": [
+            "You know all your solutions, so every level looks easy to you. Let the program measure them, one after the other."
+          ]
+        },
+        {
+          "action": "Solve it, and print the name, the steps, and how many places the program looked at.",
+          "where": "Script ▸ main.gd ▸ measure",
+          "image": "/learning/photo/godot/puzzle-game-design-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar solver := Solver.new()\n\t\tvar way := solver.solve(one)\n\t\tprint(\"%s: %d steps, %d places\" % [level, way.size(), solver.looked])"
+          },
+          "caption": [
+            "Two numbers are important: how long the shortest way is, and how many places there are to get lost."
+          ]
+        },
+        {
+          "action": "Call it for the key T.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/puzzle-game-design-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tKEY_T:\n\t\t\tmeasure()"
+          },
+          "caption": ["Call it with the key T."]
+        },
+        {
+          "action": "Press F6, and press T.",
+          "where": "Game window ▸ key T",
+          "image": "/learning/photo/godot/puzzle-game-design-6-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Stop the game, and read the table.",
+          "where": "Bottom panel ▸ Output",
+          "image": "/learning/photo/godot/puzzle-game-design-6-s1-2.jpg",
+          "see": "one: 4 steps. both: 38 steps, 4991 places.",
+          "highlight": [
+            {
+              "label": "The table",
+              "box": [0.47, 62.22, 99.06, 31.67]
+            }
+          ]
+        }
+      ],
+      "check": "Play three levels, and guess their order first. Compare it with the table.",
+      "mistakes": [
+        {
+          "problem": "All levels have the same numbers.",
+          "fix": "The rules are read only once. Rules.new() has to stand inside of the loop."
+        },
+        {
+          "problem": "The level ice has fewer places than two, but feels harder.",
+          "fix": "That is possible. Numbers are a start. Surprise and new rules make a level harder, too, and only people can tell that."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a high number of places tell you?",
+      "options": [
+        "Players have many ways to go wrong",
+        "The level is very big",
+        "The computer is slow"
+      ],
+      "correct": 0,
+      "explanation": "In a corridor, there is only one way. In a hall with two boxes, there are thousands.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find measure?",
+      "options": [
+        "Script ▸ main.gd ▸ measure",
+        "Script ▸ level.gd ▸ ^",
+        "Script ▸ level.gd ▸ MAP"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ measure. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write measure. It goes through all levels, and reads each one into new rules.",
+        "Solve it, and print the name, the steps, and how many places the program looked at.",
+        "Call it for the key T.",
+        "Press F6, and press T."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write measure. It goes through all levels, and reads each one into new rules. 2. Solve it, and print the name, the steps, and how many places the program looked at. 3. Call it for the key T. 4. Press F6, and press T.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-6-s1.zip"
+}

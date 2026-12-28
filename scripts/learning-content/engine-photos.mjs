@@ -576,7 +576,7 @@ export const coursePhotos = {
   "ui-ux-for-games": r("widget-designer"),
   "optimization-performance": u("profiler"),
   "building-a-game-dev-portfolio": u("project-settings-player"),
-  "puzzle-game-design": r("event-graph"),
+  "puzzle-game-design": "/learning/tasks/puzzle-game-design-4-s2.jpg",
   "roguelike-dungeons": "/learning/tasks/roguelike-dungeons-3-s1.jpg",
   "boss-battle-design": r("ai-controller"),
   "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",

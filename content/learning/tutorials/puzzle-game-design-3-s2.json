@@ -1,346 +1,106 @@
 {
   "id": "puzzle-game-design-3-s2",
   "kind": "tutorial",
-  "title": "Hint without spoiling: Test and improve",
+  "title": "One rule at a time: A new rule: plate and door",
   "parent": "puzzle-game-design-3",
   "order": 2,
   "what": {
-    "goal": "Test your “add a hint that doesn't spoil” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested add a hint that doesn't spoil result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/event-graph.jpg",
+    "goal": "Open a door while something lies on a plate.",
+    "why": "Suddenly, a box is not only something for a goal. It is also a stone that holds a door open.",
+    "result": "A door that closes when the hero leaves the plate, and stays open for a box.",
+    "image": "/learning/tasks/puzzle-game-design-3-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Hint without spoiling: Add a hint that doesn't spoil"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "is_open",
+      "breadcrumb": [["Script", "rules.gd", "is_open"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-3-s2-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The hint appears after 30 seconds, and never after the puzzle is solved.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The hint appears after 30 seconds, and never after the puzzle is solved."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Node ▸ If ▸ Add node.",
-          "where": "Node ▸ If ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The hint appears after 30 seconds, and never after the puzzle is solved.",
-      "mistakes": [
-        {
-          "problem": "The hint gives the answer.",
-          "fix": "Point at the object, not the action: name the switch, not \"push the box on it\"."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The hint label appears after 30 seconds unless you solved the room first.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The hint label appears after 30 seconds unless you solved the room first.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The hint label appears after 30 seconds unless you solved the room first.",
-      "mistakes": [
-        {
-          "problem": "The hint appears instantly.",
-          "fix": "Untick the label's GameObject in the Inspector so it starts hidden."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The hint shows after 30 seconds unless the puzzle was solved.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The hint shows after 30 seconds unless the puzzle was solved.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The hint shows after 30 seconds unless the puzzle was solved.",
-      "mistakes": [
-        {
-          "problem": "The timer never clears.",
-          "fix": "Promote the timer's return value to a variable and clear that handle."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The Label appears after 30 seconds unless the puzzle was solved.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Press F6. Walk through the door without touching the plate.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s2-1.jpg",
+          "see": "It is always open, so the first box has no job.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "action": "In is_open, look for a plate on which nothing lies. The hero counts, too.",
+          "where": "Script ▸ rules.gd ▸ is_open",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func is_open() -> bool:\n\tfor plate in plates:\n\t\tif plate != hero and not plate in boxes:\n\t\t\treturn false\n\treturn true"
+          },
+          "caption": [
+            "The door is open while something lies on every plate. It can be a box, or the hero."
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The Label appears after 30 seconds unless the puzzle was solved."
+          "action": "In is_closed, a door counts like a wall while it is not open.",
+          "where": "Script ▸ rules.gd ▸ is_closed",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif doors.has(cell) and not is_open():\n\t\treturn true"
+          },
+          "caption": ["A closed door is like a wall."]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Scene dock ▸ Right-click node ▸ Attach Script.",
-          "where": "Scene dock ▸ Right-click node ▸ Attach Script",
-          "image": ""
+          "action": "Press F6. Step on the plate, and leave it again.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s2-2.jpg",
+          "see": "The door opens and closes.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Push the box onto the plate, and walk through.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s2-step5.jpg",
+          "see": "The door stays open.",
+          "caption": [
+            "So you need somebody who stays there. Suddenly, a box is not only a box. It is a stone that holds a door."
+          ]
         }
       ],
-      "check": "The Label appears after 30 seconds unless the puzzle was solved.",
+      "check": "One rule more, and still no word of text. The door is beside the plate, so everybody sees what belongs together.",
       "mistakes": [
         {
-          "problem": "The hint repeats.",
-          "fix": "Tick One Shot so the Timer fires once."
+          "problem": "The door never opens.",
+          "fix": "is_open returns false in every round of the loop. Only a plate without anything may do that."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "A level without plates has only open doors.",
+          "fix": "That is right: no plate is empty. Give each level with a door at least one plate."
         }
       ]
     }
@@ -348,41 +108,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “add a hint that doesn't spoil” works?",
+      "prompt": "What makes a new rule good?",
       "options": [
-        "The hint repeats.",
-        "The Label appears after 30 seconds unless the puzzle was solved.",
-        "The door stays open while the box is on the switch."
+        "It gives old things a new meaning",
+        "It needs three new keys",
+        "It replaces all old rules"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The Label appears after 30 seconds unless the puzzle was solved.",
+      "correct": 0,
+      "explanation": "The box is the same, but now you look at it with other eyes.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In Godot, where do you find is_open?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play"
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight3D",
+        "Inspector ▸ Surface Material Override",
+        "Script ▸ rules.gd ▸ is_open"
       ],
       "correct": 2,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "explanation": "Godot: Script ▸ rules.gd ▸ is_open. It is in the Script.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6. Walk through the door without touching the plate.",
+        "In is_open, look for a plate on which nothing lies. The hero counts, too.",
+        "In is_closed, a door counts like a wall while it is not open.",
+        "Press F6. Step on the plate, and leave it again."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6. Walk through the door without touching the plate. 2. In is_open, look for a plate on which nothing lies. The hero counts, too. 3. In is_closed, a door counts like a wall while it is not open. 4. Press F6. Step on the plate, and leave it again.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-3-s2.zip"
 }

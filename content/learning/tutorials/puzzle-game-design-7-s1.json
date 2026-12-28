@@ -1,0 +1,152 @@
+{
+  "id": "puzzle-game-design-7-s1",
+  "kind": "tutorial",
+  "title": "Hints: A hint at the right moment",
+  "parent": "puzzle-game-design-7",
+  "order": 1,
+  "what": {
+    "goal": "Offer help after some time, and show which box comes next.",
+    "why": "People do not want the solution. They want to go on. The smallest help that does this is the best one.",
+    "result": "After ten seconds without a step, the game offers a hint, and marks a box.",
+    "image": "/learning/tasks/puzzle-game-design-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Hint",
+      "breadcrumb": [["Script", "main.gd", "hint"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-7-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, count the seconds without a step. After WAIT, offer help, but do not show it yet.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/puzzle-game-design-7-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tseconds += delta\n\tif seconds > WAIT and rules.steps > 0 and not rules.is_solved():\n\t\t$Screen/News.text = \"Press H for a hint.\""
+          },
+          "caption": [
+            "Count the seconds in which nothing happens. After a while, offer help. But only offer it."
+          ]
+        },
+        {
+          "action": "In hint, let the program solve the level from here. If there is no way any more, say so.",
+          "where": "Script ▸ main.gd ▸ hint",
+          "image": "/learning/photo/godot/puzzle-game-design-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hint():\n\tvar way := Solver.new().solve(rules)\n\tif way.is_empty():\n\t\t$Screen/News.text = \"There is no way any more. Press Z.\"\n\t\treturn\n\thints += 1"
+          },
+          "caption": [
+            "Your solver knows the way from every place. And if there is none any more, that is a good hint, too."
+          ]
+        },
+        {
+          "action": "Go along the solution until a box moves. The hero stands now where this box was.",
+          "where": "Script ▸ main.gd ▸ hint",
+          "image": "/learning/photo/godot/puzzle-game-design-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar here := rules.state()\n\tfor side in way:\n\t\tvar before := rules.boxes.duplicate()\n\t\trules.step(side)\n\t\tif rules.boxes != before:\n\t\t\t# The hero stands now where the box was.\n\t\t\t$Map.marked = rules.hero\n\t\t\tbreak"
+          },
+          "caption": [
+            "Follow the solution until a box moves. That is the box which comes next."
+          ]
+        },
+        {
+          "action": "Then put everything back.",
+          "where": "Script ▸ main.gd ▸ hint",
+          "image": "/learning/photo/godot/puzzle-game-design-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\trules.load_state(here)\n\trefresh()"
+          },
+          "caption": ["Put everything back, as if nothing had happened."]
+        },
+        {
+          "action": "Press F6, make a step, and wait. Then press H.",
+          "where": "Game window ▸ key H",
+          "image": "/learning/photo/godot/puzzle-game-design-7-s1-1.jpg",
+          "see": "“Press H for a hint”, and then a red frame around the box.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Push the box into a corner, and press H. The game tells you to press Z.",
+      "mistakes": [
+        {
+          "problem": "The hero jumps when you ask for a hint.",
+          "fix": "load_state is missing at the end. The program moved the real hero."
+        },
+        {
+          "problem": "The offer comes while you are still walking.",
+          "fix": "The seconds have to go back to 0 with each step. forget_hint does that."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Somebody has been thinking for a while. What should the game do?",
+      "options": [
+        "Ask whether help is wanted",
+        "Show the whole solution",
+        "Go on to the next level"
+      ],
+      "correct": 0,
+      "explanation": "Some people love to think. Never take the best moment away from them.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Hint?",
+      "options": [
+        "Script ▸ main.gd ▸ hint",
+        "Scene dock ▸ Fire ▸ + ▸ AudioStreamPlayer2D",
+        "Scene dock ▸ Robot ▸ + ▸ AudioStreamPlayer3D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ hint. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, count the seconds without a step. After WAIT, offer help, but do not show it yet.",
+        "In hint, let the program solve the level from here. If there is no way any more, say so.",
+        "Go along the solution until a box moves. The hero stands now where this box was.",
+        "Then put everything back."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, count the seconds without a step. After WAIT, offer help, but do not show it yet. 2. In hint, let the program solve the level from here. If there is no way any more, say so. 3. Go along the solution until a box moves. The hero stands now where this box was. 4. Then put everything back.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-7-s1.zip"
+}

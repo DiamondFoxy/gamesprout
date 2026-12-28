@@ -1,279 +1,109 @@
 {
   "id": "puzzle-game-design-2-s1",
   "kind": "tutorial",
-  "title": "Combine two rules: Combine two rules in one puzzle",
+  "title": "Room for mistakes: Take a step back",
   "parent": "puzzle-game-design-2",
   "order": 1,
   "what": {
-    "goal": "Make a puzzle that needs two rules the player already knows, such as a switch and a box that holds it down.",
-    "why": "Combining known rules creates new puzzles without new mechanics. The player feels clever because they already had every piece.",
-    "result": "A room where a pushable box must sit on the switch so the door stays open.",
-    "image": "/learning/photo/unreal/event-graph.jpg",
+    "goal": "Remember every step, and undo it with Z.",
+    "why": "With undo, people dare to try things. Without it, they are afraid of every push, and stop.",
+    "result": "Z takes back one step after the other, up to the start.",
+    "image": "/learning/tasks/puzzle-game-design-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Teach one rule"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Timer node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Timer", "Add node"],
-        ["Create", "Your project", "Node", "Set Variable", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "OnTriggerStay2D",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ],
-        ["Inspector", "Rigidbody 2D", "Body Type"]
-      ],
-      "panel": "Script",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnTriggerStay2D.html",
-      "highlight": [
-        {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "On Component End Overlap",
-      "breadcrumb": [
-        ["Event Graph", "Box Collision", "On Component End Overlap"]
-      ],
-      "panel": "Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "RigidBody2D",
-      "breadcrumb": [
-        ["Scene dock", "+", "RigidBody2D"],
-        ["Scene dock", "Right-click node", "Attach Script"]
-      ],
-      "panel": "Scene dock",
-      "image": "/learning/where/godot-scene-dock.svg",
-      "notes": "",
+      "name": "Undo",
+      "breadcrumb": [["Script", "rules.gd", "undo"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-2-s1-step4.jpg",
+      "notes": "Undo has no price here, and that is on purpose. In a puzzle, thinking is the task, and not typing without mistakes.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_rigidbody2d.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html#class-array-method-pop-back"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Keep the switch from the last lesson and add a Timer that closes the door after 3 seconds.",
-          "where": "Node ▸ Timer ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Add a box tile and Set Variable (held = 1) when the box touches the switch.",
-          "where": "Node ▸ Set Variable ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Use If (held = 1) so the Timer does not close the door.",
-          "where": "Node ▸ If ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play and push the box onto the switch.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The door stays open only while the box is on the switch.",
-      "mistakes": [
-        {
-          "problem": "The door closes anyway.",
-          "fix": "Check the If node reads the same variable name you set."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Give a box sprite a Box Collider 2D and a Dynamic Rigidbody 2D.",
-          "where": "Inspector ▸ Add Component ▸ Rigidbody 2D",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Count objects on the switch in OnTriggerEnter2D and OnTriggerExit2D.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "int weight;\nvoid OnTriggerEnter2D(Collider2D o) { weight++; door.SetActive(false); }\nvoid OnTriggerExit2D(Collider2D o) { if (--weight == 0) door.SetActive(true); }"
-          },
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play and push the box onto the switch.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The door stays open while the box rests on the switch.",
-      "mistakes": [
-        {
-          "problem": "The door flickers.",
-          "fix": "Count objects instead of using a true/false flag, so two objects don't cancel out."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Make a pushable cube: tick Simulate Physics on its Static Mesh.",
-          "where": "Details panel ▸ Physics ▸ Simulate Physics",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "In BP_Switch, add 1 to an Overlaps integer on Begin Overlap and open the door.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "On End Overlap, subtract 1 and close the door when Overlaps is 0.",
-          "where": "Event Graph ▸ Box Collision ▸ On Component End Overlap",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play and push the cube onto the switch.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The door stays open while the cube sits on the switch.",
-      "mistakes": [
-        {
-          "problem": "The cube doesn't trigger overlap.",
-          "fix": "Tick Generate Overlap Events on the cube's mesh."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add a RigidBody2D box with a Sprite2D and CollisionShape2D.",
-          "where": "Scene dock ▸ + ▸ RigidBody2D",
-          "image": ""
-        },
-        {
-          "action": "Connect body_exited on the switch as well as body_entered.",
-          "where": "Node dock ▸ Signals ▸ body_exited",
-          "image": ""
-        },
-        {
-          "action": "Open the door while get_overlapping_bodies() is not empty.",
-          "where": "Scene dock ▸ Right-click node ▸ Attach Script",
-          "image": "",
+          "action": "In rules.gd, make a list for everything that was.",
+          "where": "Script ▸ rules.gd",
+          "image": "/learning/photo/godot/puzzle-game-design-2-s1-step1.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "func _update_door():\n\tdoor.visible = get_overlapping_bodies().is_empty()"
-          }
+            "text": "var past := []"
+          },
+          "caption": [
+            "One wrong push, and the level is lost. So people are afraid to try things. Give them a list of everything that was."
+          ]
         },
         {
-          "action": "Run the scene.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "In move, note where the hero and the boxes are, before the step. Keep it only if the step was possible.",
+          "where": "Script ▸ rules.gd ▸ move",
+          "image": "/learning/photo/godot/puzzle-game-design-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func move(side: Vector2i):\n\tvar before := [hero, boxes.duplicate()]\n\tif step(side):\n\t\tpast.append(before)\n\t\tsteps += 1"
+          },
+          "caption": [
+            "Before each step, write down where the hero and the boxes are. Keep the note only if something moved."
+          ]
+        },
+        {
+          "action": "In undo, take the last note out, and put everything back.",
+          "where": "Script ▸ rules.gd ▸ undo",
+          "image": "/learning/photo/godot/puzzle-game-design-2-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func undo():\n\tif past.is_empty():\n\t\treturn\n\tvar before = past.pop_back()\n\thero = before[0]\n\tboxes = before[1]\n\tsteps -= 1"
+          },
+          "caption": [
+            "To undo a step, take the last note out of the list, and put everything back."
+          ]
+        },
+        {
+          "action": "In main.gd, call it for the key Z.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/puzzle-game-design-2-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tKEY_Z:\n\t\t\trules.undo()\n\t\t\trefresh()"
+          },
+          "caption": ["The key Z does it."]
+        },
+        {
+          "action": "Press F6, push the box into a corner, and hold Z.",
+          "where": "Game window ▸ key Z",
+          "image": "/learning/photo/godot/puzzle-game-design-2-s1-1.jpg",
+          "see": "The box comes out of the corner again.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The door stays open while the box is on the switch.",
+      "check": "Walk against a wall three times, and press Z once. The last real step is taken back, and not the wall.",
       "mistakes": [
         {
-          "problem": "The player can't push the box.",
-          "fix": "Lower the box's mass in the Inspector."
+          "problem": "The hero goes back, but the box does not.",
+          "fix": "duplicate is missing. Without it, the note and the game share the same list."
+        },
+        {
+          "problem": "Z does nothing after walking against a wall.",
+          "fix": "The note was kept although nothing happened. Keep it only if step returned true."
         }
       ]
     }
@@ -281,41 +111,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What makes a combined puzzle feel fair?",
+      "prompt": "Why do you save boxes.duplicate(), and not boxes?",
       "options": [
-        "Every rule it needs was taught earlier",
-        "It adds a brand-new rule at the end",
-        "It hides the solution behind luck"
+        "Otherwise the note would change with the game",
+        "A copy needs less memory",
+        "Arrays cannot be saved"
       ],
       "correct": 0,
-      "explanation": "Combining rules the player already knows keeps the puzzle fair.",
-      "review": 1
+      "explanation": "Without a copy, both names mean the same list.",
+      "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find RigidBody2D?",
+      "prompt": "In Godot, where do you find Undo?",
       "options": [
-        "Project ▸ Project Settings ▸ Rendering ▸ Environment ▸ Defaults ▸ Default Clear Color",
-        "Scene dock ▸ + ▸ AnimatedSprite2D",
-        "Scene dock ▸ + ▸ RigidBody2D"
+        "Project ▸ Project Settings ▸ General",
+        "Scene dock ▸ Sprite2D",
+        "Script ▸ rules.gd ▸ undo"
       ],
       "correct": 2,
-      "explanation": "Godot: Scene dock ▸ + ▸ RigidBody2D. It is in the Scene dock.",
+      "explanation": "Godot: Script ▸ rules.gd ▸ undo. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Make a pushable cube: tick Simulate Physics on its Static Mesh.",
-        "In BP_Switch, add 1 to an Overlaps integer on Begin Overlap and open the door.",
-        "On End Overlap, subtract 1 and close the door when Overlaps is 0.",
-        "Play and push the cube onto the switch."
+        "In rules.gd, make a list for everything that was.",
+        "In move, note where the hero and the boxes are, before the step. Keep it only if the step was possible.",
+        "In undo, take the last note out, and put everything back.",
+        "In main.gd, call it for the key Z."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Make a pushable cube: tick Simulate Physics on its Static Mesh. 2. In BP_Switch, add 1 to an Overlaps integer on Begin Overlap and open the door. 3. On End Overlap, subtract 1 and close the door when Overlaps is 0. 4. Play and push the cube onto the switch.",
+      "explanation": "In Godot: 1. In rules.gd, make a list for everything that was. 2. In move, note where the hero and the boxes are, before the step. Keep it only if the step was possible. 3. In undo, take the last note out, and put everything back. 4. In main.gd, call it for the key Z.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-2-s1.zip"
 }

@@ -20,6 +20,7 @@ import * as cutscenes from "./cutscenes.mjs";
 import * as levels from "./level-design.mjs";
 import * as bag from "./inventory.mjs";
 import * as design from "./game-design.mjs";
+import * as puzzle from "./puzzle.mjs";
 import * as rogue from "./roguelike.mjs";
 import * as multiplayer from "./multiplayer.mjs";
 import * as physics from "./physics.mjs";
@@ -136,6 +137,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["level-design-101", levels],
   ["inventory-crafting", bag],
   ["roguelike-dungeons", rogue],
+  ["puzzle-game-design", puzzle],
   ["physics-in-godot", physics],
   ["sound-in-godot", sound],
   ["optimization-in-godot", optimize],

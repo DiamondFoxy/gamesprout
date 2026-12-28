@@ -1,0 +1,150 @@
+{
+  "id": "puzzle-game-design-4-s1",
+  "kind": "tutorial",
+  "title": "Combine and surprise: Combine two rules",
+  "parent": "puzzle-game-design-4",
+  "order": 1,
+  "what": {
+    "goal": "Put two levels before a hard one, so that players know both rules when they need them.",
+    "why": "A puzzle is hard when you do not know the rules, and beautiful when you do. The difference is what came before it.",
+    "result": "Door alone, then door and box together, and only then the hard level.",
+    "image": "/learning/tasks/puzzle-game-design-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Order of learning",
+      "breadcrumb": [["Script", "levels.gd", "ORDER"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-4-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#literals"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and try it for a moment. This is the first level with a door.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s1-1.jpg",
+          "see": "28 steps, two boxes and a door at once. That is too much.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Draw a level that needs only the door.",
+          "where": "Script ▸ levels.gd ▸ ALL",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"door\": \"\"\"\n##########\n#....#...#\n#HB.P#...#\n#....D.B.#\n#....#..o#\n##########\n\"\"\","
+          },
+          "caption": ["So put a level before it that is only about the door."]
+        },
+        {
+          "action": "Draw a second one in which the box has to come from above.",
+          "where": "Script ▸ levels.gd ▸ ALL",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"loan\": \"\"\"\n##########\n#...#....#\n#.B.D..o.#\n#..P#.B..#\n#H..#....#\n##########\n\"\"\","
+          },
+          "caption": [
+            "In the second one, the box has to come from above, and turn around a corner. Door and pushing join."
+          ]
+        },
+        {
+          "action": "Write the order: alone, combined, hard.",
+          "where": "Script ▸ levels.gd ▸ ORDER",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ORDER := [\"door\", \"loan\", \"gate\"]"
+          },
+          "caption": ["The order is: alone, combined, hard."]
+        },
+        {
+          "action": "Press F6, and play the first two levels.",
+          "where": "Game window ▸ key N",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s1-2.jpg",
+          "see": "Now you look at the hard one, and have an idea.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Say for each level in one sentence what is new. If you need two sentences, make two levels.",
+      "mistakes": [
+        {
+          "problem": "Players solve a level, but do not know why.",
+          "fix": "It can be solved by accident. Close the other ways with walls."
+        },
+        {
+          "problem": "The hard level is skipped by most people.",
+          "fix": "The step before it is too big. Put one more level between them."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A level needs rule A and rule B. What should come before it?",
+      "options": [
+        "A level for A, and one for B",
+        "A harder level",
+        "A page of text about both"
+      ],
+      "correct": 0,
+      "explanation": "Then the new thing is only the combination.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Order of learning?",
+      "options": [
+        "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ Default Texture Filter",
+        "Script ▸ levels.gd ▸ ORDER",
+        "Project ▸ Project Settings ▸ Rendering ▸ Environment ▸ Defaults ▸ Default Clear Color"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ levels.gd ▸ ORDER. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and try it for a moment. This is the first level with a door.",
+        "Draw a level that needs only the door.",
+        "Draw a second one in which the box has to come from above.",
+        "Write the order: alone, combined, hard."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and try it for a moment. This is the first level with a door. 2. Draw a level that needs only the door. 3. Draw a second one in which the box has to come from above. 4. Write the order: alone, combined, hard.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-4-s1.zip"
+}

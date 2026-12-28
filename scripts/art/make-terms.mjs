@@ -830,6 +830,23 @@ export const diagrams = {
     text(550, 316, "finish", G) +
     path("M560 210 V130 L590 142 L560 154", G, 4) +
     dot(100, 262, G, 10),
+  "user-experience":
+    line(60, 230, 580, 230, D, 3) +
+    [
+      [110, "try", B],
+      [250, "think", B],
+      [390, "help?", O],
+      [530, "aha!", G],
+    ]
+      .map(
+        ([x, word, color], i) =>
+          dot(x, 230, color, 12) +
+          text(x, 272, word, color) +
+          (i < 3 ? arrow(x + 24, 230, x + 116, 230, D, 3) : ""),
+      )
+      .join("") +
+    box(318, 96, 144, 62, "small hint", O) +
+    arrow(390, 162, 390, 208, O, 3),
   seed:
     box(40, 140, 100, 70, "7", G) +
     arrow(148, 175, 206, 175) +

@@ -1,0 +1,165 @@
+{
+  "id": "puzzle-game-design-5-s1",
+  "kind": "tutorial",
+  "title": "A program that solves: A program that solves levels",
+  "parent": "puzzle-game-design-5",
+  "order": 1,
+  "what": {
+    "goal": "Try all ways at the same time, and find the shortest one.",
+    "why": "You will change your levels a hundred times. After each change, the program tells you in a moment whether they can still be solved.",
+    "result": "The key S plays the shortest solution, and tells how long it is.",
+    "image": "/learning/tasks/puzzle-game-design-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Solver",
+      "breadcrumb": [["Script", "solver.gd", "solve"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-5-s1-1.jpg",
+      "notes": "Two boxes that change their places are the same situation. That is why state sorts them. Without it, the program would have twice as much work.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "One state",
+          "box": [23.83, 56.53, 24.45, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at state in rules.gd. It is everything that can change: the hero and the boxes.",
+          "where": "Script ▸ rules.gd ▸ state",
+          "image": "/learning/photo/godot/puzzle-game-design-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "One state",
+              "box": [23.83, 56.53, 24.45, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In solve, begin with the state of now. came remembers how each state was reached.",
+          "where": "Script ▸ solver.gd ▸ solve",
+          "image": "/learning/photo/godot/puzzle-game-design-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func solve(rules: Rules) -> Array:\n\tvar here := rules.state()\n\tvar came := {here: null}\n\tvar queue := [here]\n\tvar found := []\n\tlooked = 0"
+          },
+          "caption": [
+            "Begin with the state of now, and put it into a queue. came remembers from where each state was reached."
+          ]
+        },
+        {
+          "action": "Take one state after the other, and try all four sides. What is known already is not looked at again.",
+          "where": "Script ▸ solver.gd ▸ solve",
+          "image": "/learning/photo/godot/puzzle-game-design-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\twhile looked < queue.size() and found.is_empty():\n\t\tvar now: Array = queue[looked]\n\t\tlooked += 1\n\t\tfor side in SIDES:\n\t\t\trules.load_state(now)\n\t\t\tvar next := rules.state()\n\t\t\tif rules.step(side):\n\t\t\t\tnext = rules.state()\n\t\t\tif came.has(next):\n\t\t\t\tcontinue\n\t\t\tcame[next] = [now, side]\n\t\t\tqueue.append(next)"
+          },
+          "caption": [
+            "Then take one after the other, and try all four sides. What is known already is left out."
+          ]
+        },
+        {
+          "action": "If a state is solved, go back to the start, and collect the steps.",
+          "where": "Script ▸ solver.gd ▸ solve",
+          "image": "/learning/photo/godot/puzzle-game-design-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif rules.is_solved():\n\t\t\t\tfound = way_to(next, came)\n\t\t\t\tbreak\n\trules.load_state(here)\n\treturn found"
+          },
+          "caption": [
+            "The first solved state is also the nearest one. Go back from there, and you have the shortest way."
+          ]
+        },
+        {
+          "action": "Press F6, and press S.",
+          "where": "Game window ▸ key S",
+          "image": "/learning/photo/godot/puzzle-game-design-5-s1-2.jpg",
+          "see": "12 steps, 184 places looked at. And the hero walks by itself.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/puzzle-game-design-5-s1-3.jpg",
+              "caption": ["Steps and places"]
+            }
+          ]
+        }
+      ],
+      "check": "Press N and S for the other levels. The second one has 1,266 places, although it is hardly bigger. It has two boxes.",
+      "mistakes": [
+        {
+          "problem": "The program never ends.",
+          "fix": "The question came.has(next) is missing, so it walks in circles."
+        },
+        {
+          "problem": "It finds a way, but not the shortest one.",
+          "fix": "You take the newest state, and not the oldest one. looked has to count upwards from 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the first solution that the program finds have the fewest steps?",
+      "options": [
+        "It looks at all short ways before any longer one",
+        "It tries the best way first",
+        "It sorts all solutions at the end"
+      ],
+      "correct": 0,
+      "explanation": "First all states after one step, then all after two, and so on.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Solver?",
+      "options": [
+        "Inspector ▸ Disabled",
+        "Script ▸ solver.gd ▸ solve",
+        "Script ▸ arrow.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ solver.gd ▸ solve. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at state in rules.gd. It is everything that can change: the hero and the boxes.",
+        "In solve, begin with the state of now. came remembers how each state was reached.",
+        "Take one state after the other, and try all four sides. What is known already is not looked at again.",
+        "If a state is solved, go back to the start, and collect the steps."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at state in rules.gd. It is everything that can change: the hero and the boxes. 2. In solve, begin with the state of now. came remembers how each state was reached. 3. Take one state after the other, and try all four sides. What is known already is not looked at again. 4. If a state is solved, go back to the start, and collect the steps.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-5-s1.zip"
+}

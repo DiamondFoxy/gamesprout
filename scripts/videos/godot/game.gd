@@ -388,6 +388,12 @@ func act(op: Array):
 				# No better sword, so that every run ends some time.
 				await act(["tap", "Screen/Choice/Gift" + ("2" if "sword" in gifts[0] else "1")])
 				await wait(0.3)
+		"keys": # Presses arrow keys, such as RRDL: which, and seconds for each.
+			for one in str(op[1]):
+				var k: String = {"R": "Right", "L": "Left", "D": "Down", "U": "Up"}.get(one, one)
+				press(k, true)
+				press(k, false)
+				await wait(op[2])
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

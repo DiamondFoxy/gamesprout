@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 652   |
-| Recorded task videos                             | 428   |
-| Checked task videos                              | 428   |
-| Tasks without a video                            | 224   |
+| Tasks                                            | 662   |
+| Recorded task videos                             | 444   |
+| Checked task videos                              | 444   |
+| Tasks without a video                            | 218   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -62,6 +62,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `level-design-101-7-s2`: Testing: Repair the worst place (61 s)
 - `level-design-101-8-s1`: The finished level: Dress the level (70 s)
 - `level-design-101-8-s2`: The finished level: Build a finale (61 s)
+- `puzzle-game-design-1-s1`: Rules of a puzzle: One rule: pushing (44 s)
+- `puzzle-game-design-1-s2`: Rules of a puzzle: A clear goal (33 s)
+- `puzzle-game-design-2-s1`: Room for mistakes: Take a step back (45 s)
+- `puzzle-game-design-2-s2`: Room for mistakes: Say when it is over (44 s)
+- `puzzle-game-design-3-s1`: One rule at a time: Teach without words (49 s)
+- `puzzle-game-design-3-s2`: One rule at a time: A new rule: plate and door (45 s)
+- `puzzle-game-design-4-s1`: Combine and surprise: Combine two rules (47 s)
+- `puzzle-game-design-4-s2`: Combine and surprise: A twist: ice (39 s)
+- `puzzle-game-design-5-s1`: A program that solves: A program that solves levels (62 s)
+- `puzzle-game-design-5-s2`: A program that solves: The way that you did not plan (46 s)
+- `puzzle-game-design-6-s1`: How hard is it: Measure how hard it is (38 s)
+- `puzzle-game-design-6-s2`: How hard is it: A curve for the whole game (43 s)
+- `puzzle-game-design-7-s1`: Hints: A hint at the right moment (59 s)
+- `puzzle-game-design-7-s2`: Hints: A second hint (40 s)
+- `puzzle-game-design-8-s1`: Stars and new levels: Stars for a good solution (45 s)
+- `puzzle-game-design-8-s2`: Stars and new levels: Let chance make levels (47 s)
 - `roguelike-dungeons-1-s1`: Rooms from a seed: One number, one dungeon (45 s)
 - `roguelike-dungeons-1-s2`: Rooms from a seed: Rooms that do not touch (41 s)
 - `roguelike-dungeons-2-s1`: Corridors and steps: Dig corridors (40 s)

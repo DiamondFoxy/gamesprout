@@ -1,5 +1,20 @@
 # Completed tasks
 
+## Checkpoint 083 (28 December 2026)
+
+**Puzzle Game Design is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. Ten levels with boxes, plates, doors and ice are written as letters, and every one was solved by a program.
+- Learners write that program themselves. It finds the shortest way, unplanned shortcuts, the difficulty of a level and the next hint, and it judges levels made by chance.
+- It replaces three short lessons that showed four engines without videos. They are still in the Git history. It is still a course that learners unlock with gems.
+- Every task has a project to download, at its start and at its end.
+- An introduction, 4 chapters, a final test and a final project. This is the 25th complete course.
+- A new diagram for the glossary, user experience.
+
+**GitHub**
+
+- On 28 December 2026, the owner asked to update GitHub. The branch `codex/stage6-mvp` was pushed up to checkpoint 082 (`5c08072`). Nothing was merged into `main`, and no version was published.
+
 ## Checkpoint 082 (28 December 2026)
 
 **Roguelike Dungeons is complete**

@@ -1,270 +1,114 @@
 {
   "id": "puzzle-game-design-3-s1",
   "kind": "tutorial",
-  "title": "Hint without spoiling: Add a hint that doesn't spoil",
+  "title": "One rule at a time: Teach without words",
   "parent": "puzzle-game-design-3",
   "order": 1,
   "what": {
-    "goal": "Show a gentle hint after the player has been stuck for a while, without giving away the answer.",
-    "why": "A late, small hint keeps stuck players going while letting fast players solve it alone.",
-    "result": "A hint that appears after 30 seconds and points at the important object.",
-    "image": "/learning/photo/unreal/event-graph.jpg",
+    "goal": "Replace one confusing room by three small levels.",
+    "why": "Nobody reads a long explanation. A level in which only one thing is possible explains itself.",
+    "result": "Three levels: push, walk around, and think about the corner.",
+    "image": "/learning/tasks/puzzle-game-design-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Combine two rules"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Every X Seconds node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Every X Seconds", "Add node"],
-        ["Create", "Your project", "Node", "Show Text", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Invoke",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ],
-        ["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]
-      ],
-      "panel": "Script",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.Invoke.html",
-      "highlight": [
-        {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Set Timer by Event",
-      "breadcrumb": [["Event Graph", "Right-click", "Set Timer by Event"]],
-      "panel": "Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-timers-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Timer",
-      "breadcrumb": [["Scene dock", "+", "Timer"]],
-      "panel": "Scene dock",
-      "image": "/learning/where/godot-scene-dock.svg",
+      "name": "Levels",
+      "breadcrumb": [["Script", "levels.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-3-s1-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_timer.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#literals"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Add Every X Seconds set to 30.",
-          "where": "Node ▸ Every X Seconds ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect it to Show Text with a nudge such as \"That switch looks heavy…\".",
-          "where": "Node ▸ Show Text ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Use If so the hint only shows while the door is closed.",
-          "where": "Node ▸ If ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play and wait without solving.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The hint appears after 30 seconds, and never after the puzzle is solved.",
-      "mistakes": [
-        {
-          "problem": "The hint gives the answer.",
-          "fix": "Point at the object, not the action: name the switch, not \"push the box on it\"."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add a hidden TextMeshPro label for the hint.",
-          "where": "Hierarchy ▸ Right-click ▸ UI ▸ Text - TextMeshPro",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Call Invoke(\"ShowHint\", 30) in Start, and CancelInvoke when solved.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "void Start() => Invoke(nameof(ShowHint), 30f);\nvoid ShowHint() => hint.gameObject.SetActive(true);\npublic void Solved() => CancelInvoke(nameof(ShowHint));"
-          },
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play and wait.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The hint label appears after 30 seconds unless you solved the room first.",
-      "mistakes": [
-        {
-          "problem": "The hint appears instantly.",
-          "fix": "Untick the label's GameObject in the Inspector so it starts hidden."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create a Widget Blueprint with a hint Text and add it to the viewport hidden.",
-          "where": "Content Browser ▸ Add ▸ User Interface ▸ Widget Blueprint",
-          "image": "/learning/photo/unreal/widget-designer.jpg",
-          "highlight": [
-            {
-              "label": "Widget Blueprint Designer",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "On Begin Play, call Set Timer by Event with Time 30 and make the hint visible in its event.",
-          "where": "Event Graph ▸ Right-click ▸ Set Timer by Event",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "When the door opens, call Clear and Invalidate Timer by Handle.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play and wait.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The hint shows after 30 seconds unless the puzzle was solved.",
-      "mistakes": [
-        {
-          "problem": "The timer never clears.",
-          "fix": "Promote the timer's return value to a variable and clear that handle."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add a Timer with Wait Time 30, One Shot and Autostart ticked.",
-          "where": "Scene dock ▸ + ▸ Timer",
-          "image": ""
-        },
-        {
-          "action": "Connect timeout to show a hidden Label.",
-          "where": "Node dock ▸ Signals ▸ timeout",
-          "image": ""
-        },
-        {
-          "action": "Call $Timer.stop() when the puzzle is solved.",
-          "where": "Scene dock ▸ Right-click node ▸ Attach Script",
-          "image": ""
-        },
-        {
-          "action": "Run the scene and wait.",
+          "action": "Press F6. This is supposed to be the first level of the game.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/puzzle-game-design-3-s1-1.jpg",
+          "see": "Three boxes and three goals. Where do you begin?",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open levels.gd. Draw a first level that is only a corridor.",
+          "where": "Script ▸ levels.gd ▸ ALL",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"one\": \"\"\"\n########\n#H.B..o#\n########\n\"\"\","
+          },
+          "caption": [
+            "Begin with a corridor. Only one thing is possible here, and it is the rule of the game."
+          ]
+        },
+        {
+          "action": "In the second one, players have to walk around the box first.",
+          "where": "Script ▸ levels.gd ▸ ALL",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"around\": \"\"\"\n#######\n#..o..#\n#.....#\n#..B..#\n#.....#\n#H....#\n#######\n\"\"\","
+          },
+          "caption": [
+            "In the second level, the box has to go up. So you have to walk around it first."
+          ]
+        },
+        {
+          "action": "In the third one, a push to the wrong side is a mistake.",
+          "where": "Script ▸ levels.gd ▸ ALL",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"corner\": \"\"\"\n########\n#o.....#\n#.##...#\n#....B.#\n#H.....#\n########\n\"\"\","
+          },
+          "caption": [
+            "In the third one, there is a corner in which a box is lost. A small mistake, and a big lesson."
+          ]
+        },
+        {
+          "action": "Write the order, press F6, and play all three.",
+          "where": "Script ▸ levels.gd ▸ ORDER",
+          "image": "/learning/photo/godot/puzzle-game-design-3-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ORDER := [\"one\", \"around\", \"corner\"]"
+          },
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The Label appears after 30 seconds unless the puzzle was solved.",
+      "check": "Let somebody play who does not know the game. Say nothing. Where does this person stop?",
       "mistakes": [
         {
-          "problem": "The hint repeats.",
-          "fix": "Tick One Shot so the Timer fires once."
+          "problem": "The room looks torn.",
+          "fix": "A row has too few letters. All rows of a level need the same length."
+        },
+        {
+          "problem": "The first level is boring for you.",
+          "fix": "It is not for you. It takes four seconds, and teaches the whole rule."
         }
       ]
     }
@@ -272,41 +116,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Which hint keeps the puzzle satisfying?",
+      "prompt": "What belongs into the very first level?",
       "options": [
-        "\"That switch looks heavy…\" after 30 seconds",
-        "\"Push the box onto the switch\" at the start",
-        "No hint, ever"
+        "Only the one thing that players should learn",
+        "Everything, so that nobody is bored",
+        "A long text"
       ],
       "correct": 0,
-      "explanation": "A late hint that points at an object nudges without solving.",
+      "explanation": "If only one thing is possible, everybody does the right thing, and feels clever.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Set Timer by Event?",
+      "prompt": "In Godot, where do you find Levels?",
       "options": [
-        "Event Graph ▸ Right-click ▸ Set Timer by Event",
-        "Event Graph ▸ Box Collision ▸ On Component End Overlap",
-        "Event Graph ▸ Right-click ▸ Delay"
+        "Scene dock ▸ Main ▸ + ▸ OmniLight3D",
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight3D",
+        "Script ▸ levels.gd ▸ ALL"
       ],
-      "correct": 0,
-      "explanation": "Unreal: Event Graph ▸ Right-click ▸ Set Timer by Event. It is in the Event Graph.",
+      "correct": 2,
+      "explanation": "Godot: Script ▸ levels.gd ▸ ALL. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these our Visual Editor steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add Every X Seconds set to 30.",
-        "Connect it to Show Text with a nudge such as \"That switch looks heavy…\".",
-        "Use If so the hint only shows while the door is closed.",
-        "Play and wait without solving."
+        "Press F6. This is supposed to be the first level of the game.",
+        "Open levels.gd. Draw a first level that is only a corridor.",
+        "In the second one, players have to walk around the box first.",
+        "In the third one, a push to the wrong side is a mistake."
       ],
       "correct": 0,
-      "explanation": "In our Visual Editor: 1. Add Every X Seconds set to 30. 2. Connect it to Show Text with a nudge such as \"That switch looks heavy…\". 3. Use If so the hint only shows while the door is closed. 4. Play and wait without solving.",
+      "explanation": "In Godot: 1. Press F6. This is supposed to be the first level of the game. 2. Open levels.gd. Draw a first level that is only a corridor. 3. In the second one, players have to walk around the box first. 4. In the third one, a push to the wrong side is a mistake.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-3-s1.zip"
 }

@@ -1,0 +1,143 @@
+{
+  "id": "puzzle-game-design-4-s2",
+  "kind": "tutorial",
+  "title": "Combine and surprise: A twist: ice",
+  "parent": "puzzle-game-design-4",
+  "order": 2,
+  "what": {
+    "goal": "Let boxes slide on ice until something stops them.",
+    "why": "A twist turns what players know upside down. After ten levels, it wakes everybody up again.",
+    "result": "A box that slides, and a level in which that costs you eight steps more.",
+    "image": "/learning/tasks/puzzle-game-design-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Ice",
+      "breadcrumb": [["Script", "rules.gd", "push"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-4-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#while",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. Push the box over the ice.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s2-1.jpg",
+          "see": "Until now, ice is only paint.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In push, let the box go on while it is on ice and the next cell is free.",
+          "where": "Script ▸ rules.gd ▸ push",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\twhile ice.has(target) and not is_closed(target + side) and not target + side in boxes:\n\t\ttarget += side"
+          },
+          "caption": ["On ice, a box goes on as long as the next cell is free."]
+        },
+        {
+          "action": "Press F6, and push it again.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s2-2.jpg",
+          "see": "One push is enough for four cells.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press N, and solve the second level with ice.",
+          "where": "Game window ▸ key N",
+          "image": "/learning/photo/godot/puzzle-game-design-4-s2-step4.jpg",
+          "see": "21 steps. Without ice, it would be 13.",
+          "caption": [
+            "In the next level, that is a problem. The box does not stop where you want it. You need 21 steps, and without ice only 13."
+          ]
+        }
+      ],
+      "check": "Put a wall into the ice. The box stops before it, and you have found a new kind of puzzle.",
+      "mistakes": [
+        {
+          "problem": "The game hangs.",
+          "fix": "The loop never ends. target has to change in each round, and a wall has to stop it."
+        },
+        {
+          "problem": "The box slides through another box.",
+          "fix": "The question for boxes is missing in the while line."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When do you bring in a twist?",
+      "options": [
+        "When players know the old rules well",
+        "In the first level",
+        "After the last level"
+      ],
+      "correct": 0,
+      "explanation": "Only somebody who knows the rule can be surprised by the exception.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Ice?",
+      "options": [
+        "Script editor",
+        "Script ▸ rules.gd ▸ push",
+        "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ Default Texture Filter"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ rules.gd ▸ push. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. Push the box over the ice.",
+        "In push, let the box go on while it is on ice and the next cell is free.",
+        "Press F6, and push it again.",
+        "Press N, and solve the second level with ice."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. Push the box over the ice. 2. In push, let the box go on while it is on ice and the next cell is free. 3. Press F6, and push it again. 4. Press N, and solve the second level with ice.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-4-s2.zip"
+}

@@ -2,9 +2,9 @@
 
 ## Exact next task
 
-Complete the course Puzzle Game Design. It belongs to the category Game development fundamentals, has three short lessons without videos, and can be made in Godot with the recorder that exists.
+Complete the course Boss Battle Design. It belongs to the category Game development fundamentals, has three short lessons without videos, and can be made in Godot with the recorder that exists.
 
-1. Plan 8 lessons with two tasks each around one small game on a grid: pushing boxes, one rule at a time, switches and doors, undo, a program that solves levels, the length of a solution, hints without spoiling, and a set of levels in a good order. The grid of Roguelike Dungeons and the letters of Level Design 101 can be used again.
+1. Plan 8 lessons with two tasks each around one fight: a warning before each strike, a safe place, a health bar, phases, openings, patterns that repeat and change, a fair arena, sound and weight, learning by dying, and a program that measures the fight. Hitboxes in Godot has a hero with a sword already.
 2. Record the videos with English and Arabic subtitles, and make the projects to download.
 3. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`, and run `node scripts/art/make-terms.mjs` before the build when there is a new diagram.
 4. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program. The course Your First Game Jam, for the category Publishing, needs them, too.
@@ -23,4 +23,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 083.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 084.

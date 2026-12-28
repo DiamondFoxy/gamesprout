@@ -1,0 +1,148 @@
+{
+  "id": "puzzle-game-design-8-s1",
+  "kind": "tutorial",
+  "title": "Stars and new levels: Stars for a good solution",
+  "parent": "puzzle-game-design-8",
+  "order": 1,
+  "what": {
+    "goal": "Compare the steps of the player with the shortest way, and save the best result.",
+    "why": "Solving it once is for everybody. Solving it well is for those who want more. So one level is enough for both.",
+    "result": "One to three stars, which are still there tomorrow.",
+    "image": "/learning/tasks/puzzle-game-design-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Stars",
+      "breadcrumb": [["Script", "main.gd", "save_stars"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-8-s1-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In save_stars, compare the steps with least. The solver has worked it out at the start of the level.",
+          "where": "Script ▸ main.gd ▸ save_stars",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func save_stars() -> int:\n\tvar stars := 1\n\tif rules.steps <= least:\n\t\tstars = 3\n\telif rules.steps <= least * 1.5:\n\t\tstars = 2"
+          },
+          "caption": [
+            "Your solver knows the best number for each level. Who reaches it gets three stars. Who comes near gets two."
+          ]
+        },
+        {
+          "action": "Read the old stars, and keep the better number.",
+          "where": "Script ▸ main.gd ▸ save_stars",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar all := {}\n\tif FileAccess.file_exists(FILE):\n\t\tall = JSON.parse_string(FileAccess.get_file_as_string(FILE))\n\tvar level: String = Levels.ORDER[number]\n\tall[level] = maxi(stars, int(all.get(level, 0)))"
+          },
+          "caption": ["Read the old stars, and keep the better number."]
+        },
+        {
+          "action": "Save them, and give the number back.",
+          "where": "Script ▸ main.gd ▸ save_stars",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify(all))\n\treturn stars"
+          },
+          "caption": ["Then save them."]
+        },
+        {
+          "action": "In refresh, show the stars when a level is solved.",
+          "where": "Script ▸ main.gd ▸ refresh",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif rules.is_solved():\n\t\t$Screen/News.text += \"  %d of 3 stars\" % save_stars()"
+          },
+          "caption": ["Show them when the level is solved."]
+        },
+        {
+          "action": "Press F6. Solve level 2 with a detour, and then in the shortest way.",
+          "where": "Game window ▸ key R",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s1-1.jpg",
+          "see": "1 of 3 stars, and then 3 of 3.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "You never typed the best number of any level. If you change a level, it changes by itself.",
+      "mistakes": [
+        {
+          "problem": "Everybody gets three stars.",
+          "fix": "least is 0 or too high. It has to be worked out after the level was read."
+        },
+        {
+          "problem": "A bad round deletes the good result.",
+          "fix": "maxi is missing."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What are stars for in a puzzle?",
+      "options": [
+        "A second goal for those who want one",
+        "A wall before the next level",
+        "A punishment for slow people"
+      ],
+      "correct": 0,
+      "explanation": "Everybody may go on. Who likes it, comes back.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Stars?",
+      "options": [
+        "Scene dock ▸ + ▸ Area3D",
+        "Inspector ▸ Material ▸ New ShaderMaterial",
+        "Script ▸ main.gd ▸ save_stars"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ save_stars. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In save_stars, compare the steps with least. The solver has worked it out at the start of the level.",
+        "Read the old stars, and keep the better number.",
+        "Save them, and give the number back.",
+        "In refresh, show the stars when a level is solved."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In save_stars, compare the steps with least. The solver has worked it out at the start of the level. 2. Read the old stars, and keep the better number. 3. Save them, and give the number back. 4. In refresh, show the stars when a level is solved.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-8-s1.zip"
+}

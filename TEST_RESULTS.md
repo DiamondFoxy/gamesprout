@@ -5,10 +5,10 @@ Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,019 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,036 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,211 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,227 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,17 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Puzzle Game Design** (checkpoint 083)
+
+- All levels were solved by two programs that were written separately, one in Godot and one outside of it. Both found the same number of steps for each of the ten levels.
+- All 32 projects were started, and the finished ones were played with real keys.
+- Found and repaired while testing: the first level with ice could be solved in the same way without any ice, so it was replaced, and one level had a row that was too short.
+- Measured for the last lesson: drawing and judging 200 rooms takes one to two seconds, and gives levels with about 30 steps.
+- Pictures from the start to the end of all 16 videos were looked at. All of them match their words.
+- The tests on GitHub (Ubuntu, for checkpoint 082) passed 1,208 of 1,211 browser tests. In three, the name in the top bar was cut, because letters are wider there. The bar has more room now: 24 pixels in a window of 320, and 128 in one of 768 with large text.
+- The Windows build failed when the disk was full, and left broken files of its own. These were removed, and it builds without the additional cache of Rust now, which takes several gigabytes less.
+- The full run was made twice. Before the change of the top bar, all 1,227 browser tests passed. After it, 1,226 passed, and one stopped because the disk was full. It was repeated twice, and passed. The Rust tests and the check of the real Windows app passed.
 
 **Roguelike Dungeons** (checkpoint 082)
 

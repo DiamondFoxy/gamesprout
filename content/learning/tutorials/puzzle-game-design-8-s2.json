@@ -1,0 +1,149 @@
+{
+  "id": "puzzle-game-design-8-s2",
+  "kind": "tutorial",
+  "title": "Stars and new levels: Let chance make levels",
+  "parent": "puzzle-game-design-8",
+  "order": 2,
+  "what": {
+    "goal": "Draw 200 rooms by chance, and keep the one with the longest solution.",
+    "why": "Most random rooms are boring or impossible. But your solver can judge them, and so a treasure comes out of a lot of rubbish.",
+    "result": "The key M makes a new level, and it always has a solution.",
+    "image": "/learning/tasks/puzzle-game-design-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can change a script and run a scene. Loops and arrays help, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Maker",
+      "breadcrumb": [["Script", "maker.gd", "best_of"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/puzzle-game-design-8-s2-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and press M a few times.",
+          "where": "Game window ▸ key M",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s2-1.jpg",
+          "see": "“Steps 0 of 0”. Most of these rooms cannot be solved.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In best_of, draw a room, read it, and let the solver judge it.",
+          "where": "Script ▸ maker.gd ▸ best_of",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar best := \"\"\n\tsteps = 0\n\tfor i in tries:\n\t\tvar level := any_room()\n\t\tvar rules := Rules.new()\n\t\trules.read(level)\n\t\tvar way := Solver.new().solve(rules)"
+          },
+          "caption": [
+            "But you have a judge. Draw many rooms, and let the solver look at each of them."
+          ]
+        },
+        {
+          "action": "Keep it if its way is longer than the best one so far.",
+          "where": "Script ▸ maker.gd ▸ best_of",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif way.size() > steps:\n\t\t\tsteps = way.size()\n\t\t\tbest = level\n\treturn best"
+          },
+          "caption": ["Keep the one with the longest way."]
+        },
+        {
+          "action": "Press F6, and press M.",
+          "where": "Game window ▸ key M",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s2-2.jpg",
+          "see": "A level with about 30 steps, after two seconds.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press S, and watch the solution.",
+          "where": "Game window ▸ key S",
+          "image": "/learning/photo/godot/puzzle-game-design-8-s2-step5.jpg",
+          "see": "A way that nobody has planned.",
+          "caption": [
+            "Press S, and see how it is solved. The program searches, and you choose. Good taste is still your job."
+          ]
+        }
+      ],
+      "check": "Make ten levels, and choose the one that you like best. Write its map into levels.gd, and give it a name.",
+      "mistakes": [
+        {
+          "problem": "The level is empty.",
+          "fix": "None of the rooms had a solution. Take more tries, or fewer walls."
+        },
+        {
+          "problem": "The levels are long, but not beautiful.",
+          "fix": "Long is not the same as good. The program finds candidates, and you are the one with taste."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the program good at, and what are you good at?",
+      "options": [
+        "It finds long solutions, and you find beautiful ones",
+        "It has better taste",
+        "Both can do the same"
+      ],
+      "correct": 0,
+      "explanation": "Let it search, and choose yourself.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Maker?",
+      "options": [
+        "Inspector ▸ Material ▸ New ShaderMaterial",
+        "Inspector ▸ Material ▸ ShaderMaterial ▸ Shader",
+        "Script ▸ maker.gd ▸ best_of"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ maker.gd ▸ best_of. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and press M a few times.",
+        "In best_of, draw a room, read it, and let the solver judge it.",
+        "Keep it if its way is longer than the best one so far.",
+        "Press F6, and press M."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and press M a few times. 2. In best_of, draw a room, read it, and let the solver judge it. 3. Keep it if its way is longer than the best one so far. 4. Press F6, and press M.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/puzzle-game-design-8-s2.zip"
+}
