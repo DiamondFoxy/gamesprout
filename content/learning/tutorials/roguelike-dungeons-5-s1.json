@@ -1,0 +1,154 @@
+{
+  "id": "roguelike-dungeons-5-s1",
+  "kind": "tutorial",
+  "title": "Turns and hunters: Take turns and fight",
+  "parent": "roguelike-dungeons-5",
+  "order": 1,
+  "what": {
+    "goal": "Let everybody act once after each step, and hit by walking into a monster.",
+    "why": "In a game with turns, players can think as long as they like. Each step becomes a small decision.",
+    "result": "Rats with two hearts that hit back.",
+    "image": "/learning/tasks/roguelike-dungeons-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Turns",
+      "breadcrumb": [["Script", "run.gd", "step"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-5-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and walk through a rat.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s1-1.jpg",
+          "see": "Nothing happens. The rat is only a picture.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Write monster_at, attack, monsters_turn and hurt at the end of run.gd.",
+          "where": "Script ▸ run.gd ▸ attack",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func monster_at(place: Vector2i):\n\tfor monster in dungeon.monsters:\n\t\tif monster.cell == place:\n\t\t\treturn monster\n\treturn null\n\nfunc attack(monster: Dictionary):\n\tmonster.health -= strength\n\tnews = \"You hit the %s.\" % monster.kind\n\tif monster.health <= 0:\n\t\tdungeon.monsters.erase(monster)\n\nfunc monsters_turn():\n\tfor monster in dungeon.monsters:\n\t\tif (monster.cell - cell).length() == 1:\n\t\t\thurt(monster)\n\nfunc hurt(monster: Dictionary):\n\thealth = maxi(0, health - KINDS[monster.kind].hit)\n\tnews += \" The %s hits you.\" % monster.kind\n\tif health == 0:\n\t\tover = true"
+          },
+          "caption": [
+            "Write four small functions: who stands there, an attack, the turn of the monsters, and what a bite does."
+          ]
+        },
+        {
+          "action": "In step, ask who stands there. A monster is hit, and an empty cell is entered.",
+          "where": "Script ▸ run.gd ▸ step",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar monster = monster_at(next)\n\tif monster:\n\t\tattack(monster)\n\telse:\n\t\tcell = next\n\t\tpick_up()"
+          },
+          "caption": [
+            "In step, a monster in the way is hit. Only an empty cell is entered."
+          ]
+        },
+        {
+          "action": "After the hero, it is the turn of the monsters.",
+          "where": "Script ▸ run.gd ▸ step",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmonsters_turn()"
+          },
+          "caption": [
+            "After that, it is the turn of the monsters. Time passes only with your steps."
+          ]
+        },
+        {
+          "action": "Press F6, and fight against some rats.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s1-2.jpg",
+          "see": "Two hits for a rat, and each round it bites back.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Stand beside a rat, and wait. Nothing happens, because time only passes with your steps.",
+      "mistakes": [
+        {
+          "problem": "The rat bites even when it is dead.",
+          "fix": "erase comes too late, or monsters_turn is called before attack."
+        },
+        {
+          "problem": "You can stand on a monster.",
+          "fix": "The cell is changed in both cases. The step belongs below else."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When do the monsters act in this game?",
+      "options": [
+        "After each step of the hero",
+        "60 times each second",
+        "When a timer ends"
+      ],
+      "correct": 0,
+      "explanation": "No step, no time. That is what turns mean.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Turns?",
+      "options": [
+        "Script ▸ run.gd ▸ step",
+        "Inspector ▸ Texture ▸ New AtlasTexture",
+        "Bottom panel ▸ SpriteFrames ▸ Speed (FPS)"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ run.gd ▸ step. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and walk through a rat.",
+        "Write monster_at, attack, monsters_turn and hurt at the end of run.gd.",
+        "In step, ask who stands there. A monster is hit, and an empty cell is entered.",
+        "After the hero, it is the turn of the monsters."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and walk through a rat. 2. Write monster_at, attack, monsters_turn and hurt at the end of run.gd. 3. In step, ask who stands there. A monster is hit, and an empty cell is entered. 4. After the hero, it is the turn of the monsters.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-5-s1.zip"
+}

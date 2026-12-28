@@ -1,0 +1,166 @@
+{
+  "id": "roguelike-dungeons-4-s2",
+  "kind": "tutorial",
+  "title": "Loot and luck: Luck with a net",
+  "parent": "roguelike-dungeons-4",
+  "order": 2,
+  "what": {
+    "goal": "Make sure that every dungeon has a potion before the stairs.",
+    "why": "Chance is fun until it is cruel. Good games throw the dice, and then repair the worst throws.",
+    "result": "0 dungeons without a potion, and before it were 82 of 1,000.",
+    "image": "/learning/tasks/roguelike-dungeons-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "A fair dungeon",
+      "breadcrumb": [["Script", "dungeon.gd", "add_help"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-4-s2-4.jpg",
+      "notes": "Test with a thousand dungeons, and not with ten. With ten, you would probably have missed the mistake.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html",
+      "highlight": [
+        {
+          "label": "Fair for everybody",
+          "box": [0.47, 62.22, 99.06, 31.67]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and press T. It counts the dungeons without a potion.",
+          "where": "Game window ▸ key T",
+          "image": "/learning/photo/godot/roguelike-dungeons-4-s2-1.jpg",
+          "see": "Without a potion: 82 of 1000.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/roguelike-dungeons-4-s2-2.jpg",
+              "caption": ["82 are unfair"]
+            }
+          ]
+        },
+        {
+          "action": "Write add_help. If there is a potion already, it does nothing.",
+          "where": "Script ▸ dungeon.gd ▸ add_help",
+          "image": "/learning/photo/godot/roguelike-dungeons-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## Without a potion, one is put halfway to the stairs.\nfunc add_help():\n\tif \"potion\" in things.values():\n\t\treturn"
+          },
+          "caption": [
+            "So repair the bad throws. If there is a potion already, nothing has to be done."
+          ]
+        },
+        {
+          "action": "Otherwise, put one on the first free cell that is halfway to the stairs.",
+          "where": "Script ▸ dungeon.gd ▸ add_help",
+          "image": "/learning/photo/godot/roguelike-dungeons-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar far := distances(start)\n\tfor cell in far:\n\t\tif far[cell] * 2 >= far[stairs] and not things.has(cell):\n\t\t\tthings[cell] = \"potion\"\n\t\t\treturn"
+          },
+          "caption": [
+            "Otherwise, the wave finds the first free cell that is halfway to the stairs. That is where help is needed most."
+          ]
+        },
+        {
+          "action": "Call it in build, after the loot.",
+          "where": "Script ▸ dungeon.gd ▸ build",
+          "image": "/learning/photo/godot/roguelike-dungeons-4-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tadd_loot()\n\tadd_help()"
+          },
+          "caption": ["Call it after the loot."]
+        },
+        {
+          "action": "Press F6, and press T again.",
+          "where": "Game window ▸ key T",
+          "image": "/learning/photo/godot/roguelike-dungeons-4-s2-3.jpg",
+          "see": "Without a potion: 0 of 1000.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/roguelike-dungeons-4-s2-4.jpg",
+              "caption": ["Fair for everybody"]
+            }
+          ]
+        }
+      ],
+      "check": "Most dungeons did not change at all. Only the unlucky ones got help.",
+      "mistakes": [
+        {
+          "problem": "The number does not become 0.",
+          "fix": "add_help is called before add_loot, or not at all. Look at build."
+        },
+        {
+          "problem": "Every dungeon has its potion at the same place.",
+          "fix": "The question at the beginning is missing. Help only where help is needed."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "8 of 100 dungeons are unfair. You test 5 by hand. What will you probably see?",
+      "options": ["Nothing wrong", "Exactly 8 mistakes", "At least 2 mistakes"],
+      "correct": 0,
+      "explanation": "In two of three such tests, all five are fine. So let the computer test.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find A fair dungeon?",
+      "options": [
+        "Import dock ▸ Loop Mode",
+        "Script ▸ dungeon.gd ▸ add_help",
+        "Bottom panel ▸ Audio ▸ Add Bus"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ dungeon.gd ▸ add_help. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and press T. It counts the dungeons without a potion.",
+        "Write add_help. If there is a potion already, it does nothing.",
+        "Otherwise, put one on the first free cell that is halfway to the stairs.",
+        "Call it in build, after the loot."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and press T. It counts the dungeons without a potion. 2. Write add_help. If there is a potion already, it does nothing. 3. Otherwise, put one on the first free cell that is halfway to the stairs. 4. Call it in build, after the loot.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-4-s2.zip"
+}

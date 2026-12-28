@@ -1,0 +1,151 @@
+{
+  "id": "roguelike-dungeons-5-s2",
+  "kind": "tutorial",
+  "title": "Turns and hunters: Monsters that find you",
+  "parent": "roguelike-dungeons-5",
+  "order": 2,
+  "what": {
+    "goal": "Let monsters walk to the hero, around all corners.",
+    "why": "You have the wave already. Every monster only has to go where the number is smaller.",
+    "result": "Rats that come through the corridor when you are near.",
+    "image": "/learning/tasks/roguelike-dungeons-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Follow the numbers",
+      "breadcrumb": [["Script", "run.gd", "walk"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-5-s2-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html#class-dictionary-method-get"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write walk. It looks for a neighbor with a smaller number that is free.",
+          "where": "Script ▸ run.gd ▸ walk",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func walk(monster: Dictionary, far: Dictionary):\n\tfor side in Dungeon.SIDES:\n\t\tvar next: Vector2i = monster.cell + side\n\t\tif far.get(next, 99) < far[monster.cell] and monster_at(next) == null:\n\t\t\tmonster.cell = next\n\t\t\treturn"
+          },
+          "caption": [
+            "A monster only has to look at its neighbors, and go where the number is smaller. But never where another one stands."
+          ]
+        },
+        {
+          "action": "In monsters_turn, start one wave at the hero, for all monsters together.",
+          "where": "Script ▸ run.gd ▸ monsters_turn",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar far := dungeon.distances(cell)"
+          },
+          "caption": [
+            "One wave begins at the hero, and it is enough for all monsters together."
+          ]
+        },
+        {
+          "action": "With the number 1, a monster hits. Up to 6 it comes nearer, and beyond that it sleeps.",
+          "where": "Script ▸ run.gd ▸ monsters_turn",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif far[monster.cell] == 1:\n\t\t\thurt(monster)\n\t\telif far[monster.cell] <= 6:\n\t\t\twalk(monster, far)"
+          },
+          "caption": [
+            "One step away, it bites. Up to six, it comes nearer. And farther away, it sleeps."
+          ]
+        },
+        {
+          "action": "Press F6, walk near a rat, and go back.",
+          "where": "Game window ▸ key Left",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s2-1.jpg",
+          "see": "It follows you around the corner.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Turn around in the corridor, and fight there.",
+          "where": "Game window ▸ key Left",
+          "image": "/learning/photo/godot/roguelike-dungeons-5-s2-step5.jpg",
+          "see": "Only one monster at a time can reach you.",
+          "caption": [
+            "Fight it here. In a corridor, only one monster at a time can reach you. So the place is a decision, too."
+          ]
+        }
+      ],
+      "check": "Press W while a rat follows you. It always goes to the next smaller number.",
+      "mistakes": [
+        {
+          "problem": "Two rats stand on the same cell.",
+          "fix": "walk has to ask monster_at for the next cell, too."
+        },
+        {
+          "problem": "All rats of the dungeon come at the same time.",
+          "fix": "The limit is missing. Without <= 6, everybody is awake from the start."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Ten monsters want to find the hero. How many waves do you need?",
+      "options": [
+        "One, from the hero",
+        "Ten, one for each monster",
+        "One hundred"
+      ],
+      "correct": 0,
+      "explanation": "All of them read the same numbers. So a hundred monsters cost hardly more.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Follow the numbers?",
+      "options": [
+        "Script ▸ run.gd ▸ walk",
+        "Bottom panel ▸ SpriteFrames ▸ Speed (FPS)",
+        "Project ▸ Project Settings ▸ Application ▸ Config"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ run.gd ▸ walk. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write walk. It looks for a neighbor with a smaller number that is free.",
+        "In monsters_turn, start one wave at the hero, for all monsters together.",
+        "With the number 1, a monster hits. Up to 6 it comes nearer, and beyond that it sleeps.",
+        "Press F6, walk near a rat, and go back."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write walk. It looks for a neighbor with a smaller number that is free. 2. In monsters_turn, start one wave at the hero, for all monsters together. 3. With the number 1, a monster hits. Up to 6 it comes nearer, and beyond that it sleeps. 4. Press F6, walk near a rat, and go back.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-5-s2.zip"
+}

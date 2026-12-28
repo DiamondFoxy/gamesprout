@@ -1,0 +1,154 @@
+{
+  "id": "roguelike-dungeons-7-s1",
+  "kind": "tutorial",
+  "title": "Light and memory: See only what is near",
+  "parent": "roguelike-dungeons-7",
+  "order": 1,
+  "what": {
+    "goal": "Light up what the hero can see, and stop at walls.",
+    "why": "A dungeon that you see from above has no secrets. Light makes a small level big.",
+    "result": "A circle of light that ends at every wall.",
+    "image": "/learning/tasks/roguelike-dungeons-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Line of sight",
+      "breadcrumb": [["Script", "run.gd", "look"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-7-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/roguelike-dungeons-7-s1-1.jpg",
+          "see": "You see everything, also what waits in the last room.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In look, light up only cells that are near and that can be seen.",
+          "where": "Script ▸ run.gd ▸ look",
+          "image": "/learning/photo/godot/roguelike-dungeons-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif (place - cell).length() <= LIGHT and sees(place):\n\t\t\tlit[place] = true"
+          },
+          "caption": [
+            "Light up only cells that are near, and that the hero can see."
+          ]
+        },
+        {
+          "action": "Write sees. It goes from the hero to a cell, step by step.",
+          "where": "Script ▸ run.gd ▸ sees",
+          "image": "/learning/photo/godot/roguelike-dungeons-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## Goes from here to there, and stops at the first wall.\nfunc sees(place: Vector2i) -> bool:\n\tvar way: Vector2i = place - cell\n\tvar steps := maxi(absi(way.x), absi(way.y))"
+          },
+          "caption": [
+            "What can the hero see? Go from the hero to the cell, step by step."
+          ]
+        },
+        {
+          "action": "If there is a wall between them, the cell cannot be seen.",
+          "where": "Script ▸ run.gd ▸ sees",
+          "image": "/learning/photo/godot/roguelike-dungeons-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor i in range(1, steps):\n\t\tvar between := Vector2(cell) + Vector2(way) * i / steps\n\t\tif not dungeon.ground.has(Vector2i(between.round())):\n\t\t\treturn false\n\treturn true"
+          },
+          "caption": [
+            "If one of the cells between them is a wall, the way of the light ends there."
+          ]
+        },
+        {
+          "action": "Press F6, and walk to a corner.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/roguelike-dungeons-7-s1-2.jpg",
+          "see": "The next room appears only when you stand in its door.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set LIGHT to 2 and then to 10. How does the game feel?",
+      "mistakes": [
+        {
+          "problem": "Light goes through walls.",
+          "fix": "sees is not asked, or it looks only at the last cell."
+        },
+        {
+          "problem": "Holes appear in the light.",
+          "fix": "The steps are rounded, so single cells can be missed. More steps make it finer."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How does the game know whether you see a cell?",
+      "options": [
+        "It checks all cells between you and it",
+        "It asks how bright the cell is",
+        "It counts your steps"
+      ],
+      "correct": 0,
+      "explanation": "One wall between both of you is enough to hide it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Line of sight?",
+      "options": [
+        "Script ▸ run.gd ▸ look",
+        "Inspector ▸ RigidBody2D ▸ Solver ▸ Continuous CD",
+        "Script ▸ cannon.gd ▸ transform.x"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ run.gd ▸ look. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "In look, light up only cells that are near and that can be seen.",
+        "Write sees. It goes from the hero to a cell, step by step.",
+        "If there is a wall between them, the cell cannot be seen."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. In look, light up only cells that are near and that can be seen. 3. Write sees. It goes from the hero to a cell, step by step. 4. If there is a wall between them, the cell cannot be seen.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-7-s1.zip"
+}

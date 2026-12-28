@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 082 (28 December 2026)
+
+**Roguelike Dungeons is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. One game grows from task to task: a dungeon from a seed, corridors, distances, loot, fights in turns, depths, gifts, light and memory, a dungeon of the day, and an end with a crown.
+- The rules do not know anything about pictures and keys. So a program can play a hundred runs in a few seconds, and learners balance the game with its numbers.
+- It replaces three short lessons that showed four engines without videos. They are still in the Git history. It is still a course that learners unlock with gems.
+- Every task has a project to download, at its start and at its end.
+- An introduction, 4 chapters, a final test and a final project. This is the 24th complete course.
+- A new diagram for the glossary, seed, and five terms got a picture from this course.
+
 ## Checkpoint 081 (28 December 2026)
 
 **Inventory & Crafting is complete**

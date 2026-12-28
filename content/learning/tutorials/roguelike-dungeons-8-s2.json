@@ -1,0 +1,172 @@
+{
+  "id": "roguelike-dungeons-8-s2",
+  "kind": "tutorial",
+  "title": "The daily dungeon: Let a program play",
+  "parent": "roguelike-dungeons-8",
+  "order": 2,
+  "what": {
+    "goal": "Add the end of the game, and let a program find out whether it is fair.",
+    "why": "You know every corner of your game, so you cannot feel how hard it is. A hundred runs in a few seconds tell you more.",
+    "result": "A game with a crown on depth 4, and a beginning that kills nobody.",
+    "image": "/learning/tasks/roguelike-dungeons-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Bot",
+      "breadcrumb": [["Script", "bot.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-8-s2-4.jpg",
+      "notes": "This works because run.gd does not know anything about pictures and keys. The program only calls step.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "A better curve",
+          "box": [0.47, 62.22, 99.06, 31.67]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In step, add the end: on the last depth, the stairs are a crown.",
+          "where": "Script ▸ run.gd ▸ step",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif depth == LAST:\n\t\t\twon = true\n\t\t\tover = true\n\t\t\treturn"
+          },
+          "caption": [
+            "Every game needs an end. On the last depth, the stairs are a crown, and the run is won."
+          ]
+        },
+        {
+          "action": "Press F6, and press B. bot.gd plays 100 runs with your rules, and without a picture.",
+          "where": "Game window ▸ key B",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s2-1.jpg",
+          "see": "Won 62 of 100, and 14 runs end on depth 1.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/roguelike-dungeons-8-s2-2.jpg",
+              "caption": ["14 on depth 1"]
+            }
+          ]
+        },
+        {
+          "action": "Too many die at the beginning, and hardly anybody at the end. Turn the curve around.",
+          "where": "Script ▸ dungeon.gd ▸ add_monsters",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar points := 1 + depth * depth"
+          },
+          "caption": [
+            "14 runs end on the first level, and only 2 on the last one. That is the wrong way round. Turn the curve around."
+          ]
+        },
+        {
+          "action": "Press F6, and press B again.",
+          "where": "Bottom panel ▸ Output",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s2-3.jpg",
+          "see": "Won 67 of 100, and nobody dies on depth 1.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/roguelike-dungeons-8-s2-4.jpg",
+              "caption": ["A better curve"]
+            }
+          ]
+        },
+        {
+          "action": "Now play it yourself, down to the crown.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s2-5.jpg",
+          "see": "You found the crown!",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change one number, such as the hearts at the start. Guess the result, and then let the program play.",
+      "mistakes": [
+        {
+          "problem": "The numbers are different from ours.",
+          "fix": "You changed something else, too. The same rules and the same seeds always give the same result."
+        },
+        {
+          "problem": "The program wins, but people do not.",
+          "fix": "It never gets tired, and never forgets a potion. Use it for comparing two versions, and people for the rest."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "14 of 100 runs end on the first level, and 2 on the last one. What do you change?",
+      "options": [
+        "The beginning becomes easier, and the end harder",
+        "Everything becomes easier",
+        "The last level gets more potions"
+      ],
+      "correct": 0,
+      "explanation": "Players should learn first, and be tested later.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Bot?",
+      "options": [
+        "Script editor",
+        "Scene dock ▸ + ▸ MultiplayerSpawner",
+        "Script ▸ bot.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ bot.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In step, add the end: on the last depth, the stairs are a crown.",
+        "Press F6, and press B. bot.gd plays 100 runs with your rules, and without a picture.",
+        "Too many die at the beginning, and hardly anybody at the end. Turn the curve around.",
+        "Press F6, and press B again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In step, add the end: on the last depth, the stairs are a crown. 2. Press F6, and press B. bot.gd plays 100 runs with your rules, and without a picture. 3. Too many die at the beginning, and hardly anybody at the end. Turn the curve around. 4. Press F6, and press B again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-8-s2.zip"
+}

@@ -1,0 +1,152 @@
+{
+  "id": "roguelike-dungeons-6-s1",
+  "kind": "tutorial",
+  "title": "Deeper and stronger: Deeper means harder",
+  "parent": "roguelike-dungeons-6",
+  "order": 1,
+  "what": {
+    "goal": "Give each depth a number of points, and buy monsters with them.",
+    "why": "You write one line, and get a curve for the whole game. And each dungeon still has its own mixture.",
+    "result": "Rats at the top, and more and more ogres below.",
+    "image": "/learning/tasks/roguelike-dungeons-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Budget",
+      "breadcrumb": [["Script", "dungeon.gd", "add_monsters"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The costs",
+          "box": [23.83, 43.19, 31.88, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at COSTS. A rat costs 1 point, a bat 2, and an ogre 4.",
+          "where": "Script ▸ dungeon.gd ▸ COSTS",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s1-1.jpg",
+          "see": "Until now, there is one rat in each room, on every depth.",
+          "highlight": [
+            {
+              "label": "The costs",
+              "box": [23.83, 43.19, 31.88, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "In add_monsters, work out the points of this depth.",
+          "where": "Script ▸ dungeon.gd ▸ add_monsters",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func add_monsters(depth: int):\n\tvar points := 2 + depth * 2"
+          },
+          "caption": ["Give each depth some points. The deeper, the more."]
+        },
+        {
+          "action": "Take a random monster. Buy it if there are enough points, until none are left.",
+          "where": "Script ▸ dungeon.gd ▸ add_monsters",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\twhile points > 0:\n\t\tvar kind: String = COSTS.keys()[dice.randi() % COSTS.size()]\n\t\tif COSTS[kind] <= points:\n\t\t\tpoints -= COSTS[kind]\n\t\t\tadd_monster(kind, rooms[dice.randi_range(1, rooms.size() - 1)])"
+          },
+          "caption": [
+            "Then go shopping: take a random monster, and pay for it, until nothing is left."
+          ]
+        },
+        {
+          "action": "Hand the depth over in build.",
+          "where": "Script ▸ dungeon.gd ▸ build",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func build(number: int, depth := 1):"
+          },
+          "caption": ["The dungeon hands its depth over."]
+        },
+        {
+          "action": "Press F6, and walk down the stairs.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s1-2.jpg",
+          "see": "Bats and ogres. They need more hits, and bite harder.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Work out the points of depth 5. Then count the monsters there, with their costs.",
+      "mistakes": [
+        {
+          "problem": "The game hangs at the start of a level.",
+          "fix": "The cheapest monster has to cost 1. Otherwise a rest of points can never be spent."
+        },
+        {
+          "problem": "The first level is full of monsters already.",
+          "fix": "The first number is too high. New players need a calm beginning."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You have 5 points. Rats cost 1, bats 2, ogres 4. Which group is possible?",
+      "options": ["An ogre and a rat", "An ogre and a bat", "Three bats"],
+      "correct": 0,
+      "explanation": "4 + 1 is 5. The other two groups cost 6.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Budget?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ add_monsters",
+        "Scene dock ▸ + ▸ TileMapLayer",
+        "Inspector ▸ TileSet ▸ Terrain Sets ▸ Add Element"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ dungeon.gd ▸ add_monsters. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at COSTS. A rat costs 1 point, a bat 2, and an ogre 4.",
+        "In add_monsters, work out the points of this depth.",
+        "Take a random monster. Buy it if there are enough points, until none are left.",
+        "Hand the depth over in build."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at COSTS. A rat costs 1 point, a bat 2, and an ogre 4. 2. In add_monsters, work out the points of this depth. 3. Take a random monster. Buy it if there are enough points, until none are left. 4. Hand the depth over in build.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-6-s1.zip"
+}

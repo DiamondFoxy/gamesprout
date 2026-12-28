@@ -1,0 +1,152 @@
+{
+  "id": "roguelike-dungeons-6-s2",
+  "kind": "tutorial",
+  "title": "Deeper and stronger: A gift at the stairs",
+  "parent": "roguelike-dungeons-6",
+  "order": 2,
+  "what": {
+    "goal": "Offer two of three gifts after each level.",
+    "why": "A choice that changes the whole run is the heart of a roguelike. No run is like the one before.",
+    "result": "Two buttons, and a hero who becomes stronger in your own way.",
+    "image": "/learning/tasks/roguelike-dungeons-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Gifts",
+      "breadcrumb": [["Script", "run.gd", "offer"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-6-s2-step4.jpg",
+      "notes": "The two gifts come from the dice of the dungeon, too. So everybody with the same number gets the same offer.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at GIFTS. Write offer: copy the list, and take one of the three away.",
+          "where": "Script ▸ run.gd ▸ offer",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func offer():\n\tgifts = GIFTS.duplicate()\n\tgifts.remove_at(dungeon.dice.randi() % gifts.size())"
+          },
+          "caption": [
+            "At the stairs, the game should offer two of three gifts. Copy the list, and take one of them away."
+          ]
+        },
+        {
+          "action": "Write take. Each gift does something else.",
+          "where": "Script ▸ run.gd ▸ take",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func take(gift: String):\n\tmatch gift:\n\t\tGIFTS[0]:\n\t\t\tmost += 3\n\t\t\thealth += 3\n\t\tGIFTS[1]:\n\t\t\thealth = most\n\t\tGIFTS[2]:\n\t\t\tstrength += 1"
+          },
+          "caption": [
+            "Each gift does something else: more hearts, all hearts full, or a sharper sword."
+          ]
+        },
+        {
+          "action": "After that, the list is empty again, and the hero goes down.",
+          "where": "Script ▸ run.gd ▸ take",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tgifts = []\n\tdepth += 1\n\tenter()"
+          },
+          "caption": ["Then the list is empty again, and the hero goes down."]
+        },
+        {
+          "action": "In step, the stairs call offer now.",
+          "where": "Script ▸ run.gd ▸ step",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif cell == dungeon.stairs:\n\t\toffer()\n\t\treturn"
+          },
+          "caption": [
+            "And in step, the stairs do not lead down at once. They call offer."
+          ]
+        },
+        {
+          "action": "Press F6, go to the stairs, and choose.",
+          "where": "Game window ▸ Gift",
+          "image": "/learning/photo/godot/roguelike-dungeons-6-s2-1.jpg",
+          "see": "The numbers at the top change, and the next level begins.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Try to say which gift is always the best one. If you can, change the numbers.",
+      "mistakes": [
+        {
+          "problem": "After the first level, only two gifts are left in the game.",
+          "fix": "remove_at changed the list itself. duplicate makes a copy first."
+        },
+        {
+          "problem": "The hero walks on while the buttons are there.",
+          "fix": "step has to stop when gifts is not empty."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What makes a choice interesting?",
+      "options": [
+        "The best answer depends on the situation",
+        "One answer is always the best",
+        "The answers have long names"
+      ],
+      "correct": 0,
+      "explanation": "Hurt heroes want hearts, and strong ones want a sharper sword.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Gifts?",
+      "options": [
+        "Script ▸ run.gd ▸ offer",
+        "Inspector ▸ TileSet ▸ Terrain Sets ▸ Add Element",
+        "Scene dock ▸ + ▸ Parallax2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ run.gd ▸ offer. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at GIFTS. Write offer: copy the list, and take one of the three away.",
+        "Write take. Each gift does something else.",
+        "After that, the list is empty again, and the hero goes down.",
+        "In step, the stairs call offer now."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at GIFTS. Write offer: copy the list, and take one of the three away. 2. Write take. Each gift does something else. 3. After that, the list is empty again, and the hero goes down. 4. In step, the stairs call offer now.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-6-s2.zip"
+}

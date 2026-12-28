@@ -132,6 +132,50 @@ func button(down: bool, which := MOUSE_BUTTON_LEFT):
 	if down: e.button_mask = MOUSE_BUTTON_MASK_RIGHT if which == MOUSE_BUTTON_RIGHT else MOUSE_BUTTON_MASK_LEFT
 	Input.parse_input_event(e)
 
+## How far each cell is from this one.
+func reach(ground: Dictionary, start: Vector2i) -> Dictionary:
+	var far := {start: 0}
+	var queue := [start]
+	while queue:
+		var cell: Vector2i = queue.pop_front()
+		for side in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
+			if ground.has(cell + side) and not far.has(cell + side):
+				far[cell + side] = far[cell] + 1
+				queue.append(cell + side)
+	return far
+
+func near_monster(run) -> int:
+	var far := reach(run.dungeon.ground, run.cell)
+	return run.dungeon.monsters.map(func(one): return far[one.cell]).min()
+
+## Hits what is near, takes what lies around, and goes down.
+func delve_step(run, hunt := false, mode := "delve") -> Vector2i:
+	var level = run.dungeon
+	var monsters = level.get("monsters")
+	if not hunt and mode != "back" and monsters and run.has_method("attack"):
+		for monster in monsters:
+			if (monster.cell - run.cell).length() == 1: return monster.cell - run.cell
+	var stairs = level.get("stairs")
+	var goal: Vector2i = stairs if stairs != null else level.rooms[-1].end - Vector2i.ONE
+	var far := reach(level.ground, run.cell)
+	var things = level.get("things")
+	var best := 99
+	if mode == "back": goal = level.start
+	if things and mode == "delve": for cell in things:
+		if far.get(cell, 99) < best and (things[cell] != "potion" or run.health < run.most):
+			best = far[cell]
+			goal = cell
+	if hunt:
+		best = 99
+		for monster in monsters:
+			if far[monster.cell] < best:
+				best = far[monster.cell]
+				goal = monster.cell
+	var way := reach(level.ground, goal)
+	for side in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
+		if way.get(run.cell + side, 999) < way.get(run.cell, 999): return side
+	return Vector2i.ZERO
+
 func act(op: Array):
 	match op[0]:
 		"shot":
@@ -323,6 +367,27 @@ func act(op: Array):
 			press("Right", false)
 			Engine.time_scale = 1.0
 			Engine.physics_ticks_per_second = 60
+		"back", "rush", "delve": # back goes to the first cell, and rush only to the stairs. Walks through a dungeon on a grid: seconds, seconds for each step, if it stops at the stairs, and how near it goes to a monster instead.
+			var until := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			while Time.get_ticks_msec() < until:
+				var run = get_tree().current_scene.run
+				if run.get("over") or run.get("gifts"): break
+				var way := delve_step(run, op.size() > 4, op[0])
+				if way == Vector2i.ZERO: break
+				if op.size() > 4 and near_monster(run) <= int(op[4]): break
+				var k: String = {Vector2i.RIGHT: "Right", Vector2i.LEFT: "Left", Vector2i.DOWN: "Down", Vector2i.UP: "Up"}[way]
+				var level = run.dungeon
+				press(k, true)
+				press(k, false)
+				await wait(op[2])
+				if op.size() > 3 and get_tree().current_scene.run.dungeon != level: break
+		"choose": # Takes the first gift, if there is one.
+			var gifts: Array = get_tree().current_scene.run.gifts
+			if gifts:
+				await wait(0.3)
+				# No better sword, so that every run ends some time.
+				await act(["tap", "Screen/Choice/Gift" + ("2" if "sword" in gifts[0] else "1")])
+				await wait(0.3)
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

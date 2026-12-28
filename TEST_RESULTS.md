@@ -5,10 +5,10 @@ Run on 28 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,002 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,019 passed                                                                                                                                            |
 | Rust tests                            | 63 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,197 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,211 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Roguelike Dungeons** (checkpoint 082)
+
+- 1,000 dungeons on four depths were checked without a window: every cell can be reached, the stairs are on the farthest cell and at least 15 steps away, there is always a potion, no monster stands beside the start or on another one, and the same number builds the same dungeon again.
+- Measured for the lesson about luck: without help, 82 of 1,000 dungeons have no potion, and with it none.
+- Measured for the last lesson, with 100 runs of the program: with the first curve, 62 were won, and 14 ended on depth 1. With the new one, 67 were won, none ended on depth 1, and 9 on depth 4.
+- Found and repaired while testing: pictures were loaded from the disk for each cell and each step, which was very slow, and dark cells could be seen against the background.
+- Pictures from the start to the end of all 16 videos were looked at. Three were made again: the daily run did not reach its end, the following rat could hardly be seen, and one video ended with buttons on top of the map.
+- Windows sometimes locks a file for a moment while the content is built. `scripts/write.mjs` tries again now.
+- In the full run, all 1,211 browser tests and the Rust tests passed. The build of the Windows app failed once, while the disk was nearly full. It was repeated, and the check of the new app passed.
 
 **Inventory & Crafting** (checkpoint 081)
 

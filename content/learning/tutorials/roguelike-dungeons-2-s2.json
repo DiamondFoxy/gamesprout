@@ -1,342 +1,100 @@
 {
   "id": "roguelike-dungeons-2-s2",
   "kind": "tutorial",
-  "title": "Connect the rooms: Test and improve",
+  "title": "Corridors and steps: Walk on the grid",
   "parent": "roguelike-dungeons-2",
   "order": 2,
   "what": {
-    "goal": "Test your “connect rooms with corridors” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested connect rooms with corridors result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/tile-palette.jpg",
+    "goal": "Let the hero go from cell to cell, and stop at walls.",
+    "why": "On a grid, a wall needs no physics. One question is enough: is there ground?",
+    "result": "A hero who walks through the dungeon with the arrow keys.",
+    "image": "/learning/tasks/roguelike-dungeons-2-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Connect the rooms: Connect rooms with corridors"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "step",
+      "breadcrumb": [["Script", "run.gd", "step"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-2-s2-1.jpg",
+      "notes": "The map only draws, main.gd only listens, and run.gd only knows the rules. In the last lesson, this makes it possible to play without a picture.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "One step",
+          "box": [23.83, 56.53, 18.98, 7.22]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The player can walk from the first room to the last.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The player can walk from the first room to the last."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Create ▸ Assets ▸ Tile.",
-          "where": "Create ▸ Assets ▸ Tile",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The player can walk from the first room to the last.",
-      "mistakes": [
-        {
-          "problem": "The player falls through a gap.",
-          "fix": "Overlap the corridor by one tile where it meets each room."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Every room is reachable on foot.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Every room is reachable on foot.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Every room is reachable on foot.",
-      "mistakes": [
-        {
-          "problem": "Corridors are invisible.",
-          "fix": "Assign a Tile asset to floorTile and a Tilemap Renderer to the Tilemap."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Floor tiles join every room.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Floor tiles join every room.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ For Loop.",
-          "where": "Event Graph ▸ For Loop",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Floor tiles join every room.",
-      "mistakes": [
-        {
-          "problem": "Tiles overlap and flicker.",
-          "fix": "Use whole grid steps (for example 400 units) so tiles meet edge to edge."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You can reach every room.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Look at run.gd. It knows the rules, and where the hero is. main.gd calls step for each arrow key.",
+          "where": "Script ▸ run.gd ▸ step",
+          "image": "/learning/photo/godot/roguelike-dungeons-2-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "One step",
+              "box": [23.83, 56.53, 18.98, 7.22]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "action": "Work out the next cell. Go there only if it has ground.",
+          "where": "Script ▸ run.gd ▸ step",
+          "image": "/learning/photo/godot/roguelike-dungeons-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func step(side: Vector2i):\n\tvar next := cell + side\n\tif not dungeon.ground.has(next):\n\t\treturn\n\tcell = next"
+          },
+          "caption": [
+            "Work out the next cell. If it has no ground, there is a wall, and nothing happens. Otherwise, go there."
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "You can reach every room."
+          "action": "Press F6, and hold an arrow key.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/roguelike-dungeons-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Walk into a wall, and then through all rooms.",
+          "where": "Game window ▸ key Down",
+          "image": "/learning/photo/godot/roguelike-dungeons-2-s2-step4.jpg",
+          "see": "The hero stops exactly at the wall.",
+          "caption": [
+            "The hero stops exactly at the wall. No physics is needed for that. And the corridors lead through the whole dungeon."
+          ]
         }
       ],
-      "check": "You can reach every room.",
+      "check": "Press N, and walk again. The hero always begins in the first room on the left.",
       "mistakes": [
         {
-          "problem": "No tiles appear.",
-          "fix": "Check the source id (0) and atlas coordinates match your TileSet."
+          "problem": "The hero walks through walls.",
+          "fix": "cell is changed before the question. Ask for next first."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The hero does not move at all.",
+          "fix": "The function changes next, but not cell. Only cell is drawn."
         }
       ]
     }
@@ -344,41 +102,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In our Visual Editor, what should you see when “connect rooms with corridors” works?",
+      "prompt": "ground is a dictionary with all cells. How does the game notice a wall?",
       "options": [
-        "The player falls through a gap.",
-        "The player can walk from the first room to the last.",
-        "Each case study fits on one page."
+        "The cell is not in it",
+        "The hero touches a body",
+        "The cell has the word wall"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The player can walk from the first room to the last.",
-      "review": 3
+      "correct": 0,
+      "explanation": "What is not ground is a wall. Nobody has to store it.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
+      "prompt": "In Godot, where do you find step?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play"
+        "Script editor",
+        "Project ▸ Project Settings ▸ Application ▸ Run ▸ Main Scene",
+        "Script ▸ run.gd ▸ step"
       ],
-      "correct": 1,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Godot: Script ▸ run.gd ▸ step. It is in the Script.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Look at run.gd. It knows the rules, and where the hero is. main.gd calls step for each arrow key.",
+        "Work out the next cell. Go there only if it has ground.",
+        "Press F6, and hold an arrow key.",
+        "Walk into a wall, and then through all rooms."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Look at run.gd. It knows the rules, and where the hero is. main.gd calls step for each arrow key. 2. Work out the next cell. Go there only if it has ground. 3. Press F6, and hold an arrow key. 4. Walk into a wall, and then through all rooms.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-2-s2.zip"
 }

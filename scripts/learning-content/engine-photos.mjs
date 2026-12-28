@@ -577,7 +577,7 @@ export const coursePhotos = {
   "optimization-performance": u("profiler"),
   "building-a-game-dev-portfolio": u("project-settings-player"),
   "puzzle-game-design": r("event-graph"),
-  "roguelike-dungeons": u("tile-palette"),
+  "roguelike-dungeons": "/learning/tasks/roguelike-dungeons-3-s1.jpg",
   "boss-battle-design": r("ai-controller"),
   "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",
   "tilemaps-world-building": r("tile-map-editor"),

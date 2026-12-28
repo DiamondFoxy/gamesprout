@@ -1,0 +1,54 @@
+intro: A roguelike builds a new world for every run, and when you die, you begin again. In this course, you write one yourself: rooms and corridors from a single number, loot by chance, monsters that find you, light and memory, and a dungeon of the day. At the end, a program plays your game a hundred times, and tells you whether it is fair.
+learn: Build a dungeon from a seed, so that it can be repeated | Find out how far every cell is, and use it for stairs, checks and monsters | Give loot and monsters their chances, and repair bad luck | Write a game with turns, sight and memory | Let a program play, and balance the game with its numbers
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps | A keyboard with arrow keys
+before: You know loops, functions, arrays and dictionaries, for example from GDScript for Beginners | Level Design 101 is a good addition, but not needed
+# Rooms from a number | 1-2 | seed | seed, procedural-generation, random-number
+what: A seed is the first link of a chain of random numbers. The same seed builds the same rooms and corridors, on every computer.
+when: Use a seed from the very first line. Adding it later means looking for every random number in the game.
+how: Try places for rooms, and keep the free ones. Sort them, and join each room to the one before it.
+stuck: The same number gives another dungeon? Something asks the common dice, and not the ones of the dungeon.
+fast: Look at fifty dungeons in a minute, and write down the numbers of the ugly ones. They are your test cases.
+sum: Same seed, same dungeon | Random work needs a limit | A chain of rooms forgets nobody
+work: Find the ugliest dungeon between number 1 and 50. Write down what is wrong with it, and one rule that would repair it.
+# A dungeon that works | 3-4 | loot-table | pathfinding, probability, loot-table
+what: A wave tells how far each cell is. With it, you check whether everything can be reached, and find the best place for the stairs. Shares decide what lies on the way.
+when: Check it before you add anything else. Loot in a room without a door helps nobody.
+how: Take the oldest cell out of a queue, and add its new neighbors. For loot, add up the shares, throw, and take away.
+stuck: The wave never ends? It visits cells twice. A find never appears? Look at the first and the last number of your throw.
+fast: Let the computer build a thousand dungeons, and count. It finds what you would never see.
+sum: No number, no way | Shares make things rare | Throw the dice, and then repair cruel luck
+work: Take a game that you like, and guess the shares of five finds. Then look at how often you found them.
+# Monsters and choices | 5-6 | difficulty-curve | difficulty-scaling, difficulty-curve, reward
+what: Everybody acts once after each step. Monsters follow the wave back to you, and each depth has points to buy more of them.
+when: Add monsters when you can walk through the whole dungeon. Add gifts when dying has become common.
+how: Walking into a monster is an attack. One wave from the hero is enough for all. At the stairs, offer two gifts, and let the player think.
+stuck: Every fight feels the same? Change the place, and not the monster. A corridor, a corner and a hall are three fights.
+fast: Change the costs and the points before you draw new monsters.
+sum: No step, no time | One wave for all monsters | A good choice has no answer that is always right
+work: Draw a room, and place three rats and a door in it. Show how the hero can win without being bitten twice.
+# Fog, days and numbers | 7-8 | fog-of-war | fog-of-war, line-of-sight, determinism
+what: Light shows what is true now, and memory shows what you know. A date gives everybody the same dungeon, and a program tests all of it.
+when: Add fog when the dungeon is worth being discovered. Let the program play after every change of a number.
+how: Go from the hero to a cell, and stop at a wall. Keep every cell that was seen. Turn the date into a seed.
+stuck: The game is too hard, but you do not know where? Count on which depth the runs end.
+fast: Keep rules and pictures apart. Then a hundred runs need seconds, and not a day.
+sum: Light is true, and memory can be wrong | One date, one dungeon | Measure, change one number, measure again
+work: Guess what happens when the hero starts with 15 hearts. Write it down, let the program play, and compare.
+? What does a seed do? | It gives the same random numbers again | It makes the numbers more random | It saves the finished dungeon | The list of numbers always begins at the same place. | 1
+? Two places use randi_range: one with dice. and one without. What happens? | One part of the dungeon is different each time | Everything is always the same | The game does not start | The common dice have another seed. | 1
+? Why do you try only a limited number of places for rooms? | Perhaps no free place is left | More rooms are forbidden | Rooms need time to load | Without a limit, the game could hang. | 1
+? Each room is joined to the one before it. What follows from that? | Every room can be reached | Every room has four doors | The first room is the biggest | A chain leaves nobody out. | 2
+? How does the hero notice a wall on the grid? | The cell has no ground | It touches a physics body | The wall has a script | One question to the dictionary is enough. | 2
+? Which cell does the wave look at next? | The one that waits longest | The one that was added last | The one nearest to the stairs | So the numbers grow evenly, and the way is the shortest. | 3
+? Where do the stairs belong in this game? | Where the way from the start is longest | In the middle of the screen | In the biggest room | So players see the whole level. | 3
+? Coins have 6 shares, potions 2, swords 1. Which chance does a potion have? | 2 of 9 | 2 of 6 | 1 of 2 | Add up all shares first. | 4
+? One dungeon of twelve has no potion. What do you do? | Add one only where it is missing | Add one to every dungeon | Tell players to try again | So the lucky dungeons stay as they are. | 4
+? How do monsters find the way around corners? | They go to smaller numbers of the wave | They walk straight to the hero | They remember every corner | The wave begins at the hero, and knows all walls. | 5
+? A depth has 3 points. Rats cost 1, bats 2, ogres 4. What can wait there? | A bat and a rat | An ogre | Two bats | 2 + 1 is 3. | 6
+? Why is a floor drawn in dark blue? | The hero has seen it, but does not see it now | It is a wall | A monster stands on it | That is the memory of the map. | 7
+? How does everybody get the same dungeon of the day? | The date is turned into a seed | A server sends the map | The game has 365 maps | No connection is needed for that. | 8
+? The program wins more often after a change. What do you know now? | The game became easier for the program | People will like it more | The game has no more mistakes | It compares versions. How a game feels, only people can tell. | 8
+project: Your own dungeon | roguelike-dungeons-8-s2
+brief: Build a roguelike in which a run takes five to ten minutes, and in which no run is like the one before. Take the finished dungeon as a start, or your own project.
+must: Every dungeon can be built again from its number | A test with 1,000 dungeons that finds places nobody can reach | At least five finds with shares, and one rule against bad luck | At least four monsters that differ in more than their hearts | A choice after each level, with at least five different gifts | Light and memory, or another reason to explore | A dungeon of the day with a saved best result | Numbers from 100 runs of a program, before and after one change
+extra: Rooms with a theme, such as a library or a treasure behind three ogres | A shop that takes the coins | Monsters that run away when they are hurt

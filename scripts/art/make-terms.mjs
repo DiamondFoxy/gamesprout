@@ -830,6 +830,15 @@ export const diagrams = {
     text(550, 316, "finish", G) +
     path("M560 210 V130 L590 142 L560 154", G, 4) +
     dot(100, 262, G, 10),
+  seed:
+    box(40, 140, 100, 70, "7", G) +
+    arrow(148, 175, 206, 175) +
+    ["5", "2", "6", "1", "3"]
+      .map((number, i) => box(214 + i * 76, 145, 64, 60, number, B))
+      .join("") +
+    text(90, 118, "seed", G) +
+    text(398, 118, "always the same numbers", B) +
+    text(398, 250, "size, place, loot, monsters", D, 18),
   inventory:
     [
       ["wood", "10", G],

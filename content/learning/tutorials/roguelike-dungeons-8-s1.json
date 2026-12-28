@@ -1,0 +1,150 @@
+{
+  "id": "roguelike-dungeons-8-s1",
+  "kind": "tutorial",
+  "title": "The daily dungeon: The dungeon of the day",
+  "parent": "roguelike-dungeons-8",
+  "order": 1,
+  "what": {
+    "goal": "Make a number from the date, and save the best depth of each dungeon.",
+    "why": "All players of a day play the same dungeon. Now they can talk about it, without any server.",
+    "result": "A daily dungeon, and a best result that is still there tomorrow.",
+    "image": "/learning/tasks/roguelike-dungeons-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Daily seed",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_key_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-8-s1-step2.jpg",
+      "notes": "Only the best depth is saved, and not the run. In a roguelike, a hero who died is gone. That is why each step counts.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, turn the date into a number with hash, for the key D.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tKEY_D:\n\t\t\tnumber = Time.get_date_string_from_system().hash() % 10000\n\t\t\tstart()"
+          },
+          "caption": [
+            "The date is the same for everybody. hash makes a number out of it, and so all players get the same dungeon today."
+          ]
+        },
+        {
+          "action": "Write save_best. It reads the old results, and keeps the better one.",
+          "where": "Script ▸ main.gd ▸ save_best",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func save_best():\n\tvar best := {}\n\tif FileAccess.file_exists(FILE):\n\t\tbest = JSON.parse_string(FileAccess.get_file_as_string(FILE))\n\tvar before := int(best.get(str(number), 0))\n\tbest[str(number)] = maxi(before, run.depth)"
+          },
+          "caption": [
+            "A hero who died is gone. But the best depth of each dungeon should stay. Read the old list, and keep the better number."
+          ]
+        },
+        {
+          "action": "Save the list, and show the best depth.",
+          "where": "Script ▸ main.gd ▸ save_best",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify(best))\n\t$Screen/End.text += \"\\nBest of dungeon %d: depth %d\" % [number, best[str(number)]]"
+          },
+          "caption": ["Then save it, and show it."]
+        },
+        {
+          "action": "Call it in refresh, when the run is over.",
+          "where": "Script ▸ main.gd ▸ refresh",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Screen/End.visible = run.over\n\tif run.over:\n\t\tsave_best()"
+          },
+          "caption": ["That happens when a run is over."]
+        },
+        {
+          "action": "Press F6, press D, and play until the end.",
+          "where": "Game window ▸ key D",
+          "image": "/learning/photo/godot/roguelike-dungeons-8-s1-1.jpg",
+          "see": "Your depth, and the best one of this dungeon.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Close the game, start it, and press D. It is the same dungeon again, until midnight.",
+      "mistakes": [
+        {
+          "problem": "Two friends get different dungeons.",
+          "fix": "They have different versions of the game, or it is already tomorrow where one of them lives."
+        },
+        {
+          "problem": "The best result becomes worse.",
+          "fix": "maxi is missing. Without it, the last run wins, and not the best one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How do all players get the same daily dungeon without a server?",
+      "options": [
+        "The date is the same for everybody",
+        "The game sends it by mail",
+        "There is only one dungeon"
+      ],
+      "correct": 0,
+      "explanation": "The same date gives the same number, and this gives the same dungeon.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Daily seed?",
+      "options": [
+        "Debug ▸ Customize Run Instances…",
+        "Script editor",
+        "Script ▸ main.gd ▸ _unhandled_key_input"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_key_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, turn the date into a number with hash, for the key D.",
+        "Write save_best. It reads the old results, and keeps the better one.",
+        "Save the list, and show the best depth.",
+        "Call it in refresh, when the run is over."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, turn the date into a number with hash, for the key D. 2. Write save_best. It reads the old results, and keeps the better one. 3. Save the list, and show the best depth. 4. Call it in refresh, when the run is over.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-8-s1.zip"
+}

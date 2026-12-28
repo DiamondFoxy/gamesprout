@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 642   |
-| Recorded task videos                             | 412   |
-| Checked task videos                              | 412   |
-| Tasks without a video                            | 230   |
+| Tasks                                            | 652   |
+| Recorded task videos                             | 428   |
+| Checked task videos                              | 428   |
+| Tasks without a video                            | 224   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -62,6 +62,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `level-design-101-7-s2`: Testing: Repair the worst place (61 s)
 - `level-design-101-8-s1`: The finished level: Dress the level (70 s)
 - `level-design-101-8-s2`: The finished level: Build a finale (61 s)
+- `roguelike-dungeons-1-s1`: Rooms from a seed: One number, one dungeon (45 s)
+- `roguelike-dungeons-1-s2`: Rooms from a seed: Rooms that do not touch (41 s)
+- `roguelike-dungeons-2-s1`: Corridors and steps: Dig corridors (40 s)
+- `roguelike-dungeons-2-s2`: Corridors and steps: Walk on the grid (33 s)
+- `roguelike-dungeons-3-s1`: The wave: A wave through the dungeon (48 s)
+- `roguelike-dungeons-3-s2`: The wave: Stairs far away (41 s)
+- `roguelike-dungeons-4-s1`: Loot and luck: Loot by chance (58 s)
+- `roguelike-dungeons-4-s2`: Loot and luck: Luck with a net (49 s)
+- `roguelike-dungeons-5-s1`: Turns and hunters: Take turns and fight (66 s)
+- `roguelike-dungeons-5-s2`: Turns and hunters: Monsters that find you (46 s)
+- `roguelike-dungeons-6-s1`: Deeper and stronger: Deeper means harder (47 s)
+- `roguelike-dungeons-6-s2`: Deeper and stronger: A gift at the stairs (58 s)
+- `roguelike-dungeons-7-s1`: Light and memory: See only what is near (50 s)
+- `roguelike-dungeons-7-s2`: Light and memory: Remember where you were (39 s)
+- `roguelike-dungeons-8-s1`: The daily dungeon: The dungeon of the day (49 s)
+- `roguelike-dungeons-8-s2`: The daily dungeon: Let a program play (94 s)
 - `inventory-crafting-1-s1`: Items as data: Describe an item (63 s)
 - `inventory-crafting-1-s2`: Items as data: Lay items on the ground (54 s)
 - `inventory-crafting-2-s1`: Stacks: Stack equal items (44 s)

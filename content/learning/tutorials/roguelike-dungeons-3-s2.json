@@ -1,342 +1,108 @@
 {
   "id": "roguelike-dungeons-3-s2",
   "kind": "tutorial",
-  "title": "Fair runs: Test and improve",
+  "title": "The wave: Stairs far away",
   "parent": "roguelike-dungeons-3",
   "order": 2,
   "what": {
-    "goal": "Test your “keep every run fair” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested keep every run fair result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/tile-palette.jpg",
+    "goal": "Put the stairs on the cell with the longest way.",
+    "why": "Stairs beside the start end a level after two steps. Then nobody sees what you built.",
+    "result": "Stairs that make you walk through the whole dungeon.",
+    "image": "/learning/tasks/roguelike-dungeons-3-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Fair runs: Keep every run fair"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "The farthest cell",
+      "breadcrumb": [["Script", "dungeon.gd", "find_stairs"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-3-s2-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Enemies increase with depth and a refill is always available.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "Enemies increase with depth and a refill is always available."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Node ▸ Health Bar ▸ Add node.",
-          "where": "Node ▸ Health Bar ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Enemies increase with depth and a refill is always available.",
-      "mistakes": [
-        {
-          "problem": "The first floor is already too hard.",
-          "fix": "Start the enemy count at 1 and add one per floor."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Enemy count follows the curve and every floor has a health pickup.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Enemy count follows the curve and every floor has a health pickup.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Enemy count follows the curve and every floor has a health pickup.",
-      "mistakes": [
-        {
-          "problem": "The curve returns 0.",
-          "fix": "Add keys at both ends of the curve in the curve editor."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Deeper floors spawn more enemies and always one pickup.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Deeper floors spawn more enemies and always one pickup.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Deeper floors spawn more enemies and always one pickup.",
-      "mistakes": [
-        {
-          "problem": "Fractional enemy counts.",
-          "fix": "Round the float to an integer before the loop."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Enemy count grows with depth and every floor has a pickup.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Press F6, and look at some dungeons with N.",
+          "where": "Game window ▸ key N",
+          "image": "/learning/photo/godot/roguelike-dungeons-3-s2-1.jpg",
+          "see": "The stairs lie anywhere, and sometimes beside the hero.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "action": "In find_stairs, ask for all distances from the start.",
+          "where": "Script ▸ dungeon.gd ▸ find_stairs",
+          "image": "/learning/photo/godot/roguelike-dungeons-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar far := distances(start)\n\tstairs = start"
+          },
+          "caption": [
+            "Start the wave at the beginning of the level. Now you know how far each cell is."
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Enemy count grows with depth and every floor has a pickup."
+          "action": "Keep the cell with the highest number.",
+          "where": "Script ▸ dungeon.gd ▸ find_stairs",
+          "image": "/learning/photo/godot/roguelike-dungeons-3-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor cell in far:\n\t\tif far[cell] > far[stairs]:\n\t\t\tstairs = cell"
+          },
+          "caption": [
+            "Look at all of them, and keep the one with the highest number."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Press F6. Press W to see the wave, and N for more dungeons.",
+          "where": "Game window ▸ key W",
+          "image": "/learning/photo/godot/roguelike-dungeons-3-s2-2.jpg",
+          "see": "The stairs stand on the highest number.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Walk down the stairs.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/roguelike-dungeons-3-s2-step5.jpg",
+          "see": "Depth 2, and a new dungeon.",
+          "caption": [
+            "Walk there, and you see all of it on your way. Then the next level begins."
+          ]
         }
       ],
-      "check": "Enemy count grows with depth and every floor has a pickup.",
+      "check": "In 1,000 dungeons that we tested, the way was always 15 steps or longer.",
       "mistakes": [
         {
-          "problem": "sample() always returns 0.",
-          "fix": "Curves sample from 0 to 1, so divide depth by the maximum depth."
+          "problem": "The stairs are always on the start.",
+          "fix": "The comparison is the wrong way round. A new cell has to be farther than the one that you have."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The stairs are far away in a straight line, but near on foot.",
+          "fix": "distance_to ignores walls. Use the numbers of the wave."
         }
       ]
     }
@@ -344,41 +110,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unity, what should you see when “keep every run fair” works?",
+      "prompt": "Why is the wave better than a ruler for finding the farthest cell?",
       "options": [
-        "The curve returns 0.",
-        "Enemy count follows the curve and every floor has a health pickup.",
-        "The boss flashes red and plays a sound 0.5 s before each attack."
+        "It walks around walls",
+        "It is always the shorter number",
+        "A ruler works only in 3D"
       ],
-      "correct": 1,
-      "explanation": "Expected result: Enemy count follows the curve and every floor has a health pickup.",
+      "correct": 0,
+      "explanation": "Two rooms can lie side by side, and still be a long walk apart.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you start a test run?",
+      "prompt": "In Godot, where do you find The farthest cell?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "Script editor",
+        "Script ▸ dungeon.gd ▸ find_stairs",
+        "Inspector ▸ NavigationAgent3D ▸ Avoidance"
       ],
-      "correct": 0,
-      "explanation": "Our Visual Editor: Create ▸ Your project ▸ Play (Play).",
-      "review": 2
+      "correct": 1,
+      "explanation": "Godot: Script ▸ dungeon.gd ▸ find_stairs. It is in the Script.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6, and look at some dungeons with N.",
+        "In find_stairs, ask for all distances from the start.",
+        "Keep the cell with the highest number.",
+        "Press F6. Press W to see the wave, and N for more dungeons."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and look at some dungeons with N. 2. In find_stairs, ask for all distances from the start. 3. Keep the cell with the highest number. 4. Press F6. Press W to see the wave, and N for more dungeons.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-3-s2.zip"
 }

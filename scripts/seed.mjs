@@ -1,5 +1,6 @@
 import { makeExercises, makeQuestions } from "./seed-checks.mjs";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync } from "node:fs";
+import { writeFileSync } from "./write.mjs";
 import { glossaryTerms } from "./glossary.mjs";
 import { coursePhotos } from "./learning-content/engine-photos.mjs";
 import { termPictures } from "./learning-content/term-pictures.mjs";

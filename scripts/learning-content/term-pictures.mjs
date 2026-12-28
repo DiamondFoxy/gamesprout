@@ -149,6 +149,13 @@ const courses = {
     gravity: "6-s2",
     "continuous-collision-detection": "7-s1",
   },
+  "roguelike-dungeons": {
+    "procedural-generation": "2-s1",
+    probability: "4-s1",
+    "difficulty-scaling": "6-s1",
+    determinism: "8-s1",
+    roguelike: "8-s2",
+  },
   "inventory-crafting": {
     instance: "1-s2",
     serialization: "8-s1",

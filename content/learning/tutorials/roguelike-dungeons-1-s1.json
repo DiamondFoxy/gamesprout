@@ -1,268 +1,109 @@
 {
   "id": "roguelike-dungeons-1-s1",
   "kind": "tutorial",
-  "title": "Seeded rooms: Generate rooms from a seed",
+  "title": "Rooms from a seed: One number, one dungeon",
   "parent": "roguelike-dungeons-1",
   "order": 1,
   "what": {
-    "goal": "Place random rooms on a grid using a seed, so the same seed always builds the same dungeon.",
-    "why": "Seeds make random levels repeatable. You can share a good seed, and reproduce a bug a player found.",
-    "result": "A dungeon of 6 random rooms that is identical every time you use the same seed.",
-    "image": "/learning/photo/unity/tile-palette.jpg",
+    "goal": "Let a number decide everything that is random in a dungeon.",
+    "why": "Without it, you can never see a mistake twice. With it, you find the same dungeon again, and two friends can play the same one.",
+    "result": "Number 7 always gives the same rooms, and number 8 gives other ones.",
+    "image": "/learning/tasks/roguelike-dungeons-1-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know loops, functions, arrays and dictionaries in GDScript, for example from GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Random node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Random", "Add node"],
-        ["Create", "Your project", "Node", "Spawn", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "Our editor's Random has no seed, so runs differ. In the engines below, the seed makes them repeat.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Random.InitState",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Script",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html",
-      "highlight": [
-        {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Random Stream",
-      "breadcrumb": [["My Blueprint", "Variables", "+", "Random Stream"]],
-      "panel": "My Blueprint panel",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/random-streams-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "RandomNumberGenerator",
-      "breadcrumb": [["Scene dock", "Right-click node", "Attach Script"]],
-      "panel": "Script editor",
-      "image": "/learning/where/godot-script-editor.svg",
-      "notes": "",
+      "name": "Seed",
+      "breadcrumb": [["Script", "dungeon.gd", "build"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/roguelike-dungeons-1-s1-step3.jpg",
+      "notes": "Dice in a computer are not really random. They calculate a long list of numbers, and the seed says where the list begins.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_randomnumbergenerator.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Add On Start.",
-          "where": "Node ▸ On Start ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect Random (1 to 4) to choose a room position.",
-          "where": "Node ▸ Random ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect Spawn to place a room tile at that position, six times.",
-          "where": "Node ▸ Spawn ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play twice and compare.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Rooms appear in different places each run.",
-      "mistakes": [
-        {
-          "problem": "Rooms overlap.",
-          "fix": "Space positions by a full room width so two rooms never share a cell."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create a DungeonGenerator script with a public int seed.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Call Random.InitState(seed), then pick 6 grid cells.",
-          "where": "Script",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "Random.InitState(seed);\nvar cells = new HashSet<Vector2Int>();\nwhile (cells.Count < 6)\n  cells.Add(new Vector2Int(Random.Range(0, 5), Random.Range(0, 5)));\nforeach (var c in cells) Instantiate(roomPrefab, (Vector2)c * 12, Quaternion.identity);"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Assign a room Prefab and press Play twice with the same seed.",
-          "where": "Inspector ▸ DungeonGenerator ▸ Room Prefab",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        }
-      ],
-      "check": "The same seed gives the same layout; a new seed gives a new one.",
-      "mistakes": [
-        {
-          "problem": "Layouts differ with the same seed.",
-          "fix": "Call InitState before any other Random call in the generator."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create BP_Dungeon and add a Random Stream variable.",
-          "where": "My Blueprint ▸ Variables ▸ + ▸ Random Stream",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "On Begin Play, call Set Random Stream Seed with your seed.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "In a loop, use Random Integer in Range from Stream to pick cells and Spawn Actor from Class for each room.",
-          "where": "Event Graph ▸ For Loop",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play twice with the same seed.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The same seed spawns the same rooms.",
-      "mistakes": [
-        {
-          "problem": "Different results each time.",
-          "fix": "Use the From Stream versions of the random nodes, not the plain ones."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Attach a script to a Node2D called Dungeon.",
-          "where": "Scene dock ▸ Right-click node ▸ Attach Script",
-          "image": ""
+          "action": "Press F6, and press R a few times.",
+          "where": "Game window ▸ key R",
+          "image": "/learning/photo/godot/roguelike-dungeons-1-s1-1.jpg",
+          "see": "Dungeon 7 looks different each time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Create a RandomNumberGenerator, set its seed, and pick 6 cells.",
-          "where": "Script editor",
-          "image": "",
+          "action": "Open dungeon.gd, and give the dungeon its own dice.",
+          "where": "Script ▸ dungeon.gd",
+          "image": "/learning/photo/godot/roguelike-dungeons-1-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "@export var seed := 42\nfunc _ready():\n\tvar rng := RandomNumberGenerator.new()\n\trng.seed = seed\n\tfor i in 6:\n\t\tvar room = room_scene.instantiate()\n\t\troom.position = Vector2(rng.randi_range(0, 4), rng.randi_range(0, 4)) * 192\n\t\tadd_child(room)"
-          }
+            "text": "var dice := RandomNumberGenerator.new()"
+          },
+          "caption": ["Give the dungeon dice of its own."]
         },
         {
-          "action": "Run twice with the same seed.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Set the seed of the dice at the start of build.",
+          "where": "Script ▸ dungeon.gd ▸ build",
+          "image": "/learning/photo/godot/roguelike-dungeons-1-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func build(number: int):\n\tdice.seed = number\n\tplace_rooms()"
+          },
+          "caption": [
+            "The seed says where the list of random numbers begins. The same seed always gives the same list."
+          ]
+        },
+        {
+          "action": "Take all random numbers of a room from these dice.",
+          "where": "Script ▸ dungeon.gd ▸ any_room",
+          "image": "/learning/photo/godot/roguelike-dungeons-1-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar size := Vector2i(dice.randi_range(4, 7), dice.randi_range(3, 5))\n\tvar x := dice.randi_range(1, SIZE.x - size.x - 1)\n\tvar y := dice.randi_range(1, SIZE.y - size.y - 1)"
+          },
+          "caption": [
+            "Every random number has to come from these dice, and not from the common ones."
+          ]
+        },
+        {
+          "action": "Press F6. Press R, and then N for the next number.",
+          "where": "Game window ▸ key N",
+          "image": "/learning/photo/godot/roguelike-dungeons-1-s1-2.jpg",
+          "see": "R changes nothing now, and N gives another dungeon.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The same seed builds the same dungeon.",
+      "check": "Write down how dungeon 12 looks. Close the game, start it again, and go to number 12.",
       "mistakes": [
         {
-          "problem": "Rooms stack on one cell.",
-          "fix": "Keep a Dictionary of used cells and skip ones already taken."
+          "problem": "R still changes the dungeon.",
+          "fix": "One randi_range without dice. is left. It uses the common dice of Godot, and they have another seed."
+        },
+        {
+          "problem": "All dungeons look the same.",
+          "fix": "The seed is a fixed number. It has to be the number that build gets."
         }
       ]
     }
@@ -270,40 +111,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why use a seed for a random dungeon?",
+      "prompt": "Two players use the same seed and the same game. What do they get?",
       "options": [
-        "The same seed rebuilds the same dungeon",
-        "It makes the dungeon bigger",
-        "It removes randomness completely"
+        "The same dungeon",
+        "Similar dungeons",
+        "Two different dungeons"
       ],
       "correct": 0,
-      "explanation": "A seed makes random results repeatable, which helps sharing and bug fixing.",
-      "review": 0
+      "explanation": "The same start of the list gives the same numbers.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you find Random node?",
+      "prompt": "In Godot, where do you find Seed?",
       "options": [
-        "Create ▸ Your project ▸ Node ▸ Timer ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Random ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Health Bar ▸ Add node"
+        "Script ▸ slot.gd",
+        "Script ▸ belt.gd",
+        "Script ▸ dungeon.gd ▸ build"
       ],
-      "correct": 1,
-      "explanation": "Our editor: Create ▸ Your project ▸ Node ▸ Random ▸ Add node. It is in the Node list.",
+      "correct": 2,
+      "explanation": "Godot: Script ▸ dungeon.gd ▸ build. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Create a DungeonGenerator script with a public int seed.",
-        "Call Random.InitState(seed), then pick 6 grid cells.",
-        "Assign a room Prefab and press Play twice with the same seed."
+        "Press F6, and press R a few times.",
+        "Open dungeon.gd, and give the dungeon its own dice.",
+        "Set the seed of the dice at the start of build.",
+        "Take all random numbers of a room from these dice."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Create a DungeonGenerator script with a public int seed. 2. Call Random.InitState(seed), then pick 6 grid cells. 3. Assign a room Prefab and press Play twice with the same seed.",
+      "explanation": "In Godot: 1. Press F6, and press R a few times. 2. Open dungeon.gd, and give the dungeon its own dice. 3. Set the seed of the dice at the start of build. 4. Take all random numbers of a room from these dice.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roguelike-dungeons-1-s1.zip"
 }
