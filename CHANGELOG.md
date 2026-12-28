@@ -28,7 +28,7 @@ Fixed:
 - On Linux, the packages bring everything that is needed to play the videos.
 - An older online content update can no longer hide newer lessons.
 
-On Android, Debian and Ubuntu, the update button of version 0.9.12 cannot load a file of this size. Please download 0.9.13 once from this page.
+On Android, Debian and Ubuntu, the update button of version 0.9.12 cannot load a file of this size. Please download 0.9.13 once from this page. The AppImage needs Ubuntu 24.04, Debian 12 or something newer. On Ubuntu 22.04, use the .deb file.
 
 ## 0.9.13 in detail
 
