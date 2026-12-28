@@ -30,6 +30,15 @@ jobs:
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
       - run: gh run download "$RUN" -n game-dev-learning-windows -D packages
+      - name: Let the test look into the app
+        shell: pwsh
+        run: |
+          # The runner has all rights, and WebView2 then reads this only from the registry.
+          foreach ($hive in 'HKLM:','HKCU:') {
+            $policy = "$hive\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+            New-Item -Path $policy -Force | Out-Null
+            New-ItemProperty -Path $policy -Name '*' -Value '--remote-debugging-port=19293' -PropertyType String -Force | Out-Null
+          }
       - name: Portable ZIP
         run: |
           mkdir -p portable proof

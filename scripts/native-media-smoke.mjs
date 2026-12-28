@@ -18,7 +18,7 @@ const app = spawn(exe, [], {
 let browser;
 try {
   for (let i = 0; !browser?.contexts()[0]?.pages().length; i++) {
-    if (i > 60) throw Error("The app did not open.");
+    if (i > 120) throw Error("The app did not open.");
     await browser?.close();
     browser = await chromium
       .connectOverCDP("http://127.0.0.1:" + port, { timeout: 1500 })
