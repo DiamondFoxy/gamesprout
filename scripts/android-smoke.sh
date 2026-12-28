@@ -60,6 +60,33 @@ check_chapters() {
   adb exec-out screencap -p > proof/android-chapter-section.png
   echo "Chapters, sections and the engine menu open on Android"
 }
+# Opens a lesson with the search, and shows its picture and its video. Both lie inside of
+# the APK as files, and not in the program.
+check_lesson_files() {
+  tap "Search[^\"]*"
+  sleep 2
+  adb shell input text "Draw%sa%sgray%slevel"
+  sleep 3
+  adb exec-out screencap -p > proof/android-search.png
+  adb shell input keyevent KEYCODE_ENTER
+  wait_for 'WHAT TO DO'
+  sleep 4
+  adb exec-out screencap -p > proof/android-lesson-1.png
+  for number in 2 3 4 5 6 7 8 9 10 11 12; do
+    adb shell input swipe 160 460 160 200 400
+    sleep 2
+    adb exec-out screencap -p > "proof/android-lesson-$number.png"
+    if tap "Play"; then
+      sleep 7
+      adb exec-out screencap -p > proof/android-video.png
+      dump > proof/android-video.xml
+      echo "Pressed Play in part $number"
+      return 0
+    fi
+  done
+  echo "Did not find the video"
+  return 1
+}
 apk="$(find android-bundles -name 'app_*.apk' ! -name '*-debug.apk' ! -name '*_*_*.apk' -print -quit)"
 if [ -z "$apk" ]; then apk="$(find android-bundles -name '*-debug.apk' -print -quit)"; fi
 test -n "$apk"
@@ -83,6 +110,7 @@ for attempt in {1..50}; do
       adb exec-out screencap -p > proof/android-api34.png
       test -s proof/android-api34.png
       check_chapters
+      check_lesson_files
       exit 0
     fi
   fi
