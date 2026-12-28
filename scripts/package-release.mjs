@@ -94,6 +94,8 @@ function android(debug) {
       "android",
       "build",
       "--apk",
+      "--config",
+      "src-tauri/media.tauri.json",
       "--target",
       ...targets,
       ...(debug ? ["--debug"] : []),
@@ -216,10 +218,13 @@ function build(goal) {
       outputFile("msi/*" + version + "*.msi"),
       "app_" + version + "_x64.msi",
     );
-    copy(
-      resolve("src-tauri/target/release/game-dev-learning.exe"),
-      "app_" + version + "_x64-standalone.exe",
-    );
+    // Without a setup, the program needs its folder "media" beside it. Windows has tar.
+    const portable = join(output, "app_" + version + "_x64-portable.zip");
+    run("tar", [
+      ...["-a", "-c", "-f", portable, "-C", "src-tauri/target/release"],
+      ...["game-dev-learning.exe", "media"],
+    ]);
+    console.log(portable);
   } else if (goal === "deb") {
     const arch = process.arch === "arm64" ? "arm64" : "amd64";
     copyWithSignature(

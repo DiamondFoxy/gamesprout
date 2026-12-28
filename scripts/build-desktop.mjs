@@ -2,7 +2,10 @@ import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
-const args = process.argv.slice(2);
+// Videos and pictures are installed beside the program.
+const args = process.argv
+  .slice(2)
+  .concat("--config", "src-tauri/media.tauri.json");
 if (process.env.TAURI_SIGNING_PRIVATE_KEY) {
   const config = spawnSync(process.execPath, ["scripts/updater-config.mjs"], {
     stdio: "inherit",

@@ -24,7 +24,10 @@ Fixed:
 
 - Progress is saved properly again on computers and phones. Since 0.9.5, nothing more reached the app's database after your first passed tutorial or chapter check. The app kept it in a second place, and moves it back when you open this version.
 - Please make a new backup. Backups from 0.9.5 to 0.9.12 can miss progress for that reason, and those versions also refused to restore good backups.
+- In the installed app, jumping within a video no longer starts it again from the beginning.
 - An older online content update can no longer hide newer lessons.
+
+On Android, Debian and Ubuntu, the update button of version 0.9.12 cannot load a file of this size. Please download 0.9.13 once from this page.
 
 ## 0.9.13 in detail
 

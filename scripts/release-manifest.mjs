@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import {
-  copyFileSync,
   existsSync,
   globSync,
+  linkSync,
   mkdirSync,
   readFileSync,
   writeFileSync,
@@ -52,7 +52,8 @@ for (const entry of globSync("**/*", { cwd: root })) {
     !original.includes("aarch64")
       ? "arm64-" + original
       : original;
-  copyFileSync(join(root, file), join(output, name));
+  // The files are too large to keep them twice.
+  linkSync(join(root, file), join(output, name));
   if (!file.endsWith(".sig")) continue;
   const arch = file.startsWith("game-dev-learning-linux-arm64/")
     ? "aarch64"
@@ -97,7 +98,7 @@ writeFileSync(
 
 const downloads = {};
 for (const [key, file] of Object.entries({
-  "windows-portable-x86_64": `app_${version}_x64-standalone.exe`,
+  "windows-portable-x86_64": `app_${version}_x64-portable.zip`,
   "debian-x86_64": `app_${version}_amd64.deb`,
   "debian-aarch64": `app_${version}_arm64.deb`,
   "rpm-x86_64": `app_${version}_x86_64.rpm`,

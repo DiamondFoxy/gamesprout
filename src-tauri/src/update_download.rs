@@ -71,7 +71,9 @@ pub async fn download_verified_release(app: tauri::AppHandle, version: String) -
         .ok_or("This device does not use the Debian, RPM or Android download flow.")?;
     let prefix = format!("{RELEASES}v{version}/");
     let client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(180))
+        // An installer has hundreds of megabytes, so only a pause ends the download.
+        .connect_timeout(Duration::from_secs(30))
+        .read_timeout(Duration::from_secs(60))
         .build().map_err(|_| "Could not initialize downloads.")?;
     let mut checks = client.get(format!("{prefix}SHA256SUMS.txt")).send().await
         .and_then(reqwest::Response::error_for_status)
@@ -96,7 +98,7 @@ pub async fn download_verified_release(app: tauri::AppHandle, version: String) -
     let mut received = 0usize;
     while let Some(chunk) = response.chunk().await.map_err(|_| "The installer download was interrupted.")? {
         received += chunk.len();
-        if received > 256 * 1024 * 1024 {return Err("The installer was unexpectedly large.".into());}
+        if received > 2048 * 1024 * 1024 {return Err("The installer was unexpectedly large.".into());}
         sha.update(&chunk);
         file.write_all(&chunk).map_err(|_| "Could not save the installer.")?;
     }

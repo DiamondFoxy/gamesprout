@@ -14,6 +14,7 @@ mod software;
 #[cfg(desktop)]
 mod vscode;
 mod local_accounts;
+mod media;
 mod local_sessions;
 mod local_support;
 mod ai_chats;
@@ -49,7 +50,8 @@ fn restart_after_update(app: tauri::AppHandle) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let context = tauri::generate_context!();
+    let mut context = tauri::generate_context!();
+    media::add(&mut context);
     let app = tauri::Builder::default().manage(local_accounts::LocalSession::default());
     #[cfg(desktop)]
     let app = app.plugin(tauri_plugin_single_instance::init(

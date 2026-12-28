@@ -33,6 +33,7 @@ import {
   useWatched,
   type Mark,
 } from "./store";
+import { useWholeFile, type Source } from "./whole-file";
 import "./video.css";
 
 export type Cue = { from: number; text: string };
@@ -41,7 +42,7 @@ type Props = {
   /** Names the video in the saved progress, so it must never change. */
   id: string;
   title: string;
-  sources: { src: string; type?: string }[];
+  sources: Source[];
   poster?: string;
   /** Seconds, when known before the video is loaded. */
   length?: number;
@@ -72,7 +73,7 @@ export function VideoPlayer(props: Props) {
 function Player({
   id,
   title,
-  sources,
+  sources: files,
   poster,
   length = 0,
   cues = [],
@@ -85,6 +86,7 @@ function Player({
   children,
   owner,
 }: Props & { owner?: string }) {
+  const sources = useWholeFile(files);
   const video = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLOListElement>(null);
