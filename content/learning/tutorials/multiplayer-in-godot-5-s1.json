@@ -1,0 +1,160 @@
+{
+  "id": "multiplayer-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "The server decides: Let the server count",
+  "parent": "multiplayer-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Collect stars in a race, with one computer that decides who got them.",
+    "why": "Two windows never see the same moment. If both counted, both players would get the same star.",
+    "result": "Stars that appear and vanish everywhere, and points that are always the same.",
+    "image": "/learning/tasks/multiplayer-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "is_server",
+      "breadcrumb": [["Script", "star.gd", "multiplayer.is_server"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_multiplayerapi.html#class-multiplayerapi-method-is-server",
+      "highlight": [
+        {
+          "label": "Only on the server",
+          "box": [23.83, 29.86, 31.88, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write the script of the star. Look for the line that asks who is the server.",
+          "where": "Script ▸ star.gd",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "signal taken(id: int)\n\nfunc _ready():\n\tif multiplayer.is_server():\n\t\tbody_entered.connect(_on_body_entered)\n\nfunc _on_body_entered(body: Node2D):\n\tif not is_queued_for_deletion():\n\t\tqueue_free()\n\t\ttaken.emit(body.name.to_int())"
+          },
+          "caption": [
+            "Two players touch a star at the same moment. Who gets it? One computer has to decide, and that is the server."
+          ]
+        },
+        {
+          "action": "Read it: only the server listens to the touch, and removes the star.",
+          "where": "Script ▸ star.gd",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Only on the server",
+              "box": [23.83, 29.86, 31.88, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Keep the points in a Dictionary, and spawn stars like players.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func add_star():\n\t$StarSpawner.spawn(Vector2(randf_range(80, 880), randf_range(120, 460)))\n\nfunc make_star(place: Vector2) -> Node:\n\tvar star := STAR.instantiate()\n\tstar.position = place\n\tstar.taken.connect(_on_star_taken)\n\treturn star"
+          },
+          "caption": [
+            "In the main script, points keeps a number for every player. Stars are spawned like players, with their place."
+          ]
+        },
+        {
+          "action": "Let the server count, and send the points to everybody.",
+          "where": "Script ▸ main.gd ▸ _on_star_taken",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_star_taken(id: int):\n\tpoints[id] = points.get(id, 0) + 1\n\tshow_points.rpc(points)\n\tadd_star.call_deferred()\n\n@rpc(\"call_local\", \"reliable\")\nfunc show_points(all: Dictionary):\n\tpoints = all\n\t$Points.text = \"\"\n\tfor player in $Players.get_children():\n\t\t$Points.text += \"%s: %d\\n\" % [player.name, points.get(player.name.to_int(), 0)]"
+          },
+          "caption": [
+            "The server counts, sends the points to everybody, and adds a new star."
+          ]
+        },
+        {
+          "action": "Connect make_star in _ready, call add_star in host, and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s1-2.jpg",
+          "see": "Both windows show the same points.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let both beetles run to the same star. It counts only for one, and both windows agree for which one.",
+      "mistakes": [
+        {
+          "problem": "Red text: Can't change this state while flushing queries.",
+          "fix": "A star was added during a touch. add_star.call_deferred() waits until Godot is done with it."
+        },
+        {
+          "problem": "The guest runs through the star, and it vanishes a moment later.",
+          "fix": "That is the way to the server and back. Hide the star at once in the own window, and let the server count."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who notices that a beetle touched a star?",
+      "options": [
+        "Only the server",
+        "The window of the beetle",
+        "Both windows, and then they compare"
+      ],
+      "correct": 0,
+      "explanation": "One place decides, so there is only one answer.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find is_server?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ player.gd",
+        "Script ▸ star.gd ▸ multiplayer.is_server"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ star.gd ▸ multiplayer.is_server. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write the script of the star. Look for the line that asks who is the server.",
+        "Read it: only the server listens to the touch, and removes the star.",
+        "Keep the points in a Dictionary, and spawn stars like players.",
+        "Let the server count, and send the points to everybody."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write the script of the star. Look for the line that asks who is the server. 2. Read it: only the server listens to the touch, and removes the star. 3. Keep the points in a Dictionary, and spawn stars like players. 4. Let the server count, and send the points to everybody.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-5-s1.zip"
+}

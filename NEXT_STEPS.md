@@ -2,15 +2,15 @@
 
 ## Exact next task
 
-Complete the course about multiplayer. Its category has no complete course yet, and Godot has a recorder.
+Complete Game Design Basics. The category fundamentals has four courses and none of them is complete, and beginners start here.
 
-1. Look at the lessons of Multiplayer Basics in `scripts/learning-content/tutorials-net.mjs`. Decide whether they get videos in Godot, or whether a new course Multiplayer in Godot is clearer, with 8 lessons and two tasks each.
-2. Plan the lessons: a server and a client on one computer, joining, a player for everybody, moving without cheating, calls between computers, positions that arrive late, hits decided by the server, and leaving or losing the connection. End with a small game for two.
-3. Two copies of the game have to be filmed beside each other. `film.mjs` can already put windows on top of the picture. Use only this computer (127.0.0.1), and no other server.
-4. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing.
+1. Read its three lessons in `scripts/learning-content/tutorials-a.mjs`. They show every engine and have no videos. Decide whether they stay, and which lessons are missing. Do not repeat Plan Your Game, which covers the idea, the core loop on paper, features, milestones and tests with people.
+2. Plan 8 lessons with two tasks each around one small game in Godot, in which the learner changes numbers and rules and feels the difference: risk and reward, difficulty, feedback, fair chances, teaching without text, pacing, meaningful choices, and a final version.
+3. Record the videos with English and Arabic subtitles, and make the projects to download.
+4. Write `content/courses/game-design-basics.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing.
 5. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program.
 
-Seven other categories have no complete course either: fundamentals, programming, Unity, Unreal, GameMaker, Clickteam and publishing. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. The engines among them need their own recorder.
+Six other categories have no complete course either: programming, Unity, Unreal, GameMaker, Clickteam and publishing. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. The engines among them need their own recorder.
 
 Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
@@ -24,4 +24,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 078.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 079.

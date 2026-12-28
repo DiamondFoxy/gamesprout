@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 078 (28 December 2026)
+
+**Multiplayer in Godot**
+
+- A new course with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8: two windows, host and join, spawning, ownership, a shared position, smooth movement, calls, a chat, a server that counts and checks, ping, prediction, leaving, joining late, a lobby, and a round with a winner.
+- The recorder can now film two windows of a game beside each other, and use both at the same time.
+- Every task has a project to download, at its start and at its end. The beetles, the garden and the stars were drawn for this course. The server only listens on this computer.
+- An introduction, 4 chapters, a final test and a final project. This is the 20th complete course, and the first one about multiplayer.
+- A new diagram for the glossary, lobby, and ten terms got a picture from this course.
+
 ## Checkpoint 077 (28 December 2026)
 
 **Plan Your Game**

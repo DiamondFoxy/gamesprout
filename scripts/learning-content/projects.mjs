@@ -17,6 +17,7 @@ import * as sound from "./sound.mjs";
 import * as optimize from "./optimize.mjs";
 import * as worlds from "./worlds.mjs";
 import * as cutscenes from "./cutscenes.mjs";
+import * as multiplayer from "./multiplayer.mjs";
 import * as physics from "./physics.mjs";
 import * as captions from "./captions.mjs";
 import * as characters from "./characters.mjs";
@@ -126,6 +127,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["godot-4-fundamentals", firstGame],
   ["hitboxes-in-godot", hitboxes],
   ["cutscenes-in-godot", cutscenes],
+  ["multiplayer-in-godot", multiplayer],
   ["physics-in-godot", physics],
   ["sound-in-godot", sound],
   ["optimization-in-godot", optimize],

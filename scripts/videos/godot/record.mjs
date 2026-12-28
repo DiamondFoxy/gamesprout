@@ -108,7 +108,7 @@ function soundtrack(folder, { began, seconds, out, sound }) {
   );
 }
 /** Each run of the game is a window on top of the editor. */
-function runs(frames, place) {
+function runs(frames, place, title = "Game window") {
   const list = [];
   for (const frame of frames) {
     const run = list.at(-1);
@@ -122,7 +122,7 @@ function runs(frames, place) {
       from: frames[0].t,
       to: frames.at(-1).t + 0.05,
       place,
-      title: "Game window",
+      title,
     }));
 }
 
@@ -140,6 +140,7 @@ for (const id of ids) {
     renderer = "gl_compatibility",
     has = {},
     sound = false,
+    windows = 1,
   } = await lessonOf(id);
   // Godot remembers choices, so each video starts with fresh settings.
   const own = app + "/editor_data";
@@ -197,6 +198,15 @@ for (const id of ids) {
   execFileSync(exe, ["--headless", "--path", project, "--import"], {
     stdio: "ignore",
   });
+  // Godot keeps the number of windows for each project here.
+  if (windows === 2) {
+    fs.mkdirSync(project + "/.godot/editor", { recursive: true });
+    const none = `{\n"arguments": "",\n"features": "",\n"override_args": false,\n"override_features": false\n}`;
+    fs.writeFileSync(
+      project + "/.godot/editor/project_metadata.cfg",
+      `[debug_options]\n\nmultiple_instances_enabled=true\nrun_instances_config=[${none}, ${none}]\nrun_instance_count=2.0\n`,
+    );
+  }
   fs.writeFileSync(
     out + ".in.json",
     JSON.stringify({ out, record: !only, before, steps }),
@@ -221,7 +231,9 @@ for (const id of ids) {
   editor.stderr.on("data", (text) => (problems += text));
   const ended = await new Promise((done) => editor.on("exit", done));
   if (ended !== 0 || /REC FAIL|SCRIPT ERROR/.test(problems)) {
-    console.error(problems.slice(0, 3000));
+    const lines = problems.split("\n");
+    const found = lines.filter((line) => /REC FAIL|SCRIPT ERROR/.test(line));
+    console.error(ended, [...found, ...lines].join("\n").slice(0, 3000));
     throw Error(id + " failed");
   }
   for (const [file, text] of Object.entries(makes)) {
@@ -242,7 +254,17 @@ for (const id of ids) {
   if (!only) {
     fs.writeFileSync(out + ".lead", "0");
     const folder = out + "-frames";
-    const parts = runs(framesOf(folder, "g"), place);
+    const parts =
+      windows === 1
+        ? runs(framesOf(folder, "g"), place)
+        : [
+            ...runs(framesOf(folder, "g"), [24, 440, 924, 520], "First window"),
+            ...runs(
+              framesOf(folder, "h"),
+              [972, 440, 924, 520],
+              "Second window",
+            ),
+          ].sort((a, b) => a.to - b.to);
     // The game as it was just before it was closed the last time.
     const shows = parts.length ? parts.at(-1).to - began - 0.5 : undefined;
     if (sound) soundtrack(folder, { began, seconds, out, sound });

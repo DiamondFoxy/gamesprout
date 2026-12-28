@@ -1,0 +1,152 @@
+{
+  "id": "multiplayer-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Two windows: Host and join",
+  "parent": "multiplayer-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Open a server in one window, and connect the other one to it.",
+    "why": "Every online game begins like this: one side listens, and the other side calls it.",
+    "result": "Both windows show their own number, and the number of the other one.",
+    "image": "/learning/tasks/multiplayer-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "ENetMultiplayerPeer",
+      "breadcrumb": [["Script", "main.gd", "ENetMultiplayerPeer"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-1-s2-step2.jpg",
+      "notes": "To play with another computer in the same house, remove the line with set_bind_ip, and let the guest call the address of the host, such as 192.168.1.20. Windows then asks whether Godot may use the network. Over the internet, you also need a relay or an open port. The course Multiplayer Basics tells more.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_enetmultiplayerpeer.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Choose a port, and connect the buttons and the signal peer_connected.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/multiplayer-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PORT := 7000\n\nfunc _ready():\n\t$Menu/Host.pressed.connect(host)\n\t$Menu/Join.pressed.connect(join)\n\tmultiplayer.peer_connected.connect(_on_peer_connected)"
+          },
+          "highlight": [
+            {
+              "label": "Menu",
+              "box": [0.63, 40.83, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Write host. It only listens on 127.0.0.1, which is this computer.",
+          "where": "Script ▸ main.gd ▸ host",
+          "image": "/learning/photo/godot/multiplayer-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func host():\n\tvar peer := ENetMultiplayerPeer.new()\n\tpeer.set_bind_ip(\"127.0.0.1\")\n\tpeer.create_server(PORT)\n\tstart(peer)"
+          },
+          "caption": [
+            "The host opens a server at port 7000. The address 127.0.0.1 means: only this computer can reach it."
+          ]
+        },
+        {
+          "action": "Write join, with the same address and the same port.",
+          "where": "Script ▸ main.gd ▸ join",
+          "image": "/learning/photo/godot/multiplayer-in-godot-1-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func join():\n\tvar peer := ENetMultiplayerPeer.new()\n\tpeer.create_client(\"127.0.0.1\", PORT)\n\tstart(peer)"
+          },
+          "caption": ["The guest calls the same address and the same port."]
+        },
+        {
+          "action": "Give the connection to Godot, and show the own number and the one of the other side.",
+          "where": "Script ▸ main.gd ▸ start",
+          "image": "/learning/photo/godot/multiplayer-in-godot-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func start(peer: ENetMultiplayerPeer):\n\tmultiplayer.multiplayer_peer = peer\n\t$Menu.hide()\n\t$Text.text = \"I am %d\" % multiplayer.get_unique_id()\n\nfunc _on_peer_connected(id: int):\n\t$Text.text += \"\\nConnected to %d\" % id"
+          },
+          "caption": [
+            "Both give their connection to Godot. From now on, everybody has a number. The server is always 1."
+          ]
+        },
+        {
+          "action": "Press F6. Click Host in the first window, and Join in the second one.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-1-s2-2.jpg",
+          "see": "The host is 1, and the guest has a long number.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Click Join first, and Host a few seconds later. The guest keeps trying for a while, so it often works, too.",
+      "mistakes": [
+        {
+          "problem": "The guest never arrives.",
+          "fix": "Write 127.0.0.1, and not localhost. On Windows, localhost can mean another kind of address, and nobody listens there."
+        },
+        {
+          "problem": "Red text: Couldn't create an ENet host.",
+          "fix": "The port is in use, mostly by a window that is still open. Stop all of them."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which number does the server always have?",
+      "options": ["1", "0", "A long number that changes"],
+      "correct": 0,
+      "explanation": "Guests get a long random number. So rpc_id(1) always reaches the server.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find ENetMultiplayerPeer?",
+      "options": [
+        "Scene dock ▸ + ▸ Area3D",
+        "Script ▸ main.gd ▸ ENetMultiplayerPeer",
+        "Inspector ▸ Material ▸ New ShaderMaterial"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ ENetMultiplayerPeer. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Choose a port, and connect the buttons and the signal peer_connected.",
+        "Write host. It only listens on 127.0.0.1, which is this computer.",
+        "Write join, with the same address and the same port.",
+        "Give the connection to Godot, and show the own number and the one of the other side."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Choose a port, and connect the buttons and the signal peer_connected. 2. Write host. It only listens on 127.0.0.1, which is this computer. 3. Write join, with the same address and the same port. 4. Give the connection to Godot, and show the own number and the one of the other side.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-1-s2.zip"
+}

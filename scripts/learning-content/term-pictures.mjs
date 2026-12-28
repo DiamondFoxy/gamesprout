@@ -149,6 +149,18 @@ const courses = {
     gravity: "6-s2",
     "continuous-collision-detection": "7-s1",
   },
+  "multiplayer-in-godot": {
+    host: "1-s2",
+    replication: "2-s1",
+    authority: "2-s2",
+    multiplayersynchronizer: "3-s1",
+    jitter: "3-s2",
+    "remote-procedure-call": "4-s1",
+    server: "5-s1",
+    cheating: "5-s2",
+    latency: "6-s1",
+    "state-synchronization": "7-s2",
+  },
   "plan-your-game": {
     "game-design-document": "1-s2",
     "scope-creep": "4-s1",

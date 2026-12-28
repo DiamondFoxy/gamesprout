@@ -4,6 +4,7 @@ var at := Vector2(480, 500)
 var cursor: Polygon2D
 var last := 0
 var ask := ""
+var letter := "g"
 var folder := ""
 var last_frame := 0.0
 var ear: AudioEffectCapture
@@ -11,9 +12,13 @@ var heard: FileAccess
 
 func _ready():
 	ask = ProjectSettings.globalize_path("res://.rec/ask.json")
+	# A game for several players runs twice. Who makes this folder is the first window.
+	if DirAccess.make_dir_absolute(ProjectSettings.globalize_path("res://.rec/first")) != OK:
+		ask = ask.replace("ask.json", "ask2.json")
+		letter = "h"
 	layer = 100
 	# Beside all screens, like the editor. The recorder puts both together.
-	get_window().position = Vector2i(14000, 300)
+	get_window().position = Vector2i(14000, 300 if letter == "g" else 1100)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if FileAccess.file_exists("res://.rec/film.txt"):
 		folder = FileAccess.get_file_as_string("res://.rec/film.txt")
@@ -45,7 +50,7 @@ func _ready():
 		await act(data.op)
 		var done: FileAccess = null
 		while done == null: # The editor may be reading it.
-			done = FileAccess.open(ask.replace("ask", "done"), FileAccess.WRITE)
+			done = FileAccess.open(ask.replace("/ask", "/done"), FileAccess.WRITE)
 			if done == null: await wait(0.02)
 		done.store_string(str(last))
 		done.close()
@@ -62,7 +67,7 @@ func film():
 	if t - last_frame < 0.031: return
 	last_frame = t
 	var im := get_window().get_texture().get_image()
-	var file := "%s/g-%.3f.jpg" % [folder, t]
+	var file := "%s/%s-%.3f.jpg" % [folder, letter, t]
 	var linear := get_viewport().use_hdr_2d
 	WorkerThreadPool.add_task(func():
 		if linear: im.linear_to_srgb()
@@ -122,9 +127,18 @@ func act(op: Array):
 				e.position = real; e.global_position = real; e.button_index = MOUSE_BUTTON_LEFT; e.pressed = down
 				Input.parse_input_event(e)
 				await wait(0.12)
-		"chase": # Walks to all children of a node, for so many seconds.
-			var end := Time.get_ticks_msec() + int(op[2]) * 1000
-			var player: Node2D = get_tree().current_scene.get_node("Player")
+		"write": # Clicks a field, and writes into it.
+			await act(["tap", op[1]])
+			for sign in op[2]:
+				var e := InputEventKey.new()
+				e.keycode = OS.find_keycode_from_string(sign.to_upper()); e.unicode = sign.unicode_at(0); e.pressed = true
+				Input.parse_input_event(e)
+				await wait(0.06)
+			await wait(0.3)
+			press("Enter", true); press("Enter", false)
+		"chase": # Walks to all children of a node, for so many seconds. "me" is the own player.
+			var end := Time.get_ticks_msec() + int(float(op[2]) * 1000)
+			var player: Node2D = get_tree().current_scene.get_node(str(op[3] if op.size() > 3 else "Player").replace("me", str(multiplayer.get_unique_id())))
 			var held := {}
 			while Time.get_ticks_msec() < end:
 				var goals := get_tree().current_scene.get_node(op[1]).get_children().filter(func(x): return not x.is_queued_for_deletion())
@@ -137,6 +151,11 @@ func act(op: Array):
 					held[k] = want[k]
 				await get_tree().physics_frame
 			for k in held: press(k, false)
+		"collect": # Walks until the own player has so many points.
+			var scene := get_tree().current_scene
+			for i in 60:
+				if scene.points.get(multiplayer.get_unique_id(), 0) >= int(op[1]): break
+				await act(["chase", "Stars", 0.4, "Players/me"])
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

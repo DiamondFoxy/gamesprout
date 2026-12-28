@@ -1,0 +1,155 @@
+{
+  "id": "multiplayer-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "A slow network: Measure the ping",
+  "parent": "multiplayer-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Make the network slow on purpose, and measure how slow it is.",
+    "why": "On your own computer, everything looks good. Real players sit in other cities. Test with a delay from the beginning, and not at the end.",
+    "result": "A number that shows how long a message needs, there and back.",
+    "image": "/learning/tasks/multiplayer-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Time.get_ticks_msec",
+      "breadcrumb": [["Script", "main.gd", "Time.get_ticks_msec"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-6-s1-step2.jpg",
+      "notes": "Under 50 ms feels direct, 100 ms is fine for most games, and with 300 ms you have to hide the delay. The next task does that.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_time.html#class-time-method-get-ticks-msec"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add the constant DELAY with 0.15 seconds.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const DELAY := 0.15"
+          },
+          "caption": [
+            "On one computer, messages arrive at once. Between two cities, they need time. DELAY plays this long way: 0.15 seconds."
+          ]
+        },
+        {
+          "action": "Twice a second, send the time of the own clock to the server.",
+          "where": "Script ▸ main.gd ▸ _on_clock_timeout",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_clock_timeout():\n\tif $Players.get_child_count() > 0 and not multiplayer.is_server():\n\t\tping.rpc_id(1, Time.get_ticks_msec())"
+          },
+          "caption": [
+            "Twice a second, the guest sends the time of its clock to the server."
+          ]
+        },
+        {
+          "action": "The server waits, and sends the same number back. The guest works out the difference.",
+          "where": "Script ▸ main.gd ▸ ping, pong",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"any_peer\", \"unreliable\")\nfunc ping(sent: int):\n\tawait get_tree().create_timer(DELAY).timeout\n\tpong.rpc_id(multiplayer.get_remote_sender_id(), sent)\n\n@rpc(\"unreliable\")\nfunc pong(sent: int):\n\tawait get_tree().create_timer(DELAY).timeout\n\t$Ping.text = \"Ping: %d ms\" % (Time.get_ticks_msec() - sent)"
+          },
+          "caption": [
+            "The server sends the same number back. The difference to the time now is the ping: the way there, and the way back."
+          ]
+        },
+        {
+          "action": "Connect the timer in _ready.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Clock.timeout.connect(_on_clock_timeout)"
+          },
+          "caption": [
+            "Connect the timer. unreliable is right here: a lost ping does not matter, because the next one comes soon."
+          ]
+        },
+        {
+          "action": "Press F6, host and join.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s1-1.jpg",
+          "see": "The guest shows about 300 ms.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set DELAY to 0. The number falls to a few milliseconds, about the length of one or two pictures.",
+      "mistakes": [
+        {
+          "problem": "The number is huge, or below zero.",
+          "fix": "You compared the clocks of two computers. Send the time to the server and back, and use only one clock."
+        },
+        {
+          "problem": "The ping grows and grows.",
+          "fix": "Messages with reliable wait for lost ones. Use unreliable for a ping."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a ping of 80 ms mean?",
+      "options": [
+        "A message there and back takes 80 ms",
+        "The game shows 80 pictures a second",
+        "80 messages were lost"
+      ],
+      "correct": 0,
+      "explanation": "So the way in one direction takes about 40 ms.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Time.get_ticks_msec?",
+      "options": [
+        "Inspector ▸ Layout ▸ Localization",
+        "Script ▸ main.gd",
+        "Script ▸ main.gd ▸ Time.get_ticks_msec"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ Time.get_ticks_msec. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add the constant DELAY with 0.15 seconds.",
+        "Twice a second, send the time of the own clock to the server.",
+        "The server waits, and sends the same number back. The guest works out the difference.",
+        "Connect the timer in _ready."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add the constant DELAY with 0.15 seconds. 2. Twice a second, send the time of the own clock to the server. 3. The server waits, and sends the same number back. The guest works out the difference. 4. Connect the timer in _ready.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-6-s1.zip"
+}

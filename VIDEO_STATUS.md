@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 596   |
-| Recorded task videos                             | 348   |
-| Checked task videos                              | 348   |
+| Tasks                                            | 612   |
+| Recorded task videos                             | 364   |
+| Checked task videos                              | 364   |
 | Tasks without a video                            | 248   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -362,6 +362,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `plan-your-game-7-s2`: Milestones and time: Guess the time, and add room (32 s)
 - `plan-your-game-8-s1`: Test and change: Prepare a test with people (44 s)
 - `plan-your-game-8-s2`: Test and change: Change the plan after a test (67 s)
+- `multiplayer-in-godot-1-s1`: Two windows: Run the game in two windows (50 s)
+- `multiplayer-in-godot-1-s2`: Two windows: Host and join (48 s)
+- `multiplayer-in-godot-2-s1`: A player for everybody: Spawn a player for everybody (59 s)
+- `multiplayer-in-godot-2-s2`: A player for everybody: Give everybody their own player (48 s)
+- `multiplayer-in-godot-3-s1`: See each other: Share the position (38 s)
+- `multiplayer-in-godot-3-s2`: See each other: Make the movement smooth (68 s)
+- `multiplayer-in-godot-4-s1`: Calls: Say hello with an RPC (40 s)
+- `multiplayer-in-godot-4-s2`: Calls: Build a chat (47 s)
+- `multiplayer-in-godot-5-s1`: The server decides: Let the server count (76 s)
+- `multiplayer-in-godot-5-s2`: The server decides: Check every wish (56 s)
+- `multiplayer-in-godot-6-s1`: A slow network: Measure the ping (47 s)
+- `multiplayer-in-godot-6-s2`: A slow network: Move at once with prediction (57 s)
+- `multiplayer-in-godot-7-s1`: Coming and going: Say goodbye without a mess (48 s)
+- `multiplayer-in-godot-7-s2`: Coming and going: Join in the middle of a game (44 s)
+- `multiplayer-in-godot-8-s1`: The star game: Wait until everybody is ready (49 s)
+- `multiplayer-in-godot-8-s2`: The star game: Play a round and find the winner (70 s)
 
 ## Recorded, but not complete
 

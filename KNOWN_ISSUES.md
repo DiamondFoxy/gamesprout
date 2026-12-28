@@ -49,6 +49,13 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Multiplayer in Godot**
+
+- All tests ran on one computer, with up to four windows. Two computers and the internet were not tried. The project only listens on 127.0.0.1, and the lesson tells which line to remove.
+- The slow network is a fixed delay in the script. Real networks also lose messages and change their speed, and that was not tested.
+- In the star game, every player moves the own beetle, so a cheater could walk too fast. Only the task about prediction lets the server move everybody.
+- Several projects use port 7000. Two of them cannot run at the same time.
+
 **Plan Your Game**
 
 - The videos show the desktop size of the app. On a phone, the Game Planner looks different, and dragging parts from the list is not filmed there.
@@ -89,7 +96,7 @@
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 296 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 288 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

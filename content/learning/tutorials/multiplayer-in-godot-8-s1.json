@@ -1,0 +1,153 @@
+{
+  "id": "multiplayer-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "The star game: Wait until everybody is ready",
+  "parent": "multiplayer-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Start the game for all players in the same moment.",
+    "why": "Nobody likes to arrive when half of the round is over. A lobby is the place where everybody waits.",
+    "result": "A button Ready, a number of how many are ready, and a common start.",
+    "image": "/learning/tasks/multiplayer-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Lobby",
+      "breadcrumb": [["Script", "main.gd", "be_ready"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-8-s1-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html#example-lobby-implementation"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Hide the button, and tell the server.",
+          "where": "Script ▸ main.gd ▸ tell_ready",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func tell_ready():\n\t$Ready.hide()\n\tbe_ready.rpc_id(1)"
+          },
+          "caption": [
+            "A game should not start before everybody is there. The button Ready tells the server: I can begin."
+          ]
+        },
+        {
+          "action": "The server writes down who is ready. When all are, it begins.",
+          "where": "Script ▸ main.gd ▸ be_ready",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"any_peer\", \"call_local\", \"reliable\")\nfunc be_ready():\n\tif not multiplayer.is_server():\n\t\treturn\n\tis_ready[multiplayer.get_remote_sender_id()] = true\n\tvar count := $Players.get_child_count()\n\tshow_text.rpc(\"Ready: %d of %d\" % [is_ready.size(), count])\n\tif count > 1 and is_ready.size() == count:\n\t\tbegin()"
+          },
+          "caption": [
+            "The server writes down who is ready, and shows the number in all windows."
+          ]
+        },
+        {
+          "action": "Set all points to zero, and add three stars.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin():\n\tis_ready.clear()\n\tpoints.clear()\n\tshow_points.rpc(points)\n\tshow_text.rpc(\"Go!\")\n\tfor i in 3:\n\t\tadd_star()"
+          },
+          "caption": [
+            "When all are ready, the round begins: all points at zero, and three stars."
+          ]
+        },
+        {
+          "action": "Write show_text, which writes a line in all windows.",
+          "where": "Script ▸ main.gd ▸ show_text",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"call_local\", \"reliable\")\nfunc show_text(line: String):\n\t$Text.text = line"
+          },
+          "caption": ["show_text writes the same line everywhere."]
+        },
+        {
+          "action": "Press F6, and click Ready in both windows.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s1-1.jpg",
+          "see": "1 of 2, and then Go!",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Click Ready in only one window, and wait. The game may not start.",
+      "mistakes": [
+        {
+          "problem": "One player alone can start.",
+          "fix": "Ask for more than one: count > 1."
+        },
+        {
+          "problem": "Somebody who is ready leaves, and the game waits for ever.",
+          "fix": "Remove them from is_ready, too. This project does that in _on_peer_disconnected."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who decides that the game begins?",
+      "options": [
+        "The server, when all are ready",
+        "The first one who clicks",
+        "Each window for itself"
+      ],
+      "correct": 0,
+      "explanation": "Only the server knows for sure who is ready.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Lobby?",
+      "options": [
+        "Scene dock ▸ + ▸ Parallax2D",
+        "Script ▸ main.gd ▸ be_ready",
+        "Scene dock ▸ Attach Script"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ be_ready. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Hide the button, and tell the server.",
+        "The server writes down who is ready. When all are, it begins.",
+        "Set all points to zero, and add three stars.",
+        "Write show_text, which writes a line in all windows."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Hide the button, and tell the server. 2. The server writes down who is ready. When all are, it begins. 3. Set all points to zero, and add three stars. 4. Write show_text, which writes a line in all windows.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-8-s1.zip"
+}

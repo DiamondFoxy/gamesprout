@@ -77,7 +77,11 @@ const plan = [
       "Model and Texture Optimization",
     ],
   ],
-  ["Multiplayer development", 5, ["Multiplayer Basics"]],
+  [
+    "Multiplayer development",
+    5,
+    ["Multiplayer Basics", "Multiplayer in Godot"],
+  ],
   ["Planning and game architecture", 5, ["UI/UX for Games", "Plan Your Game"]],
   [
     "Publishing and marketing",

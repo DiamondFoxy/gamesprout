@@ -1,0 +1,161 @@
+{
+  "id": "multiplayer-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Coming and going: Say goodbye without a mess",
+  "parent": "multiplayer-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Handle a guest who leaves, a host who leaves, and a call without an answer.",
+    "why": "Connections break every day. A game that hangs then gets bad reviews, even when everything else is great.",
+    "result": "The menu comes back with a reason, and nobody has to restart the game.",
+    "image": "/learning/tasks/multiplayer-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "peer_disconnected",
+      "breadcrumb": [["Script", "main.gd", "peer_disconnected"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_multiplayerapi.html#class-multiplayerapi-signal-peer-disconnected",
+      "highlight": [
+        {
+          "label": "Four ways to say goodbye",
+          "box": [23.83, 59.86, 51.48, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at _ready: four signals and one button lead to a goodbye.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/multiplayer-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Leave.pressed.connect(leave.bind(\"You left the game\"))\n\tmultiplayer.peer_connected.connect(_on_peer_connected)\n\tmultiplayer.peer_disconnected.connect(_on_peer_disconnected)\n\tmultiplayer.server_disconnected.connect(leave.bind(\"The host is gone\"))\n\tmultiplayer.connection_failed.connect(leave.bind(\"Nobody answered\"))"
+          },
+          "highlight": [
+            {
+              "label": "Four ways to say goodbye",
+              "box": [23.83, 59.86, 51.48, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "When a guest is gone, the server removes its beetle.",
+          "where": "Script ▸ main.gd ▸ _on_peer_disconnected",
+          "image": "/learning/photo/godot/multiplayer-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_peer_disconnected(id: int):\n\tif multiplayer.is_server():\n\t\t$Players.get_node(str(id)).queue_free()"
+          },
+          "caption": [
+            "When a guest is gone, the server removes its beetle. The spawner removes it in all other windows."
+          ]
+        },
+        {
+          "action": "Write leave: close the connection, remove everything, and show the menu with the reason.",
+          "where": "Script ▸ main.gd ▸ leave",
+          "image": "/learning/photo/godot/multiplayer-in-godot-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func leave(why: String):\n\tmultiplayer.multiplayer_peer.close()\n\tmultiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()\n\tfor thing in $Players.get_children() + $Stars.get_children():\n\t\tthing.queue_free()\n\tpoints.clear()\n\t$Points.text = \"\"\n\t$Text.text = why\n\t$Leave.hide()\n\t$Menu.show()"
+          },
+          "caption": [
+            "leave tidies up: close the connection, remove everything that came over the network, and show the menu with a reason."
+          ]
+        },
+        {
+          "action": "Press F6. Let the guest leave, and join again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-7-s1-2.jpg",
+          "see": "Its beetle vanishes, and a new one comes.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Now let the host leave.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-7-s1-step5.jpg",
+          "see": "The guest reads: The host is gone.",
+          "caption": [
+            "Now the host leaves. The guest does not hang. It gets a message, and can go on."
+          ]
+        }
+      ],
+      "check": "Click Join without a host, and wait. After about half a minute, the menu says: Nobody answered. If that is too long for you, count yourself with a Timer.",
+      "mistakes": [
+        {
+          "problem": "The program of a guest crashes, or its cable is pulled, and its beetle still stands there.",
+          "fix": "Then nobody said goodbye. The server gives up after some seconds without an answer, here after about six."
+        },
+        {
+          "problem": "After joining again, old beetles are still there.",
+          "fix": "Remove everything that came over the network in leave."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The host leaves. What should a guest see?",
+      "options": [
+        "A message and the menu",
+        "A picture that does not move any more",
+        "Nothing, the game just closes"
+      ],
+      "correct": 0,
+      "explanation": "People forgive a lost connection, but not a game that hangs.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find peer_disconnected?",
+      "options": [
+        "Bottom panel ▸ Audio ▸ Add Bus",
+        "Script ▸ main.gd ▸ peer_disconnected",
+        "Inspector ▸ Stream ▸ New AudioStreamRandomizer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ peer_disconnected. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at _ready: four signals and one button lead to a goodbye.",
+        "When a guest is gone, the server removes its beetle.",
+        "Write leave: close the connection, remove everything, and show the menu with the reason.",
+        "Press F6. Let the guest leave, and join again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at _ready: four signals and one button lead to a goodbye. 2. When a guest is gone, the server removes its beetle. 3. Write leave: close the connection, remove everything, and show the menu with the reason. 4. Press F6. Let the guest leave, and join again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-7-s1.zip"
+}

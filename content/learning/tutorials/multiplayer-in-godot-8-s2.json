@@ -1,0 +1,155 @@
+{
+  "id": "multiplayer-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "The star game: Play a round and find the winner",
+  "parent": "multiplayer-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Add a clock, an end, a winner, and another round.",
+    "why": "A game needs an end. After it, a new round has to be one click away, or people leave.",
+    "result": "A complete small game for two or more: ready, 15 seconds, winner, and again.",
+    "image": "/learning/tasks/multiplayer-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Round clock",
+      "breadcrumb": [["Script", "main.gd", "_on_clock_timeout"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-8-s2-step1.jpg",
+      "notes": "For more than two players, only the number of windows changes. The project works with four, and more need more colors.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_timer.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Let the server count down, and show the time to everybody.",
+          "where": "Script ▸ main.gd ▸ _on_clock_timeout",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_clock_timeout():\n\tleft -= 1\n\tshow_text.rpc(\"Time: %d\" % left)\n\tif left == 0:\n\t\tfinish()"
+          },
+          "caption": [
+            "The last part: a round of 15 seconds. The clock runs only on the server, and everybody sees its time."
+          ]
+        },
+        {
+          "action": "At zero, remove the stars, and look for the most points.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish():\n\t$Clock.stop()\n\tfor star in $Stars.get_children():\n\t\tstar.queue_free()\n\tvar best := 0\n\tvar winner := \"Nobody\"\n\tfor id in points:\n\t\tif points[id] == best and best > 0:\n\t\t\twinner += \" and %d\" % id\n\t\telif points[id] > best:\n\t\t\tbest = points[id]\n\t\t\twinner = str(id)\n\tshow_text.rpc(\"Winner: \" + winner)\n\task_again.rpc()"
+          },
+          "caption": [
+            "At the end, the server removes the stars, and looks for the most points. Two can also win together."
+          ]
+        },
+        {
+          "action": "Show the button Ready again.",
+          "where": "Script ▸ main.gd ▸ ask_again",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"call_local\", \"reliable\")\nfunc ask_again():\n\t$Ready.show()"
+          },
+          "caption": [
+            "Then all get the button Ready again, for the next round."
+          ]
+        },
+        {
+          "action": "Connect the clock, start it in begin, and stop new stars and late clicks with left.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin():\n\tis_ready.clear()\n\tpoints.clear()\n\tshow_points.rpc(points)\n\tleft = 15\n\t$Clock.start()"
+          },
+          "caption": [
+            "Connect the clock, and start it at the beginning of a round. Without time left, no new stars come."
+          ]
+        },
+        {
+          "action": "Press F6, and play a whole round.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-8-s2-1.jpg",
+          "see": "Both windows show the same winner.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play a second round without a restart. All points begin at zero, and three stars are there.",
+      "mistakes": [
+        {
+          "problem": "The time runs twice as fast.",
+          "fix": "Every window counts. Start the clock only in begin, which runs on the server."
+        },
+        {
+          "problem": "New stars appear after the end.",
+          "fix": "Ask for left > 0 before a star is added."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the clock run only on the server?",
+      "options": [
+        "So that the round ends for all at once",
+        "Because guests have no clock",
+        "Because a Timer costs money"
+      ],
+      "correct": 0,
+      "explanation": "Many clocks are never exactly equal. One clock tells the time to all.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Round clock?",
+      "options": [
+        "Scene dock ▸ Attach Script",
+        "Script ▸ main.gd ▸ _on_clock_timeout",
+        "Script ▸ main.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _on_clock_timeout. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Let the server count down, and show the time to everybody.",
+        "At zero, remove the stars, and look for the most points.",
+        "Show the button Ready again.",
+        "Connect the clock, start it in begin, and stop new stars and late clicks with left."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Let the server count down, and show the time to everybody. 2. At zero, remove the stars, and look for the most points. 3. Show the button Ready again. 4. Connect the clock, start it in begin, and stop new stars and late clicks with left.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-8-s2.zip"
+}

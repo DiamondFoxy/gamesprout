@@ -1,0 +1,171 @@
+{
+  "id": "multiplayer-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "A player for everybody: Spawn a player for everybody",
+  "parent": "multiplayer-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Let the server add a beetle for each guest, in all windows.",
+    "why": "If every window made its own players, one would soon have three and another one two. So only one side decides.",
+    "result": "A yellow and a blue beetle, at the same places in both windows.",
+    "image": "/learning/tasks/multiplayer-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "MultiplayerSpawner",
+      "breadcrumb": [["Scene dock", "Add Child Node", "MultiplayerSpawner"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/multiplayer-in-godot-2-s1-1.jpg",
+      "notes": "The name of a beetle is the number of its player. Names have to be the same in all windows, because Godot finds nodes over the network by their path.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_multiplayerspawner.html",
+      "highlight": [
+        {
+          "label": "Create",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add a MultiplayerSpawner to Main, and name it Spawner.",
+          "where": "Scene dock ▸ Add Child Node",
+          "image": "/learning/photo/godot/multiplayer-in-godot-2-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Create",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ]
+        },
+        {
+          "action": "Set its Spawn Path to Players.",
+          "where": "Inspector ▸ Spawn Path",
+          "image": "/learning/photo/godot/multiplayer-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Spawn Path",
+              "box": [88.59, 25.83, 8.28, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Load the scene of a player, and write down four colors.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/multiplayer-in-godot-2-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PLAYER := preload(\"res://player.tscn\")\nconst COLORS := [Color.GOLD, Color.SKY_BLUE, Color.SALMON, Color.PLUM]"
+          },
+          "caption": [
+            "In the script, load the scene of a player, and write down four colors."
+          ]
+        },
+        {
+          "action": "Let only the server add players, for itself and for each guest.",
+          "where": "Script ▸ main.gd ▸ add_player",
+          "image": "/learning/photo/godot/multiplayer-in-godot-2-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _on_peer_connected(id: int):\n\tif multiplayer.is_server():\n\t\tadd_player(id)\n\nfunc add_player(id: int):\n\t$Spawner.spawn({\"id\": id, \"number\": $Players.get_child_count()})"
+          },
+          "caption": [
+            "Only the server adds players. It sends a small note: the number of the guest, and which place is free."
+          ]
+        },
+        {
+          "action": "Write make_player, connect it in _ready, and call add_player(1) at the end of host.",
+          "where": "Script ▸ main.gd ▸ make_player",
+          "image": "/learning/photo/godot/multiplayer-in-godot-2-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func make_player(data: Dictionary) -> Node:\n\tvar player := PLAYER.instantiate()\n\tplayer.name = str(data.id)\n\tplayer.position = Vector2(240 + 160 * data.number, 300)\n\tplayer.modulate = COLORS[data.number % COLORS.size()]\n\treturn player"
+          },
+          "caption": [
+            "make_player runs in every window, with the same note. So all of them build the same beetle."
+          ]
+        },
+        {
+          "action": "Press F6, host and join.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-2-s1-3.jpg",
+          "see": "Two beetles in both windows.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set the number of windows to 3. The third guest is red, and it sees all beetles at once.",
+      "mistakes": [
+        {
+          "problem": "The guest sees no beetles.",
+          "fix": "The line with spawn_function has to run in every window, so it belongs into _ready, and not into host."
+        },
+        {
+          "problem": "All beetles stand at the same place.",
+          "fix": "Send the number inside of spawn. Values that you set only on the server do not travel."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where does make_player run?",
+      "options": [
+        "In every window, with the same data",
+        "Only on the server",
+        "Only in the window of the new guest"
+      ],
+      "correct": 0,
+      "explanation": "The server sends the small note, and each window builds the beetle from it.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find MultiplayerSpawner?",
+      "options": [
+        "Scene dock ▸ Add Child Node ▸ MultiplayerSpawner",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D",
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ Add Child Node ▸ MultiplayerSpawner. It is in the Scene dock.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add a MultiplayerSpawner to Main, and name it Spawner.",
+        "Set its Spawn Path to Players.",
+        "Load the scene of a player, and write down four colors.",
+        "Let only the server add players, for itself and for each guest."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add a MultiplayerSpawner to Main, and name it Spawner. 2. Set its Spawn Path to Players. 3. Load the scene of a player, and write down four colors. 4. Let only the server add players, for itself and for each guest.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-2-s1.zip"
+}

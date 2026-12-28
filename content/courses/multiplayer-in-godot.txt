@@ -1,0 +1,53 @@
+intro: A game with friends feels different from a game alone, and it is built differently, too. In this course, two windows on your computer become two players. You connect them, let them walk, talk and collect stars, hide a slow network, and end with a game for two or more with a lobby, a clock and a winner.
+learn: Connect a host and a guest, and give everybody a player | Share values with a synchronizer, and events with calls | Let the server decide, so that nobody can cheat | Measure a slow network, and hide it with prediction | Handle guests who leave, arrive late or lose their connection
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps | One computer. A second one is not needed
+before: You can write a short script with functions, signals and a Dictionary. The course GDScript for Beginners teaches it | You know scenes and the Inspector, for example from Godot 4 Fundamentals
+# Two windows, one game | 1-2 | client-server-model | host, client, authority
+what: Two programs share nothing by themselves. One becomes the server, and the others are its guests. The server adds a player for everybody.
+when: Plan it from the beginning when a game should be played together. To add it later means to write half of the game again.
+how: ENet connects an address and a port. A spawner builds the same nodes everywhere, and each node has one owner.
+stuck: The guest does not arrive? Write 127.0.0.1 and not localhost, and look whether an old window still uses the port.
+fast: Always test with two windows. The menu Debug starts both with one key.
+sum: The server always has the number 1 | Only the server adds and removes things | Names and paths of nodes have to be the same everywhere
+work: Start three windows, and write down what each one knows: its number, the numbers of the others, and who owns which beetle.
+# Seeing and talking | 3-4 | lerp | multiplayersynchronizer, remote-procedure-call, interpolation-buffer
+what: Values that change all the time go through a synchronizer. Events that happen once are calls, called RPC.
+when: Use a synchronizer for places and directions. Use a call for a greeting, a door or a message.
+how: The owner sends, and all others receive. With few messages, the others glide to the last place that they heard of.
+stuck: Things tremble? Two sides set the same value. A call does nothing? Look at the words in the brackets of @rpc.
+fast: Ten messages a second are enough for most games, when the movement in between is filled.
+sum: Values are shared, and events are called | reliable for what must not get lost, unreliable for what comes again soon | rpc_id(1) asks only the server
+work: Give the beetles a second greeting with another key and another text, and let the others hear who used it.
+# Fair and fast | 5-6 | client-side-prediction | server, cheating, latency
+what: The server decides who got a star, and who may buy something. That takes time, because each message has a way to go.
+when: Let the server decide about everything that gives an advantage. Pictures and sounds can be decided by each window.
+how: Guests send wishes, and the server looks into its own list. With prediction, a guest acts at once, and corrects itself with the answer.
+stuck: The own player is pulled back again and again? Both sides do not take the same steps. Use fixed steps, and no time of a picture.
+fast: Test with a delay of 0.15 seconds in both directions. What is good then is good nearly everywhere.
+sum: A guest sends wishes, and never facts | The ping counts there and back | An old answer plus the newer steps is the place of now
+work: Make a list of five things in a game that you know. For each one, write down who should decide it, and why.
+# A whole game | 7-8 | lobby | lobby, state-synchronization, matchmaking
+what: Players come late, leave early, and lose their connection. A lobby waits for all, and a round has a start and an end.
+when: Build the goodbye as early as the greeting. You will need it in the first test with friends.
+how: Signals tell when somebody is gone. A new guest gets all values that were sent before. The clock runs only on the server.
+stuck: A late guest sees less than the others? You sent something with a call, and nobody repeated it. The time runs twice as fast? Two clocks are running.
+fast: Write one function that tidies up everything, and use it for every kind of goodbye.
+sum: Nobody has to restart the game | Ask for each value how a late guest learns it | One clock, one list of points, one winner
+work: Let a friend join over your home network. Write down three things that were different from two windows on one computer.
+? Two windows of a game run on one computer. What do they share? | Nothing, until you send it | All variables of the scripts | The scene, but not the scripts | They are two programs, and know nothing of each other. | 1
+? Which address means this computer? | 127.0.0.1 | 192.168.1.20 | 7000 | 7000 is a port, and the other address belongs to a home network. | 1
+? Who should add a new player to the game? | The server, for everybody | Each window for itself | The new guest | Otherwise, the windows soon show different players. | 2
+? One key moves both beetles. What is missing? | A check for the owner of the node | A second keyboard | A faster network | is_multiplayer_authority tells whether this window is the owner. | 2
+? What belongs into a MultiplayerSynchronizer? | A place that changes all the time | A greeting that happens once | The text of a chat | Events that happen once are calls. | 3
+? Ten messages a second look jerky. What helps? | Glide to the last known place | Send no messages at all | Make the window smaller | The gaps are filled, and it only comes a little later. | 3
+? What does any_peer in the brackets of @rpc mean? | Every player may call this function | Every player sees the result | The message is sent again when lost | So the function has to check who called, and what. | 4
+? A guest says that it has 99 stars. What does the server do? | It looks into its own list | It writes down 99 | It asks the other guests | A guest sends wishes, and never facts. | 5
+? The ping is 100 ms. How long is the way to the server? | About 50 ms | 100 ms | 200 ms | The ping counts there and back. | 6
+? What does client-side prediction do? | The own player moves before the answer comes | The server moves faster | The other players are hidden | Later, the answer of the server corrects the place. | 6
+? The host leaves the game. What should happen? | Guests see a message and the menu | Guests go on without points | The game closes without a word | Nobody should have to restart the game. | 7
+? A guest joins late and sees no points. Why? | They were sent before it was there | Guests may not see points | The spawner removed them | Calls reach only those who are connected. | 7
+? Where does the clock of a round run? | Only on the server | In every window | In the window of the first guest | It tells the time to all, so the round ends for all at once. | 8
+project: A game for two of your own | multiplayer-in-godot-8-s2
+brief: Build a small game for two or more players, on the basis of the star game or from the beginning. It does not have to be large, but two people should be able to play it from start to end without your help.
+must: Host and join with two buttons, and a message when nobody answers | Everybody moves only their own player, and all see it smoothly | At least one thing that the server decides, such as points or hits | At least one event as a call, such as a greeting or a sound | A guest who leaves is removed, and a host who leaves brings everybody back to the menu | A guest who joins late sees the same as all others | A round with a start, an end and a winner, and another one after it
+extra: Play it with two computers in your home network | Test it with a delay of 0.15 seconds, and repair what feels bad | Let four players join, each with another color and a name

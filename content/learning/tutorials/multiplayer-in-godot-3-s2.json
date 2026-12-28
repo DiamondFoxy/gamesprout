@@ -1,0 +1,179 @@
+{
+  "id": "multiplayer-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "See each other: Make the movement smooth",
+  "parent": "multiplayer-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Send only ten messages a second, and let the others glide in between.",
+    "why": "Eight players with 60 messages a second are far too many for a phone or a slow line. Fewer messages look as good, when you fill the gaps.",
+    "result": "Smooth beetles with a sixth of the messages.",
+    "image": "/learning/tasks/multiplayer-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Replication Interval",
+      "breadcrumb": [
+        ["Inspector", "MultiplayerSynchronizer", "Replication Interval"]
+      ],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/multiplayer-in-godot-3-s2-1.jpg",
+      "notes": "The others see you about a tenth of a second late. For walking that is fine. For a sword, the server has to know about it. The course Hitboxes in Godot shows how.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_multiplayersynchronizer.html#class-multiplayersynchronizer-property-replication-interval",
+      "highlight": [
+        {
+          "label": "Replication Interval",
+          "box": [88.59, 30.14, 10.78, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open player.tscn, choose Synchronizer, and set Replication Interval to 0.1.",
+          "where": "Inspector ▸ Replication Interval",
+          "image": "/learning/photo/godot/multiplayer-in-godot-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Replication Interval",
+              "box": [88.59, 30.14, 10.78, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F5, and watch the beetle of the other player.",
+          "where": "Run bar ▸ Run Project (F5)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-3-s2-2.jpg",
+          "see": "It jumps from place to place.",
+          "highlight": [
+            {
+              "label": "Run Project",
+              "box": [83.91, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add the variable goal. The owner writes its position into it, at the start and after each step.",
+          "where": "Script ▸ player.gd",
+          "image": "/learning/photo/godot/multiplayer-in-godot-3-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var goal := Vector2.ZERO\n\nfunc _ready():\n\t$You.visible = is_multiplayer_authority()\n\tgoal = position"
+          },
+          "caption": [
+            "So do not send the position itself. The owner writes it into goal, and the others only glide to it."
+          ]
+        },
+        {
+          "action": "All others glide to goal, a part of the way in every tick.",
+          "where": "Script ▸ player.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/multiplayer-in-godot-3-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _physics_process(delta):\n\tif not is_multiplayer_authority():\n\t\tposition = position.lerp(goal, 1.0 - exp(-12.0 * delta))\n\t\treturn"
+          },
+          "caption": [
+            "lerp goes a part of the way in every tick: fast when goal is far away, and slowly near it."
+          ]
+        },
+        {
+          "action": "In the panel Replication, remove position, and add :goal.",
+          "where": "Bottom panel ▸ Replication",
+          "image": "/learning/photo/godot/multiplayer-in-godot-3-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Remove",
+              "box": [75.39, 76.11, 1.95, 4.03]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/multiplayer-in-godot-3-s2-4.jpg",
+              "caption": ["Path"]
+            }
+          ]
+        },
+        {
+          "action": "Press F5, and compare.",
+          "where": "Run bar ▸ Run Project (F5)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-3-s2-5.jpg",
+          "see": "It glides now.",
+          "highlight": [
+            {
+              "label": "Run Project",
+              "box": [83.91, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Try 4 and 30 instead of 12. A small number is soft and late, and a large one is quick and hard.",
+      "mistakes": [
+        {
+          "problem": "The beetle trembles.",
+          "fix": "position is still in the list. Then both the network and the script set it. Remove it."
+        },
+        {
+          "problem": "A new beetle flies in from the corner.",
+          "fix": "Set goal in _ready to the position, or it begins at zero."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the price of smooth movement with few messages?",
+      "options": [
+        "The others see you a little later",
+        "Your own beetle gets slower",
+        "The server needs a better picture"
+      ],
+      "correct": 0,
+      "explanation": "They glide to the last place that they heard of, and you are already further.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Replication Interval?",
+      "options": [
+        "Inspector ▸ MultiplayerSynchronizer ▸ Replication Interval",
+        "ORMMaterial3D ▸ ORM ▸ Texture",
+        "StandardMaterial3D ▸ Height ▸ Deep Parallax"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Inspector ▸ MultiplayerSynchronizer ▸ Replication Interval. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open player.tscn, choose Synchronizer, and set Replication Interval to 0.1.",
+        "Press F5, and watch the beetle of the other player.",
+        "Add the variable goal. The owner writes its position into it, at the start and after each step.",
+        "All others glide to goal, a part of the way in every tick."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open player.tscn, choose Synchronizer, and set Replication Interval to 0.1. 2. Press F5, and watch the beetle of the other player. 3. Add the variable goal. The owner writes its position into it, at the start and after each step. 4. All others glide to goal, a part of the way in every tick.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-3-s2.zip"
+}

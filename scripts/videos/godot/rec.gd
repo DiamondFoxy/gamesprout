@@ -368,20 +368,27 @@ func code(text: String):
 		await wait(0.12 if letter == "\n" else 0.035)
 	edit.cancel_code_completion()
 
+## Between two runs, no window is the first one.
+func _process(_delta):
+	if began > 0 and not EditorInterface.is_playing_scene() and DirAccess.dir_exists_absolute(ProjectSettings.globalize_path("res://.rec/first")):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("res://.rec/first"))
+
 var asked := 0
-func game(op: Array):
+## Asks the first or the second window of the game to do something.
+func game(op: Array, second := false):
 	asked += 1
-	var file := ProjectSettings.globalize_path("res://.rec/ask.json")
-	var done := file.replace("ask", "done")
+	var number := asked
+	var file := ProjectSettings.globalize_path("res://.rec/ask2.json" if second else "res://.rec/ask.json")
+	var done := file.replace("/ask", "/done")
 	var f: FileAccess = null
 	while f == null: # The game may be reading it.
 		f = FileAccess.open(file, FileAccess.WRITE)
 		if f == null: await wait(0.02)
-	f.store_string(JSON.stringify({"n": asked, "op": op}))
+	f.store_string(JSON.stringify({"n": number, "op": op}))
 	f.close()
 	for i in 300:
 		await wait(0.05)
-		if FileAccess.file_exists(done) and FileAccess.get_file_as_string(done) == str(asked): return
+		if FileAccess.file_exists(done) and FileAccess.get_file_as_string(done) == str(number): return
 		if not EditorInterface.is_playing_scene(): break
 	await fail("the game did not answer")
 
@@ -493,6 +500,19 @@ func act(op: Array):
 			if find({"cls": "EditorLog"}).size.y < 60: await act(["click", {"tab": "Output"}])
 			if op.size() > 1: await act(["show", {"cls": "EditorLog"}] + op.slice(1))
 		"game": await game(op.slice(1))
+		"game2": await game(op.slice(1), true)
+		"both": # What the first and the second window do at the same time.
+			var other := [false]
+			var work := func():
+				await game(op[2], true)
+				other[0] = true
+			work.call()
+			await game(op[1])
+			while not other[0]: await wait(0.05)
+		"lock": # Only one try at a time may use the port of the game.
+			while trying and DirAccess.make_dir_absolute(out.get_base_dir() + "/netlock") != OK: await wait(0.2)
+		"unlock":
+			if trying: DirAccess.remove_absolute(out.get_base_dir() + "/netlock")
 		"stopped":
 			while EditorInterface.is_playing_scene(): await wait(0.1)
 		"type": await type(op[1])

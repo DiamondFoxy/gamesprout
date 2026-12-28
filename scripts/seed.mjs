@@ -29,6 +29,8 @@ const slug = (title) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/-$/, "");
+/** Free courses that are not for the first day, because they build on scripts. */
+const needsScripting = new Set(["multiplayer-in-godot"]);
 const paths = read("paths.txt").map((line, position) => {
   const [title, category, description, exercises, unlock] = line.split("|");
   const id = slug(title);
@@ -92,7 +94,8 @@ const paths = read("paths.txt").map((line, position) => {
     description,
     pro,
     position,
-    difficulty: pro || reward ? "Intermediate" : "Beginner",
+    difficulty:
+      pro || reward || needsScripting.has(id) ? "Intermediate" : "Beginner",
     cover: pictures.get("path:" + id) ?? "",
     ...(reward ? { reward: true } : {}),
     lessons,

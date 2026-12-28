@@ -909,6 +909,24 @@ export const diagrams = {
     }) +
     dot(260, 180, G, 12),
   // Multiplayer
+  lobby:
+    box(40, 60, 250, 240, "", B) +
+    text(165, 96, "lobby", B) +
+    [
+      ["Ana", 140, true],
+      ["Omar", 190, true],
+      ["Lin", 240, false],
+    ]
+      .map(
+        ([name, y, done]) =>
+          dot(76, y - 6, done ? G : D, 11) +
+          text(104, y, name, T, 20, "start") +
+          text(262, y, done ? "ready" : "waits", done ? G : D, 16, "end"),
+      )
+      .join("") +
+    arrow(300, 180, 392, 180, D, 4) +
+    text(346, 160, "all ready", O, 16) +
+    box(400, 120, 200, 120, "game", G),
   "client-server-model":
     box(250, 40, 140, 70, "server", G) +
     ["player 1", "player 2", "player 3"]

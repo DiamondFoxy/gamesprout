@@ -1,0 +1,164 @@
+{
+  "id": "multiplayer-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "The server decides: Check every wish",
+  "parent": "multiplayer-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Let guests ask for something, and let the server decide.",
+    "why": "Everybody can change a program on their own computer. A server that believes everything has cheaters after one day.",
+    "result": "A shop that gives speed only to those who have three stars.",
+    "image": "/learning/tasks/multiplayer-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "any_peer",
+      "breadcrumb": [["Script", "main.gd", "any_peer"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-5-s2-2.jpg",
+      "notes": "Here, each player still moves its own beetle, so a cheater could walk too fast. In the next lesson, the server moves everybody.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html#remote-procedure-calls",
+      "highlight": [
+        {
+          "label": "Only the server",
+          "box": [23.83, 76.53, 30.55, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. Click the button in the second window, without any stars.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s2-1.jpg",
+          "see": "The beetle is fast, and paid nothing.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Change buy, so that it only asks the server.",
+          "where": "Script ▸ main.gd ▸ buy",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func buy():\n\task_for_speed.rpc_id(1)"
+          },
+          "caption": [
+            "It works, and that is bad. Everybody can change the program on their own computer. So a guest may only ask."
+          ]
+        },
+        {
+          "action": "Write ask_for_speed. The server looks into its own list, and takes the stars.",
+          "where": "Script ▸ main.gd ▸ ask_for_speed",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"any_peer\", \"call_local\", \"reliable\")\nfunc ask_for_speed():\n\tvar id := multiplayer.get_remote_sender_id()\n\tif not multiplayer.is_server() or points.get(id, 0) < 3:\n\t\treturn\n\tpoints[id] -= 3\n\tshow_points.rpc(points)\n\tmake_fast.rpc(id)"
+          },
+          "caption": [
+            "The server finds out who asks, and looks into its own list of points. With less than 3, nothing happens."
+          ]
+        },
+        {
+          "action": "Remove any_peer above make_fast. Now only the server may call it.",
+          "where": "Script ▸ main.gd ▸ make_fast",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"call_local\", \"reliable\")\nfunc make_fast(id: int):\n\t$Players.get_node(str(id)).speed = 480.0"
+          },
+          "highlight": [
+            {
+              "label": "Only the server",
+              "box": [23.83, 76.53, 30.55, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press F6. Try it without stars, and then with three.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-5-s2-3.jpg",
+          "see": "It works only with three stars.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Go through your game, and look for any_peer. For each one, ask: what if somebody calls this a thousand times, with silly values?",
+      "mistakes": [
+        {
+          "problem": "The guest sends the price, or the number of its stars.",
+          "fix": "Never take such values from a guest. The server knows them itself."
+        },
+        {
+          "problem": "The button does nothing, also with three stars.",
+          "fix": "points has the number of the player as its key. Take it from get_remote_sender_id."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A guest calls: I have 99 stars, give me speed. What should the server do?",
+      "options": [
+        "Look into its own list of points",
+        "Believe it, because it is polite",
+        "Close the game for everybody"
+      ],
+      "correct": 0,
+      "explanation": "A guest sends wishes, and never facts.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find any_peer?",
+      "options": [
+        "Script ▸ player.gd",
+        "Script ▸ coin.gd",
+        "Script ▸ main.gd ▸ any_peer"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ any_peer. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. Click the button in the second window, without any stars.",
+        "Change buy, so that it only asks the server.",
+        "Write ask_for_speed. The server looks into its own list, and takes the stars.",
+        "Remove any_peer above make_fast. Now only the server may call it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. Click the button in the second window, without any stars. 2. Change buy, so that it only asks the server. 3. Write ask_for_speed. The server looks into its own list, and takes the stars. 4. Remove any_peer above make_fast. Now only the server may call it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-5-s2.zip"
+}

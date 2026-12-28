@@ -1,0 +1,155 @@
+{
+  "id": "multiplayer-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "A slow network: Move at once with prediction",
+  "parent": "multiplayer-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Let the server decide about all movement, and still feel no delay.",
+    "why": "When the server moves everybody, nobody can walk too fast. But waiting for it feels like walking through mud. Prediction gives you both.",
+    "result": "A guest who moves at once, although each message takes 0.15 seconds.",
+    "image": "/learning/tasks/multiplayer-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Prediction",
+      "breadcrumb": [["Script", "player.gd", "answer"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-6-s2-step4.jpg",
+      "notes": "Here, a message that gets lost is one step that the server never takes, and the next answer corrects it. Large games also watch how many wishes come in a second, so that nobody sends twice as many.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and walk as the guest.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s2-1.jpg",
+          "see": "The beetle starts and stops too late.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Number each wish, remember it, and take the step at once.",
+          "where": "Script ▸ player.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tnumber += 1\n\tif not multiplayer.is_server():\n\t\topen.append({\"number\": number, \"way\": way})\n\t\tstep(way)\n\tsend(number, way)"
+          },
+          "caption": [
+            "The solution is called prediction. The guest takes the step at once, and remembers each wish with a number."
+          ]
+        },
+        {
+          "action": "Let the number travel to the server and back.",
+          "where": "Script ▸ player.gd ▸ send, move",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func send(count: int, way: Vector2):\n\tawait get_tree().create_timer(DELAY).timeout\n\tmove.rpc_id(1, count, way)\n\nfunc step(way: Vector2):\n\tway = way.limit_length() * STEP\n\tmove_and_collide(Vector2(way.x, 0))\n\tmove_and_collide(Vector2(0, way.y))\n\n@rpc(\"any_peer\", \"call_local\", \"unreliable_ordered\")\nfunc move(count: int, way: Vector2):\n\tif multiplayer.get_remote_sender_id() != id:\n\t\treturn\n\tstep(way)\n\tanswer.rpc(count, position)"
+          },
+          "caption": [
+            "The number travels to the server, and comes back with the answer."
+          ]
+        },
+        {
+          "action": "Take the place of the server, and repeat all wishes that it did not know yet.",
+          "where": "Script ▸ player.gd ▸ answer",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"unreliable_ordered\")\nfunc answer(count: int, place: Vector2):\n\tawait get_tree().create_timer(DELAY).timeout\n\tposition = place\n\topen = open.filter(func(wish): return wish.number > count)\n\tfor wish in open:\n\t\tstep(wish.way)"
+          },
+          "caption": [
+            "The answer is old. So take the place from the server, and repeat all wishes that it did not know yet."
+          ]
+        },
+        {
+          "action": "Press F6, and walk again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-6-s2-2.jpg",
+          "see": "The guest starts at once.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Walk against the fence and along it. If the beetle does not jump back, both sides work out the same steps.",
+      "mistakes": [
+        {
+          "problem": "The beetle is pulled back all the time.",
+          "fix": "Both sides have to take exactly the same steps. That is why step uses a fixed way, and not move_and_slide, which depends on the time of a picture."
+        },
+        {
+          "problem": "It drifts away after some time.",
+          "fix": "Some wishes were not removed. Compare the numbers with >, so that all answered ones go."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The answer of the server is 0.3 seconds old. What does the guest do with it?",
+      "options": [
+        "Take it, and repeat all newer wishes",
+        "Take it, and wait for the next one",
+        "Ignore it, because it is old"
+      ],
+      "correct": 0,
+      "explanation": "The old place plus the newer steps is the place where the guest should be now.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Prediction?",
+      "options": [
+        "Script ▸ main.gd",
+        "Scene ▸ Pip ▸ AnimationPlayer",
+        "Script ▸ player.gd ▸ answer"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ player.gd ▸ answer. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and walk as the guest.",
+        "Number each wish, remember it, and take the step at once.",
+        "Let the number travel to the server and back.",
+        "Take the place of the server, and repeat all wishes that it did not know yet."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and walk as the guest. 2. Number each wish, remember it, and take the step at once. 3. Let the number travel to the server and back. 4. Take the place of the server, and repeat all wishes that it did not know yet.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-6-s2.zip"
+}

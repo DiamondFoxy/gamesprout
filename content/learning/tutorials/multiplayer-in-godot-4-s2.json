@@ -1,0 +1,152 @@
+{
+  "id": "multiplayer-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Calls: Build a chat",
+  "parent": "multiplayer-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Send a text to the server, which shows it in all windows.",
+    "why": "A guest should not write directly into the windows of others. When everything goes through the server, it can check and shorten it.",
+    "result": "A chat in which the number in front of each line is always true.",
+    "image": "/learning/tasks/multiplayer-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "Two windows: Debug ▸ Customize Run Instances ▸ Enable Multiple Instances, with the number 2. Every project needs this once",
+      "You can write a short script with functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "rpc_id",
+      "breadcrumb": [["Script", "main.gd", "rpc_id"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/multiplayer-in-godot-4-s2-step1.jpg",
+      "notes": "A chat between strangers needs more: a way to mute and to report somebody, and rules. For children, ready-made sentences are safer than free text.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html#remote-procedure-calls"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Send the text of the field only to the server, which is number 1.",
+          "where": "Script ▸ main.gd ▸ send",
+          "image": "/learning/photo/godot/multiplayer-in-godot-4-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func send(text: String):\n\t$Chat.clear()\n\tsay.rpc_id(1, text)"
+          },
+          "caption": [
+            "Now a chat. A guest does not write into the windows of others. It asks the server, with rpc_id and the number 1."
+          ]
+        },
+        {
+          "action": "Write say, which everybody may call.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/multiplayer-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"any_peer\", \"call_local\", \"reliable\")\nfunc say(text: String):\n\tvar id := multiplayer.get_remote_sender_id()\n\tif multiplayer.is_server() and text != \"\":\n\t\tshow_line.rpc(\"%d: %s\" % [id, text.left(30)])"
+          },
+          "caption": [
+            "any_peer allows everybody to call this. reliable means: a lost message is sent again."
+          ]
+        },
+        {
+          "action": "Write show_line, which only the server may call. Connect the field in _ready.",
+          "where": "Script ▸ main.gd ▸ show_line",
+          "image": "/learning/photo/godot/multiplayer-in-godot-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@rpc(\"call_local\", \"reliable\")\nfunc show_line(line: String):\n\t$Lines.text += line + \"\\n\""
+          },
+          "caption": ["Then the server shows the line in all windows."]
+        },
+        {
+          "action": "Look at say once more: the number comes from Godot, and left cuts long lines.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/multiplayer-in-godot-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Who called",
+              "box": [23.83, 59.86, 36.64, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and write in both windows.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/multiplayer-in-godot-4-s2-2.jpg",
+          "see": "The same lines in the same order.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Send an empty line, and one with 60 letters. The first one does not appear, and the second one is cut.",
+      "mistakes": [
+        {
+          "problem": "The guest gets a message, but the host does not.",
+          "fix": "call_local is missing. The host is a player, too, and calls itself."
+        },
+        {
+          "problem": "Every line begins with 1.",
+          "fix": "The number was read in the wrong place. Ask get_remote_sender_id in the function that the guest called."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the server ask Godot who called, and not the guest?",
+      "options": [
+        "The guest could write any name",
+        "The guest does not know its number",
+        "It saves electricity"
+      ],
+      "correct": 0,
+      "explanation": "Everything that a guest sends can be wrong. The sender cannot be faked in this way.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find rpc_id?",
+      "options": [
+        "2D viewport ▸ Toolbar ▸ Ruler Mode (R)",
+        "Project Manager ▸ Create",
+        "Script ▸ main.gd ▸ rpc_id"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ rpc_id. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Send the text of the field only to the server, which is number 1.",
+        "Write say, which everybody may call.",
+        "Write show_line, which only the server may call. Connect the field in _ready.",
+        "Look at say once more: the number comes from Godot, and left cuts long lines."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Send the text of the field only to the server, which is number 1. 2. Write say, which everybody may call. 3. Write show_line, which only the server may call. Connect the field in _ready. 4. Look at say once more: the number comes from Godot, and left cuts long lines.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/multiplayer-in-godot-4-s2.zip"
+}
