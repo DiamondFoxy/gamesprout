@@ -11,6 +11,9 @@ on:
       run_id:
         description: Test the unpublished .deb built by this release run instead
         required: false
+      extra:
+        description: More packages to install before the test
+        required: false
   push:
     paths:
       - .github/workflows/ubuntu-deb-smoke.yml
@@ -59,6 +62,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ./deb/*.deb 2>&1 | tee install.log
+          if [ -n "${{ inputs.extra }}" ]; then sudo apt-get install -y ${{ inputs.extra }}; fi
+          dpkg -l | grep -i gstreamer || true
           sudo apt-get install -y -qq xvfb xauth xdotool imagemagick dbus-x11 desktop-file-utils libgtk-3-bin
       - name: Inspect the installed program
         run: |
