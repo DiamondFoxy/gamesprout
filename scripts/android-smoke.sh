@@ -37,10 +37,11 @@ check_chapters() {
   set -o errtrace
   # A fresh install opens the first-account dialog; on a small screen its
   # "Continue as guest" link is below the fold, so scroll the dialog first.
-  for _ in 1 2 3 4; do
+  # The first start is slow, so it gets some time.
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
     if tap "Continue as guest"; then break; fi
     adb shell input swipe 160 520 160 160 300
-    sleep 1
+    sleep 3
   done
   sleep 2
   tap "Skip guide" || true

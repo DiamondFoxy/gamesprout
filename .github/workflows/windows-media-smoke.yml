@@ -1,0 +1,51 @@
+name: Verify Windows packages
+# Installs the signed setup, unpacks the portable ZIP, and checks that both show the
+# pictures and play the videos that lie beside the program.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Release run that built the packages
+        required: true
+  push:
+    paths:
+      - .github/workflows/windows-media-smoke.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ inputs.run_id || '52358550512' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: gh run download "$RUN" -n game-dev-learning-windows -D packages
+      - name: Portable ZIP
+        run: |
+          mkdir -p portable proof
+          tar -xf "$(find packages -name '*portable.zip')" -C portable
+          ls portable
+          node scripts/native-media-smoke.mjs "$PWD/portable/game-dev-learning.exe" proof/portable.png
+      - name: Setup
+        run: |
+          setup="$(find packages -name '*setup.exe')"
+          cp "$setup" setup.exe
+          ./setup.exe //S
+          program="$(find "$LOCALAPPDATA/GameSprout" -maxdepth 1 -name 'game-dev-learning.exe' -o -maxdepth 1 -name 'GameSprout.exe' | head -1)"
+          echo "$program"
+          node scripts/native-media-smoke.mjs "$(cygpath -w "$program")" proof/setup.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-media
+          path: proof/
