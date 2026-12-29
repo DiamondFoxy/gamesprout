@@ -5,10 +5,10 @@ Run on 29 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,053 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,070 passed                                                                                                                                            |
 | Rust tests                            | 64 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,241 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,259 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Shaders & VFX** (checkpoint 085)
+
+- All 32 projects were started in a real window and played with keys. None of them reported an error of its scripts or shaders.
+- Pictures from the start to the end of all 16 videos were looked at. One video was made again: a click had hit the version label of Godot. The recorder refuses that now.
+- The full browser run had two failed tests (one test, on both screen sizes) and one part that reached its time limit. Both failures had the same cause: the test expected that guests may open this course, but it belongs to the plans. The tests check both now, that it is closed for guests and free learners, and open for Pro and for admins. The changed tests and the ones that were cut off were run after that, and passed. The whole run was not repeated.
+- The Arabic search did not find the course at first, because its new description did not say "visual effects". Now it does.
+- The debug build of the Windows app could not be linked: with all videos inside, its library was larger than 4 GB. The test is built like the released app now, with the lesson files beside the program, and passed.
 
 **Boss Battle Design** (checkpoint 084)
 

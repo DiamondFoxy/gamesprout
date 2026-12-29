@@ -1,235 +1,111 @@
 {
   "id": "shaders-vfx-2-s1",
   "kind": "tutorial",
-  "title": "Animate a parameter: Animate a shader parameter",
+  "title": "Wind: Wind in the grass",
   "parent": "shaders-vfx-2",
   "order": 1,
   "what": {
-    "goal": "Scroll a texture over time using a Time input in the shader.",
-    "why": "Time-driven shaders animate water, lava and energy fields cheaply on the GPU without any script.",
-    "result": "A surface whose texture scrolls smoothly and loops.",
-    "image": "/learning/photo/unreal/material-editor.jpg",
+    "goal": "Bend the top of each plant with a sine, and keep its roots in place.",
+    "why": "One line in a shader moves a thousand plants, and the processor has nothing to do. Movement in the background makes a scene live.",
+    "result": "Grass that swings, with roots that stay on the ground.",
+    "image": "/learning/tasks/shaders-vfx-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Read texture coordinates"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "shaders",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no shaders. Closest alternative: use Every X Seconds with Move to animate an object.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Time node",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Shader Graph",
-          "URP",
-          "Unlit Shader Graph"
-        ],
-        ["Shader Graph", "Right-click", "Create Node", "Tiling And Offset"]
-      ],
-      "panel": "Shader Graph",
-      "image": "/learning/photo/unity/shader-graph.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Time-Node.html",
-      "highlight": [
-        {
-          "label": "Shader Graph",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Panner",
-      "breadcrumb": [["Material Graph", "Right-click", "Panner"]],
-      "panel": "Material Editor",
-      "image": "/learning/photo/unreal/material-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-material-expressions-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Material Editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "TIME",
-      "breadcrumb": [["Inspector", "Material", "ShaderMaterial", "Shader"]],
-      "panel": "Shader editor",
-      "image": "/learning/where/godot-shader-editor.svg",
+      "name": "Wind",
+      "breadcrumb": [["Shader Editor", "grass.gdshader", "vertex"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-2-s1-step4.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/shaders/shader_reference/canvas_item_shader.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/canvas_item_shader.html#vertex-built-ins"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add Time, Multiply and Tiling And Offset nodes.",
-          "where": "Shader Graph ▸ Right-click ▸ Create Node",
-          "image": "/learning/photo/unity/shader-graph.jpg",
-          "highlight": [
-            {
-              "label": "Shader Graph",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Feed Time × speed into Offset; feed the result into Sample Texture 2D UV.",
-          "where": "Shader Graph",
-          "image": "/learning/photo/unity/shader-graph.jpg",
-          "highlight": [
-            {
-              "label": "Shader Graph",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Connect to Base Color, save and view.",
-          "where": "Shader Graph ▸ Save Asset",
-          "image": "/learning/photo/unity/shader-graph.jpg",
-          "highlight": [
-            {
-              "label": "Shader Graph",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            }
-          ]
-        }
-      ],
-      "code": {
-        "lang": "text",
-        "text": "Time → Multiply (0.2) → Tiling And Offset.Offset → Sample Texture 2D.UV → Base Color"
-      },
-      "check": "The texture scrolls in the Scene view.",
-      "mistakes": [
-        {
-          "problem": "Scene view not animating.",
-          "fix": "Turn on Always Refresh in the Scene view effects menu."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add a Panner and set Speed X to 0.1.",
-          "where": "Material Graph ▸ Right-click ▸ Panner",
-          "image": "/learning/photo/unreal/material-editor.jpg",
-          "highlight": [
-            {
-              "label": "Material Editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Connect Panner to the Texture Sample UVs.",
-          "where": "Material Graph",
-          "image": "/learning/photo/unreal/material-editor.jpg",
-          "highlight": [
-            {
-              "label": "Material Editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Apply and view.",
-          "where": "Material Editor toolbar ▸ Apply",
-          "image": "/learning/photo/unreal/material-editor.jpg",
-          "highlight": [
-            {
-              "label": "Material Editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        }
-      ],
-      "code": {
-        "lang": "blueprint",
-        "text": "TexCoord → Panner (Speed 0.1, 0) → Texture Sample.UVs → Base Color"
-      },
-      "check": "The texture scrolls.",
-      "mistakes": [
-        {
-          "problem": "Texture stretches at edges.",
-          "fix": "Set the texture's tiling to Wrap."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Open the shader.",
-          "where": "Inspector ▸ Material ▸ ShaderMaterial ▸ Shader",
-          "image": ""
-        },
-        {
-          "action": "Offset UV by TIME.",
-          "where": "Shader editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "shader_type canvas_item;\nuniform float speed = 0.2;\n\nvoid fragment() {\n\tCOLOR = texture(TEXTURE, fract(UV + vec2(TIME * speed, 0.0)));\n}"
-          }
-        },
-        {
-          "action": "Run.",
+          "action": "Press F6.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/shaders-vfx-2-s1-1.jpg",
+          "see": "The grass stands completely still.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open grass.gdshader. In vertex, push the corners of the picture to the side, back and forth.",
+          "where": "Shader Editor ▸ grass.gdshader ▸ vertex",
+          "image": "/learning/photo/godot/shaders-vfx-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tVERTEX.x += sin(TIME * speed) * strength;"
+          },
+          "caption": [
+            "TIME counts the seconds. A sine makes it swing between minus one and one. Multiply it by the strength."
+          ]
+        },
+        {
+          "action": "Save, and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/shaders-vfx-2-s1-2.jpg",
+          "see": "It moves, but the roots slide over the ground, too.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Multiply by the height: 1 at the top, and 0 at the roots.",
+          "where": "Shader Editor ▸ grass.gdshader ▸ vertex",
+          "image": "/learning/photo/godot/shaders-vfx-2-s1-step4.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tfloat high = 1.0 - UV.y;\n\tVERTEX.x += sin(TIME * speed) * strength * high;"
+          },
+          "caption": [
+            "The top has a UV.y of 0, and the roots have 1. So high is 1 at the top, and 0 at the ground."
+          ]
+        },
+        {
+          "action": "Save, and press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/shaders-vfx-2-s1-3.jpg",
+          "see": "Only the tips move. The roots stay.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The texture scrolls and loops.",
+      "check": "Set strength to 60, and then to 4. Which number is a storm, and which one is a summer evening?",
       "mistakes": [
         {
-          "problem": "Edges smear.",
-          "fix": "Use fract() or set texture repeat."
+          "problem": "The roots move, and the tips stay.",
+          "fix": "UV.y is 0 at the top. That is why it has to be 1.0 - UV.y."
+        },
+        {
+          "problem": "The plant leans like a card, and does not bend.",
+          "fix": "A picture has only four corners. For a real curve, it needs more of them, for example a MeshInstance2D or a Polygon2D with inner points."
         }
       ]
     }
@@ -237,40 +113,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What drives a scrolling shader without scripts?",
+      "prompt": "What is the difference between vertex and fragment?",
       "options": [
-        "A time value added to the UV offset",
-        "The player's score",
-        "The audio volume"
+        "vertex moves corners, and fragment colors pixels",
+        "vertex is for 3D, and fragment for 2D",
+        "vertex runs on the processor"
       ],
       "correct": 0,
-      "explanation": "Time increases every frame, moving the UVs.",
+      "explanation": "Both run on the graphics card, first vertex, and then fragment.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find TIME?",
+      "prompt": "In Godot, where do you find Wind?",
       "options": [
-        "Bottom panel ▸ SpriteFrames ▸ Speed (FPS)",
-        "Inspector ▸ Material ▸ ShaderMaterial ▸ Shader",
-        "Project ▸ Project Settings ▸ Application ▸ Config"
+        "Scene ▸ New Scene ▸ Other Node ▸ StaticBody3D",
+        "Shader Editor ▸ grass.gdshader ▸ vertex",
+        "Project ▸ Project Settings ▸ Input Map"
       ],
       "correct": 1,
-      "explanation": "Godot: Inspector ▸ Material ▸ ShaderMaterial ▸ Shader. It is in the Shader editor.",
+      "explanation": "Godot: Shader Editor ▸ grass.gdshader ▸ vertex. It is in the Shader Editor.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add a Panner and set Speed X to 0.1.",
-        "Connect Panner to the Texture Sample UVs.",
-        "Apply and view."
+        "Press F6.",
+        "Open grass.gdshader. In vertex, push the corners of the picture to the side, back and forth.",
+        "Save, and press F6.",
+        "Multiply by the height: 1 at the top, and 0 at the roots."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Add a Panner and set Speed X to 0.1. 2. Connect Panner to the Texture Sample UVs. 3. Apply and view.",
+      "explanation": "In Godot: 1. Press F6. 2. Open grass.gdshader. In vertex, push the corners of the picture to the side, back and forth. 3. Save, and press F6. 4. Multiply by the height: 1 at the top, and 0 at the roots.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/shaders-vfx-2-s1.zip"
 }

@@ -1,269 +1,99 @@
 {
   "id": "shaders-vfx-3-s1",
   "kind": "tutorial",
-  "title": "Build particles: Build a particle burst",
+  "title": "Hits: Show the hit",
   "parent": "shaders-vfx-3",
   "order": 1,
   "what": {
-    "goal": "Make a burst of 30 sparks when a coin is collected.",
-    "why": "Particles turn a simple event into a satisfying moment, which makes rewards feel rewarding.",
-    "result": "A spark burst that plays once at the coin's position.",
-    "image": "/learning/photo/unreal/material-editor.jpg",
+    "goal": "Make a ghost white for a moment when a spell hits it.",
+    "why": "Without an answer, players do not know if they have hit. A white flash is short, needs no new picture, and works for every figure.",
+    "result": "A flash at each hit that fades within a quarter of a second.",
+    "image": "/learning/tasks/shaders-vfx-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Animate a parameter"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "particle system",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no particle system. Closest alternative: pair Play Sound and Show Text to celebrate a pickup.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Particle System",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "Effects", "Particle System"],
-        ["Inspector", "Particle System", "Emission", "Bursts"]
-      ],
-      "panel": "Hierarchy and Inspector",
-      "image": "/learning/photo/unity/main-player.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysEmissionModule.html",
-      "highlight": [
-        {
-          "label": "Hierarchy",
-          "box": [0.04, 7.76, 18.79, 50.65]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Niagara System",
-      "breadcrumb": [
-        ["Content Browser", "Add", "FX", "Niagara System"],
-        ["Event Graph", "Right-click", "Spawn System at Location"]
-      ],
-      "panel": "Content Browser and Niagara editor",
-      "image": "/learning/photo/unreal/niagara.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Niagara editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "GPUParticles2D",
-      "breadcrumb": [
-        ["Scene dock", "+", "GPUParticles2D"],
-        ["Inspector", "Process Material", "New ParticleProcessMaterial"]
-      ],
-      "panel": "Scene dock and Inspector",
-      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
+      "name": "Hit flash",
+      "breadcrumb": [["Shader Editor", "ghost.gdshader", "fragment"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-3-s1-step2.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/2d/particle_systems_2d.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_shadermaterial.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create a Particle System.",
-          "where": "Hierarchy ▸ Right-click ▸ Effects ▸ Particle System",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Untick Looping, set Rate over Time to 0, add a Burst of 30.",
-          "where": "Inspector ▸ Particle System ▸ Emission ▸ Bursts ▸ +",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Set Start Lifetime 0.5 and Start Speed 4. Save it as a prefab.",
-          "where": "Inspector ▸ Particle System",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Spawn it when the coin is collected.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "[SerializeField] ParticleSystem sparks;\n// in OnTriggerEnter2D:\nInstantiate(sparks, transform.position, Quaternion.identity);"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        }
-      ],
-      "check": "A short spark burst plays when you collect a coin.",
-      "mistakes": [
-        {
-          "problem": "Effect never ends.",
-          "fix": "Set Stop Action to Destroy."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create a Niagara System from the Simple Sprite Burst template.",
-          "where": "Content Browser ▸ Add ▸ FX ▸ Niagara System",
-          "image": "/learning/photo/unreal/niagara.jpg",
-          "highlight": [
-            {
-              "label": "Niagara editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Set Spawn Burst Instantaneous Count to 30.",
-          "where": "Niagara editor ▸ Emitter ▸ Spawn Burst Instantaneous",
-          "image": "/learning/photo/unreal/niagara.jpg",
-          "highlight": [
-            {
-              "label": "Niagara editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "On coin collect, spawn it.",
-          "where": "Event Graph ▸ Right-click ▸ Spawn System at Location",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Sparks burst at the coin.",
-      "mistakes": [
-        {
-          "problem": "System loops.",
-          "fix": "Use a burst template, not a looping one."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add GPUParticles2D with a New ParticleProcessMaterial.",
-          "where": "Scene dock ▸ + ▸ GPUParticles2D",
-          "image": ""
+          "action": "Press F6, and cast three spells.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/shaders-vfx-3-s1-1.jpg",
+          "see": "Nothing happens, and after the third one the ghost is gone.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Set Amount 30, One Shot on, Explosiveness 1.",
-          "where": "Inspector ▸ Time",
-          "image": ""
+          "action": "Open ghost.gdshader. Add flash, and mix the color of the ghost with white.",
+          "where": "Shader Editor ▸ ghost.gdshader",
+          "image": "/learning/photo/godot/shaders-vfx-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "uniform float flash : hint_range(0.0, 1.0) = 0.0;\n\nvoid fragment() {\n\tCOLOR.rgb = mix(COLOR.rgb, vec3(1.0), flash);"
+          },
+          "caption": [
+            "In its shader, add flash. At 1, every pixel of the ghost is white. At 0, it looks as before."
+          ]
         },
         {
-          "action": "Trigger it when collected.",
-          "where": "Script editor",
-          "image": "",
+          "action": "In hit, set flash to 1, and let a tween bring it back to 0.",
+          "where": "Script ▸ ghost.gd ▸ hit",
+          "image": "/learning/photo/godot/shaders-vfx-3-s1-step3.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "$Sparks.restart()"
-          }
+            "text": "\tmaterial.set_shader_parameter(\"flash\", 1.0)\n\tcreate_tween().tween_property(material, \"shader_parameter/flash\", 0.0, 0.25)"
+          },
+          "caption": [
+            "The script sets it to 1 when a spell hits, and a tween brings it back to 0."
+          ]
         },
         {
-          "action": "Run.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Press F6, and cast a spell.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/shaders-vfx-3-s1-2.jpg",
+          "see": "A white flash. But all three ghosts flash!",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Sparks burst once.",
+      "check": "Let the tween take 1 second, and then 0.05 seconds. Too long looks like a lamp, and too short is missed.",
       "mistakes": [
         {
-          "problem": "Particles fall straight down.",
-          "fix": "Set Direction and Spread in the process material."
+          "problem": "A white rectangle flashes instead of the ghost.",
+          "fix": "Change only COLOR.rgb. The fourth number, COLOR.a, says where the ghost is empty."
+        },
+        {
+          "problem": "The name of the parameter does nothing.",
+          "fix": "The text in the script has to be exactly the name of the uniform. Godot does not tell you about a wrong name."
         }
       ]
     }
@@ -271,41 +101,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Which setting makes all particles appear at once?",
+      "prompt": "Why does the shader mix only COLOR.rgb with white, and not all of COLOR?",
       "options": [
-        "A burst (Explosiveness 1 / Burst count)",
-        "Looping",
-        "Simulation Space"
+        "The empty part of the picture has to stay empty",
+        "rgb is faster",
+        "White has no fourth number"
       ],
       "correct": 0,
-      "explanation": "A burst emits all particles in one moment.",
+      "explanation": "The fourth number, alpha, holds the shape of the ghost.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Niagara System?",
+      "prompt": "In Godot, where do you find Hit flash?",
       "options": [
-        "Viewport ▸ Console (`) ▸ stat Niagara",
-        "Content Browser ▸ Add ▸ Artificial Intelligence ▸ Behavior Tree",
-        "Content Browser ▸ Add ▸ FX ▸ Niagara System"
+        "Scene dock ▸ Main ▸ + ▸ TileMapLayer",
+        "Shader Editor ▸ ghost.gdshader ▸ fragment",
+        "Scene dock ▸ Main ▸ + ▸ CanvasLayer"
       ],
-      "correct": 2,
-      "explanation": "Unreal: Content Browser ▸ Add ▸ FX ▸ Niagara System. It is in the Content Browser and Niagara editor.",
+      "correct": 1,
+      "explanation": "Godot: Shader Editor ▸ ghost.gdshader ▸ fragment. It is in the Shader Editor.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Create a Particle System.",
-        "Untick Looping, set Rate over Time to 0, add a Burst of 30.",
-        "Set Start Lifetime 0.5 and Start Speed 4. Save it as a prefab.",
-        "Spawn it when the coin is collected."
+        "Press F6, and cast three spells.",
+        "Open ghost.gdshader. Add flash, and mix the color of the ghost with white.",
+        "In hit, set flash to 1, and let a tween bring it back to 0.",
+        "Press F6, and cast a spell."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Create a Particle System. 2. Untick Looping, set Rate over Time to 0, add a Burst of 30. 3. Set Start Lifetime 0.5 and Start Speed 4. Save it as a prefab. 4. Spawn it when the coin is collected.",
+      "explanation": "In Godot: 1. Press F6, and cast three spells. 2. Open ghost.gdshader. Add flash, and mix the color of the ghost with white. 3. In hit, set flash to 1, and let a tween bring it back to 0. 4. Press F6, and cast a spell.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/shaders-vfx-3-s1.zip"
 }

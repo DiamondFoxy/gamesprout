@@ -1,0 +1,154 @@
+{
+  "id": "shaders-vfx-8-s2",
+  "kind": "tutorial",
+  "title": "Budget and calm: A calm look",
+  "parent": "shaders-vfx-8",
+  "order": 2,
+  "what": {
+    "goal": "Add a switch that takes away flashes and shaking.",
+    "why": "Fast bright flashes can cause headaches, and for a few people even a seizure. Shaking makes others feel sick. With a switch, all of them can play.",
+    "result": "The C key makes the same game calm, and nothing important is lost.",
+    "image": "/learning/tasks/shaders-vfx-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Calm look",
+      "breadcrumb": [["Script", "main.gd", "boom"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/shaders-vfx-8-s2-step3.jpg",
+      "notes": "A rule that many studios follow: never more than three bright flashes in one second. This task is no medical advice, and does not replace a real test.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#static-variables"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and defeat a ghost. Count the bright moments.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/shaders-vfx-8-s2-1.jpg",
+          "see": "Three flashes, one large flash, and a shake.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "look.gd has one variable for all scripts: calm. In ghost.gd, use a weak flash when it is on.",
+          "where": "Script ▸ ghost.gd ▸ hit",
+          "image": "/learning/photo/godot/shaders-vfx-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmaterial.set_shader_parameter(\"flash\", 0.3 if Look.calm else 1.0)"
+          },
+          "caption": [
+            "look.gd has one variable that all scripts can read: calm. In ghost.gd, a hit is only a little brighter then."
+          ]
+        },
+        {
+          "action": "In main.gd, leave out the shaking when calm is on, and let C switch it.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/shaders-vfx-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tposition = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * (0.0 if Look.calm else shake)"
+          },
+          "caption": [
+            "In main.gd, calm stops the shaking, and C switches it on and off."
+          ]
+        },
+        {
+          "action": "In boom, leave out the large flash.",
+          "where": "Script ▸ main.gd ▸ boom",
+          "image": "/learning/photo/godot/shaders-vfx-8-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif not Look.calm:\n\t\tburst(FLASH, place)"
+          },
+          "caption": [
+            "The big flash is left out completely. The wave, the sparks and the smoke still tell what happened."
+          ]
+        },
+        {
+          "action": "Press F6, press C, and defeat a ghost.",
+          "where": "Game window ▸ key C",
+          "image": "/learning/photo/godot/shaders-vfx-8-s2-2.jpg",
+          "see": "A calm fight. You can still see every hit.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play one whole round in the calm look. If you ever wonder whether you have hit, a sign is missing.",
+      "mistakes": [
+        {
+          "problem": "Nothing changes with C.",
+          "fix": "Add KEY_C: Look.calm = not Look.calm to _unhandled_key_input, below the other keys."
+        },
+        {
+          "problem": "The switch is hard to find.",
+          "fix": "In a real game, put it into the settings, and ask for it at the first start, before the first flash."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What must not be lost in the calm look?",
+      "options": [
+        "The information, such as whether you have hit",
+        "The brightness",
+        "The number of particles"
+      ],
+      "correct": 0,
+      "explanation": "Take away what hurts, and keep what tells something.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Calm look?",
+      "options": [
+        "Script ▸ ball.gd ▸ apply_central_impulse",
+        "Inspector ▸ RigidBody2D ▸ Solver ▸ Contact Monitor",
+        "Script ▸ main.gd ▸ boom"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ boom. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and defeat a ghost. Count the bright moments.",
+        "look.gd has one variable for all scripts: calm. In ghost.gd, use a weak flash when it is on.",
+        "In main.gd, leave out the shaking when calm is on, and let C switch it.",
+        "In boom, leave out the large flash."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and defeat a ghost. Count the bright moments. 2. look.gd has one variable for all scripts: calm. In ghost.gd, use a weak flash when it is on. 3. In main.gd, leave out the shaking when calm is on, and let C switch it. 4. In boom, leave out the large flash.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/shaders-vfx-8-s2.zip"
+}

@@ -1,0 +1,158 @@
+{
+  "id": "shaders-vfx-6-s1",
+  "kind": "tutorial",
+  "title": "Particles: A burst of sparks",
+  "parent": "shaders-vfx-6",
+  "order": 1,
+  "what": {
+    "goal": "Turn a dripping tap into one short burst.",
+    "why": "Particles are for things that are too many to draw: sparks, dust, rain. A few numbers decide if they look like water or like an explosion.",
+    "result": "24 sparks that fly in all directions, once for each hit.",
+    "image": "/learning/tasks/shaders-vfx-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Burst",
+      "breadcrumb": [["Inspector", "CPUParticles2D", "Time"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/shaders-vfx-6-s1-5.jpg",
+      "notes": "GPUParticles2D can do the same with many thousands of particles, on the graphics card. For small bursts, CPUParticles2D is easier, and runs on every device.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_cpuparticles2d.html",
+      "highlight": [
+        {
+          "label": "Spread",
+          "box": [88.75, 92.92, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and hit two ghosts.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/shaders-vfx-6-s1-1.jpg",
+          "see": "Sparks drip down there, and they never stop.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open sparks.tscn, and select Sparks. Set Lifetime to 0.6, switch One Shot on, and set Explosiveness to 1 and Amount to 24.",
+          "where": "Inspector ▸ Time ▸ One Shot",
+          "image": "/learning/photo/godot/shaders-vfx-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "One Shot",
+              "box": [88.75, 51.25, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/shaders-vfx-6-s1-3.jpg",
+              "caption": ["Explosiveness"]
+            },
+            {
+              "image": "/learning/photo/godot/shaders-vfx-6-s1-4.jpg",
+              "caption": ["Amount"]
+            }
+          ]
+        },
+        {
+          "action": "Set Spread to 180, and the velocity to at least 120 and at most 380. Save.",
+          "where": "Inspector ▸ Direction ▸ Spread",
+          "image": "/learning/photo/godot/shaders-vfx-6-s1-5.jpg",
+          "highlight": [
+            {
+              "label": "Spread",
+              "box": [88.75, 92.92, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/shaders-vfx-6-s1-6.jpg",
+              "caption": ["Speed"]
+            }
+          ]
+        },
+        {
+          "action": "Go back to main, press F6, and hit a ghost.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/shaders-vfx-6-s1-7.jpg",
+          "see": "One burst in all directions, and then they fall.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set Explosiveness back to 0. The same sparks look like a small fountain now.",
+      "mistakes": [
+        {
+          "problem": "There are no sparks at all.",
+          "fix": "After one shot, Emitting is off, also in the saved scene. That is why burst in main.gd switches it on."
+        },
+        {
+          "problem": "All sparks fly in a perfect circle.",
+          "fix": "They have the same speed. Leave a large difference between the smallest and the largest velocity."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which setting lets all particles start at the same moment?",
+      "options": ["Explosiveness at 1", "Lifetime at 1", "Amount at 1"],
+      "correct": 0,
+      "explanation": "At 0, they start one after the other, spread over the lifetime.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Burst?",
+      "options": [
+        "Inspector ▸ CPUParticles2D ▸ Time",
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Inspector ▸ CPUParticles2D ▸ Time. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and hit two ghosts.",
+        "Open sparks.tscn, and select Sparks. Set Lifetime to 0.6, switch One Shot on, and set Explosiveness to 1 and Amount to 24.",
+        "Set Spread to 180, and the velocity to at least 120 and at most 380. Save.",
+        "Go back to main, press F6, and hit a ghost."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and hit two ghosts. 2. Open sparks.tscn, and select Sparks. Set Lifetime to 0.6, switch One Shot on, and set Explosiveness to 1 and Amount to 24. 3. Set Spread to 180, and the velocity to at least 120 and at most 380. Save. 4. Go back to main, press F6, and hit a ghost.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/shaders-vfx-6-s1.zip"
+}

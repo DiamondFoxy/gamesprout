@@ -1,5 +1,21 @@
 # Completed tasks
 
+## Checkpoint 085 (29 December 2026)
+
+**Shaders & VFX is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. One evening scene with a wizard, three ghosts and a lake gets one effect after the other: five shaders and five particle effects.
+- It replaces four lessons that showed several engines without videos. They are still in the Git history.
+- Every task has a project to download, at its start and at its end.
+- An introduction, 4 chapters, a final test and a final project. This is the 27th complete course.
+- Two new diagrams for the glossary, vertex shader and visual effect, and pictures for alpha, reflection and tween.
+- The recorder refuses to click on the version label of Godot, because that writes into the clipboard.
+- The test of the real Windows app is built like the released app now, with the lesson files beside the program. With all videos inside, the debug build had grown past 4 GB and could not be linked any more.
+
+**GitHub**
+
+- On 29 December 2026, the owner asked to send checkpoint 084. The branch `codex/stage6-mvp` was pushed up to `9597ca0`. Nothing was merged into `main`, and no version was published.
+
 ## Checkpoint 084 (29 December 2026)
 
 **Boss Battle Design is complete**

@@ -1,0 +1,142 @@
+{
+  "id": "shaders-vfx-5-s1",
+  "kind": "tutorial",
+  "title": "Water: A mirror",
+  "parent": "shaders-vfx-5",
+  "order": 1,
+  "what": {
+    "goal": "Show the hills, the wizard and the ghosts upside down in the lake.",
+    "why": "A reflection connects everything in a scene. It looks expensive, but in 2D it is only one more look at the screen.",
+    "result": "A lake that mirrors everything above it, also what moves.",
+    "image": "/learning/tasks/shaders-vfx-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Mirror",
+      "breadcrumb": [["Shader Editor", "water.gdshader", "fragment"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-5-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/shaders-vfx-5-s1-1.jpg",
+          "see": "A blue rectangle instead of a lake.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open water.gdshader. hint_screen_texture gives you a picture of everything that was drawn before the water.",
+          "where": "Shader Editor ▸ water.gdshader",
+          "image": "/learning/photo/godot/shaders-vfx-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "uniform sampler2D screen : hint_screen_texture, filter_linear;\nuniform float reach = 0.9;"
+          },
+          "caption": [
+            "hint_screen_texture gives the shader a picture of everything that was drawn before the water."
+          ]
+        },
+        {
+          "action": "Look higher up, the farther down you are. Then mix it with the color of the water.",
+          "where": "Shader Editor ▸ water.gdshader ▸ fragment",
+          "image": "/learning/photo/godot/shaders-vfx-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tvec2 spot = SCREEN_UV - vec2(0.0, UV.y * reach);\n\tCOLOR = mix(texture(screen, spot), deep, 0.35);"
+          },
+          "caption": [
+            "At the shore, UV.y is 0, and we look at the same place. Farther down, we look higher and higher up."
+          ]
+        },
+        {
+          "action": "Press F6, and cast a spell.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/shaders-vfx-5-s1-2.jpg",
+          "see": "The lake shows everything, and moves with it.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set the last number of mix to 0, and then to 0.8. How deep and dark should your lake be?",
+      "mistakes": [
+        {
+          "problem": "Something is missing in the lake.",
+          "fix": "It is drawn after the water. In the Scene dock, everything that should be mirrored stands above Water."
+        },
+        {
+          "problem": "The picture is not upside down.",
+          "fix": "The place has to go up while UV.y goes down. That is why reach is taken away, and not added."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the shader look at the same place at the shore, and higher up farther down?",
+      "options": [
+        "That turns the picture around the line of the shore",
+        "The top of the screen is brighter",
+        "It saves computing time"
+      ],
+      "correct": 0,
+      "explanation": "What is close to the shore stays close to it, and high things reach far into the lake.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Mirror?",
+      "options": [
+        "Shader Editor ▸ water.gdshader ▸ fragment",
+        "Script ▸ main.gd ▸ star",
+        "Script ▸ main.gd ▸ _on_gate_entered"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Shader Editor ▸ water.gdshader ▸ fragment. It is in the Shader Editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "Open water.gdshader. hint_screen_texture gives you a picture of everything that was drawn before the water.",
+        "Look higher up, the farther down you are. Then mix it with the color of the water.",
+        "Press F6, and cast a spell."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. Open water.gdshader. hint_screen_texture gives you a picture of everything that was drawn before the water. 3. Look higher up, the farther down you are. Then mix it with the color of the water. 4. Press F6, and cast a spell.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/shaders-vfx-5-s1.zip"
+}

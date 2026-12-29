@@ -1,257 +1,98 @@
 {
   "id": "shaders-vfx-1-s1",
   "kind": "tutorial",
-  "title": "Read texture coordinates: Show texture coordinates",
+  "title": "First colors: A program for each pixel",
   "parent": "shaders-vfx-1",
   "order": 1,
   "what": {
-    "goal": "Make a shader that colours a surface with its UV coordinates (red = U, green = V).",
-    "why": "UVs tell a shader where it is on a surface. Seeing them as colour makes every later texture trick easier.",
-    "result": "A quad that fades from black to red left-to-right and to green bottom-to-top.",
-    "image": "/learning/photo/unreal/material-editor.jpg",
+    "goal": "Open your first shader, and let every pixel show its own place as a color.",
+    "why": "A shader is a small program on the graphics card that decides the color of each pixel. Every effect in this course is made of the same few ideas.",
+    "result": "A sky that is black, red, green and yellow in its corners.",
+    "image": "/learning/tasks/shaders-vfx-1-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "shaders",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no shaders. Closest alternative: change sprite colours with Assets to see how colour changes a surface.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "UV node",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Shader Graph",
-          "URP",
-          "Unlit Shader Graph"
-        ],
-        ["Shader Graph", "Right-click", "Create Node", "UV"]
-      ],
-      "panel": "Project window and Shader Graph",
-      "image": "/learning/photo/unity/shader-graph.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/UV-Node.html",
-      "highlight": [
-        {
-          "label": "Shader Graph",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "TexCoord",
-      "breadcrumb": [
-        ["Content Browser", "Add", "Material"],
-        ["Material Graph", "Right-click", "TexCoord"]
-      ],
-      "panel": "Material Editor",
-      "image": "/learning/photo/unreal/material-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/coordinates-material-expressions-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Material Editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "UV",
-      "breadcrumb": [
-        ["Inspector", "Material", "New ShaderMaterial"],
-        ["Inspector", "Shader", "New Shader"]
-      ],
-      "panel": "Inspector and Shader editor",
-      "image": "/learning/where/godot-inspector-and-shader-editor.svg",
+      "name": "Pixel by pixel",
+      "breadcrumb": [["Shader Editor", "sky.gdshader", "fragment"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-1-s1-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/shaders/your_first_shader/your_first_2d_shader.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/shaders/your_first_shader/your_first_2d_shader.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create an Unlit Shader Graph.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Shader Graph ▸ URP ▸ Unlit Shader Graph",
-          "image": "/learning/photo/unity/shader-graph.jpg",
-          "highlight": [
-            {
-              "label": "Shader Graph",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Add a UV node and connect it to Base Color.",
-          "where": "Shader Graph ▸ Right-click ▸ Create Node ▸ UV",
-          "image": "/learning/photo/unity/shader-graph.jpg",
-          "highlight": [
-            {
-              "label": "Shader Graph",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Save, make a material from it and put it on a Quad.",
-          "where": "Project ▸ Right-click shader ▸ Create ▸ Material",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Look at the Scene view.",
-          "where": "Scene view",
-          "image": "/learning/photo/unity/main-ground.jpg",
-          "see": "Black, red, green and yellow corners.",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Scene view",
-              "box": [18.91, 7.76, 57.42, 50.65]
-            }
-          ]
-        }
-      ],
-      "check": "The quad shows a red-green gradient.",
-      "mistakes": [
-        {
-          "problem": "Pink material.",
-          "fix": "Use a URP Shader Graph in a URP project."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create a Material.",
-          "where": "Content Browser ▸ Add ▸ Material",
-          "image": "/learning/photo/unreal/material-editor.jpg",
-          "highlight": [
-            {
-              "label": "Material Editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Add TexCoord and connect it to Base Color.",
-          "where": "Material Graph ▸ Right-click ▸ TexCoord",
-          "image": "/learning/photo/unreal/material-editor.jpg",
-          "highlight": [
-            {
-              "label": "Material Editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Apply and save; put it on a plane.",
-          "where": "Material Editor toolbar ▸ Apply",
-          "image": "/learning/photo/unreal/material-editor.jpg",
-          "highlight": [
-            {
-              "label": "Material Editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        }
-      ],
-      "code": {
-        "lang": "blueprint",
-        "text": "TexCoord[0] → Base Color"
-      },
-      "check": "The plane shows a red-green gradient.",
-      "mistakes": [
-        {
-          "problem": "Gradient wrong way.",
-          "fix": "UV origin can be top-left; that's expected."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "On a Sprite2D or ColorRect, create a New ShaderMaterial.",
-          "where": "Inspector ▸ Material ▸ New ShaderMaterial",
-          "image": ""
+          "action": "Press F6, and look at the sky.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/shaders-vfx-1-s1-1.jpg",
+          "see": "One single color, everywhere.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Create a New Shader and write:",
-          "where": "Inspector ▸ Shader ▸ New Shader",
-          "image": "",
+          "action": "Double-click sky.gdshader. fragment runs once for each pixel, and COLOR is the color that comes out.",
+          "where": "FileSystem dock ▸ sky.gdshader",
+          "image": "/learning/photo/godot/shaders-vfx-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Once for each pixel",
+              "box": [21.95, 21.81, 25.78, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Show UV, the place of the pixel, as red and green. The other two numbers are blue and the opacity.",
+          "where": "Shader Editor ▸ sky.gdshader ▸ fragment",
+          "image": "/learning/photo/godot/shaders-vfx-1-s1-step3.jpg",
           "code": {
-            "lang": "gdscript",
-            "text": "shader_type canvas_item;\n\nvoid fragment() {\n\tCOLOR = vec4(UV, 0.0, 1.0);\n}"
-          }
+            "lang": "gdshader",
+            "text": "\tCOLOR = vec4(UV, 0.0, 1.0);"
+          },
+          "caption": [
+            "Each pixel knows its place: UV. It goes from 0 to 1, to the right and down. Show it as red and green."
+          ]
         },
         {
-          "action": "Look at the 2D view.",
-          "where": "2D viewport",
-          "image": ""
+          "action": "Save, and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/shaders-vfx-1-s1-3.jpg",
+          "see": "Red grows to the right, and green grows downward.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The rectangle shows a red-green gradient.",
+      "check": "Write UV.yx instead of UV. The corners change their places: now red grows downward.",
       "mistakes": [
         {
-          "problem": "Shader errors.",
-          "fix": "Start the file with shader_type canvas_item;"
+          "problem": "The shader has an error at vec4.",
+          "fix": "vec4 needs four numbers. UV is two of them already, so only two more are missing."
+        },
+        {
+          "problem": "The numbers are not accepted.",
+          "fix": "Write 0.0 and not 0. A shader does not mix whole numbers and numbers with a point."
         }
       ]
     }
@@ -259,40 +100,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In a UV gradient, what does red show?",
+      "prompt": "How often does fragment run for a picture of 100 by 100 pixels?",
       "options": [
-        "The U (horizontal) coordinate",
-        "The light colour",
-        "The depth"
+        "10,000 times, once for each pixel",
+        "Once",
+        "Four times, once for each corner"
       ],
       "correct": 0,
-      "explanation": "Red = U, green = V.",
-      "review": 2
+      "explanation": "That is why it runs on the graphics card, which works on many pixels at the same time.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find UV node?",
+      "prompt": "In Godot, where do you find Pixel by pixel?",
       "options": [
-        "Hierarchy ▸ EventSystem",
-        "Shader Graph ▸ Right-click ▸ Create Node ▸ UV",
-        "Inspector ▸ TextMeshPro ▸ Font Size"
+        "Scene dock ▸ + ▸ ProgressBar",
+        "Inspector ▸ Control ▸ Focus ▸ Neighbor",
+        "Shader Editor ▸ sky.gdshader ▸ fragment"
       ],
-      "correct": 1,
-      "explanation": "Unity: Shader Graph ▸ Right-click ▸ Create Node ▸ UV. It is in the Project window and Shader Graph.",
+      "correct": 2,
+      "explanation": "Godot: Shader Editor ▸ sky.gdshader ▸ fragment. It is in the Shader Editor.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "On a Sprite2D or ColorRect, create a New ShaderMaterial.",
-        "Create a New Shader and write:",
-        "Look at the 2D view."
+        "Press F6, and look at the sky.",
+        "Double-click sky.gdshader. fragment runs once for each pixel, and COLOR is the color that comes out.",
+        "Show UV, the place of the pixel, as red and green. The other two numbers are blue and the opacity.",
+        "Save, and press F6."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. On a Sprite2D or ColorRect, create a New ShaderMaterial. 2. Create a New Shader and write: 3. Look at the 2D view.",
+      "explanation": "In Godot: 1. Press F6, and look at the sky. 2. Double-click sky.gdshader. fragment runs once for each pixel, and COLOR is the color that comes out. 3. Show UV, the place of the pixel, as red and green. The other two numbers are blue and the opacity. 4. Save, and press F6.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/shaders-vfx-1-s1.zip"
 }

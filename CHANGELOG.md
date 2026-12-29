@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- Boss Battle Design is new. It grew from 3 to 8 lessons with 16 tasks around one fight against a stone golem: warnings, openings, four attacks with four answers, patterns, two phases, a program that proves that every attack can be escaped, weight and sound, quick new tries, and a test player that fights a hundred times. It is still unlocked with gems. 26 courses are complete now, with 460 videos of tasks.
+- Shaders & VFX is new. It grew from 4 to 8 lessons with 16 tasks around one evening at a lake: a sky, wind in the grass, a hit flash, an outline, a ghost that burns away, water that mirrors, sparks and fire, a shock wave, effects in the right order, a budget, and a calm look without flashes. 27 courses are complete now, with 476 videos of tasks.
+- Boss Battle Design is new. It grew from 3 to 8 lessons with 16 tasks around one fight against a stone golem: warnings, openings, four attacks with four answers, patterns, two phases, a program that proves that every attack can be escaped, weight and sound, quick new tries, and a test player that fights a hundred times. It is still unlocked with gems.
 - In the installed app, a video starts when you press Play while it is still loading. Before, this press was lost.
-- A new diagram for the glossary, boss fight, and a picture for invincibility frames.
+- New diagrams for the glossary: boss fight, vertex shader and visual effect. Pictures from lessons for invincibility frames, alpha, reflection and tween.
 
 ## 0.9.13
 

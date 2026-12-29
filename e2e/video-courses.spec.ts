@@ -14,6 +14,8 @@ const courses: {
   first?: number;
   /** Learners unlock it with gems. */
   gems?: true;
+  /** The Student, Plus and Pro plans open it. */
+  pro?: true;
 }[] = [
   { course: "godot-4-fundamentals", engine: "Godot", lessons: 8, first: 4 },
   { course: "blender-for-games", engine: "Blender", lessons: 7 },
@@ -25,6 +27,7 @@ const courses: {
   { course: "hitboxes-in-godot", engine: "Godot", lessons: 9 },
   { course: "cutscenes-in-godot", engine: "Godot", lessons: 8 },
   { course: "level-design-101", engine: "Godot", lessons: 8 },
+  { course: "shaders-vfx", engine: "Godot", lessons: 8, pro: true },
   { course: "boss-battle-design", engine: "Godot", lessons: 8, gems: true },
   { course: "puzzle-game-design", engine: "Godot", lessons: 8, gems: true },
   { course: "roguelike-dungeons", engine: "Godot", lessons: 8, gems: true },
@@ -52,8 +55,10 @@ const code = "visual-studio-code-for-games";
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
 
-for (const { course, engine, lessons, first = 1, gems } of courses)
-  for (const role of ["guest", "free", "admin"] as const)
+for (const { course, engine, lessons, first = 1, gems, pro } of courses)
+  for (const role of pro
+    ? (["pro", "admin"] as const)
+    : (["guest", "free", "admin"] as const))
     test(`${course}, ${role}: every task has its goal, pictures and video`, async ({
       page,
     }, info) => {
@@ -99,7 +104,7 @@ for (const { course, engine, lessons, first = 1, gems } of courses)
             (await page.evaluate(() => document.documentElement.scrollWidth)) -
             page.viewportSize()!.width;
           expect(wide, goal).toBeLessThanOrEqual(0);
-          if (role === "guest")
+          if (role === (pro ? "pro" : "guest"))
             await page.screenshot({
               path: info.outputPath(task + ".png"),
               fullPage: true,
@@ -110,6 +115,18 @@ for (const { course, engine, lessons, first = 1, gems } of courses)
       const { length } = last.how[last.engines[0]].steps;
       await expect(menu(page)).toContainText(`1/${length}`);
     });
+
+for (const role of ["guest", "free"] as const)
+  test(`${role}: a course of the plans says what opens it`, async ({
+    page,
+  }) => {
+    if (role !== "guest") await signInAs(page, role);
+    await page.goto("/#/lesson/shaders-vfx-1?step=1");
+    await expect(
+      page.getByText("The Student, Plus and Pro plans open this lesson."),
+    ).toBeVisible();
+    await expect(page.locator(".video-box")).toHaveCount(0);
+  });
 
 test("a video of the course plays with subtitles", async ({ page }) => {
   await page.goto(`/#/lesson/${code}-3?step=1`);
@@ -224,6 +241,8 @@ for (const [words, title] of [
   ["heat map", "Testing"],
   ["hotbar", "A belt and its items"],
   ["fog of war", "Light and memory"],
+  ["dissolve", "Outline and dissolving"],
+  ["shockwave", "A shock wave"],
   ["boss phase", "Two phases"],
   ["telegraph", "Warnings"],
   ["undo", "Room for mistakes"],

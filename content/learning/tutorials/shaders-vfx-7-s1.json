@@ -1,0 +1,142 @@
+{
+  "id": "shaders-vfx-7-s1",
+  "kind": "tutorial",
+  "title": "A shock wave: A shock wave",
+  "parent": "shaders-vfx-7",
+  "order": 1,
+  "what": {
+    "goal": "Bend the picture in a ring that grows and fades.",
+    "why": "Air cannot be seen, but it can be shown by what it does to the picture. That gives a blow more strength than one more bright color.",
+    "result": "A ring that bends the grass and the ghosts, and is gone after 0.6 seconds.",
+    "image": "/learning/tasks/shaders-vfx-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Shock wave",
+      "breadcrumb": [["Shader Editor", "ring.gdshader", "fragment"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-7-s1-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and defeat a ghost.",
+          "where": "Game window ▸ key Space",
+          "image": "/learning/photo/godot/shaders-vfx-7-s1-1.jpg",
+          "see": "It burns, but the world around it feels nothing.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open ring.gdshader. Measure how far the pixel is from the middle, and make a ring where that fits the age.",
+          "where": "Shader Editor ▸ ring.gdshader ▸ fragment",
+          "image": "/learning/photo/godot/shaders-vfx-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tvec2 way = UV - vec2(0.5);\n\tfloat far = length(way) * 2.0;\n\tfloat ring = smoothstep(0.2, 0.0, abs(far - age * 0.8)) * (1.0 - age);"
+          },
+          "caption": [
+            "far is how far a pixel is from the middle. ring is strong where far fits the age, and weak everywhere else."
+          ]
+        },
+        {
+          "action": "Read the screen a little closer to the middle there, and add some light.",
+          "where": "Shader Editor ▸ ring.gdshader ▸ fragment",
+          "image": "/learning/photo/godot/shaders-vfx-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tCOLOR = texture(screen, SCREEN_UV - way * ring * 0.25);\n\tCOLOR.rgb += ring * 0.3;"
+          },
+          "caption": [
+            "There, read the screen a little closer to the middle. That bends the picture outward. And add some light."
+          ]
+        },
+        {
+          "action": "Press F6, hit a ghost three times, and press S at once.",
+          "where": "Game window ▸ key S",
+          "image": "/learning/photo/godot/shaders-vfx-7-s1-2.jpg",
+          "see": "In slow motion, a wave bends everything around the ghost.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Delete the line with the light. Only the bending is left, like hot air. Which one do you like more?",
+      "mistakes": [
+        {
+          "problem": "The lake disappears inside of the ring.",
+          "fix": "Godot copies the screen only once, before the water. BackBufferCopy in ring.tscn makes a new copy. It has to be the parent of Wave."
+        },
+        {
+          "problem": "You see a square.",
+          "fix": "The ring still has strength at the edge of the square. Let it end before that, or make the square larger."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How does a shader bend the picture behind it?",
+      "options": [
+        "It reads the screen at a slightly different place",
+        "It moves the nodes",
+        "It draws the scene again"
+      ],
+      "correct": 0,
+      "explanation": "Nothing in the game has moved. Only this look at it is bent.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Shock wave?",
+      "options": [
+        "Shader Editor ▸ ghost.gdshader ▸ fragment",
+        "Shader Editor ▸ water.gdshader ▸ fragment",
+        "Shader Editor ▸ ring.gdshader ▸ fragment"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Shader Editor ▸ ring.gdshader ▸ fragment. It is in the Shader Editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and defeat a ghost.",
+        "Open ring.gdshader. Measure how far the pixel is from the middle, and make a ring where that fits the age.",
+        "Read the screen a little closer to the middle there, and add some light.",
+        "Press F6, hit a ghost three times, and press S at once."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and defeat a ghost. 2. Open ring.gdshader. Measure how far the pixel is from the middle, and make a ring where that fits the age. 3. Read the screen a little closer to the middle there, and add some light. 4. Press F6, hit a ghost three times, and press S at once.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/shaders-vfx-7-s1.zip"
+}

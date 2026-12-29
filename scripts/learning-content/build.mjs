@@ -119,6 +119,7 @@ const longerCourses = [
   ["roguelike-dungeons", 1],
   ["puzzle-game-design", 1],
   ["boss-battle-design", 1],
+  ["shaders-vfx", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
@@ -136,7 +137,7 @@ const later = (lesson) => Math.max(group(lesson.id), 1);
 // These courses were written again. Their three old lessons keep their numbers, without
 // a lesson, so the questions of all other courses keep their engines.
 const oldLesson =
-  /^(game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design)-[1-3]$/;
+  /^(game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design)-[1-3]$|^shaders-vfx-[1-4]$/;
 const questionOrder = data.lessons
   .flatMap((lesson) => [
     ...(oldLesson.test(lesson.id) ? [{ id: "", at: 1 }] : []),

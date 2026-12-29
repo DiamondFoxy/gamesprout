@@ -120,6 +120,10 @@ func button(down: bool, which := MOUSE_BUTTON_LEFT, double := false):
 	Input.parse_input_event(e)
 
 func press(double := false):
+	# This button copies its text, and the clipboard belongs to the owner of the computer.
+	var below := root.gui_get_hovered_control()
+	if below and below.get_class() == "EditorVersionButton":
+		await fail("a click on the version of Godot"); return
 	button(true); await wait(0.09); button(false)
 	if double:
 		await wait(0.06); button(true, MOUSE_BUTTON_LEFT, true); await wait(0.06); button(false)

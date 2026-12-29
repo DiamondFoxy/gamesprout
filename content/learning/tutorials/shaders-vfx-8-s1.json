@@ -1,0 +1,142 @@
+{
+  "id": "shaders-vfx-8-s1",
+  "kind": "tutorial",
+  "title": "Budget and calm: A budget for effects",
+  "parent": "shaders-vfx-8",
+  "order": 1,
+  "what": {
+    "goal": "Delete finished effects, and never let more than twenty run at once.",
+    "why": "Each forgotten effect is still there, although nobody can see it. After an hour, there are thousands, and the game stutters.",
+    "result": "A number that goes up to twenty at most, and always comes back to zero.",
+    "image": "/learning/tasks/shaders-vfx-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Effect budget",
+      "breadcrumb": [["Script", "main.gd", "burst"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/shaders-vfx-8-s1-step3.jpg",
+      "notes": "Large transparent pictures on top of each other cost more than many small sparks, because each pixel is painted again and again. Optimization in Godot shows how to measure that.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_cpuparticles2d.html#class-cpuparticles2d-signal-finished"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and press T three times. Look at the number at the top.",
+          "where": "Game window ▸ key T",
+          "image": "/learning/photo/godot/shaders-vfx-8-s1-1.jpg",
+          "see": "60, 120, 180. The sparks are gone, but the nodes stay.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In burst, let each effect delete itself when its last particle is gone.",
+          "where": "Script ▸ main.gd ▸ burst",
+          "image": "/learning/photo/godot/shaders-vfx-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\teffect.finished.connect(effect.queue_free)"
+          },
+          "caption": [
+            "finished comes when the last spark is gone. Connect it to queue_free, so that the effect deletes itself."
+          ]
+        },
+        {
+          "action": "Set a limit at the top of the script, and ask for it at the beginning of burst.",
+          "where": "Script ▸ main.gd ▸ burst",
+          "image": "/learning/photo/godot/shaders-vfx-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif get_tree().get_node_count_in_group(\"effects\") >= MOST:\n\t\treturn"
+          },
+          "caption": [
+            "And set a limit. When twenty effects are running, nobody would see one more."
+          ]
+        },
+        {
+          "action": "Press F6, and press T three times again.",
+          "where": "Game window ▸ key T",
+          "image": "/learning/photo/godot/shaders-vfx-8-s1-2.jpg",
+          "see": "20 at most, and then 0.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Compare the frames per second before and after on your weakest device. A strong computer does not show any difference, and a phone does.",
+      "mistakes": [
+        {
+          "problem": "The number does not go back to zero.",
+          "fix": "finished only comes for effects with One Shot. A fire that burns forever never finishes."
+        },
+        {
+          "problem": "MOST is not known.",
+          "fix": "Write const MOST := 20 below the other constants at the top of the script."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Twenty bursts are running, and one more is asked for. What does the game do?",
+      "options": [
+        "It leaves the new one out",
+        "It stops",
+        "It makes all of them smaller"
+      ],
+      "correct": 0,
+      "explanation": "Among twenty bursts, nobody misses the last one.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Effect budget?",
+      "options": [
+        "Inspector ▸ Physics Material Override ▸ Bounce",
+        "Script ▸ ball.gd ▸ apply_central_impulse",
+        "Script ▸ main.gd ▸ burst"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ burst. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and press T three times. Look at the number at the top.",
+        "In burst, let each effect delete itself when its last particle is gone.",
+        "Set a limit at the top of the script, and ask for it at the beginning of burst.",
+        "Press F6, and press T three times again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and press T three times. Look at the number at the top. 2. In burst, let each effect delete itself when its last particle is gone. 3. Set a limit at the top of the script, and ask for it at the beginning of burst. 4. Press F6, and press T three times again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/shaders-vfx-8-s1.zip"
+}

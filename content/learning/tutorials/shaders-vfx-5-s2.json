@@ -1,0 +1,154 @@
+{
+  "id": "shaders-vfx-5-s2",
+  "kind": "tutorial",
+  "title": "Water: Waves and a shore",
+  "parent": "shaders-vfx-5",
+  "order": 2,
+  "what": {
+    "goal": "Let the reflection tremble, and draw a bright line where the water begins.",
+    "why": "Nobody looks at each wave. But everybody notices when water stands still, or when it has no edge.",
+    "result": "Water that moves, with a line of foam at its shore.",
+    "image": "/learning/tasks/shaders-vfx-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Ripples",
+      "breadcrumb": [["Shader Editor", "water.gdshader", "fragment"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-5-s2-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/shaders-vfx-5-s2-1.jpg",
+          "see": "The lake is as flat as a mirror.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Push the place to the side with two sines. Multiplied by UV.y, the waves become larger near you.",
+          "where": "Shader Editor ▸ water.gdshader ▸ fragment",
+          "image": "/learning/photo/godot/shaders-vfx-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tfloat wave = sin(UV.y * 70.0 - TIME * 3.0) + sin(UV.y * 31.0 + TIME * 2.0);\n\tspot.x += wave * 0.006 * UV.y;"
+          },
+          "caption": [
+            "Add two sines with different speeds, and push the place to the side. Close to us, the waves are larger."
+          ]
+        },
+        {
+          "action": "Save, and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/shaders-vfx-5-s2-2.jpg",
+          "see": "The reflection trembles.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add the shore: light, where UV.y is close to a line that moves a little.",
+          "where": "Shader Editor ▸ water.gdshader ▸ fragment",
+          "image": "/learning/photo/godot/shaders-vfx-5-s2-step4.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tfloat shore = 0.03 + 0.012 * sin(UV.x * 50.0 + TIME * 1.5);\n\tCOLOR.rgb += 0.5 * smoothstep(0.02, 0.0, abs(UV.y - shore));"
+          },
+          "caption": [
+            "Now the shore: a thin bright line that moves up and down a little."
+          ]
+        },
+        {
+          "action": "Save, and press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/shaders-vfx-5-s2-3.jpg",
+          "see": "A thin bright line. The lake begins somewhere now.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Delete the second sine. After some seconds, you see that the same wave comes again and again.",
+      "mistakes": [
+        {
+          "problem": "The picture is torn into stripes.",
+          "fix": "0.006 is much too large then. These numbers are parts of the whole screen: 0.006 are 6 pixels of 960."
+        },
+        {
+          "problem": "At the left and right side, the picture is smeared.",
+          "fix": "The place lies outside of the screen there. Make the waves smaller, or let something stand at the sides."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are two sines better than one?",
+      "options": [
+        "Together they repeat much later, so nobody sees a pattern",
+        "Two are twice as fast",
+        "One sine cannot be negative"
+      ],
+      "correct": 0,
+      "explanation": "Many natural things are a sum of simple waves.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Ripples?",
+      "options": [
+        "Shader Editor ▸ water.gdshader ▸ fragment",
+        "Script ▸ main.gd ▸ _on_gate_entered",
+        "Debug ▸ Customize Run Instances..."
+      ],
+      "correct": 0,
+      "explanation": "Godot: Shader Editor ▸ water.gdshader ▸ fragment. It is in the Shader Editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6.",
+        "Push the place to the side with two sines. Multiplied by UV.y, the waves become larger near you.",
+        "Save, and press F6.",
+        "Add the shore: light, where UV.y is close to a line that moves a little."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. 2. Push the place to the side with two sines. Multiplied by UV.y, the waves become larger near you. 3. Save, and press F6. 4. Add the shore: light, where UV.y is close to a line that moves a little.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/shaders-vfx-5-s2.zip"
+}

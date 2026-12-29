@@ -830,6 +830,36 @@ export const diagrams = {
     text(550, 316, "finish", G) +
     path("M560 210 V130 L590 142 L560 154", G, 4) +
     dot(100, 262, G, 10),
+  "vertex-shader":
+    text(170, 60, "4 corners", D) +
+    path("M90 100H250V270H90z", B, 4) +
+    [
+      [90, 100],
+      [250, 100],
+      [90, 270],
+      [250, 270],
+    ]
+      .map(([x, y]) => dot(x, y, B, 9))
+      .join("") +
+    arrow(290, 185, 350, 185, D) +
+    text(480, 60, "moved", G) +
+    path("M450 100H610L550 270H390z", G, 4) +
+    [
+      [450, 100],
+      [610, 100],
+      [390, 270],
+      [550, 270],
+    ]
+      .map(([x, y]) => dot(x, y, G, 9))
+      .join("") +
+    text(480, 320, "the picture follows", D),
+  "visual-effect":
+    text(320, 56, "one hit", D) +
+    box(60, 90, 90, 50, "flash", O) +
+    box(150, 150, 170, 50, "wave, sparks", G) +
+    box(320, 210, 250, 50, "smoke", B) +
+    arrow(60, 296, 580, 296, D, 3) +
+    text(566, 330, "time", D),
   "boss-fight":
     text(170, 74, "phase 1", D) +
     text(450, 74, "phase 2", D) +

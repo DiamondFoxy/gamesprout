@@ -569,7 +569,7 @@ export const coursePhotos = {
   "level-design-101": "/learning/tasks/level-design-101-8-s2.jpg",
   "your-first-game-jam": r("project-browser"),
   "unity-3d-third-person-game": r("play-output-log"),
-  "shaders-vfx": r("material-editor"),
+  "shaders-vfx": "/learning/tasks/shaders-vfx-4-s2.jpg",
   "enemy-ai-behavior-trees": r("behavior-tree"),
   "multiplayer-basics": r("level-crate"),
   "mobile-game-development": u("device-simulator"),

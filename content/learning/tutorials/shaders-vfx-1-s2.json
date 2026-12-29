@@ -1,342 +1,105 @@
 {
   "id": "shaders-vfx-1-s2",
   "kind": "tutorial",
-  "title": "Read texture coordinates: Test and improve",
+  "title": "First colors: Paint an evening",
   "parent": "shaders-vfx-1",
   "order": 2,
   "what": {
-    "goal": "Test your “show texture coordinates” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested show texture coordinates result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/material-editor.jpg",
+    "goal": "Mix two colors from top to bottom, and change them in the Inspector.",
+    "why": "You can paint a sky as a picture, too. But a shader fits every size of window, takes no memory, and its colors can change while the game runs.",
+    "result": "A sky from dark violet to orange, and two colors in the Inspector.",
+    "image": "/learning/tasks/shaders-vfx-1-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Read texture coordinates: Show texture coordinates"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no shaders. Closest alternative: change sprite colours with Assets to see how colour changes a surface.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "Evening sky",
+      "breadcrumb": [["Shader Editor", "sky.gdshader", "fragment"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-1-s2-2.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html#uniforms",
+      "highlight": [
+        {
+          "label": "Top",
+          "box": [89.22, 90.14, 9.14, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The quad shows a red-green gradient.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The quad shows a red-green gradient.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Scene view.",
-          "where": "Scene view",
-          "image": "/learning/photo/unity/main-ground.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Scene view",
-              "box": [18.91, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The quad shows a red-green gradient.",
-      "mistakes": [
-        {
-          "problem": "Pink material.",
-          "fix": "Use a URP Shader Graph in a URP project."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The plane shows a red-green gradient.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The plane shows a red-green gradient.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Material Editor toolbar ▸ Apply.",
-          "where": "Material Editor toolbar ▸ Apply",
-          "image": "/learning/photo/unreal/material-editor.jpg",
-          "highlight": [
-            {
-              "label": "Material Editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The plane shows a red-green gradient.",
-      "mistakes": [
-        {
-          "problem": "Gradient wrong way.",
-          "fix": "UV origin can be top-left; that's expected."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The rectangle shows a red-green gradient.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Open sky.gdshader, and add two uniforms above fragment. With source_color, they get a color picker.",
+          "where": "Shader Editor ▸ sky.gdshader",
+          "image": "/learning/photo/godot/shaders-vfx-1-s2-step1.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "uniform vec4 top : source_color = vec4(0.1, 0.08, 0.25, 1.0);\nuniform vec4 low : source_color = vec4(0.95, 0.5, 0.42, 1.0);"
+          },
+          "caption": [
+            "Use the place to paint an evening. First, two colors that can be changed from outside: uniforms."
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Mix them. UV.y is 0 at the top and 1 below, so it says how much of the second color is used.",
+          "where": "Shader Editor ▸ sky.gdshader ▸ fragment",
+          "image": "/learning/photo/godot/shaders-vfx-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tCOLOR = mix(top, low, UV.y);"
+          },
+          "caption": [
+            "mix goes from the first color to the second one. UV.y says how far: 0 at the top, and 1 below."
+          ]
+        },
+        {
+          "action": "Save, and press F6.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/shaders-vfx-1-s2-1.jpg",
+          "see": "An evening, with a soft change of colors.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The rectangle shows a red-green gradient."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in 2D viewport.",
-          "where": "2D viewport",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Select Sky, open its material, and choose another color for Top.",
+          "where": "Inspector ▸ Material ▸ Shader Parameters ▸ Top",
+          "image": "/learning/photo/godot/shaders-vfx-1-s2-2.jpg",
+          "see": "The sky changes at once, without starting the game.",
+          "highlight": [
+            {
+              "label": "Top",
+              "box": [89.22, 90.14, 9.14, 4.58]
+            }
+          ]
         }
       ],
-      "check": "The rectangle shows a red-green gradient.",
+      "check": "Make a morning, a noon and a night, only with these two colors.",
       "mistakes": [
         {
-          "problem": "Shader errors.",
-          "fix": "Start the file with shader_type canvas_item;"
+          "problem": "The colors are not in the Inspector.",
+          "fix": "Save the shader first, and look inside the material: click on it to open it."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "There are four numbers instead of a color picker.",
+          "fix": "source_color is missing. It tells Godot that the numbers are a color."
         }
       ]
     }
@@ -344,41 +107,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unity, what should you see when “show texture coordinates” works?",
+      "prompt": "What does mix(top, low, 0.25) give?",
       "options": [
-        "Pink material.",
-        "The quad shows a red-green gradient.",
-        "Arrows and D-pad move focus; Enter/A presses."
-      ],
-      "correct": 1,
-      "explanation": "Expected result: The quad shows a red-green gradient.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
-      "options": [
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "Three quarters of top, and one quarter of low",
+        "Only low",
+        "Both colors side by side"
       ],
       "correct": 0,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
+      "explanation": "The third number is the share of the second value.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Evening sky?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Inspector ▸ Control ▸ Focus ▸ Neighbor",
+        "Inspector ▸ Theme Overrides ▸ Font Sizes",
+        "Shader Editor ▸ sky.gdshader ▸ fragment"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Shader Editor ▸ sky.gdshader ▸ fragment. It is in the Shader Editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open sky.gdshader, and add two uniforms above fragment. With source_color, they get a color picker.",
+        "Mix them. UV.y is 0 at the top and 1 below, so it says how much of the second color is used.",
+        "Save, and press F6.",
+        "Select Sky, open its material, and choose another color for Top."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Open sky.gdshader, and add two uniforms above fragment. With source_color, they get a color picker. 2. Mix them. UV.y is 0 at the top and 1 below, so it says how much of the second color is used. 3. Save, and press F6. 4. Select Sky, open its material, and choose another color for Top.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/shaders-vfx-1-s2.zip"
 }

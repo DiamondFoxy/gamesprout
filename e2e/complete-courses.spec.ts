@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readCourse } from "../src/features/learning/course";
 import { openArabic } from "./open-arabic";
 import { ownCourse } from "./own-course";
+import { signInAs } from "./sign-in";
 
 const plans = readdirSync("content/courses").map((file) =>
   readCourse(
@@ -18,8 +19,9 @@ for (const { id, chapters, learn, test: questions, project } of plans)
   test(`${id} shows its introduction, chapters, test and project`, async ({
     page,
   }, info) => {
-    // One of them has to be unlocked with gems.
-    await ownCourse(page, id);
+    // Some have to be unlocked with gems, and one belongs to the plans.
+    if (id === "shaders-vfx") await signInAs(page, "pro");
+    else await ownCourse(page, id);
     await page.goto("/#/paths/" + id);
     await expect(
       page.getByRole("heading", { name: "About this course" }),

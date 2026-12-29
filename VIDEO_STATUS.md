@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 672   |
-| Recorded task videos                             | 460   |
-| Checked task videos                              | 460   |
-| Tasks without a video                            | 212   |
+| Tasks                                            | 680   |
+| Recorded task videos                             | 476   |
+| Checked task videos                              | 476   |
+| Tasks without a video                            | 204   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -62,6 +62,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `level-design-101-7-s2`: Testing: Repair the worst place (61 s)
 - `level-design-101-8-s1`: The finished level: Dress the level (70 s)
 - `level-design-101-8-s2`: The finished level: Build a finale (61 s)
+- `shaders-vfx-1-s1`: First colors: A program for each pixel (41 s)
+- `shaders-vfx-1-s2`: First colors: Paint an evening (45 s)
+- `shaders-vfx-2-s1`: Wind: Wind in the grass (60 s)
+- `shaders-vfx-2-s2`: Wind: Not all at once (42 s)
+- `shaders-vfx-3-s1`: Hits: Show the hit (51 s)
+- `shaders-vfx-3-s2`: Hits: Only the one that was hit (31 s)
+- `shaders-vfx-4-s1`: Outline and dissolving: A golden outline (60 s)
+- `shaders-vfx-4-s2`: Outline and dissolving: Burn away (72 s)
+- `shaders-vfx-5-s1`: Water: A mirror (42 s)
+- `shaders-vfx-5-s2`: Water: Waves and a shore (65 s)
+- `shaders-vfx-6-s1`: Particles: A burst of sparks (58 s)
+- `shaders-vfx-6-s2`: Particles: From smoke to fire (53 s)
+- `shaders-vfx-7-s1`: A shock wave: A shock wave (50 s)
+- `shaders-vfx-7-s2`: A shock wave: One after the other (50 s)
+- `shaders-vfx-8-s1`: Budget and calm: A budget for effects (44 s)
+- `shaders-vfx-8-s2`: Budget and calm: A calm look (55 s)
 - `puzzle-game-design-1-s1`: Rules of a puzzle: One rule: pushing (44 s)
 - `puzzle-game-design-1-s2`: Rules of a puzzle: A clear goal (33 s)
 - `puzzle-game-design-2-s1`: Room for mistakes: Take a step back (45 s)

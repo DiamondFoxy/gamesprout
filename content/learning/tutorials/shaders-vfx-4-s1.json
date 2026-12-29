@@ -1,249 +1,111 @@
 {
   "id": "shaders-vfx-4-s1",
   "kind": "tutorial",
-  "title": "Set a VFX budget: Set a VFX budget",
+  "title": "Outline and dissolving: A golden outline",
   "parent": "shaders-vfx-4",
   "order": 1,
   "what": {
-    "goal": "Measure how much your effects cost and set a particle limit that keeps 60 FPS.",
-    "why": "Effects are easy to overdo. A budget keeps the game smooth on the weakest device you support.",
-    "result": "A written limit (e.g. max 300 particles on screen) and a test that proves it holds 60 FPS.",
-    "image": "/learning/photo/unreal/material-editor.jpg",
+    "goal": "Draw a line around the ghost that the next spell will hit.",
+    "why": "Players should never have to guess what they are aiming at. An outline can be seen on every background.",
+    "result": "A golden line that jumps from ghost to ghost with the arrow keys.",
+    "image": "/learning/tasks/shaders-vfx-4-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Build particles"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "profiler",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no profiler. Closest alternative: keep spawned objects few and remove them with Destroy.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Profiler",
-      "breadcrumb": [
-        ["Window", "Analysis", "Profiler"],
-        ["Game view", "Stats"]
-      ],
-      "panel": "Profiler window and Game view Stats",
-      "image": "/learning/photo/unity/profiler.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Profiler.html",
-      "highlight": [
-        {
-          "label": "Profiler",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "stat Niagara",
-      "breadcrumb": [
-        ["Viewport", "Console (`)", "stat Niagara"],
-        ["Viewport", "Console (`)", "stat unit"]
-      ],
-      "panel": "Console and viewport",
-      "image": "/learning/photo/unreal/level-crate.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level viewport",
-          "box": [0, 8.91, 79.77, 56.47]
-        },
-        {
-          "label": "Console (Cmd)",
-          "box": [12.42, 95.98, 19.69, 3.02]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Monitors",
-      "breadcrumb": [
-        ["Bottom panel", "Debugger", "Monitors"],
-        ["Bottom panel", "Debugger", "Visual Profiler"]
-      ],
-      "panel": "Debugger panel",
-      "image": "/learning/where/godot-debugger-panel.svg",
+      "name": "Outline",
+      "breadcrumb": [["Shader Editor", "ghost.gdshader", "fragment"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-4-s1-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/debug/the_profiler.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/canvas_item_shader.html#fragment-built-ins"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Open the Profiler and press Play.",
-          "where": "Window ▸ Analysis ▸ Profiler",
-          "image": "/learning/photo/unity/profiler.jpg",
-          "highlight": [
-            {
-              "label": "Profiler",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Trigger many effects at once.",
-          "where": "Game view",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Check the CPU and Rendering frame time.",
-          "where": "Profiler ▸ CPU Usage / Rendering",
-          "image": "/learning/photo/unity/profiler.jpg",
-          "highlight": [
-            {
-              "label": "Profiler",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Lower Max Particles until frame time stays under 16.6 ms.",
-          "where": "Inspector ▸ Particle System ▸ Max Particles",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        }
-      ],
-      "check": "Frame time stays under 16.6 ms with effects playing.",
-      "mistakes": [
-        {
-          "problem": "Profiling in the Editor only.",
-          "fix": "Confirm with a development build on the target device."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Play and open the console.",
-          "where": "Level Editor toolbar ▸ Play ▸ ` key",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Run stat unit and stat Niagara.",
-          "where": "Console ▸ stat Niagara",
-          "image": "/learning/photo/unreal/niagara.jpg",
-          "highlight": [
-            {
-              "label": "Niagara editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Trigger many effects; lower spawn counts until frame time is under 16.6 ms.",
-          "where": "Niagara editor ▸ Spawn",
-          "image": "/learning/photo/unreal/niagara.jpg",
-          "highlight": [
-            {
-              "label": "Niagara editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        }
-      ],
-      "check": "Frame time stays under 16.6 ms.",
-      "mistakes": [
-        {
-          "problem": "GPU-bound effects ignored.",
-          "fix": "Also check GPU time in stat unit."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Run and open Debugger ▸ Monitors.",
-          "where": "Bottom panel ▸ Debugger ▸ Monitors",
-          "image": ""
+          "action": "Press F6, press Right a few times, and cast a spell.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/shaders-vfx-4-s1-1.jpg",
+          "see": "It hits somebody, but you did not know whom.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Tick Time ▸ FPS and Process time.",
-          "where": "Monitors",
-          "image": ""
+          "action": "In ghost.gdshader, add the color of the edge and its width. 0 means no outline.",
+          "where": "Shader Editor ▸ ghost.gdshader",
+          "image": "/learning/photo/godot/shaders-vfx-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "uniform vec4 edge : source_color = vec4(1.0, 0.85, 0.3, 1.0);\nuniform float wide = 0.0;"
+          },
+          "caption": [
+            "Add a color for the edge, and its width. A width of 0 means no outline."
+          ]
         },
         {
-          "action": "Trigger many effects; lower Amount until FPS holds 60.",
-          "where": "Inspector ▸ Amount",
-          "image": ""
+          "action": "Look into eight directions around the pixel. Is the ghost there? Then put the edge color behind it.",
+          "where": "Shader Editor ▸ ghost.gdshader ▸ fragment",
+          "image": "/learning/photo/godot/shaders-vfx-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tfloat near = 0.0;\n\tfor (int i = 0; i < 8; i++) {\n\t\tfloat angle = float(i) * PI / 4.0;\n\t\tvec2 way = vec2(cos(angle), sin(angle)) * wide;\n\t\tnear = max(near, texture(TEXTURE, UV + way * TEXTURE_PIXEL_SIZE).a);\n\t}\n\tCOLOR = mix(vec4(edge.rgb, near), COLOR, COLOR.a);"
+          },
+          "caption": [
+            "The edge color goes behind the ghost. So it can only be seen where the ghost is empty."
+          ]
+        },
+        {
+          "action": "In ghost.gd, let choose set the width.",
+          "where": "Script ▸ ghost.gd ▸ choose",
+          "image": "/learning/photo/godot/shaders-vfx-4-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func choose(on: bool):\n\tmaterial.set_shader_parameter(\"wide\", 5.0 if on else 0.0)"
+          },
+          "caption": [
+            "In ghost.gd, choose sets the width: 5 for the chosen ghost, and 0 for all others."
+          ]
+        },
+        {
+          "action": "Press F6, and press Right.",
+          "where": "Game window ▸ key Right",
+          "image": "/learning/photo/godot/shaders-vfx-4-s1-2.jpg",
+          "see": "The golden line jumps to the next ghost.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "code": {
-        "lang": "gdscript",
-        "text": "print(Engine.get_frames_per_second())"
-      },
-      "check": "FPS stays at 60.",
+      "check": "Set the width to 20. Now you can see the eight copies of the ghost that make the line.",
       "mistakes": [
         {
-          "problem": "Testing on a fast PC only.",
-          "fix": "Test on your slowest target device."
+          "problem": "The line is cut off at the side.",
+          "fix": "The picture ends there. Leave some empty pixels around the figure, at least as many as the line is wide."
+        },
+        {
+          "problem": "The whole ghost is golden.",
+          "fix": "Put COLOR last in mix, with COLOR.a as the share. Then the ghost covers the edge color."
         }
       ]
     }
@@ -251,36 +113,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What frame time keeps 60 FPS?",
-      "options": ["Under about 16.6 ms", "Under 100 ms", "Over 33 ms"],
+      "prompt": "What does each pixel do to find out if it belongs to the outline?",
+      "options": [
+        "It looks if the figure is near it",
+        "It asks the script",
+        "It compares the time"
+      ],
       "correct": 0,
-      "explanation": "1000 ms ÷ 60 ≈ 16.6 ms.",
-      "review": 4
+      "explanation": "A pixel can read the picture at every place, and not only at its own.",
+      "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Profiler?",
+      "prompt": "In Godot, where do you find Outline?",
       "options": [
-        "File ▸ Build Profiles",
-        "Window ▸ General ▸ Recorder ▸ Recorder Window",
-        "Window ▸ Analysis ▸ Profiler"
+        "Shader Editor ▸ ghost.gdshader ▸ fragment",
+        "Shader Editor ▸ water.gdshader ▸ fragment",
+        "Inspector ▸ CPUParticles2D ▸ Time"
       ],
-      "correct": 2,
-      "explanation": "Unity: Window ▸ Analysis ▸ Profiler. It is in the Profiler window and Game view Stats.",
+      "correct": 0,
+      "explanation": "Godot: Shader Editor ▸ ghost.gdshader ▸ fragment. It is in the Shader Editor.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Run and open Debugger ▸ Monitors.",
-        "Tick Time ▸ FPS and Process time.",
-        "Trigger many effects; lower Amount until FPS holds 60."
+        "Press F6, press Right a few times, and cast a spell.",
+        "In ghost.gdshader, add the color of the edge and its width. 0 means no outline.",
+        "Look into eight directions around the pixel. Is the ghost there? Then put the edge color behind it.",
+        "In ghost.gd, let choose set the width."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Run and open Debugger ▸ Monitors. 2. Tick Time ▸ FPS and Process time. 3. Trigger many effects; lower Amount until FPS holds 60.",
+      "explanation": "In Godot: 1. Press F6, press Right a few times, and cast a spell. 2. In ghost.gdshader, add the color of the edge and its width. 0 means no outline. 3. Look into eight directions around the pixel. Is the ghost there? Then put the edge color behind it. 4. In ghost.gd, let choose set the width.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/shaders-vfx-4-s1.zip"
 }

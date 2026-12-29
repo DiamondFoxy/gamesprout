@@ -1,0 +1,54 @@
+intro: A flash, a wave of wind, a ghost that burns away: effects make people feel what the rules of a game only calculate. In this course, one evening at a lake comes alive, step by step. You write small shaders for the sky, the grass, the ghosts and the water, build sparks and a fire from particles, and put them together into one strong moment that can also be calm.
+learn: Write shaders that color pixels and move corners | Show hits, outlines and a dissolving enemy with a few lines | Mirror and bend the screen, for water and shock waves | Turn particles into sparks, fire and smoke | Put effects into an order, keep them within a budget, and offer a calm look
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps | A computer or laptop, because shaders are hard to write on a phone
+before: You can open a scene and run it, for example from Godot 4 Fundamentals | You can change a line in a script. GDScript for Beginners teaches it | No mathematics beyond plus, times and a sine that goes up and down
+# Pixels and corners | 1-2 | vertex-shader | shader, fragment-shader, vertex-shader
+what: A shader has two parts. vertex moves the corners of a picture, and fragment gives each pixel its color.
+when: Use vertex for movement of the whole shape, such as wind. Use fragment for everything about color.
+how: A pixel knows its place, UV, and the time. From these two you can calculate a color, a wave or a shake. With a uniform, a number can be changed from outside.
+stuck: Show the number that you do not understand as a color. Black is 0, white is 1, and you see at once where it is wrong.
+fast: What is the same for the whole picture belongs into vertex or into a uniform. fragment repeats it for each pixel.
+sum: UV goes from 0 to 1, to the right and down | mix blends two values, and a sine makes them swing | A small difference for each thing looks natural
+work: Paint a flag that waves. Which side has to stand still, and which number tells you that?
+# Hits and shapes | 3-4 | noise-function | alpha, material, noise-function
+what: The script knows that a ghost was hit, and the shader shows it. One number between 0 and 1 connects the two.
+when: Show every hit, every aim and every end. These are the moments in which players ask what has happened.
+how: A tween moves the number, and the shader decides what it means: more white, a wider line, or larger holes.
+stuck: All enemies change together? They share a material, so make a copy. Nothing happens? Compare the name in the script with the name of the uniform.
+fast: An outline looks at the picture nine times for each pixel. Only draw it for the figure that needs it.
+sum: rgb is the color, and a is the shape | A shared material is shared by all | Noise gives each pixel its own moment
+work: Let a ghost appear instead of vanish. Which number has to run backwards?
+# Water and particles | 5-6 | particle-lifetime | reflection, particle, particle-lifetime
+what: The screen itself can be a picture that a shader reads. Particles are many small copies of one picture that are born, change and vanish.
+when: Read the screen for water, glass and hot air. Use particles for things without a clear shape, such as fire, dust and rain.
+how: The lake reads the screen higher up, and pushes this place to the side with waves. Particles get a speed, a color and a size that change over their life.
+stuck: Something is missing in the lake? It is drawn after the water. The fire is white? Too many bright colors lie on top of each other.
+fast: Few large particles often look better than many small ones. But large transparent pictures cost more, so look for the middle.
+sum: Order in the scene decides what can be mirrored | Two waves hide the pattern | Movement tells what it does, and color tells what it is
+work: Change the fire into a waterfall with other colors, another direction and another weight. Do not add a new picture.
+# One strong moment | 7-8 | visual-effect | visual-effect, screen-shake, accessibility
+what: A strong effect has a beginning, a main part and an end. It tells something, ends by itself, and hurts nobody.
+when: Keep the strongest effects for rare moments. If everything explodes, nothing is special.
+how: First the flash, then the wave, the sparks and the shake, and then the smoke. A list of what is running keeps the number small. One switch takes away flashes and shaking.
+stuck: It looks weak? Do not add more. Look at it in slow motion, and ask which part hides another one.
+fast: Delete what is finished, and skip what nobody would notice. Both cost one line.
+sum: One after the other is stronger than all at once | Every effect has to end | Keep the information, and take away the pain
+work: Film the end of a ghost with the slow motion, and write down at which moment each part begins.
+? Which part of a shader decides the color of a pixel? | fragment | vertex | uniform | It runs once for each pixel. | 1
+? A shader shows UV as red and green. Which color is the lower right corner? | Yellow | Black | Blue | Both numbers are 1 there, and red and green together are yellow. | 1
+? What is a uniform for? | To change a number of the shader from outside | To make all pixels the same | To load a shader faster | The Inspector and scripts can set it. | 1
+? The roots of the grass slide over the ground. What helps? | Multiply the movement by the height | Make the wind slower | Use more pictures | At the ground, the height is 0, and so is the movement. | 2
+? Why does the shader use the place of each plant? | So that the plants do not move all at once | So that they stand in the right place | So that they use less memory | A small delay for each one becomes a wave. | 2
+? One ghost is hit, and all of them flash. Why? | They share one material | The flash is too strong | The spell has hit all of them | Each one needs a copy, or a number of its own. | 3
+? How does a flash end softly? | A tween moves the number from 1 to 0 | The ghost is drawn again | The shader is deleted | The script moves one number, and the shader does the rest. | 3
+? The outline is cut off at the side of the picture. What is missing? | Empty pixels around the figure | A second color | More speed | A shader cannot draw outside of its picture. | 4
+? What does noise give to a dissolving ghost? | Each pixel vanishes at another moment | The sound of a fire | A softer outline | The number is the same for all, but the grain is not. | 4
+? A tree is not in the lake, although it stands at the shore. Why? | It is drawn after the water | It is too green | The lake is too small | The picture of the screen only has what was drawn before. | 5
+? Sparks should all start at the same moment, and only once. What do you set? | One Shot, and Explosiveness to 1 | Amount to 1 | A longer Lifetime | Without them, they come one after the other, forever. | 6
+? What makes white smoke look like fire? | Its color and size change during its life | More particles | A louder sound | Yellow, then red, then nothing, and thinner toward the end. | 6
+? A flash, a wave and smoke start together, and look like a mess. What do you do? | Start them one after the other | Make all of them larger | Add sparks | Then the eye can follow them. | 7
+? What belongs to a calm look? | Weaker flashes and no shaking, but every hit can still be seen | A game without any effects | A darker screen | The information stays, and what hurts goes. | 8
+project: Your own spell | shaders-vfx-8-s2
+brief: Invent a spell of your own, such as ice, lightning or poison, from the staff to the end of the ghost. Somebody who sees it without sound should be able to name the element.
+must: A shader of your own that changes the ghost while the spell works | Two kinds of particles with their own colors over time | A beginning, a main part and an end that do not start together | A way in which the lake or the grass reacts to it | Every effect deletes itself, and the number at the top goes back to zero | The calm look works for your spell, too | Two people who named the element without help
+extra: A second spell that uses the same shader with other numbers | A ghost that appears with the effect running backwards | A shader for the staff that shows when it is ready

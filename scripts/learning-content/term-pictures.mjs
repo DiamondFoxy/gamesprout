@@ -5,6 +5,11 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "shaders-vfx": {
+    alpha: "3-s1",
+    reflection: "5-s1",
+    tween: "4-s2",
+  },
   "boss-battle-design": {
     "invincibility-frames": "6-s1",
   },

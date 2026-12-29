@@ -1,338 +1,99 @@
 {
   "id": "shaders-vfx-2-s2",
   "kind": "tutorial",
-  "title": "Animate a parameter: Test and improve",
+  "title": "Wind: Not all at once",
   "parent": "shaders-vfx-2",
   "order": 2,
   "what": {
-    "goal": "Test your “animate a shader parameter” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested animate a shader parameter result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/material-editor.jpg",
+    "goal": "Let the wind run across the meadow from left to right.",
+    "why": "When everything moves at the same moment, it looks like a machine. A small difference for each thing makes it natural.",
+    "result": "A wave of wind that you can follow with your eyes.",
+    "image": "/learning/tasks/shaders-vfx-2-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Animate a parameter: Animate a shader parameter"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and change a script, for example from Godot 4 Fundamentals or GDScript for Beginners"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no shaders. Closest alternative: use Every X Seconds with Move to animate an object.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "Wind wave",
+      "breadcrumb": [["Shader Editor", "grass.gdshader", "vertex"]],
+      "panel": "Shader Editor",
+      "image": "/learning/photo/godot/shaders-vfx-2-s2-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/canvas_item_shader.html#vertex-built-ins"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The texture scrolls in the Scene view.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The texture scrolls in the Scene view.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Shader Graph ▸ Save Asset.",
-          "where": "Shader Graph ▸ Save Asset",
-          "image": "/learning/photo/unity/shader-graph.jpg",
-          "highlight": [
-            {
-              "label": "Shader Graph",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The texture scrolls in the Scene view.",
-      "mistakes": [
-        {
-          "problem": "Scene view not animating.",
-          "fix": "Turn on Always Refresh in the Scene view effects menu."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The texture scrolls.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The texture scrolls.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Material Editor toolbar ▸ Apply.",
-          "where": "Material Editor toolbar ▸ Apply",
-          "image": "/learning/photo/unreal/material-editor.jpg",
-          "highlight": [
-            {
-              "label": "Material Editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The texture scrolls.",
-      "mistakes": [
-        {
-          "problem": "Texture stretches at edges.",
-          "fix": "Set the texture's tiling to Wrap."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The texture scrolls and loops.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, and watch all plants at the same time.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/shaders-vfx-2-s2-1.jpg",
+          "see": "They bend like soldiers.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The texture scrolls and loops."
+          "action": "Ask where the plant stands. The last column of MODEL_MATRIX is its place in the world.",
+          "where": "Shader Editor ▸ grass.gdshader ▸ vertex",
+          "image": "/learning/photo/godot/shaders-vfx-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tfloat place = MODEL_MATRIX[3].x;"
+          },
+          "caption": [
+            "MODEL_MATRIX knows where a plant stands in the world. Its last column is the place."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Shader editor.",
-          "where": "Shader editor",
-          "image": ""
+          "action": "Take a part of this place away from the time.",
+          "where": "Shader Editor ▸ grass.gdshader ▸ vertex",
+          "image": "/learning/photo/godot/shaders-vfx-2-s2-step3.jpg",
+          "code": {
+            "lang": "gdshader",
+            "text": "\tVERTEX.x += sin(TIME * speed - place * 0.01) * strength * high;"
+          },
+          "caption": [
+            "Take the place away from the time. Plants farther to the right do the same thing a little later."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Save, and press F6.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/shaders-vfx-2-s2-2.jpg",
+          "see": "The wind runs across the grass, from left to right.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The texture scrolls and loops.",
+      "check": "Write a plus instead of the minus. The wind comes from the other side.",
       "mistakes": [
         {
-          "problem": "Edges smear.",
-          "fix": "Use fract() or set texture repeat."
+          "problem": "The grass shakes wildly.",
+          "fix": "0.01 is missing. Without it, two plants that stand next to each other are at very different moments."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "All plants still move together.",
+          "fix": "The place is read from VERTEX. In vertex, that is the place inside of the picture, and the same for all."
         }
       ]
     }
@@ -340,41 +101,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “animate a shader parameter” works?",
+      "prompt": "Why does each plant move differently, although all share one material?",
       "options": [
-        "Edges smear.",
-        "The texture scrolls and loops.",
-        "Timing matches the movement."
+        "Each one has another place, and the shader uses it",
+        "Each one has its own TIME",
+        "sin gives a number by chance"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The texture scrolls and loops.",
+      "correct": 0,
+      "explanation": "What differs already can be used: the place, the size or the color. It costs nothing.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In Godot, where do you find Wind wave?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play"
+        "Project ▸ Project Settings ▸ Input Map",
+        "Shader Editor ▸ grass.gdshader ▸ vertex",
+        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D"
       ],
-      "correct": 2,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "correct": 1,
+      "explanation": "Godot: Shader Editor ▸ grass.gdshader ▸ vertex. It is in the Shader Editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6, and watch all plants at the same time.",
+        "Ask where the plant stands. The last column of MODEL_MATRIX is its place in the world.",
+        "Take a part of this place away from the time.",
+        "Save, and press F6."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and watch all plants at the same time. 2. Ask where the plant stands. The last column of MODEL_MATRIX is its place in the world. 3. Take a part of this place away from the time. 4. Save, and press F6.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/shaders-vfx-2-s2.zip"
 }
