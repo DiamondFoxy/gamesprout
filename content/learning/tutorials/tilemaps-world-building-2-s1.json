@@ -1,241 +1,99 @@
 {
   "id": "tilemaps-world-building-2-s1",
   "kind": "tutorial",
-  "title": "Auto-tiling rules: Let rules pick the right tile",
+  "title": "Auto-tiling with terrains: A coast that fits by itself",
   "parent": "tilemaps-world-building-2",
   "order": 1,
   "what": {
-    "goal": "Set up auto-tiling so edges and corners choose themselves as you paint.",
-    "why": "Placing every corner by hand is slow and error-prone. Rule-based tiles pick the right piece from its neighbours.",
-    "result": "A ground tile that shows correct edges and corners automatically.",
-    "image": "/learning/photo/unreal/tile-map-editor.jpg",
+    "goal": "Paint an island with a terrain, and let Godot choose the right piece for every edge.",
+    "why": "This is called auto-tiling. The set has 47 coast pieces, and choosing them by hand would take hours. Rules do it while you paint.",
+    "result": "An island with round corners, bays and a lake, without one wrong edge.",
+    "image": "/learning/tasks/tilemaps-world-building-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Paint a tilemap"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Tile asset",
-      "breadcrumb": [["Create", "Your project", "Assets", "Tile"]],
-      "panel": "Assets panel",
-      "image": "/learning/where/visual-assets-panel.svg",
-      "notes": "Our editor has no auto-tiling. Closest alternative: place edge tiles in a different colour from the Assets panel so edges stand out.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Rule Tile",
-      "breadcrumb": [
-        ["Project", "Right-click", "Create", "2D", "Tiles", "Rule Tile"]
-      ],
-      "panel": "Project window",
-      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.2d.tilemap.extras@4.0/manual/RuleTile.html",
-      "highlight": [
-        {
-          "label": "Project window",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
-        }
-      ]
-    },
-    "unreal": {
-      "available": false,
-      "name": "Terrain-style tile painting",
-      "breadcrumb": [["Tile Map editor", "Paint"]],
-      "panel": "Tile Map editor",
-      "image": "/learning/photo/unreal/tile-map-editor.jpg",
-      "notes": "Unreal's Paper2D has no rule-based auto-tiling. Closest alternative: paint edges by hand, or use a marketplace auto-tile plugin.",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Tile Map editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Terrains",
-      "breadcrumb": [
-        ["Inspector", "TileSet", "Terrain Sets", "Add Element"],
-        ["Bottom panel", "TileMap", "Terrains"]
-      ],
-      "panel": "Inspector",
-      "image": "/learning/where/godot-inspector.svg",
+      "name": "Auto-tiling with terrains",
+      "breadcrumb": [["TileMap panel", "Terrains", "Island"]],
+      "panel": "TileMap panel",
+      "image": "/learning/photo/godot/tilemaps-world-building-2-s1-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/2d/using_tilesets.html#creating-terrain-sets-autotiling"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Place a different tile colour along the top edge of the ground.",
-          "where": "Create ▸ Assets ▸ Tile",
-          "image": ""
-        },
-        {
-          "action": "Press Play and compare.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The ground edge is easy to read.",
-      "mistakes": [
-        {
-          "problem": "Edges look random.",
-          "fix": "Use one colour for top edges only."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Install 2D Tilemap Extras if it's missing.",
-          "where": "Window ▸ Package Manager ▸ 2D Tilemap Extras",
-          "image": "/learning/photo/unity/package-manager.jpg",
-          "highlight": [
-            {
-              "label": "Package Manager",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Create a Rule Tile.",
-          "where": "Project ▸ Right-click ▸ Create ▸ 2D ▸ Tiles ▸ Rule Tile",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Add rules: for each edge and corner sprite, mark which neighbours must be ground.",
-          "where": "Inspector ▸ Tiling Rules ▸ +",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Drag the Rule Tile into your palette and paint.",
-          "where": "Window ▸ 2D ▸ Tile Palette",
-          "image": "/learning/photo/unity/tile-palette.jpg",
-          "highlight": [
-            {
-              "label": "Tile Palette",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        }
-      ],
-      "check": "Edges and corners appear by themselves as you paint.",
-      "mistakes": [
-        {
-          "problem": "The wrong corner appears.",
-          "fix": "Rules are checked top to bottom: put the most specific rules first."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Open the Tile Map.",
-          "where": "Content Browser ▸ Tile Map",
-          "image": "/learning/photo/unreal/tile-map-editor.jpg",
-          "highlight": [
-            {
-              "label": "Tile Map editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Paint the inside first, then pick edge and corner tiles by hand.",
-          "where": "Tile Map editor ▸ Paint",
-          "image": "/learning/photo/unreal/tile-map-editor.jpg",
-          "highlight": [
-            {
-              "label": "Tile Map editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Edges and corners read clearly.",
-      "mistakes": [
-        {
-          "problem": "Painting edges by hand takes too long.",
-          "fix": "Paint one room, then copy and paste it with the selection tool."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add a Terrain Set (Match Corners and Sides) and a Terrain to the TileSet.",
-          "where": "Inspector ▸ TileSet ▸ Terrain Sets ▸ Add Element",
-          "image": ""
+          "action": "Select Ground, and look at the picture Coast. Every piece has its beach on other sides.",
+          "where": "TileMap panel ▸ Tiles ▸ Coast",
+          "image": "/learning/photo/godot/tilemaps-world-building-2-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "TileMap",
+              "box": [0, 0, 0.31, 0.56]
+            }
+          ]
         },
         {
-          "action": "In the TileSet panel, paint terrain bits on each edge and corner tile.",
-          "where": "Bottom panel ▸ TileSet ▸ Paint ▸ Terrains",
-          "image": ""
+          "action": "Open the page Terrains, and choose Island. In this set, each piece already knows its neighbors.",
+          "where": "TileMap panel ▸ Terrains ▸ Island",
+          "image": "/learning/photo/godot/tilemaps-world-building-2-s1-step2.jpg",
+          "caption": [
+            "Open Terrains, and choose Island. A terrain knows which piece fits beside which one."
+          ]
         },
         {
-          "action": "Paint with the terrain from the Terrains tab.",
-          "where": "Bottom panel ▸ TileMap ▸ Terrains",
-          "image": ""
+          "action": "Choose the rectangle, and drag two of them that overlap.",
+          "where": "TileMap panel ▸ Terrains ▸ Rectangle",
+          "image": "/learning/photo/godot/tilemaps-world-building-2-s1-step3.jpg",
+          "see": "They become one island with one coast around it.",
+          "caption": [
+            "Drag two rectangles. Godot picks every coast piece by itself, and the two become one island."
+          ]
         },
         {
-          "action": "Run.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Change to the brush, and add bays and corners.",
+          "where": "TileMap panel ▸ Terrains ▸ Paint",
+          "image": "/learning/photo/godot/tilemaps-world-building-2-s1-step4.jpg",
+          "caption": [
+            "Use the brush for the details. The coast around it changes with every stroke."
+          ]
+        },
+        {
+          "action": "Turn the eraser on, and draw a lake into the land. Press F6.",
+          "where": "TileMap panel ▸ Terrains ▸ Eraser",
+          "image": "/learning/photo/godot/tilemaps-world-building-2-s1-2.jpg",
+          "see": "The lake gets its own beach.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Edges and corners pick themselves as you paint.",
+      "check": "Take away single squares until only a thin strip of land is left. A fitting piece exists for this, too.",
       "mistakes": [
         {
-          "problem": "Holes appear in the middle.",
-          "fix": "Make sure the centre tile has every terrain bit painted."
+          "problem": "Straight pieces lie beside each other without a connection.",
+          "fix": "Paint with the terrain, and not with single tiles from the page Tiles."
+        },
+        {
+          "problem": "Two islands that touch do not join.",
+          "fix": "Choose Connect Mode at the beginning of the row of tiles, and not Path Mode."
         }
       ]
     }
@@ -243,41 +101,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What does auto-tiling decide for you?",
+      "prompt": "How does Godot know which coast piece belongs into a square?",
       "options": [
-        "Which edge or corner tile to show from its neighbours",
-        "Where enemies spawn",
-        "The level's music"
+        "It looks at the squares around it",
+        "It takes one by chance",
+        "It takes the piece that you painted last"
       ],
       "correct": 0,
-      "explanation": "Auto-tiling looks at neighbouring tiles and picks the matching piece.",
-      "review": 1
+      "explanation": "Each piece says on which sides and corners land goes on.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find Terrains?",
+      "prompt": "In Godot, where do you find Auto-tiling with terrains?",
       "options": [
-        "Scene dock ▸ + ▸ AnimationPlayer",
-        "Bottom panel ▸ TileMap ▸ Terrains",
-        "Inspector ▸ Texture ▸ New AtlasTexture"
+        "Shader Editor ▸ water.gdshader ▸ fragment",
+        "TileMap panel ▸ Terrains ▸ Island",
+        "Inspector ▸ CPUParticles2D ▸ Time"
       ],
       "correct": 1,
-      "explanation": "Godot: Bottom panel ▸ TileMap ▸ Terrains. It is in the Inspector.",
+      "explanation": "Godot: TileMap panel ▸ Terrains ▸ Island. It is in the TileMap panel.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Install 2D Tilemap Extras if it's missing.",
-        "Create a Rule Tile.",
-        "Add rules: for each edge and corner sprite, mark which neighbours must be ground.",
-        "Drag the Rule Tile into your palette and paint."
+        "Select Ground, and look at the picture Coast. Every piece has its beach on other sides.",
+        "Open the page Terrains, and choose Island. In this set, each piece already knows its neighbors.",
+        "Choose the rectangle, and drag two of them that overlap.",
+        "Change to the brush, and add bays and corners."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Install 2D Tilemap Extras if it's missing. 2. Create a Rule Tile. 3. Add rules: for each edge and corner sprite, mark which neighbours must be ground. 4. Drag the Rule Tile into your palette and paint.",
+      "explanation": "In Godot: 1. Select Ground, and look at the picture Coast. Every piece has its beach on other sides. 2. Open the page Terrains, and choose Island. In this set, each piece already knows its neighbors. 3. Choose the rectangle, and drag two of them that overlap. 4. Change to the brush, and add bays and corners.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/tilemaps-world-building-2-s1.zip"
 }

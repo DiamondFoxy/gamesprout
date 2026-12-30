@@ -16,6 +16,8 @@ async function desktop(
     found?: string[];
     files?: Record<string, string>;
     arabic?: boolean;
+    /** The list of changes comes without the newest one. */
+    late?: boolean;
   } = {},
 ) {
   // Phones have no project folders, so the phone browser never shows this.
@@ -156,7 +158,7 @@ async function desktop(
                 state.changes = [{ ...state.changes[0], undone: true }];
                 return state.changes[0];
               case "project_changes":
-                return state.changes;
+                return options.late ? [] : state.changes;
               case "local_account":
                 if (args.action === "bootstrap")
                   return { user, needsAdmin: false };
@@ -229,6 +231,24 @@ test("compares, applies and undoes a suggested fix", async ({ page }) => {
     .getByRole("button", { name: "Undo the change to Assets/Player.cs" })
     .click();
   await expect(page.getByText("Undone", { exact: true })).toBeVisible();
+  expect(await file(page)).toBe(code);
+});
+
+test("a change can be undone when the list came without it", async ({
+  page,
+}) => {
+  await desktop(page, { model: "lite", late: true });
+  await findProblem(page);
+  await page.getByRole("button", { name: "Edit it myself" }).click();
+  const box = page.getByLabel(/^New code for lines/);
+  await box.fill((await box.inputValue()).replace("Sleep", "WakeUp"));
+  await page.getByRole("button", { name: "Apply to Player.cs" }).click();
+  await expect(page.getByText("Assets/Player.cs was changed.")).toBeVisible();
+  expect(await file(page)).toContain("WakeUp");
+  await page
+    .getByRole("button", { name: "Undo the change to Assets/Player.cs" })
+    .click();
+  await expect(page.getByText(/is back to how it was/)).toBeVisible();
   expect(await file(page)).toBe(code);
 });
 

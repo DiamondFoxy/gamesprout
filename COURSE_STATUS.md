@@ -6,14 +6,14 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| **Complete courses**                          | 27   | 100 to 150        |
+| **Complete courses**                          | 28   | 100 to 150        |
 | All courses that can be learned               | 47   |                   |
-| Lessons in the courses                        | 332  |                   |
+| Lessons in the courses                        | 337  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 680  | about 1,200       |
-| Task videos                                   | 476  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 690  | about 1,200       |
+| Task videos                                   | 492  | one for each task |
 | Glossary terms                                | 594  | 500               |
-| Engine and software pictures                  | 3129 |                   |
+| Engine and software pictures                  | 3215 |                   |
 
 ## By category
 
@@ -30,7 +30,7 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Blender and character modeling | 2        | 2   | 10   | **Blender for Games**, **Character Modeling in Blender**                                                                 |
 | Cascadeur and animation        | 1        | 2   | 8    | 2D Game Art & Animation, **Animation in Blender and Godot**                                                              |
 | Physics and game mechanics     | 2        | 2   | 8    | **Hitboxes in Godot**, **Physics in Godot**                                                                              |
-| Lighting, graphics and shaders | 3        | 5   | 8    | **Shaders & VFX**, Intro to Pixel Art, Tilemaps & World Building, **2D Lighting in Godot**, **3D Lighting in Godot**     |
+| Lighting, graphics and shaders | 4        | 5   | 8    | **Shaders & VFX**, Intro to Pixel Art, **Tilemaps & World Building**, **2D Lighting in Godot**, **3D Lighting in Godot** |
 | Cutscenes and cinematics       | 1        | 1   | 8    | **Cutscenes in Godot**                                                                                                   |
 | SFX and game audio             | 2        | 3   | 5    | Game Audio Basics, **Sound in Godot**, **Sound Effects in Audacity**                                                     |
 | Optimization and large maps    | 3        | 4   | 8    | Optimization & Performance, **Optimization in Godot**, **Large Worlds in Godot**, **Model and Texture Optimization**     |
@@ -39,4 +39,4 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Publishing and marketing       | 0        | 3   | 4    | Publishing & Monetization, Your First Game Jam, Building a Game Dev Portfolio                                            |
 | Subtitles and accessibility    | 1        | 1   | 3    | **Subtitles in Godot**                                                                                                   |
 | Visual Studio Code             | 1        | 1   | 2    | **Visual Studio Code for Games**                                                                                         |
-| **Total**                      | 27       | 47  | 152  |                                                                                                                          |
+| **Total**                      | 28       | 47  | 152  |                                                                                                                          |

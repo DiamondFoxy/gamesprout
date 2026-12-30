@@ -4,7 +4,6 @@ import c from "./tutorials-c.mjs";
 import ai from "./tutorials-ai.mjs";
 import net from "./tutorials-net.mjs";
 import sound from "./tutorials-sound.mjs";
-import d from "./tutorials-d.mjs";
 import gamemaker from "./tutorials-gamemaker.mjs";
 import clickteam from "./tutorials-clickteam.mjs";
 import blender from "./tutorials-blender.mjs";
@@ -23,6 +22,7 @@ import design from "./tutorials-design.mjs";
 import puzzle from "./tutorials-puzzle.mjs";
 import bosses from "./tutorials-boss.mjs";
 import shaders from "./tutorials-shaders.mjs";
+import tilemaps from "./tutorials-tilemaps.mjs";
 import rogue from "./tutorials-roguelike.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -44,7 +44,6 @@ export const tutorials = {
   ...ai,
   ...net,
   ...sound,
-  ...d,
   ...roblox,
   ...gamemaker,
   ...clickteam,
@@ -68,6 +67,7 @@ export const tutorials = {
   ...puzzle,
   ...bosses,
   ...shaders,
+  ...tilemaps,
   ...physics,
   ...captions,
   ...characters,

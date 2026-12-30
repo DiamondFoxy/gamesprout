@@ -23,6 +23,7 @@ import * as design from "./game-design.mjs";
 import * as puzzle from "./puzzle.mjs";
 import * as bosses from "./boss.mjs";
 import * as shaders from "./shaders.mjs";
+import * as tilemaps from "./tilemaps.mjs";
 import * as rogue from "./roguelike.mjs";
 import * as multiplayer from "./multiplayer.mjs";
 import * as physics from "./physics.mjs";
@@ -142,6 +143,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["puzzle-game-design", puzzle],
   ["boss-battle-design", bosses],
   ["shaders-vfx", shaders],
+  ["tilemaps-world-building", tilemaps],
   ["physics-in-godot", physics],
   ["sound-in-godot", sound],
   ["optimization-in-godot", optimize],

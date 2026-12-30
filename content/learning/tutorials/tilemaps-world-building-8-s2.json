@@ -1,0 +1,149 @@
+{
+  "id": "tilemaps-world-building-8-s2",
+  "kind": "tutorial",
+  "title": "Change and save the world: Save only what changed",
+  "parent": "tilemaps-world-building-8",
+  "order": 2,
+  "what": {
+    "goal": "Keep the world with its number and a short list of changes.",
+    "why": "The map has more than a thousand squares, but the player has changed ten. Games with endless worlds save in this way.",
+    "result": "A game that starts again with the same island, the same stumps and the same bridges.",
+    "image": "/learning/tasks/tilemaps-world-building-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Number and changes",
+      "breadcrumb": [["Script", "main.gd", "write"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tilemaps-world-building-8-s2-step3.jpg",
+      "notes": "Collected coins come back, because they are not in the list yet. Can you add them as a third kind of change?",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open main.gd. The number at the top can build the island again. Only cut trees and bridges would be lost.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s2-step1.jpg",
+          "caption": [
+            "Stop the game, and your bridges are gone. Saving all tiles would be a lot. There is a better way."
+          ]
+        },
+        {
+          "action": "Add the list changes, and let use call change and write. _ready reads the file if there is one, and N deletes it.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tif FileAccess.file_exists(FILE):\n\t\tread()\n\telse:\n\t\tbuild()"
+          },
+          "caption": [
+            "The number builds the island. So keep only what is different: a list of changed cells."
+          ]
+        },
+        {
+          "action": "Add change, write and read. read builds the island first, and then does every change again.",
+          "where": "Script ▸ main.gd ▸ write",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func change(cell: Vector2i, what: String):\n\tchanges[cell] = what\n\tif what == \"stump\":\n\t\t$Things.set_cell(cell, THINGS, STUMP)\n\telse:\n\t\t$Paths.set_cell(cell, THINGS, BRIDGE)\n\n## The number builds the island. Only what is different has to be kept.\nfunc write():\n\tvar file := FileAccess.open(FILE, FileAccess.WRITE)\n\tfile.store_var({\"number\": number, \"wood\": wood, \"changes\": changes, \"place\": $Hero.position})\n\nfunc read():\n\tvar old: Dictionary = FileAccess.open(FILE, FileAccess.READ).get_var()\n\tnumber = old.number\n\twood = old.wood\n\tbuild()\n\tfor cell in old.changes:\n\t\tchange(cell, old.changes[cell])\n\t$Hero.position = old.place"
+          },
+          "caption": [
+            "write stores the number, the wood, the changes and the place. read builds the island, and repeats the changes."
+          ]
+        },
+        {
+          "action": "Press F6, cut a tree, and stop the game.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s2-2.jpg",
+          "see": "The same island, the same stump, and your wood.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Build a bridge, go across it, cut a tree there, and start again. You are back on the other side.",
+      "mistakes": [
+        {
+          "problem": "The old world does not come back.",
+          "fix": "write has to be the last line of use. Without it, the list only lives as long as the game."
+        },
+        {
+          "problem": "The game starts with an error in read.",
+          "fix": "The file comes from an older version of your script. Press N once, or delete island.save in the user folder: Project ▸ Open User Data Folder."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The rule for planting trees changes in an update of the game. What happens to old saves?",
+      "options": [
+        "The number now builds another island, and the changes do not fit",
+        "Nothing, because the trees are in the file",
+        "The file gets larger"
+      ],
+      "correct": 0,
+      "explanation": "So a game keeps the old rule for old worlds, or saves its version, too.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Number and changes?",
+      "options": [
+        "Inspector ▸ Distance Fade",
+        "Script ▸ main.gd ▸ write",
+        "Inspector ▸ Theme Overrides"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ write. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open main.gd. The number at the top can build the island again. Only cut trees and bridges would be lost.",
+        "Add the list changes, and let use call change and write. _ready reads the file if there is one, and N deletes it.",
+        "Add change, write and read. read builds the island first, and then does every change again.",
+        "Press F6, cut a tree, and stop the game."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open main.gd. The number at the top can build the island again. Only cut trees and bridges would be lost. 2. Add the list changes, and let use call change and write. _ready reads the file if there is one, and N deletes it. 3. Add change, write and read. read builds the island first, and then does every change again. 4. Press F6, cut a tree, and stop the game.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tilemaps-world-building-8-s2.zip"
+}

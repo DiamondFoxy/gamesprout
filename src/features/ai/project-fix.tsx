@@ -7,7 +7,7 @@ import {
   type Dispatch,
   type SetStateAction,
 } from "react";
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Card, Status } from "../../components/ui";
 import type { CodePlace, ErrorHelp } from "./errors";
 import {
@@ -78,6 +78,7 @@ export function ProjectFix({
     ...local,
   });
   const root = folder.data?.path;
+  const queries = useQueryClient();
   const changes = useQuery({
     queryKey: ["ai-project-changes", root],
     queryFn: projectChanges,
@@ -148,6 +149,12 @@ export function ProjectFix({
       try {
         const change = await applyChange(list);
         await refresh();
+        // A change can always be undone, also when the list came without it.
+        queries.setQueryData<CodeChange[]>(
+          ["ai-project-changes", root],
+          (all = []) =>
+            all.some(({ id }) => id === change.id) ? all : [change, ...all],
+        );
         return tr(
           list.length > 1
             ? "These files were changed: {files}. Run your game again to check the fix."

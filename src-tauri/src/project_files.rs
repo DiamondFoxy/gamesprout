@@ -277,7 +277,19 @@ fn apply(root: &Path, backups: &Path, edits: &[Edit]) -> Result<Change, String> 
 
 fn record(backups: &Path, id: &str) -> Option<Change> {
     let id = uuid::Uuid::parse_str(id).ok()?.to_string();
-    serde_json::from_slice(&fs::read(backups.join(id).join("change.json")).ok()?).ok()
+    serde_json::from_slice(&read_patiently(&backups.join(id).join("change.json"))?).ok()
+}
+/// Virus scanners can hold a new file for a moment. Without waiting, the change
+/// would be missing in the list, and nobody could undo it.
+fn read_patiently(file: &Path) -> Option<Vec<u8>> {
+    for _ in 0..20 {
+        match fs::read(file) {
+            Ok(bytes) => return Some(bytes),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return None,
+            Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+        }
+    }
+    None
 }
 
 fn undo(root: &Path, backups: &Path, id: &str) -> Result<Change, String> {
@@ -558,6 +570,23 @@ mod tests {
         fs::create_dir_all(&outside).unwrap();
         fs::write(outside.join("Private.cs"), "private").unwrap();
         Setup { root, backups: base.join("backups"), outside, _dir: dir }
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn lists_a_change_whose_record_is_held_for_a_moment() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let s = setup();
+        let change = apply(&s.root, &s.backups, "Assets/Player.cs", "new", &hash(b"one\r\ntwo\r\n")).unwrap();
+        let record = s.backups.join(&change.id).join("change.json");
+        let held = fs::OpenOptions::new().read(true).share_mode(0).open(&record).unwrap();
+        assert!(fs::read(&record).is_err());
+        let release = std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(200));
+            drop(held);
+        });
+        assert_eq!(changes(&s.root, &s.backups).len(), 1);
+        release.join().unwrap();
     }
 
     #[test]

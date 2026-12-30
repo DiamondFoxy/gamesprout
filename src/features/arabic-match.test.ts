@@ -65,6 +65,8 @@ describe("Arabic searches", () => {
     ["دورة روبلوكس للمبتدئين", "Roblox Studio Starter"],
     ["جيم ميكر", "GameMaker Starter"],
     ["المؤثرات البصرية والشيدر", "Shaders & VFX"],
+    ["تايل ماب", "Tilemaps & World Building"],
+    ["خرائط البلاط", "Tilemaps & World Building"],
     ["صوت الألعاب", "Game Audio Basics"],
     ["الزنزانات", "Roguelike Dungeons"],
     ["نظام المخزون", "Inventory & Crafting"],

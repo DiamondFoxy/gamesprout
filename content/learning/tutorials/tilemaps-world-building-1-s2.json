@@ -1,338 +1,96 @@
 {
   "id": "tilemaps-world-building-1-s2",
   "kind": "tutorial",
-  "title": "Paint a tilemap: Test and improve",
+  "title": "Tilesets and tilemaps: Paint fast",
   "parent": "tilemaps-world-building-1",
   "order": 2,
   "what": {
-    "goal": "Test your “paint a level with tiles” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested paint a level with tiles result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/tile-map-editor.jpg",
+    "goal": "Build an island with the rectangle, the line, the bucket and the eraser.",
+    "why": "A level has hundreds of tiles. With the right tool, that is a matter of seconds, and you dare to try more ideas.",
+    "result": "Deep water, a beach, grass, and a way of stone.",
+    "image": "/learning/tasks/tilemaps-world-building-1-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Paint a tilemap: Paint a level with tiles"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "Tools for painting",
+      "breadcrumb": [["TileMap panel", "Tiles"]],
+      "panel": "TileMap panel",
+      "image": "/learning/photo/godot/tilemaps-world-building-1-s2-step2.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The player stands and runs on every tile.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The player stands and runs on every tile."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Create ▸ Assets ▸ Tile.",
-          "where": "Create ▸ Assets ▸ Tile",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The player stands and runs on every tile.",
-      "mistakes": [
-        {
-          "problem": "There are gaps between tiles.",
-          "fix": "Place tiles one tile-width apart so their edges meet."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can run and jump on the painted tiles.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "You can run and jump on the painted tiles.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Add Component ▸ Tilemap Collider 2D.",
-          "where": "Inspector ▸ Add Component ▸ Tilemap Collider 2D",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "You can run and jump on the painted tiles.",
-      "mistakes": [
-        {
-          "problem": "The player falls through.",
-          "fix": "Add Tilemap Collider 2D, and Composite Collider 2D for smooth edges."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The character stands on the painted tiles.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The character stands on the painted tiles.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Tile Map editor ▸ Paint.",
-          "where": "Tile Map editor ▸ Paint",
-          "image": "/learning/photo/unreal/tile-map-editor.jpg",
-          "highlight": [
-            {
-              "label": "Tile Map editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The character stands on the painted tiles.",
-      "mistakes": [
-        {
-          "problem": "No collision.",
-          "fix": "Add collision shapes to tiles in the Tile Set editor."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The player can walk on the painted ground.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Select Ground, choose the rectangle and the water, and drag over 15 by 9 squares.",
+          "where": "TileMap panel ▸ Rectangle",
+          "image": "/learning/photo/godot/tilemaps-world-building-1-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "TileMap",
+              "box": [0, 0, 0.31, 0.56]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Drag a smaller rectangle of sand on it, and one of grass on the sand.",
+          "where": "TileMap panel ▸ Rectangle",
+          "image": "/learning/photo/godot/tilemaps-world-building-1-s2-step2.jpg",
+          "caption": [
+            "Then a beach of sand on the sea, and grass on the sand. New tiles replace the old ones."
+          ]
+        },
+        {
+          "action": "Draw the way of stone with the line tool.",
+          "where": "TileMap panel ▸ Line",
+          "image": "/learning/photo/godot/tilemaps-world-building-1-s2-step3.jpg",
+          "caption": ["The line tool draws a way of stone in one go."]
+        },
+        {
+          "action": "Try the eraser, and take it back with Ctrl+Z. Then choose the bucket and the deep water, and click the sea.",
+          "where": "TileMap panel ▸ Bucket",
+          "image": "/learning/photo/godot/tilemaps-world-building-1-s2-step4.jpg",
+          "see": "All water that is connected changes at once.",
+          "caption": [
+            "The eraser takes tiles away. The bucket fills all tiles that touch and look the same. Here: deep water."
+          ]
+        },
+        {
+          "action": "Press F6, and look at the edges. They are hard squares. The next lesson gives them a real coast.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The player can walk on the painted ground."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ TileSet ▸ Physics Layers.",
-          "where": "Inspector ▸ TileSet ▸ Physics Layers",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/tilemaps-world-building-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The player can walk on the painted ground.",
+      "check": "With the picker, click any tile in the scene. It becomes the chosen tile, so you do not have to look for it in the list.",
       "mistakes": [
         {
-          "problem": "Tiles have no collision.",
-          "fix": "Add a Physics Layer to the TileSet, then paint polygons on each tile."
+          "problem": "The bucket fills more than you want.",
+          "fix": "Leave Contiguous on. Then it only fills tiles that touch each other."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Nothing is painted any more.",
+          "fix": "Look at the eraser. While it is on, every tool takes tiles away."
         }
       ]
     }
@@ -340,41 +98,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In our Visual Editor, what should you see when “paint a level with tiles” works?",
+      "prompt": "You want to change the whole sea, and leave a lake with the same tile as it is. What do you use?",
       "options": [
-        "There are gaps between tiles.",
-        "The player stands and runs on every tile.",
-        "You can describe how the idea would apply to your project."
+        "The bucket with Contiguous on",
+        "The bucket with Contiguous off",
+        "The line"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The player stands and runs on every tile.",
-      "review": 3
+      "correct": 0,
+      "explanation": "Contiguous means that only tiles that touch each other are filled.",
+      "review": 0
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
+      "prompt": "In Godot, where do you find Tools for painting?",
       "options": [
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "Inspector ▸ AudioStreamPlayer ▸ Volume dB",
+        "TileMap panel ▸ Tiles",
+        "Inspector ▸ Node ▸ Process ▸ Mode"
       ],
-      "correct": 0,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
-      "review": 2
+      "correct": 1,
+      "explanation": "Godot: TileMap panel ▸ Tiles. It is in the TileMap panel.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Select Ground, choose the rectangle and the water, and drag over 15 by 9 squares.",
+        "Drag a smaller rectangle of sand on it, and one of grass on the sand.",
+        "Draw the way of stone with the line tool.",
+        "Try the eraser, and take it back with Ctrl+Z. Then choose the bucket and the deep water, and click the sea."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Select Ground, choose the rectangle and the water, and drag over 15 by 9 squares. 2. Drag a smaller rectangle of sand on it, and one of grass on the sand. 3. Draw the way of stone with the line tool. 4. Try the eraser, and take it back with Ctrl+Z. Then choose the bucket and the deep water, and click the sea.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/tilemaps-world-building-1-s2.zip"
 }

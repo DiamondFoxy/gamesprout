@@ -1,342 +1,102 @@
 {
   "id": "tilemaps-world-building-3-s2",
   "kind": "tutorial",
-  "title": "Parallax backgrounds: Test and improve",
+  "title": "Layers and depth: In front or behind",
   "parent": "tilemaps-world-building-3",
   "order": 2,
   "what": {
-    "goal": "Test your “add parallax backgrounds” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested add parallax backgrounds result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/tile-map-editor.jpg",
+    "goal": "Let the explorer walk behind the trees and in front of them.",
+    "why": "From above and a little from the side: many famous games look like this. The view only works if things are drawn in the right order.",
+    "result": "An explorer who vanishes behind a tree, and comes back in front of it.",
+    "image": "/learning/tasks/tilemaps-world-building-3-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Parallax backgrounds: Add parallax backgrounds"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no parallax layers. Closest alternative: use Settings ▸ Appearance ▸ Background ▸ gradient for a sky colour behind the level.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "Y Sort",
+      "breadcrumb": [["Inspector", "CanvasItem", "Ordering", "Y Sort Enabled"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/tilemaps-world-building-3-s2-2.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasitem.html",
+      "highlight": [
+        {
+          "label": "Y Sort Enabled",
+          "box": [88.75, 76.39, 9.92, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The background reads as further away than the platforms.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The background reads as further away than the platforms."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Create ▸ Assets.",
-          "where": "Create ▸ Assets",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The background reads as further away than the platforms.",
-      "mistakes": [
-        {
-          "problem": "The background looks like platforms.",
-          "fix": "Use darker, less saturated colours for far objects."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Far layers move slower than near ones.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Far layers move slower than near ones.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Parallax ▸ Factor.",
-          "where": "Inspector ▸ Parallax ▸ Factor",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Far layers move slower than near ones.",
-      "mistakes": [
-        {
-          "problem": "The background jitters.",
-          "fix": "Move it in LateUpdate, after the camera has moved."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Distant layers scroll slower than the play area.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Distant layers scroll slower than the play area.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel ▸ Camera Settings ▸ Projection Mode.",
-          "where": "Details panel ▸ Camera Settings ▸ Projection Mode",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Distant layers scroll slower than the play area.",
-      "mistakes": [
-        {
-          "problem": "Everything moves at the same speed.",
-          "fix": "An Orthographic camera has no parallax; use Perspective or move layers in Blueprint."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Layers scroll at different speeds and repeat without gaps.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Press F6, and walk to the tree at the left. The explorer is always in front.",
+          "where": "Game window ▸ key Left",
+          "image": "/learning/photo/godot/tilemaps-world-building-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "action": "Select Main, open Ordering, and turn on Y Sort Enabled. Now its children are drawn from top to bottom.",
+          "where": "Inspector ▸ Ordering ▸ Y Sort Enabled",
+          "image": "/learning/photo/godot/tilemaps-world-building-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Y Sort Enabled",
+              "box": [88.75, 76.39, 9.92, 4.58]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Layers scroll at different speeds and repeat without gaps."
+          "action": "Do the same for the layer Things, so that every tree is sorted for itself.",
+          "where": "Inspector ▸ Ordering ▸ Y Sort Enabled",
+          "image": "/learning/photo/godot/tilemaps-world-building-3-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Y Sort Enabled",
+              "box": [88.75, 74.44, 9.92, 4.58]
+            }
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Parallax2D ▸ Repeat Size.",
-          "where": "Inspector ▸ Parallax2D ▸ Repeat Size",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Press F6 again. Walk above the trunk, and then below it.",
+          "where": "Game window ▸ key Left, then Down",
+          "image": "/learning/photo/godot/tilemaps-world-building-3-s2-4.jpg",
+          "see": "First the leaves hide the explorer, then not any more.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Layers scroll at different speeds and repeat without gaps.",
+      "check": "Turn it off for Things only. The whole forest is now one single picture, and the explorer is wrong again.",
       "mistakes": [
         {
-          "problem": "A gap appears at the edge.",
-          "fix": "Repeat Size must match the texture width exactly."
+          "problem": "The explorer still stands in front of all trees.",
+          "fix": "Both need the switch: Main and Things."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The order changes too early or too late.",
+          "fix": "Each tree tile has a Y Sort Origin, which says where it touches the ground. The position of the explorer is at the feet, too."
         }
       ]
     }
@@ -344,41 +104,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “add parallax backgrounds” works?",
+      "prompt": "Two things stand in the same place, but one is a little lower on the screen. Which one is drawn in front?",
       "options": [
-        "A gap appears at the edge.",
-        "Layers scroll at different speeds and repeat without gaps.",
-        "Touch buttons trigger the actions."
+        "The lower one, because it is closer to us",
+        "The higher one",
+        "The larger one"
       ],
-      "correct": 1,
-      "explanation": "Expected result: Layers scroll at different speeds and repeat without gaps.",
-      "review": 3
+      "correct": 0,
+      "explanation": "Y Sort compares the height on the screen.",
+      "review": 0
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In Godot, where do you find Y Sort?",
       "options": [
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "Inspector ▸ CanvasItem ▸ Ordering ▸ Y Sort Enabled",
+        "Project ▸ Project Settings ▸ Application ▸ Run ▸ Main Scene",
+        "Scene dock ▸ + ▸ ProgressBar"
       ],
-      "correct": 1,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "correct": 0,
+      "explanation": "Godot: Inspector ▸ CanvasItem ▸ Ordering ▸ Y Sort Enabled. It is in the Inspector.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6, and walk to the tree at the left. The explorer is always in front.",
+        "Select Main, open Ordering, and turn on Y Sort Enabled. Now its children are drawn from top to bottom.",
+        "Do the same for the layer Things, so that every tree is sorted for itself.",
+        "Press F6 again. Walk above the trunk, and then below it."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and walk to the tree at the left. The explorer is always in front. 2. Select Main, open Ordering, and turn on Y Sort Enabled. Now its children are drawn from top to bottom. 3. Do the same for the layer Things, so that every tree is sorted for itself. 4. Press F6 again. Walk above the trunk, and then below it.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/tilemaps-world-building-3-s2.zip"
 }

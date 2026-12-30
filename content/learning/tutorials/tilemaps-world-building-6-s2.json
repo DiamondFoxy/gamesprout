@@ -1,0 +1,171 @@
+{
+  "id": "tilemaps-world-building-6-s2",
+  "kind": "tutorial",
+  "title": "Water and parallax: Shadows of clouds",
+  "parent": "tilemaps-world-building-6",
+  "order": 2,
+  "what": {
+    "goal": "Let soft shadows drift over the island with Parallax2D.",
+    "why": "Parallax means that near things pass faster than far ones. It gives a flat world depth: clouds above it, or hills behind it.",
+    "result": "Large, soft shadows that move with the wind and never end.",
+    "image": "/learning/tasks/tilemaps-world-building-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Parallax2D",
+      "breadcrumb": [["Inspector", "Parallax2D", "Scroll"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/tilemaps-world-building-6-s2-3.jpg",
+      "notes": "For hills and a sky behind a level seen from the side, use the same node with numbers below 1: the farther away, the smaller.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html",
+      "highlight": [
+        {
+          "label": "Scroll Scale",
+          "box": [88.28, 25.83, 8.2, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Main, add a Parallax2D, and name it Clouds.",
+          "where": "Scene dock ▸ + ▸ Parallax2D",
+          "image": "/learning/photo/godot/tilemaps-world-building-6-s2-step1.jpg",
+          "caption": [
+            "Shadows of clouds make a world feel large. Add a Parallax2D, and name it Clouds."
+          ]
+        },
+        {
+          "action": "Add a Sprite2D below it, name it Shadow, drag clouds.svg to Texture, and turn Centered off.",
+          "where": "Inspector ▸ Sprite2D ▸ Offset ▸ Centered",
+          "image": "/learning/photo/godot/tilemaps-world-building-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Texture",
+              "box": [78.13, 25.83, 20.55, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/tilemaps-world-building-6-s2-2.jpg",
+              "caption": ["Centered"]
+            }
+          ]
+        },
+        {
+          "action": "Select Clouds. Set Scroll Scale to 1.3 and 1.3, Repeat Size to 1200 and 800, Autoscroll to 30 and 10, and Repeat Times to 3.",
+          "where": "Inspector ▸ Parallax2D ▸ Scroll, Repeat",
+          "image": "/learning/photo/godot/tilemaps-world-building-6-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Scroll Scale",
+              "box": [88.28, 25.83, 8.2, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/tilemaps-world-building-6-s2-4.jpg",
+              "caption": ["Repeat Size"]
+            },
+            {
+              "image": "/learning/photo/godot/tilemaps-world-building-6-s2-5.jpg",
+              "caption": ["Autoscroll"]
+            }
+          ]
+        },
+        {
+          "action": "At Modulate, write the color ffffff40, which is almost clear. Under Ordering, set Z Index to 3.",
+          "where": "Inspector ▸ CanvasItem ▸ Visibility, Ordering",
+          "image": "/learning/photo/godot/tilemaps-world-building-6-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Modulate",
+              "box": [88.75, 80.28, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/tilemaps-world-building-6-s2-8.jpg",
+              "caption": ["Z Index"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, wait a moment, and walk.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tilemaps-world-building-6-s2-9.jpg",
+          "see": "The shadows drift, and pass faster than the ground.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set Scroll Scale to 0.5. Now the clouds look as if they were below the island, like in deep water.",
+      "mistakes": [
+        {
+          "problem": "A gap or a hard edge runs over the screen.",
+          "fix": "Repeat Size has to be as large as the picture, and Centered has to be off."
+        },
+        {
+          "problem": "The explorer walks above the shadows.",
+          "fix": "Raise the Z Index of Clouds. It is stronger than the order in the Scene dock."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A mountain far behind the level should look distant. Which Scroll Scale fits?",
+      "options": ["0.2", "1", "1.5"],
+      "correct": 0,
+      "explanation": "Below 1, a layer moves slower than the world, and looks far away.",
+      "review": 0
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Parallax2D?",
+      "options": [
+        "Inspector ▸ Material ▸ Blend Mode",
+        "Scene dock ▸ Main ▸ + ▸ OmniLight3D",
+        "Inspector ▸ Parallax2D ▸ Scroll"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Parallax2D ▸ Scroll. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Main, add a Parallax2D, and name it Clouds.",
+        "Add a Sprite2D below it, name it Shadow, drag clouds.svg to Texture, and turn Centered off.",
+        "Select Clouds. Set Scroll Scale to 1.3 and 1.3, Repeat Size to 1200 and 800, Autoscroll to 30 and 10, and Repeat Times to 3.",
+        "At Modulate, write the color ffffff40, which is almost clear. Under Ordering, set Z Index to 3."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Main, add a Parallax2D, and name it Clouds. 2. Add a Sprite2D below it, name it Shadow, drag clouds.svg to Texture, and turn Centered off. 3. Select Clouds. Set Scroll Scale to 1.3 and 1.3, Repeat Size to 1200 and 800, Autoscroll to 30 and 10, and Repeat Times to 3. 4. At Modulate, write the color ffffff40, which is almost clear. Under Ordering, set Z Index to 3.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tilemaps-world-building-6-s2.zip"
+}

@@ -580,7 +580,7 @@ export const coursePhotos = {
   "roguelike-dungeons": "/learning/tasks/roguelike-dungeons-3-s1.jpg",
   "boss-battle-design": "/learning/tasks/boss-battle-design-3-s2.jpg",
   "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",
-  "tilemaps-world-building": r("tile-map-editor"),
+  "tilemaps-world-building": "/learning/tasks/tilemaps-world-building-8-s1.jpg",
   "roblox-studio-starter": photo("roblox", "play"),
   "gamemaker-starter": photo("gamemaker", "play"),
   "clickteam-fusion-starter": photo("clickteam", "play"),

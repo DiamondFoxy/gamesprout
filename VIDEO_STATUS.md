@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 680   |
-| Recorded task videos                             | 476   |
-| Checked task videos                              | 476   |
-| Tasks without a video                            | 204   |
+| Tasks                                            | 690   |
+| Recorded task videos                             | 492   |
+| Checked task videos                              | 492   |
+| Tasks without a video                            | 198   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -142,6 +142,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `inventory-crafting-7-s2`: Chests and the ground: Throw things away (47 s)
 - `inventory-crafting-8-s1`: Saving and the finished game: Save the bag (82 s)
 - `inventory-crafting-8-s2`: Saving and the finished game: The way across the river (76 s)
+- `tilemaps-world-building-1-s1`: Tilesets and tilemaps: A set of tiles (48 s)
+- `tilemaps-world-building-1-s2`: Tilesets and tilemaps: Paint fast (48 s)
+- `tilemaps-world-building-2-s1`: Auto-tiling with terrains: A coast that fits by itself (42 s)
+- `tilemaps-world-building-2-s2`: Auto-tiling with terrains: Teach a way (83 s)
+- `tilemaps-world-building-3-s1`: Layers and depth: Things on their own layer (70 s)
+- `tilemaps-world-building-3-s2`: Layers and depth: In front or behind (35 s)
+- `tilemaps-world-building-4-s1`: Tiles with rules: Solid trunks (60 s)
+- `tilemaps-world-building-4-s2`: Tiles with rules: Tiles that know something (86 s)
+- `tilemaps-world-building-5-s1`: Coins, gems and marks: Coins in the brush (48 s)
+- `tilemaps-world-building-5-s2`: Coins, gems and marks: Marks become things (42 s)
+- `tilemaps-world-building-6-s1`: Water and parallax: Water that moves (47 s)
+- `tilemaps-world-building-6-s2`: Water and parallax: Shadows of clouds (71 s)
+- `tilemaps-world-building-7-s1`: Islands from noise: An island from a number (71 s)
+- `tilemaps-world-building-7-s2`: Islands from noise: Woods and treasures (63 s)
+- `tilemaps-world-building-8-s1`: Change and save the world: Cut and build (70 s)
+- `tilemaps-world-building-8-s2`: Change and save the world: Save only what changed (68 s)
 - `blender-for-games-1-s1`: Move around in Blender: Look around the cube (36 s)
 - `blender-for-games-1-s2`: Move around in Blender: Build a tower from three blocks (45 s)
 - `blender-for-games-2-s1`: Model a crate: Model a crate (62 s)

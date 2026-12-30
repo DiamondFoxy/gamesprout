@@ -24,6 +24,7 @@ import design from "./tutorials-design.mjs";
 import puzzle from "./tutorials-puzzle.mjs";
 import bosses from "./tutorials-boss.mjs";
 import shaders from "./tutorials-shaders.mjs";
+import tilemaps from "./tutorials-tilemaps.mjs";
 import rogue from "./tutorials-roguelike.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -119,6 +120,7 @@ export const media = {
     ...puzzle,
     ...bosses,
     ...shaders,
+    ...tilemaps,
     ...physics,
     ...captions,
     ...blender,

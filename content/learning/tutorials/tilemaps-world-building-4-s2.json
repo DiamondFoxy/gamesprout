@@ -1,0 +1,177 @@
+{
+  "id": "tilemaps-world-building-4-s2",
+  "kind": "tutorial",
+  "title": "Tiles with rules: Tiles that know something",
+  "parent": "tilemaps-world-building-4",
+  "order": 2,
+  "what": {
+    "goal": "Let the way make the explorer faster with a number in its tiles.",
+    "why": "Ice, mud, lava, a bush that rustles: a tile can carry any information. The script asks one question, and new tiles work without new code.",
+    "result": "An explorer who runs on the way, and walks on the grass.",
+    "image": "/learning/tasks/tilemaps-world-building-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Custom data",
+      "breadcrumb": [["TileSet panel", "Paint", "speed"]],
+      "panel": "TileSet panel",
+      "image": "/learning/photo/godot/tilemaps-world-building-4-s2-5.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html",
+      "highlight": [
+        {
+          "label": "speed",
+          "box": [0, 0, 0.31, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. On the way, the explorer is as slow as on grass.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tilemaps-world-building-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Double-click world.tres, open Custom Data Layers, and add an element. Name it speed, and choose the type float.",
+          "where": "Inspector ▸ Custom Data Layers ▸ Add Element",
+          "image": "/learning/photo/godot/tilemaps-world-building-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Custom Data Layers",
+              "box": [0, 0, 0.31, 0.56]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/tilemaps-world-building-4-s2-3.jpg",
+              "caption": ["Name"]
+            },
+            {
+              "image": "/learning/photo/godot/tilemaps-world-building-4-s2-4.jpg",
+              "caption": ["Type"]
+            }
+          ]
+        },
+        {
+          "action": "Choose the picture Way, Paint, and speed. Write 1.6, draw over all 16 pieces, and save.",
+          "where": "TileSet panel ▸ Paint ▸ speed",
+          "image": "/learning/photo/godot/tilemaps-world-building-4-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "speed",
+              "box": [0, 0, 0.31, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "Open main.gd. local_to_map finds the square, and the tile in it knows its speed. Where no tile is, it is 1.",
+          "where": "Script ▸ main.gd ▸ speed_at",
+          "image": "/learning/photo/godot/tilemaps-world-building-4-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## The way makes the hero faster. Its tiles know how much.\nfunc speed_at(place: Vector2) -> float:\n\tvar cell: Vector2i = $Paths.local_to_map(place)\n\tvar data: TileData = $Paths.get_cell_tile_data(cell)\n\treturn data.get_custom_data(\"speed\") if data else 1.0"
+          },
+          "caption": [
+            "In main.gd, ask the tile below a place. No tile means a speed of 1."
+          ]
+        },
+        {
+          "action": "In hero.gd, multiply the velocity by it.",
+          "where": "Script ▸ hero.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/tilemaps-world-building-4-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvelocity = way * SPEED * get_parent().speed_at(position)"
+          },
+          "caption": ["In hero.gd, multiply the velocity by it."]
+        },
+        {
+          "action": "Press F6, and walk along the way.",
+          "where": "Game window ▸ key Up, then Right",
+          "image": "/learning/photo/godot/tilemaps-world-building-4-s2-6.jpg",
+          "see": "On the way, the explorer is clearly faster.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Paint 0.4 on a few pieces of the way. Now they are mud.",
+      "mistakes": [
+        {
+          "problem": "The explorer cannot move on the way.",
+          "fix": "A piece was forgotten. Its number is 0, and 0 times the speed is nothing."
+        },
+        {
+          "problem": "An error about a layer named speed appears.",
+          "fix": "The name in the TileSet and in the script has to be the same, also in small and capital letters."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You add ice on which the explorer slides fast. What do you have to change in the script?",
+      "options": [
+        "Nothing. The tile gets its own number",
+        "Add a question for ice",
+        "Write a second function speed_at"
+      ],
+      "correct": 0,
+      "explanation": "The script asks the tile, and does not care what it looks like.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Custom data?",
+      "options": [
+        "TileSet panel ▸ Paint ▸ speed",
+        "Script ▸ dungeon.gd ▸ pick",
+        "Script ▸ run.gd ▸ step"
+      ],
+      "correct": 0,
+      "explanation": "Godot: TileSet panel ▸ Paint ▸ speed. It is in the TileSet panel.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. On the way, the explorer is as slow as on grass.",
+        "Double-click world.tres, open Custom Data Layers, and add an element. Name it speed, and choose the type float.",
+        "Choose the picture Way, Paint, and speed. Write 1.6, draw over all 16 pieces, and save.",
+        "Open main.gd. local_to_map finds the square, and the tile in it knows its speed. Where no tile is, it is 1."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. On the way, the explorer is as slow as on grass. 2. Double-click world.tres, open Custom Data Layers, and add an element. Name it speed, and choose the type float. 3. Choose the picture Way, Paint, and speed. Write 1.6, draw over all 16 pieces, and save. 4. Open main.gd. local_to_map finds the square, and the tile in it knows its speed. Where no tile is, it is 1.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tilemaps-world-building-4-s2.zip"
+}

@@ -1,0 +1,141 @@
+{
+  "id": "tilemaps-world-building-5-s2",
+  "kind": "tutorial",
+  "title": "Coins, gems and marks: Marks become things",
+  "parent": "tilemaps-world-building-5",
+  "order": 2,
+  "what": {
+    "goal": "Read painted marks at the start, and put gems and slimes in their places.",
+    "why": "So you plan a level like a map: a mark for each thing. The game reads it, and you can change the plan without touching the code.",
+    "result": "Two slimes that hop, three gems, and no visible marks.",
+    "image": "/learning/tasks/tilemaps-world-building-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Marks on a map",
+      "breadcrumb": [["Script", "main.gd", "_ready"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tilemaps-world-building-5-s2-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tilemaplayer.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. The layer Marks shows signs, and nothing happens. Each sign has a text in its tile: gem or slime.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tilemaps-world-building-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add _ready to main.gd. It hides the marks, and goes through all squares that have one.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/tilemaps-world-building-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\t$Marks.hide()\n\tfor cell in $Marks.get_used_cells():"
+          },
+          "caption": [
+            "When the game starts, hide the marks. Then go through all cells that have a tile."
+          ]
+        },
+        {
+          "action": "Ask each tile for its kind, make the scene for it, and put it into the middle of the square.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/tilemaps-world-building-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar kind: String = $Marks.get_cell_tile_data(cell).get_custom_data(\"kind\")\n\t\tvar thing: Node2D = THINGS[kind].instantiate()\n\t\tthing.position = $Marks.map_to_local(cell)\n\t\tadd_child(thing)"
+          },
+          "caption": [
+            "Each mark tells its kind. Make the scene for it, and put it in the middle of the cell."
+          ]
+        },
+        {
+          "action": "Press F6, and walk to a gem at the right.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tilemaps-world-building-5-s2-2.jpg",
+          "see": "The slimes hop, and Gems goes up.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Paint two more marks for slimes. Two more slimes appear, without any change in the code.",
+      "mistakes": [
+        {
+          "problem": "The things stand in the corner of the squares.",
+          "fix": "map_to_local gives the middle. If you calculate with 64 yourself, you get the corner."
+        },
+        {
+          "problem": "An error about get_custom_data on a null value appears.",
+          "fix": "The loop has to go through get_used_cells of Marks, and not of another layer."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does map_to_local do?",
+      "options": [
+        "It turns a square into a place in the scene",
+        "It turns a place into a square",
+        "It loads a map"
+      ],
+      "correct": 0,
+      "explanation": "local_to_map goes the other way.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Marks on a map?",
+      "options": [
+        "Scene dock ▸ TileMapLayer",
+        "TileSet panel ▸ Paint ▸ Physics Layer 0",
+        "Script ▸ main.gd ▸ _ready"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ _ready. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. The layer Marks shows signs, and nothing happens. Each sign has a text in its tile: gem or slime.",
+        "Add _ready to main.gd. It hides the marks, and goes through all squares that have one.",
+        "Ask each tile for its kind, make the scene for it, and put it into the middle of the square.",
+        "Press F6, and walk to a gem at the right."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. The layer Marks shows signs, and nothing happens. Each sign has a text in its tile: gem or slime. 2. Add _ready to main.gd. It hides the marks, and goes through all squares that have one. 3. Ask each tile for its kind, make the scene for it, and put it into the middle of the square. 4. Press F6, and walk to a gem at the right.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tilemaps-world-building-5-s2.zip"
+}

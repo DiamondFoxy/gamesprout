@@ -58,6 +58,12 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Tilemaps & World Building**
+
+- Learners who used the three old lessons keep their progress for the lessons 1 to 3, although these teach something else now. The old version had short steps for other engines, and the new one only shows Godot.
+- The course uses a mouse and a keyboard. It does not show how to play on a phone, and does not teach maps that are larger than the ones in the lessons. Large Worlds in Godot does that.
+- The worlds were tried with a few numbers, and not with all. A number can give several islands, and some treasures can only be reached with a bridge.
+
 **Shaders & VFX**
 
 - This is the first complete course that only the Student, Plus and Pro plans open. It has always belonged to them, and that was not changed. Guests and free learners see what opens it.
@@ -143,12 +149,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 20 courses can be learned, but are not complete. Most lack videos.
+- The other 19 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 256 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 255 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

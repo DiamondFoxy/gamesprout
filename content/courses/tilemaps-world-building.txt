@@ -1,0 +1,54 @@
+intro: A few small pictures, and a whole world: that is what tiles can do. In this course, you paint an island with a coast that fits by itself, plant woods, teach the tiles to stop the explorer or to make them faster, and let the sea and the clouds move. Then a script builds new islands from a single number, and the player cuts trees, builds bridges and saves the world.
+learn: Make a set of tiles, and paint levels quickly | Let terrains choose edges, corners and bends by themselves | Give tiles layers, an order, shapes and data of their own | Turn painted marks into coins, gems and enemies | Build islands from noise, let the player change them, and save only the changes
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps | A mouse, because painting with a touchpad is slow
+before: You can open a scene and run it, for example from Godot 4 Fundamentals | For the lessons 4 to 8, you can change a line in a script. GDScript for Beginners teaches it
+# Paint with tiles | 1-2 | tilemap | tilemap, tileset, grid
+what: A TileSet holds the small pictures, and a TileMapLayer says which of them lies in which square. A terrain knows which pieces fit together.
+when: Use tiles for everything that repeats: ground, walls, ways, water. A single large thing, such as a castle, can stay one picture.
+how: Fill large areas first, and add details later. For everything with an edge, make a terrain. For a coast, the sides and corners count, and for a way only the sides.
+stuck: A wrong piece shows up? In the TileSet, look at the colors on this piece. One side is marked too much, or is missing.
+fast: Use the same TileSet in all levels, as a file of its own. A change counts everywhere at once.
+sum: The set holds the tiles, and the layer places them | A terrain looks at the neighbors, and takes the right piece | Bucket, line and rectangle save most of the time
+work: Paint an island in the shape of the first letter of your name, with a lake and a way to the shore.
+# Layers and rules | 3-4 | sorting-layer | sorting-layer, collision-layer, collision
+what: Layers separate the ground from the things on it. Y Sort finds the right order, and a tile can carry a shape and numbers.
+when: Make a new layer when two tiles have to be in the same square, or when you want to change one of them alone.
+how: Turn on Y Sort for the parent and for the layer. Draw shapes and numbers once in the TileSet, and each copy has them.
+stuck: The explorer stands on top of a tree? Look at both switches for Y Sort. The explorer stands still on the way? A tile has the speed 0.
+fast: Small shapes are better than exact ones. Players hate to get stuck more than they notice a missing corner.
+sum: One square holds one tile of each layer | Who stands lower on the screen is drawn in front | The script asks the tile, and new tiles need no new code
+work: Add mud beside the way that makes the explorer slow, without changing a script.
+# A world that lives | 5-6 | parallax | instance, parallax, animation-loop
+what: Tiles can be whole scenes, or marks that a script reads. Animated tiles and layers with another speed bring movement into the map.
+when: Take scene tiles for a few things with a script, and marks if you want to plan enemies and treasures. Animate what covers large areas, such as water.
+how: A Scenes Collection puts scenes into the brush. For marks, the script goes through all used squares, reads the kind, and makes the scene.
+stuck: Nothing appears in the place of a mark? Print the kind. An empty text means that the tile has no data yet.
+fast: One animated tile costs almost nothing. A thousand scene tiles are a thousand nodes, so keep them for special things.
+sum: A tile can be a picture, a scene or a mark | One animation moves the whole sea | What passes faster than the ground looks closer
+work: Add a second layer of clouds that is larger, softer and faster. What does it do to the depth?
+# Worlds from a number | 7-8 | seed | noise-function, seed, procedural-generation
+what: Noise builds land and woods from one number. The player changes single tiles, and the save file only keeps the number and the changes.
+when: Let the computer build when players should discover new worlds. Paint by hand when every place has to tell something.
+how: Ask the noise for each square, give the whole list to the terrain, and plant with a second noise and dice that have the same seed.
+stuck: The world is different after loading? Something uses chance without the seed. Look for randf without dice.
+fast: Call the terrain once with all squares. And save what is different, not everything that is there.
+sum: The same number builds the same world | Noise makes groups, and dice make variety | Number and changes are the whole save file
+work: Write down three numbers with islands that you like, and say what makes each of them special.
+? Where do you say which tile lies in which square? | In the TileMapLayer | In the TileSet | In the picture | The set holds the tiles, and the layer places them. | 1
+? The tiles of a picture are 64 pixels large, but Godot cuts them into tiny pieces. What do you change? | The Tile Size of the TileSet | The size of the window | The scale of the layer | Set it before you drag the picture into the panel. | 1
+? What does a terrain do while you paint? | It chooses the piece that fits its neighbors | It makes the ground higher | It mixes tiles by chance | Every piece knows on which sides the land goes on. | 2
+? You make a terrain for a way with bends and crossings. Which mode fits? | Match Sides | Match Corners | Match Corners and Sides | A way goes on over its four sides, so 16 pieces are enough. | 2
+? You place a tree, and the grass below it is gone. Why? | One square of a layer holds only one tile | The tree has no shape | The bucket was on | Give the trees a layer of their own. | 3
+? The explorer should vanish behind a tree, but not when standing below it. What do you use? | Y Sort for the parent and the layer | A higher Z Index for the tree | A second tree | It draws from top to bottom, in the order in which things stand. | 3
+? Why does only the trunk of a tree get a shape? | So that you can walk behind the leaves | So that it is drawn faster | Because leaves are green | The shape says where the tree touches the ground. | 4
+? The explorer stops completely on one piece of the way. What is wrong? | This tile has the speed 0 | The way is too narrow | The camera is too slow | A tile without a painted number has 0. | 4
+? You want to paint coins that can be collected. What do you add to the TileSet? | A Scenes Collection | A second picture | A terrain | Then every painted coin is a scene with a script. | 5
+? What happens to the marks for enemies when the game starts? | A script hides them, and puts enemies in their places | They become harder | Godot deletes them | It goes through all used squares, and reads the kind. | 5
+? The sea should move. How much work is it for a map with 1,000 squares of water? | One animation in the TileSet | 1,000 animations | A script for each square | All squares with this tile share it. | 6
+? Clouds above the island should look close to the camera. Which Scroll Scale fits? | 1.3 | 0.3 | 0 | What is closer passes faster than the ground. | 6
+? What does the seed of a noise decide? | Which landscape it makes, and always the same one | How many trees there are | How fast it is | With the same number, everybody gets the same island. | 7
+? How do you save a large world that was built from a number? | The number and a list of the changes | A picture of the map | All squares, one after the other | The number builds everything else again. | 8
+project: Your own island game | tilemaps-world-building-8-s2
+brief: Make an island on which somebody wants to stay for ten minutes. Decide what there is to find, what can be built, and why the way to the other shore is worth it.
+must: A terrain of your own, for example sand, snow or a wall | Tiles with a number of your own that the script reads | At least two kinds of things that can be collected or changed | Something on the far shore that can only be reached by building | One animated tile that you made | The world is the same after a new start, with all changes | Two people who played it, and what they tried first
+extra: Collected coins stay collected after loading | A small map in the corner that shows the whole island | Trees that grow again after some time

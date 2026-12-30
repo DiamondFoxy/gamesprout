@@ -1,14 +1,14 @@
 # Test results
 
-Run on 29 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
+Run on 30 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,070 passed                                                                                                                                            |
-| Rust tests                            | 64 passed                                                                                                                                               |
+| Unit tests (Vitest)                   | 1,089 passed                                                                                                                                            |
+| Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,259 passed. 47 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,276 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Tilemaps & World Building** (checkpoint 086)
+
+- All 32 projects were started without a window, and none of them reported an error or a warning of its scripts.
+- Pictures from the start to the end of all 16 videos were looked at. Five were recorded again. In one, the player was in another place than planned, so no tree was cut and no bridge was built.
+- The search did not find the lesson about terrains with the word "autotile". Now it does. Two Arabic searches for the course were added to the tests.
+- The full browser run passed with 1,275 tests, in four parts beside each other. One test was added after it, for the repair below, and the 350 tests that touch the assistant were run again and passed.
+- The check of the real Windows app failed once: after a change to code, the Undo button was missing. The record on the disk was correct. The likely cause is that a virus scanner held the new file for a moment, and the app left the change out of its list. It could not be repeated: 8,144 changes in a test and 691 in the app were all listed. The app waits for a held record now, and always shows the change that it has just made. New tests hold the record on purpose and leave the change out of the list.
 
 **Shaders & VFX** (checkpoint 085)
 

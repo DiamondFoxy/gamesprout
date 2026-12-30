@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- Shaders & VFX is new. It grew from 4 to 8 lessons with 16 tasks around one evening at a lake: a sky, wind in the grass, a hit flash, an outline, a ghost that burns away, water that mirrors, sparks and fire, a shock wave, effects in the right order, a budget, and a calm look without flashes. 27 courses are complete now, with 476 videos of tasks.
+- Tilemaps & World Building is new. It grew from 3 to 8 lessons with 16 tasks around one small island: a set of tiles, a coast and a way that fit by themselves, layers, tiles with shapes and data, coins and slimes painted with the brush, a moving sea and clouds, worlds from one number, and trees and bridges that the player changes and the game saves. 28 courses are complete now, with 492 videos.
+- Shaders & VFX is new. It grew from 4 to 8 lessons with 16 tasks around one evening at a lake: a sky, wind in the grass, a hit flash, an outline, a ghost that burns away, water that mirrors, sparks and fire, a shock wave, effects in the right order, a budget, and a calm look without flashes.
 - Boss Battle Design is new. It grew from 3 to 8 lessons with 16 tasks around one fight against a stone golem: warnings, openings, four attacks with four answers, patterns, two phases, a program that proves that every attack can be escaped, weight and sound, quick new tries, and a test player that fights a hundred times. It is still unlocked with gems.
+- In the AI Assistant, a change to your code can always be undone at once. When another program held the record of the change for a moment, the Undo button could be missing.
 - In the installed app, a video starts when you press Play while it is still loading. Before, this press was lost.
 - New diagrams for the glossary: boss fight, vertex shader and visual effect. Pictures from lessons for invincibility frames, alpha, reflection and tween.
 

@@ -100,7 +100,7 @@ func motion(to: Vector2, held := false):
 	if held: e.button_mask = MOUSE_BUTTON_MASK_LEFT
 	at = to
 	cursor.position = to
-	Input.parse_input_event(e)
+	send(e)
 
 func go(to: Vector2, held := false):
 	var from := at
@@ -117,7 +117,7 @@ func button(down: bool, which := MOUSE_BUTTON_LEFT, double := false):
 	e.position = at; e.global_position = at; e.button_index = which; e.pressed = down; e.double_click = double
 	e.shift_pressed = added
 	if down: e.button_mask = 1 << (which - 1)
-	Input.parse_input_event(e)
+	send(e)
 
 func press(double := false):
 	# This button copies its text, and the clipboard belongs to the owner of the computer.
@@ -127,6 +127,34 @@ func press(double := false):
 	button(true); await wait(0.09); button(false)
 	if double:
 		await wait(0.06); button(true, MOUSE_BUTTON_LEFT, true); await wait(0.06); button(false)
+
+## While Godot thinks, its whole picture lies so that the mouse of the computer is at the
+## right place. Before Godot draws, the picture goes back, so nobody sees it.
+var lensed := false
+func lens(on: bool):
+	if on and not get_tree().process_frame.is_connected(shift):
+		get_tree().process_frame.connect(shift)
+		RenderingServer.frame_pre_draw.connect(unshift)
+	lensed = on
+	if on: shift()
+	else: unshift()
+
+func shift():
+	if lensed: root.canvas_transform = Transform2D(0, real() - at)
+
+func unshift():
+	root.canvas_transform = Transform2D.IDENTITY
+
+func real() -> Vector2:
+	return Vector2(DisplayServer.mouse_get_position() - root.position)
+
+## Sends an event to Godot, at once if the picture lies elsewhere.
+func send(e: InputEventMouse):
+	if lensed:
+		shift()
+		e.position = real(); e.global_position = e.position
+	Input.parse_input_event(e)
+	if lensed: Input.flush_buffered_events()
 
 ## A click for parts of the editor that ask Windows where the mouse is. The mouse of the
 ## computer stays where it is. Instead, the whole picture of Godot lies there for a moment,
@@ -288,9 +316,16 @@ func find(t: Dictionary) -> Rect2:
 			for i in (c as TabBar).tab_count:
 				if (c as TabBar).get_tab_title(i).begins_with(t.tab): hit = i
 			if hit < 0: continue
-			return screen(c, (c as TabBar).get_tab_rect(hit))
+			# New tabs move the others only when the bar is told to look again.
+			c.notification(Control.NOTIFICATION_RESIZED)
+			(c as TabBar).ensure_tab_visible(hit)
+			# Tabs can be scrolled away, so ask what lies where.
+			var over := range(2, int(c.size.x), 4).filter(func(x): return (c as TabBar).get_tab_idx_at_point(Vector2(x, c.size.y / 2)) == hit)
+			if over.is_empty(): return screen(c, (c as TabBar).get_tab_rect(hit))
+			return screen(c, Rect2(over[0], 0, over[-1] - over[0], c.size.y))
 		if not (t.has("text") or t.has("tip") or t.has("hint") or t.has("cls")): continue
 		if c.size.x < 2: continue
+		if t.get("reveal", false): reveal(c)
 		return screen(c, Rect2(Vector2.ZERO, c.size))
 	return Rect2()
 
@@ -541,6 +576,18 @@ func act(op: Array):
 			if what == "drag" and op[2].has("canvas"):
 				for made in EditorInterface.get_selection().get_selected_nodes():
 					made.position = Vector2(op[2].canvas[0], op[2].canvas[1])
+		"paint": # With the button held through all places, for editors that ask Windows.
+			await go(await place(op[1]))
+			await wait(0.2)
+			lens(true)
+			button(true)
+			await wait(0.15)
+			for to in op.slice(2): await go(await place(to), true)
+			await wait(0.3)
+			button(false)
+			await wait(0.1)
+			lens(false)
+			await wait(0.4)
 		"dump":
 			var found: Array[Node] = []
 			all(root, found)

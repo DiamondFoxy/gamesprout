@@ -1,5 +1,20 @@
 # Completed tasks
 
+## Checkpoint 086 (30 December 2026)
+
+**Tilemaps & World Building is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. One small island grows from three single tiles to worlds that a program builds and the player changes.
+- It replaces three short lessons that showed several engines without videos. They are still in the Git history. It is still a course that learners unlock with gems.
+- Every task has a project to download, at its start and at its end.
+- An introduction, 4 chapters, a final test and a final project. This is the 28th complete course.
+- The recorder can paint in editors that ask Windows for the place of the mouse, without moving the real mouse. It also finds the tabs at the bottom of Godot when their bar has scrolled.
+- The check of the real Windows app found a missing Undo button after a change to code. It was repaired.
+
+**GitHub**
+
+- On 30 December 2026, the owner asked to send checkpoint 085. The branch `codex/stage6-mvp` was pushed up to `b5a4d01`. Nothing was merged into `main`, and no version was published.
+
 ## Checkpoint 085 (29 December 2026)
 
 **Shaders & VFX is complete**

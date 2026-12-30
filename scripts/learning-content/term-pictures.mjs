@@ -5,6 +5,9 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "tilemaps-world-building": {
+    tileset: "1-s1",
+  },
   "shaders-vfx": {
     alpha: "3-s1",
     reflection: "5-s1",

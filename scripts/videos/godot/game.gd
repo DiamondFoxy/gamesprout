@@ -103,6 +103,8 @@ func press(k: String, down: bool):
 ## The middle of a control, of its child with this number ("Bag/View:3"), or a place in the game.
 func spot(target) -> Vector2:
 	if target is Array: return Vector2(target[0], target[1])
+	# A place in the world, wherever the camera shows it now.
+	if target is Dictionary: return get_viewport().get_canvas_transform() * Vector2(target.world[0], target.world[1])
 	var parts: PackedStringArray = target.split(":")
 	var control: Control = get_tree().current_scene.get_node(parts[0])
 	if parts.size() > 1: control = control.get_child(int(parts[1]))

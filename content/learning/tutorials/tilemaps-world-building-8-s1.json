@@ -1,0 +1,141 @@
+{
+  "id": "tilemaps-world-building-8-s1",
+  "kind": "tutorial",
+  "title": "Change and save the world: Cut and build",
+  "parent": "tilemaps-world-building-8",
+  "order": 1,
+  "what": {
+    "goal": "Let the player cut trees, and build bridges with the wood.",
+    "why": "A world that you can change belongs to the player. For the code, it is only one new tile in one square.",
+    "result": "Trees that become stumps, a count of wood, and bridges to land that nobody could reach.",
+    "image": "/learning/tasks/tilemaps-world-building-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Change the map",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tilemaps-world-building-8-s1-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tilemaplayer.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, walk up a little, and then to the right until the water stops you. There is land on the other side.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Add _unhandled_input. It finds the square below the mouse, and shows the frame if it is near.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif event is InputEventMouse:\n\t\tvar cell: Vector2i = $Ground.local_to_map($Ground.make_input_local(event).position)\n\t\t$Frame.position = $Ground.map_to_local(cell) - $Frame.size / 2.0\n\t\t$Frame.visible = is_near(cell)\n\t\tif event is InputEventMouseButton and event.pressed and is_near(cell):\n\t\t\tuse(cell)"
+          },
+          "caption": [
+            "local_to_map turns the place of the mouse into a cell. A frame shows it, but only near the explorer."
+          ]
+        },
+        {
+          "action": "Add use. A tree becomes a stump and gives wood. Water takes one wood, and becomes a bridge.",
+          "where": "Script ▸ main.gd ▸ use",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func use(cell: Vector2i):\n\tif $Things.get_cell_atlas_coords(cell) in TREES:\n\t\t$Things.set_cell(cell, THINGS, STUMP)\n\t\twood += 1\n\telif wood > 0 and not is_land($Ground.map_to_local(cell)):\n\t\t$Paths.set_cell(cell, THINGS, BRIDGE)\n\t\twood -= 1\n\tshow_count()"
+          },
+          "caption": [
+            "Is there a tree? Then it becomes a stump, and you get wood. Is there water? Wood becomes a bridge."
+          ]
+        },
+        {
+          "action": "Press F6. Click trees that are near, go to the shore, and click the water in front of you, one square after the other.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tilemaps-world-building-8-s1-2.jpg",
+          "see": "The number of wood goes up and down, and you cross the water.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Try to cut a tree that is far away. The frame does not show, and nothing happens.",
+      "mistakes": [
+        {
+          "problem": "The wrong square changes when the camera moves.",
+          "fix": "Use make_input_local of the layer. It knows where the camera is, and the position of the event alone does not."
+        },
+        {
+          "problem": "The explorer does not walk on the bridge.",
+          "fix": "is_land has to look at Paths, too. In the project of this task it does."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What has to happen before a click can change a tile?",
+      "options": [
+        "The place of the mouse becomes a square",
+        "The map is built again",
+        "The tree gets its own scene"
+      ],
+      "correct": 0,
+      "explanation": "local_to_map does it, and set_cell puts the new tile there.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Change the map?",
+      "options": [
+        "Script ▸ maps.gd",
+        "Script ▸ main.gd ▸ _unhandled_input",
+        "Inspector ▸ Distance Fade"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, walk up a little, and then to the right until the water stops you. There is land on the other side.",
+        "Add _unhandled_input. It finds the square below the mouse, and shows the frame if it is near.",
+        "Add use. A tree becomes a stump and gives wood. Water takes one wood, and becomes a bridge.",
+        "Press F6. Click trees that are near, go to the shore, and click the water in front of you, one square after the other."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, walk up a little, and then to the right until the water stops you. There is land on the other side. 2. Add _unhandled_input. It finds the square below the mouse, and shows the frame if it is near. 3. Add use. A tree becomes a stump and gives wood. Water takes one wood, and becomes a bridge. 4. Press F6. Click trees that are near, go to the shore, and click the water in front of you, one square after the other.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tilemaps-world-building-8-s1.zip"
+}
