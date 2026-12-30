@@ -23,6 +23,7 @@ import puzzle from "./tutorials-puzzle.mjs";
 import bosses from "./tutorials-boss.mjs";
 import shaders from "./tutorials-shaders.mjs";
 import tilemaps from "./tutorials-tilemaps.mjs";
+import ui from "./tutorials-ui.mjs";
 import rogue from "./tutorials-roguelike.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -68,6 +69,7 @@ export const tutorials = {
   ...bosses,
   ...shaders,
   ...tilemaps,
+  ...ui,
   ...physics,
   ...captions,
   ...characters,

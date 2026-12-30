@@ -1,244 +1,116 @@
 {
   "id": "ui-ux-for-games-4-s1",
   "kind": "tutorial",
-  "title": "Test accessibility: Test accessibility",
+  "title": "HUD and feedback: A display that listens",
   "parent": "ui-ux-for-games-4",
   "order": 1,
   "what": {
-    "goal": "Check text size, colour contrast and subtitles, and fix one issue.",
-    "why": "Accessible games reach more players and are easier for everyone to read.",
-    "result": "A HUD with readable text and at least 4.5:1 contrast, plus one fix.",
-    "image": "/learning/photo/unreal/widget-designer.jpg",
+    "goal": "Show hearts and berries with signals from the world.",
+    "why": "A HUD shows what players need to know while they play. If it only listens, you can change it, hide it or replace it, and the game never notices.",
+    "result": "Hearts that become empty, and a number that counts berries.",
+    "image": "/learning/tasks/ui-ux-for-games-4-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Support input methods"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Show Text node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Show Text", "Add node"]
-      ],
-      "panel": "Node list and Settings",
-      "image": "/learning/where/visual-node-list-and-settings.svg",
-      "notes": "Settings ▸ Appearance in this app also has text size and a dyslexia-friendly font to compare.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Text size and contrast",
-      "breadcrumb": [
-        ["Inspector", "TextMeshPro", "Font Size"],
-        ["Game view", "Aspect / scale"]
-      ],
-      "panel": "Inspector and Game view",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Colorblind mode",
-      "breadcrumb": [
-        ["Event Graph", "Right-click", "Set Color Deficiency Type"],
-        ["Widget Blueprint", "Details panel", "Font", "Size"]
-      ],
-      "panel": "Event Graph and Widget Designer",
-      "image": "/learning/photo/unreal/widget-designer.jpg",
-      "notes": "",
-      "verified": false,
-      "highlight": [
-        {
-          "label": "Widget Blueprint Designer",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Theme font size",
-      "breadcrumb": [
-        ["Inspector", "Theme Overrides", "Font Sizes"],
-        ["Project", "Project Settings", "GUI", "Theme", "Custom"]
-      ],
-      "panel": "Inspector and Project Settings",
-      "image": "/learning/where/godot-inspector-and-project-settings.svg",
+      "name": "Signals for the HUD",
+      "breadcrumb": [["Script", "hud.gd", "show_health"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/ui-ux-for-games-4-s1-step3.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Check every Show Text is readable on the background.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        },
-        {
-          "action": "Raise contrast or size where it isn't.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Play again.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "All text is readable.",
-      "mistakes": [
-        {
-          "problem": "Colour-only cues.",
-          "fix": "Add an icon or text as well as colour."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Raise HUD Font Size to at least 28 at 1080p.",
-          "where": "Inspector ▸ TextMeshPro ▸ Font Size",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Check text/background contrast ≥ 4.5:1 with a contrast checker.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Add a subtitles option.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play at a small window size.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Text is readable at small sizes; contrast ≥ 4.5:1.",
-      "mistakes": [
-        {
-          "problem": "Small text on mobile.",
-          "fix": "Test on the smallest target screen."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Raise font sizes in widgets.",
-          "where": "Widget Blueprint ▸ Details panel ▸ Font ▸ Size",
-          "image": "/learning/photo/unreal/widget-designer.jpg",
-          "highlight": [
-            {
-              "label": "Widget Blueprint Designer",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Preview with Set Color Deficiency Type.",
-          "where": "Event Graph ▸ Right-click ▸ Set Color Deficiency Type",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play and check readability.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "HUD is readable for colour-blind previews.",
-      "mistakes": [
-        {
-          "problem": "Red/green only cues.",
-          "fix": "Add shapes or labels."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Raise font sizes via Theme Overrides.",
-          "where": "Inspector ▸ Theme Overrides ▸ Font Sizes",
-          "image": ""
-        },
-        {
-          "action": "Check contrast ≥ 4.5:1.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Run at a small window size.",
+          "action": "Press F6, and walk with the arrow keys. The game works, but the display never changes.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/ui-ux-for-games-4-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Look at world.gd. It sends three signals, and does not know who listens.",
+          "where": "Script ▸ world.gd",
+          "image": "/learning/photo/godot/ui-ux-for-games-4-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "signal health_changed(health: int)\nsignal berries_changed(berries: int)\nsignal ended(berries: int)"
+          },
+          "highlight": [
+            {
+              "label": "Signals",
+              "box": [23.83, 29.86, 25.08, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Open hud.gd. show_health goes through the three hearts, and gives each one a full or an empty picture.",
+          "where": "Script ▸ hud.gd ▸ show_health",
+          "image": "/learning/photo/godot/ui-ux-for-games-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const FULL := preload(\"res://heart.svg\")\nconst EMPTY := preload(\"res://heart_empty.svg\")\n\nfunc show_health(health: int):\n\tvar hearts := $Row/Hearts.get_children()\n\tfor i in hearts.size():\n\t\thearts[i].texture = FULL if i < health else EMPTY"
+          },
+          "caption": [
+            "show_health gives every heart its picture: full, or empty."
+          ]
+        },
+        {
+          "action": "show_berries writes the number.",
+          "where": "Script ▸ hud.gd ▸ show_berries",
+          "image": "/learning/photo/godot/ui-ux-for-games-4-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_berries(berries: int):\n\t$Row/Count.text = str(berries)"
+          },
+          "caption": [
+            "show_berries writes the number. The display never asks the world. It only shows what it is told."
+          ]
+        },
+        {
+          "action": "In main.gd, connect the signals with these functions. Then press F6.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/ui-ux-for-games-4-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$World.health_changed.connect($Screen/Hud.show_health)\n\t$World.berries_changed.connect($Screen/Hud.show_berries)"
+          },
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Text is readable; contrast passes.",
+      "check": "Hide Hud with the eye in the Scene dock, and play. The game works without it. This is how you know that it only listens.",
       "mistakes": [
         {
-          "problem": "Per-node overrides everywhere.",
-          "fix": "Use a project Theme for consistency."
+          "problem": "The number stays at 0.",
+          "fix": "Look at main.gd. The connections have to come before start, because start sends the first values."
+        },
+        {
+          "problem": "The game stops, and says that a node was not found.",
+          "fix": "Row, Hearts and Count have to be written as in the Scene dock."
         }
       ]
     }
@@ -246,37 +118,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What's the minimum recommended text contrast ratio?",
-      "options": ["4.5:1", "1.2:1", "2:1"],
+      "prompt": "Why does the display not ask the world for the health in every frame?",
+      "options": [
+        "A signal comes just when something changes, and nobody needs to know the other",
+        "Asking is forbidden in Godot",
+        "Then the hearts would be too small"
+      ],
       "correct": 0,
-      "explanation": "4.5:1 is the WCAG AA level for normal text.",
-      "review": 2
+      "explanation": "The world says it once, and any number of parts can listen.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you find Show Text node?",
+      "prompt": "In Godot, where do you find Signals for the HUD?",
       "options": [
-        "Create ▸ Your project ▸ Node ▸ On Key Pressed ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Show Text ▸ Add node",
-        "Create ▸ Your project ▸ Assets"
+        "Scene dock ▸ TileMapLayer",
+        "Script ▸ hud.gd ▸ show_health",
+        "TileSet panel ▸ Paint ▸ Physics Layer 0"
       ],
       "correct": 1,
-      "explanation": "Our editor: Create ▸ Your project ▸ Node ▸ Show Text ▸ Add node. It is in the Node list and Settings.",
+      "explanation": "Godot: Script ▸ hud.gd ▸ show_health. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Raise HUD Font Size to at least 28 at 1080p.",
-        "Check text/background contrast ≥ 4.5:1 with a contrast checker.",
-        "Add a subtitles option.",
-        "Play at a small window size."
+        "Press F6, and walk with the arrow keys. The game works, but the display never changes.",
+        "Look at world.gd. It sends three signals, and does not know who listens.",
+        "Open hud.gd. show_health goes through the three hearts, and gives each one a full or an empty picture.",
+        "show_berries writes the number."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Raise HUD Font Size to at least 28 at 1080p. 2. Check text/background contrast ≥ 4.5:1 with a contrast checker. 3. Add a subtitles option. 4. Play at a small window size.",
+      "explanation": "In Godot: 1. Press F6, and walk with the arrow keys. The game works, but the display never changes. 2. Look at world.gd. It sends three signals, and does not know who listens. 3. Open hud.gd. show_health goes through the three hearts, and gives each one a full or an empty picture. 4. show_berries writes the number.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-4-s1.zip"
 }

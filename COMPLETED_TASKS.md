@@ -1,5 +1,20 @@
 # Completed tasks
 
+## Checkpoint 087 (31 December 2026)
+
+**UI/UX for Games is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. The learners build every screen of Berry Night, a small game about a hedgehog and an owl, and then open it for people who play in other ways.
+- It replaces four lessons that showed several engines without videos. They are still in the Git history. It is still a course of the plans Plus and Pro.
+- Every task has a project to download, at its start and at its end.
+- An introduction, 4 chapters, a final test and a final project. This is the 29th complete course.
+- Pictures from lessons for four terms of the glossary: HUD, gamepad, player input and input action.
+- The recorder can press the buttons and the stick of a controller, touch and drag with a finger, and give the window of the game another shape.
+
+**GitHub**
+
+- On 30 December 2026, the owner asked to send checkpoint 086. The branch `codex/stage6-mvp` was pushed up to `d89caab`. Nothing was merged into `main`, and no version was published.
+
 ## Checkpoint 086 (30 December 2026)
 
 **Tilemaps & World Building is complete**

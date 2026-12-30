@@ -573,7 +573,7 @@ export const coursePhotos = {
   "enemy-ai-behavior-trees": r("behavior-tree"),
   "multiplayer-basics": r("level-crate"),
   "mobile-game-development": u("device-simulator"),
-  "ui-ux-for-games": r("widget-designer"),
+  "ui-ux-for-games": "/learning/tasks/ui-ux-for-games-3-s2.jpg",
   "optimization-performance": u("profiler"),
   "building-a-game-dev-portfolio": u("project-settings-player"),
   "puzzle-game-design": "/learning/tasks/puzzle-game-design-4-s2.jpg",

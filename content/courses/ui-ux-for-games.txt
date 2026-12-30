@@ -1,0 +1,54 @@
+intro: The best game is no fun if nobody finds the button Play. In this course, you build all screens of Berry Night, a small game about a hedgehog and an owl: the title, the display, the pause and the settings. Then you open it for everybody: with a keyboard, a controller or a thumb, with own keys, larger text and strong contrast.
+learn: Build menus from boxes that fit every window and every language | Give all screens one look, and guide the eye to what matters | Show health and points with signals, and answer every action | Pause, ask and end a game without annoying anybody | Support keyboard, controller and touch, and let players choose their keys | Measure contrast, and offer larger text and less movement
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps | A controller or a phone is nice to have, but not necessary
+before: You can open a scene and run it, for example from Godot 4 Fundamentals | You can change a line in a script. GDScript for Beginners teaches it
+# Screens that fit | 1-2 | anchor | user-interface, anchor, aspect-ratio
+what: Containers put things in order, and anchors hang them on a corner or on the middle. A list of open pages always knows the way back.
+when: Plan the pages first, on paper or as gray boxes. Colors and pictures come when the way through the menu works.
+how: Put every page into a container, and hang it with a preset. Give signs a width, let their text wrap, and leave room for longer languages.
+stuck: Something cannot be moved? Its parent is a container, and that one decides. Something leaves the window? Look at its anchors.
+fast: Change the shape of the window after every step. A mistake that you find now costs a click.
+sum: Containers order, and anchors hold | Never measure a box for one word | Every page needs a way back
+work: Add a page How to Play with a long text, and look at it in a wide and in a narrow window.
+# Clear at a glance | 3-4 | visual-hierarchy | visual-hierarchy, hud, feedback, signal
+what: A theme gives all screens one look. Size, color and room show what matters, and movement shows what has just changed.
+when: Make a theme before the second page. Give feedback to everything that the player does, but the strongest only to what is important.
+how: One bright button for each page. The world sends signals, the display listens, and a short tween makes the change visible.
+stuck: Nobody finds a button? Make the others quieter, before you make this one louder.
+fast: Change the files of the theme, and never single buttons. Then a new look takes minutes.
+sum: The eye goes to the largest and brightest first | The display listens, and never asks | Small answers for small things
+work: Show your title for one second to somebody, and ask which button they saw. Change it until everybody says Play.
+# Players in control | 5-6 | user-experience | player-input, gamepad, input-action, dead-zone
+what: A pause that really stops, a question before something is lost, and menus that work with every device.
+when: From the first version that others play. Later, every new page would have to be repaired.
+how: Main always works, and World can be paused. The first button of a page gets the focus, and the last event tells you the device.
+stuck: The buttons are frozen in the pause? Their parent is paused, too. The controller does nothing? No control has the focus.
+fast: Test every new page once with the arrow keys only. It takes ten seconds.
+sum: A pause is a promise | Ask only where nothing can be brought back | What works without a mouse works for more people
+work: Play your game with one hand for five minutes. Write down everything that was hard.
+# A game for everybody | 7-8 | save-system | accessibility, contrast
+what: Settings that work at once and stay, own keys, strong contrast, shapes beside colors, larger text and less movement.
+when: Always. Nearly everybody needs one of them at some time: in the sun, with a broken hand, or on a small phone.
+how: A ConfigFile keeps the choices. The InputMap holds the keys, the theme holds the sizes, and a group stops the movement.
+stuck: A setting is forgotten? Compare the names in the lines that write and read it.
+fast: Press G for the gray view, and C for the contrast. Two keys tell you more than a long discussion.
+sum: A choice works at once, and stays | Color is never the only sign | Take away the movement, and keep the information
+work: Ask somebody who sees or moves differently from you to play your game. Watch, and do not explain.
+? What do you make first when you plan a menu? | A gray version with all buttons | The colors | The sounds | Changes are still cheap, and you see whether something is missing. | 1
+? Settings can be opened from the title and from the pause. How does one button Back fit for both? | The game remembers the way in a list | It always goes to the title | It asks the player | The page at the end of the list goes away, and the one before it shows again. | 1
+? A counter should always stay at the top right. What do you use? | An anchor preset | A large number for x | A second camera | The place is then counted from this corner, wherever it is. | 2
+? Your sign fits the English text exactly. What will happen with other languages? | The text does not fit, unless the box may grow | Nothing | Godot makes the letters smaller | Many languages need more room for the same words. | 2
+? You want to give all buttons round corners. Where do you do that? | In the theme | In every button | In the script of the title | One change counts for all pages. | 3
+? Three buttons on one page are bright yellow. What is wrong? | None of them stands out | Yellow is not allowed | The page is too fast | Only one button of a page should be the main one. | 3
+? How does the display learn that a heart was lost? | The world sends a signal | It looks at the owl | It guesses from the time | It listens, and shows what it is told. | 4
+? A player does not notice the lost heart. What helps most? | A short movement or a flash | A smaller heart | A longer manual | The eye is on the hero, and movement catches it, even at the edge. | 4
+? You pause the game, and the menu freezes, too. Why? | The menu is paused like everything else | The menu is too large | The sound is off | Give the part with the menu the mode Always. | 5
+? Which question annoys players? | Do you really want to open the settings? | Delete this saved game? | Leave without saving? | Nothing is lost there, so nobody has to be asked. | 5
+? A player with a controller opens a page, and nothing reacts. What is missing? | A control with the focus | A mouse arrow | A larger window | The keys go to the control with the focus. | 6
+? How do you notice that somebody now uses a finger? | From the last event | From the name of the computer | You ask at the start | Players change their device at any time, and the event tells you. | 6
+? When should a new volume be kept? | At once, with every change | When the game ends normally | After a click on Save | Nobody can forget it, and a crash does not matter. | 7
+? Good berries are blue, and bad ones are red. What is still missing? | A sign that does not need color | A brighter red | More berries | Not everybody sees the same colors, but everybody sees a cross. | 8
+project: The screens of your own game | ui-ux-for-games-8-s2
+brief: Take a game that you have made, or Berry Night, and make its screens so good that nobody has to ask you anything. Then watch three people who have never seen it.
+must: A title, a pause, settings and an end, and a way back from each of them | One theme for all pages, with one main button on each | Everything works with the keyboard alone, and with a controller or a finger | Volume, text size and one more setting that stay after a restart | All small texts have a contrast of 4.5 or more | Nothing is told with color alone | Notes from three people: where they stopped, and what you changed
+extra: A second language that can be chosen in the settings | A page that explains the controls with pictures | A theme for the day, and one for the night

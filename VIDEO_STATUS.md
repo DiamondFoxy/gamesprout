@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 690   |
-| Recorded task videos                             | 492   |
-| Checked task videos                              | 492   |
-| Tasks without a video                            | 198   |
+| Tasks                                            | 698   |
+| Recorded task videos                             | 508   |
+| Checked task videos                              | 508   |
+| Tasks without a video                            | 190   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -78,6 +78,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `shaders-vfx-7-s2`: A shock wave: One after the other (50 s)
 - `shaders-vfx-8-s1`: Budget and calm: A budget for effects (44 s)
 - `shaders-vfx-8-s2`: Budget and calm: A calm look (55 s)
+- `ui-ux-for-games-1-s1`: Menus from boxes: Boxes before beauty (70 s)
+- `ui-ux-for-games-1-s2`: Menus from boxes: A way back from everywhere (53 s)
+- `ui-ux-for-games-2-s1`: Anchors and containers: Corners that hold (41 s)
+- `ui-ux-for-games-2-s2`: Anchors and containers: Boxes that make room (60 s)
+- `ui-ux-for-games-3-s1`: Themes and visual hierarchy: One look for all (55 s)
+- `ui-ux-for-games-3-s2`: Themes and visual hierarchy: What the eye sees first (78 s)
+- `ui-ux-for-games-4-s1`: HUD and feedback: A display that listens (70 s)
+- `ui-ux-for-games-4-s2`: HUD and feedback: An answer to everything (55 s)
+- `ui-ux-for-games-5-s1`: Pause menu and endings: Time out (63 s)
+- `ui-ux-for-games-5-s2`: Pause menu and endings: Ask once, end well (82 s)
+- `ui-ux-for-games-6-s1`: Keyboard, controller and touch: Without a mouse (86 s)
+- `ui-ux-for-games-6-s2`: Keyboard, controller and touch: A thumb is not a mouse (64 s)
+- `ui-ux-for-games-7-s1`: Settings and key rebinding: Settings that stay (66 s)
+- `ui-ux-for-games-7-s2`: Settings and key rebinding: My keys, your keys (70 s)
+- `ui-ux-for-games-8-s1`: Accessible for everybody: Not with color alone (86 s)
+- `ui-ux-for-games-8-s2`: Accessible for everybody: Larger and calmer (70 s)
 - `puzzle-game-design-1-s1`: Rules of a puzzle: One rule: pushing (44 s)
 - `puzzle-game-design-1-s2`: Rules of a puzzle: A clear goal (33 s)
 - `puzzle-game-design-2-s1`: Room for mistakes: Take a step back (45 s)

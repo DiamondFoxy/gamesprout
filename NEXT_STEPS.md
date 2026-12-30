@@ -2,9 +2,9 @@
 
 ## Exact next task
 
-Complete the course UI/UX for Games. It is the last unfinished course of the category Planning and game architecture, and can be made in Godot with the recorder that exists.
+Complete the course Mobile Game Development. It is not complete, and can be made in Godot with the recorder that exists, which can touch and drag with a finger now.
 
-1. Look at its four old lessons and at what Plan Your Game, Game Design Basics and Subtitles in Godot teach about screens already. Then plan 8 lessons with two tasks each around the screens of one small game: a paper sketch as boxes, containers that fit every screen, one theme for all buttons, a title and pause menu, health and score during the game, keyboard, controller and touch, settings that are saved, and a check for contrast, text size and players who cannot tell colors apart.
+1. Look at its four old lessons and at what UI/UX for Games and Optimization in Godot teach about touch, screen shapes and speed already. Then plan 8 lessons with two tasks each around one small game for the phone: a screen held upright, taps and swipes, areas that the camera or a gesture bar covers, short rounds, going to the background and coming back, saving, the battery and the speed, and a check on several screen sizes. Building the finished app needs the export templates (see 4) and the Android tools, so ask the owner first, or leave that part to the text.
 2. Record the videos with English and Arabic subtitles, and make the projects to download.
 3. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`, and run `node scripts/art/make-terms.mjs` before the build when there is a new diagram.
 4. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program. The course Your First Game Jam, for the category Publishing, needs them, too.
@@ -23,4 +23,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 087.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 088.

@@ -8,6 +8,12 @@ const courses = {
   "tilemaps-world-building": {
     tileset: "1-s1",
   },
+  "ui-ux-for-games": {
+    hud: "4-s1",
+    gamepad: "6-s1",
+    "player-input": "6-s2",
+    "input-action": "7-s2",
+  },
   "shaders-vfx": {
     alpha: "3-s1",
     reflection: "5-s1",

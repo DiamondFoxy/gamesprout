@@ -1,0 +1,153 @@
+{
+  "id": "ui-ux-for-games-6-s2",
+  "kind": "tutorial",
+  "title": "Keyboard, controller and touch: A thumb is not a mouse",
+  "parent": "ui-ux-for-games-6",
+  "order": 2,
+  "what": {
+    "goal": "Notice which device is used, and change hints, buttons and the stick.",
+    "why": "Press E helps nobody with a phone in the hand. And a button that is easy to hit with a mouse is too small for a thumb.",
+    "result": "A game that changes between keys, controller and touch at any moment.",
+    "image": "/learning/tasks/ui-ux-for-games-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Three devices",
+      "breadcrumb": [["Script", "main.gd", "use"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/ui-ux-for-games-6-s2-step3.jpg",
+      "notes": "The stick is in stick.gd. It pushes the same four actions as the keys, so the world does not know about it.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. The hint always speaks about arrow keys, also when you use a finger.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write one hint for each device, and remember the device.",
+          "where": "Script ▸ main.gd ▸ HINTS",
+          "image": "/learning/photo/godot/ui-ux-for-games-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const HINTS := {\n\t\"keys\": \"Arrow keys: walk     Esc: pause\",\n\t\"pad\": \"Left stick: walk     B: pause\",\n\t\"touch\": \"Drag your thumb on the left: walk\",\n}"
+          },
+          "caption": [
+            "Write one hint for each device. The game starts with the keys."
+          ]
+        },
+        {
+          "action": "_input sees every event first. Its kind tells you the device.",
+          "where": "Script ▸ main.gd ▸ _input",
+          "image": "/learning/photo/godot/ui-ux-for-games-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _input(event):\n\tif event is InputEventKey:\n\t\tuse(\"keys\")\n\telif event is InputEventJoypadButton:\n\t\tuse(\"pad\")\n\telif event is InputEventScreenTouch:\n\t\tuse(\"touch\")"
+          },
+          "caption": [
+            "Do not ask the players what they use. Just look at the last event: a key, a button or a finger."
+          ]
+        },
+        {
+          "action": "use changes the hint, shows the stick only for touch, and makes all buttons 72 high.",
+          "where": "Script ▸ main.gd ▸ use",
+          "image": "/learning/photo/godot/ui-ux-for-games-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func use(now: String):\n\tif now == device:\n\t\treturn\n\tdevice = now\n\t$Screen/Hint.text = HINTS[device]\n\t$Screen/Stick.visible = device == \"touch\"\n\tfor button in $Screen.find_children(\"*\", \"Button\"):\n\t\tbutton.custom_minimum_size.y = 72 if device == \"touch\" else 0"
+          },
+          "caption": [
+            "For touch, a stick appears, and all buttons get higher. A fingertip is much larger than a mouse arrow."
+          ]
+        },
+        {
+          "action": "Press F6. Use all devices that you have. Without a touchscreen, turn on Emulate Touch From Mouse in Project Settings ▸ Input Devices ▸ Pointing.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-6-s2-2.jpg",
+          "see": "The hint and the buttons follow you.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Hold your phone, and look where your thumbs are. Which corners can you reach without moving the hand?",
+      "mistakes": [
+        {
+          "problem": "The stick stays away on a phone.",
+          "fix": "Look at the parent. Stick has to be in Screen, and use has to be called with the word touch."
+        },
+        {
+          "problem": "The buttons are high, but still hard to hit.",
+          "fix": "Leave some room between them, too. The number is VBoxContainer ▸ Separation in the theme."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A player lays the controller down and takes the mouse and the keyboard. When should the hint change?",
+      "options": [
+        "With the first key that is pressed",
+        "After a restart",
+        "When it is changed in the settings"
+      ],
+      "correct": 0,
+      "explanation": "The last event always tells you what is in the hands now.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Three devices?",
+      "options": [
+        "Script ▸ main.gd ▸ use",
+        "Script ▸ land.gd",
+        "Script ▸ view.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ use. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. The hint always speaks about arrow keys, also when you use a finger.",
+        "In main.gd, write one hint for each device, and remember the device.",
+        "_input sees every event first. Its kind tells you the device.",
+        "use changes the hint, shows the stick only for touch, and makes all buttons 72 high."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. The hint always speaks about arrow keys, also when you use a finger. 2. In main.gd, write one hint for each device, and remember the device. 3. _input sees every event first. Its kind tells you the device. 4. use changes the hint, shows the stick only for touch, and makes all buttons 72 high.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-6-s2.zip"
+}

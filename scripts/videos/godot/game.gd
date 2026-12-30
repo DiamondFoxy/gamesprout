@@ -69,10 +69,23 @@ func film():
 	var im := get_window().get_texture().get_image()
 	var file := "%s/%s-%.3f.jpg" % [folder, letter, t]
 	var linear := get_viewport().use_hdr_2d
+	if first_size == Vector2i.ZERO: first_size = im.get_size()
 	WorkerThreadPool.add_task(func():
 		if linear: im.linear_to_srgb()
-		im.convert(Image.FORMAT_RGB8)
-		im.save_jpg(file, 0.92))
+		var kept := im if im.get_size() == first_size else framed(im)
+		kept.convert(Image.FORMAT_RGB8)
+		kept.save_jpg(file, 0.92))
+
+var first_size := Vector2i.ZERO
+## A window with another shape, in the middle of a picture as large as the first ones.
+func framed(im: Image) -> Image:
+	im.convert(Image.FORMAT_RGB8)
+	var part := minf(1.0, minf(float(first_size.x) / im.get_width(), float(first_size.y) / im.get_height()))
+	if part < 1.0: im.resize(int(im.get_width() * part), int(im.get_height() * part), Image.INTERPOLATE_LANCZOS)
+	var all := Image.create_empty(first_size.x, first_size.y, false, Image.FORMAT_RGB8)
+	all.fill(Color("#15151c"))
+	all.blit_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(Vector2(first_size - im.get_size()) / 2.0))
+	return all
 
 ## Keeps what the game plays, with the time of its first sample in the name.
 func _process(_delta):
@@ -98,6 +111,11 @@ func wait(s: float): await get_tree().create_timer(s).timeout
 func press(k: String, down: bool):
 	var e := InputEventKey.new()
 	e.keycode = OS.find_keycode_from_string(k); e.physical_keycode = e.keycode; e.pressed = down
+	Input.parse_input_event(e)
+
+func tip(at_place: Vector2, down: bool):
+	var e := InputEventScreenTouch.new()
+	e.position = get_viewport().get_final_transform() * at_place; e.index = 0; e.pressed = down
 	Input.parse_input_event(e)
 
 ## The middle of a control, of its child with this number ("Bag/View:3"), or a place in the game.
@@ -433,6 +451,51 @@ func act(op: Array):
 				press(k, true)
 				press(k, false)
 				await wait(op[2])
+		"size": # Gives the window another shape: width and height.
+			get_window().size = Vector2i(op[1], op[2])
+			cursor.visible = false
+		"pad": # Buttons of a controller, one after the other, such as "down down a".
+			var buttons := {"a": JOY_BUTTON_A, "b": JOY_BUTTON_B, "up": JOY_BUTTON_DPAD_UP, "down": JOY_BUTTON_DPAD_DOWN, "left": JOY_BUTTON_DPAD_LEFT, "right": JOY_BUTTON_DPAD_RIGHT}
+			cursor.visible = false
+			for one in str(op[1]).split(" "):
+				for down in [true, false]:
+					var e := InputEventJoypadButton.new()
+					e.button_index = buttons[one]; e.pressed = down
+					Input.parse_input_event(e)
+					await wait(0.08)
+				await wait(float(op[2]) if op.size() > 2 else 0.6)
+		"stick": # The left stick of a controller: x, y and seconds.
+			for value in [[op[1], op[2]], [0.0, 0.0]]:
+				for axis in 2:
+					var e := InputEventJoypadMotion.new()
+					e.axis = axis as JoyAxis; e.axis_value = value[axis]
+					Input.parse_input_event(e)
+				if value[0] or value[1]: await wait(op[3])
+		"finger": # Touches a place, or drags from it to others: places, and seconds for each way.
+			var places: Array = op[1].map(func(one): return spot(one))
+			cursor.visible = false
+			var dot := Panel.new()
+			var skin := StyleBoxFlat.new()
+			skin.bg_color = Color(1, 1, 1, 0.45); skin.set_corner_radius_all(26); skin.set_border_width_all(3); skin.border_color = Color.WHITE
+			dot.add_theme_stylebox_override("panel", skin)
+			dot.size = Vector2(52, 52); dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			dot.position = places[0] - dot.size / 2
+			add_child(dot)
+			await wait(0.25)
+			tip(places[0], true)
+			await wait(0.15)
+			for i in range(1, places.size()):
+				var steps := maxi(1, int(float(op[2]) * 60))
+				for n in range(1, steps + 1):
+					var to: Vector2 = places[i - 1].lerp(places[i], minf(1.0, float(n) / minf(steps, 18)))
+					var e := InputEventScreenDrag.new()
+					e.position = get_viewport().get_final_transform() * to; e.index = 0
+					Input.parse_input_event(e)
+					dot.position = to - dot.size / 2
+					await get_tree().process_frame
+			tip(places[-1], false)
+			await wait(0.2)
+			dot.queue_free()
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

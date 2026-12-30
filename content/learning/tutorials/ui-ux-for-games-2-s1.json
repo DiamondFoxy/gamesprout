@@ -1,231 +1,103 @@
 {
   "id": "ui-ux-for-games-2-s1",
   "kind": "tutorial",
-  "title": "Establish hierarchy: Establish visual hierarchy",
+  "title": "Anchors and containers: Corners that hold",
   "parent": "ui-ux-for-games-2",
   "order": 1,
   "what": {
-    "goal": "Make the most important HUD value (health) the largest and highest-contrast item.",
-    "why": "Players glance at the HUD mid-action. Hierarchy tells them where to look first.",
-    "result": "A HUD where health is read first, score second.",
-    "image": "/learning/photo/unreal/widget-designer.jpg",
+    "goal": "Hang the parts of the display on corners, so that they fit every window.",
+    "why": "A phone is wide, an old screen is nearly square, and many players use a window. If you place things by numbers, they only fit your own screen.",
+    "result": "A counter at the top right and a button at the bottom right, in every shape of the window.",
+    "image": "/learning/tasks/ui-ux-for-games-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Map a player task"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Health Bar node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Health Bar", "Add node"],
-        ["Create", "Your project", "Node", "Score Label", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Canvas",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "UI", "Slider"],
-        ["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]
-      ],
-      "panel": "Hierarchy and Inspector",
-      "image": "/learning/photo/unity/main-player.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Hierarchy",
-          "box": [0.04, 7.76, 18.79, 50.65]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Progress Bar",
-      "breadcrumb": [["Widget Blueprint", "Palette", "Common", "Progress Bar"]],
-      "panel": "Widget Designer",
-      "image": "/learning/photo/unreal/widget-designer.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Widget Blueprint Designer",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "ProgressBar",
-      "breadcrumb": [
-        ["Scene dock", "+", "ProgressBar"],
-        ["Scene dock", "+", "Label"]
-      ],
-      "panel": "Scene dock and Inspector",
-      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
-      "notes": "",
-      "verified": true
+      "name": "Anchors",
+      "breadcrumb": [["2D toolbar", "Anchor presets"]],
+      "panel": "2D toolbar",
+      "image": "/learning/photo/godot/ui-ux-for-games-2-s1-2.jpg",
+      "notes": "Important things belong into the corners, and rare ones to the edges. The middle belongs to the game.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/ui/size_and_anchors.html",
+      "highlight": [
+        {
+          "label": "Top Right",
+          "box": [29.3, 26.11, 2.5, 3.89]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Add Health Bar and Score Label.",
-          "where": "Node ▸ Health Bar ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Make the health bar larger.",
-          "where": "Inspector ▸ Health Bar value",
-          "image": ""
-        },
-        {
-          "action": "Play and glance at the HUD.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Health is the first thing you notice.",
-      "mistakes": [
-        {
-          "problem": "Everything same size.",
-          "fix": "Make one item clearly dominant."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add a health Slider and a score text.",
-          "where": "Hierarchy ▸ Right-click ▸ UI ▸ Slider",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Make health larger and higher contrast.",
-          "where": "Inspector ▸ Rect Transform / Image ▸ Color",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play and glance.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Health reads first.",
-      "mistakes": [
-        {
-          "problem": "Low contrast.",
-          "fix": "Use light on dark or dark on light."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add a Progress Bar and a Text.",
-          "where": "Widget Blueprint ▸ Palette ▸ Common ▸ Progress Bar",
-          "image": "/learning/photo/unreal/widget-designer.jpg",
-          "highlight": [
-            {
-              "label": "Widget Blueprint Designer",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Make the bar larger and higher contrast.",
-          "where": "Details panel ▸ Appearance",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Health reads first.",
-      "mistakes": [
-        {
-          "problem": "Bar not updating.",
-          "fix": "Bind Percent to health ÷ max."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add a ProgressBar and a Label.",
-          "where": "Scene dock ▸ + ▸ ProgressBar",
-          "image": ""
-        },
-        {
-          "action": "Make the bar larger; increase the label font contrast.",
-          "where": "Inspector ▸ Theme Overrides",
-          "image": ""
-        },
-        {
-          "action": "Run.",
+          "action": "Press F6, and drag the window wide and then narrow.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s1-1.jpg",
+          "see": "The counter stands in the middle, or part of it is gone.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Berries, and choose Top Right.",
+          "where": "2D toolbar ▸ Anchor presets ▸ Top Right",
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Top Right",
+              "box": [29.3, 26.11, 2.5, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Select Pause, and choose Bottom Right. The hearts are at the top left, where every place is counted from, so they are fine.",
+          "where": "2D toolbar ▸ Anchor presets ▸ Bottom Right",
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Bottom Right",
+              "box": [29.3, 32.78, 2.5, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and change the shape of the window again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s1-4.jpg",
+          "see": "Everything stays in its corner.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Health reads first.",
+      "check": "Give Berries the preset Center Top. Which place is better for a number that you look at often?",
       "mistakes": [
         {
-          "problem": "Label hard to read.",
-          "fix": "Add an outline in Theme Overrides."
+          "problem": "There is no button for the presets.",
+          "fix": "It only shows while a Control is selected that is not inside a container."
+        },
+        {
+          "problem": "The picture is stretched, or has black bars.",
+          "fix": "Look at Project Settings ▸ Display ▸ Window ▸ Stretch. In this project, the mode is canvas_items and the aspect is expand."
         }
       ]
     }
@@ -233,40 +105,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Which HUD item should usually be most prominent?",
+      "prompt": "What does the preset Top Right change?",
       "options": [
-        "The one players need most often in a hurry (e.g. health)",
-        "The game version",
-        "The credits"
+        "The corner of the window from which the place is counted",
+        "The size of the text",
+        "The order of drawing"
       ],
       "correct": 0,
-      "explanation": "Hierarchy follows importance.",
-      "review": 2
+      "explanation": "When this corner moves, everything that hangs on it moves with it.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find ProgressBar?",
+      "prompt": "In Godot, where do you find Anchors?",
       "options": [
-        "Scene dock ▸ + ▸ RayCast3D",
+        "Inspector ▸ NavigationAgent3D ▸ Avoidance",
         "Script editor",
-        "Scene dock ▸ + ▸ ProgressBar"
+        "2D toolbar ▸ Anchor presets"
       ],
       "correct": 2,
-      "explanation": "Godot: Scene dock ▸ + ▸ ProgressBar. It is in the Scene dock and Inspector.",
+      "explanation": "Godot: 2D toolbar ▸ Anchor presets. It is in the 2D toolbar.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add a Progress Bar and a Text.",
-        "Make the bar larger and higher contrast.",
-        "Play."
+        "Press F6, and drag the window wide and then narrow.",
+        "Select Berries, and choose Top Right.",
+        "Select Pause, and choose Bottom Right. The hearts are at the top left, where every place is counted from, so they are fine.",
+        "Press F6, and change the shape of the window again."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Add a Progress Bar and a Text. 2. Make the bar larger and higher contrast. 3. Play.",
+      "explanation": "In Godot: 1. Press F6, and drag the window wide and then narrow. 2. Select Berries, and choose Top Right. 3. Select Pause, and choose Bottom Right. The hearts are at the top left, where every place is counted from, so they are fine. 4. Press F6, and change the shape of the window again.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-2-s1.zip"
 }

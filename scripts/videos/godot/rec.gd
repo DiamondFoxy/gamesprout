@@ -309,6 +309,7 @@ func find(t: Dictionary) -> Rect2:
 			var text = c.get("text")
 			if not text is String or text.strip_edges() != t.text: continue
 		if t.has("tip") and not c.tooltip_text.begins_with(t.tip): continue
+		if t.has("exact") and c.tooltip_text != t.tip: continue
 		if t.has("hint") and str(c.get("placeholder_text")) != t.hint: continue
 		if t.has("tab"):
 			if not c is TabBar: continue

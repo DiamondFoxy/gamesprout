@@ -1,0 +1,164 @@
+{
+  "id": "ui-ux-for-games-8-s2",
+  "kind": "tutorial",
+  "title": "Accessible for everybody: Larger and calmer",
+  "parent": "ui-ux-for-games-8",
+  "order": 2,
+  "what": {
+    "goal": "Let players choose larger text and less movement.",
+    "why": "On a television or a small phone, normal text is tiny. And for some people, a shaking picture causes headaches or sickness. Two settings, and they can play.",
+    "result": "A slider for the text size, and a switch that stops shaking and hopping.",
+    "image": "/learning/tasks/ui-ux-for-games-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Text size and calm",
+      "breadcrumb": [["Script", "settings.gd", "set_text_size"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/ui-ux-for-games-8-s2-step2.jpg",
+      "notes": "The number of berries has a size of its own on purpose. It is already large enough.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_theme.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open settings.gd, and add the theme and the normal size for each kind of text.",
+          "where": "Script ▸ settings.gd ▸ SIZES",
+          "image": "/learning/photo/godot/ui-ux-for-games-8-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const THEME := preload(\"res://theme.tres\")\nconst SIZES := {\"Label\": 24, \"Button\": 24, \"CheckButton\": 24, \"MainButton\": 30, \"BigTitle\": 48}"
+          },
+          "caption": [
+            "Two wishes that many games forget: larger text, and less movement. The page is ready for both."
+          ]
+        },
+        {
+          "action": "set_text_size changes all sizes in the theme. Everything that uses it follows.",
+          "where": "Script ▸ settings.gd ▸ set_text_size",
+          "image": "/learning/photo/godot/ui-ux-for-games-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func set_text_size(percent: float):\n\t$Size/Value.text = \"%d %%\" % percent\n\tfor type in SIZES:\n\t\tTHEME.set_font_size(\"font_size\", type, roundi(SIZES[type] * percent / 100))\n\tkeep(\"text\", \"size\", percent)"
+          },
+          "caption": [
+            "Because of the theme, a few lines are enough. They change the size of every kind of text."
+          ]
+        },
+        {
+          "action": "set_calm tells every node in the group moves whether it should be calm.",
+          "where": "Script ▸ settings.gd ▸ set_calm",
+          "image": "/learning/photo/godot/ui-ux-for-games-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func set_calm(on: bool):\n\tget_tree().set_group(\"moves\", \"calm\", on)\n\tkeep(\"screen\", \"calm\", on)"
+          },
+          "caption": [
+            "set_group tells everything in the group moves to stay calm."
+          ]
+        },
+        {
+          "action": "In _ready, load both, and connect them.",
+          "where": "Script ▸ settings.gd ▸ _ready",
+          "image": "/learning/photo/godot/ui-ux-for-games-8-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Size/Slider.value = file.get_value(\"text\", \"size\", 100)\n\t$Size/Slider.value_changed.connect(set_text_size)\n\tset_text_size($Size/Slider.value)\n\t$Calm.button_pressed = file.get_value(\"screen\", \"calm\", false)\n\t$Calm.toggled.connect(set_calm)\n\tset_calm($Calm.button_pressed)"
+          },
+          "caption": ["Load both at the start, like the volume."]
+        },
+        {
+          "action": "World already asks for calm before it shakes. In hud.gd, let hop stop in the same way.",
+          "where": "Script ▸ hud.gd ▸ hop",
+          "image": "/learning/photo/godot/ui-ux-for-games-8-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hop(part: Control):\n\tif calm:\n\t\treturn"
+          },
+          "caption": [
+            "The world already listens. In the display, hop now does nothing when it should be calm."
+          ]
+        },
+        {
+          "action": "Press F6, set the largest text and Less movement, and play until the owl hits.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-8-s2-1.jpg",
+          "see": "Every box fits, and the camera stays still.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set the text to 130 %, and look at every page. If one of them does not fit, which box is to blame?",
+      "mistakes": [
+        {
+          "problem": "The switch does nothing.",
+          "fix": "World and Hud have to be in the group moves, and both need a variable named calm."
+        },
+        {
+          "problem": "One text does not grow.",
+          "fix": "It has a font size of its own in Theme Overrides. Take it out, and give the text a type variation."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Less movement is on. How do players still notice that a heart was lost?",
+      "options": [
+        "The heart becomes empty, and the screen turns red for a moment",
+        "Not at all",
+        "The game stops"
+      ],
+      "correct": 0,
+      "explanation": "Take away the movement, but never the information.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Text size and calm?",
+      "options": [
+        "Inspector ▸ Cat ▸ Asleep",
+        "Script ▸ main.gd ▸ ConfigFile",
+        "Script ▸ settings.gd ▸ set_text_size"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ settings.gd ▸ set_text_size. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open settings.gd, and add the theme and the normal size for each kind of text.",
+        "set_text_size changes all sizes in the theme. Everything that uses it follows.",
+        "set_calm tells every node in the group moves whether it should be calm.",
+        "In _ready, load both, and connect them."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open settings.gd, and add the theme and the normal size for each kind of text. 2. set_text_size changes all sizes in the theme. Everything that uses it follows. 3. set_calm tells every node in the group moves whether it should be calm. 4. In _ready, load both, and connect them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-8-s2.zip"
+}

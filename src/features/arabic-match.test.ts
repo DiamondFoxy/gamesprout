@@ -55,6 +55,7 @@ describe("Arabic searches", () => {
     ["ألعاب الجوال", "Mobile Game Development"],
     ["قتال الزعيم", "Boss Battle Design"],
     ["واجهة المستخدم", "UI/UX for Games"],
+    ["قائمة الإعدادات", "UI/UX for Games"],
     ["ألعاب متعددة اللاعبين", "Multiplayer Basics"],
     ["تصميم المراحل", "Level Design 101"],
     ["الألغاز", "Puzzle Game Design"],

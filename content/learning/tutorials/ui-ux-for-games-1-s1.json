@@ -1,235 +1,121 @@
 {
   "id": "ui-ux-for-games-1-s1",
   "kind": "tutorial",
-  "title": "Map a player task: Map a player task",
+  "title": "Menus from boxes: Boxes before beauty",
   "parent": "ui-ux-for-games-1",
   "order": 1,
   "what": {
-    "goal": "List the steps a player takes to start a game, then cut one unnecessary step.",
-    "why": "Every extra click loses players. Mapping the flow shows what to cut.",
-    "result": "A flow from launch to play that is one step shorter.",
-    "image": "/learning/photo/unreal/widget-designer.jpg",
+    "goal": "Build a title screen from boxes, in the middle of the window.",
+    "why": "Professionals first make a gray version of a screen, called a wireframe. It shows whether everything is there and in the right order, before anybody spends time on colors.",
+    "result": "The name of the game and three buttons below each other, always in the middle.",
+    "image": "/learning/tasks/ui-ux-for-games-1-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Scene list",
-      "breadcrumb": [
-        ["Create", "Your project", "Scenes"],
-        ["Create", "Your project", "Node", "Change Scene", "Add node"]
-      ],
-      "panel": "Scenes and Node list",
-      "image": "/learning/where/visual-scenes-and-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Scene List",
-      "breadcrumb": [["File", "Build Profiles", "Scene List"]],
-      "panel": "Build Profiles",
-      "image": "/learning/photo/unity/build-profiles.jpg",
-      "notes": "",
-      "verified": false,
-      "highlight": [
-        {
-          "label": "Build Profiles",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Open Level",
-      "breadcrumb": [["Event Graph", "Right-click", "Open Level (by Name)"]],
-      "panel": "Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "change_scene_to_file",
-      "breadcrumb": [
-        ["Project", "Project Settings", "Application", "Run", "Main Scene"]
-      ],
-      "panel": "Project Settings",
-      "image": "/learning/where/godot-project-settings.svg",
+      "name": "Your first menu",
+      "breadcrumb": [["Scene dock", "+", "VBoxContainer"]],
+      "panel": "Scene dock",
+      "image": "/learning/photo/godot/ui-ux-for-games-1-s1-5.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html",
+      "highlight": [
+        {
+          "label": "Center",
+          "box": [27.11, 29.44, 2.5, 3.89]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "List your scenes from launch to play.",
-          "where": "Create ▸ Scenes",
-          "image": ""
-        },
-        {
-          "action": "Remove or merge one step.",
-          "where": "Create ▸ Delete scene",
-          "image": ""
-        },
-        {
-          "action": "Update Change Scene destinations and Play.",
-          "where": "Inspector ▸ Destination scene",
-          "image": ""
-        }
-      ],
-      "check": "Fewer steps from launch to play.",
-      "mistakes": [
-        {
-          "problem": "Broken links.",
-          "fix": "Re-check each Change Scene destination."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write the flow: launch → menus → play.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Remove or merge one menu scene.",
-          "where": "File ▸ Build Profiles ▸ Scene List",
-          "image": "/learning/photo/unity/build-profiles.jpg",
-          "highlight": [
-            {
-              "label": "Build Profiles",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Play from the first scene.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "code": {
-        "lang": "csharp",
-        "text": "SceneManager.LoadScene(\"Game\"); // skip the extra menu"
-      },
-      "check": "The flow is one step shorter.",
-      "mistakes": [
-        {
-          "problem": "Scene missing at runtime.",
-          "fix": "Keep needed scenes in the Scene List."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write the flow.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Remove one menu step and update Open Level.",
-          "where": "Event Graph ▸ Right-click ▸ Open Level (by Name)",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play from the startup map.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The flow is shorter.",
-      "mistakes": [
-        {
-          "problem": "Wrong startup map.",
-          "fix": "Set Maps & Modes ▸ Game Default Map."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write the flow.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Select Main, add a VBoxContainer, and name it Title. It puts everything inside it below each other.",
+          "where": "Scene dock ▸ + ▸ VBoxContainer",
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s1-step1.jpg",
+          "caption": [
+            "Every screen begins with simple boxes. A VBoxContainer puts things below each other. Name it Title."
+          ]
         },
         {
-          "action": "Remove one step and update scene changes.",
-          "where": "Script editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "get_tree().change_scene_to_file(\"res://game.tscn\")"
-          }
+          "action": "Add a Label inside Title, name it Name, and write Berry Night into its Text.",
+          "where": "Inspector ▸ Text",
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Text",
+              "box": [78.13, 29.86, 18.05, 18.33]
+            }
+          ]
         },
         {
-          "action": "Run the project.",
-          "where": "Run bar ▸ Run Project (F5)",
-          "image": ""
+          "action": "Add three buttons inside Title: Play, Settings and Quit. Give each one its text.",
+          "where": "Scene dock ▸ + ▸ Button",
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s1-2.jpg",
+          "see": "The box puts each button below the last one.",
+          "highlight": [
+            {
+              "label": "Text",
+              "box": [78.13, 29.86, 18.05, 18.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/ui-ux-for-games-1-s1-3.jpg",
+              "caption": ["Text"]
+            },
+            {
+              "image": "/learning/photo/godot/ui-ux-for-games-1-s1-4.jpg",
+              "caption": ["Text"]
+            }
+          ]
+        },
+        {
+          "action": "Select Title, open the anchor presets above the 2D view, and choose Center.",
+          "where": "2D toolbar ▸ Anchor presets ▸ Center",
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s1-5.jpg",
+          "highlight": [
+            {
+              "label": "Center",
+              "box": [27.11, 29.44, 2.5, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and make the window larger.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s1-6.jpg",
+          "see": "The menu stays in the middle.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The flow is shorter.",
+      "check": "Drag Settings above Play in the Scene dock. The box changes the order at once, and you do not have to move anything by hand.",
       "mistakes": [
         {
-          "problem": "Starts in the wrong scene.",
-          "fix": "Set Application ▸ Run ▸ Main Scene."
+          "problem": "A button lies beside the box, not inside it.",
+          "fix": "It is a child of Main. Drag it onto Title in the Scene dock."
+        },
+        {
+          "problem": "The buttons cannot be moved with the mouse.",
+          "fix": "That is right. Inside a container, only the container decides about places."
         }
       ]
     }
@@ -237,40 +123,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why map the player's steps?",
+      "prompt": "Why do you begin with a plain gray menu?",
       "options": [
-        "To find and cut unnecessary steps",
-        "To add more menus",
-        "To make loading longer"
+        "Changes are still quick, and you see what is missing",
+        "Gray menus run faster",
+        "Colors only work at the end"
       ],
       "correct": 0,
-      "explanation": "Fewer steps keeps players engaged.",
+      "explanation": "Nobody likes to throw away a beautiful screen. A gray one is changed in a minute.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Scene List?",
+      "prompt": "In Godot, where do you find Your first menu?",
       "options": [
-        "Hierarchy ▸ Right-click ▸ 2D Object ▸ Sprites ▸ Square",
-        "Inspector ▸ Add Component ▸ Rigidbody 2D",
-        "File ▸ Build Profiles ▸ Scene List"
+        "Scene dock ▸ + ▸ VBoxContainer",
+        "Bottom panel ▸ Audio ▸ Add Bus",
+        "Script ▸ level.gd ▸ MAP"
       ],
-      "correct": 2,
-      "explanation": "Unity: File ▸ Build Profiles ▸ Scene List. It is in the Build Profiles.",
+      "correct": 0,
+      "explanation": "Godot: Scene dock ▸ + ▸ VBoxContainer. It is in the Scene dock.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write the flow.",
-        "Remove one step and update scene changes.",
-        "Run the project."
+        "Select Main, add a VBoxContainer, and name it Title. It puts everything inside it below each other.",
+        "Add a Label inside Title, name it Name, and write Berry Night into its Text.",
+        "Add three buttons inside Title: Play, Settings and Quit. Give each one its text.",
+        "Select Title, open the anchor presets above the 2D view, and choose Center."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Write the flow. 2. Remove one step and update scene changes. 3. Run the project.",
+      "explanation": "In Godot: 1. Select Main, add a VBoxContainer, and name it Title. It puts everything inside it below each other. 2. Add a Label inside Title, name it Name, and write Berry Night into its Text. 3. Add three buttons inside Title: Play, Settings and Quit. Give each one its text. 4. Select Title, open the anchor presets above the 2D view, and choose Center.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-1-s1.zip"
 }

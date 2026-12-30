@@ -58,6 +58,13 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**UI/UX for Games**
+
+- Learners who used the four old lessons keep their progress for the lessons 1 to 4, although these teach something else now. The old version had short steps for other engines, and the new one only shows Godot.
+- The controller and the finger in the videos are real input events of Godot that the recorder sends. The game was not tried with a controller or a phone in the hand.
+- After a player has chosen other keys, the hint in the game still says Arrow keys. Changing it is an exercise of the course.
+- The course measures contrast and shows a gray view. It does not replace a test with people who see, hear or move differently.
+
 **Tilemaps & World Building**
 
 - Learners who used the three old lessons keep their progress for the lessons 1 to 3, although these teach something else now. The old version had short steps for other engines, and the new one only shows Godot.
@@ -149,12 +156,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 19 courses can be learned, but are not complete. Most lack videos.
+- The other 18 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 255 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 251 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

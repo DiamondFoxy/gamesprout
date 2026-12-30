@@ -1,0 +1,164 @@
+{
+  "id": "ui-ux-for-games-7-s1",
+  "kind": "tutorial",
+  "title": "Settings and key rebinding: Settings that stay",
+  "parent": "ui-ux-for-games-7",
+  "order": 1,
+  "what": {
+    "goal": "Let the volume work at once, let players hear it, and keep it in a file.",
+    "why": "Players change the volume once, and expect it to stay forever. When a setting is lost, they stop trusting the game.",
+    "result": "A slider that you see and hear, and that is still the same tomorrow.",
+    "image": "/learning/tasks/ui-ux-for-games-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "A settings file",
+      "breadcrumb": [["Script", "settings.gd", "set_volume"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/ui-ux-for-games-7-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_configfile.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, open Settings, and move the slider. Nothing changes.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open settings.gd. _ready reads the file, and get_value takes 80 if there is none.",
+          "where": "Script ▸ settings.gd ▸ _ready",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var file := ConfigFile.new()\n\nfunc _ready():\n\tfile.load(\"user://settings.cfg\")\n\t$Sound/Slider.value = file.get_value(\"sound\", \"volume\", 80)\n\t$Sound/Slider.value_changed.connect(set_volume)\n\tset_volume($Sound/Slider.value)"
+          },
+          "caption": [
+            "A ConfigFile is a small text file. At the start, read the volume from it, or take 80."
+          ]
+        },
+        {
+          "action": "set_volume shows the number, changes the main bus, and plays a tick, but only while the page is open.",
+          "where": "Script ▸ settings.gd ▸ set_volume",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func set_volume(percent: float):\n\t$Sound/Value.text = \"%d %%\" % percent\n\tAudioServer.set_bus_volume_db(0, linear_to_db(percent / 100))\n\tif is_visible_in_tree():\n\t\t$/root/Main/Tick.play()\n\tkeep(\"sound\", \"volume\", percent)"
+          },
+          "caption": [
+            "set_volume shows the number, changes the sound at once, and plays a tick, so that you hear your choice."
+          ]
+        },
+        {
+          "action": "keep writes every choice into the file, right away.",
+          "where": "Script ▸ settings.gd ▸ keep",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func keep(section: String, choice: String, value):\n\tfile.set_value(section, choice, value)\n\tfile.save(\"user://settings.cfg\")"
+          },
+          "caption": [
+            "Then keep writes it down. There is no button Save that somebody could forget."
+          ]
+        },
+        {
+          "action": "Press F6, and move the slider up and down.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Stop the game, and start it again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s1-3.jpg",
+          "see": "The slider is where you left it.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Open Project ▸ Open User Data Folder, and look into settings.cfg. You can read it like a text.",
+      "mistakes": [
+        {
+          "problem": "The last step of the slider is suddenly much louder.",
+          "fix": "Ears do not hear in equal steps. linear_to_db turns the percent into decibels, so do not leave it out."
+        },
+        {
+          "problem": "The slider starts at 80 each time.",
+          "fix": "Compare the words in get_value and in keep: sound and volume have to be the same in both."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the slider play a tick?",
+      "options": [
+        "So that players hear how loud the game will be",
+        "To save the file",
+        "To slow the slider down"
+      ],
+      "correct": 0,
+      "explanation": "A number alone says little. The answer comes at once, without going back into the game.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find A settings file?",
+      "options": [
+        "Script ▸ settings.gd ▸ set_volume",
+        "Script ▸ hero.gd ▸ get_slide_collision",
+        "Inspector ▸ RigidBody2D ▸ Solver ▸ Continuous CD"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ settings.gd ▸ set_volume. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, open Settings, and move the slider. Nothing changes.",
+        "Open settings.gd. _ready reads the file, and get_value takes 80 if there is none.",
+        "set_volume shows the number, changes the main bus, and plays a tick, but only while the page is open.",
+        "keep writes every choice into the file, right away."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, open Settings, and move the slider. Nothing changes. 2. Open settings.gd. _ready reads the file, and get_value takes 80 if there is none. 3. set_volume shows the number, changes the main bus, and plays a tick, but only while the page is open. 4. keep writes every choice into the file, right away.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-7-s1.zip"
+}

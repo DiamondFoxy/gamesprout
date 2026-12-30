@@ -1,14 +1,14 @@
 # Test results
 
-Run on 30 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
+Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,089 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,107 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,276 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,288 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**UI/UX for Games** (checkpoint 087)
+
+- All 32 projects were started without a window, and none of them reported an error or a warning of its scripts. Controller, finger, own keys after a restart, other window shapes and the largest text were tried in the finished game with input events from a script.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. Two were recorded again, because a click at the end of a slider had missed it.
+- With the largest text and the high buttons for touch, the settings were 14 pixels higher than the screen. The panel has a smaller edge now.
+- The full browser run, in four parts beside each other, passed with 1,286 tests. Two failed, one test on desktop and phone: it opened the course with a free account, although the course belongs to the paid plans. The test was corrected, and passed with the other tests of the course.
+- The check of the real Windows app passed.
 
 **Tilemaps & World Building** (checkpoint 086)
 

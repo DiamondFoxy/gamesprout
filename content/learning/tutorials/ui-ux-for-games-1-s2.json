@@ -1,342 +1,110 @@
 {
   "id": "ui-ux-for-games-1-s2",
   "kind": "tutorial",
-  "title": "Map a player task: Test and improve",
+  "title": "Menus from boxes: A way back from everywhere",
   "parent": "ui-ux-for-games-1",
   "order": 2,
   "what": {
-    "goal": "Test your “map a player task” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested map a player task result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/widget-designer.jpg",
+    "goal": "Show one page at a time, and let Back always lead to the page before.",
+    "why": "Players open a page to try it. They only dare to do that when they know how to come back. A screen without a way out makes them close the game.",
+    "result": "A menu with a title, settings and credits that you can walk through.",
+    "image": "/learning/tasks/ui-ux-for-games-1-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Map a player task: Map a player task"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
+      "name": "Pages and the way back",
+      "breadcrumb": [["Script", "main.gd", "show_page"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/ui-ux-for-games-1-s2-step4.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_control.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Fewer steps from launch to play.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "Fewer steps from launch to play."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Destination scene.",
-          "where": "Inspector ▸ Destination scene",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Fewer steps from launch to play.",
-      "mistakes": [
-        {
-          "problem": "Broken links.",
-          "fix": "Re-check each Change Scene destination."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The flow is one step shorter.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The flow is one step shorter.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in File ▸ Build Profiles ▸ Scene List.",
-          "where": "File ▸ Build Profiles ▸ Scene List",
-          "image": "/learning/photo/unity/build-profiles.jpg",
-          "highlight": [
-            {
-              "label": "Build Profiles",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The flow is one step shorter.",
-      "mistakes": [
-        {
-          "problem": "Scene missing at runtime.",
-          "fix": "Keep needed scenes in the Scene List."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The flow is shorter.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The flow is shorter.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ Right-click ▸ Open Level (by Name).",
-          "where": "Event Graph ▸ Right-click ▸ Open Level (by Name)",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The flow is shorter.",
-      "mistakes": [
-        {
-          "problem": "Wrong startup map.",
-          "fix": "Set Maps & Modes ▸ Game Default Map."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The flow is shorter.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6. Title, Settings and Credits are all in Pages, and all of them show at once.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The flow is shorter."
+          "action": "Open main.gd. way is the list of pages that the player has opened. In _ready, every button gets the same function and its own name.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var way: Array[String] = []\n\nfunc _ready():\n\tfor button in find_children(\"*\", \"Button\"):\n\t\tbutton.pressed.connect(press.bind(button.name))\n\topen(\"Title\")"
+          },
+          "caption": [
+            "The list called way remembers where the player went. All buttons tell the same function their name."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "press decides by the name of the button what happens.",
+          "where": "Script ▸ main.gd ▸ press",
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func press(button: String):\n\tmatch button:\n\t\t\"Settings\", \"Credits\": open(button)\n\t\t\"Back\": back()\n\t\t\"Quit\": get_tree().quit()"
+          },
+          "caption": [
+            "Settings and Credits open their page. Back goes back, and Quit closes the game."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "open adds a page to the way, back takes the last one away, and show_page shows only the page at the end.",
+          "where": "Script ▸ main.gd ▸ open",
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func open(page: String):\n\tway.append(page)\n\tshow_page()\n\nfunc back():\n\tway.pop_back()\n\tshow_page()\n\nfunc show_page():\n\tfor page in $Middle/Pages.get_children():\n\t\tpage.visible = page.name == way[-1]"
+          },
+          "caption": [
+            "Opening adds a page to the way. Going back takes the last one away. So one Back works everywhere."
+          ]
+        },
+        {
+          "action": "Press F6. Open Settings and Credits, and come back from both.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/ui-ux-for-games-1-s2-2.jpg",
+          "see": "Only one page at a time, and Back always works.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The flow is shorter.",
+      "check": "Copy the page Credits, name the copy Thanks, and put a button Thanks on the page Credits. Add its name to the line in press. Back finds the right way without new code.",
       "mistakes": [
         {
-          "problem": "Starts in the wrong scene.",
-          "fix": "Set Application ▸ Run ▸ Main Scene."
+          "problem": "A button does nothing.",
+          "fix": "Its name in the Scene dock has to be the same as in press, also in capital letters. The text on the button does not matter."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The game stops with an error in show_page.",
+          "fix": "way is empty. A page without a button Back needs none, so do not add one to Title."
         }
       ]
     }
@@ -344,41 +112,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In our Visual Editor, what should you see when “map a player task” works?",
+      "prompt": "Settings can later be opened from the title and from the pause. Where does Back lead?",
       "options": [
-        "Fewer steps from launch to play.",
-        "Broken links.",
-        "The player falls and stops on the ground."
+        "To the page that was open before",
+        "Always to the title",
+        "Always to the pause"
       ],
       "correct": 0,
-      "explanation": "Expected result: Fewer steps from launch to play.",
+      "explanation": "The list remembers the way, so one button fits for both.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
+      "prompt": "In Godot, where do you find Pages and the way back?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play"
+        "Script ▸ level.gd ▸ MAP",
+        "Script ▸ level.gd ▸ T",
+        "Script ▸ main.gd ▸ show_page"
       ],
-      "correct": 1,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ show_page. It is in the Script.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6. Title, Settings and Credits are all in Pages, and all of them show at once.",
+        "Open main.gd. way is the list of pages that the player has opened. In _ready, every button gets the same function and its own name.",
+        "press decides by the name of the button what happens.",
+        "open adds a page to the way, back takes the last one away, and show_page shows only the page at the end."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6. Title, Settings and Credits are all in Pages, and all of them show at once. 2. Open main.gd. way is the list of pages that the player has opened. In _ready, every button gets the same function and its own name. 3. press decides by the name of the button what happens. 4. open adds a page to the way, back takes the last one away, and show_page shows only the page at the end.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-1-s2.zip"
 }

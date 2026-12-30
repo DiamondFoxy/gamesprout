@@ -1,342 +1,120 @@
 {
   "id": "ui-ux-for-games-2-s2",
   "kind": "tutorial",
-  "title": "Establish hierarchy: Test and improve",
+  "title": "Anchors and containers: Boxes that make room",
   "parent": "ui-ux-for-games-2",
   "order": 2,
   "what": {
-    "goal": "Test your “establish visual hierarchy” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested establish visual hierarchy result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/widget-designer.jpg",
+    "goal": "Keep a distance from the edge, and let a sign grow with its text.",
+    "why": "German words are long, and Arabic is written from right to left. If a box fits only your English text, every translation breaks the screen.",
+    "result": "A display with a margin, and a sign for one word or for three lines.",
+    "image": "/learning/tasks/ui-ux-for-games-2-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Establish hierarchy: Establish visual hierarchy"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Margins and wrapping",
+      "breadcrumb": [["Inspector", "MarginContainer", "Theme Overrides"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/ui-ux-for-games-2-s2-2.jpg",
+      "notes": "Text in other languages often needs a third more room. Leave it from the beginning.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html",
+      "highlight": [
+        {
+          "label": "Margin Left",
+          "box": [89.22, 87.08, 9.45, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Health is the first thing you notice.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "Health is the first thing you notice."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Health Bar value.",
-          "where": "Inspector ▸ Health Bar value",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Health is the first thing you notice.",
-      "mistakes": [
-        {
-          "problem": "Everything same size.",
-          "fix": "Make one item clearly dominant."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Health reads first.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Health reads first.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Rect Transform / Image ▸ Color.",
-          "where": "Inspector ▸ Rect Transform / Image ▸ Color",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Health reads first.",
-      "mistakes": [
-        {
-          "problem": "Low contrast.",
-          "fix": "Use light on dark or dark on light."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Health reads first.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Health reads first.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel ▸ Appearance.",
-          "where": "Details panel ▸ Appearance",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Health reads first.",
-      "mistakes": [
-        {
-          "problem": "Bar not updating.",
-          "fix": "Bind Percent to health ÷ max."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Health reads first.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, and wait for the long text.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s2-1.jpg",
+          "see": "The sign leaves the screen, and the hearts touch the edge.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Health reads first."
+          "action": "Select Edge. In Theme Overrides, open Constants, and set all four margins to 24.",
+          "where": "Inspector ▸ Theme Overrides ▸ Constants",
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Margin Left",
+              "box": [89.22, 87.08, 9.45, 4.58]
+            }
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Theme Overrides.",
-          "where": "Inspector ▸ Theme Overrides",
-          "image": ""
+          "action": "Select Sign, and choose Center Bottom. Now it grows upward and to both sides.",
+          "where": "2D toolbar ▸ Anchor presets ▸ Center Bottom",
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Center Bottom",
+              "box": [27.11, 32.78, 2.5, 3.89]
+            }
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Select Words. Set Autowrap Mode to Word (Smart), and the x of the Custom Minimum Size to 480.",
+          "where": "Inspector ▸ Autowrap Mode",
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Autowrap Mode",
+              "box": [88.28, 60.97, 10.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/ui-ux-for-games-2-s2-5.jpg",
+              "caption": ["Custom Minimum Size"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and watch all three texts.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/ui-ux-for-games-2-s2-6.jpg",
+          "see": "The sign is as high as its text needs.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Health reads first.",
+      "check": "Add a text of your own to the list in words.gd. Try a very long one.",
       "mistakes": [
         {
-          "problem": "Label hard to read.",
-          "fix": "Add an outline in Theme Overrides."
+          "problem": "The text is only one letter wide.",
+          "fix": "A text that wraps has no width of its own. Give it a Custom Minimum Size."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The sign grows out of the screen at the bottom.",
+          "fix": "Choose Center Bottom again. The preset also sets the direction in which the box grows."
         }
       ]
     }
@@ -344,41 +122,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unity, what should you see when “establish visual hierarchy” works?",
+      "prompt": "A button is exactly as wide as the word Play. What happens in other languages?",
       "options": [
-        "Health reads first.",
-        "Low contrast.",
-        "The enemy notices you only inside its cone with clear line of sight."
+        "The word does not fit, unless the box may grow",
+        "Nothing, every word is as long",
+        "Godot translates it shorter"
       ],
       "correct": 0,
-      "explanation": "Expected result: Health reads first.",
-      "review": 3
+      "explanation": "Let containers find the size, and never write it down for one word.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you start a test run?",
+      "prompt": "In Godot, where do you find Margins and wrapping?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "Script editor",
+        "Scene dock ▸ + ▸ MultiplayerSynchronizer",
+        "Inspector ▸ MarginContainer ▸ Theme Overrides"
       ],
-      "correct": 0,
-      "explanation": "Our Visual Editor: Create ▸ Your project ▸ Play (Play).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ MarginContainer ▸ Theme Overrides. It is in the Inspector.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6, and wait for the long text.",
+        "Select Edge. In Theme Overrides, open Constants, and set all four margins to 24.",
+        "Select Sign, and choose Center Bottom. Now it grows upward and to both sides.",
+        "Select Words. Set Autowrap Mode to Word (Smart), and the x of the Custom Minimum Size to 480."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and wait for the long text. 2. Select Edge. In Theme Overrides, open Constants, and set all four margins to 24. 3. Select Sign, and choose Center Bottom. Now it grows upward and to both sides. 4. Select Words. Set Autowrap Mode to Word (Smart), and the x of the Custom Minimum Size to 480.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-2-s2.zip"
 }

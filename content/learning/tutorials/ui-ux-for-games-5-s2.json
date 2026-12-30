@@ -1,0 +1,153 @@
+{
+  "id": "ui-ux-for-games-5-s2",
+  "kind": "tutorial",
+  "title": "Pause menu and endings: Ask once, end well",
+  "parent": "ui-ux-for-games-5",
+  "order": 2,
+  "what": {
+    "goal": "Ask before something gets lost, and give the end of the game a page.",
+    "why": "A wrong click must not cost ten minutes. But a question for every click is ignored after the third time. So ask only where nothing can bring it back.",
+    "result": "A question before leaving, and an end with your berries and a button for the next round.",
+    "image": "/learning/tasks/ui-ux-for-games-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Questions and endings",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/ui-ux-for-games-5-s2-step3.jpg",
+      "notes": "A good question says what will happen. Stop this night? with Keep playing and Stop is clear. Are you sure? with Yes and No is not.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, collect some berries, pause, and choose Main menu. They are gone.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, let Home open the page Question, and let Leave go home. Connect ended with finish, and let Again start the game.",
+          "where": "Script ▸ main.gd ▸ press",
+          "image": "/learning/photo/godot/ui-ux-for-games-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func press(button: String):\n\tmatch button:\n\t\t\"Play\", \"Again\": play()\n\t\t\"Settings\", \"Pause\": open(button)\n\t\t\"Back\": back()\n\t\t\"Home\": open(\"Question\")\n\t\t\"Leave\": home()\n\t\t\"Quit\": get_tree().quit()"
+          },
+          "caption": [
+            "Ask first, but only where something gets lost. Home opens the question, and Leave really leaves."
+          ]
+        },
+        {
+          "action": "finish opens the page End, and counts the berries up. In _unhandled_input, do not go back from the end.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/ui-ux-for-games-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish(berries: int):\n\topen(\"End\")\n\tvar words := $Screen/Middle/Pages/End/Words\n\tvar count := func(n: int): words.text = \"You found %d berries\" % n\n\tcreate_tween().tween_method(count, 0, berries, 0.8)"
+          },
+          "caption": [
+            "At the end, a page counts the berries up. The largest button there is Play again."
+          ]
+        },
+        {
+          "action": "Press F6, and leave the game. Read the question, and stay.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-5-s2-2.jpg",
+          "see": "Keep playing is the bright button, and Escape does the same.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Play until the last heart is gone, and choose Play again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-5-s2-3.jpg",
+          "see": "The next round starts with one click.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write the question for a game that saves by itself. Do you still need it?",
+      "mistakes": [
+        {
+          "problem": "The number on the last page stays at 0.",
+          "fix": "ended has to be connected with finish, and it needs the berries as a parameter."
+        },
+        {
+          "problem": "Escape on the last page shows the finished game.",
+          "fix": "Add End to the list in _unhandled_input."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where do you need a question first?",
+      "options": [
+        "Before a saved game is deleted",
+        "Before the settings open",
+        "Before the pause"
+      ],
+      "correct": 0,
+      "explanation": "Only a deleted game cannot be brought back.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Questions and endings?",
+      "options": [
+        "Inspector ▸ Environment ▸ Tonemap",
+        "Script ▸ main.gd ▸ finish",
+        "Scene dock ▸ Main ▸ + ▸ SpotLight3D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, collect some berries, pause, and choose Main menu. They are gone.",
+        "In main.gd, let Home open the page Question, and let Leave go home. Connect ended with finish, and let Again start the game.",
+        "finish opens the page End, and counts the berries up. In _unhandled_input, do not go back from the end.",
+        "Press F6, and leave the game. Read the question, and stay."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, collect some berries, pause, and choose Main menu. They are gone. 2. In main.gd, let Home open the page Question, and let Leave go home. Connect ended with finish, and let Again start the game. 3. finish opens the page End, and counts the berries up. In _unhandled_input, do not go back from the end. 4. Press F6, and leave the game. Read the question, and stay.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-5-s2.zip"
+}

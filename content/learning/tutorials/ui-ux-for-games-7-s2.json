@@ -1,0 +1,154 @@
+{
+  "id": "ui-ux-for-games-7-s2",
+  "kind": "tutorial",
+  "title": "Settings and key rebinding: My keys, your keys",
+  "parent": "ui-ux-for-games-7",
+  "order": 2,
+  "what": {
+    "goal": "Let players choose their own keys, and keep them.",
+    "why": "Some people play with one hand, some with the left one, and some have a keyboard with another order. Free keys cost you 30 lines, and open the game for all of them.",
+    "result": "Four buttons that wait for a key, and a hedgehog that obeys the new ones.",
+    "image": "/learning/tasks/ui-ux-for-games-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "InputMap",
+      "breadcrumb": [["Script", "settings.gd", "set_key"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/ui-ux-for-games-7-s2-step3.jpg",
+      "notes": "The project uses physical_keycode: the place of the key on the keyboard. So the keys lie the same way on every keyboard.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_inputmap.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open settings.gd. KEYS has the usual keys, and waiting says which action is being changed.",
+          "where": "Script ▸ settings.gd ▸ KEYS",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const KEYS := {\"left\": KEY_LEFT, \"right\": KEY_RIGHT, \"up\": KEY_UP, \"down\": KEY_DOWN}"
+          },
+          "caption": [
+            "Some players use the left hand, others have another keyboard. So let them choose their own keys."
+          ]
+        },
+        {
+          "action": "A button starts to wait. _input takes the next key, and set_input_as_handled keeps it away from the menu.",
+          "where": "Script ▸ settings.gd ▸ wait_for",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func wait_for(action: String):\n\twaiting = action\n\t$Keys.get_node(action).text = \"Press a key\"\n\nfunc _input(event):\n\tif waiting and event is InputEventKey and event.pressed:\n\t\tset_key(waiting, event.physical_keycode)\n\t\tkeep(\"keys\", waiting, event.physical_keycode)\n\t\twaiting = \"\"\n\t\tget_viewport().set_input_as_handled()"
+          },
+          "caption": [
+            "A click on a key button starts to wait. The next key that is pressed becomes the new one."
+          ]
+        },
+        {
+          "action": "set_key takes only the old key out of the action, and adds the new one.",
+          "where": "Script ▸ settings.gd ▸ set_key",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func set_key(action: String, code: Key):\n\tfor old in InputMap.action_get_events(action):\n\t\tif old is InputEventKey:\n\t\t\tInputMap.action_erase_event(action, old)\n\tvar event := InputEventKey.new()\n\tevent.physical_keycode = code\n\tInputMap.action_add_event(action, event)\n\t$Keys.get_node(action).text = \"%s: %s\" % [action.capitalize(), OS.get_keycode_string(code)]"
+          },
+          "caption": [
+            "set_key takes the old key out of the action, and puts the new one in. The controller stays as it is."
+          ]
+        },
+        {
+          "action": "In _ready, connect the four buttons, and load their keys.",
+          "where": "Script ▸ settings.gd ▸ _ready",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor button in $Keys.get_children():\n\t\tbutton.pressed.connect(wait_for.bind(button.name))\n\t\tset_key(button.name, file.get_value(\"keys\", button.name, KEYS[button.name]))"
+          },
+          "caption": [
+            "At the start, connect the four buttons, and load the keys from the file."
+          ]
+        },
+        {
+          "action": "Press F6. Choose A for left and D for right, and play.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/ui-ux-for-games-7-s2-1.jpg",
+          "see": "The new keys work, also after a restart.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The hint in the game still says Arrow keys. Change it, so that it tells the truth.",
+      "mistakes": [
+        {
+          "problem": "Enter chooses the button again, instead of becoming the new key.",
+          "fix": "The event has to be marked as handled in the same function."
+        },
+        {
+          "problem": "One key moves the hedgehog in two directions.",
+          "fix": "It was chosen twice. Look in set_key whether another action already has it, and swap both."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does world.gd not change, although the keys do?",
+      "options": [
+        "It asks for actions such as left, and not for keys",
+        "It reads the settings file",
+        "It only knows the controller"
+      ],
+      "correct": 0,
+      "explanation": "Actions stand between the keys and the game. Only the InputMap knows both.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find InputMap?",
+      "options": [
+        "Script ▸ settings.gd ▸ set_key",
+        "Inspector ▸ RigidBody2D ▸ Solver ▸ Continuous CD",
+        "Script ▸ cannon.gd ▸ transform.x"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ settings.gd ▸ set_key. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open settings.gd. KEYS has the usual keys, and waiting says which action is being changed.",
+        "A button starts to wait. _input takes the next key, and set_input_as_handled keeps it away from the menu.",
+        "set_key takes only the old key out of the action, and adds the new one.",
+        "In _ready, connect the four buttons, and load their keys."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open settings.gd. KEYS has the usual keys, and waiting says which action is being changed. 2. A button starts to wait. _input takes the next key, and set_input_as_handled keeps it away from the menu. 3. set_key takes only the old key out of the action, and adds the new one. 4. In _ready, connect the four buttons, and load their keys.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/ui-ux-for-games-7-s2.zip"
+}
