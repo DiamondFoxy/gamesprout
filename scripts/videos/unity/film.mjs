@@ -1,0 +1,162 @@
+// Puts a video together: the film of Unity with the pointer, the menus and the frames,
+// and between them the parts from Visual Studio Code.
+import { execFileSync } from "node:child_process";
+import * as fs from "node:fs";
+import { resolve } from "node:path";
+import { inFilm } from "./unity.mjs";
+
+const pictures = resolve(import.meta.dirname, "../roblox");
+
+export function edit(out, seen) {
+  const at = (t) => t - seen.began;
+  const s = (t) => at(t).toFixed(3);
+  const between = (a, b) => `between(t,${s(a)},${s(b)})`;
+  const cuts = [...seen.cuts].sort(([a], [b]) => a - b);
+  /** The second in the video, without the parts that are cut out */
+  const moment = (t) =>
+    at(t) -
+    cuts.reduce((sum, [a, b]) => sum + Math.max(0, Math.min(t, b) - a), 0);
+  const chain = [];
+  const inputs = ["-i", out + ".raw.mkv"];
+  let last = "[0]";
+  let n = 0;
+  let input = 1;
+  const then = (filter, extra = "") => {
+    chain.push(`${last}${extra}${filter}[v${++n}]`);
+    last = `[v${n}]`;
+  };
+  // A window without changes sends no pictures, so the last one stays.
+  then(
+    "fps=30,tpad=stop_mode=clone:stop_duration=30,scale=1920:1080:flags=lanczos,setsar=1",
+  );
+  // The first letter of an account
+  then("drawbox=x=106:y=72:w=72:h=28:color=0x0f0f0f:t=fill");
+  for (const { file, box, from, to } of seen.layers) {
+    inputs.push("-i", file);
+    const [x, y, w, h] = inFilm(box);
+    chain.push(`[${input}]scale=${w}:${h}[m${input}]`);
+    then(`overlay=${x}:${y}:enable='${between(from, to)}'`, `[m${input}]`);
+    input++;
+  }
+  for (const { box, from, to } of seen.rings) {
+    const [x, y, w, h] = inFilm(box);
+    then(
+      `drawbox=x=${x - 4}:y=${y - 4}:w=${w + 8}:h=${h + 8}:color=0xffd54a:t=3:enable='${between(from, to)}'`,
+    );
+  }
+  const safe = (text) => text.replace(/[\\:'%]/g, "\\$&");
+  const write = ({ from, to, text }) =>
+    then(
+      `drawtext=fontfile='C\\:/Windows/Fonts/segoeuib.ttf':text='${safe(text)}':fontcolor=0x111111:fontsize=32:box=1:boxcolor=0xffd54a:boxborderw=16:x=(w-text_w)/2:y=h-120:enable='${between(from, to)}'`,
+    );
+  seen.keys.filter((item) => !item.at).forEach(write);
+  // The pointer rests between two moves.
+  const { moves } = seen;
+  if (moves.length) {
+    const path = (i) =>
+      moves.reduceRight((after, { from, to, a, b }, k) => {
+        const [p, q] = [inFilm(a)[i], inFilm(b)[i]];
+        const part = `(t-${s(from)})/${(to - from).toFixed(3)}`;
+        const move = `${p}+(${q - p})*(3-2*${part})*${part}*${part}`;
+        return `if(lt(t,${s(from)}),${p},if(lt(t,${s(to)}),${move},${moves[k + 1] ? after : q}))`;
+      }, "0");
+    if (seen.clicks.length) {
+      inputs.push("-i", `${pictures}/ring.png`);
+      const names = seen.clicks.map((_, i) => `[r${i}]`);
+      chain.push(`[${input}]split=${names.length}${names.join("")}`);
+      input++;
+      seen.clicks.forEach(({ t, x, y }, i) => {
+        const [a, b] = inFilm([x, y]);
+        then(
+          `overlay=${a - 28}:${b - 28}:enable='${between(t, t + 0.35)}'`,
+          names[i],
+        );
+      });
+    }
+    // The name of what is pulled goes along with the pointer.
+    for (const { from, to, text } of seen.keys.filter((item) => item.at))
+      then(
+        `drawtext=fontfile='C\\:/Windows/Fonts/segoeui.ttf':text='${safe(text)}':fontcolor=white:fontsize=22:box=1:boxcolor=0x2d5f9a:boxborderw=8:x='${path(0)}+26':y='${path(1)}+22':enable='${between(from, to)}'`,
+      );
+    inputs.push("-i", `${pictures}/pointer.png`);
+    chain.push(
+      `${last}[${input}]overlay=x='${path(0)}-3':y='${path(1)}-2':eval=frame[v${++n}]`,
+    );
+    last = `[v${n}]`;
+    input++;
+  }
+  // Which program is in the picture, and when?
+  const total = moment(seen.ended);
+  const parts = [];
+  let t = seen.began;
+  const edges = [
+    ...seen.code.map(([from, to]) => ({ from, to, code: true })),
+    ...cuts.map(([from, to]) => ({ from, to })),
+  ].sort((a, b) => a.from - b.from);
+  for (const { from, to, code } of edges) {
+    if (from > t) parts.push({ from: t, to: from });
+    if (code) parts.push({ from, to, code });
+    t = Math.max(t, to);
+  }
+  if (seen.ended > t) parts.push({ from: t, to: seen.ended });
+  const used = parts.filter(({ from, to }) => to - from > 0.03);
+  const mine = used.filter(({ code }) => !code);
+  chain.push(
+    `${last}split=${mine.length}${mine.map((_, i) => `[u${i}]`).join("")}`,
+  );
+  const others = used.filter(({ code }) => code);
+  if (others.length) {
+    inputs.push("-i", seen.film.file);
+    chain.push(
+      `[${input}]fps=30,scale=1920:1080,setsar=1,format=bgra,split=${others.length}${others.map((_, i) => `[c${i}]`).join("")}`,
+    );
+  }
+  used.forEach((part, i) => {
+    const start = part.code ? seen.film.began : seen.began;
+    const name = part.code
+      ? `[c${others.indexOf(part)}]`
+      : `[u${mine.indexOf(part)}]`;
+    chain.push(
+      `${name}trim=${(part.from - start).toFixed(3)}:${(part.to - start).toFixed(3)},setpts=PTS-STARTPTS,format=bgra[p${i}]`,
+    );
+  });
+  chain.push(
+    `${used.map((_, i) => `[p${i}]`).join("")}concat=n=${used.length}:v=1,scale=out_range=tv:out_color_matrix=bt709,format=yuv444p[end]`,
+  );
+  fs.writeFileSync(out + ".filter.txt", chain.join(";\n"));
+  execFileSync(
+    "ffmpeg",
+    [
+      ...["-loglevel", "error", "-y", ...inputs],
+      ...["-/filter_complex", out + ".filter.txt", "-map", "[end]"],
+      ...["-c:v", "libx264", "-preset", "ultrafast", "-qp", "10", "-r", "30"],
+      ...["-pix_fmt", "yuv444p", out + ".mkv"],
+    ],
+    { stdio: "inherit" },
+  );
+  const cueAt = (t) =>
+    seen.cues.findLast((cue) => cue.step && cue.t <= t + 0.3);
+  const marks = [
+    ...seen.marks.map((mark) => ({
+      ...mark,
+      box: inFilm(mark.box).map((n) => n / 1.5),
+    })),
+    ...(seen.film?.pictures ?? []).map((mark) => ({
+      ...mark,
+      t: seen.film.began + mark.t,
+      step: undefined,
+    })),
+  ].sort((a, b) => a.t - b.t);
+  return {
+    seconds: Math.round(total * 100) / 100,
+    cues: seen.cues.map((cue) => ({
+      ...cue,
+      t: Math.round(moment(cue.t) * 100) / 100,
+    })),
+    pictures: marks.map((mark) => ({
+      ...mark,
+      step: mark.step ?? cueAt(mark.t)?.step ?? 1,
+      t: moment(mark.t),
+    })),
+  };
+}

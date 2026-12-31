@@ -360,6 +360,10 @@ export async function openCode({
   const v = {
     page,
     closed: false,
+    /** When the film began, on the clock of this computer */
+    get began() {
+      return began;
+    },
     get web() {
       return web?.page;
     },
