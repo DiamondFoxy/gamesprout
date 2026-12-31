@@ -7,9 +7,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
 | Tasks                                            | 764   |
-| Recorded task videos                             | 668   |
-| Checked task videos                              | 668   |
-| Tasks without a video                            | 96    |
+| Recorded task videos                             | 684   |
+| Checked task videos                              | 684   |
+| Tasks without a video                            | 80    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -174,6 +174,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `enemy-ai-behavior-trees-7-s2`: Teamwork: Everybody gets a place (80 s)
 - `enemy-ai-behavior-trees-8-s1`: Signs and fairness: Signs that explain (65 s)
 - `enemy-ai-behavior-trees-8-s2`: Signs and fairness: Fair or unfair? (149 s)
+- `multiplayer-basics-1-s1`: Three programs: Say hello to the server (62 s)
+- `multiplayer-basics-1-s2`: Three programs: Everybody sees everybody (55 s)
+- `multiplayer-basics-2-s1`: The server decides: Send keys, not places (71 s)
+- `multiplayer-basics-2-s2`: The server decides: Never believe a message (70 s)
+- `multiplayer-basics-3-s1`: The way takes time: Measure the ping (71 s)
+- `multiplayer-basics-3-s2`: The way takes time: Lost and too late (85 s)
+- `multiplayer-basics-4-s1`: Less, but surely: Send less (55 s)
+- `multiplayer-basics-4-s2`: Less, but surely: What must arrive (89 s)
+- `multiplayer-basics-5-s1`: Smooth, and at once: Glide between the messages (63 s)
+- `multiplayer-basics-5-s2`: Smooth, and at once: Your own duck does not wait (57 s)
+- `multiplayer-basics-6-s1`: Two truths: When the guess was wrong (131 s)
+- `multiplayer-basics-6-s2`: Two truths: Fair hits (78 s)
+- `multiplayer-basics-7-s1`: Coming and going: Somebody is gone (107 s)
+- `multiplayer-basics-7-s2`: Coming and going: Come back (111 s)
+- `multiplayer-basics-8-s1`: A round for two: Ready, steady, go (144 s)
+- `multiplayer-basics-8-s2`: A round for two: Test a bad network (73 s)
 - `mobile-game-development-1-s1`: Taps on an upright screen: A game that stands upright (49 s)
 - `mobile-game-development-1-s2`: Taps on an upright screen: The first tap (55 s)
 - `mobile-game-development-2-s1`: Swipe controls: Left, right or tap (52 s)

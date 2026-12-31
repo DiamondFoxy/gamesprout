@@ -1,267 +1,190 @@
 {
   "id": "multiplayer-basics-2-s1",
   "kind": "tutorial",
-  "title": "Replicate state: Replicate state",
+  "title": "The server decides: Send keys, not places",
   "parent": "multiplayer-basics-2",
   "order": 1,
   "what": {
-    "goal": "Make a door's open state sync from the server to every player.",
-    "why": "Replication sends the authority's state to everyone, so all players see the same world.",
-    "result": "A door that opens for every connected player when the server opens it.",
-    "image": "/learning/photo/unreal/level-crate.jpg",
+    "goal": "Turn the game around: players only send their keys, and the server moves the ducks.",
+    "why": "Whoever may send a place can be anywhere. Whoever only sends keys has to swim like all others.",
+    "result": "The same game, but the button Player B cheats has no effect that lasts.",
+    "image": "/learning/tasks/multiplayer-basics-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Establish authority"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "network replication",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no network replication. Closest alternative: plan which values every player must see the same.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "NetworkVariable",
-      "breadcrumb": [
-        ["Inspector", "Add Component", "NetworkObject"],
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Inspector and Code editor",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs-multiplayer.unity3d.com/netcode/current/basics/networkvariable/",
+      "name": "authority",
+      "breadcrumb": [["Explorer", "server.js", "move"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-2-s1-1.jpg",
+      "notes": "The one who decides has the authority. In Unity, Unreal and Godot, you choose it for every object.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
       "highlight": [
         {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
+          "label": "index.html",
+          "box": [4.14, 19.44, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "RepNotify",
-      "breadcrumb": [
-        ["My Blueprint", "Variables", "IsOpen"],
-        ["Details panel", "Replication", "RepNotify"]
-      ],
-      "panel": "My Blueprint and Details",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "MultiplayerSynchronizer",
-      "breadcrumb": [
-        ["Scene dock", "+", "MultiplayerSynchronizer"],
-        ["Bottom panel", "Replication"]
-      ],
-      "panel": "Scene dock and Replication panel",
-      "image": "/learning/where/godot-scene-dock-and-replication-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_multiplayersynchronizer.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add NetworkObject to the door.",
-          "where": "Inspector ▸ Add Component ▸ NetworkObject",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open the page, and press Player B cheats.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/multiplayer-basics-2-s1-1.jpg",
+          "see": "The server believes that the duck is on the right side.",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-2-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
             }
           ]
         },
         {
-          "action": "Sync the open state.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "In client.js, take the movement out of me.step. Only the keys are sent.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-2-s1-3.jpg",
           "code": {
-            "lang": "csharp",
-            "text": "public class Door : NetworkBehaviour\n{\n    public NetworkVariable<bool> open = new();\n    public override void OnNetworkSpawn() =>\n        open.OnValueChanged += (_, now) => Animate(now);\n}"
+            "lang": "javascript",
+            "text": "  me.step = () => {\n    send(name, \"server\", { type: \"keys\", keys: keysOf(name) });\n  };"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-2-s1-4.jpg",
+              "caption": ["Only keys"]
             }
           ]
         },
         {
-          "action": "Set open.Value on the server; test with Host + Client.",
-          "where": "NetworkManager ▸ Start Host",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Take over the whole world from the server, with your own duck.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-2-s1-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  listen(name, (message) => {\n    if (message.type === \"world\") me.ducks = message.ducks;\n  });"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "The whole world",
+              "box": [33.36, 43.06, 40.55, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "In server.js, remember the keys of each player and the speed.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-2-s1-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const server = { ducks: {}, keys: {} };\nconst SPEED = 1.5;"
+          },
+          "highlight": [
+            {
+              "label": "server.js",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-2-s1-7.jpg",
+              "caption": ["Keys and speed"]
+            }
+          ]
+        },
+        {
+          "action": "Instead of the place, the server now takes the keys. It does not need the answer with the duck any more.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-2-s1-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "listen(\"server\", (message, from) => {\n  if (message.type === \"hello\") {\n    const place = Object.keys(server.ducks).length;\n    server.ducks[from] = { x: 60 + place * 120, y: 70, look: 1 };\n  }\n  if (message.type === \"keys\") server.keys[from] = message.keys;\n});"
+          },
+          "highlight": [
+            {
+              "label": "Keys, not places",
+              "box": [33.36, 40, 43.98, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Add move, and use it in serverStep. The duck also stays inside of the pond now.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-2-s1-9.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function move(duck, keys) {\n  duck.x = Math.min(262, Math.max(18, duck.x + keys.x * SPEED));\n  duck.y = Math.min(226, Math.max(24, duck.y + keys.y * SPEED));\n  if (keys.x) duck.look = keys.x;\n}\n\n// Everybody gets the news.\nfunction serverStep() {\n  for (const [who, keys] of Object.entries(server.keys))\n    move(server.ducks[who], keys);\n  for (const who of Object.keys(server.ducks))\n    send(\"server\", who, { type: \"world\", ducks: server.ducks });\n}"
+          },
+          "highlight": [
+            {
+              "label": "The server moves",
+              "box": [33.36, 49.17, 43.98, 18.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-2-s1-10.jpg",
+              "caption": ["The server moves"]
+            }
+          ]
+        },
+        {
+          "action": "Save, load the page again, swim, and press Player B cheats.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-2-s1-11.jpg",
+          "see": "Swimming works as before. The trick is gone at once.",
+          "highlight": [
+            {
+              "label": "Two Ducks",
+              "box": [27.58, 5, 9.38, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-2-s1-12.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-2-s1-13.jpg",
+              "caption": ["The trick"]
             }
           ]
         }
       ],
-      "check": "The client sees the door open when the host opens it.",
+      "check": "In client.js, look for the word SPEED. It is not there any more: a player cannot change the speed.",
       "mistakes": [
         {
-          "problem": "Client sets the value.",
-          "fix": "Only the server writes NetworkVariables by default."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Tick Replicates on the door Blueprint.",
-          "where": "Class Defaults ▸ Details panel ▸ Replication ▸ Replicates",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
+          "problem": "The ducks do not move.",
+          "fix": "The server must call move in each step, also when no new keys have arrived."
         },
         {
-          "action": "Add bool IsOpen with Replication: RepNotify.",
-          "where": "Details panel ▸ Replication ▸ RepNotify",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Animate the door in OnRep_IsOpen.",
-          "where": "My Blueprint ▸ Functions ▸ OnRep_IsOpen",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Play as Listen Server with 2 players.",
-          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play As Listen Server",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        }
-      ],
-      "check": "Both players see the door open.",
-      "mistakes": [
-        {
-          "problem": "Door opens only on server.",
-          "fix": "Tick Replicates on the actor."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Add a MultiplayerSynchronizer to the door.",
-          "where": "Scene dock ▸ + ▸ MultiplayerSynchronizer",
-          "image": ""
-        },
-        {
-          "action": "Add the is_open property in the Replication panel.",
-          "where": "Bottom panel ▸ Replication ▸ Add property",
-          "image": ""
-        },
-        {
-          "action": "Run two instances and open the door on the server.",
-          "where": "Debug ▸ Customize Run Instances…",
-          "image": ""
-        }
-      ],
-      "code": {
-        "lang": "gdscript",
-        "text": "@export var is_open := false:\n\tset(value):\n\t\tis_open = value\n\t\t$AnimationPlayer.play(\"open\" if value else \"close\")"
-      },
-      "check": "All instances see the door open.",
-      "mistakes": [
-        {
-          "problem": "Property not syncing.",
-          "fix": "Use an exported property and add it in Replication."
+          "problem": "SPEED has already been declared.",
+          "fix": "All files share their names in this page. Take the line out of client.js."
         }
       ]
     }
@@ -269,40 +192,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What does replication do?",
+      "prompt": "Which message should a player send when the player wants to open a chest?",
       "options": [
-        "Sends the authority's state to all players",
-        "Lets each player keep their own version",
-        "Speeds up the game"
+        "“I want to open chest 7”",
+        "“I have 100 more coins”",
+        "“Chest 7 is open, and I have the sword”"
       ],
       "correct": 0,
-      "explanation": "Everyone sees the same state.",
+      "explanation": "A wish can be checked. The server looks whether the player stands near it, and what is inside.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find RepNotify?",
+      "prompt": "In VS Code, where do you find authority?",
       "options": [
-        "Edit ▸ Editor Preferences ▸ Level Editor ▸ Play ▸ Multiplayer Options ▸ Enable Network Emulation",
-        "Details panel ▸ Replication ▸ RepNotify",
-        "My Blueprint ▸ Custom Event"
+        "Explorer ▸ server.js ▸ move",
+        "Explorer ▸ client.js ▸ correct",
+        "Explorer ▸ server.js ▸ leave"
       ],
-      "correct": 1,
-      "explanation": "Unreal: Details panel ▸ Replication ▸ RepNotify. It is in the My Blueprint and Details.",
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ server.js ▸ move. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Add NetworkObject to the door.",
-        "Sync the open state.",
-        "Set open.Value on the server; test with Host + Client."
+        "Open the page, and press Player B cheats.",
+        "In client.js, take the movement out of me.step. Only the keys are sent.",
+        "Take over the whole world from the server, with your own duck.",
+        "In server.js, remember the keys of each player and the speed."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Add NetworkObject to the door. 2. Sync the open state. 3. Set open.Value on the server; test with Host + Client.",
+      "explanation": "In VS Code: 1. Open the page, and press Player B cheats. 2. In client.js, take the movement out of me.step. Only the keys are sent. 3. Take over the whole world from the server, with your own duck. 4. In server.js, remember the keys of each player and the speed.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-2-s1.zip"
 }

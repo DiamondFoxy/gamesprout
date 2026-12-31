@@ -1,350 +1,152 @@
 {
   "id": "multiplayer-basics-6-s2",
   "kind": "tutorial",
-  "title": "Move smoothly over the network: Test and improve",
+  "title": "Two truths: Fair hits",
   "parent": "multiplayer-basics-6",
   "order": 2,
   "what": {
-    "goal": "Test your “smooth out movement” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested smooth out movement result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/level-crate.jpg",
+    "goal": "Let the server look back at the moment that the player saw.",
+    "why": "You see the others as they were some time ago. You aim well, and the server says: missed.",
+    "result": "A splash that hits what you see.",
+    "image": "/learning/tasks/multiplayer-basics-6-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 11,
+    "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Move smoothly over the network: Smooth out movement"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no network play. Closest alternative: move a platform in five separate jumps, then slowly in one go. Compare how the two look.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
+      "name": "past",
+      "breadcrumb": [["Explorer", "server.js", "splash"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-6-s2-6.jpg",
+      "notes": "This is called lag compensation. The list only holds one second, so nobody can hit something from long ago.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "The past",
+          "box": [33.36, 40, 7.58, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The capsule glides in the other window. Without Interpolate it moves in small jumps.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open the page. Space splashes water now. Set the delay to 250 ms, wait until duck A swims past you, and press Space.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/multiplayer-basics-6-s2-1.jpg",
+          "see": "In your pond, the ring touches the duck. But often, the server says: Missed!",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
             }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The capsule glides in the other window. Without Interpolate it moves in small jumps.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "image": "/learning/photo/vscode/multiplayer-basics-6-s2-2.jpg",
+              "caption": ["Open in Integrated Browser"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
+              "image": "/learning/photo/vscode/multiplayer-basics-6-s2-3.jpg",
+              "caption": ["250 ms"]
+            }
+          ]
+        },
+        {
+          "action": "In server.js, give the server a list with the past.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-6-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const server = {\n  ducks: {},\n  done: {},\n  crumbs: [],\n  points: {},\n  text: \"\",\n  number: 0,\n  known: {},\n  past: [],\n};"
+          },
+          "highlight": [
+            {
+              "label": "server.js",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-6-s2-6.jpg",
+              "caption": ["The past"]
+            }
+          ]
+        },
+        {
+          "action": "In serverStep, remember all ducks of the last 60 steps.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-6-s2-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  // The last second is remembered.\n  server.past.push({\n    time: server.number * STEP,\n    ducks: structuredClone(ducks),\n  });\n  if (server.past.length > 60) server.past.shift();"
+          },
+          "highlight": [
+            {
+              "label": "The last second",
+              "box": [33.36, 74.03, 35.08, 18.33]
+            }
+          ]
+        },
+        {
+          "action": "In splash, take the other duck from the moment that the player saw. client.js already sends this time.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-6-s2-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  // Where was the other duck in the picture of this player?\n  const moment = server.past.find((old) => old.time >= time);\n  const hit = near(ducks[who], (moment?.ducks ?? ducks)[other] ?? ducks[other]);"
+          },
+          "highlight": [
+            {
+              "label": "That moment",
+              "box": [33.36, 14.86, 55, 9.17]
+            }
+          ]
+        },
+        {
+          "action": "Save, load the page again, set 250 ms, and splash.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-6-s2-9.jpg",
+          "see": "When the ring touches the duck in your pond, it is a hit.",
+          "highlight": [
+            {
+              "label": "Two Ducks",
+              "box": [27.58, 5, 9.38, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-6-s2-10.jpg",
+              "caption": ["Reload"]
             },
             {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Network Transform ▸ Interpolate.",
-          "where": "Inspector ▸ Network Transform ▸ Interpolate",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "image": "/learning/photo/vscode/multiplayer-basics-6-s2-11.jpg",
+              "caption": ["Hit!"]
             }
           ]
         }
       ],
-      "check": "The capsule glides in the other window. Without Interpolate it moves in small jumps.",
+      "check": "Now look at pond A at the same moment. For player A, the duck was already gone. Which one is right?",
       "mistakes": [
         {
-          "problem": "The player who joined cannot move.",
-          "fix": "Set Authority Mode to Owner. With Server, only the host may move objects."
+          "problem": "Every splash is a hit.",
+          "fix": "Compare with the place of the splashing duck, and look whether the distance in near is right."
         },
         {
-          "problem": "One key moves both players.",
-          "fix": "Keep the line “if (!IsOwner) return;”."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The other character walks smoothly with the Average profile.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The other character walks smoothly with the Average profile.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Class Defaults ▸ Details panel ▸ Replication.",
-          "where": "Class Defaults ▸ Details panel ▸ Replication",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The other character walks smoothly with the Average profile.",
-      "mistakes": [
-        {
-          "problem": "Your character snaps back.",
-          "fix": "Move it with Add Movement Input. The server corrects a position that you set yourself on the client."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The player glides in the other window. With the changed line it jumps ten times a second.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The player glides in the other window. With the changed line it jumps ten times a second."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The player glides in the other window. With the changed line it jumps ten times a second.",
-      "mistakes": [
-        {
-          "problem": "One key moves both players.",
-          "fix": "The player’s name must be the number of its owner. network.gd sets it before add_child."
-        },
-        {
-          "problem": "The other player never moves.",
-          "fix": "Add sent_position, not position, in the Replication panel."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Nothing has changed.",
+          "fix": "The list of the past needs copies. Without structuredClone, all entries are the same ducks."
         }
       ]
     }
@@ -352,41 +154,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “smooth out movement” works?",
+      "prompt": "What is the price of this kind of fairness?",
       "options": [
-        "Your character snaps back.",
-        "Core mechanic works on day one.",
-        "The other character walks smoothly with the Average profile."
+        "Sometimes you are hit, although you were already behind a wall",
+        "The game needs twice as many messages",
+        "Players with a fast line are always hit"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The other character walks smoothly with the Average profile.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
-      "options": [
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
-      ],
-      "correct": 2,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
+      "correct": 0,
+      "explanation": "The other player still saw you in the open.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In VS Code, where do you find past?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Explorer ▸ server.js ▸ move",
+        "Explorer ▸ client.js ▸ ping",
+        "Explorer ▸ server.js ▸ splash"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ server.js ▸ splash. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open the page. Space splashes water now. Set the delay to 250 ms, wait until duck A swims past you, and press Space.",
+        "In server.js, give the server a list with the past.",
+        "In serverStep, remember all ducks of the last 60 steps.",
+        "In splash, take the other duck from the moment that the player saw. client.js already sends this time."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Open the page. Space splashes water now. Set the delay to 250 ms, wait until duck A swims past you, and press Space. 2. In server.js, give the server a list with the past. 3. In serverStep, remember all ducks of the last 60 steps. 4. In splash, take the other duck from the moment that the player saw. client.js already sends this time.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-6-s2.zip"
 }

@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,280 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,297 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,478 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,496 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Multiplayer Basics** (checkpoint 097)
+
+- Pictures from all 16 videos were looked at, and all files were decoded without a fault. In the first try, the video about fair hits sometimes showed a hit where a miss was planned, because the other duck came back in time. It now waits for the right moment, which was right in 12 of 12 runs.
+- All 32 versions of the project ran without an error. The network test was run with 40 different kinds of bad luck, and each round ended with the same result for both players.
+- The build found that 14 videos put several written steps into one sentence. They were recorded again, and now each step has its own sentence and picture.
+- ESLint found an unneeded character in a file of checkpoint 096 and two unused names. That checkpoint was saved with this mistake, because its result was overlooked. The mistake had no effect in the app. It is corrected, and the test script now reports it loudly.
+- After that, the full browser run passed with all 1,496 tests at the first try, and so did the check of the real Windows app.
+- Not tested: a real network between two computers. The course does not use one.
 
 **Optimization & Performance** (checkpoint 096)
 

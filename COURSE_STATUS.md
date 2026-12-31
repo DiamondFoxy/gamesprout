@@ -6,14 +6,14 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| **Complete courses**                          | 39   | 100 to 150        |
+| **Complete courses**                          | 40   | 100 to 150        |
 | All courses that can be learned               | 47   |                   |
 | Lessons in the courses                        | 374  |                   |
 | Chapter sections                              | 16   |                   |
 | Tasks (guided tutorials and chapter sections) | 764  | about 1,200       |
-| Task videos                                   | 668  | one for each task |
+| Task videos                                   | 684  | one for each task |
 | Glossary terms                                | 594  | 500               |
-| Engine and software pictures                  | 4611 |                   |
+| Engine and software pictures                  | 4845 |                   |
 
 ## By category
 
@@ -34,9 +34,9 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Cutscenes and cinematics       | 1        | 1   | 8    | **Cutscenes in Godot**                                                                                                                                              |
 | SFX and game audio             | 3        | 3   | 5    | **Game Audio Basics**, **Sound in Godot**, **Sound Effects in Audacity**                                                                                            |
 | Optimization and large maps    | 4        | 4   | 8    | **Optimization & Performance**, **Optimization in Godot**, **Large Worlds in Godot**, **Model and Texture Optimization**                                            |
-| Multiplayer development        | 1        | 2   | 5    | Multiplayer Basics, **Multiplayer in Godot**                                                                                                                        |
+| Multiplayer development        | 2        | 2   | 5    | **Multiplayer Basics**, **Multiplayer in Godot**                                                                                                                    |
 | Planning and game architecture | 2        | 2   | 5    | **UI/UX for Games**, **Plan Your Game**                                                                                                                             |
 | Publishing and marketing       | 2        | 3   | 4    | **Publishing & Monetization**, Your First Game Jam, **Building a Game Dev Portfolio**                                                                               |
 | Subtitles and accessibility    | 1        | 1   | 3    | **Subtitles in Godot**                                                                                                                                              |
 | Visual Studio Code             | 1        | 1   | 2    | **Visual Studio Code for Games**                                                                                                                                    |
-| **Total**                      | 39       | 47  | 152  |                                                                                                                                                                     |
+| **Total**                      | 40       | 47  | 152  |                                                                                                                                                                     |

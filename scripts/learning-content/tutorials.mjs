@@ -1,7 +1,6 @@
 import a from "./tutorials-a.mjs";
 import b from "./tutorials-b.mjs";
 import c from "./tutorials-c.mjs";
-import net from "./tutorials-net.mjs";
 import gamemaker from "./tutorials-gamemaker.mjs";
 import clickteam from "./tutorials-clickteam.mjs";
 import blender from "./tutorials-blender.mjs";
@@ -10,6 +9,7 @@ import portfolio from "./tutorials-portfolio.mjs";
 import publishing from "./tutorials-publishing.mjs";
 import pixels from "./tutorials-pixels.mjs";
 import speed from "./tutorials-speed.mjs";
+import ducks from "./tutorials-ducks.mjs";
 import art2d from "./tutorials-art-2d.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import gdscript from "./tutorials-gdscript.mjs";
@@ -49,7 +49,6 @@ export const tutorials = {
   ...a,
   ...b,
   ...c,
-  ...net,
   ...roblox,
   ...gamemaker,
   ...clickteam,
@@ -60,6 +59,7 @@ export const tutorials = {
   ...publishing,
   ...pixels,
   ...speed,
+  ...ducks,
   ...art2d,
   ...vscode,
   ...gdscript,

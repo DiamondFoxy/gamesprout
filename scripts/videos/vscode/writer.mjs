@@ -48,7 +48,8 @@ export function writer(v, files) {
       now[path] = text;
       await v.save();
     },
-    /** Writes only the lines that are different. `only` chooses some of the places. */
+    /** Writes only the lines that are different. `only` chooses some of the places,
+     *  by their numbers or by a text in their lines. */
     async change(path, text, only, label) {
       const old = rowsOf(now[path]);
       const fresh = rowsOf(text);
@@ -58,10 +59,26 @@ export function writer(v, files) {
         if (a > i || b > j) places.push([i, a, j, b]);
         [i, j] = [a + 1, b + 1];
       }
+      const has = (text, [from, to, first, last]) =>
+        [...old.slice(from, to), ...fresh.slice(first, last)].some((row) =>
+          row.includes(text),
+        );
+      for (const text of only ?? [])
+        if (
+          typeof text === "string" &&
+          !places.some((place) => has(text, place))
+        )
+          throw Error(`No change in ${path} with: ${text}`);
+      const chosen = (number, place) =>
+        !only ||
+        only.some((one) =>
+          typeof one === "string" ? has(one, place) : one === number,
+        );
       const result = [...old];
       let moved = 0;
-      for (const [number, [from, to, first, last]] of places.entries()) {
-        if (only && !only.includes(number)) continue;
+      for (const [number, place] of places.entries()) {
+        if (!chosen(number, place)) continue;
+        const [from, to, first, last] = place;
         const add = fresh.slice(first, last);
         const at = from + moved; // Counted from 0
         const gone = to - from;

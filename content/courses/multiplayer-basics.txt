@@ -1,0 +1,56 @@
+intro: Two ducks swim on one pond, but in three programs: one for each player, and a server between them. All three run in one page, and every message is a dot that you can see. So you watch what a network does: it is late, it loses things, and players cheat. Task by task, you build what every online game needs. You write plain JavaScript in Visual Studio Code, and the ways of thinking fit every engine.
+learn: Let programs talk with messages, and let the server decide | Check every message, so that tricks bring nothing | Measure the ping, and handle late and lost messages | Send little, and make sure that important things arrive | Hide the slow way with a buffer, prediction and correction | Bring players back, build a round, and test it in a bad network
+need: A computer with Windows, macOS or Linux | Visual Studio Code, which is free. Nothing else has to be installed, and you need no second computer | The project of each task, which you download above the steps
+before: You can read functions, objects and lists. Build Your Own Engine teaches them with the same tools | When you want to use a real network in an engine afterwards, take Multiplayer in Godot
+# Who knows what? | 1-2 | client-server-model | client, server, client-server-model, authority, cheating
+what: Programs on different computers share nothing. A server collects what the players want, applies the rules, and tells everybody the result.
+when: Decide this before the first line of an online game. Later, half of the code would have to be written again.
+how: Players send wishes, such as keys. The server checks them, moves everybody with the same rules, and sends the news.
+stuck: Nobody appears? Compare the types of the messages, letter by letter. A trick still works? Then a message still says a fact, and not a wish.
+fast: Ask of every message: what is the worst that somebody could write into it?
+sum: A message is the only way from one program to another | Whoever decides has the authority | A server never believes, it looks for itself
+work: Take a game that you know, and write down five messages that its players send. Is each one a wish?
+# A way that takes time | 3-4 | packet-loss | latency, ping, jitter, packet-loss, udp, tick-rate, bandwidth
+what: Messages arrive late, in the wrong order, or not at all. And each one needs room on the line.
+when: Test with delay and losses from the first day. At your desk, the network is always too good.
+how: Number the news, and throw old ones away. Send places seldom and without a promise. Send events again until there is an answer.
+stuck: Something is counted twice? Then the answer was lost, and nobody looked at the number. Things tremble? Old news is still taken over.
+fast: Ten messages in a second are enough for most games. Whole numbers are enough for places.
+sum: The ping counts there and back | A new place replaces a lost one | What happens only once needs an answer
+work: Make a table with ten things of a game: does it come again by itself, or does it need an answer?
+# Hide the waiting | 5-6 | client-side-prediction | interpolation-buffer, client-side-prediction, server-reconciliation, lag-compensation
+what: The others are shown a little late, so they glide. The own player moves at once, and is corrected by the server.
+when: As soon as somebody plays with more than 50 milliseconds of ping. That is nearly everybody.
+how: Keep the last places, and draw between two of them. Move yourself with the rules of the server. When the answer comes, take it, and repeat what it does not know yet.
+stuck: You are pulled back all the time? The orders on their way are not repeated. The others jump? The buffer is shorter than the gap between two messages.
+fast: Put the rules into one file for both sides. Two copies are different after a week.
+sum: The others are shown in the past, and you in the present | A guess is fine when somebody corrects it | Fair for one can feel unfair for the other
+work: Play an online game with friends, and look for the moment when somebody jumps. Which part was missing there?
+# A real match | 7-8 | lobby | lobby, matchmaking, host
+what: People come late, leave without a word, and want to come back. A round has a beginning and an end that are the same for all.
+when: Build this before you invite the first tester. It is the first thing that happens to them.
+how: Remember when you last heard from somebody. Give everybody a secret key for coming back. Let only the server have a clock and a phase.
+stuck: Somebody plays on alone? Send the phase with the normal news. A ghost stays behind? Look for a list that still knows the player.
+fast: Let two robots play in a bad network after every change. It takes a second.
+sum: Silence is the only sign of a lost player | A key is a proof, and a name is not | A test needs a bad network
+work: Write down what should happen in your game when a player leaves in the middle of a round. There are at least three answers.
+? Player B sets the own points to 1,000 in the own program. What do the others see? | Nothing, because only the points of the server count | 1,000 points, because the program of player B sends them | An error | The news comes from the server. | 1
+? Which of these messages is a wish? | “I press the key to jump” | “I am at the goal” | “I have hit the enemy” | The other two are facts, and the server should find them out itself. | 1
+? A message with the key 60 arrives instead of 1. What does the server do? | It makes a 1 of it, or ignores it | It moves the duck 60 times as fast | It stops the game | It only lets values through that are possible. | 2
+? Why should a hidden enemy not be in the news for a player? | A changed program could show it | The message would get lost on its way | Enemies have no place | Whatever is sent can be read. | 2
+? The ping is 120 ms. How long does a message need for one way? | About 60 ms | 120 ms, as long as the ping | 240 ms | The ping counts there and back. | 3
+? The places 7, 9, 8 arrive in this order. Which ones are shown? | 7 and 9 | 7, 9 and 8 | Only 8 | 8 is older than 9. | 3
+? What must be sent again when it gets lost? | “The door is open now” | The place of a car | The direction of a look | It comes only once. | 4
+? An answer gets lost, and the same quack comes again. What prevents that it is counted twice? | The number of the message, which the server remembers | The delay, because the second message comes much later | The size of the message | The server knows this number already. | 4
+? The server sends ten times in a second. How far should the picture be behind, at least? | A little more than 100 ms | 10 ms | One full second, to be sure | There have to be two known places to draw between them. | 5
+? Why does your own duck move without waiting? | The own program knows the key and the rules | The server answers your own messages much faster | It has no rules | So it can guess what the server will say. | 5
+? The server has done order 30, and you have sent up to 34. What do you do with the news? | Take the place, and repeat 31 to 34 | Ignore it | Take the place and forget all orders | The orders from 31 on are still on their way. | 6
+? You see an enemy, hit it, and the server looks into the past. What is this called? | Lag compensation | Jitter | Matchmaking | It makes up for the time that the news needed. | 6
+? A player pulls the cable. What arrives at the server? | Nothing | The message “goodbye” | A last picture | That is why it looks at the time since the last message. | 7
+? Why does a player get a secret key? | To prove who comes back | To send faster messages | To see hidden enemies | Everybody can type a name. | 7
+? Two players see different times for the end of a round. What is probably wrong? | Each player uses an own clock | The ping is too low | There are too many crumbs | Only the server may have a clock for the round. | 8
+? Why do the robots play with delay and losses? | Mistakes show up that a perfect network hides | They play faster, and the test is over sooner than before | The test needs fewer lines | Real players have such networks. | 8
+project: Your own game for two | multiplayer-basics-8-s2
+brief: Build a small game for two on the network of this course: tag, a race, a painted floor, or two gardeners. Player A may stay a robot. It has to be fun with a delay of 100 milliseconds, and still work with 250.
+must: Players only send wishes, and the server checks every one | A trick in cheat.js that worked in the beginning, and that brings nothing in the end | News with numbers, sent at most twenty times in a second | One event that has to arrive, with an answer and an own number | The others glide, and the own player answers at once and is corrected | A player who comes back finds everything as it was | A round with a lobby, a clock and a winner | A test in which two robots play a round with delay and losses
+extra: A third player | Bits or short names instead of long texts, with a table of the letters before and after | The same rules in an engine that you like

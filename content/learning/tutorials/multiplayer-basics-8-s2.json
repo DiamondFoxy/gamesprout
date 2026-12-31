@@ -1,358 +1,175 @@
 {
   "id": "multiplayer-basics-8-s2",
   "kind": "tutorial",
-  "title": "Handle a lost connection: Test and improve",
+  "title": "A round for two: Test a bad network",
   "parent": "multiplayer-basics-8",
   "order": 2,
   "what": {
-    "goal": "Test your “survive a lost connection” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested survive a lost connection result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/level-crate.jpg",
+    "goal": "Let two robots play a whole round in a slow network with losses, and check the result.",
+    "why": "On your desk, every network is perfect. Mistakes only show up when it is bad, and then you want to find them before your players do.",
+    "result": "A page with five rules that are all green.",
+    "image": "/learning/tasks/multiplayer-basics-8-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 13,
+    "minutes": 20,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Handle a lost connection: Survive a lost connection"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no network play. Closest alternative: write three short messages for: you left, the host left, and no host was found.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
+      "name": "test.js",
+      "breadcrumb": [["Explorer", "test.html", "Network test"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-8-s2-1.jpg",
+      "notes": "Two friends with two real computers are the next test. In Unity, Unreal and Godot, the same ideas have ready parts. The course Multiplayer in Godot goes on from here.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/structuredClone",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "steps.js",
+          "box": [4.14, 46.94, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Each time you are back in the first scene with a message, and H and J work again.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Look at steps.js and main.js. The steps have their own file, so the test can use them without any picture.",
+          "where": "Explorer ▸ steps.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s2-1.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "steps.js",
+              "box": [4.14, 46.94, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s2-2.jpg",
+              "caption": ["One step"]
             }
           ]
         },
         {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Make test.js. It sets a bad network, gives both players robots, and runs 40 seconds in a moment.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Two robots play a whole round in a bad network, without any picture.\nnet.delay = 250;\nnet.loss = 0.2;\nconst TURNS = [\n  { x: 1, y: 0 },\n  { x: 0, y: 1 },\n  { x: -1, y: 0 },\n  { x: 0, y: -1 },\n  { x: 0, y: 0 },\n];\nfunction keysOf(name) {\n  const slow = name === \"A\" ? 700 : 900;\n  return TURNS[Math.floor(now / slow) % TURNS.length];\n}\nfunction pressed(name) {\n  if (round.phase === \"end\") return false;\n  return Math.round(now / STEP) % 200 === (name === \"A\" ? 50 : 120);\n}\n\n// How often does a duck jump more than 6 pixels in the picture of player B?\nconst jumps = { A: 0, B: 0 };\nlet before = {};\nfor (let i = 0; i < 60 * 40; i++) {\n  step();\n  const { ducks } = players[1];\n  for (const who of [\"A\", \"B\"])\n    if (ducks[who] && before[who] && way(ducks[who], before[who]) > 6)\n      jumps[who] += 1;\n  before = structuredClone(ducks);\n}\nfunction way(a, b) {\n  return Math.hypot(a.x - b.x, a.y - b.y);\n}\n\nconst rules = [\n  [\"The round is over\", round.phase === \"end\"],\n  [\"Both read the same result\", players[0].text === players[1].text],\n  [`The other duck seldom jumps (${jumps.A} of 8)`, jumps.A <= 8],\n  [`The own duck seldom jumps (${jumps.B} of 8)`, jumps.B <= 8],\n  [\n    `Letters in a second: ${Math.round(net.letters / 40)} of 16000`,\n    net.letters / 40 <= 16000,\n  ],\n];\ndocument.getElementById(\"panel\").textContent = [\n  players[0].text,\n  \"\",\n  ...rules.map(([name, good]) => `${good ? \"✓\" : \"✗\"} ${name}`),\n].join(\"\\n\");"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s2-4.jpg",
+              "caption": ["A bad network"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Each time you are back in the first scene with a message, and H and J work again.",
+          "action": "Make test.html. It loads everything except for the pictures.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s2-5.jpg",
+          "code": {
+            "lang": "html",
+            "text": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Network test</title>\n    <link rel=\"stylesheet\" href=\"page.css\" />\n  </head>\n  <body>\n    <pre id=\"panel\">Working …</pre>\n    <script src=\"net.js\"></script>\n    <script src=\"rules.js\"></script>\n    <script src=\"round.js\"></script>\n    <script src=\"server.js\"></script>\n    <script src=\"client.js\"></script>\n    <script src=\"steps.js\"></script>\n    <script src=\"test.js\"></script>\n  </body>\n</html>"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Save both, and open test.html.",
+          "where": "Explorer ▸ test.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s2-6.jpg",
+          "see": "The winner, and five green rules.",
+          "highlight": [
+            {
+              "label": "test.html",
+              "box": [4.14, 50, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s2-7.jpg",
+              "caption": ["Open in Integrated Browser"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s2-8.jpg",
+              "caption": ["All rules are green"]
+            }
+          ]
+        },
+        {
+          "action": "Now build in a mistake. In client.js, set LATE to 50, save, and load the test again.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s2-9.jpg",
+          "see": "The other duck jumps far too often, and the rule is red.",
+          "highlight": [
+            {
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s2-10.jpg",
+              "caption": ["Too short"]
             },
             {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s2-11.jpg",
+              "caption": ["Network test"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Game view.",
-          "where": "Game view",
-          "image": "/learning/photo/unity/play-game-console.jpg",
+          "action": "Put the 250 back.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s2-14.jpg",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "client.js",
+              "box": [53.52, 5, 7.89, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s2-15.jpg",
+              "caption": ["Right again"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Each time you are back in the first scene with a message, and H and J work again.",
-      "mistakes": [
-        {
-          "problem": "After coming back, players do not appear.",
-          "fix": "There are two Network Managers. Keep the lines in Awake that remove the second one."
-        },
-        {
-          "problem": "When the host crashes, the other player waits.",
-          "fix": "That is normal. The game cannot know at once, so it waits for Disconnect Timeout: 30 seconds unless you change it."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The other window goes back to the menu and shows the message.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The other window goes back to the menu and shows the message.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ Right-click ▸ Event OnLogout.",
-          "where": "Event Graph ▸ Right-click ▸ Event OnLogout",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s2-16.jpg",
+              "caption": ["Network test"]
             }
           ]
         }
       ],
-      "check": "The other window goes back to the menu and shows the message.",
+      "check": "Change the 11 in net.js to another number. The losses hit other messages now, and the rules should still be green.",
       "mistakes": [
         {
-          "problem": "The message is empty.",
-          "fix": "Keep it in the Game Instance. Everything in a level is gone when a new level opens."
+          "problem": "pressed is not defined.",
+          "fix": "test.js has to bring its own keysOf and pressed, because page.js is not loaded."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Each time you see a message and the menu, and you can host or join again.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Each time you see a message and the menu, and you can host or join again."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Game window.",
-          "where": "Game window",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "Each time you see a message and the menu, and you can host or join again.",
-      "mistakes": [
-        {
-          "problem": "“No host found” takes half a minute.",
-          "fix": "That is how long Godot keeps trying. Start your own Timer and call stop() if you want to give up sooner."
-        },
-        {
-          "problem": "When the host crashes, the other player waits a few seconds.",
-          "fix": "That is normal. A crashed game cannot say goodbye, so the other side has to notice the silence."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "It is always red.",
+          "fix": "Look at the number in the line. When it is just above the limit with several seeds, the limit is too strict."
         }
       ]
     }
@@ -360,41 +177,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “survive a lost connection” works?",
+      "prompt": "Your game works well on your desk. What do you test before you give it to others?",
       "options": [
-        "“No host found” takes half a minute.",
-        "The RigidBody2D falls and stops on the StaticBody2D.",
-        "Each time you see a message and the menu, and you can host or join again."
+        "The same round with delay and lost messages",
+        "The same round once more",
+        "Only the menu"
       ],
-      "correct": 2,
-      "explanation": "Expected result: Each time you see a message and the menu, and you can host or join again.",
-      "review": 3
+      "correct": 0,
+      "explanation": "That is the normal state for your players.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In VS Code, where do you find test.js?",
       "options": [
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "Explorer ▸ server.js ▸ leave",
+        "Explorer ▸ client.js ▸ makeClient",
+        "Explorer ▸ test.html ▸ Network test"
       ],
-      "correct": 1,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ test.html ▸ Network test. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Look at steps.js and main.js. The steps have their own file, so the test can use them without any picture.",
+        "Make test.js. It sets a bad network, gives both players robots, and runs 40 seconds in a moment.",
+        "Make test.html. It loads everything except for the pictures.",
+        "Save both, and open test.html."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Look at steps.js and main.js. The steps have their own file, so the test can use them without any picture. 2. Make test.js. It sets a bad network, gives both players robots, and runs 40 seconds in a moment. 3. Make test.html. It loads everything except for the pictures. 4. Save both, and open test.html.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-8-s2.zip"
 }

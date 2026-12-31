@@ -1,358 +1,211 @@
 {
   "id": "multiplayer-basics-7-s2",
   "kind": "tutorial",
-  "title": "Make a lobby: Test and improve",
+  "title": "Coming and going: Come back",
   "parent": "multiplayer-basics-7",
   "order": 2,
   "what": {
-    "goal": "Test your “make a lobby” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested make a lobby result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/level-crate.jpg",
+    "goal": "Give each player a key, and give the duck and the points back to whoever knows it.",
+    "why": "Ten minutes of good play, a short hole in the network, and everything is gone? Then many people never come back.",
+    "result": "Pull the cable, wait, put it in again: your points are still there.",
+    "image": "/learning/tasks/multiplayer-basics-7-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 12,
+    "minutes": 18,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Make a lobby: Make a lobby"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no network play. Closest alternative: draw a waiting room on paper: a list of players, who is ready, and one button.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
+      "name": "welcome",
+      "breadcrumb": [["Explorer", "server.js", "welcome"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-7-s2-1.jpg",
+      "notes": "Never use the name of a player as proof. Everybody can see it. In a real game, the key has to be long, from a safe source of chance, and must travel through a protected line.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "client.js",
+          "box": [4.14, 16.39, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Both windows count the ready players. When both are ready, both windows load the Game scene.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "In client.js, stop saying hello only once. Make two variables instead.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  let key; // Proves who this player is\n  let heard = -1000; // When the last news came"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s2-2.jpg",
+              "caption": ["Two variables"]
             }
           ]
         },
         {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "At the top of me.step, say hello when nothing was heard for a second. The key goes along.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    // Nothing heard for a second? Then it says hello again, twice in a second.\n    if (now - heard > 1000) {\n      me.text = \"No connection\";\n      time = undefined;\n      me.own = undefined;\n      if (Math.round(now / STEP) % 30 === 1)\n        send(name, \"server\", { type: \"hello\", key });\n      return;\n    }"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Hello again",
+              "box": [33.36, 64.86, 54.3, 27.5]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Both windows count the ready players. When both are ready, both windows load the Game scene.",
+          "action": "Set heard when news arrives.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "      newest = message.number;\n      heard = now;"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Something was heard",
+              "box": [33.36, 89.31, 12.34, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Keep the key from the welcome.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (message.type === \"welcome\") key = message.key;"
+          },
+          "highlight": [
+            {
+              "label": "My key",
+              "box": [33.36, 89.31, 37.11, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "In server.js, add welcome. Who has the right key gets everything back.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Who knows the key of a player gets this duck and its points back.\nfunction welcome(who, key) {\n  if (!server.ducks[who]) {\n    const old = server.gone[key];\n    const place = who === \"A\" ? 60 : 180;\n    server.ducks[who] = old?.duck ?? { x: place, y: 70, look: 1 };\n    server.points[who] = old?.points ?? 0;\n    server.keys[who] = old ? key : `key${Math.round(chance() * 1e9)}`;\n  }\n  send(\"server\", who, { type: \"welcome\", key: server.keys[who] });\n}"
+          },
+          "highlight": [
+            {
+              "label": "server.js",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s2-7.jpg",
+              "caption": ["The key"]
+            }
+          ]
+        },
+        {
+          "action": "Give the server the lists keys and gone.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const server = {\n  ducks: {},\n  done: {},\n  crumbs: [],\n  points: {},\n  text: \"\",\n  number: 0,\n  known: {},\n  past: [],\n  heard: {},\n  keys: {},\n  gone: {},\n};"
+          },
+          "highlight": [
+            {
+              "label": "Two lists",
+              "box": [33.36, 17.08, 7.58, 6.11]
+            }
+          ]
+        },
+        {
+          "action": "Call welcome for hello.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-9.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  if (message.type === \"hello\") welcome(from, message.key);"
+          },
+          "highlight": [
+            {
+              "label": "Call it",
+              "box": [33.36, 62.92, 40.55, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Before leave deletes everything, it puts the duck and the points into gone.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-10.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Only the list of those who are gone still knows this player.\nfunction leave(who) {\n  const [duck, points] = [server.ducks[who], server.points[who]];\n  server.gone[server.keys[who]] = { duck, points };\n  for (const list of [\"ducks\", \"points\", \"done\", \"known\", \"heard\"])\n    delete server[list][who];\n}"
+          },
+          "highlight": [
+            {
+              "label": "Kept for later",
+              "box": [33.36, 86.25, 44.69, 6.11]
+            }
+          ]
+        },
+        {
+          "action": "Save, load the page again, and collect some crumbs. Pull the cable, wait seven seconds, and put it back in.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s2-11.jpg",
+          "see": "The duck is at its old place, with its old points.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s2-12.jpg",
+              "caption": ["Open in Integrated Browser"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Game view.",
-          "where": "Game view",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Both windows count the ready players. When both are ready, both windows load the Game scene.",
-      "mistakes": [
-        {
-          "problem": "The Game scene does not load.",
-          "fix": "Add it to the Scene List in Build Profiles."
-        },
-        {
-          "problem": "The lobby text never appears.",
-          "fix": "The Lobby object needs a Network Object."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The match level opens in both windows when both are ready.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The match level opens in both windows when both are ready.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ Right-click ▸ Keyboard Events ▸ R.",
-          "where": "Event Graph ▸ Right-click ▸ Keyboard Events ▸ R",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s2-13.jpg",
+              "caption": ["The points"]
             }
           ]
         }
       ],
-      "check": "The match level opens in both windows when both are ready.",
+      "check": "Look at the ping line of player B while the cable is out: No connection. Players can wait when they know what is going on.",
       "mistakes": [
         {
-          "problem": "Only the host changes level.",
-          "fix": "Use servertravel. Open Level moves only one player."
+          "problem": "The points are 0 after coming back.",
+          "fix": "The key is not sent with hello, or it is not kept after the welcome."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Both windows show the same list. When both are ready, the lobby closes and both players appear.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Both windows show the same list. When both are ready, the lobby closes and both players appear."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Game window.",
-          "where": "Game window",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "Both windows show the same list. When both are ready, the lobby closes and both players appear.",
-      "mistakes": [
-        {
-          "problem": "“Node not found: Lobby/List” appears.",
-          "fix": "The names in the scene must match the script: Lobby, List and Ready."
-        },
-        {
-          "problem": "A friend cannot join after the start.",
-          "fix": "That is on purpose: refuse_new_connections closes the door when the match starts."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Nobody appears at the beginning.",
+          "fix": "heard must begin with -1000, so that the first hello is sent at once."
         }
       ]
     }
@@ -360,41 +213,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unity, what should you see when “make a lobby” works?",
+      "prompt": "Why does the server not simply ask for the name?",
       "options": [
-        "The Game scene does not load.",
-        "Clients see the server's score and can't change it locally.",
-        "Both windows count the ready players. When both are ready, both windows load the Game scene."
+        "Anybody could type the name of somebody else",
+        "Names are too long for messages",
+        "Two players never have the same name"
       ],
-      "correct": 2,
-      "explanation": "Expected result: Both windows count the ready players. When both are ready, both windows load the Game scene.",
-      "review": 3
+      "correct": 0,
+      "explanation": "A key that only the player knows is a proof.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
+      "prompt": "In VS Code, where do you find welcome?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play"
+        "Explorer ▸ client.js ▸ makeClient",
+        "Explorer ▸ server.js ▸ move",
+        "Explorer ▸ server.js ▸ welcome"
       ],
       "correct": 2,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
-      "review": 2
+      "explanation": "VS Code: Explorer ▸ server.js ▸ welcome. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "In client.js, stop saying hello only once. Make two variables instead.",
+        "At the top of me.step, say hello when nothing was heard for a second. The key goes along.",
+        "Set heard when news arrives.",
+        "Keep the key from the welcome."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. In client.js, stop saying hello only once. Make two variables instead. 2. At the top of me.step, say hello when nothing was heard for a second. The key goes along. 3. Set heard when news arrives. 4. Keep the key from the welcome.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-7-s2.zip"
 }

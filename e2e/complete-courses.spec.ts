@@ -30,6 +30,7 @@ for (const { id, chapters, learn, test: questions, project } of plans)
         "publishing-monetization",
         "2d-game-art-animation",
         "optimization-performance",
+        "multiplayer-basics",
       ].includes(id)
     )
       await signInAs(page, "pro");

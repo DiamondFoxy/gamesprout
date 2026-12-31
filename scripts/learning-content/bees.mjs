@@ -777,7 +777,7 @@ const meter18 = swap(
   ["  if (times.length > 300)", "  if (times.length > 60)"],
   [
     "  panel.textContent = `Usual",
-    "  adapt(Number(at(0.5)));\n  panel.textContent = `Quality: \${quality} of 3\nUsual",
+    "  adapt(Number(at(0.5)));\n  panel.textContent = `Quality: ${quality} of 3\nUsual",
   ],
 );
 

@@ -1,331 +1,173 @@
 {
   "id": "multiplayer-basics-5-s1",
   "kind": "tutorial",
-  "title": "Connect two players: Host and join",
+  "title": "Smooth, and at once: Glide between the messages",
   "parent": "multiplayer-basics-5",
   "order": 1,
   "what": {
-    "goal": "Start a game in one window and join it from a second window, with one player object for each.",
-    "why": "Every online game starts here. One copy of the game hosts, and the others connect to its address.",
-    "result": "Two windows that both show two players.",
-    "image": "/learning/photo/godot/network-play.jpg",
+    "goal": "Show the other ducks a little late, and fill the time between two messages.",
+    "why": "Ten places in a second look like ten jumps. Two known places can be joined by a line.",
+    "result": "Smooth ducks with only ten messages in a second.",
+    "image": "/learning/tasks/multiplayer-basics-5-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Validate a match"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "network play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no network play. Closest alternative: make a level with two start places that are far enough apart. Write down who would start at each one.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Network Manager",
-      "breadcrumb": [
-        ["Inspector", "Add Component", "Netcode", "Network Manager"]
-      ],
-      "panel": "Inspector and Code editor",
-      "image": "/learning/photo/unity/netcode-manager.jpg",
-      "notes": "",
+      "name": "between",
+      "breadcrumb": [["Explorer", "client.js", "between"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-5-s1-1.jpg",
+      "notes": "This is called an interpolation buffer. It is always a trade: a calm picture for a little time.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/tutorials/get-started-with-ngo.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex",
       "highlight": [
         {
-          "label": "Network Manager",
-          "box": [76.67, 12.04, 23.18, 65.55]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Open Level (by Name)",
-      "breadcrumb": [["Event Graph", "Right-click", "Open Level (by Name)"]],
-      "panel": "Level Blueprint",
-      "image": "/learning/photo/unreal/level-crate.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Game/OpenLevel_byName?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level viewport",
-          "box": [0, 8.91, 79.77, 56.47]
-        },
-        {
-          "label": "Outliner",
-          "box": [79.88, 8.76, 20.12, 25.14]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "MultiplayerSpawner",
-      "breadcrumb": [["Scene dock", "+", "MultiplayerSpawner"]],
-      "panel": "Scene dock and Script editor",
-      "image": "/learning/photo/godot/net-spawner.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/networking/high_level_multiplayer.html",
-      "highlight": [
-        {
-          "label": "MultiplayerSpawner",
-          "box": [78.33, 27.24, 20.83, 12.89]
+          "label": "index.html",
+          "box": [4.14, 19.44, 22.66, 3.06]
         }
       ]
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Install Netcode for GameObjects.",
-          "where": "Window ▸ Package Manager ▸ Unity Registry ▸ Netcode for GameObjects",
-          "image": "/learning/photo/unity/package-manager.jpg",
+          "action": "Open the page, and look at duck A.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/multiplayer-basics-5-s1-1.jpg",
+          "see": "It moves in small jumps, ten in a second.",
           "highlight": [
             {
-              "label": "Package Manager",
-              "box": [3.48, 13.51, 93.05, 79.31]
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-5-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-5-s1-3.jpg",
+              "caption": ["Small jumps"]
             }
           ]
         },
         {
-          "action": "Add an empty object named NetworkManager. Give it a Network Manager and choose Unity Transport under Select transport.",
-          "where": "Inspector ▸ Add Component ▸ Netcode ▸ Network Manager",
-          "image": "/learning/photo/unity/netcode-manager.jpg",
-          "highlight": [
-            {
-              "label": "Network Manager",
-              "box": [76.67, 12.04, 23.18, 65.55]
-            }
-          ]
-        },
-        {
-          "action": "Add a Capsule named Player with a Network Object. Drag it into the Project window to make a prefab, then delete it from the scene.",
-          "where": "Inspector ▸ Add Component ▸ Netcode ▸ Network Object",
-          "image": "/learning/photo/unity/netcode-player.jpg",
-          "highlight": [
-            {
-              "label": "Network Object",
-              "box": [76.67, 25.31, 23.18, 27.09]
-            }
-          ]
-        },
-        {
-          "action": "Drag the Player prefab into Default Player Prefab.",
-          "where": "Inspector ▸ Network Manager ▸ Default Player Prefab",
-          "image": "/learning/photo/unity/netcode-manager.jpg",
-          "highlight": [
-            {
-              "label": "Default Player Prefab",
-              "box": [76.67, 58.64, 23.18, 2.45]
-            }
-          ]
-        },
-        {
-          "action": "Create a script named ConnectMenu and add it to the NetworkManager object.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/netcode-manager.jpg",
+          "action": "In client.js, add between at the top. It looks for the two messages before and after a time, and calculates the place in the middle.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-5-s1-4.jpg",
           "code": {
-            "lang": "csharp",
-            "text": "using Unity.Netcode;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class ConnectMenu : MonoBehaviour\n{\n    NetworkManager network;\n\n    void Start() => network = GetComponent<NetworkManager>();\n\n    void Update()\n    {\n        if (network.IsListening) return;\n        if (Keyboard.current.hKey.wasPressedThisFrame) network.StartHost();\n        else if (Keyboard.current.jKey.wasPressedThisFrame) network.StartClient();\n    }\n\n    void OnGUI()\n    {\n        var text = \"H = host, J = join\";\n        if (network.IsHost) text = \"Hosting\";\n        else if (network.IsConnectedClient) text = \"Connected\";\n        else if (network.IsListening) text = \"Joining\";\n        GUI.Label(new Rect(10, 10, 300, 30), text);\n    }\n}"
+            "lang": "javascript",
+            "text": "const LATE = 250;\n\n// Where was everybody at this time? Between two messages, the ducks glide.\nfunction between(past, time) {\n  const next = past.findIndex((news) => news.time > time);\n  if (next < 1) return structuredClone(past.at(next).ducks);\n  const [a, b] = [past[next - 1], past[next]];\n  const part = (time - a.time) / (b.time - a.time);\n  const ducks = structuredClone(b.ducks);\n  for (const [who, duck] of Object.entries(ducks)) {\n    const old = a.ducks[who] ?? duck;\n    duck.x = old.x + (duck.x - old.x) * part;\n    duck.y = old.y + (duck.y - old.y) * part;\n  }\n  return ducks;\n}"
           },
           "highlight": [
             {
-              "label": "Connect Menu",
-              "box": [76.67, 81.27, 23.18, 4.91]
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-5-s1-5.jpg",
+              "caption": ["Between two places"]
             }
           ]
         },
         {
-          "action": "Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other.",
-          "where": "File ▸ Build And Run",
-          "image": "/learning/photo/unity/network-play.jpg",
-          "caption": [
-            "Left: the host. Right: the player who joined. They stand apart after the next lesson."
-          ]
-        }
-      ],
-      "check": "One window says “Hosting” and the other “Connected”. Both players start in the same place, so you see one capsule. The Hierarchy lists two. The next lesson moves them apart.",
-      "mistakes": [
-        {
-          "problem": "The second window stays on “Joining”.",
-          "fix": "Press H in the other window first. Both copies must be built from the same project."
-        },
-        {
-          "problem": "The Hierarchy shows no players.",
-          "fix": "Default Player Prefab is empty, or the prefab has no Network Object."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Start from the Third Person template and add a second Player Start.",
-          "where": "Place Actors ▸ search “Player Start”",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Make an empty level named Menu.",
-          "where": "File ▸ New Level ▸ Empty Level",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "In its Level Blueprint, press H to host and J to join.",
-          "where": "Toolbar ▸ Blueprints ▸ Open Level Blueprint",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Give each player a list with old places, and an own time.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-5-s1-6.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "Keyboard Event H\n  → Open Level (by Name) (Level Name = ThirdPersonMap, Options = listen)\nKeyboard Event J\n  → Open Level (by Name) (Level Name = 127.0.0.1)"
+            "lang": "javascript",
+            "text": "  const past = []; // The last places from the server\n  let time; // The moment that this player sees"
           },
           "highlight": [
             {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "client.js",
+              "box": [36.95, 5, 7.89, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-5-s1-7.jpg",
+              "caption": ["The past"]
             }
           ]
         },
         {
-          "action": "Set Number of Players to 2 and play. Press H in one window, then J in the other.",
-          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play Standalone",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        }
-      ],
-      "check": "Both windows show two characters.",
-      "mistakes": [
-        {
-          "problem": "The second player gets their own empty game.",
-          "fix": "The host must open the level with the option “listen”."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Make a scene player.tscn with one Sprite2D named Player and the picture icon.svg. Attach this script.",
-          "where": "Scene ▸ New Scene",
-          "image": "",
+          "action": "When news arrives, put it into the list. The time of the picture begins 250 milliseconds earlier.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-5-s1-8.jpg",
           "code": {
-            "lang": "gdscript",
-            "text": "extends Sprite2D\n\nfunc _ready():\n\tposition = Vector2(200 + 180 * get_index(), 300)"
-          }
-        },
-        {
-          "action": "Make a scene main.tscn: a Node named Main with a Node2D named Players, a MultiplayerSpawner, a VBoxContainer named Menu with the Buttons Host and Join, and a Label named Status.",
-          "where": "Scene dock ▸ +",
-          "image": "/learning/photo/godot/net-spawner.jpg",
-          "highlight": [
-            {
-              "label": "The nodes of Main",
-              "box": [0.56, 18.16, 21.11, 24.47]
-            }
-          ]
-        },
-        {
-          "action": "Set Spawn Path of the MultiplayerSpawner to Players. Add player.tscn to Auto Spawn List.",
-          "where": "Inspector ▸ MultiplayerSpawner ▸ Auto Spawn List",
-          "image": "/learning/photo/godot/net-spawner.jpg",
-          "highlight": [
-            {
-              "label": "MultiplayerSpawner",
-              "box": [78.33, 27.24, 20.83, 12.89]
-            }
-          ]
-        },
-        {
-          "action": "Attach this script to Main.",
-          "where": "Script editor",
-          "image": "/learning/photo/godot/net-script.jpg",
-          "code": {
-            "lang": "gdscript",
-            "text": "extends Node\n\nconst PORT := 7000\nconst PLAYER := preload(\"res://player.tscn\")\n\nfunc _ready():\n\t$Menu/Host.pressed.connect(host)\n\t$Menu/Join.pressed.connect(join)\n\tmultiplayer.peer_connected.connect(add_player)\n\tmultiplayer.peer_disconnected.connect(remove_player)\n\tmultiplayer.connected_to_server.connect(func(): $Status.text = \"Connected\")\n\nfunc host():\n\tvar peer := ENetMultiplayerPeer.new()\n\tif peer.create_server(PORT, 3) != OK:\n\t\t$Status.text = \"Port 7000 is already in use\"\n\t\treturn\n\tmultiplayer.multiplayer_peer = peer\n\t$Status.text = \"Hosting\"\n\t$Menu.hide()\n\tadd_player(1)\n\nfunc join():\n\tvar peer := ENetMultiplayerPeer.new()\n\tpeer.create_client(\"127.0.0.1\", PORT)\n\tmultiplayer.multiplayer_peer = peer\n\t$Status.text = \"Joining\"\n\t$Menu.hide()\n\nfunc add_player(id: int):\n\tif not multiplayer.is_server(): return\n\tvar player := PLAYER.instantiate()\n\tplayer.name = str(id)\n\t$Players.add_child(player)\n\nfunc remove_player(id: int):\n\tif multiplayer.is_server() and $Players.has_node(str(id)):\n\t\t$Players.get_node(str(id)).queue_free()"
+            "lang": "javascript",
+            "text": "    if (message.type === \"world\" && message.number > newest) {\n      newest = message.number;\n      me.crumbs = message.news.crumbs;\n      past.push({ time: message.number * STEP, ducks: message.news.ducks });\n      if (past.length > 20) past.shift();\n      // The picture is always a little late.\n      time ??= message.number * STEP - LATE;\n    }"
           },
           "highlight": [
             {
-              "label": "Script editor",
-              "box": [38.89, 17.24, 38.61, 69.47]
+              "label": "Into the list",
+              "box": [33.36, 74.03, 52.27, 15.28]
             }
           ]
         },
         {
-          "action": "Turn on two instances and run. Press Host in one window and Join in the other.",
-          "where": "Debug ▸ Customize Run Instances… ▸ Enable Multiple Instances",
-          "image": "/learning/photo/godot/network-play.jpg",
-          "caption": ["Left: the host. Right: the player who joined."]
-        }
-      ],
-      "check": "Both windows show two players next to each other.",
-      "mistakes": [
-        {
-          "problem": "“Port 7000 is already in use” appears.",
-          "fix": "You pressed Host in both windows. Press Join in the second one."
+          "action": "In me.step, let the time go on, and show the ducks of this time.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-5-s1-9.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  me.step = () => {\n    if (time !== undefined) {\n      time += STEP;\n      me.ducks = between(past, time);\n    }"
+          },
+          "highlight": [
+            {
+              "label": "The ducks of this time",
+              "box": [33.36, 31.25, 25.39, 12.22]
+            }
+          ]
         },
         {
-          "problem": "The second window says “Connected” but shows no players.",
-          "fix": "Add player.tscn to Auto Spawn List and set Spawn Path to Players."
+          "action": "Save, and load the page again.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-5-s1-10.jpg",
+          "see": "All ducks glide. They are only a little behind the server.",
+          "highlight": [
+            {
+              "label": "Two Ducks",
+              "box": [27.58, 5, 9.38, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-5-s1-11.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-5-s1-12.jpg",
+              "caption": ["They glide"]
+            }
+          ]
+        }
+      ],
+      "check": "Set the delay to 250 ms and the loss to 20%. Then change LATE to 50, and to 400. Which one is the best for a slow network?",
+      "mistakes": [
+        {
+          "problem": "past.at(...) is undefined.",
+          "fix": "time may only be set after something was put into the list."
+        },
+        {
+          "problem": "It still jumps sometimes.",
+          "fix": "Several messages in a row were lost. A larger LATE helps, but then you see the others later."
         }
       ]
     }
@@ -333,41 +175,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "The second window joins 127.0.0.1. What does that address mean?",
+      "prompt": "The server sends ten times in a second. Why is a LATE of 50 ms too short?",
       "options": [
-        "This same computer",
-        "The fastest server nearby",
-        "Every computer in the world"
+        "The next message is often not there yet",
+        "The ducks would swim too fast",
+        "The server would have to send more"
       ],
       "correct": 0,
-      "explanation": "127.0.0.1 always means “this computer”. To join another computer, you use its address instead.",
-      "review": 3
+      "explanation": "There are 100 ms between two messages. You can only draw a line when you know both ends.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Open Level (by Name)?",
+      "prompt": "In VS Code, where do you find between?",
       "options": [
-        "Content Browser ▸ Add ▸ Blueprint Class ▸ Actor",
-        "Event Graph ▸ Right-click ▸ Open Level (by Name)",
-        "Content Browser ▸ Add ▸ Input ▸ Input Action"
+        "Explorer ▸ client.js ▸ between",
+        "Explorer ▸ server.js ▸ move",
+        "Explorer ▸ client.js ▸ ping"
       ],
-      "correct": 1,
-      "explanation": "Unreal: Event Graph ▸ Right-click ▸ Open Level (by Name). It is in the Level Blueprint.",
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ client.js ▸ between. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Install Netcode for GameObjects.",
-        "Add an empty object named NetworkManager. Give it a Network Manager and choose Unity Transport under Select transport.",
-        "Add a Capsule named Player with a Network Object. Drag it into the Project window to make a prefab, then delete it from the scene.",
-        "Drag the Player prefab into Default Player Prefab."
+        "Open the page, and look at duck A.",
+        "In client.js, add between at the top. It looks for the two messages before and after a time, and calculates the place in the middle.",
+        "Give each player a list with old places, and an own time.",
+        "When news arrives, put it into the list. The time of the picture begins 250 milliseconds earlier."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Install Netcode for GameObjects. 2. Add an empty object named NetworkManager. Give it a Network Manager and choose Unity Transport under Select transport. 3. Add a Capsule named Player with a Network Object. Drag it into the Project window to make a prefab, then delete it from the scene. 4. Drag the Player prefab into Default Player Prefab.",
+      "explanation": "In VS Code: 1. Open the page, and look at duck A. 2. In client.js, add between at the top. It looks for the two messages before and after a time, and calculates the place in the middle. 3. Give each player a list with old places, and an own time. 4. When news arrives, put it into the list. The time of the picture begins 250 milliseconds earlier.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-5-s1.zip"
 }

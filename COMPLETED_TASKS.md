@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 097 (31 December 2026)
+
+**Multiplayer Basics is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Visual Studio Code. Two players and their server run in one page, with a network that can be made slow, lossy or cut off by a button. So one computer is enough, and nothing goes through the internet.
+- It replaces eight lessons for several engines, which had no videos. Their tested steps for Unity are kept in the Git history for a course about Unity. A real network in Godot is taught in Multiplayer in Godot.
+- An introduction, 4 chapters, a final test and a final project. This is the 40th complete course.
+
 ## Checkpoint 096 (31 December 2026)
 
 **Optimization & Performance is complete**

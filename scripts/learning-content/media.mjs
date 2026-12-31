@@ -3,13 +3,13 @@
 // `caption` lines are numbered to match them. A step left as null keeps no photo.
 // build.mjs merges this map into the generated items by id.
 import { wherePicture } from "../art/make-where.mjs";
-import mediaNet from "./media-net.mjs";
 import blender from "./tutorials-blender.mjs";
 import csharp from "./tutorials-csharp.mjs";
 import portfolio from "./tutorials-portfolio.mjs";
 import publishing from "./tutorials-publishing.mjs";
 import pixels from "./tutorials-pixels.mjs";
 import speed from "./tutorials-speed.mjs";
+import ducks from "./tutorials-ducks.mjs";
 import art2d from "./tutorials-art-2d.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
@@ -103,7 +103,6 @@ const unrealPlay = photo(
 );
 
 export const media = {
-  ...mediaNet,
   ...mediaOfVideos("vscode", {
     ...vscode,
     ...ownEngine,
@@ -112,6 +111,7 @@ export const media = {
     ...publishing,
     ...pixels,
     ...speed,
+    ...ducks,
   }),
   ...mediaOfVideos("audacity", audacity),
   ...mediaOfVideos("planner", planning),

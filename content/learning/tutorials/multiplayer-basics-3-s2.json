@@ -1,338 +1,202 @@
 {
   "id": "multiplayer-basics-3-s2",
   "kind": "tutorial",
-  "title": "Test latency: Test and improve",
+  "title": "The way takes time: Lost and too late",
   "parent": "multiplayer-basics-3",
   "order": 2,
   "what": {
-    "goal": "Test your “test with latency” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested test with latency result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/level-crate.jpg",
+    "goal": "Give each message of the world a number, and leave out old ones.",
+    "why": "Messages can overtake each other, or get lost. Then an old place arrives after a new one, and the duck jumps back.",
+    "result": "Ducks that never swim backwards by mistake.",
+    "image": "/learning/tasks/multiplayer-basics-3-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Test latency: Test with latency"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no network simulation. Closest alternative: note how a 150 ms delay would affect each action in your game.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
+      "name": "number",
+      "breadcrumb": [["Explorer", "client.js", "newest"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-3-s2-6.jpg",
+      "notes": "In the internet, UDP works like this: fast, but without a promise. TCP repeats lost messages and keeps the order. For this, all others have to wait.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Using_data_channels",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "A number",
+          "box": [33.36, 33.89, 8.28, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": false,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "Godot has no direct equivalent for this task. Godot has no built-in latency simulator. Closest alternative: an OS-level tool (e.g. clumsy on Windows) or a timer that delays applying received state.",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The game stays playable at 150 ms.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open the page, and set the delay to 250 ms. Look closely at the duck A.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s2-1.jpg",
+          "see": "It trembles. Not all dots are equally fast, and some overtake others.",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
             }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game stays playable at 150 ms.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s2-2.jpg",
+              "caption": ["Open in Integrated Browser"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s2-3.jpg",
+              "caption": ["Delay"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in NetworkManager ▸ Start Host.",
-          "where": "NetworkManager ▸ Start Host",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "In server.js, give the server a number that counts its steps.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const server = {\n  ducks: {},\n  keys: {},\n  crumbs: [],\n  points: {},\n  text: \"\",\n  number: 0,\n};"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "server.js",
+              "box": [4.14, 37.78, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s2-6.jpg",
+              "caption": ["A number"]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
+          "action": "Let it grow at the beginning of serverStep.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s2-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function serverStep() {\n  server.number += 1;"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The game stays playable at 150 ms.",
-      "mistakes": [
-        {
-          "problem": "Movement jitters.",
-          "fix": "Interpolate remote players' positions."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The game remains playable with emulated latency.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
+              "label": "One more",
+              "box": [33.36, 89.31, 14.45, 3.06]
             }
           ]
         },
         {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Send it with the world.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s2-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    send(\"server\", who, { type: \"world\", number: server.number, news });"
+          },
           "highlight": [
             {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "Sent along",
+              "box": [33.36, 86.25, 49.45, 3.06]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The game remains playable with emulated latency.",
+          "action": "In client.js, remember the newest number, and only take over news that is newer.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s2-9.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (message.type === \"world\" && message.number > newest) {\n      newest = message.number;\n      Object.assign(me, message.news);\n    }"
+          },
           "highlight": [
             {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
             {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s2-10.jpg",
+              "caption": ["Only newer news"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Editor Preferences.",
-          "where": "Editor Preferences",
-          "image": "/learning/photo/unreal/editor-preferences.jpg",
+          "action": "Above, make the variable newest.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s2-11.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  let newest = 0; // The number of the last news"
+          },
           "highlight": [
             {
-              "label": "Editor Preferences",
-              "box": [17.38, 17.24, 64.77, 61.06]
+              "label": "The newest one",
+              "box": [33.36, 27.78, 32.97, 3.06]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Save, load the page again, and set 250 ms.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s2-12.jpg",
+          "see": "The duck does not tremble any more.",
           "highlight": [
             {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "Two Ducks",
+              "box": [27.58, 5, 9.38, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s2-13.jpg",
+              "caption": ["Reload"]
+            }
+          ]
+        },
+        {
+          "action": "Press Lost, too. One of five messages disappears now.",
+          "where": "Browser tab ▸ Lost: 20%",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s2-14.jpg",
+          "see": "Red dots end on the way. The duck hardly cares.",
+          "highlight": [
+            {
+              "label": "Lost: 20%",
+              "box": [41.41, 64.58, 3.13, 5.56]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s2-15.jpg",
+              "caption": ["Red ones get lost"]
             }
           ]
         }
       ],
-      "check": "The game remains playable with emulated latency.",
+      "check": "Why does a lost place do no harm here? Because the next one comes a sixtieth of a second later.",
       "mistakes": [
         {
-          "problem": "No delay felt.",
-          "fix": "Apply emulation to Everyone, not just the server."
+          "problem": "Nothing moves any more.",
+          "fix": "The number has to be in the message, and newest must begin with 0."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The game is playable with 150 ms delay.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The game is playable with 150 ms delay."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The game is playable with 150 ms delay.",
-      "mistakes": [
-        {
-          "problem": "Teleporting players.",
-          "fix": "Interpolate toward received positions."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "It still trembles.",
+          "fix": "newest must be set to message.number inside of the bracket."
         }
       ]
     }
@@ -340,41 +204,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unity, what should you see when “test with latency” works?",
+      "prompt": "News number 41 arrives after number 43. What does the player do with it?",
       "options": [
-        "Movement jitters.",
-        "Space jumps once per press, not in mid-air.",
-        "The game stays playable at 150 ms."
+        "Throws it away",
+        "Shows it, because it is new to the player",
+        "Asks the server for 42"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The game stays playable at 150 ms.",
+      "correct": 0,
+      "explanation": "It says how the world was before 43.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
+      "prompt": "In VS Code, where do you find number?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play"
+        "Explorer ▸ client.js ▸ correct",
+        "Explorer ▸ server.js ▸ leave",
+        "Explorer ▸ client.js ▸ newest"
       ],
       "correct": 2,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
-      "review": 2
+      "explanation": "VS Code: Explorer ▸ client.js ▸ newest. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Open the page, and set the delay to 250 ms. Look closely at the duck A.",
+        "In server.js, give the server a number that counts its steps.",
+        "Let it grow at the beginning of serverStep.",
+        "Send it with the world."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Open the page, and set the delay to 250 ms. Look closely at the duck A. 2. In server.js, give the server a number that counts its steps. 3. Let it grow at the beginning of serverStep. 4. Send it with the world.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-3-s2.zip"
 }

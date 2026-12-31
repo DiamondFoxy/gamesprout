@@ -1,342 +1,175 @@
 {
   "id": "multiplayer-basics-1-s2",
   "kind": "tutorial",
-  "title": "Establish authority: Test and improve",
+  "title": "Three programs: Everybody sees everybody",
   "parent": "multiplayer-basics-1",
   "order": 2,
   "what": {
-    "goal": "Test your “decide who has authority” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested decide who has authority result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/level-crate.jpg",
+    "goal": "Send your own place to the server, and let the server tell it to all others.",
+    "why": "The server is the only one who knows both players. So it has to spread the news.",
+    "result": "Three ponds with two ducks each, that all move.",
+    "image": "/learning/tasks/multiplayer-basics-1-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Establish authority: Decide who has authority"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no multiplayer. Closest alternative: write down which values a server would own (score, health) and which a player may control (input).",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
+      "name": "world",
+      "breadcrumb": [["Explorer", "server.js", "serverStep"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-1-s2-1.jpg",
+      "notes": "The way over the server looks longer than a direct one. But each player only needs one connection, and there is one place that can look after the rules.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "client.js",
+          "box": [4.14, 16.39, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Clients see the server's score and can't change it locally.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "In client.js, send your own place at the end of each step.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s2-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (keys.x) duck.look = keys.x;\n    send(name, \"server\", { type: \"place\", duck });"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s2-2.jpg",
+              "caption": ["My place"]
             }
           ]
         },
         {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "In server.js, remember the place that a player sends.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  if (message.type === \"place\") server.ducks[from] = message.duck;"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "server.js",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s2-4.jpg",
+              "caption": ["A place arrives"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Clients see the server's score and can't change it locally.",
+          "action": "Let serverStep send all ducks to everybody.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Everybody gets the news.\nfunction serverStep() {\n  for (const who of Object.keys(server.ducks))\n    send(\"server\", who, { type: \"world\", ducks: server.ducks });\n}"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "The news",
+              "box": [33.36, 49.17, 43.98, 15.28]
+            }
+          ]
+        },
+        {
+          "action": "In client.js, take over the other ducks. Your own one is already right.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s2-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  listen(name, (message) => {\n    if (message.type === \"welcome\") me.ducks[name] = message.duck;\n    if (message.type === \"world\")\n      for (const [who, duck] of Object.entries(message.ducks))\n        if (who !== name) me.ducks[who] = duck;\n  });"
+          },
+          "highlight": [
+            {
+              "label": "client.js",
+              "box": [27.58, 5, 7.89, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s2-7.jpg",
+              "caption": ["The others"]
+            }
+          ]
+        },
+        {
+          "action": "Save, load the page again, and use the arrow keys.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s2-8.jpg",
+          "see": "Your duck swims in all three ponds. The dots above are the messages.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s2-9.jpg",
+              "caption": ["Open in Integrated Browser"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s2-10.jpg",
+              "caption": ["Messages"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in NetworkManager ▸ Start Host.",
-          "where": "NetworkManager ▸ Start Host",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Now press Player B cheats.",
+          "where": "Browser tab ▸ Player B cheats",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s2-11.jpg",
+          "see": "The duck is suddenly somewhere else, and everybody believes it.",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Player B cheats",
+              "box": [49.45, 64.58, 3.13, 5.56]
             }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Clients see the server's score and can't change it locally.",
-      "mistakes": [
-        {
-          "problem": "Client changes are lost.",
-          "fix": "Clients must ask the server (an RPC) to change shared state."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Only the server changes the score.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Only the server changes the score.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s2-12.jpg",
+              "caption": ["It believes everything"]
             }
           ]
         }
       ],
-      "check": "Only the server changes the score.",
+      "check": "Yellow dots go to the server, and green ones to the players. How many green ones are there for one step?",
       "mistakes": [
         {
-          "problem": "Score differs per player.",
-          "fix": "Make Score replicated."
+          "problem": "My own duck trembles.",
+          "fix": "You also take over your own duck from the news. The line with who !== name prevents this."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Only the server changes score.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Only the server changes score."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "Only the server changes score.",
-      "mistakes": [
-        {
-          "problem": "Both change score.",
-          "fix": "Gate changes with is_server()."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Only one of the players sees both.",
+          "fix": "The server must send to every name, and not only to the one who just wrote."
         }
       ]
     }
@@ -344,41 +177,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “decide who has authority” works?",
+      "prompt": "Four players and a server. How many connections does each player need?",
       "options": [
-        "Both change score.",
-        "player.tscn has the body with sprite and shape children, and no warning icon.",
-        "Only the server changes score."
+        "One, to the server",
+        "Three, one to each other player",
+        "Four"
       ],
-      "correct": 2,
-      "explanation": "Expected result: Only the server changes score.",
+      "correct": 0,
+      "explanation": "The server passes everything on.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In VS Code, where do you find world?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play"
+        "Explorer ▸ server.js ▸ move",
+        "Explorer ▸ client.js ▸ ping",
+        "Explorer ▸ server.js ▸ serverStep"
       ],
-      "correct": 1,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ server.js ▸ serverStep. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "In client.js, send your own place at the end of each step.",
+        "In server.js, remember the place that a player sends.",
+        "Let serverStep send all ducks to everybody.",
+        "In client.js, take over the other ducks. Your own one is already right."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. In client.js, send your own place at the end of each step. 2. In server.js, remember the place that a player sends. 3. Let serverStep send all ducks to everybody. 4. In client.js, take over the other ducks. Your own one is already right.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-1-s2.zip"
 }

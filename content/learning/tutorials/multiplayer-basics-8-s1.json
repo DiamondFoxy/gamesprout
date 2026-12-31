@@ -1,337 +1,229 @@
 {
   "id": "multiplayer-basics-8-s1",
   "kind": "tutorial",
-  "title": "Handle a lost connection: Survive a lost connection",
+  "title": "A round for two: Ready, steady, go",
   "parent": "multiplayer-basics-8",
   "order": 1,
   "what": {
-    "goal": "Show a message and go back to the menu when a player leaves, the host closes the game, or nobody answers.",
-    "why": "Connections break all the time. Without a message, the game just freezes and the player does not know why.",
-    "result": "A clear message, a clean menu, and the choice to host or join again.",
-    "image": "/learning/photo/godot/lost-play.jpg",
+    "goal": "Build a round with a lobby, three seconds to breathe, twenty seconds of play and a winner.",
+    "why": "Until now, everybody plays from the moment of arrival. A fair game begins for all at the same time.",
+    "result": "A whole game for two.",
+    "image": "/learning/tasks/multiplayer-basics-8-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 20,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Make a lobby"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "network play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no network play. Closest alternative: write three short messages for: you left, the host left, and no host was found.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "OnClientStopped",
-      "breadcrumb": [["Code editor", "NetworkManager.OnClientStopped"]],
-      "panel": "Code editor and Inspector",
-      "image": "/learning/photo/unity/netcode-manager.jpg",
-      "notes": "",
+      "name": "round",
+      "breadcrumb": [["Explorer", "round.js", "enter"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-8-s1-1.jpg",
+      "notes": "A change of phase goes to everybody inside of the normal news. So a lost message does no harm, and somebody who comes back knows at once what is going on.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/components/core/networkmanager.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
       "highlight": [
         {
-          "label": "Lost Connection",
-          "box": [76.67, 87.07, 23.18, 2.45]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Event NetworkError",
-      "breadcrumb": [
-        ["Game Instance", "Event Graph", "Right-click", "Event NetworkError"]
-      ],
-      "panel": "Game Instance Blueprint",
-      "image": "/learning/photo/unreal/level-crate.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/Engine/UGameInstance?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level viewport",
-          "box": [0, 8.91, 79.77, 56.47]
-        },
-        {
-          "label": "Outliner",
-          "box": [79.88, 8.76, 20.12, 25.14]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "server_disconnected",
-      "breadcrumb": [["Script editor"]],
-      "panel": "Script editor",
-      "image": "/learning/photo/godot/net-connection-script.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_multiplayerapi.html",
-      "highlight": [
-        {
-          "label": "Script editor",
-          "box": [38.89, 17.24, 38.61, 69.47]
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
         }
       ]
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create a script named LostConnection and add it to the NetworkManager object, below Network Manager.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/netcode-manager.jpg",
+          "action": "Make the file round.js. A round is always in one of four phases, and enter is the only way into another one.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-1.jpg",
           "code": {
-            "lang": "csharp",
-            "text": "using Unity.Netcode;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\nusing UnityEngine.SceneManagement;\n\npublic class LostConnection : MonoBehaviour\n{\n    NetworkManager network;\n    string message = \"\";\n\n    void Start()\n    {\n        network = GetComponent<NetworkManager>();\n        // The first scene has a second copy when we come back to it.\n        if (NetworkManager.Singleton != network) Destroy(gameObject);\n        else network.OnClientStopped += Stopped;\n    }\n\n    void Update()\n    {\n        if (network.IsListening && Keyboard.current.lKey.wasPressedThisFrame)\n            network.Shutdown();\n    }\n\n    void Stopped(bool wasHost)\n    {\n        message = wasHost ? \"You closed the game\" : \"The connection ended\";\n        SceneManager.LoadScene(0);\n    }\n\n    void OnGUI()\n    {\n        var text = network.IsListening ? \"L = leave\" : message;\n        GUI.Label(new Rect(10, 70, 300, 30), text);\n    }\n}"
+            "lang": "javascript",
+            "text": "// A round: everybody is ready, three seconds to breathe, twenty seconds to play.\nconst round = { phase: \"lobby\", ready: new Set(), end: 0 };\n\nfunction ready(who) {\n  if (round.phase === \"end\") enter(\"lobby\");\n  if (round.phase !== \"lobby\") return;\n  round.ready.add(who);\n  const all = Object.keys(server.ducks);\n  if (all.length > 1 && all.every((one) => round.ready.has(one)))\n    enter(\"count\", 3);\n}\n\nfunction enter(phase, seconds = 0) {\n  round.phase = phase;\n  round.end = now + seconds * 1000;\n  if (phase === \"lobby\") round.ready.clear();\n  if (phase === \"count\")\n    for (const who of Object.keys(server.points)) server.points[who] = 0;\n}\n\n// Only the server has a clock for the round.\nfunction roundStep() {\n  if (round.phase === \"count\" && now >= round.end) enter(\"play\", 20);\n  if (round.phase === \"play\" && now >= round.end) enter(\"end\");\n}\n\n// What stands below the pond of every player\nfunction sign() {\n  const left = Math.ceil((round.end - now) / 1000);\n  if (round.phase === \"count\") return `starts in ${left}`;\n  if (round.phase === \"play\") return `${server.text}, ${left} s`;\n  if (round.phase === \"lobby\") return `Space: ready (${round.ready.size})`;\n  const [first, second] = Object.entries(server.points).sort(\n    (a, b) => b[1] - a[1],\n  );\n  if (first[1] === second?.[1]) return \"Nobody wins\";\n  return `${first[0]} wins, ${server.text}`;\n}"
           },
           "highlight": [
             {
-              "label": "Lost Connection",
-              "box": [76.67, 87.07, 23.18, 2.45]
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s1-2.jpg",
+              "caption": ["The only way"]
             }
           ]
         },
         {
-          "action": "Set Max Connect Attempts to 5. A game without a host then gives up after about 5 seconds instead of a minute.",
-          "where": "Inspector ▸ Unity Transport ▸ Max Connect Attempts",
-          "image": "/learning/photo/unity/netcode-transport.jpg",
-          "highlight": [
-            {
-              "label": "Max Connect Attempts",
-              "box": [76.67, 31.1, 23.18, 2.45]
-            }
-          ]
-        },
-        {
-          "action": "Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other.",
-          "where": "File ▸ Build And Run",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Press L in the host window. Then host and join again.",
-          "where": "Game view",
-          "image": "/learning/photo/unity/lost-play.jpg",
-          "caption": ["Both games are back in the first scene."]
-        },
-        {
-          "action": "Close both games. Start one and press J, with no host running.",
-          "where": "Game view",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        }
-      ],
-      "check": "Each time you are back in the first scene with a message, and H and J work again.",
-      "mistakes": [
-        {
-          "problem": "After coming back, players do not appear.",
-          "fix": "There are two Network Managers. Keep the lines in Awake that remove the second one."
-        },
-        {
-          "problem": "When the host crashes, the other player waits.",
-          "fix": "That is normal. The game cannot know at once, so it waits for Disconnect Timeout: 30 seconds unless you change it."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Make a Game Instance Blueprint with a Text named Message, and choose it in the project settings.",
-          "where": "Edit ▸ Project Settings ▸ Maps & Modes ▸ Game Instance Class",
-          "image": "/learning/photo/unreal/project-settings.jpg",
-          "highlight": [
-            {
-              "label": "Project Settings",
-              "box": [17.38, 17.24, 64.77, 61.06]
-            }
-          ]
-        },
-        {
-          "action": "Store a message when the network fails, then open the menu.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "In index.html, load it before server.js.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-3.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "Event NetworkError\n  → Set Message (“The connection ended”)\n  → Open Level (by Name) (Menu)"
+            "lang": "html",
+            "text": "    <script src=\"rules.js\"></script>\n    <script src=\"round.js\"></script>\n    <script src=\"server.js\"></script>"
           },
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
             {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s1-4.jpg",
+              "caption": ["New script"]
             }
           ]
         },
         {
-          "action": "In the Menu level, show the message.",
-          "where": "Level Blueprint",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "In server.js, answer to ready instead of ping.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-5.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "Event BeginPlay → Get Game Instance → Cast to BP_GameInstance\n  → Print String (Message)"
+            "lang": "javascript",
+            "text": "  if (message.type === \"ready\" && isNew(from, message.id)) ready(from);"
           },
           "highlight": [
             {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
+              "label": "server.js",
+              "box": [4.14, 43.89, 22.66, 3.06]
+            }
+          ],
+          "more": [
             {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s1-6.jpg",
+              "caption": ["Ready"]
             }
           ]
         },
         {
-          "action": "In the Game Mode, print a line in Event OnLogout, so the host sees who left.",
-          "where": "Event Graph ▸ Right-click ▸ Event OnLogout",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "At the beginning of serverStep, look at the clock of the round.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function serverStep() {\n  server.number += 1;\n  roundStep();"
+          },
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "label": "The clock",
+              "box": [33.36, 89.31, 9.61, 3.06]
             }
           ]
         },
         {
-          "action": "Play with 2 players and close the host window.",
-          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play Standalone",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Below, only count crumbs while the game is played.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (crumb >= 0 && round.phase === \"play\") eat(who, crumb);"
+          },
           "highlight": [
             {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
+              "label": "Only in the game",
+              "box": [33.36, 86.25, 42.58, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Send the phase and the line of text with the news.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-9.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  const news = rounded({ ducks, crumbs, phase: round.phase, sign: sign() });"
+          },
+          "highlight": [
+            {
+              "label": "The sign",
+              "box": [33.36, 86.25, 52.27, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "In client.js, take over both.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-10.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "      me.phase = message.news.phase;\n      me.text = message.news.sign;"
+          },
+          "highlight": [
+            {
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s1-11.jpg",
+              "caption": ["Phase and text"]
+            }
+          ]
+        },
+        {
+          "action": "Only swim while the game is played. Outside of it, Space means: I am ready. The lines with asked and ping are not needed any more.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-12.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "      const keys = me.phase === \"play\" ? keysOf(name) : { x: 0, y: 0 };\n      const order = { type: \"keys\", number: ++orders, keys };\n      send(name, \"server\", order);\n      waiting.push(order);\n      move(me.own, order.keys);\n      Object.assign(me.ducks[name], me.own);\n    }\n    if (pressed(name)) {\n      const type = me.phase === \"play\" ? \"splash\" : \"ready\";\n      open.push({ type, id: ++last, time });\n    }"
+          },
+          "highlight": [
+            {
+              "label": "Swim, or ready",
+              "box": [33.36, 83.19, 48.83, 6.11]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s1-13.jpg",
+              "caption": ["Swim, or ready"]
+            }
+          ]
+        },
+        {
+          "action": "Save everything, load the page again, and press Space.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-8-s1-14.jpg",
+          "see": "Player A gets ready, too. Three seconds later, the game begins. Collect crumbs, and splash!",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s1-15.jpg",
+              "caption": ["Open in Integrated Browser"]
             },
             {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
+              "image": "/learning/photo/vscode/multiplayer-basics-8-s1-16.jpg",
+              "caption": ["Waiting for A"]
             }
           ]
         }
       ],
-      "check": "The other window goes back to the menu and shows the message.",
+      "check": "Play a round with 250 ms and 20% loss. It is not perfect, but it is still a game.",
       "mistakes": [
         {
-          "problem": "The message is empty.",
-          "fix": "Keep it in the Game Instance. Everything in a level is gone when a new level opens."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Open the main.tscn from “Connect two players”, with network.gd. Add a Button named Leave and a Node named Connection to Main.",
-          "where": "Scene dock ▸ +",
-          "image": "/learning/photo/godot/net-connection.jpg",
-          "highlight": [
-            {
-              "label": "Leave and Connection",
-              "box": [0.56, 42.63, 21.11, 7.37]
-            }
-          ]
+          "problem": "The round never begins.",
+          "fix": "Both players have to be ready. Player A presses the key every four seconds."
         },
         {
-          "action": "Attach this script to Connection.",
-          "where": "Script editor",
-          "image": "/learning/photo/godot/net-connection-script.jpg",
-          "code": {
-            "lang": "gdscript",
-            "text": "extends Node\n\nfunc _ready():\n\t$\"../Leave\".pressed.connect(func(): stop(\"You left the game\"))\n\tmultiplayer.connection_failed.connect(stop.bind(\"No host found\"))\n\tmultiplayer.server_disconnected.connect(stop.bind(\"The host left the game\"))\n\nfunc stop(message: String):\n\tmultiplayer.multiplayer_peer.close()\n\tmultiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()\n\tfor player in $\"../Players\".get_children(): player.queue_free()\n\t$\"../Status\".text = message\n\t$\"../Menu\".show()"
-          },
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [38.89, 17.24, 38.61, 69.47]
-            }
-          ]
-        },
-        {
-          "action": "Run two instances, host and join. Press Leave in the host window.",
-          "where": "Debug ▸ Customize Run Instances… ▸ Enable Multiple Instances",
-          "image": "/learning/photo/godot/lost-play.jpg",
-          "caption": [
-            "The host pressed Leave. Both windows are back at the menu."
-          ]
-        },
-        {
-          "action": "Host and join again. Now press Leave in the other window.",
-          "where": "Game window",
-          "image": ""
-        },
-        {
-          "action": "Close both. Run one instance and press Join, with no host.",
-          "where": "Run bar ▸ Run Project (F5)",
-          "image": ""
-        }
-      ],
-      "check": "Each time you see a message and the menu, and you can host or join again.",
-      "mistakes": [
-        {
-          "problem": "“No host found” takes half a minute.",
-          "fix": "That is how long Godot keeps trying. Start your own Timer and call stop() if you want to give up sooner."
-        },
-        {
-          "problem": "When the host crashes, the other player waits a few seconds.",
-          "fix": "That is normal. A crashed game cannot say goodbye, so the other side has to notice the silence."
+          "problem": "The time is different in both ponds.",
+          "fix": "Only the server may have a clock. The players just show its text."
         }
       ]
     }
@@ -339,41 +231,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why does the game notice a crashed host later than a host who presses Leave?",
+      "prompt": "Who decides that the round is over?",
       "options": [
-        "A crashed game cannot send a goodbye, so the others wait for an answer",
-        "Crashed games use a slower port",
-        "The game first saves the match"
+        "The server, and it tells everybody",
+        "The player with the most points",
+        "Each player, when the own clock says so"
       ],
       "correct": 0,
-      "explanation": "Leaving sends a message at once. After a crash there is only silence, and the game waits a while before it gives up.",
-      "review": 3
+      "explanation": "Two clocks are never quite the same.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find server_disconnected?",
+      "prompt": "In VS Code, where do you find round?",
       "options": [
-        "Project ▸ Project Settings ▸ Input Map",
-        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D",
-        "Script editor"
+        "Explorer ▸ round.js ▸ enter",
+        "Explorer ▸ client.js ▸ correct",
+        "Explorer ▸ server.js ▸ leave"
       ],
-      "correct": 2,
-      "explanation": "Godot: Script editor. It is in the Script editor.",
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ round.js ▸ enter. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Make a Game Instance Blueprint with a Text named Message, and choose it in the project settings.",
-        "Store a message when the network fails, then open the menu.",
-        "In the Menu level, show the message.",
-        "In the Game Mode, print a line in Event OnLogout, so the host sees who left."
+        "Make the file round.js. A round is always in one of four phases, and enter is the only way into another one.",
+        "In index.html, load it before server.js.",
+        "In server.js, answer to ready instead of ping.",
+        "At the beginning of serverStep, look at the clock of the round."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Make a Game Instance Blueprint with a Text named Message, and choose it in the project settings. 2. Store a message when the network fails, then open the menu. 3. In the Menu level, show the message. 4. In the Game Mode, print a line in Event OnLogout, so the host sees who left.",
+      "explanation": "In VS Code: 1. Make the file round.js. A round is always in one of four phases, and enter is the only way into another one. 2. In index.html, load it before server.js. 3. In server.js, answer to ready instead of ping. 4. At the beginning of serverStep, look at the clock of the round.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-8-s1.zip"
 }

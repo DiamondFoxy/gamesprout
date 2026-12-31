@@ -1,260 +1,181 @@
 {
   "id": "multiplayer-basics-1-s1",
   "kind": "tutorial",
-  "title": "Establish authority: Decide who has authority",
+  "title": "Three programs: Say hello to the server",
   "parent": "multiplayer-basics-1",
   "order": 1,
   "what": {
-    "goal": "Make the server decide the score so clients can't cheat it.",
-    "why": "If every player decides shared values, they disagree or cheat. One authority keeps the game fair.",
-    "result": "A score that only the server changes; clients see the server's value.",
-    "image": "/learning/photo/unreal/level-crate.jpg",
+    "goal": "Let each player send a first message, and let the server answer with a duck.",
+    "why": "Two programs share nothing by themselves. Everything that one knows about the other came in a message.",
+    "result": "Two players and a server that knows both ducks.",
+    "image": "/learning/tasks/multiplayer-basics-1-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "multiplayer",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no multiplayer. Closest alternative: write down which values a server would own (score, health) and which a player may control (input).",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "NetworkObject",
-      "breadcrumb": [
-        [
-          "Window",
-          "Package Manager",
-          "Unity Registry",
-          "Netcode for GameObjects"
-        ],
-        ["Inspector", "Add Component", "NetworkObject"]
-      ],
-      "panel": "Package Manager and Inspector",
-      "image": "/learning/photo/unity/package-manager.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs-multiplayer.unity3d.com/netcode/current/basics/networkobject/",
-      "highlight": [
-        {
-          "label": "Package Manager",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Has Authority",
-      "breadcrumb": [["Event Graph", "Right-click", "Switch Has Authority"]],
-      "panel": "Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
+      "name": "send and listen",
+      "breadcrumb": [["Explorer", "client.js", "makeClient"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-1-s1-1.jpg",
+      "notes": "In a real game, each part runs on another computer, and the texts travel through the internet. Here, all three live in one page, so that you see everything. The code thinks the same way.",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine?application_version=5.4",
+      "docs": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
       "highlight": [
         {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
+          "label": "index.html",
+          "box": [4.14, 19.44, 22.66, 3.06]
         }
       ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Multiplayer authority",
-      "breadcrumb": [["Script editor"], ["Debug", "Customize Run Instances…"]],
-      "panel": "Script editor and Debug menu",
-      "image": "/learning/where/godot-script-editor-and-debug-menu.svg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/networking/high_level_multiplayer.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Install Netcode for GameObjects.",
-          "where": "Window ▸ Package Manager ▸ Unity Registry ▸ Netcode for GameObjects",
-          "image": "/learning/photo/unity/package-manager.jpg",
+          "action": "Open the project. Click index.html with the right mouse button, and choose Open in Integrated Browser. Click into the page, and use the arrow keys.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s1-1.jpg",
+          "see": "Player A swims alone, and so does your player B. The server in the middle is empty.",
           "highlight": [
             {
-              "label": "Package Manager",
-              "box": [3.48, 13.51, 93.05, 79.31]
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s1-3.jpg",
+              "caption": ["Knows nobody"]
             }
           ]
         },
         {
-          "action": "Add a NetworkManager and NetworkObject.",
-          "where": "Inspector ▸ Add Component ▸ NetworkObject",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Look at net.js. send turns a message into text, and listen is called when a text arrives. This is the only way between the three.",
+          "where": "Explorer ▸ net.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s1-4.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "net.js",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s1-5.jpg",
+              "caption": ["Only text travels"]
             }
           ]
         },
         {
-          "action": "Only change score on the server.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "In client.js, do not make a duck any more. Say hello instead.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s1-6.jpg",
           "code": {
-            "lang": "csharp",
-            "text": "public class Score : NetworkBehaviour\n{\n    public NetworkVariable<int> value = new();\n    public void Add(int amount)\n    {\n        if (!IsServer) return; // server is the authority\n        value.Value += amount;\n    }\n}"
+            "lang": "javascript",
+            "text": "  const me = { name, ducks: {} };\n  send(name, \"server\", { type: \"hello\" });"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s1-7.jpg",
+              "caption": ["Hello"]
             }
           ]
         },
         {
-          "action": "Start Host and a Client to test.",
-          "where": "NetworkManager ▸ Start Host",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        }
-      ],
-      "check": "Clients see the server's score and can't change it locally.",
-      "mistakes": [
-        {
-          "problem": "Client changes are lost.",
-          "fix": "Clients must ask the server (an RPC) to change shared state."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Before changing score, add Switch Has Authority.",
-          "where": "Event Graph ▸ Right-click ▸ Switch Has Authority",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Change score only on Authority.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "In me.step, wait until there is a duck. Below, take the duck out of the answer.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s1-8.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "On Coin Collected → Switch Has Authority\n  Authority → Set Score (Score + 1)\n  Remote → (do nothing)"
+            "lang": "javascript",
+            "text": "  me.step = () => {\n    const duck = me.ducks[name];\n    if (!duck) return; // The server has not answered yet.\n    const keys = keysOf(name);\n    duck.x += keys.x * SPEED;\n    duck.y += keys.y * SPEED;\n    if (keys.x) duck.look = keys.x;\n  };\n\n  listen(name, (message) => {\n    if (message.type === \"welcome\") me.ducks[name] = message.duck;\n  });"
           },
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
+              "label": "The answer",
+              "box": [33.36, 36.94, 39.84, 3.06]
+            }
+          ],
+          "more": [
             {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s1-9.jpg",
+              "caption": ["The answer"]
             }
           ]
         },
         {
-          "action": "Play as Listen Server with 2 players.",
-          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play As Listen Server",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "In server.js, answer a hello. The server chooses the place.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s1-10.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "listen(\"server\", (message, from) => {\n  if (message.type === \"hello\") {\n    const place = Object.keys(server.ducks).length;\n    server.ducks[from] = { x: 60 + place * 120, y: 70, look: 1 };\n    send(\"server\", from, { type: \"welcome\", duck: server.ducks[from] });\n  }\n});"
+          },
           "highlight": [
             {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
+              "label": "server.js",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s1-11.jpg",
+              "caption": ["Welcome"]
+            }
+          ]
+        },
+        {
+          "action": "Save both files, and load the page again.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-1-s1-12.jpg",
+          "see": "The server shows two ducks. But they do not move there.",
+          "highlight": [
+            {
+              "label": "Two Ducks",
+              "box": [27.58, 5, 9.38, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s1-13.jpg",
+              "caption": ["Reload"]
             },
             {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
+              "image": "/learning/photo/vscode/multiplayer-basics-1-s1-14.jpg",
+              "caption": ["Two ducks"]
             }
           ]
         }
       ],
-      "check": "Only the server changes the score.",
+      "check": "Take the send line out of client.js for a moment. Nobody gets a duck. Put it back.",
       "mistakes": [
         {
-          "problem": "Score differs per player.",
-          "fix": "Make Score replicated."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Check multiplayer.is_server() before changing score.",
-          "where": "Script editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "func add_score(amount: int):\n\tif not multiplayer.is_server():\n\t\treturn\n\tscore += amount"
-          }
+          "problem": "The players stay empty.",
+          "fix": "Is the type of the message written the same on both sides? A computer sees hello and Hello as two words."
         },
         {
-          "action": "Run two instances.",
-          "where": "Debug ▸ Customize Run Instances…",
-          "image": ""
-        },
-        {
-          "action": "Host on one, join on the other.",
-          "where": "Run bar ▸ Run Project (F5)",
-          "image": ""
-        }
-      ],
-      "check": "Only the server changes score.",
-      "mistakes": [
-        {
-          "problem": "Both change score.",
-          "fix": "Gate changes with is_server()."
+          "problem": "Cannot read properties of undefined.",
+          "fix": "The first steps come before the answer. The line with return is missing."
         }
       ]
     }
@@ -262,40 +183,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Who should decide the shared score?",
+      "prompt": "Player A changes a variable in the own program. What does player B know about it?",
       "options": [
-        "The server (authority)",
-        "Each client on its own",
-        "Whoever has the fastest PC"
+        "Nothing, until a message arrives",
+        "The new value, at once",
+        "The new value, one picture later"
       ],
       "correct": 0,
-      "explanation": "One authority prevents disagreement and cheating.",
-      "review": 3
+      "explanation": "Programs on two computers have no common memory.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find Multiplayer authority?",
+      "prompt": "In VS Code, where do you find send and listen?",
       "options": [
-        "Project ▸ Export…",
-        "Project ▸ Export… ▸ Add… ▸ Web",
-        "Debug ▸ Customize Run Instances…"
+        "Explorer ▸ client.js ▸ makeClient",
+        "Explorer ▸ server.js ▸ leave",
+        "Explorer ▸ round.js ▸ enter"
       ],
-      "correct": 2,
-      "explanation": "Godot: Debug ▸ Customize Run Instances…. It is in the Script editor and Debug menu.",
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ client.js ▸ makeClient. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Before changing score, add Switch Has Authority.",
-        "Change score only on Authority.",
-        "Play as Listen Server with 2 players."
+        "Open the project. Click index.html with the right mouse button, and choose Open in Integrated Browser. Click into the page, and use the arrow keys.",
+        "Look at net.js. send turns a message into text, and listen is called when a text arrives. This is the only way between the three.",
+        "In client.js, do not make a duck any more. Say hello instead.",
+        "In me.step, wait until there is a duck. Below, take the duck out of the answer."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Before changing score, add Switch Has Authority. 2. Change score only on Authority. 3. Play as Listen Server with 2 players.",
+      "explanation": "In VS Code: 1. Open the project. Click index.html with the right mouse button, and choose Open in Integrated Browser. Click into the page, and use the arrow keys. 2. Look at net.js. send turns a message into text, and listen is called when a text arrives. This is the only way between the three. 3. In client.js, do not make a duck any more. Say hello instead. 4. In me.step, wait until there is a duck. Below, take the duck out of the answer.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-1-s1.zip"
 }

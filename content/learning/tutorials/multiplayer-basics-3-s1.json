@@ -1,247 +1,179 @@
 {
   "id": "multiplayer-basics-3-s1",
   "kind": "tutorial",
-  "title": "Test latency: Test with latency",
+  "title": "The way takes time: Measure the ping",
   "parent": "multiplayer-basics-3",
   "order": 1,
   "what": {
-    "goal": "Play your multiplayer game with 150 ms simulated latency and fix one thing that feels wrong.",
-    "why": "Your local test has no delay, but real players do. Simulating latency reveals jitter and lag early.",
-    "result": "A note of what broke at 150 ms and one fix you tested.",
-    "image": "/learning/photo/unreal/level-crate.jpg",
+    "goal": "Send the time to the server and back, and show how long the way takes.",
+    "why": "Until now, messages arrived at once. In the internet, they need between 10 and 300 milliseconds, there and back.",
+    "result": "The ping below each player.",
+    "image": "/learning/tasks/multiplayer-basics-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Replicate state"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "network simulation",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no network simulation. Closest alternative: note how a 150 ms delay would affect each action in your game.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Network Simulator",
-      "breadcrumb": [
-        ["Inspector", "Unity Transport", "Debug Simulator"],
-        ["Window", "Multiplayer", "Multiplayer Tools"]
-      ],
-      "panel": "Inspector (Unity Transport)",
-      "image": "/learning/photo/unity/package-manager.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs-multiplayer.unity3d.com/tools/current/tools-network-simulator/",
-      "highlight": [
-        {
-          "label": "Package Manager",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Network Emulation",
-      "breadcrumb": [
-        [
-          "Edit",
-          "Editor Preferences",
-          "Level Editor",
-          "Play",
-          "Multiplayer Options",
-          "Enable Network Emulation"
-        ]
-      ],
-      "panel": "Editor Preferences",
-      "image": "/learning/photo/unreal/editor-preferences.jpg",
-      "notes": "",
+      "name": "ping",
+      "breadcrumb": [["Explorer", "client.js", "ping"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-3-s1-14.jpg",
+      "notes": "The two clocks never have to be equal, because only one clock is used: the player's own. The ping changes from message to message. This is called jitter.",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-network-emulation-in-unreal-engine?application_version=5.4",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
       "highlight": [
         {
-          "label": "Editor Preferences",
-          "box": [17.38, 17.24, 64.77, 61.06]
+          "label": "The ping",
+          "box": [74.22, 58.75, 21.88, 3.61]
         }
       ]
-    },
-    "godot": {
-      "available": false,
-      "name": "Latency test",
-      "breadcrumb": [["Debug", "Customize Run Instances…"]],
-      "panel": "Debug menu",
-      "image": "/learning/where/godot-debug-menu.svg",
-      "notes": "Godot has no built-in latency simulator. Closest alternative: an OS-level tool (e.g. clumsy on Windows) or a timer that delays applying received state.",
-      "verified": true
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Install Multiplayer Tools.",
-          "where": "Window ▸ Package Manager ▸ Multiplayer Tools",
-          "image": "/learning/photo/unity/package-manager.jpg",
+          "action": "Open the page. Press Delay two times, until it says 250 ms. Hold an arrow key.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s1-1.jpg",
+          "see": "Your duck starts half a second later. The dots above are on their way for a long time.",
           "highlight": [
             {
-              "label": "Package Manager",
-              "box": [3.48, 13.51, 93.05, 79.31]
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
             }
-          ]
-        },
-        {
-          "action": "Add a Network Simulator and choose a preset with ~150 ms.",
-          "where": "Inspector ▸ Add Component ▸ Network Simulator",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play as Host + Client.",
-          "where": "NetworkManager ▸ Start Host",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Note what feels laggy and fix one thing.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        }
-      ],
-      "check": "The game stays playable at 150 ms.",
-      "mistakes": [
-        {
-          "problem": "Movement jitters.",
-          "fix": "Interpolate remote players' positions."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Enable Network Emulation and choose the Average profile.",
-          "where": "Edit ▸ Editor Preferences ▸ Level Editor ▸ Play ▸ Multiplayer Options",
-          "image": "/learning/photo/unreal/editor-preferences.jpg",
-          "highlight": [
-            {
-              "label": "Editor Preferences",
-              "box": [17.38, 17.24, 64.77, 61.06]
-            }
-          ]
-        },
-        {
-          "action": "Play as Client with 2 players.",
-          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play As Client",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
             },
             {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s1-3.jpg",
+              "caption": ["Delay"]
             }
           ]
         },
         {
-          "action": "Fix one laggy thing.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        }
-      ],
-      "check": "The game remains playable with emulated latency.",
-      "mistakes": [
-        {
-          "problem": "No delay felt.",
-          "fix": "Apply emulation to Everyone, not just the server."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Run two instances.",
-          "where": "Debug ▸ Customize Run Instances…",
-          "image": ""
-        },
-        {
-          "action": "Add artificial delay before applying received positions.",
-          "where": "Script editor",
-          "image": "",
+          "action": "In client.js, remember when you asked for the last time.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s1-5.jpg",
           "code": {
-            "lang": "gdscript",
-            "text": "await get_tree().create_timer(0.15).timeout\nposition = received_position"
-          }
+            "lang": "javascript",
+            "text": "  let asked = 0; // When it last asked for the time of the way"
+          },
+          "highlight": [
+            {
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s1-6.jpg",
+              "caption": ["Asked when?"]
+            }
+          ]
         },
         {
-          "action": "Note and fix one issue.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Twice in a second, send a ping with the time of now.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s1-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (now - asked >= 500) {\n      asked = now;\n      send(name, \"server\", { type: \"ping\", time: now });\n    }"
+          },
+          "highlight": [
+            {
+              "label": "Ping",
+              "box": [33.36, 36.94, 38.52, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "In server.js, send the same time back.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s1-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  if (message.type === \"ping\")\n    send(\"server\", from, { type: \"pong\", time: message.time });"
+          },
+          "highlight": [
+            {
+              "label": "server.js",
+              "box": [4.14, 37.78, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s1-9.jpg",
+              "caption": ["Pong"]
+            }
+          ]
+        },
+        {
+          "action": "In client.js, the ping is the time of now minus the time in the message.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s1-10.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (message.type === \"pong\")\n      me.text = `ping ${Math.round(now - message.time)} ms`;"
+          },
+          "highlight": [
+            {
+              "label": "client.js",
+              "box": [36.95, 5, 7.89, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s1-11.jpg",
+              "caption": ["There and back"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and load the page again. Try all three delays.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-3-s1-12.jpg",
+          "see": "With 250 ms, the ping is about 500 ms, and it changes a little.",
+          "highlight": [
+            {
+              "label": "Two Ducks",
+              "box": [27.58, 5, 9.38, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s1-13.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-3-s1-14.jpg",
+              "caption": ["The ping"]
+            }
+          ]
         }
       ],
-      "check": "The game is playable with 150 ms delay.",
+      "check": "Why is the ping not 0 when the delay is 0? Each program only looks at its messages once in a step.",
       "mistakes": [
         {
-          "problem": "Teleporting players.",
-          "fix": "Interpolate toward received positions."
+          "problem": "The ping is NaN.",
+          "fix": "The server has to send back message.time, and not only the word pong."
+        },
+        {
+          "problem": "The ping grows and grows.",
+          "fix": "asked must be set to now when you send."
         }
       ]
     }
@@ -249,40 +181,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why simulate latency?",
-      "options": [
-        "Real players have delay; testing it reveals lag problems early",
-        "It makes the game faster",
-        "To save bandwidth"
-      ],
+      "prompt": "The ping is 80 ms. How old is the news from the server when you see it?",
+      "options": ["About 40 ms", "80 ms", "160 ms"],
       "correct": 0,
-      "explanation": "Local tests have no delay; real networks do.",
-      "review": 1
+      "explanation": "The ping counts there and back, and the news only takes one way.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Network Simulator?",
+      "prompt": "In VS Code, where do you find ping?",
       "options": [
-        "Window ▸ Multiplayer ▸ Multiplayer Tools",
-        "Inspector ▸ Add Component ▸ Rigidbody 2D",
-        "Unity Hub ▸ New project ▸ Universal 2D"
+        "Explorer ▸ client.js ▸ ping",
+        "Explorer ▸ client.js ▸ between",
+        "Explorer ▸ client.js ▸ correct"
       ],
       "correct": 0,
-      "explanation": "Unity: Window ▸ Multiplayer ▸ Multiplayer Tools. It is in the Inspector (Unity Transport).",
+      "explanation": "VS Code: Explorer ▸ client.js ▸ ping. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Enable Network Emulation and choose the Average profile.",
-        "Play as Client with 2 players.",
-        "Fix one laggy thing."
+        "Open the page. Press Delay two times, until it says 250 ms. Hold an arrow key.",
+        "In client.js, remember when you asked for the last time.",
+        "Twice in a second, send a ping with the time of now.",
+        "In server.js, send the same time back."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Enable Network Emulation and choose the Average profile. 2. Play as Client with 2 players. 3. Fix one laggy thing.",
+      "explanation": "In VS Code: 1. Open the page. Press Delay two times, until it says 250 ms. Hold an arrow key. 2. In client.js, remember when you asked for the last time. 3. Twice in a second, send a ping with the time of now. 4. In server.js, send the same time back.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-3-s1.zip"
 }

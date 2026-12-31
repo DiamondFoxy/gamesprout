@@ -1,329 +1,203 @@
 {
   "id": "multiplayer-basics-7-s1",
   "kind": "tutorial",
-  "title": "Make a lobby: Make a lobby",
+  "title": "Coming and going: Somebody is gone",
   "parent": "multiplayer-basics-7",
   "order": 1,
   "what": {
-    "goal": "Show who has joined and start the match when everyone is ready.",
-    "why": "Players connect at different times. A lobby lets them wait for each other, so nobody misses the start.",
-    "result": "A waiting room that starts the match by itself when all players are ready.",
-    "image": "/learning/photo/godot/lobby-play.jpg",
+    "goal": "Notice when nothing arrives from a player any more, and clean up.",
+    "why": "People close the window, or lose their network. Nobody says goodbye then: there is only silence.",
+    "result": "After a second, the duck gets pale. After six, it is gone, and nothing breaks.",
+    "image": "/learning/tasks/multiplayer-basics-7-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 18,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Move smoothly over the network"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, objects and lists"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "network play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no network play. Closest alternative: draw a waiting room on paper: a list of players, who is ready, and one button.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "NetworkSceneManager",
-      "breadcrumb": [["Code editor", "NetworkManager.SceneManager.LoadScene"]],
-      "panel": "Code editor and Build Profiles",
-      "image": "/learning/photo/unity/build-profiles.jpg",
-      "notes": "",
+      "name": "heard",
+      "breadcrumb": [["Explorer", "server.js", "leave"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/multiplayer-basics-7-s1-1.jpg",
+      "notes": "One second is a good time for a hint, and several seconds for the end. In a tunnel, a phone is quiet for a moment, too.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.7/manual/basics/scenemanagement/using-networkscenemanager.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete",
       "highlight": [
         {
-          "label": "Build Profiles",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Player State",
-      "breadcrumb": [
-        ["Content Browser", "Right-click", "Blueprint Class", "Player State"]
-      ],
-      "panel": "Blueprint editor",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "@rpc",
-      "breadcrumb": [["Script editor"]],
-      "panel": "Script editor",
-      "image": "/learning/photo/godot/net-lobby-script.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/networking/high_level_multiplayer.html#remote-procedure-calls",
-      "highlight": [
-        {
-          "label": "Script editor",
-          "box": [38.89, 17.24, 38.61, 69.47]
+          "label": "index.html",
+          "box": [4.14, 19.44, 22.66, 3.06]
         }
       ]
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Save your scene as Lobby. Save a second copy as Game and delete the NetworkManager object from the copy.",
-          "where": "File ▸ Save As…",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open the page, and press Cable of player B.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s1-1.jpg",
+          "see": "In the ponds of A and of the server, duck B stays there for ever.",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "index.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s1-3.jpg",
+              "caption": ["Pull the cable"]
             }
           ]
         },
         {
-          "action": "Add both scenes to the list, with Lobby first.",
-          "where": "File ▸ Build Profiles ▸ Scene List ▸ Add Open Scenes",
-          "image": "/learning/photo/unity/build-profiles.jpg",
-          "highlight": [
-            {
-              "label": "Build Profiles",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "In the Lobby scene, add an empty object named Lobby with a Network Object.",
-          "where": "Inspector ▸ Add Component ▸ Netcode ▸ Network Object",
-          "image": "/learning/photo/unity/netcode-lobby.jpg",
-          "highlight": [
-            {
-              "label": "Network Object",
-              "box": [76.67, 19.96, 23.18, 27.42]
-            }
-          ]
-        },
-        {
-          "action": "Create a script named Lobby and add it to that object.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "In server.js, remember when something last came from a player. Who was sent away gets a clear answer.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s1-5.jpg",
           "code": {
-            "lang": "csharp",
-            "text": "using System.Collections.Generic;\nusing Unity.Netcode;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\nusing UnityEngine.SceneManagement;\n\npublic class Lobby : NetworkBehaviour\n{\n    readonly HashSet<ulong> ready = new();\n    readonly NetworkVariable<int> readyCount = new();\n    readonly NetworkVariable<int> playerCount = new();\n    bool isReady;\n\n    void Update()\n    {\n        if (!IsSpawned) return;\n        if (Keyboard.current.rKey.wasPressedThisFrame)\n        {\n            isReady = !isReady;\n            ReadyRpc(isReady);\n        }\n        if (!IsServer) return;\n        ready.IntersectWith(NetworkManager.ConnectedClientsIds);\n        readyCount.Value = ready.Count;\n        playerCount.Value = NetworkManager.ConnectedClientsIds.Count;\n        if (playerCount.Value < 2 || readyCount.Value < playerCount.Value) return;\n        enabled = false;\n        NetworkManager.SceneManager.LoadScene(\"Game\", LoadSceneMode.Single);\n    }\n\n    [Rpc(SendTo.Server)]\n    void ReadyRpc(bool on, RpcParams info = default)\n    {\n        if (on) ready.Add(info.Receive.SenderClientId);\n        else ready.Remove(info.Receive.SenderClientId);\n    }\n\n    void OnGUI()\n    {\n        if (!IsSpawned) return;\n        var text = $\"{readyCount.Value} of {playerCount.Value} ready. R = ready\";\n        GUI.Label(new Rect(10, 40, 300, 30), text);\n    }\n}"
+            "lang": "javascript",
+            "text": "  // Who was sent away cannot give orders any more.\n  if (!server.ducks[from] && message.type !== \"hello\") {\n    send(\"server\", from, { type: \"out\" });\n    return;\n  }\n  server.heard[from] = now;"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "server.js",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s1-6.jpg",
+              "caption": ["Who is speaking?"]
             }
           ]
         },
         {
-          "action": "Start a second copy of the game with Build And Run. Then press Play in the editor. Press H in one window and J in the other.",
-          "where": "File ▸ Build And Run",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Press R in both windows.",
-          "where": "Game view",
-          "image": "/learning/photo/unity/lobby-play.jpg",
-          "caption": ["One of two players is ready."]
-        }
-      ],
-      "check": "Both windows count the ready players. When both are ready, both windows load the Game scene.",
-      "mistakes": [
-        {
-          "problem": "The Game scene does not load.",
-          "fix": "Add it to the Scene List in Build Profiles."
-        },
-        {
-          "problem": "The lobby text never appears.",
-          "fix": "The Lobby object needs a Network Object."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Make a Player State Blueprint with a Boolean named IsReady. Set its Replication to Replicated.",
-          "where": "Content Browser ▸ Right-click ▸ Blueprint Class ▸ Player State",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "Add a custom event Server_SetReady that sets IsReady. Set it to Run on Server and Reliable.",
-          "where": "Details panel ▸ Graph ▸ Replicates ▸ Run on Server",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Make a Game Mode for the lobby level and choose your Player State in it. Check once a second if everyone is ready.",
-          "where": "Class Defaults ▸ Player State Class",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Give the server the list heard.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s1-7.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "Event BeginPlay → Set Timer by Event (1.0, Looping ✓)\nTimer event\n  → Get Game State → Player Array → at least 2, and every IsReady is true?\n  → Branch\n      True → Execute Console Command (servertravel ThirdPersonMap)"
+            "lang": "javascript",
+            "text": "const server = {\n  ducks: {},\n  done: {},\n  crumbs: [],\n  points: {},\n  text: \"\",\n  number: 0,\n  known: {},\n  past: [],\n  heard: {},\n};"
           },
           "highlight": [
             {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
+              "label": "A list for it",
+              "box": [33.36, 43.06, 8.28, 3.06]
             }
           ]
         },
         {
-          "action": "In the Player Controller, call Server_SetReady when the player presses R.",
-          "where": "Event Graph ▸ Right-click ▸ Keyboard Events ▸ R",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play with 2 players and press R in both windows.",
-          "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play As Listen Server",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        }
-      ],
-      "check": "The match level opens in both windows when both are ready.",
-      "mistakes": [
-        {
-          "problem": "Only the host changes level.",
-          "fix": "Use servertravel. Open Level moves only one player."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Add a VBoxContainer named Lobby to Main. Put a Label named List and a CheckButton named Ready in it. Hide the Lobby.",
-          "where": "Scene dock ▸ +",
-          "image": "/learning/photo/godot/net-lobby.jpg",
-          "highlight": [
-            {
-              "label": "Scene dock",
-              "box": [0.56, 18.16, 21.11, 34.47]
-            }
-          ]
-        },
-        {
-          "action": "Replace the script of Main with this one.",
-          "where": "Script editor",
-          "image": "/learning/photo/godot/net-lobby-script.jpg",
+          "action": "In serverStep, look how long it is quiet.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s1-8.jpg",
           "code": {
-            "lang": "gdscript",
-            "text": "extends Node\n\nconst PORT := 7000\nconst PLAYER := preload(\"res://player.tscn\")\nvar lobby := {}\n\nfunc _ready():\n\t$Menu/Host.pressed.connect(host)\n\t$Menu/Join.pressed.connect(join)\n\t$Lobby/Ready.toggled.connect(func(on): set_ready.rpc_id(1, on))\n\tmultiplayer.peer_connected.connect(enter)\n\tmultiplayer.peer_disconnected.connect(leave)\n\nfunc host():\n\tvar peer := ENetMultiplayerPeer.new()\n\tif peer.create_server(PORT, 3) != OK:\n\t\t$Status.text = \"Port 7000 is already in use\"\n\t\treturn\n\tmultiplayer.multiplayer_peer = peer\n\topen_lobby()\n\tenter(1)\n\nfunc join():\n\tvar peer := ENetMultiplayerPeer.new()\n\tpeer.create_client(\"127.0.0.1\", PORT)\n\tmultiplayer.multiplayer_peer = peer\n\topen_lobby()\n\nfunc open_lobby():\n\t$Status.text = \"\"\n\t$Menu.hide()\n\t$Lobby.show()\n\nfunc enter(id: int):\n\tif not multiplayer.is_server(): return\n\tlobby[id] = false\n\tshow_lobby.rpc(lobby)\n\nfunc leave(id: int):\n\tif not multiplayer.is_server(): return\n\tlobby.erase(id)\n\tif $Players.has_node(str(id)): $Players.get_node(str(id)).queue_free()\n\tshow_lobby.rpc(lobby)\n\n@rpc(\"any_peer\", \"call_local\", \"reliable\")\nfunc set_ready(on: bool):\n\tif not multiplayer.is_server(): return\n\tlobby[multiplayer.get_remote_sender_id()] = on\n\tshow_lobby.rpc(lobby)\n\tif lobby.size() >= 2 and not lobby.values().has(false):\n\t\tmultiplayer.multiplayer_peer.refuse_new_connections = true\n\t\tstart_game.rpc()\n\t\tfor id in lobby: add_player(id)\n\n@rpc(\"authority\", \"call_local\", \"reliable\")\nfunc show_lobby(players: Dictionary):\n\t$Lobby/List.text = \"\"\n\tfor id in players:\n\t\t$Lobby/List.text += \"Player %d: %s\\n\" % [id, \"ready\" if players[id] else \"waiting\"]\n\n@rpc(\"authority\", \"call_local\", \"reliable\")\nfunc start_game():\n\t$Lobby.hide()\n\nfunc add_player(id: int):\n\tvar player := PLAYER.instantiate()\n\tplayer.name = str(id)\n\t$Players.add_child(player)"
+            "lang": "javascript",
+            "text": "  for (const [who, time] of Object.entries(server.heard)) {\n    server.ducks[who].away = now - time > 1000;\n    if (now - time > 6000) leave(who);\n  }"
           },
           "highlight": [
             {
-              "label": "Script editor",
-              "box": [38.89, 17.24, 38.61, 69.47]
+              "label": "How long is it quiet?",
+              "box": [33.36, 80.14, 40.55, 12.22]
             }
           ]
         },
         {
-          "action": "Run two instances. Host in one and join in the other.",
-          "where": "Debug ▸ Customize Run Instances… ▸ Enable Multiple Instances",
-          "image": ""
+          "action": "Add leave. It takes the player out of every list.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s1-9.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Nothing of this player may stay behind.\nfunction leave(who) {\n  for (const list of [\"ducks\", \"points\", \"done\", \"known\", \"heard\"])\n    delete server[list][who];\n}"
+          },
+          "highlight": [
+            {
+              "label": "Out of every list",
+              "box": [33.36, 19.31, 46.02, 18.33]
+            }
+          ]
         },
         {
-          "action": "Turn on Ready in both windows.",
-          "where": "Game window",
-          "image": "/learning/photo/godot/lobby-play.jpg",
-          "caption": ["The host is ready. The other player is still waiting."]
+          "action": "The points are only written for those who are there.",
+          "where": "Explorer ▸ server.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s1-10.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  server.text = Object.entries(points)\n    .map(([who, count]) => `${who} ${count}`)\n    .join(\", \");"
+          },
+          "highlight": [
+            {
+              "label": "Only who is there",
+              "box": [33.36, 80.14, 30.94, 9.17]
+            }
+          ]
+        },
+        {
+          "action": "In client.js, show when the server has sent you away.",
+          "where": "Explorer ▸ client.js",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s1-11.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (message.type === \"out\") me.text = \"You are out\";"
+          },
+          "highlight": [
+            {
+              "label": "client.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s1-12.jpg",
+              "caption": ["You are out"]
+            }
+          ]
+        },
+        {
+          "action": "Save, load the page again, and pull the cable. Wait six seconds, and put it back in.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/multiplayer-basics-7-s1-13.jpg",
+          "see": "First the duck is pale, and then it is gone. Player B reads: You are out.",
+          "highlight": [
+            {
+              "label": "Two Ducks",
+              "box": [27.58, 5, 9.38, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s1-14.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/multiplayer-basics-7-s1-15.jpg",
+              "caption": ["Pull it again"]
+            }
+          ]
         }
       ],
-      "check": "Both windows show the same list. When both are ready, the lobby closes and both players appear.",
+      "check": "Pull the cable for only two seconds. What is different?",
       "mistakes": [
         {
-          "problem": "“Node not found: Lobby/List” appears.",
-          "fix": "The names in the scene must match the script: Lobby, List and Ready."
+          "problem": "Cannot read properties of undefined.",
+          "fix": "Some list still knows the player. Look whether leave has all names."
         },
         {
-          "problem": "A friend cannot join after the start.",
-          "fix": "That is on purpose: refuse_new_connections closes the door when the match starts."
+          "problem": "Everybody is sent away at once.",
+          "fix": "heard has to be set for each message, and not only for hello."
         }
       ]
     }
@@ -331,41 +205,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Who decides that the match starts?",
+      "prompt": "How does the server notice that a computer has lost its power?",
       "options": [
-        "The host, after every player says they are ready",
-        "The first player who presses Ready",
-        "Each player for themselves"
+        "Nothing arrives any more for some time",
+        "The computer sends a last message",
+        "The operating system calls the server"
       ],
       "correct": 0,
-      "explanation": "One place must decide. If every player started alone, some would play while others still wait.",
+      "explanation": "Without power, nobody can say goodbye.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find NetworkSceneManager?",
+      "prompt": "In VS Code, where do you find heard?",
       "options": [
-        "Window ▸ Package Manager ▸ Unity Registry ▸ Netcode for GameObjects",
-        "Inspector ▸ Add Component ▸ NetworkObject",
-        "Code editor ▸ NetworkManager.SceneManager.LoadScene"
+        "Explorer ▸ server.js ▸ leave",
+        "Explorer ▸ round.js ▸ enter",
+        "Explorer ▸ client.js ▸ makeClient"
       ],
-      "correct": 2,
-      "explanation": "Unity: Code editor ▸ NetworkManager.SceneManager.LoadScene. It is in the Code editor and Build Profiles.",
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ server.js ▸ leave. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Godot steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Add a VBoxContainer named Lobby to Main. Put a Label named List and a CheckButton named Ready in it. Hide the Lobby.",
-        "Replace the script of Main with this one.",
-        "Run two instances. Host in one and join in the other.",
-        "Turn on Ready in both windows."
+        "Open the page, and press Cable of player B.",
+        "In server.js, remember when something last came from a player. Who was sent away gets a clear answer.",
+        "Give the server the list heard.",
+        "In serverStep, look how long it is quiet."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Add a VBoxContainer named Lobby to Main. Put a Label named List and a CheckButton named Ready in it. Hide the Lobby. 2. Replace the script of Main with this one. 3. Run two instances. Host in one and join in the other. 4. Turn on Ready in both windows.",
+      "explanation": "In VS Code: 1. Open the page, and press Cable of player B. 2. In server.js, remember when something last came from a player. Who was sent away gets a clear answer. 3. Give the server the list heard. 4. In serverStep, look how long it is quiet.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/multiplayer-basics-7-s1.zip"
 }

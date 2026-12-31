@@ -58,6 +58,11 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Multiplayer Basics**
+
+- The network of the course is pretended, inside of one page. Real servers, accounts, encryption and hosting are named, but not built.
+- The old lessons also had steps for Unity, Unreal and Godot. The ones for Unity and Unreal are gone from the app until their own courses are made.
+
 **Optimization & Performance**
 
 - The numbers in the videos were measured on a fast computer with a Ryzen 9 7900X. On a slower one they are higher, and the meadow of the first lessons shows fewer pictures than 60 in a second.
@@ -222,7 +227,7 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 8 courses can be learned, but are not complete. Most lack videos.
+- The other 7 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 

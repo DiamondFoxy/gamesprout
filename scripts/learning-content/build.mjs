@@ -91,7 +91,7 @@ const rewardLessons = new Set(
 const longerCourses = [
   // Enemy AI & Behavior Trees had its lessons 5 to 8 here, before it was written again.
   ["", 5],
-  ["multiplayer-basics", 5],
+  ["multiplayer-basics", 1],
   // Game Audio Basics had its lessons 4 to 7 here, before it was written again.
   ["", 4],
   ["blender-for-games", 1],
@@ -152,7 +152,7 @@ const later = (lesson) => Math.max(group(lesson.id), 1);
 // These courses were written again. Their three old lessons keep their numbers, without
 // a lesson, so the questions of all other courses keep their engines.
 const oldLesson =
-  /^(game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|tilemaps-world-building|game-audio-basics|c-for-game-developers)-[1-3]$|^(shaders-vfx|ui-ux-for-games|mobile-game-development|enemy-ai-behavior-trees|building-a-game-dev-portfolio|publishing-monetization|intro-to-pixel-art|2d-game-art-animation|optimization-performance)-[1-4]$/;
+  /^(game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|tilemaps-world-building|game-audio-basics|c-for-game-developers)-[1-3]$|^(shaders-vfx|ui-ux-for-games|mobile-game-development|enemy-ai-behavior-trees|building-a-game-dev-portfolio|publishing-monetization|intro-to-pixel-art|2d-game-art-animation|optimization-performance|multiplayer-basics)-[1-4]$/;
 const questionOrder = data.lessons
   .flatMap((lesson) => [
     ...(oldLesson.test(lesson.id) ? [{ id: "", at: 1 }] : []),

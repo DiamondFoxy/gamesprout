@@ -42,6 +42,12 @@ const courses: {
     pro: true,
   },
   {
+    course: "multiplayer-basics",
+    engine: "VS Code",
+    lessons: 8,
+    pro: true,
+  },
+  {
     course: "2d-game-art-animation",
     engine: "Godot",
     lessons: 8,
