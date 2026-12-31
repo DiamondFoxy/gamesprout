@@ -1,265 +1,125 @@
 {
   "id": "mobile-game-development-1-s1",
   "kind": "tutorial",
-  "title": "Design touch input: Design touch input",
+  "title": "Taps on an upright screen: A game that stands upright",
   "parent": "mobile-game-development-1",
   "order": 1,
   "what": {
-    "goal": "Add on-screen touch buttons for move and jump with thumb-sized hit areas.",
-    "why": "Touch has no keys. Big, well-placed buttons make mobile controls feel good.",
-    "result": "Left/right and jump buttons at least 48 dp wide that work on a phone.",
-    "image": "/learning/photo/unity/device-simulator.jpg",
+    "goal": "Give your game the shape of a phone, and let it fill every screen.",
+    "why": "Most people hold a phone upright in one hand. A game that needs both hands and a turned phone is not played on the bus.",
+    "result": "A river that fills an upright window, and a phone that keeps it that way.",
+    "image": "/learning/tasks/mobile-game-development-1-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Button node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Button", "Add node"],
-        ["Create", "Your project", "Node", "On Click", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "On-Screen Button",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "UI", "Button - TextMeshPro"],
-        ["Inspector", "Add Component", "On-Screen Button"]
-      ],
-      "panel": "Hierarchy and Inspector",
-      "image": "/learning/photo/unity/main-player.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/OnScreen.html",
-      "highlight": [
-        {
-          "label": "Hierarchy",
-          "box": [0.04, 7.76, 18.79, 50.65]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Touch Interface",
-      "breadcrumb": [
-        [
-          "Edit",
-          "Project Settings",
-          "Engine",
-          "Input",
-          "Mobile",
-          "Default Touch Interface"
-        ]
-      ],
-      "panel": "Project Settings",
-      "image": "/learning/photo/unreal/project-settings.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-touch-interface-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Project Settings",
-          "box": [17.38, 17.24, 64.77, 61.06]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "TouchScreenButton",
-      "breadcrumb": [
-        ["Scene dock", "+", "TouchScreenButton"],
-        [
-          "Project",
-          "Project Settings",
-          "Input Devices",
-          "Pointing",
-          "Emulate Touch From Mouse"
-        ]
-      ],
-      "panel": "Scene dock and Project Settings",
-      "image": "/learning/where/godot-scene-dock-and-project-settings.svg",
-      "notes": "",
+      "name": "Portrait screen",
+      "breadcrumb": [["Project", "Project Settings", "Display", "Window"]],
+      "panel": "Project",
+      "image": "/learning/photo/godot/mobile-game-development-1-s1-2.jpg",
+      "notes": "540 × 960 are the units of your game, and not the pixels of a phone. Godot makes them larger for each screen, and pictures from SVG files stay sharp if you import them large enough.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_touchscreenbutton.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html",
+      "highlight": [
+        {
+          "label": "Viewport Width",
+          "box": [57.5, 25.56, 30.39, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Add Button nodes for left, right and jump.",
-          "where": "Node ▸ Button ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect On Click to Move / Jump.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Play on a phone or in the phone layout.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Buttons are easy to hit with a thumb.",
-      "mistakes": [
-        {
-          "problem": "Buttons too small.",
-          "fix": "Make them at least 48 dp."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create a UI Button for Jump.",
-          "where": "Hierarchy ▸ Right-click ▸ UI ▸ Button - TextMeshPro",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Add On-Screen Button and set Control Path to <Keyboard>/space.",
-          "where": "Inspector ▸ Add Component ▸ On-Screen Button",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Add an On-Screen Stick for movement.",
-          "where": "Inspector ▸ Add Component ▸ On-Screen Stick",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Test with the Device Simulator.",
-          "where": "Window ▸ General ▸ Device Simulator",
-          "image": "/learning/photo/unity/device-simulator.jpg",
-          "highlight": [
-            {
-              "label": "Device Simulator",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        }
-      ],
-      "check": "Touching the buttons moves and jumps.",
-      "mistakes": [
-        {
-          "problem": "Buttons don't scale.",
-          "fix": "Set Canvas Scaler to Scale With Screen Size."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Set Default Touch Interface (e.g. DefaultVirtualJoysticks).",
-          "where": "Edit ▸ Project Settings ▸ Engine ▸ Input ▸ Mobile",
-          "image": "/learning/photo/unreal/project-settings.jpg",
-          "highlight": [
-            {
-              "label": "Project Settings",
-              "box": [17.38, 17.24, 64.77, 61.06]
-            }
-          ]
-        },
-        {
-          "action": "Tick Always Show Touch Interface to test on desktop.",
-          "where": "Edit ▸ Project Settings ▸ Engine ▸ Input ▸ Mobile",
-          "image": "/learning/photo/unreal/project-settings.jpg",
-          "highlight": [
-            {
-              "label": "Project Settings",
-              "box": [17.38, 17.24, 64.77, 61.06]
-            }
-          ]
-        },
-        {
-          "action": "Play in Mobile Preview.",
-          "where": "Play ▸ ⋮ ▸ Mobile Preview ES3.1",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        }
-      ],
-      "check": "Virtual joysticks control the character.",
-      "mistakes": [
-        {
-          "problem": "Joysticks don't show on PC.",
-          "fix": "Tick Always Show Touch Interface."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add TouchScreenButton nodes and set Action to ui_left, ui_right, ui_accept.",
-          "where": "Scene dock ▸ + ▸ TouchScreenButton",
-          "image": ""
-        },
-        {
-          "action": "Give each a Texture Normal and a Shape.",
-          "where": "Inspector ▸ Texture Normal / Shape",
-          "image": ""
-        },
-        {
-          "action": "Turn on Emulate Touch From Mouse to test on PC.",
-          "where": "Project ▸ Project Settings ▸ Input Devices ▸ Pointing",
-          "image": ""
-        },
-        {
-          "action": "Run.",
+          "action": "Press F6. The window is wide, and only a strip of the river can be seen.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/mobile-game-development-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open the Project Settings, and choose Window under Display. Set Viewport Width to 540 and Viewport Height to 960.",
+          "where": "Project ▸ Project Settings ▸ Display ▸ Window ▸ Size",
+          "image": "/learning/photo/godot/mobile-game-development-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Viewport Width",
+              "box": [57.5, 25.56, 30.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-1-s1-3.jpg",
+              "caption": ["Viewport Height"]
+            }
+          ]
+        },
+        {
+          "action": "In Stretch, set Mode to canvas_items and Aspect to expand.",
+          "where": "Project ▸ Project Settings ▸ Display ▸ Window ▸ Stretch",
+          "image": "/learning/photo/godot/mobile-game-development-1-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Mode",
+              "box": [57.5, 63.19, 30.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-1-s1-5.jpg",
+              "caption": ["Aspect"]
+            }
+          ]
+        },
+        {
+          "action": "In Handheld, set Orientation to Portrait.",
+          "where": "Project ▸ Project Settings ▸ Display ▸ Window ▸ Handheld",
+          "image": "/learning/photo/godot/mobile-game-development-1-s1-6.jpg",
+          "highlight": [
+            {
+              "label": "Orientation",
+              "box": [57.5, 63.19, 30.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Close the settings, and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-1-s1-7.jpg",
+          "see": "An upright window, filled by the river.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Touch buttons trigger the actions.",
+      "check": "Pull the window wide, and then very tall. The river grows with it, and no black bars appear.",
       "mistakes": [
         {
-          "problem": "Nothing happens.",
-          "fix": "Set the button's Action to an Input Map action."
+          "problem": "The window is higher than my screen.",
+          "fix": "Switch on Advanced Settings, and set Window Width Override to 450 and Window Height Override to 800. This only makes the window smaller, and not the game."
+        },
+        {
+          "problem": "There are black bars beside the game.",
+          "fix": "Aspect is still on keep. Set it to expand."
         }
       ]
     }
@@ -267,37 +127,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What's a good minimum touch target size?",
-      "options": ["About 48 dp", "8 px", "Half the screen"],
+      "prompt": "A phone has 1080 × 2400 pixels. Do you have to change your 540 × 960?",
+      "options": [
+        "No, Godot stretches the game for each screen",
+        "Yes, for every phone",
+        "Yes, but only for Android"
+      ],
       "correct": 0,
-      "explanation": "48 dp fits most thumbs.",
-      "review": 2
+      "explanation": "With canvas_items and expand, one size in the project fits all of them.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find On-Screen Button?",
+      "prompt": "In Godot, where do you find Portrait screen?",
       "options": [
-        "Inspector ▸ ThirdPersonMove ▸ Jump Height",
-        "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
-        "Inspector ▸ Add Component ▸ On-Screen Button"
+        "Project ▸ Project Settings ▸ Display ▸ Window",
+        "Script editor",
+        "Scene dock ▸ + ▸ RayCast3D"
       ],
-      "correct": 2,
-      "explanation": "Unity: Inspector ▸ Add Component ▸ On-Screen Button. It is in the Hierarchy and Inspector.",
+      "correct": 0,
+      "explanation": "Godot: Project ▸ Project Settings ▸ Display ▸ Window. It is in the Project.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add TouchScreenButton nodes and set Action to ui_left, ui_right, ui_accept.",
-        "Give each a Texture Normal and a Shape.",
-        "Turn on Emulate Touch From Mouse to test on PC.",
-        "Run."
+        "Press F6. The window is wide, and only a strip of the river can be seen.",
+        "Open the Project Settings, and choose Window under Display. Set Viewport Width to 540 and Viewport Height to 960.",
+        "In Stretch, set Mode to canvas_items and Aspect to expand.",
+        "In Handheld, set Orientation to Portrait."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Add TouchScreenButton nodes and set Action to ui_left, ui_right, ui_accept. 2. Give each a Texture Normal and a Shape. 3. Turn on Emulate Touch From Mouse to test on PC. 4. Run.",
+      "explanation": "In Godot: 1. Press F6. The window is wide, and only a strip of the river can be seen. 2. Open the Project Settings, and choose Window under Display. Set Viewport Width to 540 and Viewport Height to 960. 3. In Stretch, set Mode to canvas_items and Aspect to expand. 4. In Handheld, set Orientation to Portrait.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/mobile-game-development-1-s1.zip"
 }

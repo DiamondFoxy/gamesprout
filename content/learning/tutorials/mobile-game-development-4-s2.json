@@ -1,338 +1,118 @@
 {
   "id": "mobile-game-development-4-s2",
   "kind": "tutorial",
-  "title": "Handle lifecycle: Test and improve",
+  "title": "Buttons for thumbs: Larger than a thumb",
   "parent": "mobile-game-development-4",
   "order": 2,
   "what": {
-    "goal": "Test your “handle app lifecycle” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested handle app lifecycle result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/device-simulator.jpg",
+    "goal": "Answer every touch with a ring and a short vibration.",
+    "why": "The thumb covers exactly the place that players touch. Without an answer around it, they do not know whether the phone has noticed them, and press again.",
+    "result": "A ring that grows out from under the thumb, and a phone that shakes for a fish.",
+    "image": "/learning/tasks/mobile-game-development-4-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 8,
+    "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Handle lifecycle: Handle app lifecycle"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no lifecycle events. Closest alternative: keep levels short so an interruption loses little progress.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Rings and vibration",
+      "breadcrumb": [["Script", "answer.gd", "ring"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-4-s2-step3.jpg",
+      "notes": "Our videos were made on a computer, which cannot vibrate. So phone.gd draws waves there. On a phone, buzz calls Input.vibrate_handheld.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_input.html#class-input-method-vibrate-handheld"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Progress is saved and the game is paused on return.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Progress is saved and the game is paused on return.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in File ▸ Build Profiles ▸ Build And Run.",
-          "where": "File ▸ Build Profiles ▸ Build And Run",
-          "image": "/learning/photo/unity/build-profiles.jpg",
-          "highlight": [
-            {
-              "label": "Build Profiles",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Progress is saved and the game is paused on return.",
-      "mistakes": [
-        {
-          "problem": "Game keeps running in the background.",
-          "fix": "Set Time.timeScale = 0 on pause."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The game pauses and saves on background.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The game pauses and saves on background.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Platforms ▸ Android ▸ Package Project.",
-          "where": "Platforms ▸ Android ▸ Package Project",
-          "image": "/learning/photo/unreal/platforms-menu.jpg",
-          "highlight": [
-            {
-              "label": "Platforms menu",
-              "box": [16.25, 1.87, 12.34, 29.45]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The game pauses and saves on background.",
-      "mistakes": [
-        {
-          "problem": "Save not written.",
-          "fix": "Call Save Game to Slot before returning."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The game pauses and saves.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, and look for a sign that your touch has arrived. There is none.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/mobile-game-development-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The game pauses and saves."
+          "action": "Open answer.gd. ring keeps the place, and a tween lets part run from 0 to 1. Each step asks for a new drawing.",
+          "where": "Script ▸ answer.gd ▸ ring",
+          "image": "/learning/photo/godot/mobile-game-development-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var place := Vector2.ZERO\nvar part := 1.0\n\nfunc ring(at: Vector2):\n\tplace = at\n\tcreate_tween().tween_method(grow, 0.0, 1.0, 0.4)\n\nfunc grow(now: float):\n\tpart = now\n\tqueue_redraw()"
+          },
+          "caption": [
+            "So the answer has to be larger than the thumb. ring keeps the place, and lets a number run from 0 to 1."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Project ▸ Export… ▸ Android.",
-          "where": "Project ▸ Export… ▸ Android",
-          "image": ""
+          "action": "_draw draws a ring that grows from 45 to 110 and fades away.",
+          "where": "Script ▸ answer.gd ▸ _draw",
+          "image": "/learning/photo/godot/mobile-game-development-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tif part < 1.0:\n\t\tdraw_arc(place, 45 + part * 65, 0, TAU, 48, Color(1, 1, 1, 1 - part), 9.0, true)"
+          },
+          "caption": ["The circle grows with it, and fades away."]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "In finger.gd, call ring when the finger comes down.",
+          "where": "Script ▸ finger.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/mobile-game-development-4-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\t$\"../Screen/Answer\".ring(event.position)"
+          },
+          "caption": ["Call it at the moment when the finger comes down."]
+        },
+        {
+          "action": "In world.gd, let the phone buzz for 20 milliseconds for a fish, and for 200 when the otter bumps into something.",
+          "where": "Script ▸ world.gd ▸ look",
+          "image": "/learning/photo/godot/mobile-game-development-4-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\t$\"../Phone\".buzz(20)"
+          },
+          "caption": [
+            "A phone can also shake. 20 milliseconds for a fish, and 200 for a bump. On the computer, two waves show it."
+          ]
+        },
+        {
+          "action": "Press F6, and play.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/mobile-game-development-4-s2-2.jpg",
+          "see": "A ring for every touch. White waves at the edges show when a phone would vibrate.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The game pauses and saves.",
+      "check": "Switch Vibration off in the menu. The game still tells you everything, because nothing depends on it alone.",
       "mistakes": [
         {
-          "problem": "Pause menu frozen too.",
-          "fix": "Set the pause menu's Process Mode to When Paused."
+          "problem": "The ring stays on the screen.",
+          "fix": "part has to end at 1.0, and _draw must draw nothing then."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "My phone does not vibrate.",
+          "fix": "On Android, the app needs the permission Vibrate. You will add it in the last lesson. Some phones also switch vibration off when the battery is low."
         }
       ]
     }
@@ -340,41 +120,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “handle app lifecycle” works?",
+      "prompt": "Why is the vibration for a fish so much shorter than for a bump?",
       "options": [
-        "The game pauses and saves on background.",
-        "Save not written.",
-        "No new bullets spawn during play."
+        "The answer should be as large as what happened",
+        "Fish are lighter",
+        "Phones can only vibrate once"
       ],
       "correct": 0,
-      "explanation": "Expected result: The game pauses and saves on background.",
-      "review": 3
+      "explanation": "If everything shakes strongly, nothing feels important any more.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
+      "prompt": "In Godot, where do you find Rings and vibration?",
       "options": [
-        "Run bar ▸ Run Current Scene (F6)",
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play"
+        "Inspector ▸ RigidBody2D ▸ Solver ▸ Continuous CD",
+        "Script ▸ cannon.gd ▸ transform.x",
+        "Script ▸ answer.gd ▸ ring"
       ],
-      "correct": 0,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Godot: Script ▸ answer.gd ▸ ring. It is in the Script.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6, and look for a sign that your touch has arrived. There is none.",
+        "Open answer.gd. ring keeps the place, and a tween lets part run from 0 to 1. Each step asks for a new drawing.",
+        "_draw draws a ring that grows from 45 to 110 and fades away.",
+        "In finger.gd, call ring when the finger comes down."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and look for a sign that your touch has arrived. There is none. 2. Open answer.gd. ring keeps the place, and a tween lets part run from 0 to 1. Each step asks for a new drawing. 3. _draw draws a ring that grows from 45 to 110 and fades away. 4. In finger.gd, call ring when the finger comes down.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/mobile-game-development-4-s2.zip"
 }

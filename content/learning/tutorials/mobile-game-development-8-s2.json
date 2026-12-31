@@ -1,0 +1,177 @@
+{
+  "id": "mobile-game-development-8-s2",
+  "kind": "tutorial",
+  "title": "Ready for Android: From a project to an app",
+  "parent": "mobile-game-development-8",
+  "order": 2,
+  "what": {
+    "goal": "Give the game a name, an icon and the settings for Android.",
+    "why": "An app is more than a game that runs. It has a name on the home screen, an address of its own, and it asks for permissions. People look at these closely.",
+    "result": "A project that is ready to become an app, and the list of what your computer still needs.",
+    "image": "/learning/tasks/mobile-game-development-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "In newer versions of Godot, the game runs inside the tab Game. Switch off Embed Game on Next Play in the menu there, so that the window can change its shape"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Export for Android",
+      "breadcrumb": [["Project", "Export", "Android"]],
+      "panel": "Project",
+      "image": "/learning/photo/godot/mobile-game-development-8-s2-5.jpg",
+      "notes": "To go on, choose Manage Export Templates and download them (about 1 GB). Install Android Studio with its SDK and a Java JDK, and enter both paths in Editor Settings ▸ Export ▸ Android. The link above explains each step. Then connect a phone with USB debugging, and press the button Remote Deploy at the top right. We did not film this part, because these tools are not on the computer where the videos are made. For an iPhone, you need a Mac with Xcode. Android wants an icon of 192 × 192 and one of 432 × 432 pixels as PNG for a store.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html",
+      "highlight": [
+        {
+          "label": "Unique Name",
+          "box": [59.3, 45.83, 24.38, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In the Project Settings, choose Config under Application. Write Otter Run into Name, and res://app_icon.svg into Icon.",
+          "where": "Project ▸ Project Settings ▸ Application ▸ Config",
+          "image": "/learning/photo/godot/mobile-game-development-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Name",
+              "box": [57.03, 22.36, 30.86, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-8-s2-2.jpg",
+              "caption": ["Icon"]
+            }
+          ]
+        },
+        {
+          "action": "Search for etc2, choose Textures, and switch on Import ETC2 ASTC. Phones need this form of pictures.",
+          "where": "Project ▸ Project Settings ▸ Rendering ▸ Textures ▸ VRAM Compression",
+          "image": "/learning/photo/godot/mobile-game-development-8-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Import ETC2 ASTC",
+              "box": [57.89, 25.56, 30.78, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Open Export, choose Add, and then Android.",
+          "where": "Project ▸ Export",
+          "image": "/learning/photo/godot/mobile-game-development-8-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Add",
+              "box": [23.36, 16.25, 4.53, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Write a Unique Name, such as org.example.otterrun, with a web address of your own turned around. In Permissions, switch on only Vibrate.",
+          "where": "Export ▸ Android ▸ Options",
+          "image": "/learning/photo/godot/mobile-game-development-8-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Unique Name",
+              "box": [59.3, 45.83, 24.38, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-8-s2-6.jpg",
+              "caption": ["Vibrate"]
+            }
+          ]
+        },
+        {
+          "action": "Read the red lines at the bottom. They tell you what your computer still needs. Close the window.",
+          "where": "Export",
+          "image": "/learning/photo/godot/mobile-game-development-8-s2-step5.jpg",
+          "see": "Without export templates and Android tools, there are several lines.",
+          "caption": [
+            "The red lines are a list of what this computer still needs: the export templates, Java and the Android tools. The text shows how to get them."
+          ]
+        },
+        {
+          "action": "Press F6, and play the finished game.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-8-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Look at the permissions of the apps on your own phone. Which of them would you ask for, and which not?",
+      "mistakes": [
+        {
+          "problem": "Android asks for the microphone or for contacts.",
+          "fix": "A permission is switched on that your game does not need. Switch it off, because people do not trust such games."
+        },
+        {
+          "problem": "I want to change the unique name later.",
+          "fix": "For Android, that is another app. Saved games and reviews stay with the old one, so choose it before you publish."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Your game needs no internet. Do you switch on the permission for it anyway, just in case?",
+      "options": [
+        "No, only what the game really uses",
+        "Yes, it never does any harm",
+        "Yes, otherwise it does not start"
+      ],
+      "correct": 0,
+      "explanation": "Every permission is a question to the player: why does an otter need this?",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Export for Android?",
+      "options": [
+        "Project ▸ Export ▸ Android",
+        "Script ▸ world.gd",
+        "Script ▸ land.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Project ▸ Export ▸ Android. It is in the Project.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In the Project Settings, choose Config under Application. Write Otter Run into Name, and res://app_icon.svg into Icon.",
+        "Search for etc2, choose Textures, and switch on Import ETC2 ASTC. Phones need this form of pictures.",
+        "Open Export, choose Add, and then Android.",
+        "Write a Unique Name, such as org.example.otterrun, with a web address of your own turned around. In Permissions, switch on only Vibrate."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In the Project Settings, choose Config under Application. Write Otter Run into Name, and res://app_icon.svg into Icon. 2. Search for etc2, choose Textures, and switch on Import ETC2 ASTC. Phones need this form of pictures. 3. Open Export, choose Add, and then Android. 4. Write a Unique Name, such as org.example.otterrun, with a web address of your own turned around. In Permissions, switch on only Vibrate.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/mobile-game-development-8-s2.zip"
+}

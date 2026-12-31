@@ -1,0 +1,178 @@
+{
+  "id": "mobile-game-development-6-s2",
+  "kind": "tutorial",
+  "title": "Calls and closing: Closed, but not lost",
+  "parent": "mobile-game-development-6",
+  "order": 2,
+  "what": {
+    "goal": "Save the round before the phone closes the game, and go on later.",
+    "why": "A phone with little memory closes games in the background without asking. For the player, it was only a short look at a message.",
+    "result": "A round that goes on in the same place, also after the game was closed.",
+    "image": "/learning/tasks/mobile-game-development-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Save and go on",
+      "breadcrumb": [["Script", "keep.gd", "write"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-6-s2-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, play, leave with H, and stop the game. Start it again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-6-s2-1.jpg",
+          "see": "Everything is gone.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-6-s2-2.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        },
+        {
+          "action": "Open keep.gd. write makes a new file first, and then puts it in the place of the old one. read gives an empty dictionary if there is nothing.",
+          "where": "Script ▸ keep.gd ▸ write",
+          "image": "/learning/photo/godot/mobile-game-development-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const FILE := \"user://otter.json\"\n\n## Writes a new file first. If the phone goes off now, the old one is still whole.\nfunc write(all: Dictionary):\n\tvar file := FileAccess.open(FILE + \".new\", FileAccess.WRITE)\n\tfile.store_string(JSON.stringify(all))\n\tfile.close()\n\tDirAccess.rename_absolute(FILE + \".new\", FILE)\n\nfunc read() -> Dictionary:\n\tif not FileAccess.file_exists(FILE):\n\t\treturn {}\n\tvar all = JSON.parse_string(FileAccess.get_file_as_string(FILE))\n\treturn all if all is Dictionary else {}"
+          },
+          "caption": [
+            "So write everything into a file. The new file is finished first, and only then takes the place of the old one."
+          ]
+        },
+        {
+          "action": "In main.gd, keep_all collects the best number, what the player has learned, and the round, if there is one.",
+          "where": "Script ▸ main.gd ▸ keep_all",
+          "image": "/learning/photo/godot/mobile-game-development-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func keep_all():\n\tvar now := {\"best\": best, \"taught\": $World.taught}\n\tif $World.playing:\n\t\tnow.round = $World.state()\n\t$Keep.write(now)"
+          },
+          "caption": [
+            "Three things are worth keeping: the best number, whether the moves are known, and the round itself."
+          ]
+        },
+        {
+          "action": "Call it at the end of finish, and when the phone hides the game.",
+          "where": "Script ▸ main.gd ▸ _notification",
+          "image": "/learning/photo/godot/mobile-game-development-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tkeep_all()"
+          },
+          "caption": [
+            "Keep them after every round, and when the phone hides the game. Later may be too late."
+          ]
+        },
+        {
+          "action": "In _ready, read the file. If there is a round, restore it, and open the pause.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/mobile-game-development-6-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar old: Dictionary = $Keep.read()\n\tbest = old.get(\"best\", 0)\n\t$World.taught = old.get(\"taught\", false)\n\t$Screen/Safe/Pages/Title/Best.text = \"Best: %d fish\" % best\n\tif old.get(\"round\"):\n\t\t$World.restore(old.round)\n\t\tshow_page(\"Pause\")"
+          },
+          "caption": [
+            "At the start, read the file. If there is a round in it, open the pause."
+          ]
+        },
+        {
+          "action": "Press F6, play, leave with H, stop, and start again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-6-s2-3.jpg",
+          "see": "The same place, the same fish, and a button Go on.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-6-s2-4.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        }
+      ],
+      "check": "Open Project ▸ Open User Data Folder, and look into otter.json. Four numbers are enough for a whole river, because the number of the river decides about all rocks.",
+      "mistakes": [
+        {
+          "problem": "The file is empty.",
+          "fix": "Close it before you rename it. Until then, the text may still be on its way."
+        },
+        {
+          "problem": "The best number is only kept sometimes.",
+          "fix": "Call keep_all in finish, too. A phone does not always say goodbye."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When should a phone game save?",
+      "options": [
+        "Whenever something important happened, and when it is hidden",
+        "When the player presses Quit",
+        "Once a day"
+      ],
+      "correct": 0,
+      "explanation": "Nobody quits a game on the phone. They just look at something else.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Save and go on?",
+      "options": [
+        "Inspector ▸ Theme ▸ theme.tres",
+        "Script ▸ keep.gd ▸ write",
+        "Script ▸ hud.gd ▸ show_health"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ keep.gd ▸ write. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, play, leave with H, and stop the game. Start it again.",
+        "Open keep.gd. write makes a new file first, and then puts it in the place of the old one. read gives an empty dictionary if there is nothing.",
+        "In main.gd, keep_all collects the best number, what the player has learned, and the round, if there is one.",
+        "Call it at the end of finish, and when the phone hides the game."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, play, leave with H, and stop the game. Start it again. 2. Open keep.gd. write makes a new file first, and then puts it in the place of the old one. read gives an empty dictionary if there is nothing. 3. In main.gd, keep_all collects the best number, what the player has learned, and the round, if there is one. 4. Call it at the end of finish, and when the phone hides the game.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/mobile-game-development-6-s2.zip"
+}

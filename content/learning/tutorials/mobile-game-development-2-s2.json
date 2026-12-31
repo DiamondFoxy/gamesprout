@@ -1,338 +1,108 @@
 {
   "id": "mobile-game-development-2-s2",
   "kind": "tutorial",
-  "title": "Respect safe areas: Test and improve",
+  "title": "Swipe controls: At once, not at the end",
   "parent": "mobile-game-development-2",
   "order": 2,
   "what": {
-    "goal": "Test your “respect safe areas” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested respect safe areas result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/device-simulator.jpg",
+    "goal": "Steer while the finger still moves, and follow only one finger.",
+    "why": "Many games feel slow although they are fast. They wait until the finger leaves. Players cannot say what is wrong, but they stop playing.",
+    "result": "An otter that follows during the swipe, and again without lifting the finger.",
+    "image": "/learning/tasks/mobile-game-development-2-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Respect safe areas: Respect safe areas"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no safe-area setting. Closest alternative: keep buttons away from screen edges and test in the phone layout.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Drags and fingers",
+      "breadcrumb": [["Script", "finger.gd", "InputEventScreenDrag"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-2-s2-step4.jpg",
+      "notes": "The hop waits until the finger leaves now, because only then is it clear that no swipe follows. A tap is short, so nobody notices.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_inputeventscreendrag.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: No HUD element sits under the notch.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "No HUD element sits under the notch.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Window ▸ General ▸ Device Simulator.",
-          "where": "Window ▸ General ▸ Device Simulator",
-          "image": "/learning/photo/unity/device-simulator.jpg",
-          "highlight": [
-            {
-              "label": "Device Simulator",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "No HUD element sits under the notch.",
-      "mistakes": [
-        {
-          "problem": "Works only in portrait.",
-          "fix": "Re-apply on orientation change."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The HUD stays inside the safe area.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The HUD stays inside the safe area.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Widget Designer ▸ Screen Size dropdown.",
-          "where": "Widget Designer ▸ Screen Size dropdown",
-          "image": "/learning/photo/unreal/widget-designer.jpg",
-          "highlight": [
-            {
-              "label": "Widget Blueprint Designer",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The HUD stays inside the safe area.",
-      "mistakes": [
-        {
-          "problem": "Safe Zone ignored.",
-          "fix": "Put the HUD inside it, not beside it."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The HUD avoids the notch.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, and swipe very slowly. The otter only moves when you let go.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/mobile-game-development-2-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The HUD avoids the notch."
+          "action": "Every finger has a number, the index. Keep the number of the first one, and ignore all others.",
+          "where": "Script ▸ finger.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/mobile-game-development-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var finger := -1\nvar start := Vector2.ZERO\nvar swiped := false\n\nfunc _unhandled_input(event):\n\tif event is InputEventScreenTouch:\n\t\tif event.pressed and finger in [-1, event.index]:\n\t\t\tfinger = event.index\n\t\t\tstart = event.position\n\t\t\tswiped = false"
+          },
+          "caption": [
+            "Every finger has a number. Follow only the first one, and forget the hand that holds the phone."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Project ▸ Export… ▸ Android.",
-          "where": "Project ▸ Export… ▸ Android",
-          "image": ""
+          "action": "When this finger leaves without a swipe, it was a tap.",
+          "where": "Script ▸ finger.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/mobile-game-development-2-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\telif event.index == finger and not event.pressed:\n\t\t\tfinger = -1\n\t\t\tif not swiped:\n\t\t\t\t$\"../World\".hop()"
+          },
+          "caption": ["When it leaves without a swipe, it was a tap."]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "A drag comes again and again while the finger moves. Steer as soon as it is far enough, and set start to the new place.",
+          "where": "Script ▸ finger.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/mobile-game-development-2-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\telif event is InputEventScreenDrag and event.index == finger:\n\t\tvar way: float = event.position.x - start.x\n\t\tif absf(way) > FAR:\n\t\t\t$\"../World\".steer(signi(int(way)))\n\t\t\t# The next swipe begins here, without lifting the finger.\n\t\t\tstart = event.position\n\t\t\tswiped = true"
+          },
+          "caption": [
+            "InputEventScreenDrag comes while the finger moves. Steer as soon as it is far enough, and begin again from there."
+          ]
+        },
+        {
+          "action": "Press F6. Move your finger left and right without lifting it.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/mobile-game-development-2-s2-2.jpg",
+          "see": "The otter follows at once, as often as you like.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The HUD avoids the notch.",
+      "check": "Film your hand and the screen in slow motion with a phone. How long does the otter need after your finger moves?",
       "mistakes": [
         {
-          "problem": "Same on desktop.",
-          "fix": "Desktop safe area equals the full screen; test on a phone."
+          "problem": "One long swipe crosses all three lanes.",
+          "fix": "That is what start = event.position does. If you do not want it, do not steer again until the finger has left."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "After a while, no touch works.",
+          "fix": "A number was kept although the finger is gone. in [-1, event.index] lets the same number begin again."
         }
       ]
     }
@@ -340,41 +110,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “respect safe areas” works?",
+      "prompt": "The hand that holds the phone touches the edge of the screen. What happens?",
       "options": [
-        "The HUD avoids the notch.",
-        "Same on desktop.",
-        "The enemy sees you only in front and in range."
+        "Nothing, because the game follows only one finger",
+        "The otter hops",
+        "The game stops"
       ],
       "correct": 0,
-      "explanation": "Expected result: The HUD avoids the notch.",
+      "explanation": "The other touch has another number.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In Godot, where do you find Drags and fingers?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play"
+        "Script ▸ finger.gd ▸ InputEventScreenDrag",
+        "Script ▸ attacks.gd ▸ ALL",
+        "Script ▸ attacks.gd ▸ PATTERN"
       ],
-      "correct": 2,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "correct": 0,
+      "explanation": "Godot: Script ▸ finger.gd ▸ InputEventScreenDrag. It is in the Script.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6, and swipe very slowly. The otter only moves when you let go.",
+        "Every finger has a number, the index. Keep the number of the first one, and ignore all others.",
+        "When this finger leaves without a swipe, it was a tap.",
+        "A drag comes again and again while the finger moves. Steer as soon as it is far enough, and set start to the new place."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and swipe very slowly. The otter only moves when you let go. 2. Every finger has a number, the index. Keep the number of the first one, and ignore all others. 3. When this finger leaves without a swipe, it was a tap. 4. A drag comes again and again while the finger moves. Steer as soon as it is far enough, and set start to the new place.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/mobile-game-development-2-s2.zip"
 }

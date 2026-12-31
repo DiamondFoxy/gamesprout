@@ -1,0 +1,162 @@
+{
+  "id": "mobile-game-development-6-s1",
+  "kind": "tutorial",
+  "title": "Calls and closing: A call comes in",
+  "parent": "mobile-game-development-6",
+  "order": 1,
+  "what": {
+    "goal": "Pause when the player leaves the game, and count to three on the way back.",
+    "why": "Messages, calls, the next stop: a phone game is interrupted all the time. If that costs a round, players feel cheated.",
+    "result": "A game that waits, and gives the thumb time to come back.",
+    "image": "/learning/tasks/mobile-game-development-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Leave and return",
+      "breadcrumb": [["Script", "main.gd", "_notification"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-6-s1-step3.jpg",
+      "notes": "H and B play what a phone does. Android and iOS send APPLICATION_PAUSED when a game is hidden. When only a small window lies over it, they may send APPLICATION_FOCUS_OUT. Try both on a real phone.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/handling_quit_requests.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and play. Press H to leave the game, and H again to come back.",
+          "where": "Game window ▸ H",
+          "image": "/learning/photo/godot/mobile-game-development-6-s1-1.jpg",
+          "see": "The otter swims on at once, and hits something.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, pause the tree at the end of show_page whenever a page is open. World and Finger wait, and Main goes on.",
+          "where": "Script ▸ main.gd ▸ show_page",
+          "image": "/learning/photo/godot/mobile-game-development-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tget_tree().paused = page != \"\""
+          },
+          "caption": ["First, pause the game whenever a page is open."]
+        },
+        {
+          "action": "_notification gets news from the phone. When the game is hidden, open the pause. The back gesture of Android goes from the game to the pause, and from there to the title.",
+          "where": "Script ▸ main.gd ▸ _notification",
+          "image": "/learning/photo/godot/mobile-game-development-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _notification(what):\n\tif what == NOTIFICATION_APPLICATION_PAUSED:\n\t\tif $World.playing:\n\t\t\tshow_page(\"Pause\")\n\telif what == NOTIFICATION_WM_GO_BACK_REQUEST:\n\t\tmatch page:\n\t\t\t\"\": show_page(\"Pause\")\n\t\t\t\"Title\": get_tree().quit()\n\t\t\t_: show_page(\"Title\")"
+          },
+          "caption": [
+            "Before a phone hides the game, it sends APPLICATION_PAUSED. And Android sends GO_BACK_REQUEST for its back gesture."
+          ]
+        },
+        {
+          "action": "go_on counts from three. If the player leaves again meanwhile, it stops. Connect both buttons in press.",
+          "where": "Script ▸ main.gd ▸ go_on",
+          "image": "/learning/photo/godot/mobile-game-development-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func go_on():\n\tshow_page(\"\")\n\tget_tree().paused = true\n\tfor number in [3, 2, 1]:\n\t\t$Screen/Safe/Number.text = str(number)\n\t\tawait get_tree().create_timer(0.6).timeout\n\t\tif page:\n\t\t\tbreak\n\t$Screen/Safe/Number.text = \"\"\n\tget_tree().paused = page != \"\""
+          },
+          "caption": [
+            "Nobody comes back with the thumb in place. So count from three before the river flows."
+          ]
+        },
+        {
+          "action": "In _ready, tell Godot not to close the game with the back gesture.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/mobile-game-development-6-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tget_tree().quit_on_go_back = false"
+          },
+          "caption": ["And going back must not close the whole game."]
+        },
+        {
+          "action": "Press F6. Leave with H, come back, and choose Go on. Then press B.",
+          "where": "Game window ▸ H, B",
+          "image": "/learning/photo/godot/mobile-game-development-6-s1-2.jpg",
+          "see": "The round waits for you both times.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Leave the game in the middle of the count. Nothing may start behind your back.",
+      "mistakes": [
+        {
+          "problem": "The buttons of the pause do nothing.",
+          "fix": "They are paused, too. Main must have the Process Mode Always, as in this project."
+        },
+        {
+          "problem": "The number 3 stays on the screen.",
+          "fix": "Empty the text after the loop, also when the loop was left with break."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the game count to three?",
+      "options": [
+        "Eyes and thumb need a moment to find their place",
+        "The phone needs three seconds to load",
+        "To show advertising"
+      ],
+      "correct": 0,
+      "explanation": "Without it, the first rock is a matter of luck.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Leave and return?",
+      "options": [
+        "2D toolbar ▸ Anchor presets",
+        "Script ▸ main.gd ▸ _notification",
+        "Inspector ▸ Theme ▸ theme.tres"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _notification. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and play. Press H to leave the game, and H again to come back.",
+        "In main.gd, pause the tree at the end of show_page whenever a page is open. World and Finger wait, and Main goes on.",
+        "_notification gets news from the phone. When the game is hidden, open the pause. The back gesture of Android goes from the game to the pause, and from there to the title.",
+        "go_on counts from three. If the player leaves again meanwhile, it stops. Connect both buttons in press."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and play. Press H to leave the game, and H again to come back. 2. In main.gd, pause the tree at the end of show_page whenever a page is open. World and Finger wait, and Main goes on. 3. _notification gets news from the phone. When the game is hidden, open the pause. The back gesture of Android goes from the game to the pause, and from there to the title. 4. go_on counts from three. If the player leaves again meanwhile, it stops. Connect both buttons in press.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/mobile-game-development-6-s1.zip"
+}

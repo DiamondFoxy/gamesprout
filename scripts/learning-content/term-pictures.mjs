@@ -8,6 +8,11 @@ const courses = {
   "tilemaps-world-building": {
     tileset: "1-s1",
   },
+  "mobile-game-development": {
+    resolution: "3-s2",
+    "frame-rate": "7-s1",
+    apk: "8-s2",
+  },
   "ui-ux-for-games": {
     hud: "4-s1",
     gamepad: "6-s1",

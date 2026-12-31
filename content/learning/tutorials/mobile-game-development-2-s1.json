@@ -1,234 +1,98 @@
 {
   "id": "mobile-game-development-2-s1",
   "kind": "tutorial",
-  "title": "Respect safe areas: Respect safe areas",
+  "title": "Swipe controls: Left, right or tap",
   "parent": "mobile-game-development-2",
   "order": 1,
   "what": {
-    "goal": "Keep HUD buttons inside the phone's safe area so notches and rounded corners don't cover them.",
-    "why": "Notches and gesture bars hide parts of the screen. Safe-area layouts keep controls reachable on every phone.",
-    "result": "A HUD that stays inside the safe area on a notched phone.",
-    "image": "/learning/photo/unity/device-simulator.jpg",
+    "goal": "Tell a swipe from a tap, and find its direction.",
+    "why": "With taps alone, a game has one move. A swipe gives you two more, without a single button that covers the river.",
+    "result": "An otter that changes its lane with a swipe, and still hops with a tap.",
+    "image": "/learning/tasks/mobile-game-development-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Design touch input"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "safe-area setting",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no safe-area setting. Closest alternative: keep buttons away from screen edges and test in the phone layout.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Screen.safeArea",
-      "breadcrumb": [
-        ["Window", "General", "Device Simulator"],
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Device Simulator and Code editor",
-      "image": "/learning/photo/unity/device-simulator.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Screen-safeArea.html",
-      "highlight": [
-        {
-          "label": "Device Simulator",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Safe Zone",
-      "breadcrumb": [["Widget Blueprint", "Palette", "Panel", "Safe Zone"]],
-      "panel": "Widget Designer Palette",
-      "image": "/learning/photo/unreal/widget-designer.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-safe-zones-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Widget Blueprint Designer",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "get_display_safe_area",
-      "breadcrumb": [["Script editor"], ["Scene dock", "+", "MarginContainer"]],
-      "panel": "Script editor and Scene dock",
-      "image": "/learning/where/godot-script-editor-and-scene-dock.svg",
+      "name": "Swipes",
+      "breadcrumb": [["Script", "finger.gd", "decide"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-2-s1-step3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_displayserver.html#class-displayserver-method-get-display-safe-area"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_inputeventscreentouch.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add a SafeArea script to the HUD panel.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "[RequireComponent(typeof(RectTransform))]\npublic class SafeArea : MonoBehaviour\n{\n    void Start()\n    {\n        var r = Screen.safeArea;\n        var rt = (RectTransform)transform;\n        rt.anchorMin = new Vector2(r.xMin / Screen.width, r.yMin / Screen.height);\n        rt.anchorMax = new Vector2(r.xMax / Screen.width, r.yMax / Screen.height);\n    }\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Open the Device Simulator and pick a notched phone.",
-          "where": "Window ▸ General ▸ Device Simulator",
-          "image": "/learning/photo/unity/device-simulator.jpg",
-          "highlight": [
-            {
-              "label": "Device Simulator",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Play and check the HUD.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "No HUD element sits under the notch.",
-      "mistakes": [
-        {
-          "problem": "Works only in portrait.",
-          "fix": "Re-apply on orientation change."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Wrap the HUD in a Safe Zone widget.",
-          "where": "Widget Blueprint ▸ Palette ▸ Panel ▸ Safe Zone",
-          "image": "/learning/photo/unreal/widget-designer.jpg",
-          "highlight": [
-            {
-              "label": "Widget Blueprint Designer",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Preview with a device profile.",
-          "where": "Widget Designer ▸ Screen Size dropdown",
-          "image": "/learning/photo/unreal/widget-designer.jpg",
-          "highlight": [
-            {
-              "label": "Widget Blueprint Designer",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Play in Mobile Preview.",
-          "where": "Play ▸ ⋮ ▸ Mobile Preview ES3.1",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        }
-      ],
-      "check": "The HUD stays inside the safe area.",
-      "mistakes": [
-        {
-          "problem": "Safe Zone ignored.",
-          "fix": "Put the HUD inside it, not beside it."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Wrap the HUD in a MarginContainer.",
-          "where": "Scene dock ▸ + ▸ MarginContainer",
-          "image": ""
+          "action": "Press F6. There are rocks in the river, and they are too high to hop over.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-2-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Set margins from the safe area.",
-          "where": "Script editor",
-          "image": "",
+          "action": "Open finger.gd. Keep the place where the finger comes down. When it leaves, give the way between both places to decide.",
+          "where": "Script ▸ finger.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/mobile-game-development-2-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "func _ready():\n\tvar safe := DisplayServer.get_display_safe_area()\n\tvar size := DisplayServer.screen_get_size()\n\tadd_theme_constant_override(\"margin_top\", safe.position.y)\n\tadd_theme_constant_override(\"margin_left\", safe.position.x)\n\tadd_theme_constant_override(\"margin_right\", size.x - safe.end.x)\n\tadd_theme_constant_override(\"margin_bottom\", size.y - safe.end.y)"
-          }
+            "text": "const FAR := 50.0\n\nvar start := Vector2.ZERO\n\nfunc _unhandled_input(event):\n\tif event is InputEventScreenTouch:\n\t\tif event.pressed:\n\t\t\tstart = event.position\n\t\telse:\n\t\t\tdecide(event.position.x - start.x)"
+          },
+          "caption": [
+            "Remember where the finger came down. When it leaves, compare both places."
+          ]
         },
         {
-          "action": "Export to a phone and check.",
-          "where": "Project ▸ Export… ▸ Android",
-          "image": ""
+          "action": "If the way is longer than FAR, it is a swipe, and its sign is the direction: -1 is left and 1 is right. Everything else is a tap.",
+          "where": "Script ▸ finger.gd ▸ decide",
+          "image": "/learning/photo/godot/mobile-game-development-2-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func decide(way: float):\n\tif absf(way) > FAR:\n\t\t$\"../World\".steer(signi(int(way)))\n\telse:\n\t\t$\"../World\".hop()"
+          },
+          "caption": [
+            "No finger keeps completely still. So a short way is a tap, and only more than 50 is a swipe."
+          ]
+        },
+        {
+          "action": "Press F6. Swipe around the rocks, and catch the fish.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-2-s1-2.jpg",
+          "see": "Every swipe moves the otter by one lane.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The HUD avoids the notch.",
+      "check": "Set FAR to 5, and then to 200. With 5, a tap often becomes a swipe. With 200, your thumb has to travel across half the phone.",
       "mistakes": [
         {
-          "problem": "Same on desktop.",
-          "fix": "Desktop safe area equals the full screen; test on a phone."
+          "problem": "The otter goes the wrong way.",
+          "fix": "Take the old place away from the new one, and not the other way round."
+        },
+        {
+          "problem": "A swipe also makes the otter hop.",
+          "fix": "hop must be in the part after else."
         }
       ]
     }
@@ -236,40 +100,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What hides parts of a phone screen?",
+      "prompt": "Why is there a FAR at all?",
       "options": [
-        "Notches, rounded corners and gesture bars",
-        "The game's sprites",
-        "The audio mixer"
+        "A finger never stays completely still, also during a tap",
+        "Long swipes are forbidden",
+        "The screen has only 50 places"
       ],
       "correct": 0,
-      "explanation": "The safe area excludes those regions.",
+      "explanation": "Without a limit, nearly every tap would be a tiny swipe.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find get_display_safe_area?",
+      "prompt": "In Godot, where do you find Swipes?",
       "options": [
-        "Scene dock ▸ + ▸ MarginContainer",
-        "Scene dock ▸ + ▸ RayCast3D",
-        "Script editor"
+        "Script ▸ finger.gd ▸ decide",
+        "Script ▸ main.gd ▸ refresh",
+        "Script ▸ attacks.gd ▸ ALL"
       ],
       "correct": 0,
-      "explanation": "Godot: Scene dock ▸ + ▸ MarginContainer. It is in the Script editor and Scene dock.",
+      "explanation": "Godot: Script ▸ finger.gd ▸ decide. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Wrap the HUD in a Safe Zone widget.",
-        "Preview with a device profile.",
-        "Play in Mobile Preview."
+        "Press F6. There are rocks in the river, and they are too high to hop over.",
+        "Open finger.gd. Keep the place where the finger comes down. When it leaves, give the way between both places to decide.",
+        "If the way is longer than FAR, it is a swipe, and its sign is the direction: -1 is left and 1 is right. Everything else is a tap.",
+        "Press F6. Swipe around the rocks, and catch the fish."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Wrap the HUD in a Safe Zone widget. 2. Preview with a device profile. 3. Play in Mobile Preview.",
+      "explanation": "In Godot: 1. Press F6. There are rocks in the river, and they are too high to hop over. 2. Open finger.gd. Keep the place where the finger comes down. When it leaves, give the way between both places to decide. 3. If the way is longer than FAR, it is a swipe, and its sign is the direction: -1 is left and 1 is right. Everything else is a tap. 4. Press F6. Swipe around the rocks, and catch the fish.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/mobile-game-development-2-s1.zip"
 }

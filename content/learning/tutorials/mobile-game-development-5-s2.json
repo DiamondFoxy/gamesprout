@@ -1,0 +1,154 @@
+{
+  "id": "mobile-game-development-5-s2",
+  "kind": "tutorial",
+  "title": "Short rounds: Learning without words",
+  "parent": "mobile-game-development-5",
+  "order": 2,
+  "what": {
+    "goal": "Show each move at the moment when it is needed.",
+    "why": "On the phone, nobody reads rules. If the first ten seconds are not clear, the game is deleted. A hand that shows the move works in every language.",
+    "result": "A river that waits until a new player has swiped once and tapped once.",
+    "image": "/learning/tasks/mobile-game-development-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Teach by playing",
+      "breadcrumb": [["Script", "world.gd", "ask_for"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-5-s2-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6 and Play, and do nothing, like somebody who does not know the game.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-5-s2-1.jpg",
+          "see": "It is over after one second.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, look for the first thing in the way. A rock needs a swipe, and a log a hop.",
+          "where": "Script ▸ world.gd ▸ look",
+          "image": "/learning/photo/godot/mobile-game-development-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif not taught and kind != \"fish\" and not beside and far > 0 and far < 260:\n\t\t\task_for(\"hop\" if kind == \"log\" else \"steer\")"
+          },
+          "caption": [
+            "Nobody reads a manual at the bus stop. So look for the first rock and the first log in the way."
+          ]
+        },
+        {
+          "action": "ask_for lets the river wait, and tells others which move is needed. has_done lets it flow again. Call it at the end of steer and of hop.",
+          "where": "Script ▸ world.gd ▸ ask_for",
+          "image": "/learning/photo/godot/mobile-game-development-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func ask_for(move: String):\n\tif waiting or high > 0.0:\n\t\treturn\n\twaiting = move\n\tneeded.emit(move)\n\nfunc has_done(move: String):\n\tif waiting != move:\n\t\treturn\n\twaiting = \"\"\n\tlearned.emit()\n\tif move == \"hop\":\n\t\ttaught = true"
+          },
+          "caption": [
+            "The river stops there, and asks for one move. Only this move lets it flow again."
+          ]
+        },
+        {
+          "action": "In teach.gd, let the hand glide for a swipe, and get smaller for a tap, again and again.",
+          "where": "Script ▸ teach.gd ▸ show_move",
+          "image": "/learning/photo/godot/mobile-game-development-5-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar screen := get_viewport_rect().size\n\tposition = Vector2(screen.x / 2, screen.y - 330)\n\tvisible = true\n\tshow_again = create_tween().set_loops()\n\tif move == \"steer\":\n\t\tshow_again.tween_property(self, \"position:x\", screen.x / 2 + 130, 0.6).from(screen.x / 2 - 90)\n\telse:\n\t\tshow_again.tween_property(self, \"scale\", Vector2.ONE * 0.75, 0.2).from(Vector2.ONE)\n\t\tshow_again.tween_property(self, \"scale\", Vector2.ONE, 0.2)\n\tshow_again.tween_interval(0.35)"
+          },
+          "caption": [
+            "A hand shows the move: from left to right for a swipe, and pressing for a tap."
+          ]
+        },
+        {
+          "action": "Press F6. Follow the hand.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-5-s2-2.jpg",
+          "see": "Two moves, and the game goes on without a break.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Give the phone to somebody who has never seen the game. Say nothing, and count the seconds until the first fish.",
+      "mistakes": [
+        {
+          "problem": "The river never flows again.",
+          "fix": "waiting has to be exactly the word that steer and hop give to has_done."
+        },
+        {
+          "problem": "The hand comes back in every round.",
+          "fix": "taught becomes true after the hop. Until the next lesson, it is forgotten when you close the game."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the hand not show both moves at the start?",
+      "options": [
+        "People remember a move best when they need it",
+        "Two hands do not fit on the screen",
+        "It would cost battery"
+      ],
+      "correct": 0,
+      "explanation": "One thing at a time, at the right moment. Then it is not a lesson, but part of the game.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Teach by playing?",
+      "options": [
+        "Scene dock ▸ + ▸ AudioStreamPlayer2D",
+        "Script ▸ world.gd ▸ ask_for",
+        "Bottom panel ▸ Audio ▸ Add Bus"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ world.gd ▸ ask_for. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6 and Play, and do nothing, like somebody who does not know the game.",
+        "In world.gd, look for the first thing in the way. A rock needs a swipe, and a log a hop.",
+        "ask_for lets the river wait, and tells others which move is needed. has_done lets it flow again. Call it at the end of steer and of hop.",
+        "In teach.gd, let the hand glide for a swipe, and get smaller for a tap, again and again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6 and Play, and do nothing, like somebody who does not know the game. 2. In world.gd, look for the first thing in the way. A rock needs a swipe, and a log a hop. 3. ask_for lets the river wait, and tells others which move is needed. has_done lets it flow again. Call it at the end of steer and of hop. 4. In teach.gd, let the hand glide for a swipe, and get smaller for a tap, again and again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/mobile-game-development-5-s2.zip"
+}

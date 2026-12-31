@@ -53,6 +53,7 @@ describe("Arabic searches", () => {
     ["تعلم سي شارب", "C# for Game Developers"],
     ["رسم بكسل", "Intro to Pixel Art"],
     ["ألعاب الجوال", "Mobile Game Development"],
+    ["التحكم باللمس", "Mobile Game Development"],
     ["قتال الزعيم", "Boss Battle Design"],
     ["واجهة المستخدم", "UI/UX for Games"],
     ["قائمة الإعدادات", "UI/UX for Games"],

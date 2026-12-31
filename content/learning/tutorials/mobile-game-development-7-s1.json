@@ -1,0 +1,151 @@
+{
+  "id": "mobile-game-development-7-s1",
+  "kind": "tutorial",
+  "title": "Battery and heat: Easy on the battery",
+  "parent": "mobile-game-development-7",
+  "order": 1,
+  "what": {
+    "goal": "Draw less where nothing moves, and let players choose 30 pictures a second.",
+    "why": "A game that empties the battery is closed on the way home, and stays closed. Most of the work goes into pictures that look exactly like the ones before.",
+    "result": "A menu that draws almost nothing, and a game with half the pictures if you like.",
+    "image": "/learning/tasks/mobile-game-development-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Fewer pictures",
+      "breadcrumb": [["Script", "main.gd", "save_battery"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-7-s1-step2.jpg",
+      "notes": "We counted pictures, and not the battery itself. On Android, the settings of the phone show how much each app has used.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_os.html#class-os-property-low-processor-usage-mode"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and then F. Look at the number while the menu stands still.",
+          "where": "Game window ▸ F",
+          "image": "/learning/photo/godot/mobile-game-development-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In show_page, switch on low_processor_usage_mode while a page is open. Then Godot only draws when something changes.",
+          "where": "Script ▸ main.gd ▸ show_page",
+          "image": "/learning/photo/godot/mobile-game-development-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t# A page that stands still is drawn once, and not sixty times a second.\n\tOS.low_processor_usage_mode = page != \"\""
+          },
+          "caption": [
+            "On a page that stands still, let Godot draw only when something changes."
+          ]
+        },
+        {
+          "action": "save_battery sets the largest number of pictures: 30 or 60.",
+          "where": "Script ▸ main.gd ▸ save_battery",
+          "image": "/learning/photo/godot/mobile-game-development-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func save_battery(on: bool):\n\tEngine.max_fps = 30 if on else 60"
+          },
+          "caption": [
+            "In the game, 60 pictures a second are enough. Who wants to save the battery chooses 30."
+          ]
+        },
+        {
+          "action": "Set 60 in _ready, and connect the switch Save battery in press.",
+          "where": "Script ▸ main.gd ▸ press",
+          "image": "/learning/photo/godot/mobile-game-development-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tsave_battery(false)"
+          },
+          "caption": ["Set 60 at the start, and connect the switch."]
+        },
+        {
+          "action": "Press F6 and F. Compare the menu, the game, and the game with Save battery.",
+          "where": "Game window ▸ F",
+          "image": "/learning/photo/godot/mobile-game-development-7-s1-2.jpg",
+          "see": "Almost 0, then about 60, and then about 30.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Put a small animation on the title, such as a hopping fish. Look at the number again. What does this fish cost?",
+      "mistakes": [
+        {
+          "problem": "The menu still draws 60 pictures.",
+          "fix": "Something in it moves or is drawn again all the time. One queue_redraw in _process is enough."
+        },
+        {
+          "problem": "The game is slower with 30 pictures.",
+          "fix": "Multiply every speed with delta. Then only the pictures become fewer, and not the way."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where can you save the most without anybody noticing?",
+      "options": [
+        "On pages where nothing moves",
+        "During the fastest part of the game",
+        "In the sounds"
+      ],
+      "correct": 0,
+      "explanation": "The same picture sixty times a second looks just like one picture.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Fewer pictures?",
+      "options": [
+        "Script ▸ main.gd ▸ save_battery",
+        "Scene dock ▸ Attach Script",
+        "Script ▸ main.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ save_battery. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and then F. Look at the number while the menu stands still.",
+        "In show_page, switch on low_processor_usage_mode while a page is open. Then Godot only draws when something changes.",
+        "save_battery sets the largest number of pictures: 30 or 60.",
+        "Set 60 in _ready, and connect the switch Save battery in press."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and then F. Look at the number while the menu stands still. 2. In show_page, switch on low_processor_usage_mode while a page is open. Then Godot only draws when something changes. 3. save_battery sets the largest number of pictures: 30 or 60. 4. Set 60 in _ready, and connect the switch Save battery in press.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/mobile-game-development-7-s1.zip"
+}

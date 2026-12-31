@@ -572,7 +572,7 @@ export const coursePhotos = {
   "shaders-vfx": "/learning/tasks/shaders-vfx-4-s2.jpg",
   "enemy-ai-behavior-trees": r("behavior-tree"),
   "multiplayer-basics": r("level-crate"),
-  "mobile-game-development": u("device-simulator"),
+  "mobile-game-development": "/learning/tasks/mobile-game-development-5-s2.jpg",
   "ui-ux-for-games": "/learning/tasks/ui-ux-for-games-3-s2.jpg",
   "optimization-performance": u("profiler"),
   "building-a-game-dev-portfolio": u("project-settings-player"),

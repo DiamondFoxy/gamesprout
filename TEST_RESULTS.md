@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,107 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,125 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,288 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,302 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Mobile Game Development** (checkpoint 088)
+
+- All 32 projects were started, and none of them reported an error of its scripts. A test player drifted down the river, left the game and came back, closed it and went on, and changed between three phones. In the project for lesson 5, Godot warns about two signals and a parameter that are not used until the learner has written the code.
+- The check of lesson 8 finds 12 problems with the low buttons, and none after the repair. The menu draws about 1 picture a second instead of more than 200. With the simulated warm phone, a picture takes about 30 ms, and 16.7 ms again after the lights became fewer.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. The first five were recorded a second time, because the recorder itself had caused a warning in the editor. In another one, the round ended before the lights became fewer, so it was made again, too.
+- The recorder sometimes waited for a game that had overlooked the first question. It now looks at what was done, and not at what was asked.
+- The full browser run, in four parts beside each other, passed with all 1,302 tests at the first try. The check of the real Windows app passed.
+- Not tested: a real phone, vibration, the safe area of a real screen, and a finished Android app.
 
 **UI/UX for Games** (checkpoint 087)
 

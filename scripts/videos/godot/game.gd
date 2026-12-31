@@ -17,6 +17,10 @@ func _ready():
 		ask = ask.replace("ask.json", "ask2.json")
 		letter = "h"
 	layer = 100
+	# The size of a phone, for a game that begins with another shape.
+	if FileAccess.file_exists("res://.rec/size.txt"):
+		var sides := FileAccess.get_file_as_string("res://.rec/size.txt").split("x")
+		first_size = Vector2i(int(sides[0]), int(sides[1]))
 	# Beside all screens, like the editor. The recorder puts both together.
 	get_window().position = Vector2i(14000, 300 if letter == "g" else 1100)
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -38,9 +42,9 @@ func _ready():
 	cursor.scale = Vector2.ONE / get_viewport().get_final_transform().get_scale()
 	cursor.visible = false
 	add_child(cursor)
-	# What the game before this one was asked.
-	if FileAccess.file_exists(ask):
-		last = int(read_ask().get("n", 0))
+	# What the game before this one has done. The next question may already be there.
+	if FileAccess.file_exists(ask.replace("/ask", "/done")):
+		last = int(FileAccess.get_file_as_string(ask.replace("/ask", "/done")))
 	while true:
 		await get_tree().create_timer(0.05).timeout
 		if not FileAccess.file_exists(ask): continue
@@ -65,11 +69,16 @@ func read_ask() -> Dictionary:
 func film():
 	var t := Time.get_unix_time_from_system()
 	if t - last_frame < 0.031: return
+	keep_picture(t, get_window().get_texture().get_image())
+
+var last_picture: Image
+func keep_picture(t: float, im: Image):
 	last_frame = t
-	var im := get_window().get_texture().get_image()
+	last_picture = im
 	var file := "%s/%s-%.3f.jpg" % [folder, letter, t]
 	var linear := get_viewport().use_hdr_2d
 	if first_size == Vector2i.ZERO: first_size = im.get_size()
+	im = im.duplicate()
 	WorkerThreadPool.add_task(func():
 		if linear: im.linear_to_srgb()
 		var kept := im if im.get_size() == first_size else framed(im)
@@ -89,6 +98,9 @@ func framed(im: Image) -> Image:
 
 ## Keeps what the game plays, with the time of its first sample in the name.
 func _process(_delta):
+	# A game that saves the battery draws nothing for a while. Its last picture still shows.
+	var t := Time.get_unix_time_from_system()
+	if last_picture and t - last_frame > 0.4: keep_picture(t, last_picture)
 	if ear == null: return
 	var count := ear.get_frames_available()
 	if count == 0: return
@@ -117,6 +129,36 @@ func tip(at_place: Vector2, down: bool):
 	var e := InputEventScreenTouch.new()
 	e.position = get_viewport().get_final_transform() * at_place; e.index = 0; e.pressed = down
 	Input.parse_input_event(e)
+
+## A white dot shows where the finger is.
+func fingertip() -> Panel:
+	var dot := Panel.new()
+	var skin := StyleBoxFlat.new()
+	skin.bg_color = Color(1, 1, 1, 0.45); skin.set_corner_radius_all(26); skin.set_border_width_all(3); skin.border_color = Color.WHITE
+	dot.add_theme_stylebox_override("panel", skin)
+	dot.size = Vector2(52, 52); dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dot)
+	return dot
+
+## A quick swipe to the left (-1) or right (1), or a tap (0), where a thumb would be.
+func flick(side: int):
+	cursor.visible = false
+	var screen := get_viewport().get_visible_rect().size
+	var from := Vector2(screen.x / 2 + 60 - side * 50, screen.y - 130)
+	var dot := fingertip()
+	dot.position = from - dot.size / 2
+	tip(from, true)
+	var last_place := from
+	for n in range(1, 6 if side else 3):
+		await wait(0.016)
+		last_place = from + Vector2(side * 24 * n, 0)
+		dot.position = last_place - dot.size / 2
+		if side:
+			var e := InputEventScreenDrag.new()
+			e.position = get_viewport().get_final_transform() * last_place; e.index = 0
+			Input.parse_input_event(e)
+	tip(last_place, false)
+	create_tween().tween_property(dot, "modulate:a", 0.0, 0.2).finished.connect(dot.queue_free)
 
 ## The middle of a control, of its child with this number ("Bag/View:3"), or a place in the game.
 func spot(target) -> Vector2:
@@ -474,13 +516,8 @@ func act(op: Array):
 		"finger": # Touches a place, or drags from it to others: places, and seconds for each way.
 			var places: Array = op[1].map(func(one): return spot(one))
 			cursor.visible = false
-			var dot := Panel.new()
-			var skin := StyleBoxFlat.new()
-			skin.bg_color = Color(1, 1, 1, 0.45); skin.set_corner_radius_all(26); skin.set_border_width_all(3); skin.border_color = Color.WHITE
-			dot.add_theme_stylebox_override("panel", skin)
-			dot.size = Vector2(52, 52); dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var dot := fingertip()
 			dot.position = places[0] - dot.size / 2
-			add_child(dot)
 			await wait(0.25)
 			tip(places[0], true)
 			await wait(0.15)
@@ -496,6 +533,37 @@ func act(op: Array):
 			tip(places[-1], false)
 			await wait(0.2)
 			dot.queue_free()
+		"river": # Drifts down a river with three lanes: seconds, and how far at most.
+			var until := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var goal: float = op[2] if op.size() > 2 else 1e9
+			var last_row := -1
+			while Time.get_ticks_msec() < until:
+				await get_tree().process_frame
+				var w = get_tree().current_scene.get_node("World")
+				if not w.playing or w.way > goal: break
+				if w.get("waiting"): # Looks at the hand first, like a person.
+					await wait(1.6)
+					await flick(0 if w.waiting == "hop" else 1)
+					await wait(0.3)
+					continue
+				var row := int((w.way - 60) / w.GAP) + 1
+				if row == last_row: continue
+				var here: Array = w.get_node("Things").get_children().filter(func(one): return not one.is_queued_for_deletion() and int(one.get_meta("at") / w.GAP) == row)
+				if here.is_empty(): continue
+				if here[0].get_meta("kind") == "log":
+					if row * w.GAP - w.way < w.speed() * (0.21 + 3 * get_process_delta_time()): # A tap takes three pictures.
+						last_row = row
+						await flick(0)
+					continue
+				last_row = row
+				var fish: Array = here.filter(func(one): return one.get_meta("kind") == "fish")
+				if fish.is_empty(): continue
+				var goal_x: float = fish[0].position.x
+				await wait(0.1)
+				for again in 3:
+					if is_equal_approx(goal_x, w.LANES[w.lane]) or not w.playing: break
+					await flick(1 if goal_x > w.LANES[w.lane] else -1)
+					await wait(0.06)
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

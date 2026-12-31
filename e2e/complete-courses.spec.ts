@@ -19,8 +19,10 @@ for (const { id, chapters, learn, test: questions, project } of plans)
   test(`${id} shows its introduction, chapters, test and project`, async ({
     page,
   }, info) => {
-    // Some have to be unlocked with gems, and two belong to the plans.
-    if (["shaders-vfx", "ui-ux-for-games"].includes(id))
+    // Some have to be unlocked with gems, and three belong to the plans.
+    if (
+      ["shaders-vfx", "ui-ux-for-games", "mobile-game-development"].includes(id)
+    )
       await signInAs(page, "pro");
     else await ownCourse(page, id);
     await page.goto("/#/paths/" + id);

@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 698   |
-| Recorded task videos                             | 508   |
-| Checked task videos                              | 508   |
-| Tasks without a video                            | 190   |
+| Tasks                                            | 706   |
+| Recorded task videos                             | 524   |
+| Checked task videos                              | 524   |
+| Tasks without a video                            | 182   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -78,6 +78,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `shaders-vfx-7-s2`: A shock wave: One after the other (50 s)
 - `shaders-vfx-8-s1`: Budget and calm: A budget for effects (44 s)
 - `shaders-vfx-8-s2`: Budget and calm: A calm look (55 s)
+- `mobile-game-development-1-s1`: Taps on an upright screen: A game that stands upright (49 s)
+- `mobile-game-development-1-s2`: Taps on an upright screen: The first tap (55 s)
+- `mobile-game-development-2-s1`: Swipe controls: Left, right or tap (52 s)
+- `mobile-game-development-2-s2`: Swipe controls: At once, not at the end (58 s)
+- `mobile-game-development-3-s1`: Safe areas and screen sizes: Behind the camera (64 s)
+- `mobile-game-development-3-s2`: Safe areas and screen sizes: Tall phones and tablets (49 s)
+- `mobile-game-development-4-s1`: Buttons for thumbs: Where the thumb lives (50 s)
+- `mobile-game-development-4-s2`: Buttons for thumbs: Larger than a thumb (70 s)
+- `mobile-game-development-5-s1`: Short rounds: One more round (70 s)
+- `mobile-game-development-5-s2`: Short rounds: Learning without words (85 s)
+- `mobile-game-development-6-s1`: Calls and closing: A call comes in (85 s)
+- `mobile-game-development-6-s2`: Calls and closing: Closed, but not lost (110 s)
+- `mobile-game-development-7-s1`: Battery and heat: Easy on the battery (60 s)
+- `mobile-game-development-7-s2`: Battery and heat: When the phone gets warm (68 s)
+- `mobile-game-development-8-s1`: Ready for Android: Nine screens in four seconds (81 s)
+- `mobile-game-development-8-s2`: Ready for Android: From a project to an app (86 s)
 - `ui-ux-for-games-1-s1`: Menus from boxes: Boxes before beauty (70 s)
 - `ui-ux-for-games-1-s2`: Menus from boxes: A way back from everywhere (53 s)
 - `ui-ux-for-games-2-s1`: Anchors and containers: Corners that hold (41 s)

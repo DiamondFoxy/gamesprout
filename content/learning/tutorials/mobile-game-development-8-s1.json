@@ -1,0 +1,171 @@
+{
+  "id": "mobile-game-development-8-s1",
+  "kind": "tutorial",
+  "title": "Ready for Android: Nine screens in four seconds",
+  "parent": "mobile-game-development-8",
+  "order": 1,
+  "what": {
+    "goal": "Let a program look at every page on every phone.",
+    "why": "You change one button, and it looks fine on your phone. On another one, it now lies under the line for gestures. Nobody checks all pages by hand each time.",
+    "result": "A list of problems, and then a list with none.",
+    "image": "/learning/tasks/mobile-game-development-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "In newer versions of Godot, the game runs inside the tab Game. Switch off Embed Game on Next Play in the menu there, so that the window can change its shape"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Check every phone",
+      "breadcrumb": [["Script", "check.gd", "look_at_page"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-8-s1-step2.jpg",
+      "notes": "A program finds what can be measured. Whether a page is nice to use, only people can tell you.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rect2.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and then K. All pages appear on all phones, but only you could find a mistake.",
+          "where": "Game window ▸ K",
+          "image": "/learning/photo/godot/mobile-game-development-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open check.gd. look_at_page takes every button, and asks two things: is it high enough, and does it lie inside the safe area? tell counts the problems and writes them down.",
+          "where": "Script ▸ check.gd ▸ look_at_page",
+          "image": "/learning/photo/godot/mobile-game-development-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func look_at_page(phone: String, page: String):\n\tvar safe: Rect2 = $\"../Phone\".safe_area()\n\tvar buttons := $\"../Screen/Safe/Pages\".get_node(page).find_children(\"*\", \"BaseButton\")\n\tfor button in buttons:\n\t\tvar place: Rect2 = button.get_global_rect()\n\t\tif place.size.y < SMALLEST:\n\t\t\ttell(phone, page, button.name, \"only %d high\" % place.size.y)\n\t\tif not safe.encloses(place):\n\t\t\ttell(phone, page, button.name, \"not in the safe area\")\n\nfunc tell(phone: String, page: String, button: String, problem: String):\n\tfound += 1\n\tprint(\"%s, %s, %s: %s\" % [phone, page, button, problem])"
+          },
+          "caption": [
+            "So let the program look. Every button has to be 72 high, and must lie inside the safe area."
+          ]
+        },
+        {
+          "action": "Press F6 and K, and read the Output.",
+          "where": "Output",
+          "image": "/learning/photo/godot/mobile-game-development-8-s1-2.jpg",
+          "see": "Twelve problems: the blue buttons are too low.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-8-s1-3.jpg",
+              "caption": ["Problems"]
+            }
+          ]
+        },
+        {
+          "action": "Double-click button.tres. In Content Margins, set Top and Bottom to 20, and save.",
+          "where": "FileSystem dock ▸ button.tres",
+          "image": "/learning/photo/godot/mobile-game-development-8-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Top",
+              "box": [88.75, 88.19, 9.92, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-8-s1-5.jpg",
+              "caption": ["Bottom"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6 and K again.",
+          "where": "Output",
+          "image": "/learning/photo/godot/mobile-game-development-8-s1-6.jpg",
+          "see": "Problems: 0",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/mobile-game-development-8-s1-7.jpg",
+              "caption": ["No problems"]
+            }
+          ]
+        }
+      ],
+      "check": "Add your own phone to PHONES, with its size and its camera. Does your game still have no problems?",
+      "mistakes": [
+        {
+          "problem": "The list is empty, but a button is clearly wrong.",
+          "fix": "It may be another kind of control. The check only looks at buttons on the three pages."
+        },
+        {
+          "problem": "Every button is reported on the tall phone.",
+          "fix": "The page needs a moment to find its places. Wait a little before you measure."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What can this check not find?",
+      "options": [
+        "A word that nobody understands",
+        "A button that is too low",
+        "A button behind the camera"
+      ],
+      "correct": 0,
+      "explanation": "It measures sizes and places. For everything else, watch somebody play.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Check every phone?",
+      "options": [
+        "Script ▸ check.gd ▸ look_at_page",
+        "Scene dock ▸ Mill ▸ + ▸ VisibleOnScreenEnabler3D",
+        "Script ▸ world.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ check.gd ▸ look_at_page. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and then K. All pages appear on all phones, but only you could find a mistake.",
+        "Open check.gd. look_at_page takes every button, and asks two things: is it high enough, and does it lie inside the safe area? tell counts the problems and writes them down.",
+        "Press F6 and K, and read the Output.",
+        "Double-click button.tres. In Content Margins, set Top and Bottom to 20, and save."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and then K. All pages appear on all phones, but only you could find a mistake. 2. Open check.gd. look_at_page takes every button, and asks two things: is it high enough, and does it lie inside the safe area? tell counts the problems and writes them down. 3. Press F6 and K, and read the Output. 4. Double-click button.tres. In Content Margins, set Top and Bottom to 20, and save.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/mobile-game-development-8-s1.zip"
+}

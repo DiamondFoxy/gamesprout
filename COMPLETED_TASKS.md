@@ -1,5 +1,22 @@
 # Completed tasks
 
+## Checkpoint 088 (31 December 2026)
+
+**Mobile Game Development is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. The learners make Otter Run, a small game for one thumb, and then get it ready for real phones step by step.
+- It replaces four lessons that showed several engines without videos. They are still in the Git history. It is still a course of the plans Plus and Pro.
+- Every task has a project to download, at its start and at its end. It plays an old phone, a tall phone with a camera and a tablet on the computer, and also leaving the game, the back gesture and a warm phone.
+- An introduction, 4 chapters, a final test and a final project. This is the 30th complete course.
+- Pictures from lessons for three terms of the glossary: resolution, frame rate and APK.
+- The overview of the first four lessons of UI/UX for Games still showed old photos of Unity and Unreal. They are gone.
+- The Arabic search knows the word for control, so "التحكم باللمس" (touch controls) finds the course.
+- The recorder can film a game that stands upright, and one that stops drawing to save the battery.
+
+**GitHub**
+
+- On 31 December 2026, the owner asked to send checkpoint 087. The branch `codex/stage6-mvp` was pushed up to `859a4d3`. Nothing was merged into `main`, and no version was published.
+
 ## Checkpoint 087 (31 December 2026)
 
 **UI/UX for Games is complete**

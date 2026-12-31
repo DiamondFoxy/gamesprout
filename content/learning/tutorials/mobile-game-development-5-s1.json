@@ -1,0 +1,151 @@
+{
+  "id": "mobile-game-development-5-s1",
+  "kind": "tutorial",
+  "title": "Short rounds: One more round",
+  "parent": "mobile-game-development-5",
+  "order": 1,
+  "what": {
+    "goal": "Make rounds short, show the result, and start again with one tap.",
+    "why": "People play on the phone while they wait for something. A round of a minute fits everywhere. And the moment after losing decides whether there is another one.",
+    "result": "A river that gets faster, a page with your fish, and a button Again.",
+    "image": "/learning/tasks/mobile-game-development-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Short rounds",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/mobile-game-development-5-s1-step3.jpg",
+      "notes": "Be fair with your players' time. Do not make them wait on purpose, and do not hide the way out.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_scenetree.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, play, and hit a rock. You land in the menu, and nobody tells you how good you were.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, let the speed grow with the way, but only up to 620.",
+          "where": "Script ▸ world.gd ▸ speed",
+          "image": "/learning/photo/godot/mobile-game-development-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func speed() -> float:\n\treturn minf(300.0 + way / 40, 620.0)"
+          },
+          "caption": [
+            "People play on the phone while they wait for the bus. A round has to be short, so the river gets faster and faster."
+          ]
+        },
+        {
+          "action": "In main.gd, add best, and connect ended with a new function finish. It keeps the best number, and opens the page End.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/mobile-game-development-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var best := 0"
+          },
+          "caption": ["At the end, show the fish and the best number so far."]
+        },
+        {
+          "action": "Let Again do the same as Play.",
+          "where": "Script ▸ main.gd ▸ press",
+          "image": "/learning/photo/godot/mobile-game-development-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"Play\", \"Again\": play()"
+          },
+          "caption": [
+            "The button Again starts right away, without a way through the menu."
+          ]
+        },
+        {
+          "action": "Press F6. Play, lose, and tap Again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/mobile-game-development-5-s1-2.jpg",
+          "see": "The next round starts less than a second later.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play ten rounds, and write down how long they are. If most of them take less than 20 seconds, let the speed grow more slowly.",
+      "mistakes": [
+        {
+          "problem": "The best number is lower than the last one.",
+          "fix": "Set best before you write the text."
+        },
+        {
+          "problem": "The river gets so fast that nobody can play.",
+          "fix": "minf takes the smaller number. Without it, there is no upper limit."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a player want most in the second after losing?",
+      "options": [
+        "To try again right away",
+        "To see the settings",
+        "To read the names of the makers"
+      ],
+      "correct": 0,
+      "explanation": "Every page in between is a chance to put the phone away.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Short rounds?",
+      "options": [
+        "Scene dock ▸ + ▸ AnimatedSprite2D",
+        "Script ▸ main.gd ▸ finish",
+        "Scene dock ▸ + ▸ AudioStreamPlayer2D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, play, and hit a rock. You land in the menu, and nobody tells you how good you were.",
+        "In world.gd, let the speed grow with the way, but only up to 620.",
+        "In main.gd, add best, and connect ended with a new function finish. It keeps the best number, and opens the page End.",
+        "Let Again do the same as Play."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, play, and hit a rock. You land in the menu, and nobody tells you how good you were. 2. In world.gd, let the speed grow with the way, but only up to 620. 3. In main.gd, add best, and connect ended with a new function finish. It keeps the best number, and opens the page End. 4. Let Again do the same as Play.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/mobile-game-development-5-s1.zip"
+}
