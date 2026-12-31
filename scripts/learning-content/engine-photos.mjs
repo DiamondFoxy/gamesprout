@@ -547,7 +547,7 @@ export const coursePhotos = {
   "unreal-engine-5-blueprints": r("event-graph"),
   "game-design-basics": "/learning/tasks/game-design-basics-3-s2.jpg",
   "2d-game-art-animation": u("animation"),
-  "publishing-monetization": u("build-profiles"),
+  "publishing-monetization": "/learning/tasks/publishing-monetization-2-s2.jpg",
   "c-for-game-developers": "/learning/tasks/c-for-game-developers-8-s1.jpg",
   "intro-to-pixel-art": u("inspector-import"),
   "game-audio-basics": "/learning/tasks/game-audio-basics-5-s1.jpg",

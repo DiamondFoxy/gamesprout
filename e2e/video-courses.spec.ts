@@ -28,6 +28,12 @@ const courses: {
     lessons: 8,
     pro: true,
   },
+  {
+    course: "publishing-monetization",
+    engine: "VS Code",
+    lessons: 8,
+    pro: true,
+  },
   { course: "gdscript-for-beginners", engine: "Godot", lessons: 12 },
   { course: "luau-for-beginners", engine: "Roblox Studio", lessons: 12 },
   { course: "2d-lighting-in-godot", engine: "Godot", lessons: 7 },

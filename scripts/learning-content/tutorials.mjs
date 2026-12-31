@@ -7,6 +7,7 @@ import clickteam from "./tutorials-clickteam.mjs";
 import blender from "./tutorials-blender.mjs";
 import csharp from "./tutorials-csharp.mjs";
 import portfolio from "./tutorials-portfolio.mjs";
+import publishing from "./tutorials-publishing.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import gdscript from "./tutorials-gdscript.mjs";
 import light2d from "./tutorials-light-2d.mjs";
@@ -53,6 +54,7 @@ export const tutorials = {
   ...ownEngine,
   ...csharp,
   ...portfolio,
+  ...publishing,
   ...vscode,
   ...gdscript,
   ...luau,

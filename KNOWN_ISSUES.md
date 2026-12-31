@@ -58,6 +58,13 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Publishing & Monetization**
+
+- The course gives no legal, tax or money advice. The share of a store, the tax and all sales in it are examples, and the learners look up their own.
+- Nothing was published, so the forms of a real store are not shown. Their rules were read on 31 December 2026 and can change.
+- The commands for packing were tried on Windows. Those for macOS and Linux are only written down.
+- The release kit finds what is missing, but it cannot say if a text is good. The lessons tell learners to ask a person.
+
 **Building a Game Dev Portfolio**
 
 - The course ends with a folder that is ready to show. It does not put the website on the internet, because that needs an account, and is the decision of the learner.
@@ -196,12 +203,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 12 courses can be learned, but are not complete. Most lack videos.
+- The other 11 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 223 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 214 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

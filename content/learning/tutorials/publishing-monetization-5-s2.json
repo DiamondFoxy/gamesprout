@@ -1,0 +1,166 @@
+{
+  "id": "publishing-monetization-5-s2",
+  "kind": "tutorial",
+  "title": "Test and repair: What to repair first",
+  "parent": "publishing-monetization-5",
+  "order": 2,
+  "what": {
+    "goal": "Sort mistakes by how much harm they do, and how many people see them.",
+    "why": "Before a release, there is never time for everything. A list with a clear rule decides better than your mood.",
+    "result": "A sorted list: two mistakes for now, and three for later.",
+    "image": "/learning/tasks/publishing-monetization-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "No account in a store. Everything stays in one folder on your computer"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "bugs.js",
+      "breadcrumb": [["Explorer", "bugs.js", "score"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/publishing-monetization-5-s2-3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted",
+      "highlight": [
+        {
+          "label": "bugs.js",
+          "box": [4.14, 25.56, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open bugs.html. All five have the same score, and everything is urgent.",
+          "where": "Explorer ▸ bugs.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/publishing-monetization-5-s2-1.jpg",
+          "see": "Two notes about the rules.",
+          "highlight": [
+            {
+              "label": "bugs.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/publishing-monetization-5-s2-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/publishing-monetization-5-s2-3.jpg",
+              "caption": ["bugs.js"]
+            }
+          ]
+        },
+        {
+          "action": "Write the score: harm counts twice, because one player who loses something is worse than three who see a small mistake.",
+          "where": "Explorer ▸ bugs.js",
+          "image": "/learning/photo/vscode/publishing-monetization-5-s2-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function score(bug) {\n    return bug.harm * bug.harm * bug.seen;\n}"
+          },
+          "highlight": [
+            {
+              "label": "The score",
+              "box": [33.36, 46.11, 28.83, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Say what must be repaired before the release: all that stops the game, and all with a high score.",
+          "where": "Explorer ▸ bugs.js",
+          "image": "/learning/photo/vscode/publishing-monetization-5-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function mustRepair(bug) {\n    return bug.harm === 3 || bug.score >= 8;\n}"
+          },
+          "highlight": [
+            {
+              "label": "The rule",
+              "box": [33.36, 58.33, 30.23, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save, and load the page again.",
+          "where": "Explorer ▸ bugs.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/publishing-monetization-5-s2-6.jpg",
+          "see": "Enter comes first with 9, and the moth that flies on alone has 8.",
+          "highlight": [
+            {
+              "label": "What to repair first",
+              "box": [27.58, 5, 13.05, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/publishing-monetization-5-s2-7.jpg",
+              "caption": ["Reload"]
+            }
+          ]
+        }
+      ],
+      "check": "You would choose the same two, if you only had one day.",
+      "mistakes": [
+        {
+          "problem": "Your favorite mistake stands at the bottom.",
+          "fix": "Trust the rule. Or change the rule, for all of them."
+        },
+        {
+          "problem": "The list grows every day.",
+          "fix": "That is good. A mistake on the list is better than one that nobody knows."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Four people see a wrong letter. One person loses the saved game. What comes first?",
+      "options": ["The saved game", "The wrong letter", "Both on the same day"],
+      "correct": 0,
+      "explanation": "Harm counts more than how many people see it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find bugs.js?",
+      "options": [
+        "Explorer ▸ bugs.js ▸ score",
+        "Explorer ▸ lantern-moth.html ▸ Who did what",
+        "Explorer ▸ style.css ▸ :focus-visible"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ bugs.js ▸ score. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open bugs.html. All five have the same score, and everything is urgent.",
+        "Write the score: harm counts twice, because one player who loses something is worse than three who see a small mistake.",
+        "Say what must be repaired before the release: all that stops the game, and all with a high score.",
+        "Save, and load the page again."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open bugs.html. All five have the same score, and everything is urgent. 2. Write the score: harm counts twice, because one player who loses something is worse than three who see a small mistake. 3. Say what must be repaired before the release: all that stops the game, and all with a high score. 4. Save, and load the page again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/publishing-monetization-5-s2.zip"
+}

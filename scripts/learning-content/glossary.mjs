@@ -1719,7 +1719,7 @@ export const glossary = {
     ),
   },
   milestone: {
-    links: ["publishing-monetization-2-s1", "your-first-game-jam-1-s1"],
+    links: ["publishing-monetization-7-s1", "your-first-game-jam-1-s1"],
     why: "Milestones break a project into checkable goals, so you notice early when you're behind.",
     visual: e(
       "Project list",

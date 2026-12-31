@@ -1,0 +1,170 @@
+{
+  "id": "publishing-monetization-6-s2",
+  "kind": "tutorial",
+  "title": "Version and package: A package that everybody can open",
+  "parent": "publishing-monetization-6",
+  "order": 2,
+  "what": {
+    "goal": "Write a short manual, and pack the game into one file.",
+    "why": "It works on your computer, because everything is there. The package has to work where nothing is.",
+    "result": "One ZIP file with the version in its name, tried in an empty folder.",
+    "image": "/learning/tasks/publishing-monetization-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "No account in a store. Everything stays in one folder on your computer"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Compress-Archive",
+      "breadcrumb": [["Terminal", "Compress-Archive", "LanternMoth-1.0.0.zip"]],
+      "panel": "Terminal",
+      "image": "/learning/photo/vscode/publishing-monetization-6-s2-1.jpg",
+      "notes": "On macOS and Linux, the two commands are zip -r LanternMoth-1.0.0.zip game and unzip LanternMoth-1.0.0.zip -d try. Look into the package before you give it away: no passwords, no private notes, and no files that are not yours.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.archive/compress-archive",
+      "highlight": [
+        {
+          "label": "game",
+          "box": [4.14, 13.33, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make README.md in the folder game: how to start it, how to play, and where to write.",
+          "where": "Explorer ▸ game ▸ New File",
+          "image": "/learning/photo/vscode/publishing-monetization-6-s2-1.jpg",
+          "code": {
+            "lang": "markdown",
+            "text": "# Lantern Moth 1.0.0\n\nOpen index.html in a browser. Fly with the arrow keys, the mouse or a finger.\n\n- Something is wrong? Write to help@example.com, and name the version. It is at the\n  bottom left of the game.\n- The game sends nothing, and saves nothing outside of your computer.\n- Made by Nila Reed. What is new stands in CHANGELOG.md."
+          },
+          "highlight": [
+            {
+              "label": "game",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/publishing-monetization-6-s2-2.jpg",
+              "caption": ["New File..."]
+            }
+          ]
+        },
+        {
+          "action": "Open the terminal, and pack the folder. The version belongs into the name.",
+          "where": "Terminal ▸ New Terminal",
+          "image": "/learning/photo/vscode/publishing-monetization-6-s2-3.jpg",
+          "code": {
+            "lang": "powershell",
+            "text": "Compress-Archive game LanternMoth-1.0.0.zip"
+          },
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ]
+        },
+        {
+          "action": "Unpack it into a new folder, like somebody who has just got it.",
+          "where": "Terminal",
+          "image": "/learning/photo/vscode/publishing-monetization-6-s2-step3.jpg",
+          "code": {
+            "lang": "powershell",
+            "text": "Expand-Archive LanternMoth-1.0.0.zip try"
+          },
+          "caption": [
+            "Unpack it into a new folder, like somebody who has just got it."
+          ]
+        },
+        {
+          "action": "Open the game from the new folder, and play one night.",
+          "where": "Explorer ▸ try/game/index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/publishing-monetization-6-s2-4.jpg",
+          "see": "It works without your project.",
+          "highlight": [
+            {
+              "label": "game",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/publishing-monetization-6-s2-5.jpg",
+              "caption": ["try"]
+            },
+            {
+              "image": "/learning/photo/vscode/publishing-monetization-6-s2-6.jpg",
+              "caption": ["game"]
+            }
+          ]
+        }
+      ],
+      "check": "Send the file to one person with another computer. They can play without asking you.",
+      "mistakes": [
+        {
+          "problem": "Something is missing in the new folder.",
+          "fix": "The game looks for a file outside of its folder. Move it inside, and pack again."
+        },
+        {
+          "problem": "The archive already exists.",
+          "fix": "Never change a version that somebody has. Make a new number, and a new file."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do you try the package in a new folder?",
+      "options": [
+        "Only there you notice what is missing",
+        "It runs faster there",
+        "The old folder must be deleted"
+      ],
+      "correct": 0,
+      "explanation": "In your project, the game finds everything, also what is not in the package.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Compress-Archive?",
+      "options": [
+        "Terminal ▸ Compress-Archive ▸ LanternMoth-1.0.0.zip",
+        "Explorer ▸ Letter.cs ▸ class Letter",
+        "Terminal ▸ error CS1003"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Terminal ▸ Compress-Archive ▸ LanternMoth-1.0.0.zip. It is in the Terminal.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make README.md in the folder game: how to start it, how to play, and where to write.",
+        "Open the terminal, and pack the folder. The version belongs into the name.",
+        "Unpack it into a new folder, like somebody who has just got it.",
+        "Open the game from the new folder, and play one night."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make README.md in the folder game: how to start it, how to play, and where to write. 2. Open the terminal, and pack the folder. The version belongs into the name. 3. Unpack it into a new folder, like somebody who has just got it. 4. Open the game from the new folder, and play one night.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/publishing-monetization-6-s2.zip"
+}

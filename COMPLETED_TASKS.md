@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 093 (31 December 2026)
+
+**Publishing & Monetization is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Visual Studio Code and its own browser. The learners fill a release kit: small pages that show their texts and numbers, and say what is missing. The game, the people and all numbers in it are made up, and the lessons say so.
+- It replaces four short lessons, which had no videos. They are still in the Git history. The course belongs to the same plan as before.
+- Every task has a project to download, at its start and at its end. No store account is needed, and nothing is published or sent.
+- What the course says about stores was read in the handbooks of Steam and itch.io. It tells learners to look up the rules of their own store, because they change.
+- An introduction, 4 chapters, a final test and a final project. This is the 36th complete course.
+- Pictures from lessons for nine terms of the glossary: store page, revenue share, microtransaction, quality assurance, bug, release, press kit, patch and analytics.
+- What videos about web pages do is one shared script now, for this course and for the Portfolio course.
+
 ## Checkpoint 092 (31 December 2026)
 
 **Building a Game Dev Portfolio is complete**

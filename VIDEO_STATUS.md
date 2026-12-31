@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 730   |
-| Recorded task videos                             | 604   |
-| Checked task videos                              | 604   |
-| Tasks without a video                            | 126   |
+| Tasks                                            | 738   |
+| Recorded task videos                             | 620   |
+| Checked task videos                              | 620   |
+| Tasks without a video                            | 118   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -46,6 +46,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `godot-4-fundamentals-7-s2`: Points and a menu: Build a start menu (66 s)
 - `godot-4-fundamentals-8-s1`: Finish and export: Give the game a name and a start (39 s)
 - `godot-4-fundamentals-8-s2`: Finish and export: Prepare the export (48 s)
+- `publishing-monetization-1-s1`: Your store page: A text that makes people curious (47 s)
+- `publishing-monetization-1-s2`: Your store page: Find the right people (35 s)
+- `publishing-monetization-2-s1`: Cover and pictures: A cover that works small (50 s)
+- `publishing-monetization-2-s2`: Cover and pictures: Five pictures in a good order (36 s)
+- `publishing-monetization-3-s1`: Price and payment: Choose a way to pay (39 s)
+- `publishing-monetization-3-s2`: Price and payment: What is left of the price (42 s)
+- `publishing-monetization-4-s1`: A fair shop and licences: A shop that is fair (42 s)
+- `publishing-monetization-4-s2`: A fair shop and licences: What players must know (47 s)
+- `publishing-monetization-5-s1`: Test and repair: A test with five people (46 s)
+- `publishing-monetization-5-s2`: Test and repair: What to repair first (42 s)
+- `publishing-monetization-6-s1`: Version and package: A version with a number (61 s)
+- `publishing-monetization-6-s2`: Version and package: A package that everybody can open (65 s)
+- `publishing-monetization-7-s1`: Release plan and press: A plan backwards (44 s)
+- `publishing-monetization-7-s2`: Release plan and press: One page for people who write (45 s)
+- `publishing-monetization-8-s1`: After the release: Answer, and repair (70 s)
+- `publishing-monetization-8-s2`: After the release: What the numbers say (46 s)
 - `c-for-game-developers-1-s1`: Names and numbers: Your first program (58 s)
 - `c-for-game-developers-1-s2`: Names and numbers: Names and numbers (55 s)
 - `c-for-game-developers-2-s1`: Questions and answers: Ask the player (64 s)

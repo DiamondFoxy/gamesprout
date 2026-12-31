@@ -7,6 +7,7 @@ import mediaNet from "./media-net.mjs";
 import blender from "./tutorials-blender.mjs";
 import csharp from "./tutorials-csharp.mjs";
 import portfolio from "./tutorials-portfolio.mjs";
+import publishing from "./tutorials-publishing.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
 import vscode from "./tutorials-vscode.mjs";
@@ -105,6 +106,7 @@ export const media = {
     ...ownEngine,
     ...csharp,
     ...portfolio,
+    ...publishing,
   }),
   ...mediaOfVideos("audacity", audacity),
   ...mediaOfVideos("planner", planning),

@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,212 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,229 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,384 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,406 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Publishing & Monetization** (checkpoint 093)
+
+- All pages of the release kit were opened in a browser at the start and at the end of each task. The starts show the notes that the lesson talks about, and the ends show none. The package was packed and unpacked with the two commands on Windows, and the game was played from it.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. The one about the first repair was recorded again, because the moth ended in a corner, which looked like the mistake that was just repaired.
+- The full browser run passed with all 1,406 tests at the first try, and so did the check of the real Windows app.
+- Not tested: a real store, real buyers, and the packing commands for macOS and Linux.
 
 **Building a Game Dev Portfolio** (checkpoint 092)
 

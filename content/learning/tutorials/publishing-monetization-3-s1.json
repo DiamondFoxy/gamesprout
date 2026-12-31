@@ -1,221 +1,109 @@
 {
   "id": "publishing-monetization-3-s1",
   "kind": "tutorial",
-  "title": "Choose a pricing model: Choose a pricing model",
+  "title": "Price and payment: Choose a way to pay",
   "parent": "publishing-monetization-3",
   "order": 1,
   "what": {
-    "goal": "Choose premium, free with ads, or free with purchases, and set it up for one item.",
-    "why": "Pricing shapes design. A premium game sells the whole experience; free games must earn trust before asking for money.",
-    "result": "A written pricing choice with reasons and one priced item or store price.",
-    "image": "/learning/photo/unity/build-profiles.jpg",
+    "goal": "Compare four ways to earn money with the same questions.",
+    "why": "The way to pay changes the game itself. An ad in the middle of thirty seconds would destroy this one.",
+    "result": "A table that shows which way fits, and a reason in your own words.",
+    "image": "/learning/tasks/publishing-monetization-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Plan a release"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "No account in a store. Everything stays in one folder on your computer"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Pricing",
-      "breadcrumb": [["Create", "Your project", "Export to Web"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no store or in-app purchase tools. Closest alternative: export to Web and set the price on your store page (e.g. itch.io).",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "In-App Purchasing",
-      "breadcrumb": [
-        ["Window", "Package Manager", "Unity Registry", "In-App Purchasing"]
-      ],
-      "panel": "Package Manager",
-      "image": "/learning/photo/unity/package-manager.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.unity.com/ugs/en-us/manual/iap/manual/overview",
+      "name": "pay.js",
+      "breadcrumb": [["Explorer", "pay.js", "questions"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/publishing-monetization-3-s1-1.jpg",
+      "notes": "Many small games earn little or nothing. A game that is free, or made only for joy, is a good choice, too.",
+      "verified": true,
+      "docs": "https://partner.steamgames.com/doc/store/pricing",
       "highlight": [
         {
-          "label": "Package Manager",
-          "box": [3.48, 13.51, 93.05, 79.31]
+          "label": "pay.js",
+          "box": [4.14, 22.5, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Online Subsystem",
-      "breadcrumb": [["Edit", "Plugins", "Online Platform"]],
-      "panel": "Plugins window",
-      "image": "/learning/photo/unreal/plugins.jpg",
-      "notes": "Unreal sells through each platform's online subsystem.",
-      "verified": false,
-      "highlight": [
-        {
-          "label": "Plugins",
-          "box": [17.38, 17.24, 64.77, 61.06]
-        }
-      ]
-    },
-    "godot": {
-      "available": false,
-      "name": "Store plugin",
-      "breadcrumb": [["AssetLib", "Search", "billing"]],
-      "panel": "AssetLib",
-      "image": "/learning/where/godot-assetlib.svg",
-      "notes": "Godot has no built-in purchases. Closest alternative: an official store plugin (e.g. the Google Play Billing plugin) or a premium price on the store page.",
-      "verified": true
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write your model and why.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Export the build.",
-          "where": "Create toolbar ▸ Export to Web",
-          "image": ""
-        },
-        {
-          "action": "Set the price on your store page.",
-          "where": "Store dashboard",
-          "image": ""
-        }
-      ],
-      "check": "The price and model are clear to players.",
-      "mistakes": [
-        {
-          "problem": "Price hidden.",
-          "fix": "Show what players get for the price."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write your model and why.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open pay.js. The numbers say how well each way answers the five questions, from 0 to 3. Read them, and change what you see differently.",
+          "where": "Explorer ▸ pay.js",
+          "image": "/learning/photo/vscode/publishing-monetization-3-s1-2.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Four ways",
+              "box": [33.36, 15.56, 28.2, 18.33]
             }
           ]
         },
         {
-          "action": "If you sell items, install In-App Purchasing.",
-          "where": "Window ▸ Package Manager ▸ Unity Registry ▸ In-App Purchasing",
-          "image": "/learning/photo/unity/package-manager.jpg",
+          "action": "Give each question a weight. 3 is very important for you, and 0 does not matter.",
+          "where": "Explorer ▸ pay.js",
+          "image": "/learning/photo/vscode/publishing-monetization-3-s1-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const questions = [\n    { text: \"Fits a game of thirty seconds\", weight: 3 },\n    { text: \"Does not disturb the playing\", weight: 3 },\n    { text: \"One person can take care of it\", weight: 2 },\n    { text: \"Many people can try it\", weight: 1 },\n    { text: \"Helps to pay for the next game\", weight: 3 },\n];"
+          },
           "highlight": [
             {
-              "label": "Package Manager",
-              "box": [3.48, 13.51, 93.05, 79.31]
+              "label": "The weights",
+              "box": [33.36, 36.94, 39.84, 15.28]
             }
           ]
         },
         {
-          "action": "Define one product ID that matches your store.",
-          "where": "IAP Catalog",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Save, and open pay.html. It multiplies each number with its weight, and adds them up.",
+          "where": "Explorer ▸ pay.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/publishing-monetization-3-s1-4.jpg",
+          "see": "Pay once wins with 29, before pay what you want with 26.",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "pay.html",
+              "box": [4.14, 19.44, 22.66, 3.06]
             }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/publishing-monetization-3-s1-5.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        },
+        {
+          "action": "Play with the weights. What must be important so that another way wins? Then write your reason as one sentence.",
+          "where": "Paper",
+          "image": "/learning/photo/vscode/publishing-monetization-3-s1-step4.jpg",
+          "caption": [
+            "What must be important so that another way wins? Then write your reason in one sentence."
           ]
         }
       ],
-      "check": "One product is defined, or a premium price is set in the store.",
+      "check": "You can say why you did not take the second one.",
       "mistakes": [
         {
-          "problem": "IDs don't match.",
-          "fix": "Use the exact product ID from the store dashboard."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write your model and why.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
+          "problem": "You change numbers until your favorite wins.",
+          "fix": "Then you have already decided. That is fine, but write down the real reason."
         },
         {
-          "action": "Enable your store's Online Subsystem plugin.",
-          "where": "Edit ▸ Plugins ▸ Online Platform",
-          "image": "/learning/photo/unreal/plugins.jpg",
-          "highlight": [
-            {
-              "label": "Plugins",
-              "box": [17.38, 17.24, 64.77, 61.06]
-            }
-          ]
-        },
-        {
-          "action": "Set the price on the store dashboard.",
-          "where": "Store dashboard",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        }
-      ],
-      "check": "The store page shows your chosen price model.",
-      "mistakes": [
-        {
-          "problem": "Plugin wrong for store.",
-          "fix": "Enable the subsystem for the platform you ship on."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write your model and why.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "For in-app items, add your platform's billing plugin.",
-          "where": "AssetLib ▸ Search ▸ billing",
-          "image": ""
-        },
-        {
-          "action": "Or set a premium price on the store page.",
-          "where": "Store dashboard",
-          "image": ""
-        }
-      ],
-      "check": "Your price model is set on the store.",
-      "mistakes": [
-        {
-          "problem": "Mixing too many models.",
-          "fix": "Pick one model to start."
+          "problem": "Two ways are very close.",
+          "fix": "Look only at the question that is most important for you."
         }
       ]
     }
@@ -223,40 +111,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In a free game with purchases, what must come first?",
+      "prompt": "A game is free and shows ads. What must be planned?",
       "options": [
-        "Earning the player's trust with a fun free experience",
-        "Showing a purchase screen at launch",
-        "Removing the tutorial"
+        "Moments in which an ad does not disturb the playing",
+        "An ad after every jump",
+        "Nothing, because the ads can be added on the last day"
       ],
       "correct": 0,
-      "explanation": "Players buy when they already enjoy the game.",
+      "explanation": "The way to pay is a part of the design.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find In-App Purchasing?",
+      "prompt": "In VS Code, where do you find pay.js?",
       "options": [
-        "Window ▸ Package Manager ▸ Unity Registry ▸ In-App Purchasing",
-        "Project ▸ Select image",
-        "Hierarchy ▸ Main Camera"
+        "Terminal ▸ New Terminal",
+        "Explorer ▸ pay.js ▸ questions",
+        "Run ▸ Start Debugging"
       ],
-      "correct": 0,
-      "explanation": "Unity: Window ▸ Package Manager ▸ Unity Registry ▸ In-App Purchasing. It is in the Package Manager.",
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ pay.js ▸ questions. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write your model and why.",
-        "Enable your store's Online Subsystem plugin.",
-        "Set the price on the store dashboard."
+        "Open pay.js. The numbers say how well each way answers the five questions, from 0 to 3. Read them, and change what you see differently.",
+        "Give each question a weight. 3 is very important for you, and 0 does not matter.",
+        "Save, and open pay.html. It multiplies each number with its weight, and adds them up.",
+        "Play with the weights. What must be important so that another way wins? Then write your reason as one sentence."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Write your model and why. 2. Enable your store's Online Subsystem plugin. 3. Set the price on the store dashboard.",
+      "explanation": "In VS Code: 1. Open pay.js. The numbers say how well each way answers the five questions, from 0 to 3. Read them, and change what you see differently. 2. Give each question a weight. 3 is very important for you, and 0 does not matter. 3. Save, and open pay.html. It multiplies each number with its weight, and adds them up. 4. Play with the weights. What must be important so that another way wins? Then write your reason as one sentence.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/publishing-monetization-3-s1.zip"
 }

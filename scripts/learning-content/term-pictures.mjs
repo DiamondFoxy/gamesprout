@@ -5,6 +5,17 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "publishing-monetization": {
+    "store-page": "1-s1",
+    "revenue-share": "3-s2",
+    microtransaction: "4-s1",
+    "quality-assurance": "5-s1",
+    bug: "5-s2",
+    release: "7-s1",
+    "press-kit": "7-s2",
+    patch: "8-s1",
+    analytics: "8-s2",
+  },
   "building-a-game-dev-portfolio": {
     portfolio: "2-s2",
     trailer: "4-s1",

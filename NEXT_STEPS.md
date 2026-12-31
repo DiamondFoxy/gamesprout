@@ -6,9 +6,9 @@ On 31 December 2026, the owner gave a new, large brief: [UPDATE_BRIEF.md](UPDATE
 
 ## Exact next task
 
-Complete the course Publishing & Monetization. It is not complete. Most of it can be made without a download, with the Game Planner of the app and Visual Studio Code.
+Complete the course Intro to Pixel Art. It is not complete. First look which program on this computer can draw pixels, so that nothing has to be downloaded.
 
-1. Look at its four old lessons, and at what Plan Your Game, Building a Game Dev Portfolio and Your First Game Jam teach. Then plan the lessons with two tasks each around one made-up game: its store text and pictures, a trailer plan, a release plan, prices that are fair, tests before the release, a bug report, help for players, and updates. Open no store account, publish nothing, and give no legal or tax advice. Check facts about stores in their own handbooks.
+1. Look at its three old lessons, and at what 2D Game Art & Animation and Tilemaps & World Building teach, so that nothing is taught twice. Then plan the lessons with two tasks each around one small figure: its shape, a palette, light, a walk, tiles, and how it gets into a game.
 2. Record the videos with English and Arabic subtitles, and make the projects to download.
 3. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`, and run `node scripts/art/make-terms.mjs` before the build when there is a new diagram.
 4. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program. The course Your First Game Jam, for the category Publishing, needs them, too. With them and the Android tools, Otter Run from Mobile Game Development could become a real app.
@@ -27,4 +27,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 093.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 094.
