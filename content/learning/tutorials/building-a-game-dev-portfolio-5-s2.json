@@ -1,0 +1,185 @@
+{
+  "id": "building-a-game-dev-portfolio-5-s2",
+  "kind": "tutorial",
+  "title": "How you think: Before and after",
+  "parent": "building-a-game-dev-portfolio-5",
+  "order": 2,
+  "what": {
+    "goal": "Show one decision with two pictures and a slider.",
+    "why": "Everybody can say that they improve their games. A picture of the old version proves it.",
+    "result": "Visitors pull a slider, and see at once what the change was.",
+    "image": "/learning/tasks/building-a-game-dev-portfolio-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "Nothing else. The website opens from its folder, without a server and without an account"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "clip-path",
+      "breadcrumb": [["Explorer", "lantern-moth.html", "compare"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path",
+      "highlight": [
+        {
+          "label": "lantern-moth.html",
+          "box": [4.14, 25.56, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Write the decision above “What came of it”: what was wrong, how you noticed it, and what you changed. The project has the old picture.",
+          "where": "Explorer ▸ lantern-moth.html",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-1.jpg",
+          "code": {
+            "lang": "html",
+            "text": "        <h2>The decision</h2>\n        <p>The first version had seven lanterns and five enemies. Four of six testers looked at the wrong thing. I took out all enemies, and the clock became the danger.</p>\n        <div class=\"compare\">\n            <img src=\"pictures/lantern-moth.svg\" width=\"640\" height=\"360\" alt=\"After: one lantern and one moth.\">\n            <img src=\"pictures/first-version.svg\" width=\"640\" height=\"360\" alt=\"Before: seven lanterns, five red enemies and a tiny moth.\">\n        </div>\n        <label>Before and after <input id=\"cut\" type=\"range\" min=\"0\" max=\"100\" value=\"50\"></label>"
+          },
+          "highlight": [
+            {
+              "label": "lantern-moth.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-2.jpg",
+              "caption": ["The decision"]
+            }
+          ]
+        },
+        {
+          "action": "Put both pictures on the same place. clip-path cuts the upper one off on the left.",
+          "where": "Explorer ▸ style.css",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-3.jpg",
+          "code": {
+            "lang": "css",
+            "text": ".compare {\n    position: relative;\n}\n\n.compare img:last-of-type {\n    position: absolute;\n    inset: 0;\n    clip-path: inset(0 0 0 var(--cut, 50%));\n}\n\n.compare + label input {\n    width: 100%;\n}"
+          },
+          "highlight": [
+            {
+              "label": "style.css",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-4.jpg",
+              "caption": ["On top of each other"]
+            }
+          ]
+        },
+        {
+          "action": "Add this to page.js. The slider writes its number into --cut.",
+          "where": "Explorer ▸ page.js",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// The slider decides how much of the second picture can be seen.\nconst compare = document.querySelector(\".compare\");\ndocument.querySelector(\"#cut\").addEventListener(\"input\", (event) => {\n    compare.style.setProperty(\"--cut\", event.target.value + \"%\");\n});"
+          },
+          "highlight": [
+            {
+              "label": "page.js",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-6.jpg",
+              "caption": ["The slider"]
+            }
+          ]
+        },
+        {
+          "action": "Save all files, open the page, and pull the slider.",
+          "where": "Explorer ▸ lantern-moth.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-7.jpg",
+          "see": "The red enemies of the first version appear and disappear.",
+          "highlight": [
+            {
+              "label": "lantern-moth.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-8.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-5-s2-9.jpg",
+              "caption": ["Before and after"]
+            }
+          ]
+        }
+      ],
+      "check": "Click on the slider, and use the arrow keys. It works without a mouse, too.",
+      "mistakes": [
+        {
+          "problem": "Both pictures are below each other.",
+          "fix": "The class compare is missing around them, or style.css is not saved."
+        },
+        {
+          "problem": "You have no old pictures.",
+          "fix": "Take one at the end of every week from now on. Old versions in Git help, too."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What makes a decision interesting to read?",
+      "options": [
+        "What was wrong, how you noticed it, and what you changed",
+        "That it was right from the start",
+        "A list of all programs that you used"
+      ],
+      "correct": 0,
+      "explanation": "People want to see how you find a problem, because you will find theirs.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find clip-path?",
+      "options": [
+        "Explorer ▸ index.html ▸ h1",
+        "Explorer ▸ lantern-moth.html ▸ compare",
+        "Explorer ▸ style.css ▸ :root"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ lantern-moth.html ▸ compare. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Write the decision above “What came of it”: what was wrong, how you noticed it, and what you changed. The project has the old picture.",
+        "Put both pictures on the same place. clip-path cuts the upper one off on the left.",
+        "Add this to page.js. The slider writes its number into --cut.",
+        "Save all files, open the page, and pull the slider."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Write the decision above “What came of it”: what was wrong, how you noticed it, and what you changed. The project has the old picture. 2. Put both pictures on the same place. clip-path cuts the upper one off on the left. 3. Add this to page.js. The slider writes its number into --cut. 4. Save all files, open the page, and pull the slider.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/building-a-game-dev-portfolio-5-s2.zip"
+}

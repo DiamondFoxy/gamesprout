@@ -1,0 +1,232 @@
+{
+  "id": "building-a-game-dev-portfolio-8-s1",
+  "kind": "tutorial",
+  "title": "Test and show: A page that checks itself",
+  "parent": "building-a-game-dev-portfolio-8",
+  "order": 1,
+  "what": {
+    "goal": "Write a small check that finds dead links and pictures without words.",
+    "why": "One dead link on a page about careful work is embarrassing. You click through it once, and a script does it each time.",
+    "result": "A list of mistakes at the top of the page, and then no mistakes.",
+    "image": "/learning/tasks/building-a-game-dev-portfolio-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "Nothing else. The website opens from its folder, without a server and without an account"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "check.js",
+      "breadcrumb": [["Explorer", "check.js", "checkPage"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-6.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll",
+      "highlight": [
+        {
+          "label": "check.js",
+          "box": [33.36, 89.31, 24.77, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make check.js. It looks for the most common mistakes, and opens each linked page once in a hidden frame.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Add ?check to the address of a page, and it is checked for common mistakes.\nif (location.search === \"?check\") addEventListener(\"load\", checkPage);\n\nasync function checkPage() {\n    const wrong = [];\n    const all = (what) => [...document.querySelectorAll(what)];\n\n    if (!document.querySelector(\"meta[name=viewport]\")) wrong.push(\"The page does not fit on a phone: no viewport\");\n    if (!document.querySelector(\"meta[name=description]\")) wrong.push(\"No description for search engines\");\n    if (all(\"h1\").length !== 1) wrong.push(\"There should be exactly one h1\");\n    for (const image of all(\"img\")) {\n        if (!image.alt) wrong.push(\"No words for the picture \" + image.getAttribute(\"src\"));\n        if (image.loading !== \"lazy\" && !image.naturalWidth) wrong.push(\"Missing picture: \" + image.getAttribute(\"src\"));\n    }\n    for (const link of all(\"a\")) {\n        const goal = link.getAttribute(\"href\");\n        if (!goal || goal === \"#\") wrong.push(\"This link goes nowhere: \" + link.textContent);\n        if (/^(here|click here|link)$/i.test(link.textContent.trim())) wrong.push(\"A link needs better words than: \" + link.textContent);\n        if (goal?.endsWith(\".html\") && !(await opens(goal))) wrong.push(\"This page is missing: \" + goal);\n    }\n\n    const list = document.createElement(\"ol\");\n    list.className = \"check\";\n    for (const text of wrong.length ? wrong : [\"Nothing found. Now ask a person.\"]) {\n        const item = document.createElement(\"li\");\n        item.textContent = text;\n        list.append(item);\n    }\n    document.body.prepend(list);\n}\n\n// Opens a page in a hidden frame. That also works without a server.\nfunction opens(goal) {\n    return new Promise((answer) => {\n        const frame = document.createElement(\"iframe\");\n        frame.hidden = true;\n        frame.src = goal + \"?here\";\n        addEventListener(\"message\", (event) => event.source === frame.contentWindow && answer(true));\n        setTimeout(() => answer(false), 1500);\n        document.body.append(frame);\n    });\n}\nif (location.search === \"?here\") parent.postMessage(\"here\", \"*\");"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-2.jpg",
+              "caption": ["Pictures"]
+            }
+          ]
+        },
+        {
+          "action": "Give its list a frame in style.css.",
+          "where": "Explorer ▸ style.css",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-3.jpg",
+          "code": {
+            "lang": "css",
+            "text": ".check {\n    padding: 16px 40px;\n    border: 3px solid var(--accent);\n    border-radius: 16px;\n}"
+          },
+          "highlight": [
+            {
+              "label": "style.css",
+              "box": [4.14, 37.78, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-4.jpg",
+              "caption": ["The list"]
+            }
+          ]
+        },
+        {
+          "action": "Load it at the end of all three pages. Visitors notice nothing of it.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-5.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <script src=\"check.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-6.jpg",
+              "caption": ["check.js"]
+            },
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-7.jpg",
+              "caption": ["lantern-moth.html"]
+            }
+          ]
+        },
+        {
+          "action": "Save all files. Open the page, and write ?check at the end of its address.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-11.jpg",
+          "see": "Two mistakes: a picture without words, and a page that is missing.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-12.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-13.jpg",
+              "caption": ["Address"]
+            }
+          ]
+        },
+        {
+          "action": "Repair both in index.html: write the alt text for the train, and correct the name in the link.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-14.jpg",
+          "code": {
+            "lang": "html",
+            "text": "        <p><a href=\"about.html\">About me, on one page</a></p>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [43.75, 5, 9.22, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-15.jpg",
+              "caption": ["Repaired"]
+            },
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-16.jpg",
+              "caption": ["Repaired"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and load the page again with ?check.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-17.jpg",
+          "see": "Nothing found. Now ask a person.",
+          "highlight": [
+            {
+              "label": "Nila Reed, game developer",
+              "box": [75.23, 5, 16.64, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-8-s1-18.jpg",
+              "caption": ["Reload"]
+            }
+          ]
+        }
+      ],
+      "check": "Check the other two pages in the same way.",
+      "mistakes": [
+        {
+          "problem": "No list appears.",
+          "fix": "The address must end with ?check, and the page must load check.js."
+        },
+        {
+          "problem": "Links to other websites are not checked.",
+          "fix": "That is right. Browsers do not allow it from here, so click on those yourself."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The check finds nothing. Is the page good now?",
+      "options": [
+        "It has none of these mistakes. Only a person can say if it is good",
+        "Yes, it is perfect",
+        "No, a check always finds something"
+      ],
+      "correct": 0,
+      "explanation": "A script can count, but it cannot tell if your sentence is clear.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find check.js?",
+      "options": [
+        "Explorer ▸ New Folder",
+        "Explorer ▸ check.js ▸ checkPage",
+        "Activity Bar ▸ Extensions"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ check.js ▸ checkPage. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make check.js. It looks for the most common mistakes, and opens each linked page once in a hidden frame.",
+        "Give its list a frame in style.css.",
+        "Load it at the end of all three pages. Visitors notice nothing of it.",
+        "Save all files. Open the page, and write ?check at the end of its address."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make check.js. It looks for the most common mistakes, and opens each linked page once in a hidden frame. 2. Give its list a frame in style.css. 3. Load it at the end of all three pages. Visitors notice nothing of it. 4. Save all files. Open the page, and write ?check at the end of its address.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/building-a-game-dev-portfolio-8-s1.zip"
+}

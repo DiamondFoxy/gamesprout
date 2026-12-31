@@ -58,6 +58,18 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Building a Game Dev Portfolio**
+
+- The course ends with a folder that is ready to show. It does not put the website on the internet, because that needs an account, and is the decision of the learner.
+- The website was tried in the browser of the tests and in Visual Studio Code, not in Safari or Firefox, and not with a screen reader.
+- Only small web games can be played on the page from a folder. Games from an engine need a real host.
+
+**C# for Game Developers**
+
+- The course does not show the debugger of Visual Studio Code. It needs the C# extension of Microsoft, which was not downloaded. The learners read error messages and write tests instead.
+- The videos were recorded with .NET 11 on Windows. The projects are made for .NET 11, and an older version cannot start them.
+- The course has no engine. What is the same in Unity and Godot is only said in short notes.
+
 **Build Your Own Engine**
 
 - Learners who used the six old lessons keep their progress, although the lessons teach something else now. The old version was written in C++.
@@ -184,12 +196,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 14 courses can be learned, but are not complete. Most lack videos.
+- The other 12 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 233 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 223 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

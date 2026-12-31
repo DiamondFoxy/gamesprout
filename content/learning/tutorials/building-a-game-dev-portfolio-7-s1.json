@@ -1,0 +1,179 @@
+{
+  "id": "building-a-game-dev-portfolio-7-s1",
+  "kind": "tutorial",
+  "title": "For everybody: Without a mouse",
+  "parent": "building-a-game-dev-portfolio-7",
+  "order": 1,
+  "what": {
+    "goal": "Make sure that the page can be used with the keyboard alone.",
+    "why": "Some people cannot use a mouse, and many just do not want to. Studios look at this, because their games need it, too.",
+    "result": "The Tab key goes through the page in a good order, and you always see where you are.",
+    "image": "/learning/tasks/building-a-game-dev-portfolio-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "Nothing else. The website opens from its folder, without a server and without an account"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": ":focus-visible",
+      "breadcrumb": [["Explorer", "style.css", ":focus-visible"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible",
+      "highlight": [
+        {
+          "label": "style.css",
+          "box": [4.14, 34.72, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Add a clear frame for the thing that has the focus.",
+          "where": "Explorer ▸ style.css",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-2.jpg",
+          "code": {
+            "lang": "css",
+            "text": ":focus-visible {\n    outline: 3px solid var(--accent);\n    outline-offset: 3px;\n}"
+          },
+          "highlight": [
+            {
+              "label": "A clear frame",
+              "box": [33.36, 52.64, 25.39, 9.17]
+            }
+          ]
+        },
+        {
+          "action": "Write this as the first line in the body of index.html, and give main the id main. It jumps over the start of the page.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-3.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <a class=\"skip\" href=\"#main\">Skip to the games</a>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-4.jpg",
+              "caption": ["Skip"]
+            },
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-5.jpg",
+              "caption": ["Skip"]
+            }
+          ]
+        },
+        {
+          "action": "Hide this link until the Tab key reaches it.",
+          "where": "Explorer ▸ style.css",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-6.jpg",
+          "code": {
+            "lang": "css",
+            "text": ".skip {\n    position: absolute;\n    left: -999px;\n}\n\n.skip:focus {\n    left: 24px;\n}"
+          },
+          "highlight": [
+            {
+              "label": "style.css",
+              "box": [27.58, 5, 8.2, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-7.jpg",
+              "caption": ["Hidden"]
+            }
+          ]
+        },
+        {
+          "action": "Save, open the page, and press Tab a few times.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-8.jpg",
+          "see": "The hidden link appears first, and then a frame goes from link to link.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s1-9.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "Put the mouse away. Open the game, play it, and come back.",
+      "mistakes": [
+        {
+          "problem": "You cannot see the frame.",
+          "fix": "Somewhere it says outline: none. Take that out."
+        },
+        {
+          "problem": "Tab does not stop at a button.",
+          "fix": "It is a div that looks like a button. Use a real button or a link."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the link “Skip to the games” do?",
+      "options": [
+        "It lets people with a keyboard jump over the start of the page",
+        "It starts the first game",
+        "It hides the games on phones"
+      ],
+      "correct": 0,
+      "explanation": "It can only be seen when the Tab key reaches it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find :focus-visible?",
+      "options": [
+        "Explorer ▸ engine ▸ touch.js",
+        "Explorer ▸ style.css ▸ :focus-visible",
+        "Explorer ▸ engine ▸ level.js"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ style.css ▸ :focus-visible. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Add a clear frame for the thing that has the focus.",
+        "Write this as the first line in the body of index.html, and give main the id main. It jumps over the start of the page.",
+        "Hide this link until the Tab key reaches it.",
+        "Save, open the page, and press Tab a few times."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Add a clear frame for the thing that has the focus. 2. Write this as the first line in the body of index.html, and give main the id main. It jumps over the start of the page. 3. Hide this link until the Tab key reaches it. 4. Save, open the page, and press Tab a few times.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/building-a-game-dev-portfolio-7-s1.zip"
+}

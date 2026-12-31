@@ -1,0 +1,197 @@
+{
+  "id": "c-for-game-developers-8-s2",
+  "kind": "tutorial",
+  "title": "Keys and tests: Tests that play for you",
+  "parent": "c-for-game-developers-8",
+  "order": 2,
+  "what": {
+    "goal": "Write six small unit tests, find the hidden mistake, and repair it.",
+    "why": "After each change, you would have to play everything again. A test does it in a second, and never gets tired.",
+    "result": "Six lines that all say ok, and a game that cannot be broken at the edge any more.",
+    "image": "/learning/tasks/c-for-game-developers-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "dotnet run -- test",
+      "breadcrumb": [["Terminal", "dotnet run -- test"]],
+      "panel": "Terminal",
+      "image": "/learning/photo/vscode/c-for-game-developers-8-s2-1.jpg",
+      "notes": "Large projects use xUnit or NUnit for this. The idea is the same: play, compare, and report.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions",
+      "highlight": [
+        {
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make Tests.cs. Walk plays a new game from a text of steps, and Check compares. () => is a small method without a name, which Check runs when it wants.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s2-1.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "// Plays the rules of the game without a screen, and says what is wrong.\nstatic class Tests\n{\n    static int failed;\n\n    public static void Run()\n    {\n        Check(\"A step costs 2 while the parcel is in the bag\", () => Walk(\"r\").Energy == 68);\n        Check(\"A hedge stops the snail\", () => Walk(\"rrrrrrrr\").X == 5);\n        Check(\"The snail stays in the garden on the left\", () => Walk(\"l\").X == 0);\n        Check(\"The snail stays in the garden on the right\", () => Walk(\"ddd\" + new string('r', 30)).X == 19);\n        Check(\"Frog gets the express letter first\", () => Walk(\"ddrrr\").Points == 30);\n        Check(\"Without energy, the game is over\", () => Walk(string.Concat(Enumerable.Repeat(\"ud\", 40))).IsOver);\n        Console.WriteLine(failed == 0 ? \"All tests passed.\" : $\"{failed} failed.\");\n    }\n\n    // Plays a new game. Each letter is one step: left, right, up or down.\n    static Game Walk(string way)\n    {\n        Game game = new();\n        foreach (char step in way)\n        {\n            if (step == 'l') game.Move(-1, 0);\n            if (step == 'r') game.Move(1, 0);\n            if (step == 'u') game.Move(0, -1);\n            if (step == 'd') game.Move(0, 1);\n        }\n        return game;\n    }\n\n    static void Check(string what, Func<bool> test)\n    {\n        bool good;\n        try\n        {\n            good = test();\n        }\n        catch (Exception problem)\n        {\n            good = false;\n            what += $\" ({problem.GetType().Name})\";\n        }\n        if (!good) failed += 1;\n        Console.WriteLine((good ? \"ok    \" : \"WRONG \") + what);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-8-s2-2.jpg",
+              "caption": ["Six tests"]
+            }
+          ]
+        },
+        {
+          "action": "Write this at the top of Program.cs, above Save. args is what you write behind the start command.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "if (args.Contains(\"test\"))\n{\n    Tests.Run();\n    return;\n}"
+          },
+          "highlight": [
+            {
+              "label": "Program.cs",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-8-s2-4.jpg",
+              "caption": ["args"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and start the tests. Two dashes and a space come before the word test.",
+          "where": "Terminal ▸ dotnet run -- test",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s2-5.jpg",
+          "code": {
+            "lang": "powershell",
+            "text": "dotnet run -- test"
+          },
+          "see": "Five are ok. One is WRONG, with an IndexOutOfRangeException.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-8-s2-6.jpg",
+              "caption": ["One is wrong"]
+            }
+          ]
+        },
+        {
+          "action": "The snail leaves the garden on the right. A row with 20 letters ends at place 19. In Game.cs, write >= in place of > in this line, and save.",
+          "where": "Explorer ▸ Game.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s2-7.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        if (y < 0 || y >= Map.Length || x < 0 || x >= Map[y].Length) return;"
+          },
+          "highlight": [
+            {
+              "label": "Game.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-8-s2-8.jpg",
+              "caption": ["Greater or equal"]
+            }
+          ]
+        },
+        {
+          "action": "Start the tests again.",
+          "where": "Terminal ▸ dotnet run -- test",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s2-9.jpg",
+          "see": "All tests passed.",
+          "highlight": [
+            {
+              "label": "All passed",
+              "box": [57.42, 10.56, 41.25, 80.56]
+            }
+          ]
+        }
+      ],
+      "check": "Start the game without test, and walk to the right edge. The snail stops there.",
+      "mistakes": [
+        {
+          "problem": "The game starts, and not the tests.",
+          "fix": "The two dashes are missing. Without them, dotnet keeps the word test for itself."
+        },
+        {
+          "problem": "A test is wrong after you changed a rule.",
+          "fix": "Think first about who is right. Sometimes the rule is new, and the test has to follow."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You find a mistake while you play. What is a good first step?",
+      "options": [
+        "Write a test that shows it, and then repair it",
+        "Repair it quickly and forget it",
+        "Remove the test that is closest to it"
+      ],
+      "correct": 0,
+      "explanation": "The test proves that it is gone, and tells you if it ever comes back.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find dotnet run -- test?",
+      "options": [
+        "Terminal ▸ dotnet run -- test",
+        "Explorer ▸ Right-click ▸ Compare with Selected",
+        "File ▸ Open Folder"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Terminal ▸ dotnet run -- test. It is in the Terminal.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make Tests.cs. Walk plays a new game from a text of steps, and Check compares. () => is a small method without a name, which Check runs when it wants.",
+        "Write this at the top of Program.cs, above Save. args is what you write behind the start command.",
+        "Save, and start the tests. Two dashes and a space come before the word test.",
+        "The snail leaves the garden on the right. A row with 20 letters ends at place 19. In Game.cs, write >= in place of > in this line, and save."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make Tests.cs. Walk plays a new game from a text of steps, and Check compares. () => is a small method without a name, which Check runs when it wants. 2. Write this at the top of Program.cs, above Save. args is what you write behind the start command. 3. Save, and start the tests. Two dashes and a space come before the word test. 4. The snail leaves the garden on the right. A row with 20 letters ends at place 19. In Game.cs, write >= in place of > in this line, and save.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-8-s2.zip"
+}

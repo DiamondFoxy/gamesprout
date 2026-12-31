@@ -1,0 +1,184 @@
+{
+  "id": "c-for-game-developers-5-s2",
+  "kind": "tutorial",
+  "title": "Lists and dictionaries: Who lives where",
+  "parent": "c-for-game-developers-5",
+  "order": 2,
+  "what": {
+    "goal": "Look up the house of each animal in a dictionary, and make the way matter.",
+    "why": "Prices, damage and addresses belong to a name. A dictionary finds them by that name, without searching.",
+    "result": "The order of the letters decides if the energy is enough.",
+    "image": "/learning/tasks/c-for-game-developers-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Dictionary",
+      "breadcrumb": [
+        ["Explorer", "Program.cs", "Dictionary<string, int> garden"]
+      ],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/collections",
+      "highlight": [
+        {
+          "label": "Program.cs",
+          "box": [4.14, 13.33, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Write the addresses above the list: a name, and the meter at which it lives.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-5-s2-2.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "Dictionary<string, int> garden = new()\n{\n    [\"Mole\"] = 6,\n    [\"Frog\"] = 2,\n    [\"Bee\"] = 13,\n    [\"Owl\"] = 9,\n};"
+          },
+          "highlight": [
+            {
+              "label": "Addresses",
+              "box": [33.36, 33.89, 26.09, 21.39]
+            }
+          ]
+        },
+        {
+          "action": "Change the values for the round. Fox has a letter, but no address. That is on purpose.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-5-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "List<string> bag = [\"Mole\", \"Frog\", \"Bee\", \"Fox\"];\nbag.Add(\"Owl\");\nint energy = 15;\nint place = 0;"
+          },
+          "highlight": [
+            {
+              "label": "Fox",
+              "box": [33.36, 55.28, 34.38, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "Put this in place of energy -= 3. TryGetValue asks first and never fails. continue goes on with the next round.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-5-s2-4.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    if (!garden.TryGetValue(animal, out int meter))\n    {\n        Console.WriteLine($\"Nobody knows {animal}. The letter goes back.\");\n        continue;\n    }\n    energy -= Math.Abs(meter - place);\n    place = meter;"
+          },
+          "highlight": [
+            {
+              "label": "TryGetValue",
+              "box": [33.36, 69.72, 51.56, 21.39]
+            }
+          ]
+        },
+        {
+          "action": "Write DrawGarden above AskNumber, and call it at the start of each round. foreach goes through all addresses.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-5-s2-5.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "void DrawGarden()\n{\n    char[] path = new string('.', 16).ToCharArray();\n    foreach (var (animal, meter) in garden) path[meter] = animal[0];\n    path[place] = '@';\n    Console.WriteLine(string.Join(' ', path));\n}"
+          },
+          "highlight": [
+            {
+              "label": "foreach",
+              "box": [33.36, 75, 46.72, 18.33]
+            }
+          ]
+        },
+        {
+          "action": "Save and start it. Choose Fox first, and then the others.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-5-s2-6.jpg",
+          "see": "The letter to Fox goes back, and the way to the others costs energy.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-5-s2-7.jpg",
+              "caption": ["No address"]
+            },
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-5-s2-8.jpg",
+              "caption": ["A good order"]
+            }
+          ]
+        }
+      ],
+      "check": "Visit them from left to right: Frog, Mole, Owl, Bee. That costs 13 of 15. Any large detour is too much.",
+      "mistakes": [
+        {
+          "problem": "KeyNotFoundException",
+          "fix": "garden[animal] was used with a name that is not in it. Ask with TryGetValue."
+        },
+        {
+          "problem": "The energy goes up.",
+          "fix": "Math.Abs is missing. It turns -4 into 4, because a way back is a way, too."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When do you take a dictionary, and not a list?",
+      "options": [
+        "When you look something up by its name",
+        "When there are more than ten things",
+        "When the order of the things is important"
+      ],
+      "correct": 0,
+      "explanation": "A list answers what is at place 3. A dictionary answers where Mole lives.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Dictionary?",
+      "options": [
+        "Explorer ▸ Program.cs ▸ Dictionary<string, int> garden",
+        "View ▸ Problems",
+        "Right-click in the script ▸ Format Document"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ Program.cs ▸ Dictionary<string, int> garden. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Write the addresses above the list: a name, and the meter at which it lives.",
+        "Change the values for the round. Fox has a letter, but no address. That is on purpose.",
+        "Put this in place of energy -= 3. TryGetValue asks first and never fails. continue goes on with the next round.",
+        "Write DrawGarden above AskNumber, and call it at the start of each round. foreach goes through all addresses."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Write the addresses above the list: a name, and the meter at which it lives. 2. Change the values for the round. Fox has a letter, but no address. That is on purpose. 3. Put this in place of energy -= 3. TryGetValue asks first and never fails. continue goes on with the next round. 4. Write DrawGarden above AskNumber, and call it at the start of each round. foreach goes through all addresses.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-5-s2.zip"
+}

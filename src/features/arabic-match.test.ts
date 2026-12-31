@@ -102,6 +102,12 @@ describe("Arabic searches", () => {
       expect(find([...terms, ...paths], query)).toEqual([]);
     },
   );
+  it("finds a task about reading an error message", () => {
+    const task = "Mistakes and memory · Read an error message";
+    expect(arabicMatch("قراءة رسالة خطأ")(task)).toBe(1);
+    expect(arabicMatch("اقرأ رسالة الخطأ")(task)).toBe(1);
+    expect(arabicMatch("قراءة رسالة خطأ")("Error message")).toBe(0);
+  });
   it("needs every word to fit", () => {
     expect(find(paths, "قتال الزعيم")).toEqual(["Boss Battle Design"]);
     expect(find(paths, "قتال الزعيم في غودوت")).toEqual([]);

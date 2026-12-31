@@ -1,0 +1,193 @@
+{
+  "id": "c-for-game-developers-7-s2",
+  "kind": "tutorial",
+  "title": "Mistakes and memory: Remember the best result",
+  "parent": "c-for-game-developers-7",
+  "order": 2,
+  "what": {
+    "goal": "Save the best result and the number of days in a file, and read them at the next start.",
+    "why": "A player who loses everything overnight does not come back. And a broken file must not break the game.",
+    "result": "Day 2 begins with the best result of day 1.",
+    "image": "/learning/tasks/c-for-game-developers-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "JsonSerializer",
+      "breadcrumb": [["Explorer", "Save.cs", "JsonSerializer"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-7-s2-1.jpg",
+      "notes": "In Unity, write to Application.persistentDataPath, and in Godot to user://. The folder of a finished game is often locked.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/how-to",
+      "highlight": [
+        {
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make Save.cs, paste this and save. JSON turns an object into text, and back into an object. try watches over lines that can fail, and catch says what happens then.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s2-1.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Text.Json;\n\n// What the game remembers until the next time.\nclass Save\n{\n    const string Place = \"save.json\";\n\n    public int Best { get; set; }\n    public int Days { get; set; }\n\n    public static Save Load()\n    {\n        if (!File.Exists(Place)) return new Save();\n        try\n        {\n            return JsonSerializer.Deserialize<Save>(File.ReadAllText(Place)) ?? new Save();\n        }\n        catch (JsonException)\n        {\n            Console.WriteLine(\"save.json cannot be read, so the game begins anew.\");\n            return new Save();\n        }\n    }\n\n    public void Write()\n    {\n        File.WriteAllText(Place, JsonSerializer.Serialize(this));\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-7-s2-2.jpg",
+              "caption": ["try and catch"]
+            }
+          ]
+        },
+        {
+          "action": "In Program.cs, load it below the title.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "Save save = Save.Load();\nConsole.WriteLine($\"Day {save.Days + 1}. The best result is {save.Best} points.\");"
+          },
+          "highlight": [
+            {
+              "label": "Program.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-7-s2-4.jpg",
+              "caption": ["Load"]
+            }
+          ]
+        },
+        {
+          "action": "Change and write it when the round is over.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s2-5.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "save.Days += 1;\nsave.Best = Math.Max(save.Best, points);\nsave.Write();"
+          },
+          "highlight": [
+            {
+              "label": "Write",
+              "box": [33.36, 80.14, 27.5, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "Save, and play two rounds.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s2-6.jpg",
+          "see": "The second one is day 2, and it knows your points.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-7-s2-7.jpg",
+              "caption": ["Day 2"]
+            }
+          ]
+        },
+        {
+          "action": "Open save.json. Write some letters into it, save, and start the game.",
+          "where": "Explorer ▸ save.json",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s2-8.jpg",
+          "see": "A sentence says that it cannot be read, and day 1 begins.",
+          "highlight": [
+            {
+              "label": "save.json",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-7-s2-9.jpg",
+              "caption": ["A broken file"]
+            }
+          ]
+        }
+      ],
+      "check": "The game starts without a file, with a good file, and with a broken one.",
+      "mistakes": [
+        {
+          "problem": "It is always day 1.",
+          "fix": "save.Write() is missing, or you closed the game before the end of the round."
+        },
+        {
+          "problem": "The values in the file are all 0.",
+          "fix": "Only public properties with get and set are saved. A private one is left out without a word."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the game catch the JsonException?",
+      "options": [
+        "A broken file should cost the results, but not the whole game",
+        "It makes the file smaller",
+        "JSON always causes an exception at the first start"
+      ],
+      "correct": 0,
+      "explanation": "Catch only what you can answer. Everything else should be seen, so that you can repair it.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find JsonSerializer?",
+      "options": [
+        "Explorer ▸ Save.cs ▸ JsonSerializer",
+        "Explorer ▸ engine ▸ editor.js",
+        "View ▸ Command Palette"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ Save.cs ▸ JsonSerializer. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make Save.cs, paste this and save. JSON turns an object into text, and back into an object. try watches over lines that can fail, and catch says what happens then.",
+        "In Program.cs, load it below the title.",
+        "Change and write it when the round is over.",
+        "Save, and play two rounds."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make Save.cs, paste this and save. JSON turns an object into text, and back into an object. try watches over lines that can fail, and catch says what happens then. 2. In Program.cs, load it below the title. 3. Change and write it when the round is over. 4. Save, and play two rounds.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-7-s2.zip"
+}

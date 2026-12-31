@@ -1,270 +1,132 @@
 {
   "id": "c-for-game-developers-3-s1",
   "kind": "tutorial",
-  "title": "Methods and testing: Write and test a method",
+  "title": "Again and again: A walk with while",
   "parent": "c-for-game-developers-3",
   "order": 1,
   "what": {
-    "goal": "Move damage into a method that returns the new health, and test it with a quick check.",
-    "why": "Methods give one name to one job. Small methods are easy to test and reuse.",
-    "result": "A Damage method with a test that proves health never goes below 0.",
-    "image": "/learning/photo/unity/code-editor.jpg",
+    "goal": "Let the snail walk until all letters are delivered, or until it is tired.",
+    "why": "Nobody knows how many steps a round has. A while loop goes on as long as its question is true.",
+    "result": "The snail walks, delivers a letter every three meters, and the program says how it ended.",
+    "image": "/learning/tasks/c-for-game-developers-3-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Conditions and loops"]
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Compare node",
-      "breadcrumb": [["Create", "Your project", "Node", "Compare", "Add node"]],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "Our editor has no custom methods or tests. Closest alternative: use Compare to check a value and Show Text to display the result.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Test Runner",
-      "breadcrumb": [
-        ["Window", "General", "Test Runner"],
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Test Runner window",
-      "image": "/learning/photo/unity/test-runner.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html",
-      "highlight": [
-        {
-          "label": "Test Runner",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Blueprint Function",
-      "breadcrumb": [
-        ["My Blueprint", "Functions", "+"],
-        ["Event Graph", "Right-click", "Print String"]
-      ],
-      "panel": "My Blueprint",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
+      "name": "while",
+      "breadcrumb": [["Explorer", "Program.cs", "while"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-3-s1-2.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-functions-in-unreal-engine?application_version=5.4",
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements",
       "highlight": [
         {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
+          "label": "while",
+          "box": [33.36, 58.75, 22.66, 12.22]
         }
       ]
-    },
-    "godot": {
-      "available": true,
-      "name": "func",
-      "breadcrumb": [["Script editor"], ["Bottom panel", "Output"]],
-      "panel": "Script editor and Output",
-      "image": "/learning/where/godot-script-editor-and-output.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/gdscript/gdscript_basics.html#functions"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Add Compare and Show Text.",
-          "where": "Node ▸ Compare ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect Compare to Show Text.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Press Play and check the text.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The text shows when the check passes.",
-      "mistakes": [
-        {
-          "problem": "Text never shows.",
-          "fix": "Check the Compare value."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write a static method.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "Add these lines at the end. && means that both must be true, so one reason is enough to stop.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s1-2.jpg",
           "code": {
             "lang": "csharp",
-            "text": "public static class Rules\n{\n    public static int Damage(int health, int amount) =>\n        Mathf.Max(0, health - amount);\n}"
+            "text": "int way = 0;\nwhile (letters > 0 && energy > 0)\n{\n    energy -= 1;\n    way += 1;\n}"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "while",
+              "box": [33.36, 58.75, 22.66, 12.22]
             }
           ]
         },
         {
-          "action": "Create an Edit Mode test assembly and test.",
-          "where": "Window ▸ General ▸ Test Runner ▸ Create EditMode Test Assembly Folder",
-          "image": "/learning/photo/unity/test-runner.jpg",
+          "action": "Put the houses into the loop, below way += 1. After 3, 6 and 9 meters, nothing is left when you divide by 3.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s1-3.jpg",
           "code": {
             "lang": "csharp",
-            "text": "using NUnit.Framework;\n\npublic class RulesTests\n{\n    [Test]\n    public void HealthStopsAtZero() =>\n        Assert.AreEqual(0, Rules.Damage(5, 10));\n}"
+            "text": "    if (way % 3 == 0) // There is a house every 3 meters\n    {\n        letters -= 1;\n        Console.WriteLine($\"Meter {way}: one letter delivered, {letters} left.\");\n    }"
           },
           "highlight": [
             {
-              "label": "Test Runner",
-              "box": [3.48, 13.51, 93.05, 79.31]
+              "label": "Every third meter",
+              "box": [33.36, 70.97, 55.7, 12.22]
             }
           ]
         },
         {
-          "action": "Click Run All.",
-          "where": "Test Runner ▸ Run All",
-          "image": "/learning/photo/unity/test-runner.jpg",
-          "see": "A green tick next to HealthStopsAtZero.",
-          "highlight": [
-            {
-              "label": "Test Runner",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        }
-      ],
-      "check": "The test passes with a green tick.",
-      "mistakes": [
-        {
-          "problem": "The test can't see Rules.",
-          "fix": "Reference your game assembly from the test assembly."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add a function Damage with inputs Health and Amount and output NewHealth.",
-          "where": "My Blueprint ▸ Functions ▸ +",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Return Max(0, Health − Amount).",
-          "where": "Function graph",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Below the loop, say how it ended.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s1-4.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "Damage(Health, Amount) → Max (Integer)(0, Health − Amount) → Return Node (NewHealth)"
+            "lang": "csharp",
+            "text": "Console.WriteLine(letters == 0 ? \"All letters are there!\" : $\"{name} is tired and sleeps.\");"
           },
           "highlight": [
             {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
+              "label": "The end",
+              "box": [33.36, 89.31, 63.2, 3.06]
             }
           ]
         },
         {
-          "action": "On BeginPlay, call Damage(5, 10) and print the result.",
-          "where": "Event Graph ▸ Right-click ▸ Print String",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "Save and start it with 2 letters.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s1-5.jpg",
+          "see": "One letter after 3 meters, one after 6, and all are there.",
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
             {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "image": "/learning/photo/vscode/c-for-game-developers-3-s1-6.jpg",
+              "caption": ["Two letters"]
             }
           ]
         },
         {
-          "action": "Play and check it prints 0.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Start it with 5 letters.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s1-7.jpg",
+          "see": "The snail falls asleep. Five houses need 15 energy.",
           "highlight": [
             {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "Too far",
+              "box": [57.42, 10.56, 41.25, 80.56]
             }
           ]
         }
       ],
-      "check": "It prints 0.",
+      "check": "Two letters always arrive, and five never do.",
       "mistakes": [
         {
-          "problem": "Negative health.",
-          "fix": "Use Max with 0."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write a function.",
-          "where": "Script editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "static func damage(health: int, amount: int) -> int:\n\treturn max(0, health - amount)\n\nfunc _ready():\n\tassert(damage(5, 10) == 0)\n\tprint(\"Damage test passed\")"
-          }
+          "problem": "The program never ends.",
+          "fix": "Nothing in the loop changes its question. Press Ctrl+C in the terminal, and look for energy -= 1."
         },
         {
-          "action": "Run the scene.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        },
-        {
-          "action": "Read the Output.",
-          "where": "Bottom panel ▸ Output",
-          "image": "",
-          "see": "Damage test passed"
-        }
-      ],
-      "check": "Output shows Damage test passed.",
-      "mistakes": [
-        {
-          "problem": "assert ignored.",
-          "fix": "assert only runs in debug builds; run from the editor."
+          "problem": "A letter is delivered with every step.",
+          "fix": "The two lines are not in the curly brackets of the if."
         }
       ]
     }
@@ -272,36 +134,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why put damage in its own method?",
+      "prompt": "while (letters > 0 && energy > 0). When does it stop?",
       "options": [
-        "It does one job you can test and reuse",
-        "Methods run faster than any other code",
-        "Unity requires it"
+        "As soon as one of the two is 0",
+        "Only when both are 0",
+        "After exactly 12 rounds"
       ],
       "correct": 0,
-      "explanation": "Small methods are easy to name, test and reuse.",
+      "explanation": "&& needs both to be true. One no ends the loop.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Test Runner?",
+      "prompt": "In VS Code, where do you find while?",
       "options": [
-        "Window ▸ General ▸ Test Runner",
-        "Window ▸ Package Manager ▸ Unity Registry ▸ Cinemachine",
-        "Inspector ▸ ThirdPersonMove ▸ Jump Height"
+        "Terminal ▸ dotnet new console",
+        "Explorer ▸ Program.cs ▸ while",
+        "Explorer ▸ Program.cs ▸ Console.ReadLine"
       ],
-      "correct": 0,
-      "explanation": "Unity: Window ▸ General ▸ Test Runner. It is in the Test Runner window.",
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ Program.cs ▸ while. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Godot steps in order.",
-      "options": ["Write a function.", "Run the scene.", "Read the Output."],
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Add these lines at the end. && means that both must be true, so one reason is enough to stop.",
+        "Put the houses into the loop, below way += 1. After 3, 6 and 9 meters, nothing is left when you divide by 3.",
+        "Below the loop, say how it ended.",
+        "Save and start it with 2 letters."
+      ],
       "correct": 0,
-      "explanation": "In Godot: 1. Write a function. 2. Run the scene. 3. Read the Output.",
+      "explanation": "In VS Code: 1. Add these lines at the end. && means that both must be true, so one reason is enough to stop. 2. Put the houses into the loop, below way += 1. After 3, 6 and 9 meters, nothing is left when you divide by 3. 3. Below the loop, say how it ended. 4. Save and start it with 2 letters.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-3-s1.zip"
 }

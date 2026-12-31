@@ -19,13 +19,14 @@ for (const { id, chapters, learn, test: questions, project } of plans)
   test(`${id} shows its introduction, chapters, test and project`, async ({
     page,
   }, info) => {
-    // Some have to be unlocked with gems, and four belong to the plans.
+    // Some have to be unlocked with gems, and others belong to the plans.
     if (
       [
         "shaders-vfx",
         "ui-ux-for-games",
         "mobile-game-development",
         "enemy-ai-behavior-trees",
+        "building-a-game-dev-portfolio",
       ].includes(id)
     )
       await signInAs(page, "pro");

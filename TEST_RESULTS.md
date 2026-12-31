@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,177 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,212 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,340 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,384 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,26 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Building a Game Dev Portfolio** (checkpoint 092)
+
+- All 16 finished websites were opened in a browser, with every page. None of them reported an error or a missing file, and the check of lesson 8 finds nothing on any page. On a width of 375, nothing sticks out.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. All of them were recorded twice: in the first version, the end of long lines was outside the screen, so word wrap is on now.
+- The browser of Visual Studio Code refused the film in 3 of 7 trials, and played it when it was loaded again. The lesson tells learners to load the page again. Other browsers were not tried.
+- Not tested: Safari, Firefox, a screen reader, a real phone, and printing on paper.
+
+**Both courses together** (checkpoint 092)
+
+- The first run of the unit tests found that the plan of the C# course named two diagrams that did not exist. They were drawn.
+- In the first full browser run, 16 tests failed: eight, on two screen sizes. Most were mistakes of the tests: they opened the Portfolio course without the paid plan that it belongs to, looked for a line of code in the wrong task, or expected words that a locked lesson does not show in the search. Two showed real gaps: the Arabic search did not know the word for reading, and the lesson about unit tests never used that name. Both were corrected.
+- The second full run passed with all 1,384 tests, and so did the check of the real Windows app.
+
+**C# for Game Developers** (checkpoint 092)
+
+- All 16 finished projects and the project with the two mistakes on purpose were built and started with .NET 11. The game was played with prepared answers and keys, also with wrong ones, a file that is broken, and a walk over the edge.
+- Each order of the four letters was calculated. In lesson 6, 9 of 24 orders deliver everything, and only one of them gets all 75 points. In lesson 8, the best one leaves 7 energy.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. The first one was recorded again, because a line in the terminal was broken.
+- Not tested: macOS and Linux, and older versions of .NET.
 
 **Build Your Own Engine** (checkpoint 091)
 

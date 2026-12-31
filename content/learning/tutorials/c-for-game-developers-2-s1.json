@@ -1,350 +1,172 @@
 {
   "id": "c-for-game-developers-2-s1",
   "kind": "tutorial",
-  "title": "Conditions and loops: Use a condition and a loop",
+  "title": "Questions and answers: Ask the player",
   "parent": "c-for-game-developers-2",
   "order": 1,
   "what": {
-    "goal": "Use an if statement to end the game at 0 health and a loop to spawn 5 coins.",
-    "why": "Conditions make decisions; loops repeat work. Together they run most game rules.",
-    "result": "Five coins spawned in a row at start, and a Game Over message when health reaches 0.",
-    "image": "/learning/photo/unity/code-editor.jpg",
+    "goal": "Read a name and a number from the keyboard.",
+    "why": "Until now, the program talked and you listened. A game begins when the player can answer.",
+    "result": "The snail has the name that you give it, and carries as many letters as you say.",
+    "image": "/learning/tasks/c-for-game-developers-2-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Variables and state"]
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
+    "vscode": {
       "available": true,
-      "name": "If node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "If", "Add node"],
-        ["Create", "Your project", "Node", "Compare", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "if / for",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ],
-        ["Inspector", "your script"]
-      ],
-      "panel": "Code editor and Inspector",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
+      "name": "Console.ReadLine",
+      "breadcrumb": [["Explorer", "Program.cs", "Console.ReadLine"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-2-s1-1.jpg",
+      "notes": "int.Parse without Try stops the whole program when the text is no number. For everything that people write, take TryParse.",
       "verified": true,
-      "docs": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements",
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/types/how-to-convert-a-string-to-a-number",
       "highlight": [
         {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
+          "label": "Program.cs",
+          "box": [4.14, 13.33, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Branch / For Loop",
-      "breadcrumb": [
-        ["Event Graph", "Right-click", "Branch"],
-        ["Event Graph", "Right-click", "For Loop"]
-      ],
-      "panel": "Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "if / for",
-      "breadcrumb": [
-        ["Script editor"],
-        ["Inspector", "Script Variables", "Coin Scene"]
-      ],
-      "panel": "Script editor",
-      "image": "/learning/where/godot-script-editor.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/gdscript/gdscript_basics.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Add Compare (health ≤ 0) and If.",
-          "where": "Node ▸ Compare ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect If to Game Over Screen.",
-          "where": "Node ▸ Game Over Screen ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Add Every X Seconds → Spawn to repeat spawning.",
-          "where": "Node ▸ Every X Seconds ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Press Play.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "code": {
-        "lang": "nodes",
-        "text": "Compare (health ≤ 0) → If → Game Over Screen\nEvery X Seconds (1) → Spawn"
-      },
-      "check": "The game ends at 0 health, and items keep spawning.",
-      "mistakes": [
-        {
-          "problem": "Game Over shows at start.",
-          "fix": "Check the comparison direction."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create a Spawner script with a coin prefab field.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Spawn 5 coins in a for loop.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "Take out the four values and all lines below them. Ask for the name instead. Write stays on its line, and ReadLine waits until Enter is pressed.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-2-s1-step1.jpg",
           "code": {
             "lang": "csharp",
-            "text": "[SerializeField] GameObject coin;\n\nvoid Start()\n{\n    for (int i = 0; i < 5; i++)\n        Instantiate(coin, new Vector3(i * 1.5f, 1, 0), Quaternion.identity);\n}"
+            "text": "Console.Write(\"What is the name of your snail? \");\nstring name = Console.ReadLine() ?? \"\";"
           },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
+          "caption": [
+            "Ask for the name. Write stays on its line, and ReadLine waits for Enter."
           ]
         },
         {
-          "action": "In Health, show Game Over at 0.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "Ask for a number. What a player writes is always text, and TryParse tries to make a number from it.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-2-s1-2.jpg",
           "code": {
             "lang": "csharp",
-            "text": "if (health <= 0)\n    Debug.Log(\"Game Over\");"
+            "text": "Console.Write(\"How many letters, 1 to 5? \");\nbool isNumber = int.TryParse(Console.ReadLine(), out int letters);\nConsole.WriteLine($\"Is that a number? {isNumber}\");"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "TryParse",
+              "box": [33.36, 30.83, 45.39, 12.22]
             }
           ]
         },
         {
-          "action": "Assign the coin prefab and Play.",
-          "where": "Inspector ▸ Spawner ▸ Coin",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        }
-      ],
-      "check": "Five coins appear in a row; Game Over logs at 0 health.",
-      "mistakes": [
-        {
-          "problem": "Six coins.",
-          "fix": "Use i < 5, not i <= 5."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "On BeginPlay, add a For Loop from 0 to 4.",
-          "where": "Event Graph ▸ Right-click ▸ For Loop",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Spawn a coin each loop.",
-          "where": "Event Graph ▸ Right-click ▸ Spawn Actor from Class",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "Show the result.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-2-s1-3.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "BeginPlay → For Loop (0..4) → Spawn Actor from Class (BP_Coin, X = Index × 150)"
+            "lang": "csharp",
+            "text": "Console.WriteLine($\"{name} carries {letters} letters.\");"
           },
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "label": "The result",
+              "box": [33.36, 43.06, 38.52, 3.06]
             }
           ]
         },
         {
-          "action": "After damage, Branch on Health ≤ 0.",
-          "where": "Event Graph ▸ Right-click ▸ Branch",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "Save and start it. Write a name and a 4.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-2-s1-4.jpg",
+          "see": "True, and the snail carries 4 letters.",
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
             {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "image": "/learning/photo/vscode/c-for-game-developers-2-s1-5.jpg",
+              "caption": ["An answer"]
             }
           ]
         },
         {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Start it once more, and write abc in place of the number.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-2-s1-6.jpg",
+          "see": "False and 0 letters, but no crash.",
           "highlight": [
             {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "No crash",
+              "box": [57.42, 10.56, 41.25, 80.56]
             }
           ]
         }
       ],
-      "check": "Five coins spawn; the branch triggers at 0 health.",
+      "check": "Press Enter without a name. The program goes on, but the name is empty. The next task repairs that.",
       "mistakes": [
         {
-          "problem": "Six coins.",
-          "fix": "Last Index is inclusive; use 4 for five coins."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Export a PackedScene for the coin.",
-          "where": "Script editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "@export var coin_scene: PackedScene\n\nfunc _ready():\n\tfor i in 5:\n\t\tvar coin = coin_scene.instantiate()\n\t\tcoin.position = Vector2(i * 48, 0)\n\t\tadd_child(coin)"
-          }
+          "problem": "You cannot write anything.",
+          "fix": "Click into the terminal first. The keyboard belongs to the part of the window that you clicked last."
         },
         {
-          "action": "Assign coin.tscn in the Inspector.",
-          "where": "Inspector ▸ Script Variables ▸ Coin Scene",
-          "image": ""
-        },
-        {
-          "action": "Add: if health <= 0: print(\"Game Over\").",
-          "where": "Script editor",
-          "image": ""
-        },
-        {
-          "action": "Run.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "Five coins appear; Game Over prints at 0.",
-      "mistakes": [
-        {
-          "problem": "Null instance error.",
-          "fix": "Assign the scene in the Inspector."
+          "problem": "A yellow warning says something about null.",
+          "fix": "ReadLine can give nothing at all. ?? \"\" says what to take in that case."
         }
       ]
     }
   },
   "questions": [
     {
-      "type": "spot",
-      "prompt": "This loop spawns 6 coins instead of 5. What's wrong?",
+      "type": "choice",
+      "prompt": "A player writes abc. What does int.TryParse give back?",
       "options": [
-        "It uses <= 5 instead of < 5",
-        "It starts at 0",
-        "Instantiate is wrong"
+        "false, and the number is 0",
+        "An error that ends the program",
+        "The number of letters, 3"
       ],
       "correct": 0,
-      "explanation": "Counting 0 to 5 inclusive gives six iterations.",
-      "review": 2,
-      "code": "for (int i = 0; i <= 5; i++)"
+      "explanation": "It answers with yes or no, and puts the number behind the word out.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Branch / For Loop?",
+      "prompt": "In VS Code, where do you find Console.ReadLine?",
       "options": [
-        "Edit ▸ Project Settings ▸ Project ▸ Description",
-        "Platforms ▸ Windows ▸ Shipping",
-        "Event Graph ▸ Right-click ▸ Branch"
+        "Explorer ▸ New Folder",
+        "Explorer ▸ Program.cs ▸ Console.ReadLine",
+        "Activity Bar ▸ Extensions"
       ],
-      "correct": 2,
-      "explanation": "Unreal: Event Graph ▸ Right-click ▸ Branch. It is in the Event Graph.",
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ Program.cs ▸ Console.ReadLine. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these our Visual Editor steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Add Compare (health ≤ 0) and If.",
-        "Connect If to Game Over Screen.",
-        "Add Every X Seconds → Spawn to repeat spawning.",
-        "Press Play."
+        "Take out the four values and all lines below them. Ask for the name instead. Write stays on its line, and ReadLine waits until Enter is pressed.",
+        "Ask for a number. What a player writes is always text, and TryParse tries to make a number from it.",
+        "Show the result.",
+        "Save and start it. Write a name and a 4."
       ],
       "correct": 0,
-      "explanation": "In our Visual Editor: 1. Add Compare (health ≤ 0) and If. 2. Connect If to Game Over Screen. 3. Add Every X Seconds → Spawn to repeat spawning. 4. Press Play.",
+      "explanation": "In VS Code: 1. Take out the four values and all lines below them. Ask for the name instead. Write stays on its line, and ReadLine waits until Enter is pressed. 2. Ask for a number. What a player writes is always text, and TryParse tries to make a number from it. 3. Show the result. 4. Save and start it. Write a name and a 4.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Start a projectile",
-    "to": "/code-lab?track=unity&exercise=unity-5"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-2-s1.zip"
 }

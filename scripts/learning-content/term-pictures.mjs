@@ -5,6 +5,19 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "building-a-game-dev-portfolio": {
+    portfolio: "2-s2",
+    trailer: "4-s1",
+    demo: "4-s2",
+  },
+  "c-for-game-developers": {
+    console: "1-s1",
+    string: "2-s1",
+    "if-statement": "2-s2",
+    "while-loop": "3-s1",
+    parameter: "4-s1",
+    exception: "7-s1",
+  },
   "build-your-own-engine": {
     canvas: "1-s1",
     function: "1-s2",

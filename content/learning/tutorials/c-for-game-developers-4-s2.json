@@ -1,0 +1,147 @@
+{
+  "id": "c-for-game-developers-4-s2",
+  "kind": "tutorial",
+  "title": "Your own methods: An answer from a method",
+  "parent": "c-for-game-developers-4",
+  "order": 2,
+  "what": {
+    "goal": "Write a method that asks until the answer is good, and gives it back.",
+    "why": "Players write anything. When one method takes care of it, the rest of the game can trust its numbers.",
+    "result": "The game asks again after a wrong answer, and one line is enough for each new question.",
+    "image": "/learning/tasks/c-for-game-developers-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "return",
+      "breadcrumb": [["Explorer", "Program.cs", "AskNumber"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-4-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/jump-statements",
+      "highlight": [
+        {
+          "label": "return",
+          "box": [33.36, 69.44, 50.16, 24.44]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Write this method at the end of the file. int in front says what comes back, and return ends the loop and the method.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-4-s2-2.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "int AskNumber(string question, int from, int to)\n{\n    while (true)\n    {\n        Console.Write($\"{question} ({from} to {to}) \");\n        bool isNumber = int.TryParse(Console.ReadLine(), out int number);\n        if (isNumber && number >= from && number <= to) return number;\n        Console.WriteLine($\"Please write a number from {from} to {to}.\");\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "return",
+              "box": [33.36, 69.44, 50.16, 24.44]
+            }
+          ]
+        },
+        {
+          "action": "Take out all lines from “How many letters” to the end of the else if. Write this one line instead.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-4-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "int letters = AskNumber(\"How many letters?\", 1, 5);"
+          },
+          "highlight": [
+            {
+              "label": "One line",
+              "box": [33.36, 15, 35.08, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save and start it. Answer with abc, then with 9, then with 2.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-4-s2-4.jpg",
+          "see": "It asks three times, and goes on with 2.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-4-s2-5.jpg",
+              "caption": ["Until it is good"]
+            }
+          ]
+        }
+      ],
+      "check": "The program is shorter than before, and stricter.",
+      "mistakes": [
+        {
+          "problem": "An error says that not all code paths return a value.",
+          "fix": "There is a way through the method without return. With while (true), that cannot happen, so look at that line."
+        },
+        {
+          "problem": "It asks forever, even for good numbers.",
+          "fix": "Compare the two signs: number >= from, and number <= to."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What happens after return number;?",
+      "options": [
+        "The method ends at once, and the caller gets the number",
+        "The loop begins its next round",
+        "The number is written on the screen"
+      ],
+      "correct": 0,
+      "explanation": "Lines below it are not reached any more. That is why no break is needed.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find return?",
+      "options": [
+        "Explorer ▸ Program.cs ▸ AskNumber",
+        "Explorer ▸ engine ▸ touch.js",
+        "Explorer ▸ engine ▸ level.js"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ Program.cs ▸ AskNumber. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Write this method at the end of the file. int in front says what comes back, and return ends the loop and the method.",
+        "Take out all lines from “How many letters” to the end of the else if. Write this one line instead.",
+        "Save and start it. Answer with abc, then with 9, then with 2."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Write this method at the end of the file. int in front says what comes back, and return ends the loop and the method. 2. Take out all lines from “How many letters” to the end of the else if. Write this one line instead. 3. Save and start it. Answer with abc, then with 9, then with 2.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-4-s2.zip"
+}

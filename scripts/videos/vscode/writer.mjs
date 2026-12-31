@@ -37,6 +37,10 @@ export function writer(v, files) {
       now[path] = text;
       await v.save();
     },
+    /** A lesson wrote a file in its own way. */
+    wrote(path, text) {
+      now[path] = text;
+    },
     /** Replaces the whole script. */
     async whole(path, text) {
       await v.goto(1);
@@ -62,25 +66,34 @@ export function writer(v, files) {
         const at = from + moved; // Counted from 0
         const gone = to - from;
         if (gone) {
-          await v.goto(at + gone);
-          for (let n = 1; n < gone; n++)
-            await v.page.keyboard.press("Shift+ArrowUp");
-          await v.selectLine();
-          if (add.length) await v.paste(add.join("\n"));
-          else {
-            await v.page.keyboard.press("Delete");
-            await v.page.keyboard.press("Delete");
-          }
+          // Selects whole lines, also when word wrap shows them in several rows.
+          await v.goto(at + 1);
+          for (let n = 0; n < gone; n++)
+            await v.page.keyboard.press("Control+L");
+          await v.page.waitForTimeout(300);
+          if (add.length) {
+            await v.paste(add.join("\n") + "\n");
+            await v.page.keyboard.press("ArrowLeft");
+          } else await v.page.keyboard.press("Delete");
         } else {
           await v.goto(at);
+          await v.page.keyboard.press("End");
           await v.page.keyboard.press("Enter");
           await v.selectLine();
           await v.paste(add.join("\n"));
         }
         result.splice(at, gone, ...add);
         moved += add.length - gone;
+        // After a long line, the start of the lines comes back.
+        await v.page.keyboard.press("Home");
+        await v.page.keyboard.press("Home");
         if (add.length)
-          await v.show(await v.lines(at + 1, at + add.length), label, 1);
+          // Not more than fits on the screen
+          await v.show(
+            await v.lines(at + 1, at + Math.min(add.length, 20)),
+            label,
+            1,
+          );
       }
       now[path] = result.join("\n") + "\n";
       await v.save();

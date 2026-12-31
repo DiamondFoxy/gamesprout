@@ -5,6 +5,8 @@ import net from "./tutorials-net.mjs";
 import gamemaker from "./tutorials-gamemaker.mjs";
 import clickteam from "./tutorials-clickteam.mjs";
 import blender from "./tutorials-blender.mjs";
+import csharp from "./tutorials-csharp.mjs";
+import portfolio from "./tutorials-portfolio.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import gdscript from "./tutorials-gdscript.mjs";
 import light2d from "./tutorials-light-2d.mjs";
@@ -49,6 +51,8 @@ export const tutorials = {
   ...clickteam,
   ...blender,
   ...ownEngine,
+  ...csharp,
+  ...portfolio,
   ...vscode,
   ...gdscript,
   ...luau,

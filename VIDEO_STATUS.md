@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 712   |
-| Recorded task videos                             | 572   |
-| Checked task videos                              | 572   |
-| Tasks without a video                            | 140   |
+| Tasks                                            | 730   |
+| Recorded task videos                             | 604   |
+| Checked task videos                              | 604   |
+| Tasks without a video                            | 126   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -46,6 +46,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `godot-4-fundamentals-7-s2`: Points and a menu: Build a start menu (66 s)
 - `godot-4-fundamentals-8-s1`: Finish and export: Give the game a name and a start (39 s)
 - `godot-4-fundamentals-8-s2`: Finish and export: Prepare the export (48 s)
+- `c-for-game-developers-1-s1`: Names and numbers: Your first program (58 s)
+- `c-for-game-developers-1-s2`: Names and numbers: Names and numbers (55 s)
+- `c-for-game-developers-2-s1`: Questions and answers: Ask the player (64 s)
+- `c-for-game-developers-2-s2`: Questions and answers: if, else and switch (70 s)
+- `c-for-game-developers-3-s1`: Again and again: A walk with while (70 s)
+- `c-for-game-developers-3-s2`: Again and again: Draw with for loops (69 s)
+- `c-for-game-developers-4-s1`: Your own methods: Your own methods (62 s)
+- `c-for-game-developers-4-s2`: Your own methods: An answer from a method (67 s)
+- `c-for-game-developers-5-s1`: Lists and dictionaries: A bag of letters (62 s)
+- `c-for-game-developers-5-s2`: Lists and dictionaries: Who lives where (69 s)
+- `c-for-game-developers-6-s1`: Classes and kinds: A class for letters (83 s)
+- `c-for-game-developers-6-s2`: Classes and kinds: Three kinds of letters (102 s)
+- `c-for-game-developers-7-s1`: Mistakes and memory: Read an error message (90 s)
+- `c-for-game-developers-7-s2`: Mistakes and memory: Remember the best result (105 s)
+- `c-for-game-developers-8-s1`: Keys and tests: Move with the arrow keys (82 s)
+- `c-for-game-developers-8-s2`: Keys and tests: Tests that play for you (90 s)
 - `game-audio-basics-1-s1`: A sound for every moment: The list of all sounds (73 s)
 - `game-audio-basics-1-s2`: A sound for every moment: Every moment has a voice (60 s)
 - `game-audio-basics-2-s1`: Loudness and headroom: What matters most? (47 s)
@@ -142,6 +158,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `ui-ux-for-games-7-s2`: Settings and key rebinding: My keys, your keys (70 s)
 - `ui-ux-for-games-8-s1`: Accessible for everybody: Not with color alone (86 s)
 - `ui-ux-for-games-8-s2`: Accessible for everybody: Larger and calmer (70 s)
+- `building-a-game-dev-portfolio-1-s1`: Who you are: A page with your name (40 s)
+- `building-a-game-dev-portfolio-1-s2`: Who you are: Choose three games (31 s)
+- `building-a-game-dev-portfolio-2-s1`: A calm look: Colors and letters (41 s)
+- `building-a-game-dev-portfolio-2-s2`: A calm look: Cards beside each other (58 s)
+- `building-a-game-dev-portfolio-3-s1`: Every screen: A page for phones (59 s)
+- `building-a-game-dev-portfolio-3-s2`: Every screen: Pictures that load well (45 s)
+- `building-a-game-dev-portfolio-4-s1`: Show the game: A short film (40 s)
+- `building-a-game-dev-portfolio-4-s2`: Show the game: Playable on the page (76 s)
+- `building-a-game-dev-portfolio-5-s1`: How you think: The story of a game (43 s)
+- `building-a-game-dev-portfolio-5-s2`: How you think: Before and after (60 s)
+- `building-a-game-dev-portfolio-6-s1`: Your part: Who did what (30 s)
+- `building-a-game-dev-portfolio-6-s2`: Your part: Contact, on one page (58 s)
+- `building-a-game-dev-portfolio-7-s1`: For everybody: Without a mouse (56 s)
+- `building-a-game-dev-portfolio-7-s2`: For everybody: Day, night and calm (46 s)
+- `building-a-game-dev-portfolio-8-s1`: Test and show: A page that checks itself (125 s)
+- `building-a-game-dev-portfolio-8-s2`: Test and show: Ten seconds with a stranger (49 s)
 - `puzzle-game-design-1-s1`: Rules of a puzzle: One rule: pushing (44 s)
 - `puzzle-game-design-1-s2`: Rules of a puzzle: A clear goal (33 s)
 - `puzzle-game-design-2-s1`: Room for mistakes: Take a step back (45 s)

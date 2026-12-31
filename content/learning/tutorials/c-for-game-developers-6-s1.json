@@ -1,0 +1,196 @@
+{
+  "id": "c-for-game-developers-6-s1",
+  "kind": "tutorial",
+  "title": "Classes and kinds: A class for letters",
+  "parent": "c-for-game-developers-6",
+  "order": 1,
+  "what": {
+    "goal": "Put everything that belongs to a letter into one class.",
+    "why": "A name here and its address there fall apart sooner or later. A class keeps them together, and knows what to do with them.",
+    "result": "The bag is full of objects, and each one knows its own way.",
+    "image": "/learning/tasks/c-for-game-developers-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "class",
+      "breadcrumb": [["Explorer", "Letter.cs", "class Letter"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-6-s1-1.jpg",
+      "notes": "A script in Unity is a class, too. There you do not write new, because the engine makes the object when the scene begins.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+      "highlight": [
+        {
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make the file Letter.cs next to Program.cs. Paste this and save. The part with the name of the class is the constructor: it fills in a new letter.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s1-1.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "// One letter: who gets it, and at which meter that animal lives.\nclass Letter\n{\n    public string To { get; }\n    public int Meter { get; }\n\n    public Letter(string to, int meter)\n    {\n        To = to;\n        Meter = meter;\n    }\n\n    public int WayFrom(int place) => Math.Abs(Meter - place);\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s1-2.jpg",
+              "caption": ["The plan"]
+            }
+          ]
+        },
+        {
+          "action": "In Program.cs, take out the dictionary, the list and bag.Add. Write this instead. Each new makes one more object from the same plan.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s1-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "List<Letter> bag =\n[\n    new Letter(\"Mole\", 6),\n    new Letter(\"Frog\", 2),\n    new Letter(\"Bee\", 13),\n    new Letter(\"Owl\", 9),\n];"
+          },
+          "highlight": [
+            {
+              "label": "Program.cs",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s1-4.jpg",
+              "caption": ["Four objects"]
+            }
+          ]
+        },
+        {
+          "action": "Change the round. A letter tells its name with .To and its way with .WayFrom.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s1-5.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "while (bag.Count > 0 && energy > 0)\n{\n    DrawGarden();\n    for (int i = 0; i < bag.Count; i++)\n        Console.WriteLine($\"{i + 1}. {bag[i].To}, {bag[i].WayFrom(place)} meters\");\n\n    int choice = AskNumber(\"Who is next?\", 1, bag.Count);\n    Letter letter = bag[choice - 1];\n    bag.Remove(letter);\n    energy -= letter.WayFrom(place);\n    place = letter.Meter;\n    Console.WriteLine($\"{letter.To} is happy about the letter. Energy: {energy}\");\n}"
+          },
+          "highlight": [
+            {
+              "label": "The letter knows it",
+              "box": [33.36, 76.67, 57.03, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s1-6.jpg",
+              "caption": ["The letter knows it"]
+            }
+          ]
+        },
+        {
+          "action": "In DrawGarden, go through the letters in the bag, and not through the dictionary.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s1-7.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    foreach (Letter letter in bag) path[letter.Meter] = letter.To[0];"
+          },
+          "highlight": [
+            {
+              "label": "Only those in the bag",
+              "box": [33.36, 89.31, 47.42, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save both files and start it.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s1-8.jpg",
+          "see": "The list now shows how far each animal is away.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s1-9.jpg",
+              "caption": ["Each way"]
+            }
+          ]
+        }
+      ],
+      "check": "Houses without a letter are not drawn any more, so you see at once who is still waiting.",
+      "mistakes": [
+        {
+          "problem": "An error says that Letter could not be found.",
+          "fix": "Letter.cs is not saved, or it is in another folder than Program.cs."
+        },
+        {
+          "problem": "An error says that To cannot be assigned to.",
+          "fix": "{ get; } allows a value only in the constructor. That protects the address from mistakes."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the difference between a class and an object?",
+      "options": [
+        "The class is the plan, and each object is made from it",
+        "A class is faster than an object",
+        "An object can have methods, and a class cannot"
+      ],
+      "correct": 0,
+      "explanation": "There is one class Letter, and four letters in the bag.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find class?",
+      "options": [
+        "Explorer ▸ Letter.cs ▸ class Letter",
+        "Explorer ▸ Program.cs ▸ DrawGarden",
+        "Explorer ▸ Program.cs ▸ List<string> bag"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ Letter.cs ▸ class Letter. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make the file Letter.cs next to Program.cs. Paste this and save. The part with the name of the class is the constructor: it fills in a new letter.",
+        "In Program.cs, take out the dictionary, the list and bag.Add. Write this instead. Each new makes one more object from the same plan.",
+        "Change the round. A letter tells its name with .To and its way with .WayFrom.",
+        "In DrawGarden, go through the letters in the bag, and not through the dictionary."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make the file Letter.cs next to Program.cs. Paste this and save. The part with the name of the class is the constructor: it fills in a new letter. 2. In Program.cs, take out the dictionary, the list and bag.Add. Write this instead. Each new makes one more object from the same plan. 3. Change the round. A letter tells its name with .To and its way with .WayFrom. 4. In DrawGarden, go through the letters in the bag, and not through the dictionary.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-6-s1.zip"
+}

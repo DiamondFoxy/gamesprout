@@ -5,6 +5,8 @@
 import { wherePicture } from "../art/make-where.mjs";
 import mediaNet from "./media-net.mjs";
 import blender from "./tutorials-blender.mjs";
+import csharp from "./tutorials-csharp.mjs";
+import portfolio from "./tutorials-portfolio.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
 import vscode from "./tutorials-vscode.mjs";
@@ -98,7 +100,12 @@ const unrealPlay = photo(
 
 export const media = {
   ...mediaNet,
-  ...mediaOfVideos("vscode", { ...vscode, ...ownEngine }),
+  ...mediaOfVideos("vscode", {
+    ...vscode,
+    ...ownEngine,
+    ...csharp,
+    ...portfolio,
+  }),
   ...mediaOfVideos("audacity", audacity),
   ...mediaOfVideos("planner", planning),
   ...mediaOfVideos("godot", {

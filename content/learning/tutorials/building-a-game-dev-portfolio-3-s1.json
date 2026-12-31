@@ -1,230 +1,126 @@
 {
   "id": "building-a-game-dev-portfolio-3-s1",
   "kind": "tutorial",
-  "title": "Write a case study: Write a case study",
+  "title": "Every screen: A page for phones",
   "parent": "building-a-game-dev-portfolio-3",
   "order": 1,
   "what": {
-    "goal": "Write one page per project: goal, your role, one problem you solved and what you'd change.",
-    "why": "Case studies show how you think, not just what you made.",
-    "result": "A one-page case study for each project.",
-    "image": "/learning/photo/unity/project-settings-player.jpg",
+    "goal": "Make the page fit on every screen, from a phone to a wide monitor.",
+    "why": "Links are often opened on a phone, on the way to somewhere. If people have to zoom, they leave.",
+    "result": "One card in a row on a phone, and three on a computer, without a second page.",
+    "image": "/learning/tasks/building-a-game-dev-portfolio-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Capture evidence"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "Nothing else. The website opens from its folder, without a server and without an account"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
+    "vscode": {
       "available": true,
-      "name": "Project notes",
-      "breadcrumb": [["Create", "Your project", "Inspector", "Project name"]],
-      "panel": "Inspector",
-      "image": "/learning/where/visual-inspector.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Code reference",
-      "breadcrumb": [["Project", "Scripts"]],
-      "panel": "Project window",
-      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+      "name": "auto-fit",
+      "breadcrumb": [["Explorer", "style.css", ".games"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/building-a-game-dev-portfolio-3-s1-4.jpg",
       "notes": "",
       "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/minmax",
       "highlight": [
         {
-          "label": "Project window",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
+          "label": "auto-fit",
+          "box": [33.36, 86.25, 43.98, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Blueprint screenshot",
-      "breadcrumb": [["Blueprint editor", "Event Graph"]],
-      "panel": "Blueprint editor",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Script reference",
-      "breadcrumb": [["FileSystem dock", "Scripts"]],
-      "panel": "FileSystem dock",
-      "image": "/learning/where/godot-filesystem-dock.svg",
-      "notes": "",
-      "verified": true
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open the project and recall its goal.",
-          "where": "Create ▸ Projects",
-          "image": ""
-        },
-        {
-          "action": "Write goal, role, problem, change.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Add one screenshot.",
-          "where": "Your notes",
-          "image": ""
-        }
-      ],
-      "check": "Each case study fits on one page.",
-      "mistakes": [
-        {
-          "problem": "Feature list only.",
-          "fix": "Explain one problem and how you solved it."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Pick one script that solved a real problem.",
-          "where": "Project ▸ Scripts",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "action": "Write this line into the head. Without it, a phone pretends to be a wide screen, and makes everything tiny.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-3-s1-2.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+          },
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "viewport",
+              "box": [33.36, 24.72, 49.45, 3.06]
             }
           ]
         },
         {
-          "action": "Explain the problem and your solution.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Change the columns. Now each card is at least 260 wide, and as many as fit stand in a row.",
+          "where": "Explorer ▸ style.css",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-3-s1-3.jpg",
+          "code": {
+            "lang": "css",
+            "text": "    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "style.css",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-3-s1-4.jpg",
+              "caption": ["auto-fit"]
             }
           ]
         },
         {
-          "action": "Include a short snippet.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Let the name shrink on small screens. clamp has a lower end, a wish and an upper end.",
+          "where": "Explorer ▸ style.css",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-3-s1-5.jpg",
+          "code": {
+            "lang": "css",
+            "text": "h1 {\n    font-size: clamp(32px, 8vw, 48px);\n}"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        }
-      ],
-      "check": "The case study explains a real problem.",
-      "mistakes": [
-        {
-          "problem": "Huge code dumps.",
-          "fix": "Keep snippets under 15 lines."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Pick a Blueprint that solved a problem.",
-          "where": "Content Browser",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
+              "label": "clamp",
+              "box": [33.36, 80.14, 26.09, 12.22]
             }
           ]
         },
         {
-          "action": "Screenshot the key graph section.",
-          "where": "Blueprint editor ▸ Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "Save, open the page, and pull the edge of the browser to make it narrow.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-3-s1-6.jpg",
+          "see": "First three cards, then two, then one.",
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "label": "index.html",
+              "box": [4.14, 16.39, 22.66, 3.06]
             }
-          ]
-        },
-        {
-          "action": "Explain it.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-3-s1-7.jpg",
+              "caption": ["Open in Integrated Browser"]
             }
           ]
         }
       ],
-      "check": "The case study explains one problem.",
+      "check": "At a width of 375, nothing has to be pushed to the side.",
       "mistakes": [
         {
-          "problem": "Unreadable graph image.",
-          "fix": "Zoom so node titles are legible."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Pick a script that solved a problem.",
-          "where": "FileSystem dock",
-          "image": ""
+          "problem": "The page can still be moved to the side.",
+          "fix": "Something is wider than the screen. Look for a fixed width, such as width: 800px."
         },
         {
-          "action": "Explain the problem and solution.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Include a short snippet.",
-          "where": "Your notes",
-          "image": ""
-        }
-      ],
-      "check": "The case study explains one problem.",
-      "mistakes": [
-        {
-          "problem": "No reflection.",
-          "fix": "Add what you would change."
+          "problem": "It works here, but not on the phone.",
+          "fix": "The line with viewport is missing or has a typing mistake."
         }
       ]
     }
@@ -232,40 +128,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What makes a case study useful?",
+      "prompt": "What does minmax(260px, 1fr) say?",
       "options": [
-        "One real problem and how you solved it",
-        "A list of every feature",
-        "Only screenshots"
+        "At least 260 wide, and an equal share of the rest",
+        "Exactly 260 wide",
+        "At most 260 cards"
       ],
       "correct": 0,
-      "explanation": "It shows how you think.",
+      "explanation": "Together with auto-fit, the browser decides how many fit.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Blueprint screenshot?",
+      "prompt": "In VS Code, where do you find auto-fit?",
       "options": [
-        "Content Browser ▸ Right-click sprites ▸ Create Flipbook",
-        "Unreal Project Browser ▸ Games ▸ Third Person",
-        "Blueprint editor ▸ Event Graph"
+        "Right-click in the script ▸ Format Document",
+        "Explorer ▸ style.css ▸ .games",
+        "Source Control ▸ Initialize Repository"
       ],
-      "correct": 2,
-      "explanation": "Unreal: Blueprint editor ▸ Event Graph. It is in the Blueprint editor.",
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ style.css ▸ .games. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these our Visual Editor steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Open the project and recall its goal.",
-        "Write goal, role, problem, change.",
-        "Add one screenshot."
+        "Write this line into the head. Without it, a phone pretends to be a wide screen, and makes everything tiny.",
+        "Change the columns. Now each card is at least 260 wide, and as many as fit stand in a row.",
+        "Let the name shrink on small screens. clamp has a lower end, a wish and an upper end.",
+        "Save, open the page, and pull the edge of the browser to make it narrow."
       ],
       "correct": 0,
-      "explanation": "In our Visual Editor: 1. Open the project and recall its goal. 2. Write goal, role, problem, change. 3. Add one screenshot.",
+      "explanation": "In VS Code: 1. Write this line into the head. Without it, a phone pretends to be a wide screen, and makes everything tiny. 2. Change the columns. Now each card is at least 260 wide, and as many as fit stand in a row. 3. Let the name shrink on small screens. clamp has a lower end, a wish and an upper end. 4. Save, open the page, and pull the edge of the browser to make it narrow.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/building-a-game-dev-portfolio-3-s1.zip"
 }

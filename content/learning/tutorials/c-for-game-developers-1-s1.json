@@ -1,284 +1,120 @@
 {
   "id": "c-for-game-developers-1-s1",
   "kind": "tutorial",
-  "title": "Variables and state: Store state in variables",
+  "title": "Names and numbers: Your first program",
   "parent": "c-for-game-developers-1",
   "order": 1,
   "what": {
-    "goal": "Store the player's health in a variable and lower it when they take damage.",
-    "why": "Variables are the game's memory. Health, score and ammo are all variables that change while you play.",
-    "result": "A health value you can see in the Inspector that drops by 10 each time you press H.",
-    "image": "/learning/photo/unity/code-editor.jpg",
+    "goal": "Make a C# project, start it, and let it say two sentences of your own.",
+    "why": "Unity, Godot and many tools for games speak C#. In a small program without an engine, you learn the language itself, and nothing is in the way.",
+    "result": "A program that greets you in the terminal.",
+    "image": "/learning/tasks/c-for-game-developers-1-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
+    "vscode": {
       "available": true,
-      "name": "Set Variable node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Set Variable", "Add node"],
-        ["Create", "Your project", "Node", "Get Variable", "Add node"]
-      ],
-      "panel": "Node list and Inspector",
-      "image": "/learning/where/visual-node-list-and-inspector.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "[SerializeField] field",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ],
-        ["Inspector", "your script", "Health"]
-      ],
-      "panel": "Project window and Inspector",
-      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-      "notes": "",
+      "name": "dotnet new",
+      "breadcrumb": [["Terminal", "dotnet new console"]],
+      "panel": "Terminal",
+      "image": "/learning/photo/vscode/c-for-game-developers-1-s1-1.jpg",
+      "notes": "The folders bin and obj are made by .NET. You never have to open them.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/variables-in-scripts.html",
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/",
       "highlight": [
         {
-          "label": "Project window",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
+          "label": "Terminal ▸ New Terminal",
+          "box": [41.17, 4.86, 26.02, 3.33]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Blueprint variable",
-      "breadcrumb": [
-        ["My Blueprint", "Variables", "+"],
-        ["Details panel", "Variable Type", "Integer"]
-      ],
-      "panel": "My Blueprint and Details",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "@export var",
-      "breadcrumb": [
-        ["Inspector", "Script", "New Script"],
-        ["Inspector", "Script Variables"]
-      ],
-      "panel": "Script editor and Inspector",
-      "image": "/learning/where/godot-script-editor-and-inspector.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/gdscript/gdscript_exports.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Add a Set Variable node named health with value 100.",
-          "where": "Node ▸ Set Variable ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect On Start to it.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Add a Health Bar node to show it.",
-          "where": "Node ▸ Health Bar ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Press Play.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "code": {
-        "lang": "nodes",
-        "text": "On Start → Set Variable (health = 100)\nHealth Bar shows health"
-      },
-      "check": "The health bar starts full.",
-      "mistakes": [
-        {
-          "problem": "The name differs between nodes.",
-          "fix": "Use exactly the same variable name in Set and Get."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create a script named Health.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "action": "Make an empty folder with the name SnailPost, and open it with File ▸ Open Folder. Then open a terminal.",
+          "where": "Terminal ▸ New Terminal",
+          "image": "/learning/photo/vscode/c-for-game-developers-1-s1-1.jpg",
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
             }
           ]
         },
         {
-          "action": "Add a health variable and a damage method.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "Write this and press Enter. It makes a project with the name of the folder.",
+          "where": "Terminal ▸ dotnet new console",
+          "image": "/learning/photo/vscode/c-for-game-developers-1-s1-2.jpg",
+          "code": {
+            "lang": "powershell",
+            "text": "dotnet new console"
+          },
+          "highlight": [
+            {
+              "label": "A new project",
+              "box": [57.42, 10.56, 41.25, 80.56]
+            }
+          ]
+        },
+        {
+          "action": "Open Program.cs. Replace its text with these lines, and save. A line that begins with // is a note for people.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-1-s1-3.jpg",
           "code": {
             "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Health : MonoBehaviour\n{\n    [SerializeField] int health = 100;\n\n    void Update()\n    {\n        if (Keyboard.current.hKey.wasPressedThisFrame)\n            TakeDamage(10);\n    }\n\n    void TakeDamage(int amount)\n    {\n        health -= amount;\n        Debug.Log(\"Health: \" + health);\n    }\n}"
+            "text": "// Snail Post: a snail brings letters to the animals of a garden.\nConsole.WriteLine(\"=== Snail Post ===\");\nConsole.WriteLine(\"Pip the snail has a letter for you.\");"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "Program.cs",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-1-s1-4.jpg",
+              "caption": ["Two sentences"]
             }
           ]
         },
         {
-          "action": "Attach it to Player and watch Health in the Inspector.",
-          "where": "Inspector ▸ Health ▸ Health",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Press Play and press H.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Health drops by 10 each press.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Health drops by 10 each time you press H.",
-      "mistakes": [
-        {
-          "problem": "The field doesn't show in the Inspector.",
-          "fix": "Add [SerializeField] or make it public."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add an Integer variable named Health with default 100.",
-          "where": "My Blueprint ▸ Variables ▸ +",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "On a key press, subtract 10.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "Go back to the terminal, and start the program.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-1-s1-5.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "Keyboard Event H → Set Health (Health − 10) → Print String (Health)"
+            "lang": "powershell",
+            "text": "dotnet run"
           },
+          "see": "Both sentences, one below the other.",
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Compile and Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "dotnet run",
+              "box": [57.42, 10.56, 41.25, 80.56]
             }
           ]
         }
       ],
-      "check": "The printed health drops by 10 each press.",
+      "check": "Change a sentence, save, and start it again. The new text appears.",
       "mistakes": [
         {
-          "problem": "Default value is 0.",
-          "fix": "Compile first, then set Default Value in Details."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Attach a script to the player.",
-          "where": "Inspector ▸ Script ▸ New Script",
-          "image": ""
+          "problem": "The terminal does not know the word dotnet.",
+          "fix": "The .NET SDK is missing. Install it from dotnet.microsoft.com, then close Visual Studio Code and open it again."
         },
         {
-          "action": "Add an exported health variable.",
-          "where": "Script editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "@export var health := 100\n\nfunc _unhandled_input(event):\n\tif event is InputEventKey and event.pressed and event.keycode == KEY_H:\n\t\thealth -= 10\n\t\tprint(\"Health: \", health)"
-          }
-        },
-        {
-          "action": "Run and press H.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The Output shows health dropping by 10.",
-      "mistakes": [
-        {
-          "problem": "Variable not in the Inspector.",
-          "fix": "Add @export before var."
+          "problem": "The old text appears.",
+          "fix": "The file is not saved. A dot on the tab shows that. Press Ctrl+S."
         }
       ]
     }
@@ -286,44 +122,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What is a variable?",
+      "prompt": "What does dotnet run do?",
       "options": [
-        "A named value the game can read and change",
-        "A picture on screen",
-        "A type of collider"
+        "It builds the project in this folder and starts it",
+        "It only checks the spelling",
+        "It starts the last program you closed"
       ],
       "correct": 0,
-      "explanation": "Variables store values like health or score.",
+      "explanation": "C# is translated before it runs. dotnet run does both in one go.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find @export var?",
+      "prompt": "In VS Code, where do you find dotnet new?",
       "options": [
-        "Scene dock ▸ + ▸ CharacterBody2D",
-        "Scene dock ▸ + ▸ Area2D",
-        "Inspector ▸ Script Variables"
+        "Explorer ▸ engine ▸ draw.js",
+        "Terminal ▸ dotnet new console",
+        "Explorer ▸ engine ▸ loop.js"
       ],
-      "correct": 2,
-      "explanation": "Godot: Inspector ▸ Script Variables. It is in the Script editor and Inspector.",
+      "correct": 1,
+      "explanation": "VS Code: Terminal ▸ dotnet new console. It is in the Terminal.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Add an Integer variable named Health with default 100.",
-        "On a key press, subtract 10.",
-        "Compile and Play."
+        "Make an empty folder with the name SnailPost, and open it with File ▸ Open Folder. Then open a terminal.",
+        "Write this and press Enter. It makes a project with the name of the folder.",
+        "Open Program.cs. Replace its text with these lines, and save. A line that begins with // is a note for people.",
+        "Go back to the terminal, and start the program."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Add an Integer variable named Health with default 100. 2. On a key press, subtract 10. 3. Compile and Play.",
+      "explanation": "In VS Code: 1. Make an empty folder with the name SnailPost, and open it with File ▸ Open Folder. Then open a terminal. 2. Write this and press Enter. It makes a project with the name of the folder. 3. Open Program.cs. Replace its text with these lines, and save. A line that begins with // is a note for people. 4. Go back to the terminal, and start the program.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice (Unity track)",
-    "to": "/code-lab?track=unity"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-1-s1.zip"
 }

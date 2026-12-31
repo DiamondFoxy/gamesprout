@@ -548,7 +548,7 @@ export const coursePhotos = {
   "game-design-basics": "/learning/tasks/game-design-basics-3-s2.jpg",
   "2d-game-art-animation": u("animation"),
   "publishing-monetization": u("build-profiles"),
-  "c-for-game-developers": u("code-editor"),
+  "c-for-game-developers": "/learning/tasks/c-for-game-developers-8-s1.jpg",
   "intro-to-pixel-art": u("inspector-import"),
   "game-audio-basics": "/learning/tasks/game-audio-basics-5-s1.jpg",
   "level-design-101": "/learning/tasks/level-design-101-8-s2.jpg",
@@ -560,7 +560,8 @@ export const coursePhotos = {
   "mobile-game-development": "/learning/tasks/mobile-game-development-5-s2.jpg",
   "ui-ux-for-games": "/learning/tasks/ui-ux-for-games-3-s2.jpg",
   "optimization-performance": u("profiler"),
-  "building-a-game-dev-portfolio": u("project-settings-player"),
+  "building-a-game-dev-portfolio":
+    "/learning/tasks/building-a-game-dev-portfolio-2-s2.jpg",
   "puzzle-game-design": "/learning/tasks/puzzle-game-design-4-s2.jpg",
   "roguelike-dungeons": "/learning/tasks/roguelike-dungeons-3-s1.jpg",
   "boss-battle-design": "/learning/tasks/boss-battle-design-3-s2.jpg",

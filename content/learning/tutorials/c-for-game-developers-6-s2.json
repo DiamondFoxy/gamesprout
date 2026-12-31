@@ -1,0 +1,225 @@
+{
+  "id": "c-for-game-developers-6-s2",
+  "kind": "tutorial",
+  "title": "Classes and kinds: Three kinds of letters",
+  "parent": "c-for-game-developers-6",
+  "order": 2,
+  "what": {
+    "goal": "Add a heavy parcel and an express letter that change only what is special about them.",
+    "why": "Games are full of things that are nearly the same. A child class takes over everything, and changes one or two answers.",
+    "result": "Points, and a puzzle: heavy things first, or the express letter?",
+    "image": "/learning/tasks/c-for-game-developers-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "virtual and override",
+      "breadcrumb": [["Explorer", "Kinds.cs", "override"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-6-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance",
+      "highlight": [
+        {
+          "label": "virtual",
+          "box": [33.36, 52.22, 35.08, 12.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Add these lines to the class in Letter.cs. virtual means that a child may answer differently.",
+          "where": "Explorer ▸ Letter.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s2-1.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    // Other kinds of letters can change these two.\n    public virtual int Weight => 0;\n    public virtual int Points(int number) => 10;"
+          },
+          "highlight": [
+            {
+              "label": "Letter.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s2-2.jpg",
+              "caption": ["virtual"]
+            }
+          ]
+        },
+        {
+          "action": "Make Kinds.cs. The colon says from which class it comes, base fills in the parent, and override is the new answer.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "// A parcel is heavy: every trip costs more while it is in the bag.\nclass Parcel : Letter\n{\n    public Parcel(string to, int meter) : base(to, meter) { }\n\n    public override int Weight => 2;\n    public override int Points(int number) => 25;\n}\n\n// An express letter is worth a lot, but only when it is the first one.\nclass Express : Letter\n{\n    public Express(string to, int meter) : base(to, meter) { }\n\n    public override int Points(int number) => number == 1 ? 30 : 5;\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s2-4.jpg",
+              "caption": ["override"]
+            }
+          ]
+        },
+        {
+          "action": "In Program.cs, make the letter to Mole an Express, and the one to Bee a Parcel. Both fit into the same list. Add points and number.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s2-5.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "List<Letter> bag =\n[\n    new Express(\"Mole\", 6),\n    new Letter(\"Frog\", 2),\n    new Parcel(\"Bee\", 13),\n    new Letter(\"Owl\", 9),\n];\nint energy = 28;\nint place = 0;\nint points = 0;\nint number = 0; // Of the letters that are delivered"
+          },
+          "highlight": [
+            {
+              "label": "Program.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s2-6.jpg",
+              "caption": ["Three kinds"]
+            },
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s2-7.jpg",
+              "caption": ["Three kinds"]
+            }
+          ]
+        },
+        {
+          "action": "Change the middle of the round. Sum adds up the weight of everything in the bag.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s2-10.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    int choice = AskNumber(\"Who is next?\", 1, bag.Count);\n    Letter letter = bag[choice - 1];\n    energy -= letter.WayFrom(place) + bag.Sum(item => item.Weight);\n    bag.Remove(letter);\n    number += 1;\n    points += letter.Points(number);\n    place = letter.Meter;\n    Console.WriteLine($\"{letter.To} is happy. Energy: {energy}, points: {points}\");"
+          },
+          "highlight": [
+            {
+              "label": "The same round",
+              "box": [33.36, 89.31, 46.02, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s2-11.jpg",
+              "caption": ["The same round"]
+            },
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s2-12.jpg",
+              "caption": ["The same round"]
+            }
+          ]
+        },
+        {
+          "action": "Let the list show the kind of each letter.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s2-13.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        Console.WriteLine($\"{i + 1}. {bag[i].GetType().Name} to {bag[i].To}, {bag[i].WayFrom(place)} meters\");"
+          },
+          "highlight": [
+            {
+              "label": "Name of the kind",
+              "box": [16.56, 61.81, 75.63, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save all files and start it. Choose Mole, Bee, Owl and Frog.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-6-s2-14.jpg",
+          "see": "75 points, and the energy is used up exactly.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-6-s2-15.jpg",
+              "caption": ["75 points"]
+            }
+          ]
+        }
+      ],
+      "check": "The round never asks what kind of letter it is. It only asks for Weight and Points.",
+      "mistakes": [
+        {
+          "problem": "The parcel gives only 10 points.",
+          "fix": "The word override is missing. Then the parent still answers."
+        },
+        {
+          "problem": "An error says that there is no argument that corresponds to to.",
+          "fix": "The child must hand its values to the parent: : base(to, meter)."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does override do?",
+      "options": [
+        "The child gives its own answer in place of the one of its parent",
+        "It makes a second method with the same name for all classes",
+        "It removes the method from the parent"
+      ],
+      "correct": 0,
+      "explanation": "The other letters still use the answer in Letter.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find virtual and override?",
+      "options": [
+        "Explorer ▸ Kinds.cs ▸ override",
+        "Explorer ▸ Program.cs ▸ List<string> bag",
+        "Terminal ▸ error CS1003"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ Kinds.cs ▸ override. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Add these lines to the class in Letter.cs. virtual means that a child may answer differently.",
+        "Make Kinds.cs. The colon says from which class it comes, base fills in the parent, and override is the new answer.",
+        "In Program.cs, make the letter to Mole an Express, and the one to Bee a Parcel. Both fit into the same list. Add points and number.",
+        "Change the middle of the round. Sum adds up the weight of everything in the bag."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Add these lines to the class in Letter.cs. virtual means that a child may answer differently. 2. Make Kinds.cs. The colon says from which class it comes, base fills in the parent, and override is the new answer. 3. In Program.cs, make the letter to Mole an Express, and the one to Bee a Parcel. Both fit into the same list. Add points and number. 4. Change the middle of the round. Sum adds up the weight of everything in the bag.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-6-s2.zip"
+}

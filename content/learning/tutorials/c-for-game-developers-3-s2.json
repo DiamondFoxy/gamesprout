@@ -1,342 +1,132 @@
 {
   "id": "c-for-game-developers-3-s2",
   "kind": "tutorial",
-  "title": "Methods and testing: Test and improve",
+  "title": "Again and again: Draw with for loops",
   "parent": "c-for-game-developers-3",
   "order": 2,
   "what": {
-    "goal": "Test your “write and test a method” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested write and test a method result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/code-editor.jpg",
+    "goal": "Draw the garden with two loops, one in the other one.",
+    "why": "Maps, chess boards and pixels all work like this: row by row, and in each row from left to right.",
+    "result": "Three rows of grass with five houses.",
+    "image": "/learning/tasks/c-for-game-developers-3-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Methods and testing: Write and test a method"]
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no custom methods or tests. Closest alternative: use Compare to check a value and Show Text to display the result.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
+      "name": "for",
+      "breadcrumb": [["Explorer", "Program.cs", "for"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-3-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "Program.cs",
+          "box": [4.14, 13.33, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The text shows when the check passes.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The text shows when the check passes."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Choose output ▸ Choose input ▸ Connect nodes.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The text shows when the check passes.",
-      "mistakes": [
-        {
-          "problem": "Text never shows.",
-          "fix": "Check the Compare value."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The test passes with a green tick.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Write this loop above int way. It counts the rows 0, 1 and 2. WriteLine without a text only ends the line.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s2-2.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "for (int row = 0; row < 3; row++)\n{\n    Console.WriteLine();\n}"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Three rows",
+              "box": [33.36, 77.08, 22.66, 15.28]
             }
           ]
         },
         {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Put a second loop into it, above WriteLine. For every row, it goes through all 16 places.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    for (int meter = 0; meter <= 15; meter++)\n    {\n        Console.Write(\". \");\n    }"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "16 places",
+              "box": [33.36, 80.14, 30.94, 12.22]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The test passes with a green tick.",
+          "action": "Save and start it.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s2-4.jpg",
+          "see": "Three rows with 16 points each.",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "image": "/learning/photo/vscode/c-for-game-developers-3-s2-5.jpg",
+              "caption": ["Grass"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Window ▸ General ▸ Test Runner ▸ Create EditMode Test Assembly Folder.",
-          "where": "Window ▸ General ▸ Test Runner ▸ Create EditMode Test Assembly Folder",
-          "image": "/learning/photo/unity/test-runner.jpg",
+          "action": "Now replace the line with the point. Houses are only in the middle row, on every third meter.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s2-6.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        bool house = row == 1 && meter > 0 && meter % 3 == 0;\n        Console.Write(house ? \"^ \" : \". \");"
+          },
           "highlight": [
             {
-              "label": "Test Runner",
-              "box": [3.48, 13.51, 93.05, 79.31]
+              "label": "A house or grass",
+              "box": [33.36, 86.25, 41.95, 6.11]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
+          "action": "Save and start it again.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-3-s2-7.jpg",
+          "see": "Five houses in the middle row.",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Five houses",
+              "box": [57.42, 10.56, 41.25, 80.56]
             }
           ]
         }
       ],
-      "check": "The test passes with a green tick.",
+      "check": "The houses are at 3, 6, 9, 12 and 15, exactly where the letters are delivered.",
       "mistakes": [
         {
-          "problem": "The test can't see Rules.",
-          "fix": "Reference your game assembly from the test assembly."
+          "problem": "Every point is on its own line.",
+          "fix": "Write stays on the line, and WriteLine begins a new one. The inner loop needs Write."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: It prints 0.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "It prints 0.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ Right-click ▸ Print String.",
-          "where": "Event Graph ▸ Right-click ▸ Print String",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "It prints 0.",
-      "mistakes": [
-        {
-          "problem": "Negative health.",
-          "fix": "Use Max with 0."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Output shows Damage test passed.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Output shows Damage test passed."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Bottom panel ▸ Output.",
-          "where": "Bottom panel ▸ Output",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "Output shows Damage test passed.",
-      "mistakes": [
-        {
-          "problem": "assert ignored.",
-          "fix": "assert only runs in debug builds; run from the editor."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "There is a house at the very left.",
+          "fix": "0 % 3 is 0, too. That is why the line asks for meter > 0."
         }
       ]
     }
@@ -344,41 +134,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “write and test a method” works?",
-      "options": [
-        "Negative health.",
-        "The camera orbits with the mouse.",
-        "It prints 0."
-      ],
-      "correct": 2,
-      "explanation": "Expected result: It prints 0.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
-      "options": [
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
-      ],
-      "correct": 2,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
+      "prompt": "for (int i = 0; i < 3; i++). Which values does i have?",
+      "options": ["0, 1 and 2", "1, 2 and 3", "0, 1, 2 and 3"],
+      "correct": 0,
+      "explanation": "It begins at 0 and stops before 3. Places in lists count the same way.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In VS Code, where do you find for?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Explorer ▸ Program.cs ▸ for",
+        "Explorer ▸ Program.cs ▸ Console.ReadLine",
+        "Explorer ▸ Program.cs ▸ DrawGarden"
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "VS Code: Explorer ▸ Program.cs ▸ for. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Write this loop above int way. It counts the rows 0, 1 and 2. WriteLine without a text only ends the line.",
+        "Put a second loop into it, above WriteLine. For every row, it goes through all 16 places.",
+        "Save and start it.",
+        "Now replace the line with the point. Houses are only in the middle row, on every third meter."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Write this loop above int way. It counts the rows 0, 1 and 2. WriteLine without a text only ends the line. 2. Put a second loop into it, above WriteLine. For every row, it goes through all 16 places. 3. Save and start it. 4. Now replace the line with the point. Houses are only in the middle row, on every third meter.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-3-s2.zip"
 }

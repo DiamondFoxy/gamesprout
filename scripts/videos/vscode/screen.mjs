@@ -80,23 +80,39 @@ function findLines([first, last]) {
       ?.getBoundingClientRect(),
   );
   const { x, y, width, height } = editor.getBoundingClientRect();
+  // With word wrap, a long line needs several rows, up to the next number.
+  const next = numbers.find(
+    (item) => item.textContent.trim() === `${last + 1}`,
+  );
+  const end = next ? next.getBoundingClientRect().top : b?.bottom;
   // Lines that scrolled out of the picture can still be there.
-  if (!a || !b || a.top < y || b.bottom > y + height) {
+  if (!a || !b || a.top < y || end > y + height) {
     const seen = numbers
       .filter((item) => item.getBoundingClientRect().top >= y)
       .map((item) => Number(item.textContent));
+    // Large steps when the line is far away, small ones when it is near.
+    const up = Math.min(...seen) - first;
+    const down = last - Math.max(...seen);
+    const step = Math.min(330, Math.max(66, Math.max(up, down) * 11));
     return {
       x: x + width / 2,
       y: y + height / 2,
-      turn: first < Math.min(...seen) ? -66 : 66,
+      turn: up > 0 ? -step : step,
     };
   }
   const texts = [...editor.querySelectorAll(".view-line > span")];
   const inside = texts.filter((item) => {
     const { top, height } = item.parentElement.getBoundingClientRect();
-    return top + height / 2 > a.top && top + height / 2 < b.bottom;
+    return top + height / 2 > a.top && top + height / 2 < end;
   });
-  const left = editor.querySelector(".view-lines").getBoundingClientRect().left;
+  const start = editor
+    .querySelector(".view-lines")
+    .getBoundingClientRect().left;
+  // Long lines can push the text to the left, behind the numbers.
+  const seen = editor
+    .querySelector(".editor-scrollable")
+    .getBoundingClientRect();
+  const left = Math.max(start, seen.left);
   const right = Math.max(
     left + 60,
     ...inside.map((item) => item.getBoundingClientRect().right),
@@ -105,7 +121,8 @@ function findLines([first, last]) {
   const letter = long
     ? long.getBoundingClientRect().width / long.textContent.length
     : 9;
-  return [left, a.top, right - left, b.bottom - a.top, letter];
+  const shown = Math.min(right, seen.right) - left;
+  return [left, a.top, shown, end - a.top, letter, start];
 }
 
 export async function openCode({
@@ -802,7 +819,9 @@ export async function openCode({
         // The line is above or below. Turn the wheel over the script.
         if (box?.turn && i > 3) {
           await page.mouse.move(box.x, box.y);
-          await page.mouse.wheel(0, box.turn);
+          // One notch is about two lines, no matter how large its number is.
+          for (let n = 0; n < Math.abs(box.turn) / 66; n++)
+            await page.mouse.wheel(0, Math.sign(box.turn) * 66);
           await sleep(0.35);
         }
         await sleep(0.1);
@@ -811,8 +830,8 @@ export async function openCode({
     },
     /** Clicks a place in the script. Without a column, the end of the line. */
     async goto(line, column) {
-      const [x, y, , h, letter] = await v.lines(line);
-      const left = x + (column ? (column - 1) * letter + 2 : 40);
+      const [x, y, , h, letter, start] = await v.lines(line);
+      const left = column ? start + (column - 1) * letter + 2 : x + 40;
       await v.move([left, y + Math.min(h, 22) / 2]);
       await page.mouse.click(...at);
       if (!column) await page.keyboard.press("End");

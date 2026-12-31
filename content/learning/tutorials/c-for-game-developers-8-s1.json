@@ -1,0 +1,194 @@
+{
+  "id": "c-for-game-developers-8-s1",
+  "kind": "tutorial",
+  "title": "Keys and tests: Move with the arrow keys",
+  "parent": "c-for-game-developers-8",
+  "order": 1,
+  "what": {
+    "goal": "Make a map, and walk through it with single keys.",
+    "why": "Now all parts come together: classes, lists, loops and a file. The rules move into a class of their own, away from the screen.",
+    "result": "A small game with hedges and water, which reacts at once to each key.",
+    "image": "/learning/tasks/c-for-game-developers-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Console.ReadKey",
+      "breadcrumb": [["Explorer", "Program.cs", "Console.ReadKey"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-8-s1-1.jpg",
+      "notes": "A mistake hides in Game.cs. If you walk to the right edge of the garden, the game crashes. The next task finds it.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/selection-statements#the-switch-statement",
+      "highlight": [
+        {
+          "label": "Letter.cs",
+          "box": [4.14, 16.39, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "A letter does not need a meter any more, because the house is on the map. Change Letter.cs and save.",
+          "where": "Explorer ▸ Letter.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s1-1.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "// One letter, and who gets it.\nclass Letter\n{\n    public string To { get; }\n\n    public Letter(string to)\n    {\n        To = to;\n    }\n\n    // Other kinds of letters can change these two.\n    public virtual int Weight => 0;\n    public virtual int Points(int number) => 10;\n}"
+          },
+          "highlight": [
+            {
+              "label": "Letter.cs",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Change Kinds.cs in the same way. The parcel weighs 1 now, but with each step.",
+          "where": "Explorer ▸ Kinds.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s1-2.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "// A parcel is heavy: every step costs more while it is in the bag.\nclass Parcel : Letter\n{\n    public Parcel(string to) : base(to) { }\n\n    public override int Weight => 1;\n    public override int Points(int number) => 25;\n}\n\n// An express letter is worth a lot, but only when it is the first one.\nclass Express : Letter\n{\n    public Express(string to) : base(to) { }\n\n    public override int Points(int number) => number == 1 ? 30 : 5;\n}"
+          },
+          "highlight": [
+            {
+              "label": "Kinds.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Make Game.cs. These are the rules: the map, and what a step does. There is no Console in it.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s1-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "// The rules of the game. Nothing in here writes on the screen or reads a key.\nclass Game\n{\n    // # is a hedge, ~ is water, and a letter is the house of an animal.\n    public static readonly string[] Map =\n    [\n        \"..........#.........\",\n        \"..M.......#....B....\",\n        \"......##..#.........\",\n        \"......##.......##...\",\n        \"......##.......##...\",\n        \"..........~~~~......\",\n        \"...F......~~~~...O..\",\n        \"....................\",\n    ];\n\n    public int X { get; private set; }\n    public int Y { get; private set; } = 4;\n    public int Energy { get; private set; } = 70;\n    public int Points { get; private set; }\n    public string News { get; private set; } = \"Use the arrow keys.\";\n    public List<Letter> Bag { get; } =\n        [new Letter(\"Mole\"), new Express(\"Frog\"), new Parcel(\"Bee\"), new Letter(\"Owl\")];\n    int delivered;\n\n    public bool IsOver => Bag.Count == 0 || Energy <= 0;\n    public bool HasWon => Bag.Count == 0 && Energy >= 0;\n\n    public void Move(int right, int down)\n    {\n        int x = X + right;\n        int y = Y + down;\n        if (y < 0 || y >= Map.Length || x < 0 || x > Map[y].Length) return;\n        if (Map[y][x] == '#') return;\n\n        (X, Y) = (x, y);\n        Energy -= (Map[y][x] == '~' ? 3 : 1) + Bag.Sum(item => item.Weight);\n\n        Letter? letter = Bag.Find(item => item.To[0] == Map[y][x]);\n        if (letter == null) return;\n        Bag.Remove(letter);\n        delivered += 1;\n        Points += letter.Points(delivered);\n        News = $\"{letter.To} is happy about the letter.\";\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-8-s1-4.jpg",
+              "caption": ["The map"]
+            },
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-8-s1-5.jpg",
+              "caption": ["One step"]
+            }
+          ]
+        },
+        {
+          "action": "Replace Program.cs. ReadKey waits for one key, without Enter. SetCursorPosition writes over the old picture, so nothing scrolls.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s1-6.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "// Snail Post: a snail brings letters to the animals of a garden.\nSave save = Save.Load();\nGame game = new();\nbool stop = false;\n\nConsole.Clear();\nConsole.CursorVisible = false;\nwhile (!game.IsOver && !stop)\n{\n    Draw();\n    switch (Console.ReadKey(true).Key)\n    {\n        case ConsoleKey.LeftArrow: game.Move(-1, 0); break;\n        case ConsoleKey.RightArrow: game.Move(1, 0); break;\n        case ConsoleKey.UpArrow: game.Move(0, -1); break;\n        case ConsoleKey.DownArrow: game.Move(0, 1); break;\n        case ConsoleKey.Escape: stop = true; break;\n    }\n}\nDraw();\nConsole.CursorVisible = true;\nConsole.WriteLine(game.HasWon ? \"All letters are there!\" : \"Pip sleeps now.\");\n\nsave.Days += 1;\nsave.Best = Math.Max(save.Best, game.Points);\nsave.Write();\n\nvoid Draw()\n{\n    Console.SetCursorPosition(0, 0);\n    Console.WriteLine($\"=== Snail Post === Day {save.Days + 1}, best {save.Best}\");\n    for (int y = 0; y < Game.Map.Length; y++)\n    {\n        for (int x = 0; x < Game.Map[y].Length; x++)\n        {\n            bool snail = x == game.X && y == game.Y;\n            Console.Write(snail ? \"@ \" : Game.Map[y][x] + \" \");\n        }\n        Console.WriteLine();\n    }\n    Console.WriteLine($\"Energy: {game.Energy}, points: {game.Points}\".PadRight(44));\n    string bag = string.Join(\", \", game.Bag.Select(item => item.To));\n    Console.WriteLine($\"In the bag: {bag}\".PadRight(44));\n    Console.WriteLine(game.News.PadRight(44));\n}"
+          },
+          "highlight": [
+            {
+              "label": "Program.cs",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-8-s1-7.jpg",
+              "caption": ["Single keys"]
+            }
+          ]
+        },
+        {
+          "action": "Save all files, start it, and walk with the arrow keys. Escape ends it.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-8-s1-8.jpg",
+          "see": "The snail moves, and the letters bring points. Water costs 3 energy.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-8-s1-9.jpg",
+              "caption": ["Snail Post"]
+            }
+          ]
+        }
+      ],
+      "check": "All four letters can be delivered with 70 energy. Frog, Mole, Bee and Owl is a good order.",
+      "mistakes": [
+        {
+          "problem": "The picture is torn.",
+          "fix": "The terminal is too small. Pull it up until all lines fit."
+        },
+        {
+          "problem": "Letters from an old picture stay at the end of a line.",
+          "fix": "The new text is shorter. PadRight fills it with spaces."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is there no Console in Game.cs?",
+      "options": [
+        "So the same rules work with any screen, and can be tested alone",
+        "Console only works in the first file",
+        "Because classes cannot write text"
+      ],
+      "correct": 0,
+      "explanation": "You could take Game.cs into Unity or Godot, and draw it there with real pictures.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Console.ReadKey?",
+      "options": [
+        "Explorer ▸ Program.cs ▸ Console.ReadKey",
+        "Source Control ▸ Initialize Repository",
+        "Explorer ▸ Right-click ▸ Compare with Selected"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ Program.cs ▸ Console.ReadKey. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "A letter does not need a meter any more, because the house is on the map. Change Letter.cs and save.",
+        "Change Kinds.cs in the same way. The parcel weighs 1 now, but with each step.",
+        "Make Game.cs. These are the rules: the map, and what a step does. There is no Console in it.",
+        "Replace Program.cs. ReadKey waits for one key, without Enter. SetCursorPosition writes over the old picture, so nothing scrolls."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. A letter does not need a meter any more, because the house is on the map. Change Letter.cs and save. 2. Change Kinds.cs in the same way. The parcel weighs 1 now, but with each step. 3. Make Game.cs. These are the rules: the map, and what a step does. There is no Console in it. 4. Replace Program.cs. ReadKey waits for one key, without Enter. SetCursorPosition writes over the old picture, so nothing scrolls.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-8-s1.zip"
+}

@@ -1,0 +1,178 @@
+{
+  "id": "c-for-game-developers-7-s1",
+  "kind": "tutorial",
+  "title": "Mistakes and memory: Read an error message",
+  "parent": "c-for-game-developers-7",
+  "order": 1,
+  "what": {
+    "goal": "Find and repair two mistakes: one before the start, and one in the middle of the game.",
+    "why": "Everybody makes mistakes, every day. Those who can read the message need a minute, and the others an evening.",
+    "result": "The game runs again, and you know where to look next time.",
+    "image": "/learning/tasks/c-for-game-developers-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "Error message",
+      "breadcrumb": [["Terminal", "error CS1003"]],
+      "panel": "Terminal",
+      "image": "/learning/photo/vscode/c-for-game-developers-7-s1-1.jpg",
+      "notes": "An error with a number, such as CS1003, comes before the start. An exception comes while the game runs. Search for its name together with C#.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/",
+      "highlight": [
+        {
+          "label": "Terminal ▸ New Terminal",
+          "box": [41.17, 4.86, 26.02, 3.33]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open the project for the start of this task. It has two mistakes. Start it.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s1-1.jpg",
+          "see": "error CS1003, and in brackets the place in Program.cs: the line, and the letter in it.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-7-s1-2.jpg",
+              "caption": ["CS1003"]
+            }
+          ]
+        },
+        {
+          "action": "Go to that line with Ctrl+G. The computer expected something at the end of it. Write the missing semicolon, and save.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s1-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "int points = 0;"
+          },
+          "highlight": [
+            {
+              "label": "Program.cs",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-7-s1-4.jpg",
+              "caption": ["The semicolon"]
+            }
+          ]
+        },
+        {
+          "action": "Start it again, and choose 4, the last letter.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s1-5.jpg",
+          "see": "It crashes. The first line says what happened, and the lines below say where.",
+          "highlight": [
+            {
+              "label": "What and where",
+              "box": [57.42, 10.56, 41.25, 80.56]
+            }
+          ]
+        },
+        {
+          "action": "Read the list from the top. The first line with a file of yours is the interesting one. Go to that line of Program.cs, and take 1 away.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s1-6.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    Letter letter = bag[choice - 1];"
+          },
+          "highlight": [
+            {
+              "label": "One less",
+              "box": [33.36, 89.31, 24.77, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save, start it, and choose 4 once more.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-7-s1-7.jpg",
+          "see": "Owl gets the letter, and the game goes on.",
+          "highlight": [
+            {
+              "label": "Repaired",
+              "box": [57.42, 10.56, 41.25, 80.56]
+            }
+          ]
+        }
+      ],
+      "check": "Both mistakes are repaired, and the last letter works like all others.",
+      "mistakes": [
+        {
+          "problem": "The line in the message looks completely fine.",
+          "fix": "Look at the line above it. A missing sign is often noticed only one line later."
+        },
+        {
+          "problem": "There are 20 errors at once.",
+          "fix": "Repair only the first one, and start again. The others are often just echoes of it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A crash shows a list of ten lines. Where do you look first?",
+      "options": [
+        "At the message on top, and then at the first line with a file of yours",
+        "At the last line, because it is the newest",
+        "At a random line, they all say the same"
+      ],
+      "correct": 0,
+      "explanation": "The top is the place where it happened. Below are those who called it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find Error message?",
+      "options": [
+        "Terminal ▸ error CS1003",
+        "Explorer ▸ engine ▸ scenes.js",
+        "Explorer ▸ engine ▸ editor.js"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Terminal ▸ error CS1003. It is in the Terminal.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open the project for the start of this task. It has two mistakes. Start it.",
+        "Go to that line with Ctrl+G. The computer expected something at the end of it. Write the missing semicolon, and save.",
+        "Start it again, and choose 4, the last letter.",
+        "Read the list from the top. The first line with a file of yours is the interesting one. Go to that line of Program.cs, and take 1 away."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open the project for the start of this task. It has two mistakes. Start it. 2. Go to that line with Ctrl+G. The computer expected something at the end of it. Write the missing semicolon, and save. 3. Start it again, and choose 4, the last letter. 4. Read the list from the top. The first line with a file of yours is the interesting one. Go to that line of Program.cs, and take 1 away.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-7-s1.zip"
+}

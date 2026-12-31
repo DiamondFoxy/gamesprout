@@ -21,6 +21,13 @@ const courses: {
   { course: "blender-for-games", engine: "Blender", lessons: 7 },
   { course: "visual-studio-code-for-games", engine: "VS Code", lessons: 12 },
   { course: "build-your-own-engine", engine: "VS Code", lessons: 8 },
+  { course: "c-for-game-developers", engine: "VS Code", lessons: 8 },
+  {
+    course: "building-a-game-dev-portfolio",
+    engine: "VS Code",
+    lessons: 8,
+    pro: true,
+  },
   { course: "gdscript-for-beginners", engine: "Godot", lessons: 12 },
   { course: "luau-for-beginners", engine: "Roblox Studio", lessons: 12 },
   { course: "2d-lighting-in-godot", engine: "Godot", lessons: 7 },

@@ -61,6 +61,37 @@ const face = (x, y, c = B, s = 1) =>
 
 export const diagrams = {
   // Programming
+  variable:
+    [
+      ["name", '"Pip"', "string"],
+      ["energy", "15", "int"],
+      ["awake", "true", "bool"],
+    ]
+      .map(
+        ([name, value, type], i) =>
+          text(135 + i * 185, 98, name, G) +
+          box(60 + i * 185, 116, 150, 84, value, B) +
+          text(135 + i * 185, 230, type, D),
+      )
+      .join("") +
+    text(320, 50, "a name, and a place for one value") +
+    arrow(320, 306, 320, 246, O) +
+    text(320, 334, "energy = 14", O),
+  "unit-test":
+    box(50, 60, 170, 64, 'Walk("l")', B) +
+    arrow(228, 92, 268, 92) +
+    box(276, 60, 130, 64, "X is 0", B) +
+    text(460, 100, "=") +
+    box(500, 60, 90, 64, "0", G) +
+    text(545, 154, "expected", D, 18) +
+    text(341, 154, "result", D, 18) +
+    text(135, 154, "the rule", D, 18) +
+    ["ok", "ok", "wrong", "ok"]
+      .map((word, i) =>
+        box(92 + i * 118, 210, 102, 56, word, word === "ok" ? G : O),
+      )
+      .join("") +
+    text(320, 316, "many small questions, asked again after each change"),
   array:
     range(
       5,

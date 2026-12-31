@@ -1,5 +1,24 @@
 # Completed tasks
 
+## Checkpoint 092 (31 December 2026)
+
+**Building a Game Dev Portfolio is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Visual Studio Code and its own browser. The learners write a website for their games, from an empty file to a page that checks itself. The person and the three games in it are made up.
+- It replaces four short lessons, which had no videos. They are still in the Git history. The course belongs to the same plan as before.
+- Every task has a project to download, at its start and at its end. The website opens from its folder, without a server and without an account.
+- An introduction, 4 chapters, a final test and a final project. This is the 35th complete course, and the first one of the category Publishing.
+- Pictures from lessons for three terms of the glossary: portfolio, trailer and demo.
+
+**C# for Game Developers is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Visual Studio Code with .NET 11. The learners write Snail Post, a small game in the terminal, from its first line to a map, three kinds of letters, a saved best result and tests.
+- It replaces three short lessons, which had no videos. They are still in the Git history. The course is still free, although it is longer now.
+- Every task has a project to download, at its start and at its end. They need no package from the internet.
+- An introduction, 4 chapters, a final test and a final project. This is the 34th complete course. All present courses of the category Programming are complete with it.
+- Pictures from lessons for seven terms of the glossary: console, string, if statement, while loop, parameter, exception and unit test.
+- The recorder for Visual Studio Code can run .NET, answer a program in the terminal, and play a game there with single keys.
+
 ## Checkpoint 091 (31 December 2026)
 
 **Build Your Own Engine is complete**

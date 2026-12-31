@@ -1,0 +1,147 @@
+{
+  "id": "building-a-game-dev-portfolio-7-s2",
+  "kind": "tutorial",
+  "title": "For everybody: Day, night and calm",
+  "parent": "building-a-game-dev-portfolio-7",
+  "order": 2,
+  "what": {
+    "goal": "Follow two wishes that visitors have already told their computer.",
+    "why": "Many people use dark colors in the evening, and some get dizzy from movement. Their system knows it, and your page can ask.",
+    "result": "Dark colors in a dark system, and movement only for those who like it.",
+    "image": "/learning/tasks/building-a-game-dev-portfolio-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "Nothing else. The website opens from its folder, without a server and without an account"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "prefers-color-scheme",
+      "breadcrumb": [["Explorer", "style.css", "prefers-color-scheme"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme",
+      "highlight": [
+        {
+          "label": "style.css",
+          "box": [4.14, 34.72, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Add the dark colors. Because all colors have names, five lines are enough for the whole page.",
+          "where": "Explorer ▸ style.css",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s2-2.jpg",
+          "code": {
+            "lang": "css",
+            "text": "@media (prefers-color-scheme: dark) {\n    :root {\n        --paper: #1c1830;\n        --ink: #f4efff;\n        --soft: #b9b0d0;\n        --accent: #ffc48a;\n        --card: #2a2445;\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Night",
+              "box": [33.36, 34.31, 25.39, 21.39]
+            }
+          ]
+        },
+        {
+          "action": "Let the cards rise a little under the mouse, but only when nobody has asked for less movement.",
+          "where": "Explorer ▸ style.css",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s2-3.jpg",
+          "code": {
+            "lang": "css",
+            "text": "@media (prefers-reduced-motion: no-preference) {\n    article {\n        transition: transform 0.2s;\n    }\n\n    article:hover {\n        transform: translateY(-4px);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Calm",
+              "box": [33.36, 64.86, 32.97, 21.39]
+            }
+          ]
+        },
+        {
+          "action": "Save, and open the page. Then change your system to dark colors.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s2-4.jpg",
+          "see": "The page follows at once.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/building-a-game-dev-portfolio-7-s2-5.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "All texts are easy to read in both looks, also the gray ones and the button.",
+      "mistakes": [
+        {
+          "problem": "White letters on a white card.",
+          "fix": "One color is written directly somewhere, and not with its name. Look for a # outside of :root."
+        },
+        {
+          "problem": "It stays bright.",
+          "fix": "The rules must stand below the first :root. Later rules win."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the dark look need only five lines?",
+      "options": [
+        "All other rules use the names of the colors",
+        "Browsers turn all colors around by themselves",
+        "Dark pages have fewer elements"
+      ],
+      "correct": 0,
+      "explanation": "That was the reason to give them names at the start.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find prefers-color-scheme?",
+      "options": [
+        "Explorer ▸ engine ▸ level.js",
+        "Explorer ▸ style.css ▸ prefers-color-scheme",
+        "Explorer ▸ engine ▸ scenes.js"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ style.css ▸ prefers-color-scheme. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Add the dark colors. Because all colors have names, five lines are enough for the whole page.",
+        "Let the cards rise a little under the mouse, but only when nobody has asked for less movement.",
+        "Save, and open the page. Then change your system to dark colors."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Add the dark colors. Because all colors have names, five lines are enough for the whole page. 2. Let the cards rise a little under the mouse, but only when nobody has asked for less movement. 3. Save, and open the page. Then change your system to dark colors.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/building-a-game-dev-portfolio-7-s2.zip"
+}

@@ -43,10 +43,6 @@ const paths = read("paths.txt").map((line, position) => {
   const pro = !reward && unlock !== "free" && count >= 4;
   const lessons = exercises.split(";").map((exercise, index) => {
     const [title, text] = exercise.split(":");
-    const code =
-      title === "Variables and state"
-        ? "int score = 0;\nbool roundEnded = false;\nscore += 10;"
-        : "";
     // A lesson with two tasks of its own names them. The others test the first.
     const written = tutorials[id + "-" + (index + 1)];
     const other = written?.second;
@@ -62,8 +58,8 @@ const paths = read("paths.txt").map((line, position) => {
           title: other ? written.task : "Try it",
           text,
           image: pictures.get("step:" + id + "-" + (index + 1) + ":0") ?? "",
-          code,
-          language: code ? "csharp" : "plaintext",
+          code: "",
+          language: "plaintext",
         },
         {
           title: other ? other.task : "Review your result",

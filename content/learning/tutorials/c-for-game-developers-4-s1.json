@@ -1,0 +1,163 @@
+{
+  "id": "c-for-game-developers-4-s1",
+  "kind": "tutorial",
+  "title": "Your own methods: Your own methods",
+  "parent": "c-for-game-developers-4",
+  "order": 1,
+  "what": {
+    "goal": "Give the drawing a name, and use it twice.",
+    "why": "The same lines in two places become two different lines sooner or later. A method keeps them in one place.",
+    "result": "The garden is drawn before and after the walk, with the snail in it.",
+    "image": "/learning/tasks/c-for-game-developers-4-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code and the .NET SDK, version 11. Both are free, on Windows, macOS or Linux",
+      "Nothing else. The game runs in the terminal, without an engine"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "void",
+      "breadcrumb": [["Explorer", "Program.cs", "DrawGarden"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/c-for-game-developers-4-s1-1.jpg",
+      "notes": "In Unity, Start and Update are such methods. You write them, and the engine calls them.",
+      "verified": true,
+      "docs": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/methods",
+      "highlight": [
+        {
+          "label": "Program.cs",
+          "box": [4.14, 13.33, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Take the two loops out, and write them at the end of the file as a method. void means that it gives nothing back, and snail is what it needs to know.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-4-s1-2.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "void DrawGarden(int snail)\n{\n    for (int row = 0; row < 3; row++)\n    {\n        for (int meter = 0; meter <= 15; meter++)\n        {\n            bool house = row == 1 && meter > 0 && meter % 3 == 0;\n            if (row == 2 && meter == snail) Console.Write(\"@ \");\n            else Console.Write(house ? \"^ \" : \". \");\n        }\n        Console.WriteLine();\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "A method",
+              "box": [33.36, 65, 44.69, 27.5]
+            }
+          ]
+        },
+        {
+          "action": "Call it where the loops were. The snail starts at meter 0.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-4-s1-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "DrawGarden(0);"
+          },
+          "highlight": [
+            {
+              "label": "Before the walk",
+              "box": [33.36, 16.11, 9.61, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Call it once more below the walk, with the way that the snail has made.",
+          "where": "Explorer ▸ Program.cs",
+          "image": "/learning/photo/vscode/c-for-game-developers-4-s1-4.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "DrawGarden(way);"
+          },
+          "highlight": [
+            {
+              "label": "After the walk",
+              "box": [33.36, 58.89, 11.02, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save and start it.",
+          "where": "Terminal ▸ dotnet run",
+          "image": "/learning/photo/vscode/c-for-game-developers-4-s1-5.jpg",
+          "see": "Two gardens. In the second one, the snail stands where it stopped.",
+          "highlight": [
+            {
+              "label": "Terminal ▸ New Terminal",
+              "box": [41.17, 4.86, 26.02, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/c-for-game-developers-4-s1-6.jpg",
+              "caption": ["Two gardens"]
+            }
+          ]
+        }
+      ],
+      "check": "Change ^ into H in one place. Both gardens change.",
+      "mistakes": [
+        {
+          "problem": "An error says that a name does not exist.",
+          "fix": "C# sees the difference between DrawGarden and drawGarden. Write both the same way."
+        },
+        {
+          "problem": "Nothing is drawn.",
+          "fix": "A method only runs when it is called. Look for DrawGarden(0); with the brackets."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "void DrawGarden(int snail). What is snail?",
+      "options": [
+        "A value that you hand over with each call",
+        "A variable that every part of the program can change",
+        "The number of gardens"
+      ],
+      "correct": 0,
+      "explanation": "In DrawGarden(way), snail gets the value of way for this one call.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find void?",
+      "options": [
+        "Explorer ▸ engine ▸ pictures.js",
+        "Explorer ▸ Program.cs ▸ DrawGarden",
+        "Explorer ▸ engine ▸ touch.js"
+      ],
+      "correct": 1,
+      "explanation": "VS Code: Explorer ▸ Program.cs ▸ DrawGarden. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Take the two loops out, and write them at the end of the file as a method. void means that it gives nothing back, and snail is what it needs to know.",
+        "Call it where the loops were. The snail starts at meter 0.",
+        "Call it once more below the walk, with the way that the snail has made.",
+        "Save and start it."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Take the two loops out, and write them at the end of the file as a method. void means that it gives nothing back, and snail is what it needs to know. 2. Call it where the loops were. The snail starts at meter 0. 3. Call it once more below the walk, with the way that the snail has made. 4. Save and start it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/c-for-game-developers-4-s1.zip"
+}

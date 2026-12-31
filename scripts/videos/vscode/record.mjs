@@ -197,6 +197,7 @@ for (const id of ids) {
     throw Error(id + " failed", { cause: error });
   }
   for (const [file, text] of Object.entries(makes)) {
+    if (typeof text !== "string") continue; // A picture or a film
     const made = fs.readFileSync(`${project}/${file}`, "utf8");
     // The templates of .NET begin with an invisible mark.
     const plain = made.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
