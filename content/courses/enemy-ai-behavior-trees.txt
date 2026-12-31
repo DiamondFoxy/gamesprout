@@ -1,0 +1,58 @@
+intro: A good enemy is not one that always wins. It is one that you understand, trick and still fear a little. In this course, you play a raccoon that takes pears at midnight, and you build the geese that guard them. At first, they only stand there. Then they walk, see, hear, search, find their way, call each other for help, and tell you with a small sign what they think.
+learn: Let an enemy walk a route, with rests that players can use | Build sight with a cone and hedges that hide you, and hearing with loud and quiet steps | Bring order into behavior with a state machine, and then with a behavior tree | Let enemies find their way around walls and mud | Share knowledge on a blackboard, and give a group its places | Show players what an enemy thinks, and test with numbers if a level is fair
+need: Godot 4.3 or newer, which is free | The project of each task, which you download above the steps. The garden is ready, and you write the geese
+before: You can open a scene and run it, for example from Godot 4 Fundamentals | You know variables, if and functions. GDScript for Beginners teaches them
+# A guard with eyes | 1-2 | line-of-sight | patrol, waypoint, vector, line-of-sight, raycast
+what: A guard walks from point to point and rests there. Its eyes are three questions: near enough, in front of the beak, and no hedge between.
+when: In every game in which somebody watches, waits or hunts. Begin with the route, because it gives the player a rhythm.
+how: Put markers into the scene, and walk from one to the next. Compare the distance and the angle to the player, and send a ray at the end.
+stuck: The guard stands still or shakes? Print its distance to the next point. It sees nothing? Draw the cone first.
+fast: Ask the cheap questions first. The ray is only needed when distance and angle say yes.
+sum: A rest is a chance for the player | Sight is distance, angle and a ray | Always draw what an enemy knows
+work: Watch a cat or a person for two minutes. Write down where they go, how long they stop, and where they look.
+# A mind with order | 3-4 | state-machine | state-machine, perception, aggro, game-ai
+what: An enemy does one thing at a time: patrol, chase or search. What it sees and hears brings it from one state into another. It does not become sure at once.
+when: As soon as an enemy can do more than one thing.
+how: Name the states. For each one, write what it does and how it ends. Keep the last place of the player as a clue, and let hope run out.
+stuck: The enemy flickers between two states? Give one of them a time, such as the four seconds of the search.
+fast: Write the name of the state above the enemy. That finds most mistakes without a debugger.
+sum: One state at a time | An enemy may only know what it has seen or heard | A slow alarm gives a second chance
+work: Draw the states of an enemy from a game that you like, with arrows. What brings it from one to the next?
+# Ways and decisions | 5-6 | pathfinding | pathfinding, navmesh, navmesh-agent, behavior-tree, selector
+what: A baked map shows where one can walk, and an agent finds the way on it. A behavior tree asks its questions from top to bottom, and the first yes decides.
+when: Take a map as soon as there are walls. Take a tree when your states have more arrows than you can remember.
+how: Bake the ground with a gap for the size of the enemy. Give slow ground a higher cost. Write each behavior as one question and one action, and order them by importance.
+stuck: Nobody moves? Look if the map is baked. A branch never runs? Something above it always says yes.
+fast: Move one line of the tree, and the enemy has another character.
+sum: Bake again when a wall moves | Cost is a price, and not a wall | Importance is the order in the tree
+work: Write your morning as a tree. What is at the top, and what do you do when nothing else is to be done?
+# Groups and fairness | 7-8 | telegraph | blackboard, flocking, telegraph, difficulty-scaling, playtest
+what: Enemies share what they know on one board, and each one takes its own place. Signs tell the player what happens, and a test player measures how hard it is.
+when: When there is more than one enemy, and always before other people play.
+how: One enemy writes, and the others read what is fresh and near. Divide a circle for the places. Give a short warning before each attack. Count the results of many games.
+stuck: All enemies stand on one heap? They share a goal, but no places. Players feel cheated? They did not see it coming.
+fast: Let the game run twenty times as fast, and compare levels in a minute.
+sum: Share knowledge, and not orders | Warn before you strike | Numbers compare, and people judge
+work: Play a game with groups of enemies. How do they come at you, and what tells you that it begins?
+? What does a rest at each point give to the player? | A moment to plan and to run past | More points | A slower computer | Players look for a rhythm, and a rest is a part of it. | 1
+? Your guard has four points and shall walk around for ever. What helps? | The rest of a division, written as % | Four more points | A random number | After the last number, it begins at 0 again. | 1
+? A guard sees you although you stand behind it. What is missing? | The question for the angle | The question for the distance | A faster ray | Distance alone makes a circle, and not a cone. | 2
+? A guard looks through walls. What do you add? | A ray that ends at the first wall | A longer sight | A second guard | The ray shows if something is in the way. | 2
+? What is written in a state? | What the enemy does, and when it goes to another state | The name of the player | Everything that it could ever do | Behavior and exits make a state complete. | 3
+? You hide, and the enemy still walks straight to you. What is the mistake? | It uses your real place, and not the last one that it saw | It is too slow | It has too few states | A fair enemy knows only what it has seen or heard. | 3
+? An enemy hears a noise. Which answer feels natural? | It goes there and looks | It knows at once who it was | It gives up | A noise tells where, and not who. | 4
+? One step into the light, and you have lost. How do you make it fairer? | The enemy needs a moment until it is sure, and shows it | The light gets brighter | The player gets no light at all | With a visible alarm, players can correct a mistake. | 4
+? You have built a new wall, and enemies walk against it. What do you do? | Bake the navigation map again | Make the wall thinner | Give the enemies more speed | The map is made once, and it does not know the new wall. | 5
+? Water shall be possible, but only when it is worth it. What do you use? | A higher travel cost | A wall around the water | A second player | The way with the smallest sum is taken. | 5
+? What does a selector do? | It asks its parts in order until one says yes | It runs all parts at the same time | It chooses a part by chance | The first yes decides, so the order is the importance. | 6
+? A sequence has the parts: sees player, has arrow, shoot. There is no arrow. What happens? | It stops, and nobody shoots | It shoots anyway | It begins again from above for ever | A sequence needs a yes from each part. | 6
+? You add flee below patrol, and it never runs. Why? | Patrol always says yes, so nothing below it is asked | Flee is not allowed in a tree | A tree can only have three parts | What always works belongs to the very end. | 6
+? What does an enemy write on a blackboard? | What it knows, so that others can use it | An order for each other enemy | The score | Nobody has to know who else reads it. | 7
+? Three wolves run to the player and stand on one heap. What do they need? | An own place for each one around the player | More speed | The same picture | A circle with places makes them come from several sides. | 7
+? What is a telegraph in a game? | A short warning before something dangerous | A long cutscene | A message between players | Players can react to what they see coming. | 8
+? A test player was caught in 9 of 10 nights on easy. What does it tell you? | Easy is probably too hard | The game is no fun | The test player is broken for sure | Numbers compare levels. Look at it, and change one number. | 8
+? What can only real people tell you? | If the game is fun | Which level is harder | How long a night takes | A test player feels nothing. | 8
+project: A night with your own guards | enemy-ai-behavior-trees-8-s2
+brief: Build a small stealth game of your own, or a second garden with other guards: sleepy dogs, robots with lamps, or ghosts that hear well and see badly. Then let two people play it who do not know it.
+must: At least two guards with a route and rests | Sight that ends at walls, and hearing with loud and quiet steps | A moment until a guard is sure, and players can see it | A search at the last known place, and then the guard gives up | A baked map with one kind of ground that costs more | A behavior tree with at least five branches | One branch that you invented, such as bread, sleep or fear | Guards that help each other, each at its own place | A sign or a sound before every chase | Two levels, and numbers that show which one is harder | Notes from both players: when did they feel cheated, and when clever?
+extra: A guard that gets a different character from another order in its tree | A lamp that makes sneaking harder | A place where the player can throw a stone to make a noise

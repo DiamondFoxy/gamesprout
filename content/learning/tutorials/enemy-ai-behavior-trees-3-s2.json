@@ -1,338 +1,133 @@
 {
   "id": "enemy-ai-behavior-trees-3-s2",
   "kind": "tutorial",
-  "title": "Build a selector: Test and improve",
+  "title": "Patrol and chase and search: Search, then give up",
   "parent": "enemy-ai-behavior-trees-3",
   "order": 2,
   "what": {
-    "goal": "Test your “build a selector” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested build a selector result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "goal": "Let the goose remember where it saw you last, and look for you there.",
+    "why": "An enemy that forgets you at once seems silly. One that always finds you is no fun either. Between them is the best moment of a stealth game: it knows that you are near.",
+    "result": "A goose that comes to your last place, looks around and gives up after four seconds.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-3-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Build a selector: Build a selector"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
-      "available": false,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "Godot has no direct equivalent for this task. Godot has no built-in behaviour tree. Closest alternative: priority if/elif checks, or a behaviour tree add-on from the AssetLib.",
+      "available": true,
+      "name": "Last known position",
+      "breadcrumb": [["Script", "goose.gd", "search_at"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s2-step5.jpg",
+      "notes": "The goose is not allowed to cheat. It uses only what it has seen itself, and that is why players can trick it.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#match"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The highest-priority valid action runs.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The highest-priority valid action runs."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Choose output ▸ Choose input ▸ Connect nodes.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The highest-priority valid action runs.",
-      "mistakes": [
-        {
-          "problem": "Wrong priority.",
-          "fix": "Put the most important check first."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Attack wins over chase, chase over patrol.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Attack wins over chase, chase over patrol.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Code editor.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Attack wins over chase, chase over patrol.",
-      "mistakes": [
-        {
-          "problem": "Patrol overrides chase.",
-          "fix": "Put patrol last."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The left-most valid branch runs.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The left-most valid branch runs.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Right-click node ▸ Add Decorator ▸ Blackboard.",
-          "where": "Right-click node ▸ Add Decorator ▸ Blackboard",
-          "image": "/learning/photo/unreal/blackboard.jpg",
-          "highlight": [
-            {
-              "label": "Blackboard editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The left-most valid branch runs.",
-      "mistakes": [
-        {
-          "problem": "Order wrong.",
-          "fix": "Children run left to right."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Attack > Chase > Patrol.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, let the goose chase you, and jump into your hole. It turns around at once.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Attack > Chase > Patrol."
+          "action": "Add a third state, and the number of seconds that the goose is patient.",
+          "where": "Script ▸ goose.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "enum State { PATROL, CHASE, SEARCH }"
+          },
+          "caption": [
+            "Add a third state, and how many seconds the goose is patient."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "The goose needs a memory: the clue is the last place, and hope says how long it will still search.",
+          "where": "Script ▸ goose.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var clue := Vector2.ZERO\nvar hope := 0.0"
+          },
+          "caption": [
+            "It needs a memory: a clue where you were, and hope that gets smaller."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "While it sees you, it keeps your place. When it loses you, it begins to search at the last one.",
+          "where": "Script ▸ goose.gd ▸ State.CHASE",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tState.CHASE:\n\t\t\tif seen:\n\t\t\t\tclue = hero.position\n\t\t\t\twalk_to(clue, run, delta)\n\t\t\telse:\n\t\t\t\tsearch_at(clue)"
+          },
+          "caption": [
+            "While it sees you, it keeps your place. When it loses you, it begins to search there."
+          ]
+        },
+        {
+          "action": "In the new state, it runs to the clue and looks around, until it sees you or has no hope left.",
+          "where": "Script ▸ goose.gd ▸ State.SEARCH",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tState.SEARCH:\n\t\t\tif position.distance_to(clue) > 20:\n\t\t\t\twalk_to(clue, run, delta)\n\t\t\telse:\n\t\t\t\tlook_around(delta)\n\t\t\thope -= delta\n\t\t\tif seen:\n\t\t\t\tstate = State.CHASE\n\t\t\telif hope < 0:\n\t\t\t\tstate = State.PATROL"
+          },
+          "caption": [
+            "Searching means: run to the clue, look around, and give up when there is no hope left."
+          ]
+        },
+        {
+          "action": "Write what happens when a search begins.",
+          "where": "Script ▸ goose.gd ▸ search_at",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s2-step6.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func search_at(place: Vector2):\n\tclue = place\n\thope = patience\n\tstate = State.SEARCH"
+          },
+          "caption": ["And this happens when a search begins."]
+        },
+        {
+          "action": "Press F6, and hide in the hole again.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s2-2.jpg",
+          "see": "CHASE, then SEARCH in front of your hole, and then PATROL.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Attack > Chase > Patrol.",
+      "check": "Set Patience to 1, and then to 10. How does your heart feel in the hole?",
       "mistakes": [
         {
-          "problem": "Patrol first.",
-          "fix": "Put it last."
+          "problem": "The goose always runs to where I am now.",
+          "fix": "It takes hero.position while it searches. It may only know the clue."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "It never gives up.",
+          "fix": "hope has to become smaller in SEARCH, and nowhere else may it be filled again."
         }
       ]
     }
@@ -340,41 +135,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “build a selector” works?",
+      "prompt": "Where does the goose search?",
       "options": [
-        "Order wrong.",
-        "The character jumps and lands.",
-        "The left-most valid branch runs."
+        "Where it saw the raccoon last",
+        "Where the raccoon is now",
+        "At a point that chance chooses"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The left-most valid branch runs.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
-      "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play"
-      ],
-      "correct": 2,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
+      "correct": 0,
+      "explanation": "The computer always knows where you are. A fair enemy pretends that it does not.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Last known position?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Scene dock ▸ + ▸ CharacterBody3D",
+        "Scene dock ▸ + ▸ SpringArm3D",
+        "Script ▸ goose.gd ▸ search_at"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ goose.gd ▸ search_at. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, let the goose chase you, and jump into your hole. It turns around at once.",
+        "Add a third state, and the number of seconds that the goose is patient.",
+        "The goose needs a memory: the clue is the last place, and hope says how long it will still search.",
+        "While it sees you, it keeps your place. When it loses you, it begins to search at the last one."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, let the goose chase you, and jump into your hole. It turns around at once. 2. Add a third state, and the number of seconds that the goose is patient. 3. The goose needs a memory: the clue is the last place, and hope says how long it will still search. 4. While it sees you, it keeps your place. When it loses you, it begins to search at the last one.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-3-s2.zip"
 }

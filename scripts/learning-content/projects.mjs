@@ -27,6 +27,7 @@ import * as tilemaps from "./tilemaps.mjs";
 import * as ui from "./ui.mjs";
 import * as mobile from "./mobile.mjs";
 import * as bakery from "./bakery.mjs";
+import * as geese from "./geese.mjs";
 import * as rogue from "./roguelike.mjs";
 import * as multiplayer from "./multiplayer.mjs";
 import * as physics from "./physics.mjs";
@@ -150,6 +151,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["ui-ux-for-games", ui],
   ["mobile-game-development", mobile],
   ["game-audio-basics", bakery],
+  ["enemy-ai-behavior-trees", geese],
   ["physics-in-godot", physics],
   ["sound-in-godot", sound],
   ["optimization-in-godot", optimize],

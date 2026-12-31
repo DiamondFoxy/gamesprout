@@ -1,236 +1,121 @@
 {
   "id": "enemy-ai-behavior-trees-2-s1",
   "kind": "tutorial",
-  "title": "Store blackboard clues: Store clues on a blackboard",
+  "title": "Eyes and hiding places: A cone of sight",
   "parent": "enemy-ai-behavior-trees-2",
   "order": 1,
   "what": {
-    "goal": "Store the player's last known location so the enemy searches there after losing sight.",
-    "why": "A blackboard is the AI's memory. Remembering the last sighting makes enemies feel smart, not psychic.",
-    "result": "An enemy that walks to where it last saw you before giving up.",
-    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "goal": "Give the goose eyes that see far in front and nothing behind.",
+    "why": "Real eyes do not see everything. When players know where an enemy looks, being seen is their mistake, and not bad luck.",
+    "result": "A yellow cone in front of the goose that turns red when it sees you.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Design states"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Set Variable node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Set Variable", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Field as memory",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Code editor",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "Unity has no built-in blackboard; a field (or the Behavior package's Blackboard) does the job.",
-      "verified": false,
-      "highlight": [
-        {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Blackboard Key",
-      "breadcrumb": [
-        ["Blackboard editor", "New Key", "Vector"],
-        ["Event Graph", "Right-click", "Set Blackboard Value as Vector"]
-      ],
-      "panel": "Blackboard editor",
-      "image": "/learning/photo/unreal/blackboard.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---user-guide?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Blackboard editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
-      "available": false,
-      "name": "Variable as memory",
-      "breadcrumb": [["Script editor"]],
-      "panel": "Script editor",
-      "image": "/learning/where/godot-script-editor.svg",
-      "notes": "Godot has no built-in blackboard. Closest alternative: a variable in the enemy script or a shared Dictionary.",
-      "verified": true
+      "available": true,
+      "name": "Field of view",
+      "breadcrumb": [["Script", "goose.gd", "sees"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-2-s1-step5.jpg",
+      "notes": "In the finished game, you can hide the cone. While you build, always show what an enemy knows.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Store a value when the player is seen.",
-          "where": "Node ▸ Set Variable ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Read it later with Get Variable.",
-          "where": "Node ▸ Get Variable ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The stored value is used after the event.",
-      "mistakes": [
-        {
-          "problem": "Name mismatch.",
-          "fix": "Use identical names."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add a lastSeen field.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "Vector3? lastSeen;\n\nvoid Update()\n{\n    if (CanSee(player)) lastSeen = player.position;\n    else if (lastSeen.HasValue)\n    {\n        agent.SetDestination(lastSeen.Value);\n        if (agent.remainingDistance < 0.5f) lastSeen = null;\n    }\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play, break line of sight and watch.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy goes to your last position, then stops searching.",
-      "mistakes": [
-        {
-          "problem": "Enemy always knows where you are.",
-          "fix": "Only update lastSeen while it can see you."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add a Vector key LastKnownLocation.",
-          "where": "Blackboard editor ▸ New Key ▸ Vector",
-          "image": "/learning/photo/unreal/blackboard.jpg",
-          "highlight": [
-            {
-              "label": "Blackboard editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Set it when the player is seen.",
-          "where": "AI Controller ▸ Event Graph",
-          "image": "/learning/photo/unreal/ai-controller.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "On Target Perception Updated (Successfully Sensed)\n  → Get Blackboard → Set Value as Vector (LastKnownLocation, Stimulus Location)"
-          },
-          "highlight": [
-            {
-              "label": "Components and Details",
-              "box": [0, 8.76, 100, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Add a Move To task using LastKnownLocation.",
-          "where": "Behavior Tree ▸ Tasks ▸ Move To",
-          "image": "/learning/photo/unreal/behavior-tree.jpg",
-          "highlight": [
-            {
-              "label": "Behavior Tree editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy moves to your last known location.",
-      "mistakes": [
-        {
-          "problem": "Key never set.",
-          "fix": "Check the key name matches exactly."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add var last_seen = null.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Press F6, and dance in front of the goose. It is blind.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-2-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Set it while the player is visible; move there otherwise.",
-          "where": "Script editor",
-          "image": "",
+          "action": "Write down how far it can see, and how many degrees to each side. It also has to know the raccoon.",
+          "where": "Script ▸ goose.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-2-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "if can_see(player):\n\tlast_seen = player.global_position\nelif last_seen != null:\n\t$NavigationAgent3D.target_position = last_seen"
-          }
+            "text": "@export var far := 220.0 # How far it can see,\n@export var wide := 35.0 # and how many degrees to each side."
+          },
+          "caption": [
+            "Eyes need two numbers: how far they see, and how many degrees to each side."
+          ]
         },
         {
-          "action": "Run.",
+          "action": "Ask two questions. Is the raccoon near enough? And is its direction close to the direction of the beak?",
+          "where": "Script ▸ goose.gd ▸ sees",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-2-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func sees() -> bool:\n\tvar way := hero.position - position\n\tif way.length() > far:\n\t\treturn false\n\treturn absf(angle_difference(rotation, way.angle())) < deg_to_rad(wide)"
+          },
+          "caption": [
+            "Then ask two questions. Is the raccoon near enough? And is it in front of the beak?"
+          ]
+        },
+        {
+          "action": "Look at every step, and keep the answer. Then ask Godot to draw again.",
+          "where": "Script ▸ goose.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-2-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _physics_process(delta):\n\tseen = sees()\n\tpatrol(delta)\n\tmove_and_slide()\n\tqueue_redraw()"
+          },
+          "caption": ["Look at every step, keep the answer, and draw again."]
+        },
+        {
+          "action": "Draw what the goose sees: twelve triangles that look like a cone. It is red while the raccoon is inside.",
+          "where": "Script ▸ goose.gd ▸ _draw",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-2-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tvar color := Color(1, 0.2, 0.2, 0.45) if seen else Color(1, 0.9, 0.4, 0.25)\n\tfor i in 12:\n\t\tdraw_primitive([Vector2.ZERO, edge(i), edge(i + 1)], [color, color, color], [])\n\n## The end of the sight, from the left edge (0) to the right one (12).\nfunc edge(i: int) -> Vector2:\n\tvar angle := deg_to_rad(lerpf(-wide, wide, i / 12.0))\n\treturn Vector2.from_angle(angle) * far"
+          },
+          "caption": [
+            "Show what the goose sees. Twelve triangles make a cone, and it is red while you are inside."
+          ]
+        },
+        {
+          "action": "Press F6, and walk into the cone.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-2-s1-2.jpg",
+          "see": "The cone turns red, and yellow again behind the goose.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The enemy searches your last position.",
+      "check": "Set Wide to 90, and then to 15. Can you still sneak past? Find the number that feels fair.",
       "mistakes": [
         {
-          "problem": "Searches forever.",
-          "fix": "Clear last_seen on arrival."
+          "problem": "The goose sees me only when it looks to the right.",
+          "fix": "Compare with rotation, and use angle_difference. It also works where 180 and -180 degrees meet."
+        },
+        {
+          "problem": "Nothing is drawn.",
+          "fix": "queue_redraw is missing. Without it, Godot draws only once."
         }
       ]
     }
@@ -238,40 +123,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What should the enemy remember after losing sight?",
+      "prompt": "What do you need to know if the raccoon is inside the cone?",
       "options": [
-        "The player's last known location",
-        "The player's current location at all times",
-        "Nothing"
+        "The distance and the angle to it",
+        "Only the distance",
+        "The speed of the raccoon"
       ],
       "correct": 0,
-      "explanation": "Using the last sighting is fair and believable.",
+      "explanation": "The distance alone makes a circle. The angle cuts the cone out of it.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Blackboard Key?",
+      "prompt": "In Godot, where do you find Field of view?",
       "options": [
-        "Platforms ▸ Windows ▸ Package Project",
-        "Event Graph ▸ Right-click ▸ Set Blackboard Value as Vector",
-        "Unreal Project Browser ▸ Games ▸ Third Person"
+        "Script ▸ dungeon.gd ▸ pick",
+        "Script ▸ run.gd ▸ step",
+        "Script ▸ goose.gd ▸ sees"
       ],
-      "correct": 1,
-      "explanation": "Unreal: Event Graph ▸ Right-click ▸ Set Blackboard Value as Vector. It is in the Blackboard editor.",
+      "correct": 2,
+      "explanation": "Godot: Script ▸ goose.gd ▸ sees. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these our Visual Editor steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Store a value when the player is seen.",
-        "Read it later with Get Variable.",
-        "Play."
+        "Press F6, and dance in front of the goose. It is blind.",
+        "Write down how far it can see, and how many degrees to each side. It also has to know the raccoon.",
+        "Ask two questions. Is the raccoon near enough? And is its direction close to the direction of the beak?",
+        "Look at every step, and keep the answer. Then ask Godot to draw again."
       ],
       "correct": 0,
-      "explanation": "In our Visual Editor: 1. Store a value when the player is seen. 2. Read it later with Get Variable. 3. Play.",
+      "explanation": "In Godot: 1. Press F6, and dance in front of the goose. It is blind. 2. Write down how far it can see, and how many degrees to each side. It also has to know the raccoon. 3. Ask two questions. Is the raccoon near enough? And is its direction close to the direction of the beak? 4. Look at every step, and keep the answer. Then ask Godot to draw again.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-2-s1.zip"
 }

@@ -5,6 +5,15 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "enemy-ai-behavior-trees": {
+    waypoint: "1-s1",
+    aggro: "3-s1",
+    raycast: "2-s2",
+    perception: "4-s1",
+    "navmesh-agent": "5-s2",
+    blackboard: "7-s1",
+    "navigation-obstacle": "5-s1",
+  },
   "game-audio-basics": {
     decibel: "2-s2",
     frequency: "4-s1",

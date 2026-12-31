@@ -1,334 +1,121 @@
 {
   "id": "enemy-ai-behavior-trees-7-s1",
   "kind": "tutorial",
-  "title": "Chase and give up: Chase, then give up",
+  "title": "Teamwork: Call the others",
   "parent": "enemy-ai-behavior-trees-7",
   "order": 1,
   "what": {
-    "goal": "Chase the player while the enemy can see them. Give up three seconds after losing them and go back to the route.",
-    "why": "An enemy that never gives up makes hiding pointless. A short delay before giving up keeps the player nervous, but gives them a way out.",
-    "result": "An enemy that chases you, runs to the place where it last saw you, waits, and goes back to its route.",
-    "image": "/learning/photo/godot/chase-play.jpg",
+    "goal": "Let three geese share what they know on one common board.",
+    "why": "Three geese that do not know of each other are three times the same riddle. When one calls, the whole garden is awake, and your plan has to change.",
+    "result": "One goose sees you, and the others come running to help.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-7-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 18,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Patrol a route", "Store blackboard clues"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "enemy sight",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no enemy sight. Closest alternative: add a Timer node set to 3 that shows a message, so you can feel how long three seconds is in a chase.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Chase script",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Code editor",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics.Linecast.html",
-      "highlight": [
-        {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Blackboard decorator",
-      "breadcrumb": [
-        [
-          "Behavior Tree editor",
-          "Right-click node",
-          "Add Decorator",
-          "Blackboard"
-        ]
-      ],
-      "panel": "Behavior Tree editor",
-      "image": "/learning/photo/unreal/behavior-tree.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-behavior-tree-node-reference-decorators?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Behavior Tree editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Ray query",
-      "breadcrumb": [["Script editor"]],
-      "panel": "Script editor",
-      "image": "/learning/photo/godot/chase-script.jpg",
-      "notes": "",
+      "name": "Shared blackboard",
+      "breadcrumb": [["Script", "flock.gd", "tell"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-7-s1-step2.jpg",
+      "notes": "Such a common board is called blackboard. The geese never talk to each other. So a goose can come or go, and nothing breaks.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/physics/ray-casting.html",
-      "highlight": [
-        {
-          "label": "Script editor",
-          "box": [24.17, 10.53, 61.67, 81.84]
-        }
-      ]
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_node.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Open your patrol scene. Add a wall and a Capsule named Player, then bake again.",
-          "where": "Inspector ▸ NavMesh Surface ▸ Bake",
-          "image": "/learning/photo/unity/navmesh-surface.jpg",
-          "highlight": [
-            {
-              "label": "Walkable area",
-              "box": [33.45, 20.07, 28.56, 38.8]
-            },
-            {
-              "label": "NavMesh Surface and Bake",
-              "box": [76.67, 28.32, 23.18, 31.22]
-            }
-          ]
-        },
-        {
-          "action": "Add a layer named Walls and give it to the wall.",
-          "where": "Inspector ▸ Layer ▸ Add Layer",
-          "image": "/learning/photo/unity/navmesh-chase.jpg",
-          "highlight": [
-            {
-              "label": "Layer",
-              "box": [89.29, 6.02, 10.56, 2.34]
-            }
-          ]
-        },
-        {
-          "action": "Create a script named Chase and add it to the enemy, next to Patrol.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.AI;\n\npublic class Chase : MonoBehaviour\n{\n    [SerializeField] Transform player;\n    [SerializeField] LayerMask walls;\n    [SerializeField] float sight = 8;\n    [SerializeField] float giveUpSeconds = 3;\n    NavMeshAgent agent;\n    Patrol patrol;\n    float unseen = Mathf.Infinity;\n\n    void Start()\n    {\n        agent = GetComponent<NavMeshAgent>();\n        patrol = GetComponent<Patrol>();\n    }\n\n    void Update()\n    {\n        unseen = CanSee(player) ? 0 : unseen + Time.deltaTime;\n        bool chasing = unseen < giveUpSeconds;\n        if (unseen == 0) agent.destination = player.position;\n        else if (!chasing && !patrol.enabled) patrol.GoToNext();\n        patrol.enabled = !chasing;\n    }\n\n    bool CanSee(Transform target)\n    {\n        return Vector3.Distance(transform.position, target.position) < sight\n            && !Physics.Linecast(transform.position, target.position, walls);\n    }\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Drag Player into the script and set Walls to your Walls layer.",
-          "where": "Inspector ▸ Chase ▸ Player and Walls",
-          "image": "/learning/photo/unity/navmesh-chase.jpg",
-          "highlight": [
-            {
-              "label": "Player and Walls",
-              "box": [76.67, 82.05, 23.18, 13.94]
-            }
-          ]
-        },
-        {
-          "action": "Play. Drag Player close to the enemy in the Scene view, then behind the wall.",
-          "where": "Scene view",
-          "image": "/learning/photo/unity/navmesh-chase.jpg",
-          "highlight": [
-            {
-              "label": "Scene view",
-              "box": [18.97, 5.57, 57.46, 59.64]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy chases the player, goes to the last place it saw them, and is back on its route three seconds after losing them.",
-      "mistakes": [
-        {
-          "problem": "The enemy sees through the wall.",
-          "fix": "Set the wall’s layer to Walls, and Walls in the Chase script to the same layer."
-        },
-        {
-          "problem": "The enemy never chases.",
-          "fix": "Do not put the player or the enemy on the Walls layer."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add a Bool key named HasLineOfSight.",
-          "where": "Blackboard editor ▸ New Key ▸ Bool",
-          "image": "/learning/photo/unreal/blackboard.jpg",
-          "highlight": [
-            {
-              "label": "Blackboard editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Set it when the enemy sees the player, and clear it three seconds after losing them.",
-          "where": "AI Controller ▸ Event Graph",
-          "image": "/learning/photo/unreal/ai-controller.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "On Target Perception Updated → Branch (Successfully Sensed)\n  True → Clear and Invalidate Timer by Handle (SightTimer)\n       → Set Value as Bool (HasLineOfSight, true)\n  False → Set Timer by Event (LoseSight, Time 3.0) → save as SightTimer\n\nLoseSight (Custom Event) → Set Value as Bool (HasLineOfSight, false)"
-          },
-          "highlight": [
-            {
-              "label": "Components and Details",
-              "box": [0, 8.76, 100, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Put Chase to the left of Patrol under the Selector. Add a Blackboard decorator to Chase with the key HasLineOfSight.",
-          "where": "Behavior Tree editor ▸ Right-click node ▸ Add Decorator ▸ Blackboard",
-          "image": "/learning/photo/unreal/blackboard.jpg",
-          "highlight": [
-            {
-              "label": "Blackboard editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Set Observer aborts to Both, so the tree switches at once.",
-          "where": "Behavior Tree editor ▸ Details ▸ Flow Control",
-          "image": "/learning/photo/unreal/behavior-tree.jpg",
-          "highlight": [
-            {
-              "label": "Behavior Tree editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Play, get seen, then hide.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy chases as soon as it sees you and is back on patrol about three seconds after you hide.",
-      "mistakes": [
-        {
-          "problem": "The enemy finishes its patrol walk before it chases.",
-          "fix": "Set Observer aborts to Both."
-        },
-        {
-          "problem": "The enemy gives up while it can see you.",
-          "fix": "Clear the timer when the player is sensed again."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Open your patrol scene. Put a wall inside the region, bake again, and add a CharacterBody3D named Player with a CollisionShape3D.",
-          "where": "3D toolbar ▸ Bake NavigationMesh",
-          "image": "/learning/photo/godot/bake.jpg",
+          "action": "Press F6, and get seen. One goose chases, and the others go on with their round.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-7-s1-1.jpg",
           "highlight": [
             {
-              "label": "NavigationRegion3D",
-              "box": [1.04, 13.55, 11.46, 2.24]
-            },
-            {
-              "label": "Bake NavigationMesh",
-              "box": [53.06, 7.5, 8.47, 2.76]
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
             }
           ]
         },
         {
-          "action": "Replace the enemy’s script with this one. It is the patrol script plus sight and a chase.",
-          "where": "Script editor",
-          "image": "/learning/photo/godot/chase-script.jpg",
+          "action": "Open flock.gd. It is the board of all geese: one place, and for how many seconds this news is still fresh.",
+          "where": "Script ▸ flock.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-7-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "extends CharacterBody3D\n\n@export var points: Array[Marker3D]\n@export var player: Node3D\n@export var speed := 3.0\n@export var sight := 8.0\n@export var give_up_seconds := 3.0\nvar next := 0\nvar unseen := INF\nvar chasing := false\n@onready var agent: NavigationAgent3D = $NavigationAgent3D\n@onready var wait: Timer = $Timer\n\nfunc _ready():\n\twait.timeout.connect(go_to_next)\n\nfunc go_to_next():\n\tagent.target_position = points[next].global_position\n\tnext = (next + 1) % points.size()\n\nfunc can_see(target: Node3D) -> bool:\n\tif global_position.distance_to(target.global_position) > sight: return false\n\tvar ray := PhysicsRayQueryParameters3D.create(\n\t\tglobal_position + Vector3.UP, target.global_position + Vector3.UP)\n\tray.exclude = [get_rid()]\n\tvar hit := get_world_3d().direct_space_state.intersect_ray(ray)\n\treturn hit.get(\"collider\") == target\n\nfunc _physics_process(delta):\n\tunseen = 0.0 if can_see(player) else unseen + delta\n\tvar was_chasing := chasing\n\tchasing = unseen < give_up_seconds\n\tif unseen == 0.0:\n\t\twait.stop()\n\t\tagent.target_position = player.global_position\n\telif was_chasing and not chasing:\n\t\tgo_to_next()\n\tif agent.is_navigation_finished():\n\t\tif not chasing and wait.is_stopped(): wait.start()\n\t\treturn\n\tvar way := agent.get_next_path_position() - global_position\n\tway.y = 0\n\tvelocity = way.normalized() * speed\n\tmove_and_slide()"
+            "text": "var place := Vector2.ZERO\nvar fresh := 0.0 # For how many seconds the news is worth something\n\nfunc tell(where: Vector2):\n\tplace = where\n\tfresh = 3.0\n\nfunc _physics_process(delta):\n\tfresh -= delta"
           },
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [24.17, 10.53, 61.67, 81.84]
-            }
+          "caption": [
+            "Give them a common board. It keeps one place, and how long this news is fresh."
           ]
         },
         {
-          "action": "Fill Points again and choose Player.",
-          "where": "Inspector ▸ Points and Player",
-          "image": "/learning/photo/godot/chase.jpg",
-          "highlight": [
-            {
-              "label": "Points and Player",
-              "box": [86.46, 17.24, 12.64, 5.26]
-            }
+          "action": "Every goose needs the board. While it chases, it writes your place there.",
+          "where": "Script ▸ goose.gd ▸ chase",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tflock.tell(clue)"
+          },
+          "caption": ["Whoever chases you writes your place on the board."]
+        },
+        {
+          "action": "Write a question and an action again. News only counts when it is fresh, and closer than 450 pixels.",
+          "where": "Script ▸ goose.gd ▸ help",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func has_news(_delta) -> bool:\n\treturn flock.fresh > 0 and position.distance_to(flock.place) < 450\n\nfunc help(delta) -> bool:\n\tdoing = \"HELP\"\n\tvar goal: Vector2 = flock.place\n\tif position.distance_to(goal) > 20:\n\t\twalk_to(goal, run, delta)\n\telse:\n\t\tlook_around(delta)\n\treturn true"
+          },
+          "caption": [
+            "The others ask: is there fresh news, and is it near? Then they run there and look around."
           ]
         },
         {
-          "action": "Run with the player near the enemy, then run with the player behind the wall.",
+          "action": "Put the branch below the chase. Whoever sees you does not have to ask others.",
+          "where": "Script ▸ goose.gd ▸ tree",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-7-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tBranch.every([is_sure, chase]),\n\tBranch.every([has_news, help]),"
+          },
+          "caption": [
+            "This branch belongs below the chase. Who sees you does not have to ask."
+          ]
+        },
+        {
+          "action": "Press F6, and get seen again.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "/learning/photo/godot/chase-play.jpg",
-          "caption": ["The enemy sees the player and leaves its route."]
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-7-s1-2.jpg",
+          "see": "One goose shows CHASE, and geese that are near show HELP.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The enemy chases a player it can see. When it loses them, it goes to the last place it saw them and is back on its route after three seconds.",
+      "check": "Let fresh begin with 10 instead of 3. How long do you have to wait in your hole now?",
       "mistakes": [
         {
-          "problem": "The enemy never sees the player.",
-          "fix": "The player needs a CollisionShape3D, or the ray has nothing to hit."
+          "problem": "All geese come, even from the other end of the garden.",
+          "fix": "The question for the distance is missing in has_news."
         },
         {
-          "problem": "The enemy sees through the wall.",
-          "fix": "The wall needs a StaticBody3D with a CollisionShape3D."
+          "problem": "The geese never calm down.",
+          "fix": "fresh has to become smaller in flock.gd, and only a goose that really sees you may call tell."
         }
       ]
     }
@@ -336,41 +123,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "The player hides. Where should the enemy go for the next three seconds?",
+      "prompt": "What is a blackboard in a game?",
       "options": [
-        "To the last place it saw the player",
-        "To the player’s real position",
-        "Straight back to its route"
+        "A place where enemies write and read what they know",
+        "A picture in the background",
+        "The list of the best players"
       ],
       "correct": 0,
-      "explanation": "Going to the real position would be cheating, because the enemy cannot see it.",
+      "explanation": "Everybody uses the same board, and nobody has to know who else is there.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Chase script?",
+      "prompt": "In Godot, where do you find Shared blackboard?",
       "options": [
-        "Project ▸ Select frames ▸ Drag into Scene",
-        "Unity Hub ▸ New project ▸ Universal 2D",
-        "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script"
+        "Script ▸ flock.gd ▸ tell",
+        "Scene dock ▸ + ▸ CharacterBody3D",
+        "Scene dock ▸ + ▸ SpringArm3D"
       ],
-      "correct": 2,
-      "explanation": "Unity: Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script. It is in the Code editor.",
+      "correct": 0,
+      "explanation": "Godot: Script ▸ flock.gd ▸ tell. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Open your patrol scene. Put a wall inside the region, bake again, and add a CharacterBody3D named Player with a CollisionShape3D.",
-        "Replace the enemy’s script with this one. It is the patrol script plus sight and a chase.",
-        "Fill Points again and choose Player.",
-        "Run with the player near the enemy, then run with the player behind the wall."
+        "Press F6, and get seen. One goose chases, and the others go on with their round.",
+        "Open flock.gd. It is the board of all geese: one place, and for how many seconds this news is still fresh.",
+        "Every goose needs the board. While it chases, it writes your place there.",
+        "Write a question and an action again. News only counts when it is fresh, and closer than 450 pixels."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Open your patrol scene. Put a wall inside the region, bake again, and add a CharacterBody3D named Player with a CollisionShape3D. 2. Replace the enemy’s script with this one. It is the patrol script plus sight and a chase. 3. Fill Points again and choose Player. 4. Run with the player near the enemy, then run with the player behind the wall.",
+      "explanation": "In Godot: 1. Press F6, and get seen. One goose chases, and the others go on with their round. 2. Open flock.gd. It is the board of all geese: one place, and for how many seconds this news is still fresh. 3. Every goose needs the board. While it chases, it writes your place there. 4. Write a question and an action again. News only counts when it is fresh, and closer than 450 pixels.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-7-s1.zip"
 }

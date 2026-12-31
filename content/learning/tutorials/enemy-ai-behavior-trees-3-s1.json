@@ -1,246 +1,111 @@
 {
   "id": "enemy-ai-behavior-trees-3-s1",
   "kind": "tutorial",
-  "title": "Build a selector: Build a selector",
+  "title": "Patrol and chase and search: Patrol or chase",
   "parent": "enemy-ai-behavior-trees-3",
   "order": 1,
   "what": {
-    "goal": "Build a selector that tries Attack, then Chase, then Patrol, and runs the first that can run.",
-    "why": "A selector is a priority list. It keeps the most important behaviour on top without tangled if-statements.",
-    "result": "An enemy that attacks in range, chases when visible, and patrols otherwise.",
-    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "goal": "Give the goose two states, and let it chase you when it sees you.",
+    "why": "With each new skill, the code of an enemy gets harder to follow. States bring order: the goose does exactly one thing, and it has a name.",
+    "result": "A goose with a word above its head, and it runs after you.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Store blackboard clues"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "If node",
-      "breadcrumb": [["Create", "Your project", "Node", "If", "Add node"]],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Priority checks",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Code editor",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Selector",
-      "breadcrumb": [
-        ["Behavior Tree editor", "Root", "Selector"],
-        [
-          "Behavior Tree editor",
-          "Right-click node",
-          "Add Decorator",
-          "Blackboard"
-        ]
-      ],
-      "panel": "Behavior Tree editor",
-      "image": "/learning/photo/unreal/behavior-tree.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-node-reference-composites-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Behavior Tree editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
-      "available": false,
-      "name": "Priority checks",
-      "breadcrumb": [["Script editor"]],
-      "panel": "Script editor",
-      "image": "/learning/where/godot-script-editor.svg",
-      "notes": "Godot has no built-in behaviour tree. Closest alternative: priority if/elif checks, or a behaviour tree add-on from the AssetLib.",
-      "verified": true
+      "available": true,
+      "name": "State machine",
+      "breadcrumb": [["Script", "goose.gd", "match state"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s1-step4.jpg",
+      "notes": "The label above the goose is ready in this project. It shows the name of the state.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#match"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Chain If nodes in priority order.",
-          "where": "Node ▸ If ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect each to its action.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Play.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The highest-priority valid action runs.",
-      "mistakes": [
-        {
-          "problem": "Wrong priority.",
-          "fix": "Put the most important check first."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Order checks by priority.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "void Tick()\n{\n    if (InAttackRange()) Attack();\n    else if (CanSee(player)) Chase();\n    else Patrol();\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Call Tick in Update.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Attack wins over chase, chase over patrol.",
-      "mistakes": [
-        {
-          "problem": "Patrol overrides chase.",
-          "fix": "Put patrol last."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add a Selector under Root.",
-          "where": "Behavior Tree editor ▸ Root ▸ Selector",
-          "image": "/learning/photo/unreal/behavior-tree.jpg",
-          "highlight": [
-            {
-              "label": "Behavior Tree editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Add Attack, Chase, Patrol children left to right.",
-          "where": "Behavior Tree editor",
-          "image": "/learning/photo/unreal/behavior-tree.jpg",
-          "highlight": [
-            {
-              "label": "Behavior Tree editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Add Blackboard decorators to Attack and Chase.",
-          "where": "Right-click node ▸ Add Decorator ▸ Blackboard",
-          "image": "/learning/photo/unreal/blackboard.jpg",
-          "highlight": [
-            {
-              "label": "Blackboard editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Play and watch the tree highlight.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The left-most valid branch runs.",
-      "mistakes": [
-        {
-          "problem": "Order wrong.",
-          "fix": "Children run left to right."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write the checks in priority order.",
-          "where": "Script editor",
-          "image": "",
+          "action": "Press F6, and stand in front of the goose. It sees you, and does nothing.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Write the names of all states. An enum is a list of words that the script knows.",
+          "where": "Script ▸ goose.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "func tick():\n\tif in_attack_range():\n\t\tattack()\n\telif can_see(player):\n\t\tchase()\n\telse:\n\t\tpatrol()"
-          }
+            "text": "enum State { PATROL, CHASE }"
+          },
+          "caption": [
+            "Give each kind of behavior a name. An enum is a list of such names."
+          ]
         },
         {
-          "action": "Call tick() in _physics_process.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Add a speed for running, and the state at the beginning.",
+          "where": "Script ▸ goose.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var state := State.PATROL"
+          },
+          "caption": [
+            "Add a speed for running, and the state at the beginning."
+          ]
         },
         {
-          "action": "Run.",
+          "action": "Let match choose what to do. In each state, write first what the goose does, and then what brings it into another state.",
+          "where": "Script ▸ goose.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmatch state:\n\t\tState.PATROL:\n\t\t\tpatrol(delta)\n\t\t\tif seen:\n\t\t\t\tstate = State.CHASE\n\t\tState.CHASE:\n\t\t\twalk_to(hero.position, run, delta)\n\t\t\tif not seen:\n\t\t\t\tstate = State.PATROL"
+          },
+          "caption": [
+            "In the chase, it runs to you. When it cannot see you, it goes back to its round."
+          ]
+        },
+        {
+          "action": "Press F6, let the goose see you, and run into your hole.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-3-s1-2.jpg",
+          "see": "PATROL becomes CHASE. As soon as you are out of sight, it is PATROL again.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Attack > Chase > Patrol.",
+      "check": "Draw the two states as circles on paper, and the changes as arrows. Next to each arrow, write what has to happen.",
       "mistakes": [
         {
-          "problem": "Patrol first.",
-          "fix": "Put it last."
+          "problem": "The goose does two things at the same time.",
+          "fix": "The call of patrol is still above match. It belongs into the state PATROL."
+        },
+        {
+          "problem": "It cannot catch me.",
+          "fix": "It runs with 140, and the raccoon with 150. That is on purpose: whoever runs in time gets away."
         }
       ]
     }
@@ -248,40 +113,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In a selector, which child runs?",
+      "prompt": "What belongs to a state?",
       "options": [
-        "The first one (by priority) that can succeed",
-        "All of them at once",
-        "A random one"
+        "What the enemy does, and when it changes to another state",
+        "Only the picture of the enemy",
+        "The points of the player"
       ],
       "correct": 0,
-      "explanation": "A selector tries children in order until one succeeds.",
+      "explanation": "Behavior and exits: with these two, a state is complete.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Selector?",
+      "prompt": "In Godot, where do you find State machine?",
       "options": [
-        "Content Browser ▸ Add ▸ Input ▸ Input Action",
-        "Behavior Tree editor ▸ Root ▸ Selector",
-        "Content Browser ▸ Right-click texture ▸ Sprite Actions ▸ Create Sprite"
+        "Project ▸ Export… ▸ Add… ▸ Web",
+        "Scene dock ▸ + ▸ CharacterBody3D",
+        "Script ▸ goose.gd ▸ match state"
       ],
-      "correct": 1,
-      "explanation": "Unreal: Behavior Tree editor ▸ Root ▸ Selector. It is in the Behavior Tree editor.",
+      "correct": 2,
+      "explanation": "Godot: Script ▸ goose.gd ▸ match state. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these our Visual Editor steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Chain If nodes in priority order.",
-        "Connect each to its action.",
-        "Play."
+        "Press F6, and stand in front of the goose. It sees you, and does nothing.",
+        "Write the names of all states. An enum is a list of words that the script knows.",
+        "Add a speed for running, and the state at the beginning.",
+        "Let match choose what to do. In each state, write first what the goose does, and then what brings it into another state."
       ],
       "correct": 0,
-      "explanation": "In our Visual Editor: 1. Chain If nodes in priority order. 2. Connect each to its action. 3. Play.",
+      "explanation": "In Godot: 1. Press F6, and stand in front of the goose. It sees you, and does nothing. 2. Write the names of all states. An enum is a list of words that the script knows. 3. Add a speed for running, and the state at the beginning. 4. Let match choose what to do. In each state, write first what the goose does, and then what brings it into another state.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-3-s1.zip"
 }

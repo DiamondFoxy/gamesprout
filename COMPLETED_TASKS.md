@@ -1,5 +1,20 @@
 # Completed tasks
 
+## Checkpoint 090 (31 December 2026)
+
+**Enemy AI & Behavior Trees is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. The learners build the geese of Midnight Pears, a small stealth game, step by step: route, eyes, states, ears, pathfinding, a behavior tree, teamwork and signs.
+- It replaces eight lessons for Unity and Unreal without videos. They are still in the Git history. The course now belongs to Godot, and the plans that open it are the same as before.
+- Every task has a project to download, at its start and at its end. All pictures were made by programs of this project.
+- An introduction, 4 chapters, a final test and a final project. This is the 32nd complete course.
+- Pictures from lessons for seven terms of the glossary: waypoint, aggro, raycast, perception, navmesh agent, navigation obstacle and blackboard.
+- The recorder can play as the raccoon: the step `garden` in `game.gd` walks, sneaks, and waits until a goose does something.
+
+**GitHub**
+
+- On 31 December 2026, the owner asked to send checkpoint 089. The branch `codex/stage6-mvp` was pushed up to `11009e7`. Nothing was merged into `main`, and no version was published.
+
 ## Checkpoint 089 (31 December 2026)
 
 **Game Audio Basics is complete**

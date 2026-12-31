@@ -7,9 +7,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
 | Tasks                                            | 708   |
-| Recorded task videos                             | 540   |
-| Checked task videos                              | 540   |
-| Tasks without a video                            | 168   |
+| Recorded task videos                             | 556   |
+| Checked task videos                              | 556   |
+| Tasks without a video                            | 152   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -94,6 +94,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `shaders-vfx-7-s2`: A shock wave: One after the other (50 s)
 - `shaders-vfx-8-s1`: Budget and calm: A budget for effects (44 s)
 - `shaders-vfx-8-s2`: Budget and calm: A calm look (55 s)
+- `enemy-ai-behavior-trees-1-s1`: A guard on its route: A goose on its round (92 s)
+- `enemy-ai-behavior-trees-1-s2`: A guard on its route: Stop, look, go on (51 s)
+- `enemy-ai-behavior-trees-2-s1`: Eyes and hiding places: A cone of sight (66 s)
+- `enemy-ai-behavior-trees-2-s2`: Eyes and hiding places: Hedges hide you (63 s)
+- `enemy-ai-behavior-trees-3-s1`: Patrol and chase and search: Patrol or chase (48 s)
+- `enemy-ai-behavior-trees-3-s2`: Patrol and chase and search: Search, then give up (61 s)
+- `enemy-ai-behavior-trees-4-s1`: Ears and an alarm: Steps can be heard (89 s)
+- `enemy-ai-behavior-trees-4-s2`: Ears and an alarm: Time to notice (55 s)
+- `enemy-ai-behavior-trees-5-s1`: Find a way: A way around the hedge (65 s)
+- `enemy-ai-behavior-trees-5-s2`: Find a way: Mud costs more (57 s)
+- `enemy-ai-behavior-trees-6-s1`: A behavior tree: A tree that decides (85 s)
+- `enemy-ai-behavior-trees-6-s2`: A behavior tree: One new branch (55 s)
+- `enemy-ai-behavior-trees-7-s1`: Teamwork: Call the others (71 s)
+- `enemy-ai-behavior-trees-7-s2`: Teamwork: Everybody gets a place (80 s)
+- `enemy-ai-behavior-trees-8-s1`: Signs and fairness: Signs that explain (65 s)
+- `enemy-ai-behavior-trees-8-s2`: Signs and fairness: Fair or unfair? (149 s)
 - `mobile-game-development-1-s1`: Taps on an upright screen: A game that stands upright (49 s)
 - `mobile-game-development-1-s2`: Taps on an upright screen: The first tap (55 s)
 - `mobile-game-development-2-s1`: Swipe controls: Left, right or tap (52 s)

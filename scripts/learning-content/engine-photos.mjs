@@ -570,7 +570,7 @@ export const coursePhotos = {
   "your-first-game-jam": r("project-browser"),
   "unity-3d-third-person-game": r("play-output-log"),
   "shaders-vfx": "/learning/tasks/shaders-vfx-4-s2.jpg",
-  "enemy-ai-behavior-trees": r("behavior-tree"),
+  "enemy-ai-behavior-trees": "/learning/tasks/enemy-ai-behavior-trees-5-s1.jpg",
   "multiplayer-basics": r("level-crate"),
   "mobile-game-development": "/learning/tasks/mobile-game-development-5-s2.jpg",
   "ui-ux-for-games": "/learning/tasks/ui-ux-for-games-3-s2.jpg",

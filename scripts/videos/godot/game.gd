@@ -566,7 +566,7 @@ func act(op: Array):
 					await wait(0.06)
 		"bake": # Works in the bakery, one word after the other: keys, ready, guest or seconds.
 			var bakery = get_tree().current_scene
-			for word in op[1].split(" "):
+			for word: String in op[1].split(" "):
 				if word == "ready":
 					while bakery.oven >= 0 and bakery.oven < bakery.BAKED: await wait(0.05)
 				elif word == "burnt":
@@ -580,6 +580,50 @@ func act(op: Array):
 						await wait(0.05)
 						press(key_name, false)
 						await wait(0.2)
+		"garden": # Walks as the raccoon, one word after the other: a place such as 150,440 (or ~150,440 to sneak), @290,240 until the first goose is there, =CHASE until a goose does this, seen until the first one chases, done until the test is over, keys, or seconds.
+			var garden = get_tree().current_scene
+			var hero: Node2D = garden.hero
+			var geese := get_tree().get_nodes_in_group("geese")
+			for word: String in op[1].split(" "):
+				var until := Time.get_ticks_msec() + 14000
+				if word.begins_with("@"):
+					var goal := Vector2(float(word.substr(1).get_slice(",", 0)), float(word.get_slice(",", 1)))
+					while geese[0].position.distance_to(goal) > 25 and Time.get_ticks_msec() < until: await get_tree().physics_frame
+				elif word.begins_with("="):
+					while Time.get_ticks_msec() < until and not geese.any(func(one): return one.get_node("Sign").text == word.substr(1)): await get_tree().physics_frame
+				elif word == "seen": # Stays in front of the beak until the goose begins to chase.
+					var held := {}
+					while Time.get_ticks_msec() < until and not geese[0].get_node("Sign").text in ["CHASE", "!"]:
+						var way: Vector2 = geese[0].position + geese[0].transform.x * 125 - hero.position
+						var want := {"Right": way.x > 8, "Left": way.x < -8, "Down": way.y > 8, "Up": way.y < -8}
+						for k in want: if want[k] != held.get(k, false):
+							press(k, want[k])
+							held[k] = want[k]
+						await get_tree().physics_frame
+					for k in held: press(k, false)
+				elif word == "done":
+					while garden.get_node("Bot").active: await get_tree().process_frame
+				elif "," in word:
+					var sneaks: bool = word.begins_with("~")
+					var goal := Vector2(float(word.trim_prefix("~").get_slice(",", 0)), float(word.get_slice(",", 1)))
+					var caught: int = garden.caught
+					var held := {"Shift": sneaks}
+					if sneaks: press("Shift", true)
+					while hero.position.distance_to(goal) > 7 and garden.caught == caught and Time.get_ticks_msec() < until:
+						var way := goal - hero.position
+						var want := {"Right": way.x > 4, "Left": way.x < -4, "Down": way.y > 4, "Up": way.y < -4}
+						for k in want: if want[k] != held.get(k, false):
+							press(k, want[k])
+							held[k] = want[k]
+						await get_tree().physics_frame
+					for k in held: press(k, false)
+					if garden.caught != caught: break # A goose was faster.
+				elif word.is_valid_float(): await wait(float(word))
+				else:
+					press(word, true)
+					await wait(0.1)
+					press(word, false)
+					await wait(0.2)
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

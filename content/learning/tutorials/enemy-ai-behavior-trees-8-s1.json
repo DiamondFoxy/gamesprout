@@ -1,387 +1,123 @@
 {
   "id": "enemy-ai-behavior-trees-8-s1",
   "kind": "tutorial",
-  "title": "Move as a group: Surround a target",
+  "title": "Signs and fairness: Signs that explain",
   "parent": "enemy-ai-behavior-trees-8",
   "order": 1,
   "what": {
-    "goal": "Send four enemies to one target. Give each its own place around it, so they do not push each other.",
-    "why": "If every enemy walks to the same spot, they pile up and look like one enemy. Their own places and some space between them make a group look like a team.",
-    "result": "Four enemies that spread out in a circle around the target.",
-    "image": "/learning/photo/godot/squad-play.jpg",
+    "goal": "Show players what a goose thinks, and give them half a second before it runs.",
+    "why": "The cleverest enemy is worth nothing when nobody understands it. Players only see that they lost. A sign and a short warning turn that into: I knew it!",
+    "result": "Small signs for players, and all thoughts of the geese for you with F1.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-8-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 20,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Find a path around walls"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "groups of enemies",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no groups of enemies. Closest alternative: place four coins in a circle around the player and check that each has enough space.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Obstacle Avoidance",
-      "breadcrumb": [["Inspector", "Nav Mesh Agent", "Obstacle Avoidance"]],
-      "panel": "Inspector and Code editor",
-      "image": "/learning/photo/unity/navmesh-avoid.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshAgent.html",
-      "highlight": [
-        {
-          "label": "Obstacle Avoidance",
-          "box": [76.67, 49.5, 23.18, 11.48]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Use RVOAvoidance",
-      "breadcrumb": [
-        [
-          "Enemy Blueprint",
-          "Components",
-          "Character Movement",
-          "Details",
-          "Character Movement: Avoidance",
-          "Use RVOAvoidance"
-        ]
-      ],
-      "panel": "Components and Details",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-avoidance-with-the-navigation-system-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Components",
-          "box": [0, 8.76, 15.31, 26.72]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Avoidance",
-      "breadcrumb": [["Inspector", "NavigationAgent3D", "Avoidance"]],
-      "panel": "Inspector and Script editor",
-      "image": "/learning/photo/godot/avoid.jpg",
-      "notes": "",
+      "name": "Signs and a debug view",
+      "breadcrumb": [["Script", "sign.gd", "SIGNS"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s1-step2.jpg",
+      "notes": "The warning is called telegraph. Boss Battle Design has a whole lesson about it.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/navigation/navigation_using_navigationagents.html",
-      "highlight": [
-        {
-          "label": "Avoidance",
-          "box": [86.46, 19.34, 13.06, 47.63]
-        }
-      ]
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add a Plane for the floor. Add a NavMesh Surface to it and press Bake.",
-          "where": "Inspector ▸ Add Component ▸ Navigation ▸ NavMesh Surface ▸ Bake",
-          "image": "/learning/photo/unity/navmesh-surface.jpg",
-          "see": "A blue area on the floor. The enemy can walk there.",
-          "highlight": [
-            {
-              "label": "Walkable area",
-              "box": [33.45, 20.07, 28.56, 38.8]
-            },
-            {
-              "label": "NavMesh Surface and Bake",
-              "box": [76.67, 28.32, 23.18, 31.22]
-            }
-          ]
-        },
-        {
-          "action": "Add a Capsule with a Nav Mesh Agent. Check that Radius is 0.5 and Quality is High Quality.",
-          "where": "Inspector ▸ Nav Mesh Agent ▸ Obstacle Avoidance",
-          "image": "/learning/photo/unity/navmesh-avoid.jpg",
-          "highlight": [
-            {
-              "label": "Obstacle Avoidance",
-              "box": [76.67, 49.5, 23.18, 11.48]
-            }
-          ]
-        },
-        {
-          "action": "Duplicate it three times (Ctrl+D) and move the copies apart.",
-          "where": "Hierarchy ▸ Enemy ▸ Duplicate",
-          "image": "/learning/photo/unity/navmesh-avoid.jpg",
-          "highlight": [
-            {
-              "label": "Four enemies",
-              "box": [2.74, 26.09, 7.82, 7.36]
-            }
-          ]
-        },
-        {
-          "action": "Create an empty object named Squad with this script.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.AI;\n\npublic class Squad : MonoBehaviour\n{\n    [SerializeField] NavMeshAgent[] members;\n    [SerializeField] Transform target;\n    [SerializeField] float ring = 2;\n\n    void Update()\n    {\n        for (int i = 0; i < members.Length; i++)\n        {\n            float angle = Mathf.PI * 2 * i / members.Length;\n            var place = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * ring;\n            members[i].destination = target.position + place;\n        }\n    }\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Drag the four enemies into Members and the player into Target.",
-          "where": "Inspector ▸ Squad ▸ Members and Target",
-          "image": "/learning/photo/unity/navmesh-squad.jpg",
-          "highlight": [
-            {
-              "label": "Squad",
-              "box": [76.67, 19.73, 23.18, 12.04]
-            }
-          ]
-        },
-        {
-          "action": "Play. Move the target in the Scene view.",
-          "where": "Scene view",
-          "image": "/learning/photo/unity/navmesh-squad.jpg",
-          "highlight": [
-            {
-              "label": "Scene view",
-              "box": [18.97, 5.57, 57.46, 59.64]
-            }
-          ]
-        }
-      ],
-      "check": "The four enemies stand in a circle around the target and follow it without overlapping.",
-      "mistakes": [
-        {
-          "problem": "All enemies stop in a crowd.",
-          "fix": "Make Ring bigger, or check that every enemy is in Members."
-        },
-        {
-          "problem": "Enemies bump into each other.",
-          "fix": "Quality must not be None."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Select Character Movement in the enemy Blueprint.",
-          "where": "Components ▸ Character Movement",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "Components",
-              "box": [0, 8.76, 15.31, 26.72]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Tick Use RVOAvoidance and set Avoidance Consideration Radius to 100.",
-          "where": "Details ▸ Character Movement: Avoidance",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Give the enemy an Instance Editable Integer named Place, and a Target variable. Move to its own place around the target.",
-          "where": "Event Graph ▸ Right-click ▸ AI Move To",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "Event BeginPlay\n  → Offset = Rotate Vector Around Axis (In Vect: (200, 0, 0), Angle: Place × 90, Axis: (0, 0, 1))\n  → AI Move To (Pawn: Self, Destination: Target → Get Actor Location + Offset)"
-          },
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Place four enemies and set Place to 0, 1, 2 and 3.",
-          "where": "Level viewport ▸ Details",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The four enemies stand on four sides of the target.",
-      "mistakes": [
-        {
-          "problem": "Two enemies go to the same side.",
-          "fix": "Give every enemy a different Place."
-        },
-        {
-          "problem": "Enemies do not move.",
-          "fix": "Press P. The floor must be green."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add a NavigationRegion3D with a new NavigationMesh. Put the floor inside it and bake.",
-          "where": "3D toolbar ▸ Bake NavigationMesh",
-          "image": "/learning/photo/godot/bake.jpg",
-          "see": "A blue-green area on the floor. The enemy can walk there.",
-          "highlight": [
-            {
-              "label": "NavigationRegion3D",
-              "box": [1.04, 13.55, 11.46, 2.24]
-            },
-            {
-              "label": "Bake NavigationMesh",
-              "box": [53.06, 7.5, 8.47, 2.76]
-            }
-          ]
-        },
-        {
-          "action": "Add an enemy with a NavigationAgent3D and turn on Avoidance.",
-          "where": "Inspector ▸ NavigationAgent3D ▸ Avoidance",
-          "image": "/learning/photo/godot/avoid.jpg",
-          "highlight": [
-            {
-              "label": "Avoidance",
-              "box": [86.46, 19.34, 13.06, 47.63]
-            }
-          ]
-        },
-        {
-          "action": "Attach this script to the enemy. The agent answers with a safe speed that keeps clear of the others.",
-          "where": "Script editor ▸ member.gd",
-          "image": "/learning/photo/godot/member-script.jpg",
-          "code": {
-            "lang": "gdscript",
-            "text": "extends CharacterBody3D\n\n@export var speed := 3.0\n@onready var agent: NavigationAgent3D = $NavigationAgent3D\n\nfunc _ready():\n\tagent.velocity_computed.connect(_on_velocity_computed)\n\nfunc move_to(place: Vector3):\n\tagent.target_position = place\n\tif agent.is_navigation_finished():\n\t\tagent.velocity = Vector3.ZERO\n\t\treturn\n\tvar way := agent.get_next_path_position() - global_position\n\tway.y = 0\n\tagent.velocity = way.normalized() * speed\n\nfunc _on_velocity_computed(safe_velocity: Vector3):\n\tvelocity = safe_velocity\n\tmove_and_slide()"
-          },
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [24.17, 10.53, 61.67, 81.84]
-            }
-          ]
-        },
-        {
-          "action": "Add a Node3D named Squad. Put the enemy inside it, duplicate it three times (Ctrl+D) and move the copies apart.",
-          "where": "Scene dock ▸ Squad",
-          "image": "/learning/photo/godot/squad.jpg",
-          "highlight": [
-            {
-              "label": "Squad and its enemies",
-              "box": [1.04, 31.18, 12.64, 20.26]
-            }
-          ]
-        },
-        {
-          "action": "Attach this script to Squad and choose the target.",
-          "where": "Script editor ▸ squad.gd",
-          "image": "/learning/photo/godot/squad-script.jpg",
-          "code": {
-            "lang": "gdscript",
-            "text": "extends Node3D\n\n@export var target: Node3D\n@export var ring := 2.0\n\nfunc _physics_process(_delta):\n\tvar members := get_children()\n\tfor i in members.size():\n\t\tvar angle := TAU * i / members.size()\n\t\tvar place := Vector3(cos(angle), 0, sin(angle)) * ring\n\t\tmembers[i].move_to(target.global_position + place)"
-          },
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [24.17, 10.53, 61.67, 81.84]
-            }
-          ]
-        },
-        {
-          "action": "Run.",
+          "action": "Press F6, and get seen. Words, cones and lines are everywhere. That is good for you, but not for players.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "/learning/photo/godot/squad-play.jpg",
-          "caption": ["Each enemy has its own place around the target."]
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open sign.gd. Write one sign for each thing that players have to know. Patrol gets none, because nothing is special about it.",
+          "where": "Script ▸ sign.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SIGNS := {\"CHASE\": \"!\", \"SEARCH\": \"?\", \"HELP\": \"?!\", \"EAT\": \"♥\"}"
+          },
+          "caption": [
+            "Players need small signs. Only what is special gets one."
+          ]
+        },
+        {
+          "action": "If the thoughts are shown, write the word. If not, write the sign.",
+          "where": "Script ▸ sign.gd ▸ _process",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif goose.garden.shows_thoughts:\n\t\ttext = goose.doing\n\telse:\n\t\ttext = SIGNS.get(goose.doing, \"\")"
+          },
+          "caption": [
+            "With thoughts, it shows the word. Without them, it shows the sign."
+          ]
+        },
+        {
+          "action": "Hide the cone and the line, too, when the thoughts are off. The garden already knows F1.",
+          "where": "Script ▸ goose.gd ▸ _draw",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif not garden.shows_thoughts:\n\t\treturn"
+          },
+          "caption": [
+            "Hide the cone and the line, too. The garden already knows the key F1."
+          ]
+        },
+        {
+          "action": "When a chase begins, the goose first stands still for half a second. In your game, a loud honk belongs here.",
+          "where": "Script ▸ goose.gd ▸ chase",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t# First a loud honk. That is fair.\n\tif doing != \"CHASE\":\n\t\thonk = 0.5\n\tdoing = \"CHASE\"\n\tflock.tell(clue)\n\thonk -= delta\n\twalk_to(clue, 0.0 if honk > 0 else run, delta)"
+          },
+          "caption": [
+            "And be fair. When a chase begins, the goose stands still for half a second first."
+          ]
+        },
+        {
+          "action": "Press F6, then F1, and get seen.",
+          "where": "Game window ▸ F1",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s1-2.jpg",
+          "see": "Above the goose is a !, then it runs. Its helpers show ?!, and before they give up, you see a ?.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The four enemies walk without overlapping and stop around the target.",
+      "check": "Let somebody play who has never seen the game, with the thoughts turned off. Can they tell you why they were caught?",
       "mistakes": [
         {
-          "problem": "The enemies never move.",
-          "fix": "Turn on Avoidance. Without it, velocity_computed is never sent."
+          "problem": "The goose never begins to run.",
+          "fix": "honk is filled again at every step. It may only be filled when doing was not CHASE before."
         },
         {
-          "problem": "“Nonexistent function move_to” appears.",
-          "fix": "Only enemies with member.gd may be inside Squad."
+          "problem": "I see no signs at all.",
+          "fix": "You are still in patrol, or the word in SIGNS is written differently than in the script of the goose."
         }
       ]
     }
@@ -389,41 +125,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Four enemies share one target. How do you stop them from piling up?",
+      "prompt": "Why does the goose wait before it runs?",
       "options": [
-        "Give each its own place around the target",
-        "Send them all to exactly the same point",
-        "Make them all faster"
+        "The player can see what happens and react",
+        "The path has to be loaded",
+        "It is tired"
       ],
       "correct": 0,
-      "explanation": "Avoidance keeps space between them while they walk. Their own places keep it when they arrive.",
-      "review": 0
+      "explanation": "Half a second is short for the goose, and long enough for a decision.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Obstacle Avoidance?",
+      "prompt": "In Godot, where do you find Signs and a debug view?",
       "options": [
-        "Inspector ▸ Add Component ▸ Navigation ▸ NavMesh Surface",
-        "Inspector ▸ Nav Mesh Agent ▸ Obstacle Avoidance",
-        "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script"
+        "Scene dock ▸ Add Child Node ▸ MultiplayerSpawner",
+        "Bottom panel ▸ Replication",
+        "Script ▸ sign.gd ▸ SIGNS"
       ],
-      "correct": 1,
-      "explanation": "Unity: Inspector ▸ Nav Mesh Agent ▸ Obstacle Avoidance. It is in the Inspector and Code editor.",
+      "correct": 2,
+      "explanation": "Godot: Script ▸ sign.gd ▸ SIGNS. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add a NavigationRegion3D with a new NavigationMesh. Put the floor inside it and bake.",
-        "Add an enemy with a NavigationAgent3D and turn on Avoidance.",
-        "Attach this script to the enemy. The agent answers with a safe speed that keeps clear of the others.",
-        "Add a Node3D named Squad. Put the enemy inside it, duplicate it three times (Ctrl+D) and move the copies apart."
+        "Press F6, and get seen. Words, cones and lines are everywhere. That is good for you, but not for players.",
+        "Open sign.gd. Write one sign for each thing that players have to know. Patrol gets none, because nothing is special about it.",
+        "If the thoughts are shown, write the word. If not, write the sign.",
+        "Hide the cone and the line, too, when the thoughts are off. The garden already knows F1."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Add a NavigationRegion3D with a new NavigationMesh. Put the floor inside it and bake. 2. Add an enemy with a NavigationAgent3D and turn on Avoidance. 3. Attach this script to the enemy. The agent answers with a safe speed that keeps clear of the others. 4. Add a Node3D named Squad. Put the enemy inside it, duplicate it three times (Ctrl+D) and move the copies apart.",
+      "explanation": "In Godot: 1. Press F6, and get seen. Words, cones and lines are everywhere. That is good for you, but not for players. 2. Open sign.gd. Write one sign for each thing that players have to know. Patrol gets none, because nothing is special about it. 3. If the thoughts are shown, write the word. If not, write the sign. 4. Hide the cone and the line, too, when the thoughts are off. The garden already knows F1.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-8-s1.zip"
 }

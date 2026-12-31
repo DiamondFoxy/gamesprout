@@ -1,346 +1,121 @@
 {
   "id": "enemy-ai-behavior-trees-4-s2",
   "kind": "tutorial",
-  "title": "Tune perception: Test and improve",
+  "title": "Ears and an alarm: Time to notice",
   "parent": "enemy-ai-behavior-trees-4",
   "order": 2,
   "what": {
-    "goal": "Test your “tune perception” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested tune perception result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "goal": "Give the goose a moment in which it becomes sure, and show it.",
+    "why": "Now one step into the cone is enough, and everything is lost. People need a moment to understand what they see. A goose with the same moment feels alive, and you can still jump back.",
+    "result": "A cone that slowly turns from yellow to red, faster when you are near.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-4-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 8,
+    "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Tune perception: Tune perception"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no perception. Closest alternative: use On Collision with a larger collider as a simple detection zone.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Awareness meter",
+      "breadcrumb": [["Script", "goose.gd", "notice"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s2-step3.jpg",
+      "notes": "One number makes an enemy easy or hard here. That is good for levels, and for an option that helps beginners.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html#class-globalscope-method-clampf"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The enemy notices you only inside its cone with clear line of sight.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The enemy notices you only inside its cone with clear line of sight.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Scene view ▸ Gizmos.",
-          "where": "Scene view ▸ Gizmos",
-          "image": "/learning/photo/unity/main-ground.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Scene view",
-              "box": [18.91, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy notices you only inside its cone with clear line of sight.",
-      "mistakes": [
-        {
-          "problem": "Sees through walls.",
-          "fix": "Add the Linecast obstacle check."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The enemy senses you only within the cone.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The enemy senses you only within the cone.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel ▸ AI Perception ▸ Senses Config.",
-          "where": "Details panel ▸ AI Perception ▸ Senses Config",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy senses you only within the cone.",
-      "mistakes": [
-        {
-          "problem": "Never senses.",
-          "fix": "Tick Detect Neutrals / set affiliation, or the player won't be seen."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The enemy sees you only in front and in range.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, and touch the edge of the cone for a moment. The goose is sure at once.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The enemy sees you only in front and in range."
+          "action": "Add how slowly it understands, and its alarm. 0 is calm, and 1 is sure.",
+          "where": "Script ▸ goose.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var alarm := 0.0 # 0 is calm, and 1 is sure."
+          },
+          "caption": [
+            "Give it an alarm between 0 and 1. 0 is calm, and 1 is sure."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "While it sees you, the alarm goes up. Near the goose, the part of the distance is small, so the alarm goes up quickly. Out of sight, it slowly goes down.",
+          "where": "Script ▸ goose.gd ▸ notice",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## Being close makes it sure sooner.\nfunc notice(delta):\n\tif seen:\n\t\tvar part := position.distance_to(hero.position) / far\n\t\talarm += delta / (reaction * (0.4 + 2 * part))\n\telse:\n\t\talarm -= delta * 0.5\n\talarm = clampf(alarm, 0, 1)"
+          },
+          "caption": [
+            "While it sees you, the alarm goes up, and faster when you are near. Out of sight, it goes down."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Call notice at every step. Then change both questions: not if it sees you, but if it is sure.",
+          "where": "Script ▸ goose.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif alarm >= 1:"
+          },
+          "caption": [
+            "Now the question is not whether it sees you, but whether it is sure."
+          ]
+        },
+        {
+          "action": "Mix the color of the cone from the alarm. So everybody can see how sure the goose is.",
+          "where": "Script ▸ goose.gd ▸ _draw",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar color := Color(1, 0.9 - 0.7 * alarm, 0.4, 0.25 + 0.2 * alarm)"
+          },
+          "caption": ["And the cone shows it to everybody, from yellow to red."]
+        },
+        {
+          "action": "Press F6. Step into the cone and out again, and then stay inside.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s2-2.jpg",
+          "see": "The cone gets orange and calm again. The second time, it gets red, and the chase begins.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The enemy sees you only in front and in range.",
+      "check": "Set Reaction to 1.5, and then to 0.1. The same goose is now sleepy or a hunter.",
       "mistakes": [
         {
-          "problem": "Ray hits the enemy itself.",
-          "fix": "Add the enemy to the ray's exceptions."
+          "problem": "The goose never becomes sure.",
+          "fix": "The alarm goes down as fast as it goes up. Look at the numbers in both parts."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The alarm goes on growing, and it stays red for a long time.",
+          "fix": "clampf is missing. It keeps the number between 0 and 1."
         }
       ]
     }
@@ -348,41 +123,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “tune perception” works?",
+      "prompt": "What does a slow alarm give to the player?",
       "options": [
-        "Never senses.",
-        "You have a written baseline.",
-        "The enemy senses you only within the cone."
+        "A chance to correct a mistake",
+        "More points",
+        "A faster raccoon"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The enemy senses you only within the cone.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
-      "options": [
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)",
-        "Level Editor toolbar ▸ Play"
-      ],
-      "correct": 1,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
+      "correct": 0,
+      "explanation": "Players accept to be caught when they saw it coming.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Awareness meter?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Scene dock ▸ Add Child Node ▸ MultiplayerSpawner",
+        "Script ▸ goose.gd ▸ notice",
+        "Bottom panel ▸ Replication"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ goose.gd ▸ notice. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and touch the edge of the cone for a moment. The goose is sure at once.",
+        "Add how slowly it understands, and its alarm. 0 is calm, and 1 is sure.",
+        "While it sees you, the alarm goes up. Near the goose, the part of the distance is small, so the alarm goes up quickly. Out of sight, it slowly goes down.",
+        "Call notice at every step. Then change both questions: not if it sees you, but if it is sure."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, and touch the edge of the cone for a moment. The goose is sure at once. 2. Add how slowly it understands, and its alarm. 0 is calm, and 1 is sure. 3. While it sees you, the alarm goes up. Near the goose, the part of the distance is small, so the alarm goes up quickly. Out of sight, it slowly goes down. 4. Call notice at every step. Then change both questions: not if it sees you, but if it is sure.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-4-s2.zip"
 }

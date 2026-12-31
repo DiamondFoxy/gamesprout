@@ -1,242 +1,130 @@
 {
   "id": "enemy-ai-behavior-trees-4-s1",
   "kind": "tutorial",
-  "title": "Tune perception: Tune perception",
+  "title": "Ears and an alarm: Steps can be heard",
   "parent": "enemy-ai-behavior-trees-4",
   "order": 1,
   "what": {
-    "goal": "Give the enemy a sight range and angle, and tune them so sneaking feels fair.",
-    "why": "Perception decides when the enemy notices you. Fair, readable values make stealth fun.",
-    "result": "An enemy that sees you only inside a cone in front of it.",
-    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "goal": "Let the goose hear you when you run close to it.",
+    "why": "With eyes only, you are safe behind every goose, and there is nothing to think about. Ears make every step a decision: fast and loud, or slow and quiet?",
+    "result": "A goose that turns around when you run, and stays calm when you sneak.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-4-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Build a selector"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "perception",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no perception. Closest alternative: use On Collision with a larger collider as a simple detection zone.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "View cone check",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Code editor and Scene view Gizmos",
-      "image": "/learning/photo/unity/code-editor.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "AIPerception",
-      "breadcrumb": [
-        ["AI Controller", "Components", "Add", "AIPerception"],
-        ["Details panel", "AI Perception", "Senses Config", "AI Sight config"]
-      ],
-      "panel": "AI Controller Components and Details",
-      "image": "/learning/photo/unreal/ai-controller.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Components and Details",
-          "box": [0, 8.76, 100, 87.07]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "RayCast3D + angle",
-      "breadcrumb": [["Scene dock", "+", "RayCast3D"]],
-      "panel": "Scene dock and Script editor",
-      "image": "/learning/where/godot-scene-dock-and-script-editor.svg",
-      "notes": "",
-      "verified": true
+      "name": "Hearing by distance",
+      "breadcrumb": [["Script", "goose.gd", "hears"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s1-step3.jpg",
+      "notes": "Seeing and hearing have different answers. Because of that, players understand what gave them away.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_vector2.html#class-vector2-method-distance-to"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Check distance and angle.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "[SerializeField] float range = 10, angle = 60;\nbool CanSee(Transform t)\n{\n    Vector3 to = t.position - transform.position;\n    return to.magnitude < range\n        && Vector3.Angle(transform.forward, to) < angle / 2\n        && !Physics.Linecast(transform.position, t.position, obstacles);\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Draw the cone with OnDrawGizmos.",
-          "where": "Scene view ▸ Gizmos",
-          "image": "/learning/photo/unity/main-ground.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Scene view",
-              "box": [18.91, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Play and sneak around it.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy notices you only inside its cone with clear line of sight.",
-      "mistakes": [
-        {
-          "problem": "Sees through walls.",
-          "fix": "Add the Linecast obstacle check."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add an AIPerception component to the AI Controller.",
-          "where": "Components ▸ Add ▸ AIPerception",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "Components",
-              "box": [0, 8.76, 15.31, 26.72]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Add AI Sight config; set Sight Radius and Peripheral Vision Half Angle.",
-          "where": "Details panel ▸ AI Perception ▸ Senses Config",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Show perception debug: press ' then 4 during Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy senses you only within the cone.",
-      "mistakes": [
-        {
-          "problem": "Never senses.",
-          "fix": "Tick Detect Neutrals / set affiliation, or the player won't be seen."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add a RayCast3D on the enemy's head.",
-          "where": "Scene dock ▸ + ▸ RayCast3D",
-          "image": ""
+          "action": "Press F6, and run behind the goose. The ring shows how far your steps can be heard. The goose hears nothing.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Check range, angle and ray.",
-          "where": "Script editor",
-          "image": "",
+          "action": "Open raccoon.gd. Its noise is 130 while it runs, 25 while it sneaks, and 0 when it stands.",
+          "where": "Script ▸ raccoon.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s1-2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "func can_see(t: Node3D) -> bool:\n\tvar to := t.global_position - global_position\n\tif to.length() > 10.0: return false\n\tif rad_to_deg((-global_basis.z).angle_to(to)) > 30.0: return false\n\t$RayCast3D.target_position = $RayCast3D.to_local(t.global_position)\n\t$RayCast3D.force_raycast_update()\n\treturn $RayCast3D.get_collider() == t"
-          }
+            "text": "\tnoise = 0.0 if way == Vector2.ZERO else 25.0 if sneaks else 130.0"
+          },
+          "highlight": [
+            {
+              "label": "How loud it is",
+              "box": [23.83, 56.53, 47.42, 3.89]
+            }
+          ]
         },
         {
-          "action": "Run.",
+          "action": "The goose hears you when it stands inside the ring.",
+          "where": "Script ▸ goose.gd ▸ hears",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hears() -> bool:\n\treturn position.distance_to(hero.position) < hero.noise"
+          },
+          "caption": ["The goose hears you when it is inside this ring."]
+        },
+        {
+          "action": "A sound is a reason to look, and not to chase. So in PATROL, the goose searches at the place of the sound.",
+          "where": "Script ▸ goose.gd ▸ State.PATROL",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\telif hears():\n\t\t\t\tsearch_at(hero.position)"
+          },
+          "caption": [
+            "A sound only tells where, and not who. So the goose goes there and searches."
+          ]
+        },
+        {
+          "action": "Do the same in SEARCH. Each new sound gives the goose a new clue.",
+          "where": "Script ▸ goose.gd ▸ State.SEARCH",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\telif hears():\n\t\t\t\tsearch_at(hero.position)"
+          },
+          "caption": [
+            "Do the same while it searches. Each sound is a new clue."
+          ]
+        },
+        {
+          "action": "Press F6. Run behind the goose first, and hide. Then sneak behind it with Shift.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s1-3.jpg",
+          "see": "It comes when you run, and it stays calm when you sneak.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/enemy-ai-behavior-trees-4-s1-4.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
         }
       ],
-      "check": "The enemy sees you only in front and in range.",
+      "check": "Can you take the pear behind the first hedge while the goose stands next to it?",
       "mistakes": [
         {
-          "problem": "Ray hits the enemy itself.",
-          "fix": "Add the enemy to the ray's exceptions."
+          "problem": "The goose hears me through a hedge.",
+          "fix": "That is right. Sounds go around things. If you do not want it, make the ring smaller behind hedges."
+        },
+        {
+          "problem": "It chases me at once when I run.",
+          "fix": "A sound has to begin a search. Use search_at, and not the state CHASE."
         }
       ]
     }
@@ -244,40 +132,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What makes stealth feel fair?",
+      "prompt": "Why does a sound begin a search, and not a chase?",
       "options": [
-        "Readable sight range and angle that don't see through walls",
-        "Enemies that always know where you are",
-        "Random detection"
+        "The goose knows the place, but not who was there",
+        "Searching is faster",
+        "Geese do not like to run"
       ],
       "correct": 0,
-      "explanation": "Players need clear, consistent rules.",
+      "explanation": "The less an enemy knows, the more careful its answer is. That feels natural.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find View cone check?",
+      "prompt": "In Godot, where do you find Hearing by distance?",
       "options": [
-        "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-        "Hierarchy ▸ Right-click ▸ Create Empty",
-        "Hierarchy ▸ Right-click ▸ UI ▸ Button - TextMeshPro"
+        "Debug ▸ Customize Run Instances...",
+        "Script ▸ goose.gd ▸ hears",
+        "Scene dock ▸ Add Child Node ▸ MultiplayerSpawner"
       ],
-      "correct": 0,
-      "explanation": "Unity: Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script. It is in the Code editor and Scene view Gizmos.",
+      "correct": 1,
+      "explanation": "Godot: Script ▸ goose.gd ▸ hears. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add a RayCast3D on the enemy's head.",
-        "Check range, angle and ray.",
-        "Run."
+        "Press F6, and run behind the goose. The ring shows how far your steps can be heard. The goose hears nothing.",
+        "Open raccoon.gd. Its noise is 130 while it runs, 25 while it sneaks, and 0 when it stands.",
+        "The goose hears you when it stands inside the ring.",
+        "A sound is a reason to look, and not to chase. So in PATROL, the goose searches at the place of the sound."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Add a RayCast3D on the enemy's head. 2. Check range, angle and ray. 3. Run.",
+      "explanation": "In Godot: 1. Press F6, and run behind the goose. The ring shows how far your steps can be heard. The goose hears nothing. 2. Open raccoon.gd. Its noise is 130 while it runs, 25 while it sneaks, and 0 when it stands. 3. The goose hears you when it stands inside the ring. 4. A sound is a reason to look, and not to chase. So in PATROL, the goose searches at the place of the sound.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-4-s1.zip"
 }

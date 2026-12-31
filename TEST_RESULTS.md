@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,143 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,160 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,318 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,330 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Enemy AI & Behavior Trees** (checkpoint 090)
+
+- All 32 projects were started, and none of them reported an error of its scripts. A test player played 14 nights with each level. The geese caught it in 1 to 3 nights with easy, 3 to 7 with normal, and 8 to 11 with hard. These are numbers of a simple test player. A person plays differently.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. In the first recording, the editor showed an empty grey garden, so all 16 were made again. After that, six were recorded once more: in five, a goose never showed the state that the text talks about, and in one the raccoon was caught three times while the text said to run. The recorder now stays in front of the goose until it is sure.
+- The video of the last task was larger than the 5 MB that a test allows. It was compressed again, and its code is still easy to read.
+- The first run of the unit tests found that, and a term in the chapter plan that has no page. Both were corrected, and the second run passed.
+- In the first full browser run, four tests failed: two, on two screen sizes. One opened the course without the paid plan that it belongs to, so the test was corrected. In the other, an Arabic search for “find a path” did not lead to the lesson about it, so the summary of the lesson was improved. The second full run passed with all 1,330 tests, and so did the check of the real Windows app.
+- Not tested: whether people find the three levels fair.
 
 **Game Audio Basics** (checkpoint 089)
 

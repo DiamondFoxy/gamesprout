@@ -1,342 +1,122 @@
 {
   "id": "enemy-ai-behavior-trees-1-s2",
   "kind": "tutorial",
-  "title": "Design states: Test and improve",
+  "title": "A guard on its route: Stop, look, go on",
   "parent": "enemy-ai-behavior-trees-1",
   "order": 2,
   "what": {
-    "goal": "Test your “design enemy states” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested design enemy states result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "goal": "Let the goose rest at each point and look to the left and right.",
+    "why": "A guard that never stops leaves no good moment to sneak past. A rest gives the player a rhythm: wait, watch, run.",
+    "result": "A goose that seems to think, although it only waits.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-1-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Design states: Design enemy states"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Timer in the patrol",
+      "breadcrumb": [["Script", "goose.gd", "look_around"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-1-s2-step5.jpg",
+      "notes": "Two seconds of rest are very long for a goose, and just right for a player who wants to run past.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The enemy switches state at the right time.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The enemy switches state at the right time."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Node ▸ If ▸ Add node.",
-          "where": "Node ▸ If ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The enemy switches state at the right time.",
-      "mistakes": [
-        {
-          "problem": "Never switches.",
-          "fix": "Check the Compare value."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The enemy chases within 8 m and returns home after.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The enemy chases within 8 m and returns home after.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Code editor.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy chases within 8 m and returns home after.",
-      "mistakes": [
-        {
-          "problem": "Agent doesn't move.",
-          "fix": "Bake the NavMesh (AI Navigation package)."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The enemy patrols, chases and returns.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The enemy patrols, chases and returns.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Place Actors ▸ Volumes ▸ Nav Mesh Bounds Volume.",
-          "where": "Place Actors ▸ Volumes ▸ Nav Mesh Bounds Volume",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy patrols, chases and returns.",
-      "mistakes": [
-        {
-          "problem": "Enemy stands still.",
-          "fix": "Add a Nav Mesh Bounds Volume (press P to see it)."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The enemy changes state correctly.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6. The goose walks like a toy train.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-1-s2-1.jpg",
+          "see": "It never stops at a point.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The enemy changes state correctly."
+          "action": "Give it a time to rest, and two clocks: pause counts down, and clock counts up.",
+          "where": "Script ▸ goose.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@export var rest := 2.0 # Seconds at each point\n\nvar next := 0\nvar pause := 0.0\nvar clock := 0.0"
+          },
+          "caption": [
+            "Give it two seconds of rest, and two clocks. One counts down, and one counts up."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "While it has a pause, it only looks around. The word return leaves the function before the goose walks.",
+          "where": "Script ▸ goose.gd ▸ patrol",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-1-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif pause > 0:\n\t\tpause -= delta\n\t\tlook_around(delta)\n\t\treturn"
+          },
+          "caption": [
+            "During a pause, it only looks around. Return leaves the function before it walks."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "At each point, a pause begins.",
+          "where": "Script ▸ goose.gd ▸ patrol",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tnext = (next + 1) % points.size()\n\t\tpause = rest"
+          },
+          "caption": ["At each point, a new pause begins."]
+        },
+        {
+          "action": "To look around, turn a little to one side and then to the other one. The cosine swings by itself between 1 and -1.",
+          "where": "Script ▸ goose.gd ▸ look_around",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-1-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func look_around(delta):\n\tvelocity = Vector2.ZERO\n\tclock += delta\n\trotation += 2.5 * cos(clock * 3) * delta"
+          },
+          "caption": [
+            "The cosine swings between 1 and minus 1. So the goose turns left and right."
+          ]
+        },
+        {
+          "action": "Press F6, and watch the goose at a point.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-1-s2-2.jpg",
+          "see": "It stops, looks left and right, and goes on.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The enemy changes state correctly.",
+      "check": "Set Rest to 0.3 in the Inspector, and then to 5. Which goose looks nervous, and which one looks bored?",
       "mistakes": [
         {
-          "problem": "Agent never moves.",
-          "fix": "Bake the navigation mesh."
+          "problem": "The goose slides while it looks around.",
+          "fix": "Set velocity to zero in look_around. move_and_slide goes on with the last speed otherwise."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "It turns more and more to one side.",
+          "fix": "The clock has to count up. If it stays at 0, the cosine is always 1."
         }
       ]
     }
@@ -344,45 +124,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In our Visual Editor, what should you see when “design enemy states” works?",
+      "prompt": "Why is a resting guard good for the player?",
       "options": [
-        "Never switches.",
-        "Clip and screenshots show real gameplay.",
-        "The enemy switches state at the right time."
-      ],
-      "correct": 2,
-      "explanation": "Expected result: The enemy switches state at the right time.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
-      "options": [
-        "Level Editor toolbar ▸ Play",
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play"
+        "The player gets a moment to plan and to run",
+        "The computer can rest",
+        "The goose saves its strength"
       ],
       "correct": 0,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
+      "explanation": "Good enemies give players something to understand and to use.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Timer in the patrol?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Debug ▸ Visible Collision Shapes",
+        "Script ▸ main.gd",
+        "Script ▸ goose.gd ▸ look_around"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ goose.gd ▸ look_around. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. The goose walks like a toy train.",
+        "Give it a time to rest, and two clocks: pause counts down, and clock counts up.",
+        "While it has a pause, it only looks around. The word return leaves the function before the goose walks.",
+        "At each point, a pause begins."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6. The goose walks like a toy train. 2. Give it a time to rest, and two clocks: pause counts down, and clock counts up. 3. While it has a pause, it only looks around. The word return leaves the function before the goose walks. 4. At each point, a pause begins.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Open Create to prototype a patrol",
-    "to": "/create"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-1-s2.zip"
 }

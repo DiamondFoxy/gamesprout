@@ -1,407 +1,145 @@
 {
   "id": "enemy-ai-behavior-trees-6-s1",
   "kind": "tutorial",
-  "title": "Find a path around walls: Walk around a wall",
+  "title": "A behavior tree: A tree that decides",
   "parent": "enemy-ai-behavior-trees-6",
   "order": 1,
   "what": {
-    "goal": "Send an enemy to a goal behind a wall, and find out when there is no way through.",
-    "why": "Walking straight at a goal gets an enemy stuck on the first wall. A navigation mesh is a map of where it can walk, so the engine can find a way around.",
-    "result": "An enemy that walks around the wall, and a message when the goal is closed off.",
-    "image": "/learning/photo/godot/path-play.jpg",
+    "goal": "Turn the states into a behavior tree with only two kinds of knots.",
+    "why": "Three states have a few arrows. With six states, you have to think about thirty. A behavior tree has no arrows: it asks its questions from top to bottom, and the first yes decides.",
+    "result": "The same goose as before, but its whole thinking fits into five lines.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-6-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Patrol a route"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "path finding",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no path finding. Closest alternative: build a wall of platforms between the player and a coin. Draw the shortest way around it on paper, then walk it.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "NavMesh Surface",
-      "breadcrumb": [
-        ["Inspector", "Add Component", "Navigation", "NavMesh Surface"]
-      ],
-      "panel": "Inspector and Scene view",
-      "image": "/learning/photo/unity/navmesh-surface.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/CreateNavMesh.html",
-      "highlight": [
-        {
-          "label": "Walkable area",
-          "box": [33.45, 20.07, 28.56, 38.8]
-        },
-        {
-          "label": "NavMesh Surface and Bake",
-          "box": [76.67, 28.32, 23.18, 31.22]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Nav Mesh Bounds Volume",
-      "breadcrumb": [
-        ["Place Actors", "Search", "Nav Mesh Bounds Volume"],
-        ["Event Graph", "Right-click", "AI Move To"]
-      ],
-      "panel": "Place Actors and Level viewport",
-      "image": "/learning/photo/unreal/level-place-actors.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/basic-navigation-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Place Actors",
-          "box": [0, 8.91, 18.44, 56.47]
-        },
-        {
-          "label": "Details",
-          "box": [79.88, 34.05, 20.12, 61.78]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "NavigationRegion3D",
-      "breadcrumb": [
-        ["Scene dock", "+", "NavigationRegion3D"],
-        ["3D toolbar", "Bake NavigationMesh"]
-      ],
-      "panel": "3D toolbar and Scene dock",
-      "image": "/learning/photo/godot/bake.jpg",
-      "notes": "Godot 4.8 shows “Bake NavigationMesh” above the 3D view when the region is selected. The name can differ slightly in older versions.",
+      "name": "Behavior tree",
+      "breadcrumb": [["Script", "goose.gd", "tree"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-step4.jpg",
+      "notes": "Tools for large games know a third answer: running, for actions that take time. Here the tree is asked again at every step, so yes and no are enough.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/navigation/navigation_introduction_3d.html",
-      "highlight": [
-        {
-          "label": "NavigationRegion3D",
-          "box": [1.04, 13.55, 11.46, 2.24]
-        },
-        {
-          "label": "Bake NavigationMesh",
-          "box": [53.06, 7.5, 8.47, 2.76]
-        }
-      ]
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#lambda-functions"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add a Plane for the floor and a tall Cube as a wall in the middle. Leave a gap at both ends.",
-          "where": "Hierarchy ▸ Right-click ▸ 3D Object",
-          "image": "/learning/photo/unity/navmesh-surface.jpg",
-          "highlight": [
-            {
-              "label": "Floor and Wall",
-              "box": [2.74, 10.03, 7.82, 3.68]
-            },
-            {
-              "label": "Scene view",
-              "box": [18.97, 5.57, 57.46, 59.64]
-            }
-          ]
-        },
-        {
-          "action": "Add a NavMesh Surface to the floor and press Bake.",
-          "where": "Inspector ▸ Add Component ▸ Navigation ▸ NavMesh Surface ▸ Bake",
-          "image": "/learning/photo/unity/navmesh-surface.jpg",
-          "see": "The blue area has a hole around the wall.",
-          "highlight": [
-            {
-              "label": "Walkable area",
-              "box": [33.45, 20.07, 28.56, 38.8]
-            },
-            {
-              "label": "NavMesh Surface and Bake",
-              "box": [76.67, 28.32, 23.18, 31.22]
-            }
-          ]
-        },
-        {
-          "action": "Put a Capsule with a Nav Mesh Agent on one side and an empty object named Goal on the other.",
-          "where": "Inspector ▸ Add Component ▸ Navigation ▸ Nav Mesh Agent",
-          "image": "/learning/photo/unity/navmesh-patrol.jpg",
-          "highlight": [
-            {
-              "label": "Nav Mesh Agent",
-              "box": [76.67, 27.2, 23.18, 43.7]
-            }
-          ]
-        },
-        {
-          "action": "Create a script named GoToGoal, add it to the enemy and drag Goal into it.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.AI;\n\npublic class GoToGoal : MonoBehaviour\n{\n    [SerializeField] Transform goal;\n\n    void Start()\n    {\n        var path = new NavMeshPath();\n        NavMesh.CalculatePath(transform.position, goal.position, NavMesh.AllAreas, path);\n        if (path.status == NavMeshPathStatus.PathComplete)\n            GetComponent<NavMeshAgent>().SetPath(path);\n        else\n            Debug.Log(\"No way to the goal\");\n    }\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The enemy walks around the end of the wall.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Stop. Make the wall longer than the floor, press Bake again and play.",
-          "where": "Inspector ▸ NavMesh Surface ▸ Bake",
-          "image": "/learning/photo/unity/navmesh-surface.jpg",
-          "see": "The Console says “No way to the goal”.",
-          "highlight": [
-            {
-              "label": "Walkable area",
-              "box": [33.45, 20.07, 28.56, 38.8]
-            },
-            {
-              "label": "NavMesh Surface and Bake",
-              "box": [76.67, 28.32, 23.18, 31.22]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy walks around the wall. With the way closed, it stays and the Console says so.",
-      "mistakes": [
-        {
-          "problem": "The enemy walks through the wall.",
-          "fix": "You moved the wall after baking. Press Bake again."
-        },
-        {
-          "problem": "There is no Navigation group in Add Component.",
-          "fix": "Install AI Navigation in Window ▸ Package Manager ▸ Unity Registry."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add a tall Cube as a wall in the middle of the floor. Leave a gap at both ends.",
-          "where": "Place Actors ▸ Shapes ▸ Cube",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Drag a Nav Mesh Bounds Volume into the level and scale it over the floor. Press P to see the walkable area.",
-          "where": "Place Actors ▸ search “Nav Mesh Bounds Volume”",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "see": "A green area on the floor.",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Place a Target Point behind the wall. Give the enemy Blueprint an Instance Editable Target Point variable named Goal and set it in the level.",
-          "where": "Place Actors ▸ search “Target Point”",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Move to the goal and print the result.",
-          "where": "Event Graph ▸ Right-click ▸ AI Move To",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "Event BeginPlay\n  → AI Move To (Pawn: Self, Destination: Goal → Get Actor Location)\n      On Success → Print String \"Arrived\"\n      On Fail → Print String \"No way to the goal\""
-          },
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play. Then close both gaps with cubes and play again.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy walks around the wall and prints “Arrived”. With the gaps closed it does not reach the goal.",
-      "mistakes": [
-        {
-          "problem": "The enemy does not move.",
-          "fix": "Press P. The floor under the enemy and the goal must be green."
-        },
-        {
-          "problem": "The enemy walks up to the closed wall first.",
-          "fix": "A path that only goes part of the way was allowed. In a Behavior Tree, turn off Allow Partial Path in Move To."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add a NavigationRegion3D with a new NavigationMesh. Put a floor and a tall wall inside it, with a gap at both ends of the wall.",
-          "where": "Scene dock ▸ + ▸ NavigationRegion3D",
-          "image": "/learning/photo/godot/bake.jpg",
+          "action": "Look at match in goose.gd. The same exits are written in several states. Each new state makes it longer.",
+          "where": "Script ▸ goose.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-1.jpg",
           "highlight": [
             {
-              "label": "Floor and wall in the region",
-              "box": [1.04, 13.55, 12.64, 15.53]
+              "label": "All states",
+              "box": [16.33, 15.42, 40.08, 38.47]
             }
           ]
         },
         {
-          "action": "Select the region and bake.",
-          "where": "3D toolbar ▸ Bake NavigationMesh",
-          "image": "/learning/photo/godot/bake.jpg",
-          "see": "The blue-green area has a hole around the wall.",
-          "highlight": [
-            {
-              "label": "NavigationRegion3D",
-              "box": [1.04, 13.55, 11.46, 2.24]
-            },
-            {
-              "label": "Bake NavigationMesh",
-              "box": [53.06, 7.5, 8.47, 2.76]
-            }
-          ]
-        },
-        {
-          "action": "Put an enemy on one side, with a NavigationAgent3D and a One Shot Timer, and a Marker3D named Goal on the other.",
-          "where": "Scene dock ▸ +",
-          "image": "/learning/photo/godot/bake.jpg",
-          "highlight": [
-            {
-              "label": "Goal and Enemy",
-              "box": [1.04, 33.55, 12.64, 15.53]
-            }
-          ]
-        },
-        {
-          "action": "Attach this script to the enemy and choose Goal in the Inspector. The Timer gives the map a moment to get ready.",
-          "where": "Script editor",
-          "image": "/learning/photo/godot/goal-script.jpg",
+          "action": "Open branch.gd. The first knot asks one part after the other, until one says yes. Many tools call it selector.",
+          "where": "Script ▸ branch.gd ▸ first",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "extends CharacterBody3D\n\n@export var goal: Marker3D\n@export var speed := 3.0\n@onready var agent: NavigationAgent3D = $NavigationAgent3D\n\nfunc _ready():\n\tagent.navigation_finished.connect(report)\n\t$Timer.timeout.connect(start)\n\t$Timer.start()\n\nfunc start():\n\tagent.target_position = goal.global_position\n\nfunc report():\n\tif agent.is_target_reachable():\n\t\tprint(\"Arrived\")\n\telse:\n\t\tprint(\"No way to the goal\")\n\nfunc _physics_process(_delta):\n\tif agent.is_navigation_finished(): return\n\tvar way := agent.get_next_path_position() - global_position\n\tway.y = 0\n\tvelocity = way.normalized() * speed\n\tmove_and_slide()"
+            "text": "## Asks one part after the other, until one says yes. Also called selector.\nstatic func first(parts: Array) -> Callable:\n\treturn func(delta) -> bool:\n\t\tfor part in parts:\n\t\t\tif part.call(delta):\n\t\t\t\treturn true\n\t\treturn false"
           },
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [24.17, 10.53, 61.67, 81.84]
-            }
+          "caption": [
+            "A tree needs only two kinds of knots. The first one asks its parts, until one says yes."
           ]
         },
         {
-          "action": "Run.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "/learning/photo/godot/path-play.jpg",
-          "see": "The enemy walks around the wall and Output says “Arrived”.",
-          "caption": ["The enemy goes around the end of the wall."]
+          "action": "The second knot needs a yes from all parts, or it stops. Many tools call it sequence.",
+          "where": "Script ▸ branch.gd ▸ every",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## All parts have to say yes, or it stops at once. Also called sequence.\nstatic func every(parts: Array) -> Callable:\n\treturn func(delta) -> bool:\n\t\tfor part in parts:\n\t\t\tif not part.call(delta):\n\t\t\t\treturn false\n\t\treturn true"
+          },
+          "caption": [
+            "The second one needs a yes from every part. With one no, it stops."
+          ]
         },
         {
-          "action": "Stop. Make the wall longer than the floor, bake again and run.",
-          "where": "3D toolbar ▸ Bake NavigationMesh",
-          "image": "/learning/photo/godot/bake.jpg",
-          "see": "The enemy stops at the wall and Output says “No way to the goal”.",
+          "action": "Write the tree of the goose. Is it sure? Then chase. Does it have a clue? Then search. Otherwise, patrol.",
+          "where": "Script ▸ goose.gd ▸ tree",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## The first branch that says yes decides.\nvar tree := Branch.first([\n\tBranch.every([is_sure, chase]),"
+          },
+          "caption": [
+            "This is the whole goose: sure? Chase. A clue? Search. Otherwise, patrol."
+          ]
+        },
+        {
+          "action": "The enum, the state and the whole match can go. One line asks the tree.",
+          "where": "Script ▸ goose.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\ttree.call(delta)"
+          },
+          "caption": [
+            "The state and the whole match can go. One line asks the tree."
+          ]
+        },
+        {
+          "action": "chase and search are ready below. patrol also has to say what it does, and answer with yes.",
+          "where": "Script ▸ goose.gd ▸ patrol",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-step6.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func patrol(delta) -> bool:\n\tdoing = \"PATROL\"\n\tif pause > 0:\n\t\tpause -= delta\n\t\tlook_around(delta)\n\t\treturn true"
+          },
+          "caption": [
+            "Patrol now says what it does, and answers yes. The other parts are ready below."
+          ]
+        },
+        {
+          "action": "Eyes and ears fill the memory at one place. The function search_at is not needed any more.",
+          "where": "Script ▸ goose.gd ▸ notice",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-step7.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif hears() or (seen and alarm >= 1):\n\t\tclue = hero.position\n\t\thope = patience\n\telse:\n\t\thope -= delta"
+          },
+          "caption": ["Eyes and ears fill the memory at one place."]
+        },
+        {
+          "action": "Press F6, get seen, and hide.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s1-2.jpg",
+          "see": "PATROL, CHASE, SEARCH and PATROL, as before.",
           "highlight": [
             {
-              "label": "NavigationRegion3D",
-              "box": [1.04, 13.55, 11.46, 2.24]
-            },
-            {
-              "label": "Bake NavigationMesh",
-              "box": [53.06, 7.5, 8.47, 2.76]
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
             }
           ]
         }
       ],
-      "check": "The enemy walks around the wall and Output says “Arrived”. With the way closed, Output says “No way to the goal”.",
+      "check": "Read the tree aloud, like a sentence: if I am sure, I chase. If not, and I have a clue, I search. If not, I patrol.",
       "mistakes": [
         {
-          "problem": "The enemy walks into the wall.",
-          "fix": "Put the wall inside the NavigationRegion3D and bake again."
+          "problem": "The goose only patrols.",
+          "fix": "patrol always says yes. So it has to be the last branch, or nothing below it is ever asked."
         },
         {
-          "problem": "Nothing moves.",
-          "fix": "Select the region and check that the floor has a blue-green area."
+          "problem": "An error says that a function returns no value.",
+          "fix": "Every part has to answer with true or false. Look for a way through the function without return."
         }
       ]
     }
@@ -409,41 +147,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "You move a wall after baking. What must you do?",
+      "prompt": "A selector has three parts, and the first one says yes. What happens?",
       "options": [
-        "Bake the navigation mesh again",
-        "Restart the engine",
-        "Make the enemy faster"
+        "The other two are not asked",
+        "All three run",
+        "The last one decides"
       ],
       "correct": 0,
-      "explanation": "The baked map still shows the old wall until you bake again.",
+      "explanation": "That is how importance works in a tree: the top comes first.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Nav Mesh Bounds Volume?",
+      "prompt": "In Godot, where do you find Behavior tree?",
       "options": [
-        "Content Browser ▸ Add ▸ Input ▸ Input Action",
-        "Place Actors ▸ Search ▸ Nav Mesh Bounds Volume",
-        "Event Graph ▸ Right-click ▸ Line Trace By Channel"
+        "Script ▸ goose.gd ▸ tree",
+        "Script ▸ run.gd ▸ step",
+        "Script ▸ dungeon.gd ▸ add_monsters"
       ],
-      "correct": 1,
-      "explanation": "Unreal: Place Actors ▸ Search ▸ Nav Mesh Bounds Volume. It is in the Place Actors and Level viewport.",
+      "correct": 0,
+      "explanation": "Godot: Script ▸ goose.gd ▸ tree. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add a Plane for the floor and a tall Cube as a wall in the middle. Leave a gap at both ends.",
-        "Add a NavMesh Surface to the floor and press Bake.",
-        "Put a Capsule with a Nav Mesh Agent on one side and an empty object named Goal on the other.",
-        "Create a script named GoToGoal, add it to the enemy and drag Goal into it."
+        "Look at match in goose.gd. The same exits are written in several states. Each new state makes it longer.",
+        "Open branch.gd. The first knot asks one part after the other, until one says yes. Many tools call it selector.",
+        "The second knot needs a yes from all parts, or it stops. Many tools call it sequence.",
+        "Write the tree of the goose. Is it sure? Then chase. Does it have a clue? Then search. Otherwise, patrol."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Add a Plane for the floor and a tall Cube as a wall in the middle. Leave a gap at both ends. 2. Add a NavMesh Surface to the floor and press Bake. 3. Put a Capsule with a Nav Mesh Agent on one side and an empty object named Goal on the other. 4. Create a script named GoToGoal, add it to the enemy and drag Goal into it.",
+      "explanation": "In Godot: 1. Look at match in goose.gd. The same exits are written in several states. Each new state makes it longer. 2. Open branch.gd. The first knot asks one part after the other, until one says yes. Many tools call it selector. 3. The second knot needs a yes from all parts, or it stops. Many tools call it sequence. 4. Write the tree of the goose. Is it sure? Then chase. Does it have a clue? Then search. Otherwise, patrol.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-6-s1.zip"
 }

@@ -3,7 +3,6 @@
 // `caption` lines are numbered to match them. A step left as null keeps no photo.
 // build.mjs merges this map into the generated items by id.
 import { wherePicture } from "../art/make-where.mjs";
-import mediaAi from "./media-ai.mjs";
 import mediaNet from "./media-net.mjs";
 import blender from "./tutorials-blender.mjs";
 import mediaOwnEngine from "./media-own-engine.mjs";
@@ -27,6 +26,7 @@ import tilemaps from "./tutorials-tilemaps.mjs";
 import ui from "./tutorials-ui.mjs";
 import mobile from "./tutorials-mobile.mjs";
 import audio from "./tutorials-audio.mjs";
+import geese from "./tutorials-geese.mjs";
 import rogue from "./tutorials-roguelike.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -97,7 +97,6 @@ const unrealPlay = photo(
 );
 
 export const media = {
-  ...mediaAi,
   ...mediaNet,
   ...mediaOwnEngine,
   ...mediaOfVideos("vscode", vscode),
@@ -125,6 +124,7 @@ export const media = {
     ...ui,
     ...mobile,
     ...audio,
+    ...geese,
     ...physics,
     ...captions,
     ...blender,

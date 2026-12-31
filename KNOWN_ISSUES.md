@@ -58,6 +58,13 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Enemy AI & Behavior Trees**
+
+- Learners who used the eight old lessons keep their progress, although the lessons teach something else now. The old version had steps for Unity and Unreal, and the new one only shows Godot. Unreal's own Behavior Tree editor is not shown any more.
+- The tree of the course only knows yes and no. Tools for large games also know "running". The lesson says so.
+- The honk before a chase is a pause without a sound. The project has no sounds.
+- The test player is simple. Its numbers change from run to run, and they only compare levels. No people have played the garden yet.
+
 **Game Audio Basics**
 
 - Learners who used the seven old lessons keep their progress for the lessons 1 to 7, although these teach something else now. The old version had steps for other engines, and the new one only shows Godot. The old lessons about saved volume sliders and changing music in Unity and Unreal are gone.
@@ -170,12 +177,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 16 courses can be learned, but are not complete. Most lack videos.
+- The other 15 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 245 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 239 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

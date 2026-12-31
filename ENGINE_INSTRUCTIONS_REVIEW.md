@@ -16,7 +16,7 @@ package or plugin, or a detail that could not be confirmed in the documentation 
 Where an engine has no direct equivalent, the tab says so and names the closest alternative
 (`available: false`).
 
-## Still to check in an installed editor (86)
+## Still to check in an installed editor (81)
 
 | Kind     | ID                                   | Item                                                              | Engine      | Location                                                                                                                                   |
 | -------- | ------------------------------------ | ----------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -62,11 +62,6 @@ Where an engine has no direct equivalent, the tab says so and names the closest 
 | tutorial | `building-a-game-dev-portfolio-2-s1` | Capture evidence: Capture evidence                                | Unity 6 LTS | Window ▸ General ▸ Recorder ▸ Recorder Window                                                                                              |
 | tutorial | `building-a-game-dev-portfolio-4-s1` | Publish a portfolio: Publish your portfolio                       | Unity 6 LTS | File ▸ Build Profiles ▸ Web ▸ Build                                                                                                        |
 | tutorial | `c-for-game-developers-3-s1`         | Methods and testing: Write and test a method                      | Unity 6 LTS | Window ▸ General ▸ Test Runner then Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script                                      |
-| tutorial | `enemy-ai-behavior-trees-1-s1`       | Design states: Design enemy states                                | Unity 6 LTS | Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script then Inspector ▸ Add Component ▸ Nav Mesh Agent                          |
-| tutorial | `enemy-ai-behavior-trees-2-s1`       | Store blackboard clues: Store clues on a blackboard               | Unity 6 LTS | Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script                                                                          |
-| tutorial | `enemy-ai-behavior-trees-2-s1`       | Store blackboard clues: Store clues on a blackboard               | Unreal 5.4+ | Blackboard editor ▸ New Key ▸ Vector then Event Graph ▸ Right-click ▸ Set Blackboard Value as Vector                                       |
-| tutorial | `enemy-ai-behavior-trees-4-s1`       | Tune perception: Tune perception                                  | Unreal 5.4+ | AI Controller ▸ Components ▸ Add ▸ AIPerception then Details panel ▸ AI Perception ▸ Senses Config ▸ AI Sight config                       |
-| tutorial | `enemy-ai-behavior-trees-5-s1`       | Patrol a route: Patrol between points                             | Unreal 5.4+ | Behavior Tree editor ▸ Right-click ▸ Tasks ▸ Move To then Behavior Tree editor ▸ New Task                                                  |
 | tutorial | `godot-4-fundamentals-1-s1`          | Build a node tree: Build a node tree                              | Unreal 5.4+ | Content Browser ▸ Add ▸ Blueprint Class ▸ Pawn then Components ▸ Add                                                                       |
 | tutorial | `godot-4-fundamentals-2-s1`          | Connect a signal: Connect a signal                                | Unreal 5.4+ | Content Browser ▸ Add ▸ User Interface ▸ Widget Blueprint then Details panel ▸ Events ▸ On Clicked                                         |
 | tutorial | `intro-to-pixel-art-1-s1`            | Silhouette first: Import pixel art crisply                        | Unreal 5.4+ | Content Browser ▸ Right-click texture ▸ Sprite Actions ▸ Apply Paper2D Texture Settings                                                    |

@@ -1,7 +1,6 @@
 import a from "./tutorials-a.mjs";
 import b from "./tutorials-b.mjs";
 import c from "./tutorials-c.mjs";
-import ai from "./tutorials-ai.mjs";
 import net from "./tutorials-net.mjs";
 import gamemaker from "./tutorials-gamemaker.mjs";
 import clickteam from "./tutorials-clickteam.mjs";
@@ -25,6 +24,7 @@ import tilemaps from "./tutorials-tilemaps.mjs";
 import ui from "./tutorials-ui.mjs";
 import mobile from "./tutorials-mobile.mjs";
 import audio from "./tutorials-audio.mjs";
+import geese from "./tutorials-geese.mjs";
 import rogue from "./tutorials-roguelike.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -43,7 +43,6 @@ export const tutorials = {
   ...a,
   ...b,
   ...c,
-  ...ai,
   ...net,
   ...roblox,
   ...gamemaker,
@@ -72,6 +71,7 @@ export const tutorials = {
   ...ui,
   ...mobile,
   ...audio,
+  ...geese,
   ...physics,
   ...captions,
   ...characters,

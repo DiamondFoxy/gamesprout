@@ -1,354 +1,107 @@
 {
   "id": "enemy-ai-behavior-trees-6-s2",
   "kind": "tutorial",
-  "title": "Find a path around walls: Test and improve",
+  "title": "A behavior tree: One new branch",
   "parent": "enemy-ai-behavior-trees-6",
   "order": 2,
   "what": {
-    "goal": "Test your “walk around a wall” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested walk around a wall result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "goal": "Let geese love bread more than their duty, with one line in the tree.",
+    "why": "A new idea should be cheap. In a tree, you write one question and one action, and put them where they belong. Nothing else changes.",
+    "result": "A raccoon that drops bread with B, and a goose that forgets everything for it.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-6-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 11,
+    "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Find a path around walls: Walk around a wall"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no path finding. Closest alternative: build a wall of platforms between the player and a coin. Draw the shortest way around it on paper, then walk it.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Priority of branches",
+      "breadcrumb": [["Script", "goose.gd", "smells_bread"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s2-step4.jpg",
+      "notes": "You have three pieces at the same time. A helper without a limit takes the fun out of the game.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html#lambda-functions"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The enemy walks around the wall. With the way closed, it stays and the Console says so.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The enemy walks around the wall. With the way closed, it stays and the Console says so.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ NavMesh Surface ▸ Bake.",
-          "where": "Inspector ▸ NavMesh Surface ▸ Bake",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy walks around the wall. With the way closed, it stays and the Console says so.",
-      "mistakes": [
-        {
-          "problem": "The enemy walks through the wall.",
-          "fix": "You moved the wall after baking. Press Bake again."
-        },
-        {
-          "problem": "There is no Navigation group in Add Component.",
-          "fix": "Install AI Navigation in Window ▸ Package Manager ▸ Unity Registry."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The enemy walks around the wall and prints “Arrived”. With the gaps closed it does not reach the goal.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The enemy walks around the wall and prints “Arrived”. With the gaps closed it does not reach the goal.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ Right-click ▸ AI Move To.",
-          "where": "Event Graph ▸ Right-click ▸ AI Move To",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The enemy walks around the wall and prints “Arrived”. With the gaps closed it does not reach the goal.",
-      "mistakes": [
-        {
-          "problem": "The enemy does not move.",
-          "fix": "Press P. The floor under the enemy and the goal must be green."
-        },
-        {
-          "problem": "The enemy walks up to the closed wall first.",
-          "fix": "A path that only goes part of the way was allowed. In a Behavior Tree, turn off Allow Partial Path in Move To."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The enemy walks around the wall and Output says “Arrived”. With the way closed, Output says “No way to the goal”.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Press F6. B drops a piece of bread. The goose walks past it.",
+          "where": "Game window ▸ B",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "action": "Write the question: is there bread closer than 170 pixels? Keep its place.",
+          "where": "Script ▸ goose.gd ▸ smells_bread",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func smells_bread(_delta) -> bool:\n\tfor place in garden.breads:\n\t\tif position.distance_to(place) < 170:\n\t\t\tbread = place\n\t\t\treturn true\n\treturn false"
+          },
+          "caption": ["A new branch needs a question: is there bread nearby?"]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The enemy walks around the wall and Output says “Arrived”. With the way closed, Output says “No way to the goal”."
+          "action": "Write the action: walk to the bread, and eat it. The garden makes the piece smaller, until nothing is left.",
+          "where": "Script ▸ goose.gd ▸ eat",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func eat(delta) -> bool:\n\tdoing = \"EAT\"\n\tif position.distance_to(bread) > 25:\n\t\twalk_to(bread, run, delta)\n\telse:\n\t\tvelocity = Vector2.ZERO\n\t\tgarden.nibble(bread, delta)\n\treturn true"
+          },
+          "caption": ["And an action: go there, and eat until nothing is left."]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in 3D toolbar ▸ Bake NavigationMesh.",
-          "where": "3D toolbar ▸ Bake NavigationMesh",
-          "image": ""
+          "action": "Add the branch at the top. Bread is now more important than you.",
+          "where": "Script ▸ goose.gd ▸ tree",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tBranch.every([smells_bread, eat]),\n\tBranch.every([is_sure, chase]),"
+          },
+          "caption": [
+            "Put it at the very top. For this goose, bread is more important than you."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Press F6. Let the goose chase you, press B, and run.",
+          "where": "Game window ▸ B",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-6-s2-2.jpg",
+          "see": "It stops at the bread and eats for three seconds. You are home by then.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The enemy walks around the wall and Output says “Arrived”. With the way closed, Output says “No way to the goal”.",
+      "check": "Move the new line below the one with chase. Now the goose eats only when it does not see you. Same parts, another order, another character.",
       "mistakes": [
         {
-          "problem": "The enemy walks into the wall.",
-          "fix": "Put the wall inside the NavigationRegion3D and bake again."
+          "problem": "The goose ignores the bread.",
+          "fix": "Is its branch below patrol? Everything after patrol is never asked."
         },
         {
-          "problem": "Nothing moves.",
-          "fix": "Select the region and check that the floor has a blue-green area."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The goose stands beside the bread and does nothing.",
+          "fix": "It has to come closer than 25 pixels before it eats. Compare the numbers in eat."
         }
       ]
     }
@@ -356,41 +109,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “walk around a wall” works?",
+      "prompt": "The bread shall only work when the goose does not chase. Where does its branch go?",
       "options": [
-        "The enemy walks into the wall.",
-        "WASD moves the body relative to where it faces.",
-        "The enemy walks around the wall and Output says “Arrived”. With the way closed, Output says “No way to the goal”."
+        "Below the chase and above the patrol",
+        "To the very top",
+        "To the very end"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The enemy walks around the wall and Output says “Arrived”. With the way closed, Output says “No way to the goal”.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
-      "options": [
-        "Level Editor toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)",
-        "Toolbar ▸ Play"
-      ],
-      "correct": 2,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
+      "correct": 0,
+      "explanation": "The chase is asked first. Only if it says no, the bread gets its turn.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Priority of branches?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Script ▸ goose.gd ▸ smells_bread",
+        "Script ▸ dungeon.gd ▸ add_monsters",
+        "Script ▸ run.gd ▸ look"
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "Godot: Script ▸ goose.gd ▸ smells_bread. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. B drops a piece of bread. The goose walks past it.",
+        "Write the question: is there bread closer than 170 pixels? Keep its place.",
+        "Write the action: walk to the bread, and eat it. The garden makes the piece smaller, until nothing is left.",
+        "Add the branch at the top. Bread is now more important than you."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. B drops a piece of bread. The goose walks past it. 2. Write the question: is there bread closer than 170 pixels? Keep its place. 3. Write the action: walk to the bread, and eat it. The garden makes the piece smaller, until nothing is left. 4. Add the branch at the top. Bread is now more important than you.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-6-s2.zip"
 }

@@ -5,12 +5,6 @@ import { openArabic } from "./open-arabic";
 // Courses that got lessons 5 to 8 later on, with the goals of those lessons.
 const FIRST_NEW = 5;
 const courses = {
-  "enemy-ai-behavior-trees": [
-    "Make an enemy walk between four points in order and wait one second at each.",
-    "Send an enemy to a goal behind a wall, and find out when there is no way through.",
-    "Chase the player while the enemy can see them.",
-    "Send four enemies to one target.",
-  ],
   "multiplayer-basics": [
     "Start a game in one window and join it from a second window",
     "Send a player’s position a few times a second and make it look smooth",
@@ -76,12 +70,6 @@ test("Game Audio Basics stays open without an account", async ({ page }) => {
 
 for (const { course, steps, answer, place } of [
   {
-    course: "enemy-ai-behavior-trees",
-    steps: 7,
-    answer: "It takes the enemy back to the first point",
-    place: /NavigationAgent3D$|Nav Mesh Agent$|Move To$/,
-  },
-  {
     course: "multiplayer-basics",
     steps: 5,
     answer: "This same computer",
@@ -107,25 +95,27 @@ for (const { course, steps, answer, place } of [
     await page.reload();
     await expect(menu(page)).toContainText("Complete ✓");
   });
+}
 
+for (const [course, last] of [
+  ["enemy-ai-behavior-trees", "Signs and fairness"],
+  ["multiplayer-basics", "Handle a lost connection"],
+])
   test(`${course}: a free account cannot open the new lessons`, async ({
     page,
   }) => {
     await page.goto("/#/paths/" + course);
-    await expect(
-      page.getByText(/Move as a group|Handle a lost connection/).first(),
-    ).toBeVisible();
+    await expect(page.getByText(last).first()).toBeVisible();
     await page.goto(`/#/lesson/${course}-8?step=1`);
     await expect(page.locator(".task-steps")).toHaveCount(0);
   });
-}
 
 for (const [words, title] of [
-  ["patrol a route", "Patrol a route"],
-  ["نقاط دورية", "Patrol a route"],
-  ["إيجاد مسار", "Find a path around walls"],
-  ["يستسلم", "Chase and give up"],
-  ["تحرك جماعي", "Move as a group"],
+  ["patrol a route", "A guard on its route"],
+  ["نقاط دورية", "A guard on its route"],
+  ["إيجاد مسار", "Find a way"],
+  ["يستسلم", "Patrol and chase and search"],
+  ["تحرك جماعي", "Teamwork"],
   ["connect two players", "Connect two players"],
   ["حركة سلسة", "Move smoothly over the network"],
   ["لوبي", "Make a lobby"],

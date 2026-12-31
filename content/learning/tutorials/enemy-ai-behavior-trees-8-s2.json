@@ -1,358 +1,123 @@
 {
   "id": "enemy-ai-behavior-trees-8-s2",
   "kind": "tutorial",
-  "title": "Move as a group: Test and improve",
+  "title": "Signs and fairness: Fair or unfair?",
   "parent": "enemy-ai-behavior-trees-8",
   "order": 2,
   "what": {
-    "goal": "Test your “surround a target” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested surround a target result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/behavior-tree.jpg",
+    "goal": "Let a test player play thirty nights, and count how often it is caught.",
+    "why": "You know your garden by heart. For you, everything is easy. Numbers from many games tell you more than your own feeling.",
+    "result": "Three lines in the Output: how hard easy, normal and hard really are.",
+    "image": "/learning/tasks/enemy-ai-behavior-trees-8-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 13,
+    "minutes": 20,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Move as a group: Surround a target"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no groups of enemies. Closest alternative: place four coins in a circle around the player and check that each has enough space.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Automatic playtest",
+      "breadcrumb": [["Script", "fair.gd", "is_caught"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s2-step4.jpg",
+      "notes": "The test player is not a person. It tells you if one level is harder than another one. If it is fun, only people can tell you.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_engine.html#class-engine-property-time-scale"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The four enemies stand in a circle around the target and follow it without overlapping.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The four enemies stand in a circle around the target and follow it without overlapping.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Scene view.",
-          "where": "Scene view",
-          "image": "/learning/photo/unity/main-ground.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Scene view",
-              "box": [18.91, 7.76, 57.42, 50.65]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The four enemies stand in a circle around the target and follow it without overlapping.",
-      "mistakes": [
-        {
-          "problem": "All enemies stop in a crowd.",
-          "fix": "Make Ring bigger, or check that every enemy is in Members."
-        },
-        {
-          "problem": "Enemies bump into each other.",
-          "fix": "Quality must not be None."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The four enemies stand on four sides of the target.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The four enemies stand on four sides of the target.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Level viewport ▸ Details.",
-          "where": "Level viewport ▸ Details",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The four enemies stand on four sides of the target.",
-      "mistakes": [
-        {
-          "problem": "Two enemies go to the same side.",
-          "fix": "Give every enemy a different Place."
-        },
-        {
-          "problem": "Enemies do not move.",
-          "fix": "Press P. The floor must be green."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The four enemies walk without overlapping and stop around the target.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Look at bot.gd. It is a simple test player that is ready for you: it takes the next pear, keeps away from geese, and runs home when one chases it.",
+          "where": "Script ▸ bot.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "What it can do",
+              "box": [23.83, 19.86, 56.95, 7.22]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "action": "Open fair.gd. Write three levels. Only three numbers of the goose change: how far it sees, how fast it runs, and how slowly it understands.",
+          "where": "Script ▸ fair.gd",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const NIGHTS := 10\nconst LEVELS := {\n\t\"easy\": {\"far\": 170.0, \"run\": 115.0, \"reaction\": 0.9},\n\t\"normal\": {\"far\": 220.0, \"run\": 140.0, \"reaction\": 0.5},\n\t\"hard\": {\"far\": 280.0, \"run\": 160.0, \"reaction\": 0.25},\n}\n\n@onready var garden: Node2D = $\"..\"\n@onready var bot: Node = $\"../Bot\""
+          },
+          "caption": [
+            "Write three levels. Only three numbers change: how far a goose sees, how fast it runs, and how slowly it understands."
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The four enemies walk without overlapping and stop around the target."
+          "action": "T starts the test. The game runs twenty times as fast, and each level gets ten nights.",
+          "where": "Script ▸ fair.gd ▸ test",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_key_input(event):\n\tif event.pressed and event.keycode == KEY_T:\n\t\ttest()\n\nfunc test():\n\t# Twenty times as fast, with the same small steps as always.\n\tEngine.time_scale = 20\n\tEngine.physics_ticks_per_second = 1200\n\tEngine.max_physics_steps_per_frame = 100\n\tbot.active = true\n\tfor level in LEVELS:\n\t\tvar caught := 0\n\t\tfor night in NIGHTS:\n\t\t\tcaught += int(await is_caught(LEVELS[level]))\n\t\tprint(\"%s: caught in %d of %d nights\" % [level, caught, NIGHTS])\n\tbot.active = false\n\tEngine.time_scale = 1\n\tEngine.physics_ticks_per_second = 60\n\tEngine.max_physics_steps_per_frame = 8"
+          },
+          "caption": [
+            "T starts the test, twenty times as fast. Each level gets ten nights."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor ▸ squad.gd.",
-          "where": "Script editor ▸ squad.gd",
-          "image": ""
+          "action": "Play one night. The geese start at a random point, so no two nights are the same. After 90 seconds, the sun comes up.",
+          "where": "Script ▸ fair.gd ▸ is_caught",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## Plays one night, until it ends or the sun comes up.\nfunc is_caught(level: Dictionary) -> bool:\n\tgarden.new_night()\n\tfor goose in get_tree().get_nodes_in_group(\"geese\"):\n\t\tfor setting in level:\n\t\t\tgoose.set(setting, level[setting])\n\t\tgoose.position = goose.points.pick_random().position\n\t\tgoose.alarm = 0\n\t\tgoose.hope = 0\n\tvar before: int = garden.caught\n\tvar won: int = garden.nights\n\tvar seconds := 90.0\n\twhile garden.caught == before and garden.nights == won and seconds > 0:\n\t\tawait get_tree().physics_frame\n\t\tseconds -= get_physics_process_delta_time()\n\treturn garden.caught > before"
+          },
+          "caption": [
+            "One night ends when the raccoon is caught, or home with all pears, or when the sun comes up."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Press F6, and then T. The test takes about a minute.",
+          "where": "Game window ▸ T",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s2-2.jpg",
+          "see": "The raccoon races through the garden by itself.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Read the Output. The numbers are a little different each time, but hard should catch more often than easy.",
+          "where": "Output",
+          "image": "/learning/photo/godot/enemy-ai-behavior-trees-8-s2-3.jpg",
+          "see": "Three lines, such as easy: caught in 2 of 10 nights.",
+          "highlight": [
+            {
+              "label": "Caught",
+              "box": [22.58, 62.22, 54.77, 31.67]
+            }
+          ]
         }
       ],
-      "check": "The four enemies walk without overlapping and stop around the target.",
+      "check": "Set the run of hard to 175, which is faster than the raccoon. What does the test say, and would you still like to play it?",
       "mistakes": [
         {
-          "problem": "The enemies never move.",
-          "fix": "Turn on Avoidance. Without it, velocity_computed is never sent."
+          "problem": "All levels have the same result.",
+          "fix": "Look at the names in LEVELS. They have to be exactly the names of the variables of the goose."
         },
         {
-          "problem": "“Nonexistent function move_to” appears.",
-          "fix": "Only enemies with member.gd may be inside Squad."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The geese run through hedges during the test.",
+          "fix": "Only time_scale was changed. Without more physics steps, each step gets twenty times as long."
         }
       ]
     }
@@ -360,41 +125,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unity, what should you see when “surround a target” works?",
+      "prompt": "What can such a test not tell you?",
       "options": [
-        "All enemies stop in a crowd.",
-        "The enemy walks around the wall. With the way closed, it stays and the Console says so.",
-        "The four enemies stand in a circle around the target and follow it without overlapping."
-      ],
-      "correct": 2,
-      "explanation": "Expected result: The four enemies stand in a circle around the target and follow it without overlapping.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
-      "options": [
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "If the game is fun",
+        "Which level is harder",
+        "If a level can be won"
       ],
       "correct": 0,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
+      "explanation": "Numbers find mistakes and compare levels. For fun, watch real people.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Automatic playtest?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Bottom panel ▸ Replication",
+        "Script ▸ player.gd ▸ @rpc",
+        "Script ▸ fair.gd ▸ is_caught"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ fair.gd ▸ is_caught. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at bot.gd. It is a simple test player that is ready for you: it takes the next pear, keeps away from geese, and runs home when one chases it.",
+        "Open fair.gd. Write three levels. Only three numbers of the goose change: how far it sees, how fast it runs, and how slowly it understands.",
+        "T starts the test. The game runs twenty times as fast, and each level gets ten nights.",
+        "Play one night. The geese start at a random point, so no two nights are the same. After 90 seconds, the sun comes up."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Look at bot.gd. It is a simple test player that is ready for you: it takes the next pear, keeps away from geese, and runs home when one chases it. 2. Open fair.gd. Write three levels. Only three numbers of the goose change: how far it sees, how fast it runs, and how slowly it understands. 3. T starts the test. The game runs twenty times as fast, and each level gets ten nights. 4. Play one night. The geese start at a random point, so no two nights are the same. After 90 seconds, the sun comes up.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/enemy-ai-behavior-trees-8-s2.zip"
 }
