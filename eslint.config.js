@@ -23,4 +23,9 @@ export default [
     plugins: { "react-hooks": hooks },
     rules: hooks.configs.recommended.rules,
   },
+  {
+    // Pages for learners. Their scripts share names, because a page loads several.
+    files: ["scripts/learning-content/pixel-desk/*.js"],
+    rules: { "no-undef": "off", "@typescript-eslint/no-unused-vars": "off" },
+  },
 ];

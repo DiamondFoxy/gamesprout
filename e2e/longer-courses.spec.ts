@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { signInAs } from "./sign-in";
 import { openArabic } from "./open-arabic";
@@ -68,12 +69,11 @@ test("Game Audio Basics stays open without an account", async ({ page }) => {
   }
 });
 
-for (const { course, steps, answer, place } of [
+for (const { course, steps, answer } of [
   {
     course: "multiplayer-basics",
     steps: 5,
     answer: "This same computer",
-    place: /MultiplayerSpawner$/,
   },
 ]) {
   test(`${course}: a learner finishes a new lesson and keeps the pass`, async ({
@@ -88,7 +88,14 @@ for (const { course, steps, answer, place } of [
     await expect(page.locator(".task-steps input")).toHaveCount(steps);
     await page.getByRole("button", { name: "I've done it" }).click();
     await page.getByLabel(answer).check();
-    await page.getByLabel(place).check();
+    // Which place is asked for depends on the number of the task in the whole list.
+    const file = `content/learning/tutorials/${course}-${FIRST_NEW}-s1.json`;
+    const place = JSON.parse(readFileSync(file, "utf8")).questions.find(
+      ({ type }: { type: string }) => type === "location",
+    );
+    await page
+      .getByLabel(place.options[place.correct], { exact: true })
+      .check();
     await page.getByRole("button", { name: "Check answers" }).click();
     await expect(page.getByText(/[23] of 3 correct/)).toBeVisible();
     await page.waitForTimeout(700);

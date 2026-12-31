@@ -34,6 +34,7 @@ const courses: {
     lessons: 8,
     pro: true,
   },
+  { course: "intro-to-pixel-art", engine: "VS Code", lessons: 8 },
   { course: "gdscript-for-beginners", engine: "Godot", lessons: 12 },
   { course: "luau-for-beginners", engine: "Roblox Studio", lessons: 12 },
   { course: "2d-lighting-in-godot", engine: "Godot", lessons: 7 },

@@ -1,0 +1,181 @@
+{
+  "id": "intro-to-pixel-art-8-s1",
+  "kind": "tutorial",
+  "title": "Sharp pixels and a sprite sheet: Sharp in the game",
+  "parent": "intro-to-pixel-art-8",
+  "order": 1,
+  "what": {
+    "goal": "Find out why pixels get blurred, and set three switches.",
+    "why": "Many good pictures look bad in the game, only because of the size at which they are shown.",
+    "result": "Pixels with sharp corners, all equally large.",
+    "image": "/learning/tasks/intro-to-pixel-art-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "A mouse or a pen. No other program for painting"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "view.js",
+      "breadcrumb": [["Explorer", "view.js", "zoom"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-3.jpg",
+      "notes": "In Godot, the switch is called Texture Filter: Nearest. In Unity, it is Filter Mode: Point.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/image-rendering",
+      "highlight": [
+        {
+          "label": "view.js",
+          "box": [4.14, 50, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open play.html. What is wrong with the picture?",
+          "where": "Explorer ▸ play.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-1.jpg",
+          "see": "Everything is soft, as if you had forgotten your glasses.",
+          "highlight": [
+            {
+              "label": "play.html",
+              "box": [4.14, 43.89, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-3.jpg",
+              "caption": ["view.js"]
+            }
+          ]
+        },
+        {
+          "action": "In view.js, turn off smooth. For photos it is good, but it mixes neighbors that should not be mixed.",
+          "where": "Explorer ▸ view.js",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    smooth: false, // Mix neighbors, as for photos"
+          },
+          "highlight": [
+            {
+              "label": "No mixing",
+              "box": [33.36, 21.67, 34.38, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "With a zoom of 3.5, some pixels get three points and others four. Take a whole number.",
+          "where": "Explorer ▸ view.js",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    zoom: 4, // Screen pixels for one pixel of the picture"
+          },
+          "highlight": [
+            {
+              "label": "A whole number",
+              "box": [33.36, 18.61, 39.84, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Turn on whole, so that the figures only stand on whole pixels.",
+          "where": "Explorer ▸ view.js",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    whole: true, // Only stand on whole pixels"
+          },
+          "highlight": [
+            {
+              "label": "Whole pixels",
+              "box": [33.36, 24.72, 31.64, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save, and load the page again.",
+          "where": "Explorer ▸ play.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-7.jpg",
+          "see": "Every corner is sharp, also while the knight walks.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [27.58, 5, 6.41, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/intro-to-pixel-art-8-s1-8.jpg",
+              "caption": ["Reload"]
+            }
+          ]
+        }
+      ],
+      "check": "Look at the outline of the cap. All its steps have the same size.",
+      "mistakes": [
+        {
+          "problem": "It is still blurred.",
+          "fix": "The zoom of the browser or of Windows can do that, too. Set the browser to 100%."
+        },
+        {
+          "problem": "The movement looks jerky.",
+          "fix": "Very slow things do that on whole pixels. Make them a bit faster."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A picture is 16 pixels large. Which size on the screen is sharp?",
+      "options": ["64", "56", "70"],
+      "correct": 0,
+      "explanation": "64 is four times 16. The others are no whole multiple.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find view.js?",
+      "options": [
+        "Explorer ▸ view.js ▸ zoom",
+        "Explorer ▸ engine ▸ keys.js",
+        "Explorer ▸ engine ▸ pictures.js"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ view.js ▸ zoom. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open play.html. What is wrong with the picture?",
+        "In view.js, turn off smooth. For photos it is good, but it mixes neighbors that should not be mixed.",
+        "With a zoom of 3.5, some pixels get three points and others four. Take a whole number.",
+        "Turn on whole, so that the figures only stand on whole pixels."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open play.html. What is wrong with the picture? 2. In view.js, turn off smooth. For photos it is good, but it mixes neighbors that should not be mixed. 3. With a zoom of 3.5, some pixels get three points and others four. Take a whole number. 4. Turn on whole, so that the figures only stand on whole pixels.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/intro-to-pixel-art-8-s1.zip"
+}

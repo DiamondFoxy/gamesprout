@@ -5,6 +5,14 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "intro-to-pixel-art": {
+    silhouette: "1-s1",
+    palette: "2-s1",
+    "frame-by-frame-animation": "4-s1",
+    sprite: "6-s2",
+    "texture-filtering": "8-s1",
+    "texture-atlas": "8-s2",
+  },
   "publishing-monetization": {
     "store-page": "1-s1",
     "revenue-share": "3-s2",

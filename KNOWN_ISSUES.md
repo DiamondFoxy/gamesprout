@@ -58,6 +58,13 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Intro to Pixel Art**
+
+- Pixel Desk paints with the mouse or a pen. Its sheet cannot be painted with the keyboard, but the letters in the picture files can be changed with it. It is made for sheets with 8 or 16 pixels, and is no replacement for a large program.
+- The sheet for an engine was saved as a PNG file and measured, but it was not loaded into an engine in this course. The names of the switches in Godot and Unity are only named.
+- In the videos, the text of a picture goes into its file without the clipboard of the computer, so that nothing of the owner is changed. Learners copy and paste it.
+- When a second page opens in a video, the page before it can be seen for less than a quarter of a second.
+
 **Publishing & Monetization**
 
 - The course gives no legal, tax or money advice. The share of a store, the tax and all sales in it are examples, and the learners look up their own.
@@ -203,12 +210,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 11 courses can be learned, but are not complete. Most lack videos.
+- The other 10 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 214 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 208 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

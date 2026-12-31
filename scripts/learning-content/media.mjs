@@ -8,6 +8,7 @@ import blender from "./tutorials-blender.mjs";
 import csharp from "./tutorials-csharp.mjs";
 import portfolio from "./tutorials-portfolio.mjs";
 import publishing from "./tutorials-publishing.mjs";
+import pixels from "./tutorials-pixels.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
 import vscode from "./tutorials-vscode.mjs";
@@ -107,6 +108,7 @@ export const media = {
     ...csharp,
     ...portfolio,
     ...publishing,
+    ...pixels,
   }),
   ...mediaOfVideos("audacity", audacity),
   ...mediaOfVideos("planner", planning),

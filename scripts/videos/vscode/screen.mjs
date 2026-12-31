@@ -251,6 +251,27 @@ export async function openCode({
   };
   const soon = (promise) =>
     Promise.race([promise, sleep(0.4)]).catch(() => undefined);
+  const known = new Map();
+  /** With several pages, the one whose address VS Code shows is in front. */
+  const front = async (pages) => {
+    if (pages.length < 2) return pages[0];
+    const shown = await page
+      .evaluate(() =>
+        [...document.querySelectorAll(".browser-root")]
+          .filter((item) => item.getBoundingClientRect().width > 50)
+          .flatMap((item) => [
+            item.innerText,
+            ...[...item.querySelectorAll("input")].map(({ value }) => value),
+          ])
+          .join("\n"),
+      )
+      .catch(() => "");
+    return (
+      pages.find((item) => shown.includes(item.url().split("/").at(-1))) ??
+      pages.find((item) => item === web?.page) ??
+      pages[0]
+    );
+  };
   const watch = async () => {
     while (!v.closed) {
       if (site) {
@@ -258,11 +279,15 @@ export async function openCode({
         continue;
       }
       const pages = context.pages().filter((item) => item !== page);
-      const target = pages.find((item) => /^(file|http)/.test(item.url()));
-      if (target && web?.page !== target) {
+      const target = await front(
+        pages.filter((item) => /^(file|http)/.test(item.url())),
+      );
+      if (known.has(target)) web = known.get(target);
+      else if (target) {
         const session = await context.newCDPSession(target).catch(() => 0);
         if (session) {
           web = { page: target, session };
+          known.set(target, web);
           const current = web;
           target.on("load", () => (current.marks = ""));
           web.name = "web" + films.length;
@@ -851,14 +876,16 @@ export async function openCode({
           code: key,
         })
         .catch(() => 0),
+    /** The mouse in the page, without the one on the screen. */
+    mouse: (type, spot, down) =>
+      web.session.send("Input.dispatchMouseEvent", {
+        ...{ type, x: spot[0], y: spot[1], button: "left", clickCount: 1 },
+        buttons: down ? 1 : 0,
+      }),
     /** The mouse in the game, in pixels of the page. It draws while it is down. */
     async paint(places, label) {
       const [x, y] = await v.place(".browser-container");
-      const mouse = (type, spot, down) =>
-        web.session.send("Input.dispatchMouseEvent", {
-          ...{ type, x: spot[0], y: spot[1], button: "left", clickCount: 1 },
-          buttons: down ? 1 : 0,
-        });
+      const { mouse } = v;
       const go = async (spot, down) => {
         await v.move([x + spot[0], y + spot[1]]);
         await mouse("mouseMoved", spot, down);

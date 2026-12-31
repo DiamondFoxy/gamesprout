@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 094 (31 December 2026)
+
+**Intro to Pixel Art is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Visual Studio Code and its own browser. The learners paint a small knight, an acorn, a beetle and the ground, and play a tiny game with them.
+- It replaces three short lessons, which had no videos. They are still in the Git history. The course is still free, although it is longer now.
+- Pixel Desk is new: a small page for painting with frames, a mirror, filling and undo. It belongs to every project of the course, together with pages that check the picture, the tiles and the sheet. Nothing has to be installed or downloaded besides Visual Studio Code and the project.
+- In the videos, the pictures are really painted, stroke by stroke. Before a picture goes into its file, it is compared with the finished project.
+- An introduction, 4 chapters, a final test and a final project. This is the 37th complete course.
+- Pictures from lessons for six terms of the glossary: silhouette, palette, frame-by-frame animation, sprite, texture filtering and texture atlas.
+- The recorder for Visual Studio Code can now film several web pages in one lesson.
+
 ## Checkpoint 093 (31 December 2026)
 
 **Publishing & Monetization is complete**

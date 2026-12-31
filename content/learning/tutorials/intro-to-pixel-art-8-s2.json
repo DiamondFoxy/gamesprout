@@ -1,0 +1,181 @@
+{
+  "id": "intro-to-pixel-art-8-s2",
+  "kind": "tutorial",
+  "title": "Sharp pixels and a sprite sheet: One sheet for the engine",
+  "parent": "intro-to-pixel-art-8",
+  "order": 2,
+  "what": {
+    "goal": "Put all frames into one picture, and save it as PNG.",
+    "why": "Engines read one picture with many frames. They cut it by numbers, so the numbers must be right.",
+    "result": "A PNG file with seven frames of 16 × 16 pixels.",
+    "image": "/learning/tasks/intro-to-pixel-art-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "A mouse or a pen. No other program for painting"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "sheet.js",
+      "breadcrumb": [["Explorer", "sheet.js", "size"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-3.jpg",
+      "notes": "In Godot, a Sprite2D cuts the sheet with Hframes 7. In Unity, the Sprite Editor does it with Slice, Grid By Cell Size. You can also open the file in the Animation Lab of this app.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL",
+      "highlight": [
+        {
+          "label": "sheet.js",
+          "box": [4.14, 50, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open sheet.html.",
+          "where": "Explorer ▸ sheet.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-1.jpg",
+          "see": "The frames overlap, and three places are empty.",
+          "highlight": [
+            {
+              "label": "sheet.html",
+              "box": [4.14, 46.94, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        },
+        {
+          "action": "In sheet.js, write the size of a frame and the number of columns.",
+          "where": "Explorer ▸ sheet.js",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    size: 16, // Of one frame\n    columns: 7,"
+          },
+          "highlight": [
+            {
+              "label": "sheet.js",
+              "box": [4.14, 50, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-4.jpg",
+              "caption": ["Size and columns"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and load the page again.",
+          "where": "Explorer ▸ sheet.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-5.jpg",
+          "see": "112 × 16 pixels, 7 frames, and nothing found.",
+          "highlight": [
+            {
+              "label": "Sheet",
+              "box": [27.58, 5, 7.11, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-6.jpg",
+              "caption": ["Reload"]
+            }
+          ]
+        },
+        {
+          "action": "Open sheet.html in your usual browser, and press Save as PNG. The size of the frames is in the name of the file.",
+          "where": "sheet.html ▸ Save as PNG",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Save as PNG",
+              "box": [29.38, 36.39, 8.91, 5]
+            }
+          ]
+        },
+        {
+          "action": "Play your game once more, with everything that you have painted.",
+          "where": "play.html",
+          "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "play.html",
+              "box": [4.14, 43.89, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/intro-to-pixel-art-8-s2-9.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "The name of the file ends with 16x16, and the background is transparent.",
+      "mistakes": [
+        {
+          "problem": "In the engine, the figure moves to the side while it walks.",
+          "fix": "The size of the frames is wrong. It has to be exactly 16 × 16."
+        },
+        {
+          "problem": "The picture is blurred in the engine.",
+          "fix": "Look at the task before: turn off the filter."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A sheet is 128 pixels wide, and has frames of 16 × 16 in one row. How many are there?",
+      "options": ["8", "16", "7"],
+      "correct": 0,
+      "explanation": "128 divided by 16 is 8.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find sheet.js?",
+      "options": [
+        "Explorer ▸ sheet.js ▸ size",
+        "Explorer ▸ engine ▸ pictures.js",
+        "Explorer ▸ engine ▸ touch.js"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ sheet.js ▸ size. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open sheet.html.",
+        "In sheet.js, write the size of a frame and the number of columns.",
+        "Save, and load the page again.",
+        "Open sheet.html in your usual browser, and press Save as PNG. The size of the frames is in the name of the file."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open sheet.html. 2. In sheet.js, write the size of a frame and the number of columns. 3. Save, and load the page again. 4. Open sheet.html in your usual browser, and press Save as PNG. The size of the frames is in the name of the file.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/intro-to-pixel-art-8-s2.zip"
+}

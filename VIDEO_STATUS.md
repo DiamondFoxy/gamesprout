@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 738   |
-| Recorded task videos                             | 620   |
-| Checked task videos                              | 620   |
-| Tasks without a video                            | 118   |
+| Tasks                                            | 748   |
+| Recorded task videos                             | 636   |
+| Checked task videos                              | 636   |
+| Tasks without a video                            | 112   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -78,6 +78,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `c-for-game-developers-7-s2`: Mistakes and memory: Remember the best result (105 s)
 - `c-for-game-developers-8-s1`: Keys and tests: Move with the arrow keys (82 s)
 - `c-for-game-developers-8-s2`: Keys and tests: Tests that play for you (90 s)
+- `intro-to-pixel-art-1-s1`: Shape first: A shape in one color (56 s)
+- `intro-to-pixel-art-1-s2`: Shape first: Who is it, and where does it look? (51 s)
+- `intro-to-pixel-art-2-s1`: A small palette: A small palette (71 s)
+- `intro-to-pixel-art-2-s2`: A small palette: Colors for every place (39 s)
+- `intro-to-pixel-art-3-s1`: Light and clean pixels: Light from one side (67 s)
+- `intro-to-pixel-art-3-s2`: Light and clean pixels: Clean pixels (61 s)
+- `intro-to-pixel-art-4-s1`: Breathing and blinking: It breathes (49 s)
+- `intro-to-pixel-art-4-s2`: Breathing and blinking: Time is a part of the picture (58 s)
+- `intro-to-pixel-art-5-s1`: Walk and strike: The first steps (67 s)
+- `intro-to-pixel-art-5-s2`: Walk and strike: A strike with power (79 s)
+- `intro-to-pixel-art-6-s1`: Things and enemies: A thing in eight pixels (57 s)
+- `intro-to-pixel-art-6-s2`: Things and enemies: Friend or enemy (65 s)
+- `intro-to-pixel-art-7-s1`: Ground and grass: Ground without seams (58 s)
+- `intro-to-pixel-art-7-s2`: Ground and grass: A quiet ground with grass (83 s)
+- `intro-to-pixel-art-8-s1`: Sharp pixels and a sprite sheet: Sharp in the game (46 s)
+- `intro-to-pixel-art-8-s2`: Sharp pixels and a sprite sheet: One sheet for the engine (53 s)
 - `game-audio-basics-1-s1`: A sound for every moment: The list of all sounds (73 s)
 - `game-audio-basics-1-s2`: A sound for every moment: Every moment has a voice (60 s)
 - `game-audio-basics-2-s1`: Loudness and headroom: What matters most? (47 s)

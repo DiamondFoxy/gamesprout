@@ -549,7 +549,7 @@ export const coursePhotos = {
   "2d-game-art-animation": u("animation"),
   "publishing-monetization": "/learning/tasks/publishing-monetization-2-s2.jpg",
   "c-for-game-developers": "/learning/tasks/c-for-game-developers-8-s1.jpg",
-  "intro-to-pixel-art": u("inspector-import"),
+  "intro-to-pixel-art": "/learning/tasks/intro-to-pixel-art-7-s2.jpg",
   "game-audio-basics": "/learning/tasks/game-audio-basics-5-s1.jpg",
   "level-design-101": "/learning/tasks/level-design-101-8-s2.jpg",
   "your-first-game-jam": r("project-browser"),

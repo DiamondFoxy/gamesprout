@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,229 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,246 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,406 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,432 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Intro to Pixel Art** (checkpoint 094)
+
+- All pages of all 16 projects were opened in a browser at the start and at the end of each task, without an error. The notes at the starts are the ones that the lessons talk about.
+- In Pixel Desk, copying a frame, deleting it and undo were tried, and copying the text when the browser does not allow the clipboard. The sheet was saved as a PNG file with 112 × 16 pixels.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. The first one was recorded again, because the figure was not painted in the order that the text says.
+- The first full browser run found a lesson that the search did not find with “sprite sheet”, and a test of Multiplayer Basics that expected a fixed question. Both were repaired, and the second full run passed with all 1,432 tests. The check of the real Windows app passed, too.
+- Not tested: painting with a pen or a finger, and the sheet inside an engine.
 
 **Publishing & Monetization** (checkpoint 093)
 
