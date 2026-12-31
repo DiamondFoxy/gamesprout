@@ -105,9 +105,9 @@ test("the installed web shell opens bundled Free lessons offline", async ({
     )
     .toBe(true);
   await context.setOffline(true);
-  await page.goto("/#/lesson/unity-2d-starter-path-1");
+  await page.goto("/#/lesson/godot-4-fundamentals-1");
   await expect(
-    page.getByRole("heading", { name: "Setting Up Your First 2D Scene" }),
+    page.getByRole("heading", { name: "Build a node tree" }),
   ).toBeVisible();
   await expect(
     page.getByText("Offline. Progress is saved on this device."),

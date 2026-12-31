@@ -1,0 +1,205 @@
+{
+  "id": "unity-2d-starter-path-4-s1",
+  "kind": "tutorial",
+  "title": "Batteries and a Counter: Collect batteries",
+  "parent": "unity-2d-starter-path-4",
+  "order": 1,
+  "what": {
+    "goal": "Put batteries into the level that disappear when Bolt touches them.",
+    "why": "Coins, hearts, keys and doors all work like this: something notices that the player is there.",
+    "result": "Three batteries that can be collected.",
+    "image": "/learning/tasks/unity-2d-starter-path-4-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "OnTriggerEnter2D",
+      "breadcrumb": [["Inspector", "Circle Collider 2D", "Is Trigger"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/MonoBehaviour.OnTriggerEnter2D.html",
+      "highlight": [
+        {
+          "label": "Bolt",
+          "box": [5.16, 20.97, 13.67, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Select Bolt, and set its Tag to Player.",
+          "where": "Inspector ▸ Tag ▸ Player",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Bolt",
+              "box": [5.16, 20.97, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-2.jpg",
+              "caption": ["Tag: Player"]
+            }
+          ]
+        },
+        {
+          "action": "Pull Battery into the scene, to -1, -0.2. Add a Circle Collider 2D, and switch on Is Trigger. Then things can go through it, but it is noticed.",
+          "where": "Inspector ▸ Circle Collider 2D ▸ Is Trigger",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Sprites",
+              "box": [3.2, 80.14, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-4.jpg",
+              "caption": ["Battery"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-5.jpg",
+              "caption": ["Position X"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name Battery.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-9.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 76.39, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-10.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. return ends the function at once, when it was not the player.",
+          "where": "Code editor ▸ Battery.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-11.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class Battery : MonoBehaviour\n{\n    void OnTriggerEnter2D(Collider2D other)\n    {\n        if (!other.CompareTag(\"Player\")) return;\n        Destroy(gameObject);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Battery.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-12.jpg",
+              "caption": ["Only the player"]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto the battery. Pull the battery into the folder Prefabs, and put two more into the scene: 3.5, 1.5 and 8, 0.3.",
+          "where": "Project ▸ Prefabs ▸ Battery",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-13.jpg",
+          "highlight": [
+            {
+              "label": "Battery.cs",
+              "box": [14.77, 69.58, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-14.jpg",
+              "caption": ["Prefabs"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-15.jpg",
+              "caption": ["Battery as a prefab"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and jump to a battery.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s1-22.jpg",
+          "see": "It disappears.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Switch Is Trigger off for a moment. Bolt bumps into the battery, and it stays, because OnTriggerEnter2D is not called any more.",
+      "mistakes": [
+        {
+          "problem": "Nothing happens.",
+          "fix": "Is Trigger is off, or Bolt does not have the tag Player."
+        },
+        {
+          "problem": "“Tag is not defined.”",
+          "fix": "The tag in the script is written differently. Player begins with a large P."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A door should notice the player, but not stop anybody. What does its collider need?",
+      "options": ["Is Trigger", "A Rigidbody 2D", "The tag Player"],
+      "correct": 0,
+      "explanation": "A trigger notices others, and lets them through.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find OnTriggerEnter2D?",
+      "options": [
+        "Hierarchy ▸ Right-click ▸ 3D Object ▸ Capsule",
+        "Inspector ▸ Circle Collider 2D ▸ Is Trigger",
+        "Window ▸ Package Manager ▸ Unity Registry ▸ Cinemachine"
+      ],
+      "correct": 1,
+      "explanation": "Unity: Inspector ▸ Circle Collider 2D ▸ Is Trigger. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Select Bolt, and set its Tag to Player.",
+        "Pull Battery into the scene, to -1, -0.2. Add a Circle Collider 2D, and switch on Is Trigger. Then things can go through it, but it is noticed.",
+        "In Scripts, make a script with the name Battery.",
+        "Write it. return ends the function at once, when it was not the player."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Select Bolt, and set its Tag to Player. 2. Pull Battery into the scene, to -1, -0.2. Add a Circle Collider 2D, and switch on Is Trigger. Then things can go through it, but it is noticed. 3. In Scripts, make a script with the name Battery. 4. Write it. return ends the function at once, when it was not the player.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-4-s1.zip"
+}

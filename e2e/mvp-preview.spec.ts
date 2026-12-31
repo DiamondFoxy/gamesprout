@@ -21,6 +21,6 @@ test("home previews an illustrated term and opens the free Unity lesson", async 
     .toBeGreaterThan(0);
   await preview.getByRole("link", { name: /Start this lesson free/ }).click();
   await expect(
-    page.getByRole("heading", { name: "Setting Up Your First 2D Scene" }),
+    page.getByRole("heading", { name: "Build a node tree" }),
   ).toBeVisible();
 });

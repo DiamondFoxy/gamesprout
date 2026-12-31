@@ -77,7 +77,7 @@ describe("database authorization", () => {
       );
       expect(result.catalog.paths).toHaveLength(47);
       expect(result.catalog.glossary.length).toBeGreaterThanOrEqual(40);
-      expect(result.free.steps[0].text).toContain("Sprite");
+      expect(result.free.steps[0].text).toContain("robot");
       expect(result.paid).toBeNull();
       expect(
         result.catalog.paths

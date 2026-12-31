@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 test("guest completes step checks and passes the final quiz", async ({
   page,
 }) => {
-  await page.goto("/#/lesson/unity-2d-starter-path-1");
+  await page.goto("/#/lesson/godot-4-fundamentals-1");
   await expect(
-    page.getByRole("heading", { name: "Setting Up Your First 2D Scene" }),
+    page.getByRole("heading", { name: "Build a node tree" }),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: /2\. Review your result/ }),
@@ -14,7 +14,7 @@ test("guest completes step checks and passes the final quiz", async ({
     .check();
   await page.getByRole("button", { name: "Check answer", exact: true }).click();
   await expect(page.getByText(/Incorrect\./)).toBeVisible();
-  await page.getByRole("radio", { name: /Create a 2D scene/ }).check();
+  await page.getByRole("radio", { name: /Create a Node2D root/ }).check();
   await page.getByRole("button", { name: "Retry answer", exact: true }).click();
   await page.getByRole("link", { name: "Next task" }).click();
   await expect(

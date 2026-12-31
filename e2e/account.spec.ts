@@ -22,8 +22,8 @@ test("a free account signs in, syncs guest progress, and cannot access admin or 
   });
   if (error || !data.user) throw error ?? new Error("Account creation failed.");
   try {
-    await page.goto("/#/lesson/unity-2d-starter-path-1");
-    await page.getByRole("radio", { name: /Create a 2D scene/ }).check();
+    await page.goto("/#/lesson/godot-4-fundamentals-1");
+    await page.getByRole("radio", { name: /Create a Node2D root/ }).check();
     await page
       .getByRole("button", { name: "Check answer", exact: true })
       .click();
@@ -58,7 +58,7 @@ test("a free account signs in, syncs guest progress, and cannot access admin or 
         .getByRole("button", { name: "Sign in", exact: true })
         .click();
       await expect(secondPage.getByText(email)).toBeVisible();
-      await secondPage.goto("/#/lesson/unity-2d-starter-path-1");
+      await secondPage.goto("/#/lesson/godot-4-fundamentals-1");
       await expect(
         secondPage.getByRole("button", { name: "Review your result" }).first(),
       ).toBeEnabled();

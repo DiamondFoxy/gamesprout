@@ -1,0 +1,158 @@
+{
+  "id": "unity-2d-starter-path-8-s2",
+  "kind": "tutorial",
+  "title": "The Way Out: Your own program",
+  "parent": "unity-2d-starter-path-8",
+  "order": 2,
+  "what": {
+    "goal": "Build a Windows game of your project that runs without Unity.",
+    "why": "A game is finished when somebody else can play it. With a menu entry of your own, this takes one click.",
+    "result": "A folder with Bolt.exe that you can send to friends.",
+    "image": "/learning/tasks/unity-2d-starter-path-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "BuildPipeline",
+      "breadcrumb": [["Bolt", "Build for Windows"]],
+      "panel": "Bolt",
+      "image": "/learning/photo/unity/unity-2d-starter-path-8-s2-1.jpg",
+      "notes": "You can also build without a script: File, Build Profiles, Build.",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/BuildPipeline.BuildPlayer.html",
+      "highlight": [
+        {
+          "label": "Scripts",
+          "box": [17.58, 67.08, 2.81, 2.36]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "In Scripts, make a script with the name BuildBolt.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [17.58, 67.08, 2.81, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s2-2.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. #if UNITY_EDITOR keeps it out of the finished game, because only Unity itself needs it.",
+          "where": "Code editor ▸ BuildBolt.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "#if UNITY_EDITOR\nusing UnityEditor;\nusing UnityEngine;\n\npublic static class BuildBolt\n{\n    [MenuItem(\"Bolt/Build for Windows\")]\n    static void Build()\n    {\n        var report = BuildPipeline.BuildPlayer(\n            EditorBuildSettings.scenes,\n            \"Builds/Bolt.exe\",\n            BuildTarget.StandaloneWindows64,\n            BuildOptions.None\n        );\n        Debug.Log(\"Build: \" + report.summary.result);\n    }\n}\n#endif"
+          },
+          "highlight": [
+            {
+              "label": "BuildBolt.cs",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s2-4.jpg",
+              "caption": ["One click"]
+            }
+          ]
+        },
+        {
+          "action": "Back in Unity, there is a new menu with the name Bolt. Choose Build for Windows, and wait a minute or two.",
+          "where": "Bolt ▸ Build for Windows",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Bolt ▸ Build for Windows",
+              "box": [24.3, 6.11, 12.03, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "In the folder of the project, open Builds, and start Bolt.exe.",
+          "where": "File Explorer ▸ Builds ▸ Bolt",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s2-step4.jpg",
+          "see": "Your game runs in its own window. Alt+F4 closes it.",
+          "caption": [
+            "It is your own program now. Send the whole folder Builds, not only the file."
+          ]
+        }
+      ],
+      "check": "Copy the folder Builds to another place, and start the game there. It has to work, because this is how your friends get it.",
+      "mistakes": [
+        {
+          "problem": "The menu does not appear.",
+          "fix": "There is an error in one of the scripts. Look into the Console, and repair the first red line."
+        },
+        {
+          "problem": "It starts here, but not at my friend's.",
+          "fix": "Send the whole folder, not only Bolt.exe. The pictures and scripts lie beside it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do you send to a friend who wants to play?",
+      "options": [
+        "The whole folder Builds",
+        "Only Bolt.exe",
+        "The folder Assets"
+      ],
+      "correct": 0,
+      "explanation": "The program needs the files beside it.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find BuildPipeline?",
+      "options": [
+        "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
+        "Project ▸ Right-click ▸ Create ▸ Input Actions",
+        "Bolt ▸ Build for Windows"
+      ],
+      "correct": 2,
+      "explanation": "Unity: Bolt ▸ Build for Windows. It is in the Bolt.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "In Scripts, make a script with the name BuildBolt.",
+        "Write it. #if UNITY_EDITOR keeps it out of the finished game, because only Unity itself needs it.",
+        "Back in Unity, there is a new menu with the name Bolt. Choose Build for Windows, and wait a minute or two.",
+        "In the folder of the project, open Builds, and start Bolt.exe."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. In Scripts, make a script with the name BuildBolt. 2. Write it. #if UNITY_EDITOR keeps it out of the finished game, because only Unity itself needs it. 3. Back in Unity, there is a new menu with the name Bolt. Choose Build for Windows, and wait a minute or two. 4. In the folder of the project, open Builds, and start Bolt.exe.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-8-s2.zip"
+}

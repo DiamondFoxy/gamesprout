@@ -1,0 +1,224 @@
+{
+  "id": "unity-2d-starter-path-8-s1",
+  "kind": "tutorial",
+  "title": "The Way Out: The way out",
+  "parent": "unity-2d-starter-path-8",
+  "order": 1,
+  "what": {
+    "goal": "Build a door that ends the game when all batteries are collected.",
+    "why": "A game needs an end. It gives everything before it a meaning.",
+    "result": "A door, a message, and a new game with Enter.",
+    "image": "/learning/tasks/unity-2d-starter-path-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "SceneManager",
+      "breadcrumb": [["Code editor", "Door.cs", "LoadScene"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/SceneManagement.SceneManager.LoadScene.html",
+      "highlight": [
+        {
+          "label": "Sprites",
+          "box": [3.2, 80.14, 9.61, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Pull Door into the scene, to 26, -2. Add a Box Collider 2D, and switch on Is Trigger.",
+          "where": "Inspector ▸ Box Collider 2D ▸ Is Trigger",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Sprites",
+              "box": [3.2, 80.14, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-2.jpg",
+              "caption": ["Door"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-3.jpg",
+              "caption": ["Position X"]
+            }
+          ]
+        },
+        {
+          "action": "Select Canvas, and add another text. Call it Message, set Pos X to 0, Pos Y to 40 and Width to 400, and write: You win! Press Enter. Then switch it off with the box beside its name.",
+          "where": "GameObject ▸ UI ▸ Text - TextMeshPro",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-7.jpg",
+          "highlight": [
+            {
+              "label": "Canvas",
+              "box": [5.16, 37.78, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-8.jpg",
+              "caption": ["GameObject ▸ UI ▸ Text - TextMeshPro"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-9.jpg",
+              "caption": ["Pos X"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name Door.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-14.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 76.39, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-15.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. Two questions come first: is it the player, and is everything collected?",
+          "where": "Code editor ▸ Door.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-16.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\nusing UnityEngine.SceneManagement;\n\npublic class Door : MonoBehaviour\n{\n    public GameObject message;\n    bool won;\n\n    void OnTriggerEnter2D(Collider2D other)\n    {\n        if (!other.CompareTag(\"Player\")) return;\n        if (!BatteryCounter.Instance.Complete) return;\n        won = true;\n        message.SetActive(true);\n        Time.timeScale = 0;\n    }\n\n    void Update()\n    {\n        if (!won || !Keyboard.current.enterKey.wasPressedThisFrame) return;\n        Time.timeScale = 1;\n        SceneManager.LoadScene(0);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Door.cs",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-17.jpg",
+              "caption": ["Two questions"]
+            }
+          ]
+        },
+        {
+          "action": "Look at Time.timeScale. 0 stops everything that moves, and 1 lets it go on. LoadScene begins the scene from the start.",
+          "where": "Code editor ▸ Door.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-18.jpg",
+          "highlight": [
+            {
+              "label": "Once more",
+              "box": [33.36, 67.5, 51.56, 15.28]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto the door. Select the door, and pull Message into its field.",
+          "where": "Inspector ▸ Door ▸ Message",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-19.jpg",
+          "highlight": [
+            {
+              "label": "Door.cs",
+              "box": [14.77, 80.83, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-20.jpg",
+              "caption": ["Door"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-21.jpg",
+              "caption": ["Message"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and win.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-8-s1-22.jpg",
+          "see": "The message appears, and Enter starts a new game.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Go to the door without all batteries. Nothing happens. How could the game tell the player why?",
+      "mistakes": [
+        {
+          "problem": "After Enter, nothing moves.",
+          "fix": "timeScale is still 0. It has to be 1 before the scene is loaded."
+        },
+        {
+          "problem": "The message is there from the start.",
+          "fix": "It is still switched on. The box beside its name has to be empty."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does Time.timeScale = 0 do?",
+      "options": [
+        "Everything that depends on time stands still",
+        "The game is closed",
+        "The scene begins again"
+      ],
+      "correct": 0,
+      "explanation": "Update still runs, so the game can wait for a key.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find SceneManager?",
+      "options": [
+        "GameObject ▸ Light ▸ Spot Light 2D",
+        "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
+        "Code editor ▸ Door.cs ▸ LoadScene"
+      ],
+      "correct": 2,
+      "explanation": "Unity: Code editor ▸ Door.cs ▸ LoadScene. It is in the Code editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Pull Door into the scene, to 26, -2. Add a Box Collider 2D, and switch on Is Trigger.",
+        "Select Canvas, and add another text. Call it Message, set Pos X to 0, Pos Y to 40 and Width to 400, and write: You win! Press Enter. Then switch it off with the box beside its name.",
+        "In Scripts, make a script with the name Door.",
+        "Write it. Two questions come first: is it the player, and is everything collected?"
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Pull Door into the scene, to 26, -2. Add a Box Collider 2D, and switch on Is Trigger. 2. Select Canvas, and add another text. Call it Message, set Pos X to 0, Pos Y to 40 and Width to 400, and write: You win! Press Enter. Then switch it off with the box beside its name. 3. In Scripts, make a script with the name Door. 4. Write it. Two questions come first: is it the player, and is everything collected?",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-8-s1.zip"
+}

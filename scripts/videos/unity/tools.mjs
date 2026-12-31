@@ -1,6 +1,14 @@
 // What a lesson in Unity can do. Places are boxes in pixels of the screen: [x, y, w, h].
 import * as fs from "node:fs";
-import { ask, camera, now, sleep, still, until } from "./unity.mjs";
+import {
+  ask,
+  camera,
+  now,
+  openProgram,
+  sleep,
+  still,
+  until,
+} from "./unity.mjs";
 
 const keyNames = {
   LeftArrow: "←",
@@ -10,13 +18,20 @@ const keyNames = {
   Space: "Space",
 };
 /** The Inspector can be seen between these two lines of the screen. */
-const [highest, lowest] = [185, 1040];
-const codes = { Enter: [13, 28], Escape: [27, 1], F2: [113, 60], Tab: [9, 15] };
+const highest = 185;
+const codes = {
+  Enter: [13, 28],
+  Escape: [27, 1],
+  F2: [113, 60],
+  End: [35, 79],
+  Backspace: [8, 14],
+  Tab: [9, 15],
+};
 /** Where the fields of an Inspector row begin, in points from the start of the row */
 const fieldAt = 123;
 const axisAt = { X: 164, Y: 236, Z: 308 };
 
-export function lessonTools({ unity, out, record, openCode }) {
+export function lessonTools({ unity, project, out, record, openCode }) {
   const { main, size } = unity;
   const began = now();
   /** Everything for the film. All times are seconds of the clock. */
@@ -39,12 +54,14 @@ export function lessonTools({ unity, out, record, openCode }) {
   let shots = 0;
   const lost = () => seen.cuts.reduce((sum, [a, b]) => sum + b - a, 0);
   const filmed = () => now() - began - lost();
-  const stop = camera(main, out + ".raw.mkv", began);
+  // A try needs no film.
+  const stop = record ? camera(main, out + ".raw.mkv", began) : () => 0;
   const points = (box) => box.map((n) => n * size);
 
   const u = {
     seen,
     main,
+    lowest: 1040,
     wait: sleep,
     ask,
     until,
@@ -71,8 +88,8 @@ export function lessonTools({ unity, out, record, openCode }) {
       if (window !== "Inspector") return box;
       // Below the edge of the Inspector? Then it is rolled into view.
       const far =
-        box[1] > lowest
-          ? box[1] - lowest + 90
+        box[1] > u.lowest
+          ? box[1] - u.lowest + 90
           : box[1] < highest
             ? box[1] - highest - 60
             : 0;
@@ -97,8 +114,31 @@ export function lessonTools({ unity, out, record, openCode }) {
           );
       });
     },
+    /** A place of the game world in the Scene window, as it is at the start */
+    spotOf: (x, y) => [Math.min(1470, 975 + 24.5 * x), 456 - 24.5 * y],
     row: (name) => u.find("Hierarchy", name),
     asset: (name) => u.find("Project", name),
+    /** Closes such a file, when Unity remembers it as open. This is not in the film. */
+    async fold(name, inside) {
+      if (!(await ask("find", "Project", inside)).startsWith("True")) return;
+      await u.cut(async () => {
+        const [x, y, , h] = await u.asset(name);
+        await u.press([x - 14, y + h / 2]);
+        seen.clicks.pop();
+        await sleep(0.5);
+      });
+    },
+    /** Opens a file that holds others, with the small triangle before its name. */
+    async open(name, inside) {
+      await u.fold(name, inside);
+      const [x, y, , h] = await u.asset(name);
+      await u.click([x - 24, y, 20, h], name);
+      await until(
+        inside,
+        async () => (await ask("find", "Project", inside)).startsWith("True"),
+        4,
+      );
+    },
     /** The field of a row in the Inspector. X, Y and Z are the parts of a place. */
     async field(name, axis) {
       const [x, y, w, h] = await u.find("Inspector", name);
@@ -192,19 +232,77 @@ export function lessonTools({ unity, out, record, openCode }) {
       await until(inside, open, 4);
       await sleep(0.3);
     },
+    /** The letters of TextMesh Pro, which Unity adds to a project once */
+    letters() {
+      const packages = project + "/Library/PackageCache";
+      const name = fs
+        .readdirSync(packages)
+        .find((item) => item.startsWith("com.unity.ugui"));
+      return `${packages}/${name}/Package Resources/TMP Essential Resources.unitypackage`;
+    },
+    /** The list for the tag, and the box that switches a thing on and off */
+    tag: () => [1609, 217, 143, 27],
+    /** The place of a text on the screen: Pos X and Pos Y have their names above. */
+    async placeOnScreen(x, y) {
+      for (const [left, value, label] of [
+        [1700, x, "Pos X"],
+        [1786, y, "Pos Y"],
+      ]) {
+        const target = await u.click([left, 312, 74, 22], label);
+        await u.type(target, String(value));
+        await u.key(target, "Enter");
+        await sleep(0.25);
+      }
+    },
+    /** How far a light reaches */
+    async reach(value) {
+      const [, y, , h] = await u.find("Inspector", "Radius");
+      const target = await u.click([1888, y, 66, h], "Outer");
+      await u.type(target, String(value));
+      await u.key(target, "Enter");
+      await sleep(0.25);
+    },
+    async wide(value) {
+      const target = await u.click([1700, 356, 74, 22], "Width");
+      await u.type(target, String(value));
+      await u.key(target, "Enter");
+      await sleep(0.25);
+    },
+    /** The large field for the text */
+    words: () => [1548, 660, 390, 60],
+    /** Writes into a large field, over the text that is there now. */
+    async write(box, old, text, label) {
+      const target = await u.click(box, label);
+      await u.key(target, "End");
+      for (let i = 0; i < old.length; i++) await u.key(target, "Backspace");
+      await u.type(target, text);
+      await sleep(0.3);
+    },
+    active: () => [1578, 188, 24, 24],
     // ---- Menus ----
     /** A menu at the top. Its pictures are the real ones, and the choice is made at the end. */
     async menu(...names) {
+      await u.browse(...names);
+      const done = await ask("menu", names.join("/"));
+      if (done !== "True") throw Error("No menu " + names.join("/"));
+      await ask("fresh");
+      await sleep(0.4);
+    },
+    /** Makes something new with a menu, and gives it a name. No keys are needed for this. */
+    async create(name, ...names) {
+      await u.browse(...names);
+      await ask("new", names.join("/"), name);
+      await sleep(0.3);
+      await ask("fresh");
+      await sleep(0.4);
+    },
+    async browse(...names) {
       const [first, ...rest] = names;
       const bar = (await ask("bar", main, first)).split("\t").map(Number);
       await u.click(bar);
       ask("open", main, first).catch(() => 0);
       const list = await u.photos("stay", rest);
       await u.walk(list, undefined, names.join(" ▸ "));
-      const done = await ask("menu", names.join("/"));
-      if (done !== "True") throw Error("No menu " + names.join("/"));
-      await ask("fresh");
-      await sleep(0.4);
     },
     async photos(how, names) {
       const file = `${out}-menu${shots++}`;
@@ -243,7 +341,7 @@ export function lessonTools({ unity, out, record, openCode }) {
     },
     /** Chooses from a list in the Inspector. */
     async choose(name, choice, label = `${name}: ${choice}`) {
-      const box = await u.field(name);
+      const box = Array.isArray(name) ? name : await u.field(name);
       const names = [choice].flat();
       await u.click(box, undefined);
       const list = await u.photos("stay", names);
@@ -260,6 +358,8 @@ export function lessonTools({ unity, out, record, openCode }) {
     // ---- Things of the project and the scene ----
     async select(name, label = name) {
       await u.click(await u.row(name), label, 0.35);
+      await ask("fresh");
+      await u.look("Inspector", "Tag");
       await sleep(0.3);
     },
     /** Pulls something from one place to another one. */
@@ -277,6 +377,7 @@ export function lessonTools({ unity, out, record, openCode }) {
       await u.move(spot, 0.9);
       const place = spot.map((n) => (n / size).toFixed(1));
       const result = await ask("drop", thing, window, ...place);
+      await ask("fresh");
       if (result.startsWith("None")) throw Error("Nothing happened: " + label);
       seen.keys.push({
         from: t,
@@ -286,13 +387,8 @@ export function lessonTools({ unity, out, record, openCode }) {
       });
       await sleep(0.6);
     },
-    /** Something new waits for its name: in the ProjectBrowser or the SceneHierarchyWindow. */
-    async rename(text, panel = "ProjectBrowser") {
-      const target = await ask("view", panel);
-      await u.type(target, text);
-      await u.key(target, "Enter");
-      await sleep(0.5);
-    },
+    /** The empty part of the Project window */
+    files: () => [760, 960],
     async save() {
       u.badge("Ctrl + S");
       await ask("menu", "File/Save");
@@ -344,6 +440,71 @@ export function lessonTools({ unity, out, record, openCode }) {
       const text = keys.map((key) => keyNames[key] ?? key).join("  ");
       seen.keys.push({ from: t, to: Math.max(now(), t + 0.35), text });
       await sleep(0.05);
+    },
+    /** Holds a key until Bolt has come to a place. */
+    async travel(name, x, { jump = false, seconds = 6 } = {}) {
+      const [from] = await u.spot(name);
+      const right = x > from;
+      const key = right ? "RightArrow" : "LeftArrow";
+      const t = now();
+      if (jump) {
+        await u.hold("Space", 0.12);
+        await sleep(0.2);
+      }
+      const start = now();
+      await ask("hold", key);
+      for (const end = now() + seconds; now() < end;) {
+        const [here] = await u.spot(name);
+        if (right ? here >= x : here <= x) break;
+      }
+      await ask("hold", "");
+      seen.keys.push({ from: start, to: now(), text: keyNames[key] });
+      return now() - t;
+    },
+    exe: (file) => `${project}/${file}`,
+    /** A menu entry that builds the game. The long wait is not in the film. */
+    async built(menu, name) {
+      const file = u.exe("Builds/Bolt.exe");
+      fs.rmSync(file, { force: true });
+      await u.browse(menu, name);
+      await u.cut(async () => {
+        ask("menu", `${menu}/${name}`).catch(() => 0);
+        await until("the finished game", async () => fs.existsSync(file), 240);
+        await until(
+          "Unity",
+          async () => (await ask("ready")).startsWith("ready"),
+          120,
+        );
+        await sleep(1);
+      });
+    },
+    /** Starts a finished game, and films its window for some seconds. */
+    async program(file, seconds) {
+      const box = [260, 170, 1500, 844];
+      const film = await u.cut(async () => {
+        const game = await openProgram(file, box);
+        const from = now();
+        const stop = record
+          ? camera(game.window, out + ".game.mkv", from, [1484, 835])
+          : () => 0;
+        await sleep(1.5);
+        return { game, from, stop };
+      });
+      const start = now();
+      await sleep(seconds);
+      const end = now();
+      seen.game = {
+        file: out + ".game.mkv",
+        began: film.from,
+        from: start,
+        to: end,
+        box,
+      };
+      await u.cut(async () => {
+        await film.stop();
+        film.game.close();
+        await sleep(0.4);
+      });
     },
     value: (name, path) => ask("value", name, ...(path ? [path] : [])),
     number: async (name, path) => Number(await u.value(name, path)),

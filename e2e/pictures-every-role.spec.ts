@@ -86,7 +86,7 @@ for (const role of ["guest", "free", "pro", "admin"] as const) {
       }
     }
 
-    await open(page, "/lesson/unity-2d-starter-path-1?step=1");
+    await open(page, "/lesson/godot-4-fundamentals-1?step=1");
     await expectAllPictures(page, role + " tutorial", 2);
 
     await open(page, "/glossary");

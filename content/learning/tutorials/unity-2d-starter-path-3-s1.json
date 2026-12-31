@@ -1,319 +1,156 @@
 {
   "id": "unity-2d-starter-path-3-s1",
   "kind": "tutorial",
-  "title": "Collectible Coins & Prefabs: Make a collectible coin",
+  "title": "Platforms & Prefabs: Platforms from one pattern",
   "parent": "unity-2d-starter-path-3",
   "order": 1,
   "what": {
-    "goal": "Make a reusable coin that adds 1 to the score once and disappears when the player touches it.",
-    "why": "Pickups teach triggers and prefabs. A prefab lets you place 50 coins that all behave the same, and fix them all in one place.",
-    "result": "A coin prefab you can drag into the scene many times. Each coin counts once.",
-    "image": "/learning/photo/unity/play-game-console.jpg",
+    "goal": "Build a platform, make a prefab of it, and put three of them into the level.",
+    "why": "A level has hundreds of things. When each one is a copy, one change means hundreds of clicks. With a prefab, it is one.",
+    "result": "Three platforms that all follow one pattern.",
+    "image": "/learning/tasks/unity-2d-starter-path-3-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Player Movement & Physics"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "On Collision node",
-      "breadcrumb": [
-        ["Create", "Top-down collector"],
-        ["Create", "Your project", "Node", "On Collision", "Add node"]
-      ],
-      "panel": "Create, Node list and graph",
-      "image": "/learning/where/visual-create-node-list-and-graph.svg",
-      "notes": "",
-      "verified": true
-    },
     "unity": {
       "available": true,
       "name": "Prefab",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "2D Object", "Sprites", "Circle"],
-        ["Inspector", "Add Component", "Circle Collider 2D"],
-        ["Hierarchy", "Drag object", "Project window"]
-      ],
-      "panel": "Hierarchy, Inspector and Project",
-      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+      "breadcrumb": [["Project", "Prefabs", "Platform"]],
+      "panel": "Project",
+      "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/Prefabs.html",
       "highlight": [
         {
-          "label": "Project window",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
+          "label": "Assets ▸ Create ▸ Folder",
+          "box": [25, 6.11, 13.36, 2.36]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Sphere Collision",
-      "breadcrumb": [
-        ["Content Browser", "Add", "Blueprint Class", "Actor"],
-        ["Components", "Add", "Sphere Collision"]
-      ],
-      "panel": "Blueprint editor: Components, Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Area2D",
-      "breadcrumb": [
-        ["Scene dock", "+", "Area2D"],
-        ["Node dock", "Signals", "body_entered"]
-      ],
-      "panel": "Scene dock and Node dock",
-      "image": "/learning/where/godot-scene-dock-and-node-dock.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_area2d.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open the Top-down collector template.",
-          "where": "Create ▸ Top-down collector",
-          "image": ""
-        },
-        {
-          "action": "Add On Collision, Add Score and Destroy nodes.",
-          "where": "Node ▸ On Collision / Add Score / Destroy ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect On Collision to Add Score, and On Collision to Destroy.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Press Play and collect a coin.",
-          "where": "Create toolbar ▸ Play",
-          "image": "",
-          "see": "The score goes up by 1 and the coin disappears."
-        }
-      ],
-      "code": {
-        "lang": "nodes",
-        "text": "On Collision → Add Score (1)\nOn Collision → Destroy"
-      },
-      "check": "Each coin adds 1 once and then disappears.",
-      "mistakes": [
-        {
-          "problem": "The score keeps rising.",
-          "fix": "Connect Destroy so the coin can only be collected once."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Create a circle sprite named Coin.",
-          "where": "Hierarchy ▸ Right-click ▸ 2D Object ▸ Sprites ▸ Circle",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "In Assets, make a folder with the name Prefabs.",
+          "where": "Assets ▸ Create ▸ Folder",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-1.jpg",
           "highlight": [
             {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
+              "label": "Assets ▸ Create ▸ Folder",
+              "box": [25, 6.11, 13.36, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Pull Platform into the scene, to -1, -1.2. Give it a Box Collider 2D.",
+          "where": "Component ▸ Physics 2D ▸ Box Collider 2D",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Sprites",
+              "box": [3.2, 80.14, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-3.jpg",
+              "caption": ["Platform"]
             },
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-4.jpg",
+              "caption": ["Position X"]
             }
           ]
         },
         {
-          "action": "Add a Circle Collider 2D and tick Is Trigger.",
-          "where": "Inspector ▸ Add Component ▸ Circle Collider 2D",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open the folder Prefabs, and pull Platform from the Hierarchy into it. Its name gets blue: it now belongs to a prefab.",
+          "where": "Hierarchy ▸ Platform",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-7.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Prefabs",
+              "box": [3.2, 72.64, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-8.jpg",
+              "caption": ["Platform as a prefab"]
             }
           ]
         },
         {
-          "action": "Add a Coin script.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine;\n\npublic class Coin : MonoBehaviour\n{\n    public static int score;\n\n    void OnTriggerEnter2D(Collider2D other)\n    {\n        if (!other.CompareTag(\"Player\")) return;\n        score++;\n        Debug.Log(\"Score: \" + score);\n        Destroy(gameObject);\n    }\n}"
-          },
+          "action": "Pull the prefab into the scene two times: to 3.5, 0.4 and to 8, -0.8.",
+          "where": "Project ▸ Prefabs ▸ Platform",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-9.jpg",
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "label": "Second one",
+              "box": [14.77, 69.58, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-10.jpg",
+              "caption": ["Position X"]
             },
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-11.jpg",
+              "caption": ["Position Y"]
             }
           ]
         },
         {
-          "action": "Set the Player's Tag to Player.",
-          "where": "Inspector ▸ Tag ▸ Player",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Click the prefab in the folder, and set the X of its Scale to 1.2.",
+          "where": "Inspector ▸ Transform ▸ Scale",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-15.jpg",
+          "see": "All three platforms get wider.",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "The prefab",
+              "box": [14.77, 69.58, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-16.jpg",
+              "caption": ["Scale X"]
             }
           ]
         },
         {
-          "action": "Drag Coin from the Hierarchy into the Project window to make a prefab, then place a few copies.",
-          "where": "Hierarchy ▸ drag ▸ Project window",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "see": "Coin turns blue in the Hierarchy (it is now a prefab).",
+          "action": "Save, press Play, and jump onto them.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s1-17.jpg",
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
           ]
         }
       ],
-      "check": "Touching a coin logs a higher score once and removes that coin.",
+      "check": "Change the Color of one platform in the scene, and then the Color of the prefab. The one that you changed keeps its own color. Everything else follows the pattern.",
       "mistakes": [
         {
-          "problem": "OnTriggerEnter2D never runs.",
-          "fix": "Tick Is Trigger on the coin and make sure the Player has a Rigidbody 2D."
+          "problem": "Only one platform changes.",
+          "fix": "You changed the one in the scene, and not the prefab in the folder."
         },
         {
-          "problem": "Nothing happens on touch.",
-          "fix": "Set the Player's Tag to Player."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create an Actor Blueprint named BP_Coin.",
-          "where": "Content Browser ▸ Add ▸ Blueprint Class ▸ Actor",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "Add a Static Mesh (a cylinder) and a Sphere Collision.",
-          "where": "Components ▸ Add ▸ Sphere Collision",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "Components",
-              "box": [0, 8.76, 15.31, 26.72]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Select the Sphere and add its On Component Begin Overlap event. Destroy the coin after adding score.",
-          "where": "Details panel ▸ Events ▸ On Component Begin Overlap",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "On Component Begin Overlap (Sphere)\n  → Cast To BP_Player (Other Actor)\n  → Add Score (+1)\n  → Destroy Actor (Self)"
-          },
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Drag several BP_Coin into the level and press Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Each coin disappears and adds score once.",
-      "mistakes": [
-        {
-          "problem": "The overlap never fires.",
-          "fix": "Set the sphere's Collision Presets to OverlapAllDynamic and keep Generate Overlap Events on."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Create a new scene with an Area2D root named Coin, plus Sprite2D and CollisionShape2D children.",
-          "where": "Scene dock ▸ + ▸ Area2D",
-          "image": ""
-        },
-        {
-          "action": "Connect body_entered to the Coin script.",
-          "where": "Node dock ▸ Signals ▸ body_entered ▸ Connect",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "extends Area2D\n\nsignal collected\n\nfunc _on_body_entered(body):\n\tif body.name == \"Player\":\n\t\tcollected.emit()\n\t\tqueue_free()"
-          }
-        },
-        {
-          "action": "Save it as coin.tscn and instance it several times in the level.",
-          "where": "Scene dock ▸ Instantiate Child Scene (chain icon)",
-          "image": ""
-        },
-        {
-          "action": "Run the scene and touch a coin.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "Coins vanish when touched and emit collected once.",
-      "mistakes": [
-        {
-          "problem": "body_entered never fires.",
-          "fix": "Check the Coin's Collision Mask includes the player's layer."
+          "problem": "Bolt hits its head.",
+          "fix": "The platform hangs too low. Bolt is about 1.3 units high, and jumps about 4 units."
         }
       ]
     }
@@ -321,45 +158,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why should the coin be destroyed (or flagged) when collected?",
+      "prompt": "80 coins should be a little smaller. All come from one prefab. What do you do?",
       "options": [
-        "So it can only add score once",
-        "So the player moves faster",
-        "Because triggers only work once per game"
+        "Change the prefab once",
+        "Change all 80 coins",
+        "Delete them, and make new ones"
       ],
       "correct": 0,
-      "explanation": "Without removing or flagging it, the overlap could add score again.",
-      "review": 3
+      "explanation": "All coins follow their pattern.",
+      "review": 5
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Sphere Collision?",
+      "prompt": "In Unity, where do you find Prefab?",
       "options": [
-        "Quickly Add to the Project ▸ Place Actors ▸ Volumes ▸ Trigger Box",
-        "Content Browser ▸ Add ▸ Blueprint Class ▸ Actor",
-        "Components ▸ Add ▸ Sphere Collision"
+        "Inspector ▸ Roller ▸ Way",
+        "GameObject ▸ Light ▸ Spot Light 2D",
+        "Project ▸ Prefabs ▸ Platform"
       ],
       "correct": 2,
-      "explanation": "Unreal: Components ▸ Add ▸ Sphere Collision. It is in the Blueprint editor: Components, Event Graph.",
+      "explanation": "Unity: Project ▸ Prefabs ▸ Platform. It is in the Project.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these our Visual Editor steps in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Open the Top-down collector template.",
-        "Add On Collision, Add Score and Destroy nodes.",
-        "Connect On Collision to Add Score, and On Collision to Destroy.",
-        "Press Play and collect a coin."
+        "In Assets, make a folder with the name Prefabs.",
+        "Pull Platform into the scene, to -1, -1.2. Give it a Box Collider 2D.",
+        "Open the folder Prefabs, and pull Platform from the Hierarchy into it. Its name gets blue: it now belongs to a prefab.",
+        "Pull the prefab into the scene two times: to 3.5, 0.4 and to 8, -0.8."
       ],
       "correct": 0,
-      "explanation": "In our Visual Editor: 1. Open the Top-down collector template. 2. Add On Collision, Add Score and Destroy nodes. 3. Connect On Collision to Add Score, and On Collision to Destroy. 4. Press Play and collect a coin.",
+      "explanation": "In Unity: 1. In Assets, make a folder with the name Prefabs. 2. Pull Platform into the scene, to -1, -1.2. Give it a Box Collider 2D. 3. Open the folder Prefabs, and pull Platform from the Hierarchy into it. Its name gets blue: it now belongs to a prefab. 4. Pull the prefab into the scene two times: to 3.5, 0.4 and to 8, -0.8.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Collect a coin",
-    "to": "/code-lab?track=unity&exercise=unity-2"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-3-s1.zip"
 }

@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 098 (1 January 2027)
+
+**Unity 2D Starter Path is complete, and there is a recorder for Unity**
+
+- The recorder (`scripts/videos/unity`) works a real Unity 6.3 in a project of its own. A helper inside of this Unity finds the parts of the editor, and sends the clicks to its windows. So the mouse and the keyboard stay free, and when Unity comes to the front, it goes back at once. The menus are the real ones. Scripts are written in Visual Studio Code, and both programs are in one video.
+- Every lesson begins with the project that the lesson before it has made. The recorder checks in the running game that Bolt walks, jumps, collects, gets hurt and wins.
+- The course was made new, with 8 lessons, 16 tasks and 16 videos. It stays free. It replaces three short lessons that showed four engines. They are still in the Git history.
+- All pictures were drawn for this course, from numbers in the source code.
+- An introduction, 4 chapters, a final test and a final project. This is the 41st complete course, and the first one for Unity.
+
 ## Checkpoint 097 (31 December 2026)
 
 **Multiplayer Basics is complete**

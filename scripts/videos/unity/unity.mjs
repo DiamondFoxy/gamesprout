@@ -121,15 +121,44 @@ export async function openUnity({ project, log, wait = 60 }) {
   };
 }
 
+/** Starts a finished game in a window behind the others. */
+export async function openProgram(file, [x, y, w, h]) {
+  const windows = helper();
+  const before = (await windows.ask("front"))[0];
+  const child = spawn(
+    file,
+    [
+      ...["-screen-fullscreen", "0", "-screen-width", String(w)],
+      ...["-screen-height", String(h)],
+    ],
+    { stdio: "ignore" },
+  );
+  const window = await until("the window of the game", async () => {
+    const all = await windows.ask("windows", child.pid);
+    return all
+      .map((line) => line.split("|"))
+      .find((item) => item[3] > 600)?.[0];
+  });
+  await windows.ask("place", window, x, y, w, h);
+  if (before) await windows.ask("back", before);
+  return {
+    window,
+    close() {
+      windows.end();
+      child.kill();
+    },
+  };
+}
+
 /** Films the window. The time in the file is the clock of this computer, minus `clock`. */
-export function camera(main, out, clock) {
+export function camera(main, out, clock, [wide, high] = seen.slice(2)) {
   const film = spawn(
     "ffmpeg",
     [
       ...["-loglevel", "error", "-y", "-f", "lavfi", "-i"],
       `gfxcapture=hwnd=${main}:capture_border=1:capture_cursor=0:max_framerate=30`,
       ...["-vf"],
-      `hwdownload,format=bgra,crop=${seen[2]}:${seen[3]}:0:0,setpts=(RTCTIME-${Math.round(clock * 1000)}000)/(TB*1000000)`,
+      `hwdownload,format=bgra,crop=${wide}:${high}:0:0,setpts=(RTCTIME-${Math.round(clock * 1000)}000)/(TB*1000000)`,
       ...["-fps_mode", "vfr", "-c:v", "libx264", "-preset", "ultrafast"],
       ...["-tune", "zerolatency", "-flush_packets", "1"],
       ...["-qp", "8", "-pix_fmt", "yuv444p", out],

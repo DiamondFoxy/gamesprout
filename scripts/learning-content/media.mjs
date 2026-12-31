@@ -9,6 +9,7 @@ import portfolio from "./tutorials-portfolio.mjs";
 import publishing from "./tutorials-publishing.mjs";
 import pixels from "./tutorials-pixels.mjs";
 import speed from "./tutorials-speed.mjs";
+import bolt from "./tutorials-bolt.mjs";
 import ducks from "./tutorials-ducks.mjs";
 import art2d from "./tutorials-art-2d.mjs";
 import ownEngine from "./tutorials-engine.mjs";
@@ -103,6 +104,7 @@ const unrealPlay = photo(
 );
 
 export const media = {
+  ...mediaOfVideos("unity", bolt),
   ...mediaOfVideos("vscode", {
     ...vscode,
     ...ownEngine,
@@ -153,49 +155,6 @@ export const media = {
     ...animation,
     ...props,
   }),
-  "unity-2d-starter-path-1-s1": {
-    what: unity("u5-play"),
-    where: { unity: unity("u3b-collider-added") },
-    how: {
-      unity: {
-        steps: [
-          photo(
-            unity("u1-hub"),
-            "Type Universal 2D in the template search.",
-            "Click the Universal 2D card. It sets up the 2D renderer and 2D lights for you.",
-            "Name the project, choose a folder, then click Create project.",
-          ),
-          step(
-            photo(
-              unity("u2-square-menu"),
-              "Right-click an empty spot in the Hierarchy and open 2D Object.",
-              "Hover Sprites.",
-              "Click Square. A white square appears in the middle of the scene.",
-            ),
-            photo(
-              unity("u2b-ground"),
-              "Rename it Ground (F2). It now spans the bottom of the camera view.",
-              "In Transform set Position Y to -3 and Scale X to 12, or drag with the Rect tool.",
-            ),
-          ),
-          step(addCollider, colliderAdded),
-          step(
-            photo(
-              unity("u4-add-rigidbody"),
-              "Player sits at Y = 2 and already has a Box Collider 2D. Search Rigidbody 2D and press Enter.",
-            ),
-            photo(
-              unity("u4b-rigidbody-added"),
-              "Rigidbody 2D gives the Player gravity and mass.",
-              "Keep Body Type on Dynamic so physics can move it.",
-            ),
-          ),
-          unityPlay,
-        ],
-        video: unityVideo,
-      },
-    },
-  },
   "unreal-engine-5-blueprints-1-s1": {
     what: unreal("r5-play-blocked"),
     where: { unreal: unreal("r1c-bp-crate") },

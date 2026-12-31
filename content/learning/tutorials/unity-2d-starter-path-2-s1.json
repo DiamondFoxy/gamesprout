@@ -1,361 +1,193 @@
 {
   "id": "unity-2d-starter-path-2-s1",
   "kind": "tutorial",
-  "title": "Player Movement & Physics: Move the player with physics",
+  "title": "Player Movement & Physics: Your first script",
   "parent": "unity-2d-starter-path-2",
   "order": 1,
   "what": {
-    "goal": "Make the player move left and right with the keyboard using a physics body.",
-    "why": "Moving through the physics body keeps collisions working. Reading input every frame and applying it in the physics step gives smooth, fair movement.",
-    "result": "A player that walks left and right with A/D or the arrow keys and still falls with gravity.",
-    "image": "/learning/photo/unity/play-game-console.jpg",
+    "goal": "Write a script that moves Bolt with the arrow keys.",
+    "why": "A script tells a thing what to do. This one is short, and you will find its parts in nearly every game.",
+    "result": "Bolt walks to both sides.",
+    "image": "/learning/tasks/unity-2d-starter-path-2-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Setting Up Your First 2D Scene"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Move node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "On Key Pressed", "Add node"],
-        ["Create", "Your project", "Node", "Move", "Add node"]
-      ],
-      "panel": "Node list, Inspector and graph",
-      "image": "/learning/where/visual-node-list-inspector-and-graph.svg",
-      "notes": "",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Rigidbody 2D",
-      "breadcrumb": [
-        ["Inspector", "Add Component", "Rigidbody 2D"],
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Inspector and Project window",
-      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-      "notes": "",
+      "name": "InputAction",
+      "breadcrumb": [["Assets", "Create", "MonoBehaviour Script"]],
+      "panel": "Assets",
+      "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-1.jpg",
+      "notes": "public makes a number visible in the Inspector. So somebody who does not write scripts can change it, too.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rigidbody2D-linearVelocity.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Rigidbody2D-linearVelocity.html",
       "highlight": [
         {
-          "label": "Project window",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
+          "label": "Assets ▸ Create ▸ Folder",
+          "box": [25, 6.11, 13.36, 2.36]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Character Movement",
-      "breadcrumb": [
-        ["Content Browser", "Add", "Blueprint Class", "Character"],
-        ["Details panel", "Character Movement"]
-      ],
-      "panel": "Content Browser, Components and Details",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-character-movement?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Components",
-          "box": [0, 8.76, 15.31, 26.72]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "CharacterBody2D",
-      "breadcrumb": [
-        ["Scene dock", "+", "CharacterBody2D"],
-        ["Inspector", "Script", "New Script"]
-      ],
-      "panel": "Scene dock and Inspector",
-      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_characterbody2d.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your Platformer project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Add On Key Pressed and Move nodes.",
-          "where": "Node ▸ On Key Pressed / Move ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect On Key Pressed to Move.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Select Move and set Move value to 4.",
-          "where": "Inspector ▸ Move value",
-          "image": ""
-        },
-        {
-          "action": "Press Play and use the arrow keys.",
-          "where": "Create toolbar ▸ Play",
-          "image": "",
-          "see": "The player walks left and right."
-        }
-      ],
-      "code": {
-        "lang": "nodes",
-        "text": "On Key Pressed → Move (4)"
-      },
-      "check": "The player moves left and right and still lands on platforms.",
-      "mistakes": [
-        {
-          "problem": "The player doesn't move.",
-          "fix": "Check that On Key Pressed is connected to Move."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Select Player and check it has a Rigidbody 2D. Tick Constraints ▸ Freeze Rotation Z.",
-          "where": "Inspector ▸ Rigidbody 2D ▸ Constraints",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Make a folder with the name Scripts, and open it.",
+          "where": "Assets ▸ Create ▸ Folder",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-1.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Assets ▸ Create ▸ Folder",
+              "box": [25, 6.11, 13.36, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-2.jpg",
+              "caption": ["Scripts"]
             }
           ]
         },
         {
-          "action": "Create a script named PlayerMove.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "action": "Make a new script in it, and call it BoltMover. The name has to be right at once, because it is also written in the script.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Assets ▸ Create ▸ MonoBehaviour Script",
+              "box": [25, 10.97, 13.36, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Open it with a double click. Write the whole script. Awake finds the body of Bolt, and the action Move, which the template has made for you.",
+          "where": "Code editor ▸ BoltMover.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-4.jpg",
           "code": {
             "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class PlayerMove : MonoBehaviour\n{\n    [SerializeField] float speed = 5f;\n    Rigidbody2D body;\n    float input;\n\n    void Awake() => body = GetComponent<Rigidbody2D>();\n\n    void Update()\n    {\n        var keys = Keyboard.current;\n        input = (keys.dKey.isPressed || keys.rightArrowKey.isPressed ? 1 : 0)\n              - (keys.aKey.isPressed || keys.leftArrowKey.isPressed ? 1 : 0);\n    }\n\n    void FixedUpdate()\n    {\n        // Keep the vertical speed so gravity still works.\n        body.linearVelocity = new Vector2(input * speed, body.linearVelocity.y);\n    }\n}"
+            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class BoltMover : MonoBehaviour\n{\n    public float speed = 5;\n    Rigidbody2D body;\n    InputAction move;\n\n    void Awake()\n    {\n        body = GetComponent<Rigidbody2D>();\n        move = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void FixedUpdate()\n    {\n        float side = move.ReadValue<Vector2>().x;\n        body.linearVelocityX = side * speed;\n    }\n}"
           },
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
+              "label": "BoltMover.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-5.jpg",
+              "caption": ["Body and keys"]
             }
           ]
         },
         {
-          "action": "Drag the script onto Player.",
-          "where": "Hierarchy ▸ Player ▸ Inspector",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Look at FixedUpdate. It runs in step with the physics, 50 times in a second. It only changes the speed to the side, so falling still works.",
+          "where": "Code editor ▸ BoltMover.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-6.jpg",
           "highlight": [
             {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "The speed",
+              "box": [33.36, 64.44, 33.67, 6.11]
             }
           ]
         },
         {
-          "action": "Press Play and use A/D.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The player slides left and right and still falls.",
+          "action": "Save the script. Back in Unity, pull it onto Bolt.",
+          "where": "Project ▸ Scripts ▸ BoltMover",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-7.jpg",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "BoltMover",
+              "box": [14.77, 69.58, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-8.jpg",
+              "caption": ["Bolt"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-9.jpg",
+              "caption": ["Speed"]
+            }
+          ]
+        },
+        {
+          "action": "Save the scene, and press Play. Use the arrow keys, or A and D.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s1-10.jpg",
+          "see": "Bolt walks. Change Speed in the Inspector, and it gets faster.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
           ]
         }
       ],
-      "check": "The player moves with A/D and still falls with gravity.",
+      "check": "While the game runs, set Speed to 12. It works at once, and is forgotten when you stop. This is good for trying things out.",
       "mistakes": [
         {
-          "problem": "The player stops falling while moving.",
-          "fix": "Keep body.linearVelocity.y instead of setting Y to 0."
+          "problem": "“The script class cannot be found.”",
+          "fix": "The name of the file and the name behind class are different. Both must be BoltMover."
         },
         {
-          "problem": "InvalidOperationException about the Input class.",
-          "fix": "Use the Input System code above, or set Edit ▸ Project Settings ▸ Player ▸ Active Input Handling to Both."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create a Character Blueprint named BP_Player.",
-          "where": "Content Browser ▸ Add ▸ Blueprint Class ▸ Character",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "Select Character Movement and set Max Walk Speed to 500.",
-          "where": "Components ▸ Character Movement ▸ Details",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "Components",
-              "box": [0, 8.76, 15.31, 26.72]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "In the Event Graph, use the IA_Move action to call Add Movement Input.",
-          "where": "My Blueprint ▸ Event Graph",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "EnhancedInputAction IA_Move (Triggered)\n  → Add Movement Input (World Direction = Get Actor Right Vector, Scale = Action Value X)"
-          },
-          "highlight": [
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Set BP_Player as Default Pawn Class and press Play.",
-          "where": "World Settings ▸ GameMode Override ▸ Default Pawn Class",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        }
-      ],
-      "check": "The character walks left and right with your move keys.",
-      "mistakes": [
-        {
-          "problem": "Input does nothing.",
-          "fix": "Add the Input Mapping Context with Add Mapping Context on BeginPlay."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Replace the player with a CharacterBody2D that has a Sprite2D and CollisionShape2D.",
-          "where": "Scene dock ▸ + ▸ CharacterBody2D",
-          "image": ""
-        },
-        {
-          "action": "Attach a new script.",
-          "where": "Inspector ▸ Script ▸ New Script",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "extends CharacterBody2D\n\nconst SPEED = 300.0\n\nfunc _physics_process(delta):\n\tif not is_on_floor():\n\t\tvelocity += get_gravity() * delta\n\tvelocity.x = Input.get_axis(\"ui_left\", \"ui_right\") * SPEED\n\tmove_and_slide()"
-          }
-        },
-        {
-          "action": "Press Run Current Scene and use the arrow keys.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The player walks and lands on the ground."
-        }
-      ],
-      "check": "The player walks with the arrow keys and lands on the ground.",
-      "mistakes": [
-        {
-          "problem": "The player never falls.",
-          "fix": "Add gravity to velocity when not is_on_floor()."
+          "problem": "Nothing moves.",
+          "fix": "Click into the Game window first. And look whether the script is on Bolt, not only in the folder."
         }
       ]
     }
   },
   "questions": [
     {
-      "type": "spot",
-      "prompt": "This Unity line makes the player stop falling while it moves. What is wrong?",
+      "type": "choice",
+      "prompt": "Why does the script change linearVelocityX, and not the whole velocity?",
       "options": [
-        "It sets Y to 0 instead of keeping the current vertical speed",
-        "It uses Vector2 instead of Vector3",
-        "FixedUpdate never runs"
+        "So that gravity can still change Y",
+        "Because Y is always 0",
+        "Because it is faster to write"
       ],
       "correct": 0,
-      "explanation": "Keep body.linearVelocity.y so gravity still affects the player.",
-      "review": 2,
-      "code": "body.linearVelocity = new Vector2(input * speed, 0);"
+      "explanation": "Y belongs to falling and jumping. Setting it to 0 in each step would stop both.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find CharacterBody2D?",
+      "prompt": "In Unity, where do you find InputAction?",
       "options": [
-        "Scene dock ▸ + ▸ CharacterBody2D",
-        "Scene dock ▸ + ▸ StaticBody2D",
-        "Scene dock ▸ + ▸ Area2D"
+        "Hierarchy ▸ Right-click ▸ UI ▸ Button - TextMeshPro",
+        "Inspector ▸ Add Component ▸ Rigidbody 2D",
+        "Assets ▸ Create ▸ MonoBehaviour Script"
       ],
-      "correct": 0,
-      "explanation": "Godot: Scene dock ▸ + ▸ CharacterBody2D. It is in the Scene dock and Inspector.",
+      "correct": 2,
+      "explanation": "Unity: Assets ▸ Create ▸ MonoBehaviour Script. It is in the Assets.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Create a Character Blueprint named BP_Player.",
-        "Select Character Movement and set Max Walk Speed to 500.",
-        "In the Event Graph, use the IA_Move action to call Add Movement Input.",
-        "Set BP_Player as Default Pawn Class and press Play."
+        "Make a folder with the name Scripts, and open it.",
+        "Make a new script in it, and call it BoltMover. The name has to be right at once, because it is also written in the script.",
+        "Open it with a double click. Write the whole script. Awake finds the body of Bolt, and the action Move, which the template has made for you.",
+        "Look at FixedUpdate. It runs in step with the physics, 50 times in a second. It only changes the speed to the side, so falling still works."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Create a Character Blueprint named BP_Player. 2. Select Character Movement and set Max Walk Speed to 500. 3. In the Event Graph, use the IA_Move action to call Add Movement Input. 4. Set BP_Player as Default Pawn Class and press Play.",
+      "explanation": "In Unity: 1. Make a folder with the name Scripts, and open it. 2. Make a new script in it, and call it BoltMover. The name has to be right at once, because it is also written in the script. 3. Open it with a double click. Write the whole script. Awake finds the body of Bolt, and the action Move, which the template has made for you. 4. Look at FixedUpdate. It runs in step with the physics, 50 times in a second. It only changes the speed to the side, so falling still works.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Move a 2D character",
-    "to": "/code-lab?track=unity&exercise=unity-1"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-2-s1.zip"
 }

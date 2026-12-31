@@ -32,9 +32,16 @@ public static class Rec
         listener.Server.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
         listener.Start();
         new Thread(Listen) { IsBackground = true }.Start();
+        new Thread(() => { while (!over) { Input.StayBehind(); Thread.Sleep(15); } }) { IsBackground = true }.Start();
         AssemblyReloadEvents.beforeAssemblyReload += () => { over = true; listener.Stop(); };
         EditorApplication.update += Update;
-        Application.logMessageReceived += (text, trace, type) => { if (type is LogType.Error or LogType.Exception or LogType.Assert) errors.Add(text.Replace("\n", " / ")); };
+        Application.logMessageReceived += (text, trace, type) =>
+        {
+            if (type is not (LogType.Error or LogType.Exception or LogType.Assert)) return;
+            // The search of Unity itself stumbles now and then while it starts. This is not from the lesson.
+            if (trace.Contains("UnityEditor.Search.SearchInit")) EditorApplication.delayCall += Forget;
+            else errors.Add(text.Replace("\n", " / "));
+        };
         // The thread must end, or Unity cannot close.
         EditorApplication.quitting += () => { over = true; listener.Stop(); };
         // In the background, Unity fills the Inspector late.
@@ -70,17 +77,70 @@ public static class Rec
         }
         catch (Exception) { }
     }
+    static Job naming;
+    static string name;
+    static DateTime end;
+    /** Something new waits for its name in a field. It is written there, without any keys. */
+    static void Name()
+    {
+        string answer = null;
+        try
+        {
+            foreach (var w in Resources.FindObjectsOfTypeAll<EditorWindow>().Where(w => w.GetType().Name is "ProjectBrowser" or "SceneHierarchyWindow"))
+                foreach (var field in Fields(w, 0, new HashSet<object>()))
+                {
+                    bool Waits() => (bool)field.GetType().GetMethod("IsRenaming", All).Invoke(field, null);
+                    if (!Waits()) continue;
+                    field.GetType().GetField("m_Name", All).SetValue(field, name);
+                    for (var i = 0; i < 4 && Waits(); i++)
+                        w.SendEvent(new Event { type = EventType.KeyDown, keyCode = i % 2 == 0 ? KeyCode.Return : KeyCode.None, character = i % 2 == 0 ? '\0' : '\n' });
+                    answer = "named in " + w.GetType().Name + ", still waiting: " + Waits();
+                }
+        }
+        catch (Exception error) { answer = "error " + error.ToString().Replace("\r", "").Replace("\n", " / "); }
+        if (answer == null && DateTime.Now < end) return;
+        Input.pause = false;
+        naming.answer = answer ?? "error no field for the name";
+        naming.done.Set(); naming = null;
+    }
     static void Update()
     {
+        if (naming != null) { Name(); return; }
         while (true)
         {
             Job job;
             lock (jobs) { if (jobs.Count == 0) return; job = jobs.Dequeue(); }
-            try { job.answer = Answer(job.text.Split('\t')); }
+            var words = job.text.Split('\t');
+            if (words[0] == "new")
+            {
+                // The answer comes when the new thing has its name.
+                Input.pause = true; naming = job; name = words[2]; end = DateTime.Now.AddSeconds(4);
+                if (!EditorApplication.ExecuteMenuItem(words[1])) end = DateTime.Now;
+                return;
+            }
+            try { job.answer = Answer(words); }
             catch (Exception error) { job.answer = "error " + (error.InnerException ?? error).ToString().Replace("\n", " / ").Replace("\r", ""); }
             job.done.Set();
         }
     }
+    static UnityEngine.Object[] Pictures(string name)
+    {
+        var parts = name.Split('#');
+        return AssetDatabase.LoadAllAssetsAtPath(parts[0]).Where(x => x is Sprite && x.name.StartsWith(parts[1])).OrderBy(x => x.name).ToArray();
+    }
+    /** The fields for renaming that a window has somewhere inside */
+    static IEnumerable<object> Fields(object it, int depth, HashSet<object> seen)
+    {
+        if (it == null || depth > 5 || it is string || it.GetType().IsPrimitive || !seen.Add(it)) yield break;
+        if (it.GetType().Name.StartsWith("RenameOverlay")) { yield return it; yield break; }
+        for (var t = it.GetType(); t != null && t != typeof(object); t = t.BaseType)
+            foreach (var f in t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+            {
+                if (f.FieldType.IsPrimitive || f.FieldType.IsEnum || f.FieldType.Namespace?.StartsWith("UnityEditor") != true) continue;
+                foreach (var found in Fields(f.GetValue(it), depth + 1, seen)) yield return found;
+            }
+    }
+    static void Forget() => typeof(EditorWindow).Assembly.GetType("UnityEditor.LogEntries").GetMethod("Clear", All).Invoke(null, null);
     static void Fresh()
     {
         ActiveEditorTracker.sharedTracker.ForceRebuild();
@@ -125,6 +185,8 @@ public static class Rec
                 Window(a[1]).Repaint();
                 return list.scrollOffset.y.ToString();
             }
+            case "select": Selection.objects = Pictures(a[1]); return Selection.objects.Length.ToString();
+            case "import": AssetDatabase.ImportPackage(a[1], false); return "ok";
             case "errors": { var all = string.Join("\n", errors); errors.Clear(); return all; }
             // What the recording needs of the editor. Nothing of it is kept in the project.
             case "calm":
@@ -140,6 +202,7 @@ public static class Rec
                         var p = w.GetType().GetProperty("enterPlayModeBehavior", All);
                         p?.SetValue(w, Enum.Parse(p.PropertyType, "PlayFocused"));
                     }
+                    if (w is SceneView && !EditorApplication.isPlayingOrWillChangePlaymode) w.ShowTab();
                     // Rows with whole names instead of large pictures
                     if (w.GetType().Name == "ProjectBrowser")
                     {
@@ -157,8 +220,27 @@ public static class Rec
             // Drops something on a place of a window, as dragging does. Windows would need the real mouse for it.
             case "drop":
             {
-                UnityEngine.Object thing = a[1].StartsWith("Assets/") ? (AssetDatabase.LoadAllAssetsAtPath(a[1]).FirstOrDefault(x => x is Sprite) ?? AssetDatabase.LoadMainAssetAtPath(a[1])) : GameObject.Find(a[1]);
+                // Sheet.png#Run means all its pictures whose names begin with Run.
+                if (a[1].Contains("#"))
+                {
+                    var target = Window(a[2]);
+                    var many = Pictures(a[1]);
+                    var here = new Vector2(float.Parse(a[3], System.Globalization.CultureInfo.InvariantCulture), float.Parse(a[4], System.Globalization.CultureInfo.InvariantCulture)) - target.position.position;
+                    DragAndDrop.PrepareStartDrag(); DragAndDrop.objectReferences = many;
+                    foreach (var type in new[] { EventType.DragUpdated, EventType.DragUpdated, EventType.DragPerform, EventType.DragExited }) target.SendEvent(new Event { type = type, mousePosition = here });
+                    Fresh();
+                    return DragAndDrop.visualMode + " " + many.Length;
+                }
+                UnityEngine.Object thing = a[1].StartsWith("Assets/") ? (AssetDatabase.LoadAllAssetsAtPath(a[1]).FirstOrDefault(x => x is Sprite) ?? AssetDatabase.LoadMainAssetAtPath(a[1])) : Resources.FindObjectsOfTypeAll<GameObject>().FirstOrDefault(g => g.name == a[1] && g.scene.IsValid());
                 if (thing == null) return "error no " + a[1];
+                if (thing is GameObject made && made.scene.IsValid() && a[2] == "Project")
+                {
+                    // From the scene into a folder: this makes a prefab, and keeps the connection.
+                    var folder = typeof(ProjectWindowUtil).GetMethod("GetActiveFolderPath", All).Invoke(null, null);
+                    PrefabUtility.SaveAsPrefabAssetAndConnect(made, folder + "/" + made.name + ".prefab", InteractionMode.UserAction);
+                    Fresh();
+                    return "Copy " + folder;
+                }
                 var w = Window(a[2]); var spot = new Vector2(float.Parse(a[3], System.Globalization.CultureInfo.InvariantCulture), float.Parse(a[4], System.Globalization.CultureInfo.InvariantCulture)) - w.position.position;
                 DragAndDrop.PrepareStartDrag(); DragAndDrop.objectReferences = new[] { a[1].StartsWith("Assets/") && thing is Sprite && w is SceneView ? AssetDatabase.LoadMainAssetAtPath(a[1]) : thing };
                 DragAndDrop.paths = a[1].StartsWith("Assets/") ? new[] { a[1] } : new string[0];
@@ -190,6 +272,16 @@ public static class Rec
                 Debug.unityLogger.logEnabled = true;
                 var r = Highlighter.activeRect; var visible = Highlighter.activeVisible;
                 Highlighter.Stop();
+                // Lists are made with UI Toolkit, and that marker does not know them.
+                if (!ok && Window(a[1])?.rootVisualElement?.panel?.visualTree is { } root)
+                {
+                    var words = root.Query<TextElement>().Where(e => e.text == a[2] && e.worldBound.width > 0).First();
+                    if (words != null)
+                    {
+                        var at = words.worldBound; var line = words.parent.worldBound;
+                        return "True\tTrue\t" + Box(new Rect(Window(a[1]).position.position + new Vector2(at.x, at.y), new Vector2(Mathf.Max(at.width, line.width), at.height)));
+                    }
+                }
                 return ok + "\t" + visible + "\t" + Box(r);
             }
             // Every named or written part of the windows that use UI Toolkit.
@@ -303,6 +395,18 @@ static class Input
         for (var i = 0; i < GetMenuItemCount(menu); i++) { var s = new StringBuilder(300); GetMenuString(menu, (uint)i, s, 300, 0x400); if (s.ToString().Split('\t')[0].Replace("&", "").TrimEnd('.') == name.TrimEnd('.')) return i; }
         return -1;
     }
+    static IntPtr other;
+    static int times;
+    public static volatile bool pause;
+    /** Somebody is working at this computer. When Unity comes to the front, it goes back at once. */
+    public static void StayBehind()
+    {
+        var front = GetForegroundWindow();
+        if (front == IntPtr.Zero || pause) return;
+        GetWindowThreadProcessId(front, out var p);
+        if (p != own) other = front;
+        else if (other != IntPtr.Zero && !Menu(front)) { SetForegroundWindow(other); times++; }
+    }
     static T Until<T>(Func<T> check) where T : class { for (var i = 0; i < 100; i++) { if (check() is { } found) return found; Thread.Sleep(10); } return null; }
     [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
     [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr a, int x, int y, int w, int t, uint f);
@@ -340,6 +444,7 @@ static class Input
             case "front" when a.Length > 1: return SetForegroundWindow((IntPtr)long.Parse(a[1])).ToString();
             case "front": return GetForegroundWindow() + "\t" + Name(GetForegroundWindow());
             // Behind the windows of all other programs, without taking the keyboard
+            case "behind": return times.ToString();
             case "sink": return SetWindowPos((IntPtr)long.Parse(a[1]), (IntPtr)1, 0, 0, 0, 0, 0x13).ToString();
             // The part of the main window that shows a panel, for example ProjectBrowser
             case "view":

@@ -1,0 +1,222 @@
+{
+  "id": "unity-2d-starter-path-4-s2",
+  "kind": "tutorial",
+  "title": "Batteries and a Counter: Count and show",
+  "parent": "unity-2d-starter-path-4",
+  "order": 2,
+  "what": {
+    "goal": "Show on the screen how many batteries are collected, and how many there are.",
+    "why": "Players want to know how far they are. A number is the shortest answer.",
+    "result": "A text that says 2 / 3.",
+    "image": "/learning/tasks/unity-2d-starter-path-4-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Canvas",
+      "breadcrumb": [["GameObject", "UI", "Text - TextMeshPro"]],
+      "panel": "GameObject",
+      "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-4.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/class-CanvasScaler.html",
+      "highlight": [
+        {
+          "label": "Canvas",
+          "box": [5.16, 37.78, 13.67, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Choose GameObject, UI, Text - TextMeshPro. The first time, Unity asks for TMP Essentials. Press Import, and close the window. Call the text Batteries.",
+          "where": "GameObject ▸ UI ▸ Text - TextMeshPro",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "GameObject ▸ UI ▸ Text - TextMeshPro",
+              "box": [25.7, 30.42, 14.45, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Set Pos X to 0, and Pos Y to 150.",
+          "where": "Inspector ▸ Rect Transform ▸ Pos X, Pos Y",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Pos X",
+              "box": [85.7, 25.42, 3.91, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-3.jpg",
+              "caption": ["Pos Y"]
+            }
+          ]
+        },
+        {
+          "action": "Select Canvas, and set UI Scale Mode to Scale With Screen Size.",
+          "where": "Inspector ▸ Canvas Scaler ▸ UI Scale Mode",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Canvas",
+              "box": [5.16, 37.78, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-5.jpg",
+              "caption": ["UI Scale Mode: Scale With Screen Size"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name BatteryCounter.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-6.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 76.39, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-7.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. Awake counts all batteries by itself. Instance lets other scripts find the counter.",
+          "where": "Code editor ▸ BatteryCounter.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-8.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using TMPro;\nusing UnityEngine;\n\npublic class BatteryCounter : MonoBehaviour\n{\n    public static BatteryCounter Instance { get; private set; }\n    TMP_Text label;\n    int count, all;\n\n    public bool Complete => count == all;\n\n    void Awake()\n    {\n        Instance = this;\n        label = GetComponent<TMP_Text>();\n        all = FindObjectsByType<Battery>(FindObjectsSortMode.None).Length;\n        Show();\n    }\n\n    public void Add()\n    {\n        count++;\n        Show();\n    }\n\n    void Show() => label.text = $\"{count} / {all}\";\n}"
+          },
+          "highlight": [
+            {
+              "label": "BatteryCounter.cs",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-9.jpg",
+              "caption": ["It counts"]
+            }
+          ]
+        },
+        {
+          "action": "In Battery, tell the counter before the battery disappears.",
+          "where": "Code editor ▸ Battery.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-10.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        BatteryCounter.Instance.Add();\n        Destroy(gameObject);"
+          },
+          "highlight": [
+            {
+              "label": "Battery.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-11.jpg",
+              "caption": ["One more"]
+            }
+          ]
+        },
+        {
+          "action": "Pull BatteryCounter onto the text Batteries. Save, and press Play.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-12.jpg",
+          "see": "0 / 3, and one more with each battery.",
+          "highlight": [
+            {
+              "label": "BatteryCounter",
+              "box": [14.77, 71.53, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-4-s2-13.jpg",
+              "caption": ["Play"]
+            }
+          ]
+        }
+      ],
+      "check": "Put a fourth battery into the scene. The text says 0 / 4, and you did not change a single line.",
+      "mistakes": [
+        {
+          "problem": "“NullReferenceException” when a battery is touched.",
+          "fix": "The counter is not on the text, so Instance is empty."
+        },
+        {
+          "problem": "The text is not there.",
+          "fix": "Look at the Game window, not at the Scene window. In the Scene window, the canvas is very large."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the counter count the batteries itself?",
+      "options": [
+        "The number is right in every level",
+        "Counting is faster than writing 3",
+        "Unity does not allow numbers in scripts"
+      ],
+      "correct": 0,
+      "explanation": "A number that is written by hand is wrong as soon as the level changes.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Canvas?",
+      "options": [
+        "Window ▸ Package Manager ▸ Unity Registry ▸ Cinemachine",
+        "GameObject ▸ UI ▸ Text - TextMeshPro",
+        "Inspector ▸ ThirdPersonMove ▸ Jump Height"
+      ],
+      "correct": 1,
+      "explanation": "Unity: GameObject ▸ UI ▸ Text - TextMeshPro. It is in the GameObject.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Choose GameObject, UI, Text - TextMeshPro. The first time, Unity asks for TMP Essentials. Press Import, and close the window. Call the text Batteries.",
+        "Set Pos X to 0, and Pos Y to 150.",
+        "Select Canvas, and set UI Scale Mode to Scale With Screen Size.",
+        "In Scripts, make a script with the name BatteryCounter."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Choose GameObject, UI, Text - TextMeshPro. The first time, Unity asks for TMP Essentials. Press Import, and close the window. Call the text Batteries. 2. Set Pos X to 0, and Pos Y to 150. 3. Select Canvas, and set UI Scale Mode to Scale With Screen Size. 4. In Scripts, make a script with the name BatteryCounter.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-4-s2.zip"
+}

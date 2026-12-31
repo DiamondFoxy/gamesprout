@@ -1,14 +1,14 @@
 # Test results
 
-Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
+Run on 1 January 2027, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,297 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,314 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,496 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,520 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Unity 2D Starter Path** (checkpoint 098)
+
+- Pictures from all 16 videos were looked at, and all files were decoded without a fault. While recording, the running game was asked whether Bolt really walks, jumps, collects, gets hurt and wins. The last video starts the finished Windows program.
+- The first full browser run found a real mistake in the app: a long label on a picture made a lesson too wide on a phone of 360 pixels. Long labels now begin further left. All 16 pages of the course were measured at this width.
+- Many tests used the old first lesson, which showed four engines. They now use the first lesson of Godot 4 Fundamentals. Some expected sentences and numbers of the old lessons, and were corrected.
+- After the correction in the app, all tests ran again. 1,520 browser tests passed. One of them (on two screen sizes) was corrected after this run, and passed on its own with a new web build. The check of the real Windows app passed.
+- Not tested: Unity on macOS or Linux, other versions of Unity, and the finished game on another computer.
 
 **Multiplayer Basics** (checkpoint 097)
 

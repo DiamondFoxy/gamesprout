@@ -38,6 +38,16 @@ export function edit(out, seen) {
     then(`overlay=${x}:${y}:enable='${between(from, to)}'`, `[m${input}]`);
     input++;
   }
+  if (seen.game) {
+    const { file, box, began, from, to } = seen.game;
+    inputs.push("-i", file);
+    const [x, y, w, h] = inFilm(box);
+    chain.push(
+      `[${input}]fps=30,tpad=stop_mode=clone:stop_duration=30,scale=${w}:${h},setpts=PTS+${s(began)}/TB[game]`,
+    );
+    then(`overlay=${x}:${y}:enable='${between(from, to)}'`, "[game]");
+    input++;
+  }
   for (const { box, from, to } of seen.rings) {
     const [x, y, w, h] = inFilm(box);
     then(

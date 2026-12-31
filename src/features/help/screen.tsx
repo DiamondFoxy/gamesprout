@@ -82,7 +82,7 @@ const checklist = [
   [msg("Choose a beginner path"), "/paths"],
   [
     msg("Open a lesson and try a knowledge check"),
-    "/lesson/unity-2d-starter-path-1",
+    "/lesson/godot-4-fundamentals-1",
   ],
   [msg("Look up a term"), "/glossary"],
   [msg("Run a Code Lab exercise"), "/code-lab?track=web"],

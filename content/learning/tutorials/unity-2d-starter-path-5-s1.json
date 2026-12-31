@@ -1,0 +1,220 @@
+{
+  "id": "unity-2d-starter-path-5-s1",
+  "kind": "tutorial",
+  "title": "Moving Pictures: A flip book",
+  "parent": "unity-2d-starter-path-5",
+  "order": 1,
+  "what": {
+    "goal": "Let Bolt breathe while it stands, and run with moving legs.",
+    "why": "An animation is nothing but pictures, one after the other. When you have made it yourself once, the large tools are easy to understand.",
+    "result": "A robot that breathes and runs.",
+    "image": "/learning/tasks/unity-2d-starter-path-5-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Sprite[]",
+      "breadcrumb": [["Inspector", "Bolt Look", "Idle"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-1.jpg",
+      "notes": "Unity has a larger tool for this, the Animator. It is good for many animations that blend into each other. For a few pictures, a list is enough.",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/SpriteRenderer-sprite.html",
+      "highlight": [
+        {
+          "label": "Sprites",
+          "box": [3.2, 80.14, 9.61, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "In Sprites, open BoltSheet with the small triangle. The sheet is already cut into 12 pictures. For a sheet of your own, set Sprite Mode to Multiple, and cut it in the Sprite Editor.",
+          "where": "Project ▸ Sprites ▸ BoltSheet",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Sprites",
+              "box": [3.2, 80.14, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-2.jpg",
+              "caption": ["BoltSheet"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-3.jpg",
+              "caption": ["The pictures"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name BoltLook.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 76.39, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-5.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. Sprite[] is a list of pictures, and there are two of them.",
+          "where": "Code editor ▸ BoltLook.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-6.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class BoltLook : MonoBehaviour\n{\n    public Sprite[] idle;\n    public Sprite[] run;\n    SpriteRenderer look;\n    Rigidbody2D body;\n\n    void Awake()\n    {\n        look = GetComponent<SpriteRenderer>();\n        body = GetComponent<Rigidbody2D>();\n    }\n\n    void Update()\n    {\n        bool runs = Mathf.Abs(body.linearVelocityX) > 0.1f;\n        Sprite[] book = runs ? run : idle;\n        float speed = runs ? 12 : 5; // Pictures in a second\n        look.sprite = book[(int)(Time.time * speed) % book.Length];\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "BoltLook.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-7.jpg",
+              "caption": ["Two lists"]
+            }
+          ]
+        },
+        {
+          "action": "Look at the line with book.Length. The time chooses the picture, and % brings it back to the first one.",
+          "where": "Code editor ▸ BoltLook.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-8.jpg",
+          "highlight": [
+            {
+              "label": "The flip book",
+              "box": [33.36, 64.44, 46.02, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto Bolt, and select Bolt.",
+          "where": "Project ▸ Scripts ▸ BoltLook",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-9.jpg",
+          "highlight": [
+            {
+              "label": "BoltLook",
+              "box": [14.77, 73.33, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-10.jpg",
+              "caption": ["Bolt"]
+            }
+          ]
+        },
+        {
+          "action": "Mark Idle_0 to Idle_3 with Shift, and pull them onto the name Idle in the Inspector. Do the same with Run_0 to Run_5 and Run.",
+          "where": "Inspector ▸ Bolt Look ▸ Idle",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-11.jpg",
+          "highlight": [
+            {
+              "label": "Sprites",
+              "box": [3.2, 80.14, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-12.jpg",
+              "caption": ["4 pictures: Idle"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-13.jpg",
+              "caption": ["6 pictures: Run"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and press Play.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s1-14.jpg",
+          "see": "Bolt breathes, and its legs move when it runs.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Change the 12 to 4, and then to 30. When do the feet fit the ground best?",
+      "mistakes": [
+        {
+          "problem": "“DivideByZeroException”",
+          "fix": "One of the lists is empty. Then its Length is 0."
+        },
+        {
+          "problem": "The Inspector shows something else while I mark the pictures.",
+          "fix": "Click the small lock at the top right of the Inspector while Bolt is selected. Open it again afterwards."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A list has 4 pictures. Which one is shown when the number is 6?",
+      "options": [
+        "Number 2, because 6 % 4 is 2",
+        "None, because there are only 4",
+        "Number 4, the last one"
+      ],
+      "correct": 0,
+      "explanation": "% gives what is left after dividing. So it starts again from the beginning.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Sprite[]?",
+      "options": [
+        "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
+        "Inspector ▸ Bolt Look ▸ Idle",
+        "Code editor ▸ Click left of the line number"
+      ],
+      "correct": 1,
+      "explanation": "Unity: Inspector ▸ Bolt Look ▸ Idle. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "In Sprites, open BoltSheet with the small triangle. The sheet is already cut into 12 pictures. For a sheet of your own, set Sprite Mode to Multiple, and cut it in the Sprite Editor.",
+        "In Scripts, make a script with the name BoltLook.",
+        "Write it. Sprite[] is a list of pictures, and there are two of them.",
+        "Look at the line with book.Length. The time chooses the picture, and % brings it back to the first one."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. In Sprites, open BoltSheet with the small triangle. The sheet is already cut into 12 pictures. For a sheet of your own, set Sprite Mode to Multiple, and cut it in the Sprite Editor. 2. In Scripts, make a script with the name BoltLook. 3. Write it. Sprite[] is a list of pictures, and there are two of them. 4. Look at the line with book.Length. The time chooses the picture, and % brings it back to the first one.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-5-s1.zip"
+}

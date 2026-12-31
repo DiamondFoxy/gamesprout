@@ -1,0 +1,184 @@
+{
+  "id": "unity-2d-starter-path-5-s2",
+  "kind": "tutorial",
+  "title": "Moving Pictures: Look and jump",
+  "parent": "unity-2d-starter-path-5",
+  "order": 2,
+  "what": {
+    "goal": "Let Bolt look to the side where it goes, and give it pictures for the jump.",
+    "why": "Players believe a figure when its picture fits what it does. Two lines can be enough.",
+    "result": "Bolt turns around, and pulls up its legs in the air.",
+    "image": "/learning/tasks/unity-2d-starter-path-5-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "flipX",
+      "breadcrumb": [["Code editor", "BoltLook.cs", "flipX"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/SpriteRenderer-flipX.html",
+      "highlight": [
+        {
+          "label": "BoltLook.cs",
+          "box": [4.14, 19.44, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "In BoltLook, add a third list with the name air.",
+          "where": "Code editor ▸ BoltLook.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-1.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    public Sprite[] idle;\n    public Sprite[] run;\n    public Sprite[] air; // Up, and down"
+          },
+          "highlight": [
+            {
+              "label": "BoltLook.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-2.jpg",
+              "caption": ["Air"]
+            }
+          ]
+        },
+        {
+          "action": "At the end of Update, choose the pictures for the air. The speed says whether Bolt goes up or down.",
+          "where": "Code editor ▸ BoltLook.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        // In the air there are only two pictures.\n        if (Mathf.Abs(body.linearVelocityY) > 0.5f)\n            look.sprite = air[body.linearVelocityY > 0 ? 0 : 1];"
+          },
+          "highlight": [
+            {
+              "label": "In the air",
+              "box": [33.36, 74.03, 50.16, 18.33]
+            }
+          ]
+        },
+        {
+          "action": "Below it, turn the picture around. This only happens while Bolt runs, so it keeps looking to the last side.",
+          "where": "Code editor ▸ BoltLook.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-4.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        // Bolt looks to the side where it goes, and keeps looking there.\n        if (runs) look.flipX = body.linearVelocityX < 0;"
+          },
+          "highlight": [
+            {
+              "label": "The other side",
+              "box": [33.36, 89.31, 38.52, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Select Bolt, mark Jump_0 and Jump_1, and pull them onto the name Air.",
+          "where": "Inspector ▸ Bolt Look ▸ Air",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Bolt",
+              "box": [5.16, 20.97, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-6.jpg",
+              "caption": ["Sprites"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-7.jpg",
+              "caption": ["BoltSheet"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, run to both sides, and jump.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-5-s2-9.jpg",
+          "see": "Bolt looks where it goes, and has its own pictures in the air.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Delete if (runs) for a moment. When Bolt stops, it always looks to the right. This is why the question is there.",
+      "mistakes": [
+        {
+          "problem": "“IndexOutOfRangeException”",
+          "fix": "The list Air needs two pictures. Look at the number beside its name."
+        },
+        {
+          "problem": "Bolt trembles between two pictures while it stands.",
+          "fix": "The limit of 0.5 is missing. A body that stands still has a tiny speed now and then."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is flipX only changed while Bolt runs?",
+      "options": [
+        "So that it keeps looking to the last side when it stops",
+        "Because flipX is slow",
+        "Because it cannot turn in the air"
+      ],
+      "correct": 0,
+      "explanation": "When it stands, its speed is 0, and this says nothing about a side.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find flipX?",
+      "options": [
+        "Code editor ▸ Click left of the line number",
+        "Code editor ▸ BoltLook.cs ▸ flipX",
+        "Hierarchy ▸ Right-click ▸ Create Empty"
+      ],
+      "correct": 1,
+      "explanation": "Unity: Code editor ▸ BoltLook.cs ▸ flipX. It is in the Code editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "In BoltLook, add a third list with the name air.",
+        "At the end of Update, choose the pictures for the air. The speed says whether Bolt goes up or down.",
+        "Below it, turn the picture around. This only happens while Bolt runs, so it keeps looking to the last side.",
+        "Select Bolt, mark Jump_0 and Jump_1, and pull them onto the name Air."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. In BoltLook, add a third list with the name air. 2. At the end of Update, choose the pictures for the air. The speed says whether Bolt goes up or down. 3. Below it, turn the picture around. This only happens while Bolt runs, so it keeps looking to the last side. 4. Select Bolt, mark Jump_0 and Jump_1, and pull them onto the name Air.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-5-s2.zip"
+}

@@ -1,0 +1,199 @@
+{
+  "id": "unity-2d-starter-path-6-s1",
+  "kind": "tutorial",
+  "title": "A Danger with a Pattern: Something that rolls",
+  "parent": "unity-2d-starter-path-6",
+  "order": 1,
+  "what": {
+    "goal": "Build a roller with spikes that goes there and back, and turns as it rolls.",
+    "why": "A danger that moves in a clear pattern is fair: players can watch it, and find the right moment.",
+    "result": "A roller that watches over a part of the way.",
+    "image": "/learning/tasks/unity-2d-starter-path-6-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Mathf.PingPong",
+      "breadcrumb": [["Inspector", "Roller", "Way"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Mathf.PingPong.html",
+      "highlight": [
+        {
+          "label": "Sprites",
+          "box": [3.2, 80.14, 9.61, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Pull Roller into the scene, to 14, -2.4. Give it a Circle Collider 2D.",
+          "where": "Component ▸ Physics 2D ▸ Circle Collider 2D",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Sprites",
+              "box": [3.2, 80.14, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-2.jpg",
+              "caption": ["Roller"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-3.jpg",
+              "caption": ["Position X"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name Roller.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-6.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 76.39, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-7.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. PingPong counts from 0 to a number and back. Minus way, it goes to both sides of the start.",
+          "where": "Code editor ▸ Roller.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-8.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class Roller : MonoBehaviour\n{\n    public float way = 2;\n    public float speed = 2;\n    Vector3 start;\n\n    void Start() => start = transform.position;\n\n    void Update()\n    {\n        float before = transform.position.x;\n        // There and back again, between -way and way\n        float side = Mathf.PingPong(Time.time * speed, way * 2) - way;\n        transform.position = start + Vector3.right * side;\n        transform.Rotate(0, 0, (before - transform.position.x) * 115);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Roller.cs",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-9.jpg",
+              "caption": ["There and back"]
+            }
+          ]
+        },
+        {
+          "action": "Look at Rotate. The further it has moved, the further it turns. 115 fits a wheel with a radius of half a unit.",
+          "where": "Code editor ▸ Roller.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-10.jpg",
+          "highlight": [
+            {
+              "label": "It rolls",
+              "box": [33.36, 61.39, 48.13, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto the roller, and set Way to 3.",
+          "where": "Inspector ▸ Roller ▸ Way",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-11.jpg",
+          "highlight": [
+            {
+              "label": "Roller.cs",
+              "box": [14.77, 79.03, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-12.jpg",
+              "caption": ["Roller"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-13.jpg",
+              "caption": ["Way"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and go to the roller.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s1-14.jpg",
+          "see": "It rolls there and back, and pushes Bolt.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Set Speed to 5. Is it still fair? A good test: can somebody who has never seen it get past at the second try?",
+      "mistakes": [
+        {
+          "problem": "It slides, but does not turn.",
+          "fix": "The line with Rotate comes after the place was changed. before has to be read above it."
+        },
+        {
+          "problem": "It floats.",
+          "fix": "Its Y is wrong. The ground ends at -3, and the roller is 1.2 high. So its middle is at -2.4."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A guard should walk between two points for ever. What helps?",
+      "options": ["Mathf.PingPong", "Mathf.Max", "Destroy"],
+      "correct": 0,
+      "explanation": "It counts up and down again and again.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Mathf.PingPong?",
+      "options": [
+        "Inspector ▸ Roller ▸ Way",
+        "Assets ▸ Create ▸ MonoBehaviour Script",
+        "Project ▸ Prefabs ▸ Platform"
+      ],
+      "correct": 0,
+      "explanation": "Unity: Inspector ▸ Roller ▸ Way. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Pull Roller into the scene, to 14, -2.4. Give it a Circle Collider 2D.",
+        "In Scripts, make a script with the name Roller.",
+        "Write it. PingPong counts from 0 to a number and back. Minus way, it goes to both sides of the start.",
+        "Look at Rotate. The further it has moved, the further it turns. 115 fits a wheel with a radius of half a unit."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Pull Roller into the scene, to 14, -2.4. Give it a Circle Collider 2D. 2. In Scripts, make a script with the name Roller. 3. Write it. PingPong counts from 0 to a number and back. Minus way, it goes to both sides of the start. 4. Look at Rotate. The further it has moved, the further it turns. 115 fits a wheel with a radius of half a unit.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-6-s1.zip"
+}

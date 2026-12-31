@@ -34,8 +34,8 @@ test("Free theme presets apply instantly and survive a reload", async ({
 test("guest activity is written to IndexedDB after a lesson check", async ({
   page,
 }) => {
-  await page.goto("/#/lesson/unity-2d-starter-path-1");
-  await page.getByRole("radio", { name: /Create a 2D scene/ }).check();
+  await page.goto("/#/lesson/godot-4-fundamentals-1");
+  await page.getByRole("radio", { name: /Create a Node2D root/ }).check();
   await page.getByRole("button", { name: "Check answer", exact: true }).click();
   const read = () =>
     page.evaluate(
@@ -57,7 +57,7 @@ test("guest activity is written to IndexedDB after a lesson check", async ({
           };
         }),
     );
-  await expect.poll(read).toContain("unity-2d-starter-path-1:step:0");
+  await expect.poll(read).toContain("godot-4-fundamentals-1:step:0");
   await page.reload();
-  await expect.poll(read).toContain("unity-2d-starter-path-1:step:0");
+  await expect.poll(read).toContain("godot-4-fundamentals-1:step:0");
 });

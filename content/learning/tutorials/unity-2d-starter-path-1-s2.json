@@ -1,348 +1,156 @@
 {
   "id": "unity-2d-starter-path-1-s2",
   "kind": "tutorial",
-  "title": "Setting Up Your First 2D Scene: Test and improve",
+  "title": "Setting Up Your First 2D Scene: Falling and standing",
   "parent": "unity-2d-starter-path-1",
   "order": 2,
   "what": {
-    "goal": "Test your “make a player stand on the ground” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested make a player stand on the ground result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/play-game-console.jpg",
+    "goal": "Give the ground and the robot a body, so that Bolt falls and lands on its feet.",
+    "why": "Pictures are only paint. Physics needs bodies: one that moves, and one that stops it.",
+    "result": "Bolt falls from the sky, and stands on the ground.",
+    "image": "/learning/tasks/unity-2d-starter-path-1-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
     "prerequisites": [
-      "Setting Up Your First 2D Scene: Make a player stand on the ground"
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
     ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
+      "name": "Rigidbody 2D",
+      "breadcrumb": [["Component", "Physics 2D", "Rigidbody 2D"]],
+      "panel": "Component",
+      "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-8.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/2d-physics/rigidbody/rigidbody-2d-landing.html",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "Component ▸ Physics 2D ▸ Rigidbody 2D",
+          "box": [27.89, 29.03, 13.52, 2.36]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The player falls and stops on the ground.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The player falls and stops on the ground."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Choose output ▸ Choose input ▸ Connect nodes.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The player falls and stops on the ground.",
-      "mistakes": [
-        {
-          "problem": "The player falls through the floor.",
-          "fix": "Make sure the Collider node is in the project and run Play again."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The Player square falls and stops on the Ground square.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Pull Ground into the scene, and set its Position to 0, -4.",
+          "where": "Project ▸ Ground",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-1.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Ground",
+              "box": [14.77, 77.08, 61.64, 1.81]
             }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The Player square falls and stops on the Ground square.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-2.jpg",
+              "caption": ["Position X"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
+              "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-3.jpg",
+              "caption": ["Position Y"]
+            }
+          ]
+        },
+        {
+          "action": "Give it a body: choose Component, Physics 2D, Box Collider 2D.",
+          "where": "Component ▸ Physics 2D ▸ Box Collider 2D",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Component ▸ Physics 2D ▸ Box Collider 2D",
+              "box": [27.89, 32.36, 13.52, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Select Bolt, and add a Capsule Collider 2D. Set the X of its Size to 0.7, which is as wide as the robot.",
+          "where": "Component ▸ Physics 2D ▸ Capsule Collider 2D",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Bolt",
+              "box": [5.16, 22.78, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-6.jpg",
+              "caption": ["Component ▸ Physics 2D ▸ Capsule Collider 2D"]
             },
             {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-7.jpg",
+              "caption": ["Size X"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Add Component ▸ Rigidbody 2D.",
-          "where": "Inspector ▸ Add Component ▸ Rigidbody 2D",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Add a Rigidbody 2D. Now gravity pulls at Bolt. Set the Y of its Position to 2, so you can see it fall.",
+          "where": "Component ▸ Physics 2D ▸ Rigidbody 2D",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-8.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Component ▸ Physics 2D ▸ Rigidbody 2D",
+              "box": [27.89, 29.03, 13.52, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-9.jpg",
+              "caption": ["Position Y"]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
+          "action": "In the Rigidbody 2D, open Constraints, and switch on Freeze Rotation.",
+          "where": "Inspector ▸ Rigidbody 2D ▸ Constraints ▸ Freeze Rotation",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-10.jpg",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Constraints",
+              "box": [76.8, 85.14, 6.8, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-11.jpg",
+              "caption": ["Freeze Rotation"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and press Play.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s2-12.jpg",
+          "see": "Bolt falls, and lands on its feet.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
           ]
         }
       ],
-      "check": "The Player square falls and stops on the Ground square.",
+      "check": "Take the Box Collider 2D of the ground away for a moment: switch off the box beside its name. Bolt falls through the ground. Switch it on again.",
       "mistakes": [
         {
-          "problem": "The player falls through the ground.",
-          "fix": "Both objects need a 2D collider, and Ground's Is Trigger must be off."
+          "problem": "Bolt falls through the ground.",
+          "fix": "One of both has no collider. Or you took a collider without 2D in its name. Those only work with each other."
         },
         {
-          "problem": "Nothing falls.",
-          "fix": "Add a Rigidbody 2D to the Player and keep Body Type on Dynamic."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The falling cube stops on the floor cube.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The falling cube stops on the floor cube.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel ▸ Physics ▸ Simulate Physics.",
-          "where": "Details panel ▸ Physics ▸ Simulate Physics",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The falling cube stops on the floor cube.",
-      "mistakes": [
-        {
-          "problem": "The cube floats.",
-          "fix": "Tick Simulate Physics on the falling cube, not on the floor."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The RigidBody2D falls and stops on the StaticBody2D.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The RigidBody2D falls and stops on the StaticBody2D."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Scene dock ▸ + ▸ RigidBody2D.",
-          "where": "Scene dock ▸ + ▸ RigidBody2D",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The RigidBody2D falls and stops on the StaticBody2D.",
-      "mistakes": [
-        {
-          "problem": "The body falls through.",
-          "fix": "Each body needs a CollisionShape2D child with a Shape assigned."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The ground falls, too.",
+          "fix": "It has a Rigidbody 2D. Only things that move need one."
         }
       ]
     }
@@ -350,45 +158,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In our Visual Editor, what should you see when “make a player stand on the ground” works?",
+      "prompt": "A stone wall should stop the player, and never move. What does it need?",
       "options": [
-        "The player falls through the floor.",
-        "The player falls and stops on the ground.",
-        "Each coin adds 1 once and then disappears."
+        "Only a Collider 2D",
+        "Only a Rigidbody 2D",
+        "Neither of them"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The player falls and stops on the ground.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Unreal, where do you start a test run?",
-      "options": [
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play"
-      ],
-      "correct": 2,
-      "explanation": "Unreal: Level Editor toolbar ▸ Play (Play In Editor).",
+      "correct": 0,
+      "explanation": "The collider stops others. Without a Rigidbody 2D, it stays where it is.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Unity, where do you find Rigidbody 2D?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Component ▸ Physics 2D ▸ Rigidbody 2D",
+        "Assets ▸ Create ▸ MonoBehaviour Script",
+        "Project ▸ Prefabs ▸ Platform"
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "Unity: Component ▸ Physics 2D ▸ Rigidbody 2D. It is in the Component.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Pull Ground into the scene, and set its Position to 0, -4.",
+        "Give it a body: choose Component, Physics 2D, Box Collider 2D.",
+        "Select Bolt, and add a Capsule Collider 2D. Set the X of its Size to 0.7, which is as wide as the robot.",
+        "Add a Rigidbody 2D. Now gravity pulls at Bolt. Set the Y of its Position to 2, so you can see it fall."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Pull Ground into the scene, and set its Position to 0, -4. 2. Give it a body: choose Component, Physics 2D, Box Collider 2D. 3. Select Bolt, and add a Capsule Collider 2D. Set the X of its Size to 0.7, which is as wide as the robot. 4. Add a Rigidbody 2D. Now gravity pulls at Bolt. Set the Y of its Position to 2, so you can see it fall.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Open the Platformer template",
-    "to": "/create"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-1-s2.zip"
 }

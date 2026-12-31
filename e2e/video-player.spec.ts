@@ -210,7 +210,7 @@ test("the video of a task uses the same player", async ({ page }, info) => {
     localStorage.setItem("gamedev:engine-guide", "unity"),
   );
   await page.goto("/#/lesson/unity-2d-starter-path-1");
-  const player = page.locator(".task-video .video-player");
+  const player = page.locator(".video-box .video-player");
   await player.scrollIntoViewIfNeeded();
   await expect(player.getByLabel("Speed")).toBeVisible();
   await player.getByRole("button", { name: "Play", exact: true }).click();

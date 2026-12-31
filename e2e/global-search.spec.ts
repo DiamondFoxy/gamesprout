@@ -11,12 +11,12 @@ test("global search opens the exact step without sign-in", async ({ page }) => {
   const dialog = page.getByRole("dialog", { name: "Search the app" });
   const field = dialog.getByRole("combobox");
   await dialog.getByRole("button", { name: "Steps", exact: true }).click();
-  await field.fill("setting up your first 2d scene twice");
+  await field.fill("build a node tree twice");
   await expect(
     dialog.getByRole("option", { name: /Review your result/ }).first(),
   ).toBeVisible();
   await field.press("Enter");
-  await expect(page).toHaveURL(/unity-2d-starter-path-1\?step=2$/);
+  await expect(page).toHaveURL(/godot-4-fundamentals-1\?step=2$/);
   await expect(
     page.getByRole("heading", { name: "Review your result", exact: true }),
   ).toBeVisible();

@@ -1,363 +1,162 @@
 {
   "id": "unity-2d-starter-path-1-s1",
   "kind": "tutorial",
-  "title": "Setting Up Your First 2D Scene: Make a player stand on the ground",
+  "title": "Setting Up Your First 2D Scene: Pictures in the scene",
   "parent": "unity-2d-starter-path-1",
   "order": 1,
   "what": {
-    "goal": "Make a 2D scene where a player sprite lands and stands on a ground platform.",
-    "why": "Every 2D game starts with something visible that obeys physics. Separating the picture (sprite) from the solid shape (collider) is the idea you will reuse in every level.",
-    "result": "A scene with a player square that falls and stops on a ground bar when you press Play.",
-    "image": "/learning/unity/u5-play.jpg",
+    "goal": "Pull a night sky and a robot into an empty scene, and see them in the game.",
+    "why": "Everything in a Unity game lies in a scene. Whoever knows how things get there, and who lies in front of whom, can build any level.",
+    "result": "Bolt, a small robot, in front of a city at night.",
+    "image": "/learning/tasks/unity-2d-starter-path-1-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Collider node",
-      "breadcrumb": [
-        ["Create", "Platformer"],
-        ["Create", "Your project", "Node", "Collider", "Add node"]
-      ],
-      "panel": "Create toolbar, Node list and Inspector",
-      "image": "/learning/where/visual-create-toolbar-node-list-and-inspector.svg",
-      "notes": "",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Box Collider 2D",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "2D Object", "Sprites", "Square"],
-        ["Inspector", "Add Component", "Box Collider 2D"]
-      ],
-      "panel": "Hierarchy and Inspector",
-      "image": "/learning/unity/u3b-collider-added.jpg",
+      "name": "Order in Layer",
+      "breadcrumb": [["Inspector", "Sprite Renderer", "Order in Layer"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-2d-starter-path-1-s1-5.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/collider/box-collider/box-collider-2d-reference.html"
-    },
-    "unreal": {
-      "available": true,
-      "name": "Box Collision",
-      "breadcrumb": [
-        ["Content Browser", "Add", "Blueprint Class", "Actor"],
-        ["Components", "Add", "Box Collision"]
-      ],
-      "panel": "Content Browser, Components and Details",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
-      "notes": "Unreal has no built-in 2D template in 5.4. Use a side view with cubes, or Paper2D for sprites.",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview?application_version=5.4",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/sprite/renderer/renderer-landing.html",
       "highlight": [
         {
-          "label": "Components",
-          "box": [0, 8.76, 15.31, 26.72]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
+          "label": "Order in Layer",
+          "box": [85.7, 57.92, 13.98, 2.08]
         }
       ]
-    },
-    "godot": {
-      "available": true,
-      "name": "CollisionShape2D",
-      "breadcrumb": [
-        ["Scene dock", "+", "StaticBody2D"],
-        ["Scene dock", "+", "CollisionShape2D"]
-      ],
-      "panel": "Scene dock and Inspector",
-      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/physics/physics_introduction.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open Create and choose the Platformer template.",
-          "where": "Create ▸ Platformer",
-          "image": "",
-          "see": "A player and ground appear in the scene preview."
-        },
-        {
-          "action": "Add a Gravity node and a Collider node.",
-          "where": "Node ▸ Gravity / Collider ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect On Start to Gravity.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Press Play and watch the player land.",
-          "where": "Create toolbar ▸ Play",
-          "image": "",
-          "see": "The player stops on the ground instead of falling off the screen."
-        }
-      ],
-      "code": {
-        "lang": "nodes",
-        "text": "On Start → Gravity\nPlayer + Collider → stands on Ground"
-      },
-      "check": "The player falls and stops on the ground.",
-      "mistakes": [
-        {
-          "problem": "The player falls through the floor.",
-          "fix": "Make sure the Collider node is in the project and run Play again."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Create a project from the Universal 2D template.",
-          "where": "Unity Hub ▸ New project ▸ Universal 2D",
-          "image": "/learning/unity/u1-hub.jpg",
-          "caption": [
-            "Type Universal 2D in the template search.",
-            "Click the Universal 2D card. It sets up the 2D renderer and 2D lights for you.",
-            "Name the project, choose a folder, then click Create project."
-          ]
-        },
-        {
-          "action": "Create a square sprite, rename it Ground and stretch it wide with the Rect tool.",
-          "where": "Hierarchy ▸ Right-click ▸ 2D Object ▸ Sprites ▸ Square",
-          "image": "/learning/unity/u2-square-menu.jpg",
-          "caption": [
-            "Right-click an empty spot in the Hierarchy and open 2D Object.",
-            "Hover Sprites.",
-            "Click Square. A white square appears in the middle of the scene."
-          ],
-          "more": [
-            {
-              "image": "/learning/unity/u2b-ground.jpg",
-              "caption": [
-                "Rename it Ground (F2). It now spans the bottom of the camera view.",
-                "In Transform set Position Y to -3 and Scale X to 12, or drag with the Rect tool."
-              ]
-            }
-          ]
-        },
-        {
-          "action": "Add a Box Collider 2D to Ground.",
-          "where": "Inspector ▸ Add Component ▸ Box Collider 2D",
-          "image": "/learning/unity/u3-add-collider.jpg",
-          "caption": [
-            "With the object selected, click Add Component and type Box Collider 2D. Press Enter."
-          ],
-          "more": [
-            {
-              "image": "/learning/unity/u3b-collider-added.jpg",
-              "caption": [
-                "The Box Collider 2D appears in the Inspector; its size matches the sprite.",
-                "Leave Is Trigger unchecked so the ground is solid."
-              ]
-            }
-          ]
-        },
-        {
-          "action": "Create a second square named Player above the ground. Add Box Collider 2D and Rigidbody 2D.",
-          "where": "Inspector ▸ Add Component ▸ Rigidbody 2D",
-          "image": "/learning/unity/u4-add-rigidbody.jpg",
-          "caption": [
-            "Player sits at Y = 2 and already has a Box Collider 2D. Search Rigidbody 2D and press Enter."
-          ],
-          "more": [
-            {
-              "image": "/learning/unity/u4b-rigidbody-added.jpg",
-              "caption": [
-                "Rigidbody 2D gives the Player gravity and mass.",
-                "Keep Body Type on Dynamic so physics can move it."
-              ]
-            }
-          ]
-        },
-        {
-          "action": "Press Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/unity/u5-play.jpg",
-          "see": "Player falls and stops on Ground.",
-          "caption": [
-            "The Player fell from Y = 2 and now rests on the ground.",
-            "Ground's collider stopped it. Press Play again to leave Play mode."
-          ]
-        }
-      ],
-      "code": {
-        "lang": "csharp",
-        "text": "// Optional: check the setup from code\nvar body = GetComponent<Rigidbody2D>();\nDebug.Log(body.bodyType); // Dynamic"
-      },
-      "check": "The Player square falls and stops on the Ground square.",
-      "mistakes": [
-        {
-          "problem": "The player falls through the ground.",
-          "fix": "Both objects need a 2D collider, and Ground's Is Trigger must be off."
-        },
-        {
-          "problem": "Nothing falls.",
-          "fix": "Add a Rigidbody 2D to the Player and keep Body Type on Dynamic."
-        }
-      ],
-      "video": {
-        "src": "/learning/video/unity-player-lands.mp4",
-        "poster": "/learning/video/unity-player-lands.jpg",
-        "caption": "Unity enters Play mode. The Player square drops from Y = 2 and stops on top of the Ground because both have a Box Collider 2D."
-      }
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create a project from Games ▸ Blank.",
-          "where": "Unreal Project Browser ▸ Games ▸ Blank",
-          "image": "/learning/photo/unreal/project-browser.jpg",
+          "action": "Open the project, and look around. The Hierarchy shows what is in the scene, and the Project window shows the files. Click the folder Sprites.",
+          "where": "Project ▸ Assets ▸ Sprites",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s1-1.jpg",
           "highlight": [
             {
-              "label": "New Project (Project Browser)",
-              "box": [20.94, 11.14, 58.01, 76.01]
+              "label": "Sprites",
+              "box": [17.58, 67.08, 2.89, 2.36]
             }
           ]
         },
         {
-          "action": "Drag a Cube from Place Actors into the level and scale it into a wide floor.",
-          "where": "Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
+          "action": "Pull Night from the Project window into the Scene window.",
+          "where": "Project ▸ Night",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s1-2.jpg",
           "highlight": [
             {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
+              "label": "Night",
+              "box": [14.77, 79.03, 61.64, 1.81]
+            }
+          ]
+        },
+        {
+          "action": "In the Inspector, set Position to 0, 0. Set Order in Layer to -10. Smaller numbers lie further behind.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Position X",
+              "box": [86.95, 22.92, 3.2, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-1-s1-4.jpg",
+              "caption": ["Position Y"]
             },
             {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
+              "image": "/learning/photo/unity/unity-2d-starter-path-1-s1-5.jpg",
+              "caption": ["Order in Layer"]
             }
           ]
         },
         {
-          "action": "Add a second Cube above it. In Details, tick Simulate Physics.",
-          "where": "Details panel ▸ Physics ▸ Simulate Physics",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Pull Bolt into the scene, too.",
+          "where": "Project ▸ Bolt",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s1-6.jpg",
           "highlight": [
             {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
+              "label": "Bolt",
+              "box": [14.77, 71.53, 61.64, 1.81]
             }
           ]
         },
         {
-          "action": "Press Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The upper cube falls and stops on the floor.",
+          "action": "Save with Ctrl+S, and press Play.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-1-s1-7.jpg",
+          "see": "The Game window shows Bolt in front of the city. Press Play again to stop.",
           "highlight": [
             {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
           ]
         }
       ],
-      "code": {
-        "lang": "blueprint",
-        "text": "Static Mesh Component → Set Simulate Physics (true)"
-      },
-      "check": "The falling cube stops on the floor cube.",
+      "check": "Set Order in Layer of Bolt to -20. It disappears behind the night. Then set it back to 0.",
       "mistakes": [
         {
-          "problem": "The cube floats.",
-          "fix": "Tick Simulate Physics on the falling cube, not on the floor."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Create a scene with a Node2D root.",
-          "where": "Scene ▸ New Scene ▸ 2D Scene",
-          "image": ""
+          "problem": "Bolt cannot be seen in the game.",
+          "fix": "It is outside of the white frame, which is what the camera sees. Or its Order in Layer is smaller than the one of Night."
         },
         {
-          "action": "Add a StaticBody2D named Ground with a CollisionShape2D child. Set Shape to New RectangleShape2D.",
-          "where": "Scene dock ▸ + ▸ StaticBody2D",
-          "image": ""
-        },
-        {
-          "action": "Add a RigidBody2D named Player with a Sprite2D and a CollisionShape2D child.",
-          "where": "Scene dock ▸ + ▸ RigidBody2D",
-          "image": ""
-        },
-        {
-          "action": "Press Run Current Scene.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The player falls and stops on the ground shape."
-        }
-      ],
-      "code": {
-        "lang": "gdscript",
-        "text": "# Optional check on the Player\nfunc _ready():\n\tprint(\"Player mass: \", mass)"
-      },
-      "check": "The RigidBody2D falls and stops on the StaticBody2D.",
-      "mistakes": [
-        {
-          "problem": "The body falls through.",
-          "fix": "Each body needs a CollisionShape2D child with a Shape assigned."
+          "problem": "My changes are gone after the game.",
+          "fix": "You made them while the game was running. Unity forgets these. Stop first, and then change something."
         }
       ]
     }
   },
   "questions": [
     {
-      "type": "truefalse",
-      "prompt": "True or false: the sprite alone stops the player from falling through the ground.",
-      "options": ["True", "False"],
-      "correct": 1,
-      "explanation": "A sprite only draws the picture. A collider (and a physics body) makes it solid.",
+      "type": "choice",
+      "prompt": "A tree should stand in front of the house. The house has the order 2. What does the tree get?",
+      "options": ["3", "1", "-2"],
+      "correct": 0,
+      "explanation": "Larger numbers lie further in front.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Box Collider 2D?",
+      "prompt": "In Unity, where do you find Order in Layer?",
       "options": [
-        "Inspector ▸ Add Component ▸ Box Collider 2D",
-        "Hierarchy ▸ Right-click ▸ 2D Object ▸ Sprites ▸ Circle",
-        "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube"
+        "Inspector ▸ Sprite Renderer ▸ Order in Layer",
+        "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
+        "Assets ▸ Create ▸ MonoBehaviour Script"
       ],
       "correct": 0,
-      "explanation": "Unity: Inspector ▸ Add Component ▸ Box Collider 2D. It is in the Hierarchy and Inspector.",
+      "explanation": "Unity: Inspector ▸ Sprite Renderer ▸ Order in Layer. It is in the Inspector.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Godot steps in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Create a scene with a Node2D root.",
-        "Add a StaticBody2D named Ground with a CollisionShape2D child. Set Shape to New RectangleShape2D.",
-        "Add a RigidBody2D named Player with a Sprite2D and a CollisionShape2D child.",
-        "Press Run Current Scene."
+        "Open the project, and look around. The Hierarchy shows what is in the scene, and the Project window shows the files. Click the folder Sprites.",
+        "Pull Night from the Project window into the Scene window.",
+        "In the Inspector, set Position to 0, 0. Set Order in Layer to -10. Smaller numbers lie further behind.",
+        "Pull Bolt into the scene, too."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Create a scene with a Node2D root. 2. Add a StaticBody2D named Ground with a CollisionShape2D child. Set Shape to New RectangleShape2D. 3. Add a RigidBody2D named Player with a Sprite2D and a CollisionShape2D child. 4. Press Run Current Scene.",
+      "explanation": "In Unity: 1. Open the project, and look around. The Hierarchy shows what is in the scene, and the Project window shows the files. Click the folder Sprites. 2. Pull Night from the Project window into the Scene window. 3. In the Inspector, set Position to 0, 0. Set Order in Layer to -10. Smaller numbers lie further behind. 4. Pull Bolt into the scene, too.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Open the Platformer template",
-    "to": "/create"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-1-s1.zip"
 }

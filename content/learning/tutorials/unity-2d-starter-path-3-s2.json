@@ -1,350 +1,177 @@
 {
   "id": "unity-2d-starter-path-3-s2",
   "kind": "tutorial",
-  "title": "Collectible Coins & Prefabs: Test and improve",
+  "title": "Platforms & Prefabs: A camera that follows",
   "parent": "unity-2d-starter-path-3",
   "order": 2,
   "what": {
-    "goal": "Test your “make a collectible coin” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested make a collectible coin result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/play-game-console.jpg",
+    "goal": "Make the level longer, and let the camera follow Bolt softly.",
+    "why": "Most games are larger than the screen. A camera that follows too hard makes people dizzy, so it should brake softly.",
+    "result": "A level of two screens, and a camera that glides along.",
+    "image": "/learning/tasks/unity-2d-starter-path-3-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Collectible Coins & Prefabs: Make a collectible coin"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
+      "name": "LateUpdate",
+      "breadcrumb": [["Code editor", "CameraFollow.cs", "LateUpdate"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Vector3.SmoothDamp.html",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "Ground",
+          "box": [5.16, 24.58, 13.67, 1.81]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Each coin adds 1 once and then disappears.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "Each coin adds 1 once and then disappears."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Choose output ▸ Choose input ▸ Connect nodes.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Each coin adds 1 once and then disappears.",
-      "mistakes": [
-        {
-          "problem": "The score keeps rising.",
-          "fix": "Connect Destroy so the coin can only be collected once."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Touching a coin logs a higher score once and removes that coin.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Select Ground, duplicate it with Ctrl+D, and set the X of the new one to 20.",
+          "where": "Edit ▸ Duplicate",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-1.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Ground",
+              "box": [5.16, 24.58, 13.67, 1.81]
             }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Touching a coin logs a higher score once and removes that coin.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-2.jpg",
+              "caption": ["Edit ▸ Duplicate"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-3.jpg",
+              "caption": ["Position X"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Hierarchy ▸ drag ▸ Project window.",
-          "where": "Hierarchy ▸ drag ▸ Project window",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "action": "In the Hierarchy, pull Night onto Main Camera. It is a child now, and goes wherever the camera goes.",
+          "where": "Hierarchy ▸ Night",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-4.jpg",
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Night",
+              "box": [5.16, 20.97, 13.67, 1.81]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
+          "action": "In the folder Scripts, make a script with the name CameraFollow.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-5.jpg",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Scripts",
+              "box": [3.2, 76.39, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-6.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write the script. Mathf.Max stops the camera at 0, so nobody sees the empty part on the left.",
+          "where": "Code editor ▸ CameraFollow.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-7.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class CameraFollow : MonoBehaviour\n{\n    public Transform target;\n    public float time = 0.25f;\n    Vector3 speed;\n\n    // LateUpdate runs after everybody has moved.\n    void LateUpdate()\n    {\n        Vector3 goal = new(Mathf.Max(0, target.position.x), 0, -10);\n        transform.position = Vector3.SmoothDamp(transform.position, goal, ref speed, time);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "CameraFollow.cs",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-8.jpg",
+              "caption": ["Softly"]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto Main Camera. Select the camera, and pull Bolt from the Hierarchy into the field Target.",
+          "where": "Inspector ▸ Camera Follow ▸ Target",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-9.jpg",
+          "highlight": [
+            {
+              "label": "CameraFollow",
+              "box": [14.77, 71.53, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-10.jpg",
+              "caption": ["Main Camera"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-11.jpg",
+              "caption": ["Target"]
+            }
+          ]
+        },
+        {
+          "action": "Select Bolt, and set Interpolate to Interpolate. The body moves 50 times in a second, and Unity fills in the pictures between.",
+          "where": "Inspector ▸ Rigidbody 2D ▸ Interpolate",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-12.jpg",
+          "highlight": [
+            {
+              "label": "Bolt",
+              "box": [5.16, 20.97, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-13.jpg",
+              "caption": ["Interpolate: Interpolate"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and walk to the right.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-3-s2-14.jpg",
+          "see": "The camera follows, and the moon stays in its place.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
           ]
         }
       ],
-      "check": "Touching a coin logs a higher score once and removes that coin.",
+      "check": "Set Time of the camera to 0, and then to 1. At 0 it is stiff, and at 1 it is late. Good values are often between 0.1 and 0.3.",
       "mistakes": [
         {
-          "problem": "OnTriggerEnter2D never runs.",
-          "fix": "Tick Is Trigger on the coin and make sure the Player has a Rigidbody 2D."
+          "problem": "“UnassignedReferenceException: target”",
+          "fix": "The field Target is empty. Pull Bolt into it."
         },
         {
-          "problem": "Nothing happens on touch.",
-          "fix": "Set the Player's Tag to Player."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Each coin disappears and adds score once.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Each coin disappears and adds score once.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel ▸ Events ▸ On Component Begin Overlap.",
-          "where": "Details panel ▸ Events ▸ On Component Begin Overlap",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Each coin disappears and adds score once.",
-      "mistakes": [
-        {
-          "problem": "The overlap never fires.",
-          "fix": "Set the sphere's Collision Presets to OverlapAllDynamic and keep Generate Overlap Events on."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Coins vanish when touched and emit collected once.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Coins vanish when touched and emit collected once."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Scene dock ▸ Instantiate Child Scene (chain icon).",
-          "where": "Scene dock ▸ Instantiate Child Scene (chain icon)",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "Coins vanish when touched and emit collected once.",
-      "mistakes": [
-        {
-          "problem": "body_entered never fires.",
-          "fix": "Check the Coin's Collision Mask includes the player's layer."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Everything is blue.",
+          "fix": "The Z of the camera is 0. It has to stand in front of the scene, at -10."
         }
       ]
     }
@@ -352,45 +179,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “make a collectible coin” works?",
+      "prompt": "Why does the camera move in LateUpdate?",
       "options": [
-        "body_entered never fires.",
-        "Coins vanish when touched and emit collected once.",
-        "The player respawns at the checkpoint."
+        "Because Bolt has already moved then",
+        "Because it needs less power",
+        "Because Update is forbidden for cameras"
       ],
-      "correct": 1,
-      "explanation": "Expected result: Coins vanish when touched and emit collected once.",
-      "review": 3
+      "correct": 0,
+      "explanation": "Otherwise the camera sometimes looks at the place of the last picture, and trembles.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In Unity, where do you find LateUpdate?",
       "options": [
-        "Toolbar ▸ Play",
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play"
+        "GameObject ▸ Light ▸ Spot Light 2D",
+        "Code editor ▸ Door.cs ▸ LoadScene",
+        "Code editor ▸ CameraFollow.cs ▸ LateUpdate"
       ],
-      "correct": 0,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Unity: Code editor ▸ CameraFollow.cs ▸ LateUpdate. It is in the Code editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Select Ground, duplicate it with Ctrl+D, and set the X of the new one to 20.",
+        "In the Hierarchy, pull Night onto Main Camera. It is a child now, and goes wherever the camera goes.",
+        "In the folder Scripts, make a script with the name CameraFollow.",
+        "Write the script. Mathf.Max stops the camera at 0, so nobody sees the empty part on the left."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Unity: 1. Select Ground, duplicate it with Ctrl+D, and set the X of the new one to 20. 2. In the Hierarchy, pull Night onto Main Camera. It is a child now, and goes wherever the camera goes. 3. In the folder Scripts, make a script with the name CameraFollow. 4. Write the script. Mathf.Max stops the camera at 0, so nobody sees the empty part on the left.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Collect a coin",
-    "to": "/code-lab?track=unity&exercise=unity-2"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-3-s2.zip"
 }

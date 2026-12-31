@@ -42,6 +42,7 @@ import * as firstGame from "./first-game.mjs";
 import jumping from "../videos/godot/lessons/godot-4-fundamentals-3-s1.mjs";
 import clicking from "../videos/godot/lessons/godot-4-fundamentals-2-s1.mjs";
 import * as props from "./props.mjs";
+import { unityProjects } from "./unity-projects.mjs";
 import * as light3d from "./light-3d.mjs";
 import gdscript from "../videos/godot/lessons/gdscript-for-beginners.mjs";
 
@@ -83,6 +84,8 @@ const use = {
     "Unpack this ZIP. The first folder holds the sounds a task begins with, and the\nsecond one the result. In Audacity choose File > Import > Audio.",
   planner:
     "Unpack this ZIP. In the app, open the Game Planner and choose the tab Editor. Below the\npaper, choose Open a draw.io file. The same files open in draw.io, too.",
+  unity:
+    "Unpack this ZIP. In Unity Hub choose Add > Add project from disk, and choose one of\nthe two folders. The first start takes a few minutes, because Unity prepares all files.",
   vscode:
     "Unpack this ZIP. In VS Code choose File > Open Folder and open one of the two\nfolders.",
 };
@@ -234,6 +237,9 @@ for (const [task, { start, finished }] of Object.entries(luauPlaces))
     finished: { "game.rbxlx": finished },
     use: use.roblox,
   };
+for (const course of ["unity-2d-starter-path"])
+  for (const [task, project] of Object.entries(unityProjects(course)))
+    tasks[`${course}-${task}`] = { ...project, use: use.unity };
 for (const file of readdirSync(lessons)) {
   const made = (await import(new URL(file, lessons))).default;
   const id = file.replace(".mjs", "");

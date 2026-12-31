@@ -543,7 +543,7 @@ export const termPhotos = {
 
 // Course results. Godot 4 Fundamentals keeps its drawing: Godot was not captured.
 export const coursePhotos = {
-  "unity-2d-starter-path": u("play-game-console"),
+  "unity-2d-starter-path": "/learning/tasks/unity-2d-starter-path-8-s1.jpg",
   "unreal-engine-5-blueprints": r("event-graph"),
   "game-design-basics": "/learning/tasks/game-design-basics-3-s2.jpg",
   "2d-game-art-animation": "/learning/tasks/2d-game-art-animation-8-s2.jpg",

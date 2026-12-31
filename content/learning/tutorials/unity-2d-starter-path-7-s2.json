@@ -1,0 +1,231 @@
+{
+  "id": "unity-2d-starter-path-7-s2",
+  "kind": "tutorial",
+  "title": "Light and Sparks: Sparks as a reward",
+  "parent": "unity-2d-starter-path-7",
+  "order": 2,
+  "what": {
+    "goal": "Let sparks fly when a battery is collected.",
+    "why": "A good answer to a good action makes people smile. Experts call this juice.",
+    "result": "Fourteen sparks for each battery.",
+    "image": "/learning/tasks/unity-2d-starter-path-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Particle System",
+      "breadcrumb": [["GameObject", "Effects", "Particle System"]],
+      "panel": "GameObject",
+      "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/class-ParticleSystem.html",
+      "highlight": [
+        {
+          "label": "GameObject ▸ Effects ▸ Particle System",
+          "box": [25.7, 18.19, 14.77, 2.36]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Choose GameObject, Effects, Particle System, and call it Sparks.",
+          "where": "GameObject ▸ Effects ▸ Particle System",
+          "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "GameObject ▸ Effects ▸ Particle System",
+              "box": [25.7, 18.19, 14.77, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Set Duration to 0.1, and switch off Looping.",
+          "where": "Inspector ▸ Particle System ▸ Duration, Looping",
+          "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Duration",
+              "box": [85.16, 40.14, 13.44, 1.53]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-3.jpg",
+              "caption": ["Looping"]
+            }
+          ]
+        },
+        {
+          "action": "Set Start Lifetime to 0.6, Start Size to 0.2, and Gravity Modifier to 1.",
+          "where": "Inspector ▸ Particle System ▸ Start Lifetime",
+          "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Start Lifetime",
+              "box": [85.16, 47.22, 12.58, 1.53]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-5.jpg",
+              "caption": ["Start Size"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-6.jpg",
+              "caption": ["Gravity Modifier"]
+            }
+          ]
+        },
+        {
+          "action": "Set Stop Action to Destroy. So nothing stays behind.",
+          "where": "Inspector ▸ Particle System ▸ Stop Action",
+          "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Stop Action: Destroy",
+              "box": [85.31, 69.31, 8.52, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Pull Sparks into the folder Prefabs, and delete the one in the scene.",
+          "where": "Project ▸ Prefabs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "Prefabs",
+              "box": [3.2, 72.64, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-9.jpg",
+              "caption": ["Sparks as a prefab"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-10.jpg",
+              "caption": ["Sparks"]
+            }
+          ]
+        },
+        {
+          "action": "In Battery, add the field sparks, and one line that makes them. Emit throws 14 at once.",
+          "where": "Code editor ▸ Battery.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-12.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class Battery : MonoBehaviour\n{\n    public ParticleSystem sparks;\n\n    void OnTriggerEnter2D(Collider2D other)\n    {\n        if (!other.CompareTag(\"Player\")) return;\n        BatteryCounter.Instance.Add();\n        Instantiate(sparks, transform.position, sparks.transform.rotation).Emit(14);\n        Destroy(gameObject);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Battery.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-13.jpg",
+              "caption": ["Sparks"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-14.jpg",
+              "caption": ["Sparks"]
+            }
+          ]
+        },
+        {
+          "action": "Click the prefab Battery, and pull the prefab Sparks into its field Sparks.",
+          "where": "Inspector ▸ Battery ▸ Sparks",
+          "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-15.jpg",
+          "highlight": [
+            {
+              "label": "The prefab",
+              "box": [14.77, 69.58, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-16.jpg",
+              "caption": ["Sparks"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and collect a battery.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-7-s2-17.jpg",
+          "see": "Sparks fly up, and fall down.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Set the number to 100, and then to 3. More is not always better. Which number feels like a small reward?",
+      "mistakes": [
+        {
+          "problem": "“UnassignedReferenceException: sparks”",
+          "fix": "You pulled Sparks into one battery of the scene, but the others have none. Do it in the prefab."
+        },
+        {
+          "problem": "The sparks stay in the Hierarchy.",
+          "fix": "Stop Action is not Destroy, or Looping is still on."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The sparks should clean up after themselves. What do you set?",
+      "options": ["Stop Action to Destroy", "Start Size to 0", "Looping on"],
+      "correct": 0,
+      "explanation": "Then Unity deletes the object when the last spark is gone.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Particle System?",
+      "options": [
+        "GameObject ▸ Effects ▸ Particle System",
+        "File ▸ Build Profiles",
+        "File ▸ Build Profiles ▸ Web ▸ Build"
+      ],
+      "correct": 0,
+      "explanation": "Unity: GameObject ▸ Effects ▸ Particle System. It is in the GameObject.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Choose GameObject, Effects, Particle System, and call it Sparks.",
+        "Set Duration to 0.1, and switch off Looping.",
+        "Set Start Lifetime to 0.6, Start Size to 0.2, and Gravity Modifier to 1.",
+        "Set Stop Action to Destroy. So nothing stays behind."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Choose GameObject, Effects, Particle System, and call it Sparks. 2. Set Duration to 0.1, and switch off Looping. 3. Set Start Lifetime to 0.6, Start Size to 0.2, and Gravity Modifier to 1. 4. Set Stop Action to Destroy. So nothing stays behind.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-7-s2.zip"
+}

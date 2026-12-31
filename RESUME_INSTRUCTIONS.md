@@ -64,6 +64,18 @@ node scripts/content-status.mjs
 3. A label in `v.click`, `v.show` or `v.point` makes a picture for the written step. They are listed in `scripts/videos/vscode/pictures.json`.
 4. Watch every video before you commit it.
 
+## Record task videos in Unity
+
+```
+node scripts/videos/unity/record.mjs --try <task id>
+node scripts/videos/unity/record.mjs <task id>
+```
+
+1. The recorder uses its own project in `C:\dev\gs-media\unity-rec`, and never another one. It starts Unity 6.3 behind the other windows. Do not close that window.
+2. Each task begins with the project that the task before it has left in `states`, so go in order.
+3. Places in the editor are found by their texts (`u.find`, `u.field`, `u.row`, `u.asset`). Menus open for a moment to be photographed.
+4. An error in the Console of Unity stops the recording.
+
 ## Record task videos in Godot
 
 ```
@@ -120,6 +132,7 @@ node scripts/content-status.mjs
 | UI/UX for Games                     | `scripts/learning-content/ui.mjs` (`files(task, end)`, `settingsOf`) and `tutorials-ui.mjs`; videos in `scripts/videos/godot/lessons/ui-ux-for-games.mjs`. `game.gd` has the steps `pad`, `stick`, `finger` and `size`. `C:\dev\gs-media\godot-rec\sh4.mjs` starts its projects, and `m7.gd` tries controller, finger, own keys and window shapes                                                                           |
 | Game Audio Basics                   | `scripts/learning-content/bakery.mjs` (`filesOf(task, when)`), `bakery-sounds.mjs` (makes all sounds) and `tutorials-audio.mjs`; videos in `scripts/videos/godot/lessons/game-audio-basics.mjs`. `game.gd` has the step `bake`. `C:\dev\gs-media\godot-rec\ba.mjs <task>:end` with `SCRIPT=C:/dev/gs-media/godot-rec/ba.gd` plays its projects and prints how loud each moment is                                           |
 | Build Your Own Engine               | `scripts/learning-content/sheep-engine.mjs` (`projects`, every stage of the engine) and `tutorials-engine.mjs`; videos in one file, `scripts/videos/vscode/lessons/build-your-own-engine.mjs`, with the test players in `sheep-player.mjs`. In `C:\dev\gs-media\vscode-rec`: `etry.sh` tries tasks, `eall.sh` records them, `unpack.mjs`, `play.mjs`, `rest.mjs` and `bots.mjs` play the projects                           |
+| Unity 2D Starter Path               | `scripts/learning-content/bolt.mjs` (scripts of each task), `tutorials-bolt.mjs` (texts), `unity/` (start project, and the changes of each task in `-steps`); videos in `scripts/videos/unity/lessons/unity-2d-starter-path.mjs`. Record the tasks in order, then run `node scripts/videos/unity/states.mjs unity-2d-starter-path`                                                                                          |
 | Multiplayer Basics                  | `scripts/learning-content/ducks.mjs` (`projects[task].start` and `.end`) and `tutorials-ducks.mjs`; videos in `scripts/videos/vscode/lessons/multiplayer-basics.mjs`. Each written step needs its own sentence with its number                                                                                                                                                                                              |
 | Optimization & Performance          | `scripts/learning-content/bees.mjs` (`projects[task].start` and `.end`) and `tutorials-speed.mjs`; videos in `scripts/videos/vscode/lessons/optimization-performance.mjs`. Record on a quiet computer, because the times are measured                                                                                                                                                                                       |
 | 2D Game Art & Animation             | `scripts/learning-content/art-2d.mjs` (`filesOf(task, when)`, all pictures as SVG) and `tutorials-art-2d.mjs`; videos in `scripts/videos/godot/lessons/2d-game-art-animation.mjs`.                                                                                                                                                                                                                                          |

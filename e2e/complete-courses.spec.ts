@@ -31,6 +31,7 @@ for (const { id, chapters, learn, test: questions, project } of plans)
         "2d-game-art-animation",
         "optimization-performance",
         "multiplayer-basics",
+        "unity-2d-starter-path",
       ].includes(id)
     )
       await signInAs(page, "pro");
@@ -171,10 +172,10 @@ test("an assignment stays ticked, and a course without a plan still works", asyn
   await page.waitForTimeout(700);
   await page.reload();
   await expect(box).toBeChecked();
-  await page.goto("/#/paths/unity-2d-starter-path");
+  await page.goto("/#/paths/unreal-engine-5-blueprints");
   await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
   await expect(page.locator(".course-chapter")).toHaveCount(0);
-  await page.goto("/#/paths/unity-2d-starter-path/test");
+  await page.goto("/#/paths/unreal-engine-5-blueprints/test");
   await expect(page.getByRole("heading", { name: "Lessons" })).toBeVisible();
 });
 

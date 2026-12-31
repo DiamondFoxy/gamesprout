@@ -127,7 +127,7 @@ export function HomeScreen({
           />
         </p>
         <div>
-          <Link className="button primary" to="/lesson/unity-2d-starter-path-1">
+          <Link className="button primary" to="/lesson/godot-4-fundamentals-1">
             {tr("Start this lesson free →")}
           </Link>
         </div>

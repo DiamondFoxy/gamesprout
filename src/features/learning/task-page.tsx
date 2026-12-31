@@ -238,35 +238,46 @@ export function CodeSnippet({ snippet }: { snippet: Snippet }) {
   );
 }
 
+/** On a phone one letter of a label is about 2% of the picture. */
+const labelWidth = (label: string) => label.length * 2.2;
+/** A long label near the middle fits on neither side, so it begins further left. */
+function labelShift(label: string, x: number, w: number) {
+  const over = x + labelWidth(label) - 100;
+  return over > 0 ? { left: `${(-Math.min(over, x) / w) * 100}%` } : undefined;
+}
 /** Lime outlines and labels drawn over a real engine screenshot. */
 function Highlights({ boxes }: { boxes?: { label: string; box: number[] }[] }) {
   return (
     <>
-      {boxes?.map(({ label, box: [x, y, w, h] }) => (
-        <span
-          key={label + x + y}
-          className={
-            "task-shot-box" +
-            (y < 6 ? " is-top" : "") +
-            // On a phone one letter is about 2% of the picture. A long label
-            // near the middle would leave the page.
-            (x > 60 || (x + label.length * 2.2 > 100 && x + w > 50)
-              ? " is-end"
-              : "")
-          }
-          style={{
-            left: x + "%",
-            top: y + "%",
-            width: w + "%",
-            height: h + "%",
-          }}
-          aria-hidden
-        >
-          <span className="task-shot-label" {...inEnglish}>
-            {label}
+      {boxes?.map(({ label, box: [x, y, w, h] }) => {
+        // A label near the right edge grows to the left.
+        const end = x > 60 || (x + labelWidth(label) > 100 && x + w > 50);
+        return (
+          <span
+            key={label + x + y}
+            className={
+              "task-shot-box" +
+              (y < 6 ? " is-top" : "") +
+              (end ? " is-end" : "")
+            }
+            style={{
+              left: x + "%",
+              top: y + "%",
+              width: w + "%",
+              height: h + "%",
+            }}
+            aria-hidden
+          >
+            <span
+              className="task-shot-label"
+              style={end ? undefined : labelShift(label, x, w)}
+              {...inEnglish}
+            >
+              {label}
+            </span>
           </span>
-        </span>
-      ))}
+        );
+      })}
     </>
   );
 }

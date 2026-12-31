@@ -83,14 +83,14 @@ test("engine terms are searchable and the selected engine follows the learner", 
     .getByRole("button", { name: "Godot 4.3+" })
     .click();
   await expect(page.getByText("CollisionShape2D").first()).toBeVisible();
-  await page.goto("/#/lesson/unity-2d-starter-path-1");
+  await page.goto("/#/lesson/godot-4-fundamentals-1");
   await expect(
     page
       .getByRole("group", { name: "Engine" })
       .getByRole("button", { name: "Godot 4.3+" }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
-    page.getByText("Create a scene with a Node2D root.").first(),
+    page.getByText("Create a new scene with a CharacterBody2D root").first(),
   ).toBeVisible();
   await page.getByRole("button", { name: "I've done it" }).click();
   await expect(page.getByText("4 of 4 steps done")).toBeVisible();
@@ -101,7 +101,7 @@ test("engine terms are searchable and the selected engine follows the learner", 
 test("every section has its numbered heading and each engine has a location", async ({
   page,
 }) => {
-  await page.goto("/#/lesson/unity-2d-starter-path-1");
+  await page.goto("/#/lesson/godot-4-fundamentals-1");
   await skipGuide(page);
   for (const name of [
     /WHAT TO DO/,

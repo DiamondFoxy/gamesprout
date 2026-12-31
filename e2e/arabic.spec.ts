@@ -276,8 +276,8 @@ for (const [name, route, file, passed] of [
   ["chapter section", "/chapters/2d/1", "chapters/2d-1", "اكتمل القسم!"],
   [
     "lesson",
-    "/lesson/unity-2d-starter-path-1",
-    "tutorials/unity-2d-starter-path-1-s1",
+    "/lesson/godot-4-fundamentals-1",
+    "tutorials/godot-4-fundamentals-1-s1",
     "اكتملت الخطوة.",
   ],
 ] as const)
@@ -324,7 +324,7 @@ test("the Arabic daily reward can be claimed and spent", async ({
 });
 
 test("a word in a lesson explains itself in Arabic", async ({ page }, info) => {
-  await open(page, "/lesson/unity-2d-starter-path-1");
+  await open(page, "/lesson/godot-4-fundamentals-1");
   await page.locator(".lesson-text .term button").first().focus();
   const tip = page.locator(".term-tooltip:visible");
   await expect(tip.getByText("أين تجده")).toBeVisible();
@@ -395,7 +395,7 @@ test("an Arabic Code Lab exercise can be checked, explained and saved", async ({
 test("a wrong answer appears on the Arabic mistakes page", async ({
   page,
 }, info) => {
-  await open(page, "/lesson/unity-2d-starter-path-1");
+  await open(page, "/lesson/godot-4-fundamentals-1");
   const card = page.locator(".knowledge-card").first();
   await card
     .getByRole("radio", { name: "Add a separate mechanic first" })
@@ -417,7 +417,7 @@ test("a wrong answer appears on the Arabic mistakes page", async ({
     .locator("main")
     .getByRole("link", { name: "راجع", exact: true })
     .click();
-  await expect(page.locator("main h1")).toContainText("Setting Up");
+  await expect(page.locator("main h1")).toContainText("Build a node tree");
 });
 
 test("Arabic glossary categories filter the list", async ({ page }) => {

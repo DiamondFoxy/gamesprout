@@ -1,350 +1,128 @@
 {
   "id": "unity-2d-starter-path-2-s2",
   "kind": "tutorial",
-  "title": "Player Movement & Physics: Test and improve",
+  "title": "Player Movement & Physics: Jump",
   "parent": "unity-2d-starter-path-2",
   "order": 2,
   "what": {
-    "goal": "Test your “move the player with physics” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested move the player with physics result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/play-game-console.jpg",
+    "goal": "Let Bolt jump with Space, but only from the floor.",
+    "why": "A jump is one line. The interesting part is the question when it is allowed.",
+    "result": "Jumps from the ground, and no second jump in the air.",
+    "image": "/learning/tasks/unity-2d-starter-path-2-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Player Movement & Physics: Move the player with physics"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
+      "name": "ContactFilter2D",
+      "breadcrumb": [["Code editor", "BoltMover.cs", "SetNormalAngle"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-2d-starter-path-2-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/ContactFilter2D.html",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "BoltMover.cs",
+          "box": [4.14, 13.33, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The player moves left and right and still lands on platforms.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The player moves left and right and still lands on platforms."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Move value.",
-          "where": "Inspector ▸ Move value",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The player moves left and right and still lands on platforms.",
-      "mistakes": [
-        {
-          "problem": "The player doesn't move.",
-          "fix": "Check that On Key Pressed is connected to Move."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The player moves with A/D and still falls with gravity.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "In BoltMover, add the number jump and the action leap, and find the action Jump in Awake.",
+          "where": "Code editor ▸ BoltMover.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s2-1.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    public float speed = 5;\n    public float jump = 9;\n    Rigidbody2D body;\n    InputAction move;\n    InputAction leap;\n    // Only what is below Bolt is a floor. A wall is none.\n    ContactFilter2D floor;\n\n    void Awake()\n    {\n        body = GetComponent<Rigidbody2D>();\n        move = InputSystem.actions.FindAction(\"Move\");\n        leap = InputSystem.actions.FindAction(\"Jump\");\n        floor.SetNormalAngle(45, 135);"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "BoltMover.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-2-s2-2.jpg",
+              "caption": ["Jump"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-2-s2-3.jpg",
+              "caption": ["Jump"]
             }
           ]
         },
         {
-          "action": "Start a test run with Toolbar ▸ Play.",
+          "action": "Look at the filter floor. It only counts touches from below, between 45 and 135 degrees.",
+          "where": "Code editor ▸ BoltMover.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Only a floor",
+              "box": [33.36, 43.06, 39.84, 6.11]
+            }
+          ]
+        },
+        {
+          "action": "Add Update above FixedUpdate. WasPressedThisFrame is only true in the first moment.",
+          "where": "Code editor ▸ BoltMover.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s2-6.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    void Update()\n    {\n        if (leap.WasPressedThisFrame() && body.IsTouching(floor))\n            body.linearVelocityY = jump;"
+          },
+          "highlight": [
+            {
+              "label": "The jump",
+              "box": [33.36, 74.03, 44.69, 18.33]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and press Space.",
           "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s2-7.jpg",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The player moves with A/D and still falls with gravity.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Hierarchy ▸ Player ▸ Inspector.",
-          "where": "Hierarchy ▸ Player ▸ Inspector",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Press Space again in the air.",
           "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
+          "image": "/learning/photo/unity/unity-2d-starter-path-2-s2-step5.jpg",
+          "see": "Nothing happens, because no floor is touched.",
+          "caption": [
+            "In the air, Space does nothing. That is right: there is no floor."
           ]
         }
       ],
-      "check": "The player moves with A/D and still falls with gravity.",
+      "check": "Set Gravity Scale of the Rigidbody 2D to 2, and Jump to 13. The jump is as high as before, but feels faster. Take what you like better.",
       "mistakes": [
         {
-          "problem": "The player stops falling while moving.",
-          "fix": "Keep body.linearVelocity.y instead of setting Y to 0."
+          "problem": "Sometimes a jump is missed.",
+          "fix": "The key is read in FixedUpdate. This runs less often than pictures are drawn, so short moments get lost. Read keys in Update."
         },
         {
-          "problem": "InvalidOperationException about the Input class.",
-          "fix": "Use the Input System code above, or set Edit ▸ Project Settings ▸ Player ▸ Active Input Handling to Both."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The character walks left and right with your move keys.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The character walks left and right with your move keys.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in World Settings ▸ GameMode Override ▸ Default Pawn Class.",
-          "where": "World Settings ▸ GameMode Override ▸ Default Pawn Class",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The character walks left and right with your move keys.",
-      "mistakes": [
-        {
-          "problem": "Input does nothing.",
-          "fix": "Add the Input Mapping Context with Add Mapping Context on BeginPlay."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The player walks with the arrow keys and lands on the ground.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The player walks with the arrow keys and lands on the ground."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Script ▸ New Script.",
-          "where": "Inspector ▸ Script ▸ New Script",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The player walks with the arrow keys and lands on the ground.",
-      "mistakes": [
-        {
-          "problem": "The player never falls.",
-          "fix": "Add gravity to velocity when not is_on_floor()."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Bolt climbs up walls.",
+          "fix": "The filter is missing in IsTouching. Then a wall counts as a floor."
         }
       ]
     }
@@ -352,45 +130,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unity, what should you see when “move the player with physics” works?",
-      "options": [
-        "The player stops falling while moving.",
-        "The player moves with A/D and still falls with gravity.",
-        "The Player square falls and stops on the Ground square."
-      ],
-      "correct": 1,
-      "explanation": "Expected result: The player moves with A/D and still falls with gravity.",
+      "prompt": "Where do you ask whether a key was pressed in this moment?",
+      "options": ["In Update", "In FixedUpdate", "In Awake"],
+      "correct": 0,
+      "explanation": "Update runs once for each picture, so no short moment gets lost.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you start a test run?",
+      "prompt": "In Unity, where do you find ContactFilter2D?",
       "options": [
-        "Level Editor toolbar ▸ Play",
-        "Create ▸ Your project ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "Inspector ▸ Add Component ▸ Rigidbody 2D",
+        "Unity Hub ▸ New project ▸ Universal 2D",
+        "Code editor ▸ BoltMover.cs ▸ SetNormalAngle"
       ],
-      "correct": 1,
-      "explanation": "Our Visual Editor: Create ▸ Your project ▸ Play (Play).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Unity: Code editor ▸ BoltMover.cs ▸ SetNormalAngle. It is in the Code editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "In BoltMover, add the number jump and the action leap, and find the action Jump in Awake.",
+        "Look at the filter floor. It only counts touches from below, between 45 and 135 degrees.",
+        "Add Update above FixedUpdate. WasPressedThisFrame is only true in the first moment.",
+        "Save, press Play, and press Space."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Unity: 1. In BoltMover, add the number jump and the action leap, and find the action Jump in Awake. 2. Look at the filter floor. It only counts touches from below, between 45 and 135 degrees. 3. Add Update above FixedUpdate. WasPressedThisFrame is only true in the first moment. 4. Save, press Play, and press Space.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Move a 2D character",
-    "to": "/code-lab?track=unity&exercise=unity-1"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-2-s2.zip"
 }

@@ -25,7 +25,7 @@ const clear = (path) =>
 const copy = (from, to) => fs.cpSync(from, to, { recursive: true });
 
 /** The helper lies beside the project, so it is not in the way of the lesson. */
-function prepare(project, start, scene) {
+export function prepare(project, start, scene) {
   fs.mkdirSync(project + "/Packages", { recursive: true });
   // In Temp are copies of scenes that Unity would ask about.
   for (const name of ["Assets", "ProjectSettings", "UserSettings", "Temp"])
@@ -99,7 +99,7 @@ async function record(id) {
   try {
     await ask("errors");
     u = lessonTools({
-      ...{ unity, out, record: !only },
+      ...{ unity, project, out, record: !only },
       openCode: async () => {
         const home = `${base}/code`;
         const folder = resolve(project, "Assets/Scripts");
@@ -142,6 +142,8 @@ async function record(id) {
       },
     });
     await steps(u);
+    const front = Number(await ask("behind"));
+    if (front) console.log(id, "went back behind the other windows:", front);
     const errors = await ask("errors");
     if (errors) throw Error("The Console has errors:\n" + errors);
     const seen = await u.end();
@@ -185,7 +187,7 @@ async function record(id) {
   }
 }
 
-for (const id of ids)
+for (const id of import.meta.url.endsWith("?dev") ? [] : ids)
   await record(id).catch((error) => {
     console.error(
       id,

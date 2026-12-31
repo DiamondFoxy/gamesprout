@@ -47,6 +47,7 @@ const courses: {
     lessons: 8,
     pro: true,
   },
+  { course: "unity-2d-starter-path", engine: "Unity", lessons: 8 },
   {
     course: "2d-game-art-animation",
     engine: "Godot",

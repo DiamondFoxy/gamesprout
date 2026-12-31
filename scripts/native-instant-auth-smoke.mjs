@@ -5,7 +5,7 @@ const [stage, port = "19285"] = process.argv.slice(2);
 const password = "native-smoke-only-430";
 const admin = "instant-admin@test.app";
 const learner = "instant-learner@test.app";
-const freeLesson = "/lesson/unity-2d-starter-path-1";
+const freeLesson = "/lesson/godot-4-fundamentals-1";
 const proLesson = "/lesson/unreal-engine-5-blueprints-1";
 
 let browser;
@@ -102,7 +102,7 @@ try {
     if (await account.isVisible()) await signOut();
     const lab = "/code-lab?track=web";
     await route(freeLesson);
-    await page.getByRole("radio", { name: /Create a 2D scene/ }).check();
+    await page.getByRole("radio", { name: /Create a Node2D root/ }).check();
     await page
       .getByRole("button", { name: "Check answer", exact: true })
       .click();
@@ -140,7 +140,7 @@ try {
       window.authSmoke = "same-document";
     });
     await route(freeLesson);
-    await page.getByRole("radio", { name: /Create a 2D scene/ }).check();
+    await page.getByRole("radio", { name: /Create a Node2D root/ }).check();
     await page
       .getByRole("button", { name: "Check answer", exact: true })
       .click();

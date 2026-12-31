@@ -6,14 +6,14 @@ On 31 December 2026, the owner gave a new, large brief: [UPDATE_BRIEF.md](UPDATE
 
 ## Exact next task
 
-Complete the course Unity 2D Starter Path. It is not complete. Unity 6.3 is installed, but there is no recorder for it yet.
+Complete the course Unity 3D Third-Person Game. It is not complete. The recorder for Unity is ready.
 
-1. Build a recorder for Unity first, in `scripts/videos/unity`. It works in a project of its own beside the repository, never in the owner's projects, does not change the settings of the owner's Unity, and does not move the real mouse. The recorder for Roblox Studio is the nearest example for a program of Windows. Then make the course new with about 8 lessons and 16 tasks, like the finished courses.
+1. Make the course new with about 8 lessons and 16 tasks, in the way of Unity 2D Starter Path: `scripts/videos/unity/lessons/<course>.mjs`, one file for the scripts, one for the texts, and a start project in `scripts/learning-content/unity`. A character controller, an orbiting camera, jumping and checkpoints are in the old lessons. Tested steps for navigation, networks and sound in Unity are in the Git history.
 2. Record the videos with English and Arabic subtitles, and make the projects to download.
 3. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`, and run `node scripts/art/make-terms.mjs` before the build when there is a new diagram.
 4. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program. The course Your First Game Jam, for the category Publishing, needs them, too. With them and the Android tools, Otter Run from Mobile Game Development could become a real app.
 
-Four categories have no complete course yet: Unity, Unreal, GameMaker and Clickteam. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. Each needs its own recorder.
+Three categories have no complete course yet: Unreal, GameMaker and Clickteam. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. Each needs its own recorder.
 
 Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
@@ -27,4 +27,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 098.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 099.

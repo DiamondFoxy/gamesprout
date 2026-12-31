@@ -6,14 +6,30 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 764   |
-| Recorded task videos                             | 684   |
-| Checked task videos                              | 684   |
-| Tasks without a video                            | 80    |
+| Tasks                                            | 774   |
+| Recorded task videos                             | 700   |
+| Checked task videos                              | 700   |
+| Tasks without a video                            | 74    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
 
+- `unity-2d-starter-path-1-s1`: Setting Up Your First 2D Scene: Pictures in the scene (29 s)
+- `unity-2d-starter-path-1-s2`: Setting Up Your First 2D Scene: Falling and standing (44 s)
+- `unity-2d-starter-path-2-s1`: Player Movement & Physics: Your first script (57 s)
+- `unity-2d-starter-path-2-s2`: Player Movement & Physics: Jump (44 s)
+- `unity-2d-starter-path-3-s1`: Platforms & Prefabs: Platforms from one pattern (61 s)
+- `unity-2d-starter-path-3-s2`: Platforms & Prefabs: A camera that follows (64 s)
+- `unity-2d-starter-path-4-s1`: Batteries and a Counter: Collect batteries (71 s)
+- `unity-2d-starter-path-4-s2`: Batteries and a Counter: Count and show (59 s)
+- `unity-2d-starter-path-5-s1`: Moving Pictures: A flip book (59 s)
+- `unity-2d-starter-path-5-s2`: Moving Pictures: Look and jump (45 s)
+- `unity-2d-starter-path-6-s1`: A Danger with a Pattern: Something that rolls (58 s)
+- `unity-2d-starter-path-6-s2`: A Danger with a Pattern: Hurt, and try again (54 s)
+- `unity-2d-starter-path-7-s1`: Light and Sparks: Light in the dark (40 s)
+- `unity-2d-starter-path-7-s2`: Light and Sparks: Sparks as a reward (64 s)
+- `unity-2d-starter-path-8-s1`: The Way Out: The way out (97 s)
+- `unity-2d-starter-path-8-s2`: The Way Out: Your own program (39 s)
 - `game-design-basics-1-s1`: A goal and a danger: Turn a toy into a game (50 s)
 - `game-design-basics-1-s2`: A goal and a danger: Add a danger (51 s)
 - `game-design-basics-2-s1`: Risk and reward: Ask a good question (62 s)

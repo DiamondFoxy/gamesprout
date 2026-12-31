@@ -119,7 +119,7 @@ export async function signInAs(page: Page, role: Role) {
                 today: 4,
                 gems: 1250,
                 days: { "2026-12-24": 3, "2026-12-25": 4 },
-                lessons: { "unity-2d-starter-path-1": 5 },
+                lessons: { "godot-4-fundamentals-1": 5 },
               };
           }
           if (action === "linkedAccounts") return { providers: [] };

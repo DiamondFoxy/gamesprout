@@ -1,0 +1,56 @@
+intro: Bolt is a small robot in a city at night, and it needs batteries. In this course, you make your first complete game in Unity: from an empty scene to a program that your friends can start. You place pictures, give them bodies, and write short scripts in C# that let Bolt run, jump, collect and win. All pictures come with the projects.
+learn: Find your way around Unity, and build a scene from pictures | Give things a body, and let physics do its work | Write short scripts in C#, and connect them with fields in the Inspector | Build a level from prefabs, with things to collect and a danger to avoid | Add moving pictures, light and sparks | End the game with a door, and build a Windows program
+need: Unity 6.3 with a free Personal licence, about 10 GB of space, and Windows support. The other steps also fit macOS and Linux | A code editor, such as Visual Studio Code, which is free | The project of each task, which you download above the steps
+before: Nothing about Unity. Every click is shown | Whoever has never written a program can still follow along. C# for Game Developers explains the words behind it
+# A robot that moves | 1-2 | fixed-timestep | scene, rigidbody, player-input
+what: A scene holds pictures. A collider stops others, and a Rigidbody 2D moves. A script reads the keys, and gives the body its speed.
+when: Begin every game like this: one figure, one floor, and one movement that feels good. Everything else can wait.
+how: Set the order of the pictures first. Then add the colliders, and only then the script. Read keys in Update, and move bodies in FixedUpdate.
+stuck: Nothing moves? Is the script on the figure, and is the Console free of red lines? It falls through the floor? One of both has no collider.
+fast: Change numbers while the game runs, and write the good ones down. Unity forgets them when you stop.
+sum: Larger orders lie further in front | Only things that move need a Rigidbody 2D | A jump needs a floor
+work: Look at a game that you like, and count: how many things in it need a Rigidbody 2D, and how many only a collider?
+# A level with goals | 3-4 | parent-and-child | prefab, trigger, follow-camera
+what: A prefab is a pattern for many things. A camera that follows makes the level larger than the screen. Triggers notice the player, and a counter shows how far it is.
+when: Make a prefab as soon as you need something for the second time.
+how: Build one thing completely, try it, and make a prefab of it. Then place many of them. Change the pattern, and never each one.
+stuck: The trigger does nothing? Compare the tag, and look whether Is Trigger is on. A field is empty? Pull the thing into it, best in the prefab.
+fast: Let scripts count and find things by themselves. Numbers that are written by hand get wrong with the next change.
+sum: Change the pattern, and all copies follow | Cameras move last, in LateUpdate | A trigger notices, a collider stops
+work: Draw a level for Bolt on paper, with five platforms and five batteries. Which battery is the hardest to reach, and why?
+# Life and danger | 5-6 | sprite-sheet | sprite-sheet, invincibility-frames, patrol
+what: A flip book of pictures makes Bolt breathe and run. A roller goes there and back, and whoever touches it begins again at the start.
+when: Add moving pictures when the movement feels right already. Add a danger when the way without it is easy.
+how: Let time choose the picture, and the speed choose the list. Give a danger a clear pattern, and protect the player for a moment after a hit.
+stuck: The list is empty, or its pictures are in the wrong order? Look into the Inspector. Bolt is hurt again and again? The safe time is missing.
+fast: Four pictures for standing and six for running are enough for a first game.
+sum: Animation means pictures, one after the other | A fair danger can be watched first | Losing should be quick and clear
+work: Let somebody play up to the roller, and say nothing. At which try do they get past it?
+# Finish and share | 7-8 | visual-effect | 2d-light, particle, build
+what: Light leads the eye, and sparks reward. A door ends the game, and a build makes a program of it.
+when: Polish at the end, when everything works. But build early, and more than once, because some mistakes only show up there.
+how: Make the world dark, and light what is important. Keep effects short. Ask two questions at the door, and start again with one key.
+stuck: The menu for the build is missing? A script has a mistake. Nothing moves in the new round? Time.timeScale is still 0.
+fast: One menu entry of your own saves ten clicks, each time.
+sum: Dark places make people curious | Effects clean up after themselves | Give away the whole folder, not only the exe
+work: Give your game to one friend, and watch them play without helping. Write down the first three moments where they stop.
+? Bolt disappears behind the city. What do you change? | The Order in Layer | The Rigidbody 2D | The tag | Larger orders lie further in front. | 1
+? A crate should fall and can be pushed. What does it need? | A collider and a Rigidbody 2D | Only a collider that is a trigger | Only a picture with a high order | The body falls, and the collider touches others. | 1
+? A script is written, but nothing happens in the game. What do you check first? | Whether it was pulled onto a thing in the scene | Whether the computer is fast enough for it | Whether its name is short | A script in a folder does nothing by itself. | 2
+? Where do you read a key that is pressed for a short moment? | In Update | In FixedUpdate, together with the physics | In Awake | Update runs once for each picture. | 2
+? A level has 40 lamps, and all should be larger. How many things do you change? | One, the prefab | All 40 of them, one after the other | Two, the first and the last one | The copies follow their pattern. | 3
+? The camera trembles behind the player. Which function fits better than Update? | LateUpdate | Awake, because it runs first | OnTriggerEnter2D | Then the player has moved already. | 3
+? A key should be collected. The player bumps into it instead. Why? | Is Trigger is off | The key has the wrong color | The player has the tag Player, which is not allowed here | Without it, a collider stops others. | 4
+? Why does the counter look for the batteries itself? | So that the number fits every level | So that the batteries are drawn faster on slow computers | So that nobody can collect them | Numbers written by hand get wrong. | 4
+? A flip book has 6 pictures, and shows 12 in a second. How long does one round take? | Half a second | Two seconds | Six seconds | 6 divided by 12 is a half. | 5
+? Bolt stands still, and should keep looking to the left. When may flipX change? | Only while it runs | In every picture, also when the speed is 0 | Only in the air | A speed of 0 says nothing about a side. | 5
+? What makes a danger fair? | Players can watch its pattern first | It comes from outside of the screen without a sign | It is as fast as possible | Then they can find the right moment. | 6
+? What is the short time without danger after a hit good for? | One touch hurts only once | The player can rest and drink something | The level is loaded again | A touch lasts many steps. | 6
+? A lamp should go along with Bolt. What do you do? | Pull it onto Bolt in the Hierarchy | Put many lamps along the whole way | Set its intensity to 10 | Children move with their parent. | 7
+? You see hundreds of old sparks in the Hierarchy. What was forgotten? | Stop Action: Destroy | A darker Global Light 2D for the whole scene | Another picture | They have to clean up after themselves. | 7
+? The new round begins, but nothing moves. Why? | Time.timeScale is still 0 | The door is too far away from the start | The counter is full | Set it to 1 before you load the scene. | 8
+? Your friend only gets Bolt.exe, and it does not start. What is missing? | The other files of the folder Builds | Unity, which everybody needs to play | A faster computer | Pictures and scripts lie beside it. | 8
+project: Your own small platform game | unity-2d-starter-path-8-s1
+brief: Make a level of your own with Bolt, or with a figure that you draw yourself. It should take a new player between one and three minutes, and have a beginning, a middle and an end. Build it as a program, and let two people play it.
+must: At least eight platforms that come from one prefab | At least five things to collect, and a text that counts them | Two dangers that move in different patterns | A place where the player has to choose between two ways | A door that only opens when everything is collected | Moving pictures for standing, running and jumping | Light, sparks or another effect at two moments | A program that runs without Unity | Notes from two people who played it, and one change that you made because of them
+extra: A second level behind the door | A clock that shows the best time | A sound for each battery

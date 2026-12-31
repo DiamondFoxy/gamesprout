@@ -58,6 +58,13 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Unity 2D Starter Path**
+
+- The course was made with Unity 6.3 on Windows. Other versions and macOS were not tried. The build for Windows needs Windows.
+- In the videos, some things are done without the real mouse: names are written at once, pulling is shown with the name of the thing, and the letters for the text (TMP Essentials) are added without showing the window.
+- The Animator of Unity is only named. Bolt moves with a list of pictures.
+- Whoever used the three old lessons keeps their progress for the lessons 1 to 3, although these teach something else now.
+
 **Multiplayer Basics**
 
 - The network of the course is pretended, inside of one page. Real servers, accounts, encryption and hosting are named, but not built.
@@ -227,7 +234,7 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 7 courses can be learned, but are not complete. Most lack videos.
+- The other 6 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 

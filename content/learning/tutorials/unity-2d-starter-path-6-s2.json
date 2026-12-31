@@ -1,0 +1,203 @@
+{
+  "id": "unity-2d-starter-path-6-s2",
+  "kind": "tutorial",
+  "title": "A Danger with a Pattern: Hurt, and try again",
+  "parent": "unity-2d-starter-path-6",
+  "order": 2,
+  "what": {
+    "goal": "Bring Bolt back to the start when it touches the roller, and protect it for a moment.",
+    "why": "Losing is part of a game. But it should be quick and clear, so that people want to try again at once.",
+    "result": "Bolt comes back to the start, and blinks.",
+    "image": "/learning/tasks/unity-2d-starter-path-6-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 2D, and the project of this task. You can download it above the steps",
+      "A code editor, such as Visual Studio Code. It is free"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Time.time",
+      "breadcrumb": [["Code editor", "BoltLife.cs", "Hurt"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Time-time.html",
+      "highlight": [
+        {
+          "label": "Scripts",
+          "box": [17.58, 67.08, 2.81, 2.36]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "In Scripts, make a script with the name BoltLife.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [17.58, 67.08, 2.81, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-2.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. Hurt does nothing while Bolt is safe. Otherwise it goes back to the start, and is safe for one and a half seconds.",
+          "where": "Code editor ▸ BoltLife.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-3.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class BoltLife : MonoBehaviour\n{\n    SpriteRenderer look;\n    Rigidbody2D body;\n    Vector3 start;\n    float safeUntil;\n\n    void Awake()\n    {\n        look = GetComponent<SpriteRenderer>();\n        body = GetComponent<Rigidbody2D>();\n        start = transform.position;\n    }\n\n    public void Hurt()\n    {\n        if (Time.time < safeUntil) return;\n        safeUntil = Time.time + 1.5f;\n        transform.position = start;\n        body.linearVelocity = Vector2.zero;\n    }\n\n    void Update()\n    {\n        // Whoever falls out of the world comes back, too.\n        if (transform.position.y < -8) Hurt();\n        // Bolt blinks while nothing can hurt it.\n        look.enabled = Time.time > safeUntil || (int)(Time.time * 12) % 2 == 0;\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "BoltLife.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-4.jpg",
+              "caption": ["Hurt"]
+            }
+          ]
+        },
+        {
+          "action": "Look at look.enabled. While Bolt is safe, it is switched on and off 12 times in a second.",
+          "where": "Code editor ▸ BoltLife.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "It blinks",
+              "box": [33.36, 91.67, 54.3, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "In Roller, add OnTriggerStay2D at the end. It runs as long as somebody is inside.",
+          "where": "Code editor ▸ Roller.cs",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-6.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    void OnTriggerStay2D(Collider2D other)\n    {\n        if (other.CompareTag(\"Player\")) other.GetComponent<BoltLife>().Hurt();"
+          },
+          "highlight": [
+            {
+              "label": "Roller.cs",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-7.jpg",
+              "caption": ["It hurts"]
+            }
+          ]
+        },
+        {
+          "action": "Pull BoltLife onto Bolt. Select Roller, and switch on Is Trigger.",
+          "where": "Inspector ▸ Circle Collider 2D ▸ Is Trigger",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "BoltLife",
+              "box": [14.77, 73.33, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-9.jpg",
+              "caption": ["Roller"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-10.jpg",
+              "caption": ["Is Trigger"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and run into the roller.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-2d-starter-path-6-s2-11.jpg",
+          "see": "Bolt stands at the start, and blinks.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Walk off the left end of the ground. Bolt falls, and comes back, too. Find the line that does this.",
+      "mistakes": [
+        {
+          "problem": "“NullReferenceException” at the roller.",
+          "fix": "BoltLife is not on Bolt, so GetComponent finds nothing."
+        },
+        {
+          "problem": "Bolt stays invisible.",
+          "fix": "The line with look.enabled has to be in Update, not in Hurt."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the time without danger good for?",
+      "options": [
+        "Nobody is hurt many times by one touch",
+        "The game needs a break",
+        "The picture has to be loaded again"
+      ],
+      "correct": 0,
+      "explanation": "A touch lasts many steps. Without protection, each of them would hurt.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Time.time?",
+      "options": [
+        "Code editor ▸ BoltLife.cs ▸ Hurt",
+        "Project ▸ Prefabs ▸ Platform",
+        "Inspector ▸ Circle Collider 2D ▸ Is Trigger"
+      ],
+      "correct": 0,
+      "explanation": "Unity: Code editor ▸ BoltLife.cs ▸ Hurt. It is in the Code editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "In Scripts, make a script with the name BoltLife.",
+        "Write it. Hurt does nothing while Bolt is safe. Otherwise it goes back to the start, and is safe for one and a half seconds.",
+        "Look at look.enabled. While Bolt is safe, it is switched on and off 12 times in a second.",
+        "In Roller, add OnTriggerStay2D at the end. It runs as long as somebody is inside."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. In Scripts, make a script with the name BoltLife. 2. Write it. Hurt does nothing while Bolt is safe. Otherwise it goes back to the start, and is safe for one and a half seconds. 3. Look at look.enabled. While Bolt is safe, it is switched on and off 12 times in a second. 4. In Roller, add OnTriggerStay2D at the end. It runs as long as somebody is inside.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-2d-starter-path-6-s2.zip"
+}

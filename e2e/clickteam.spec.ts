@@ -83,14 +83,14 @@ test("a learner finds the course, passes a lesson and keeps the pass", async ({
 test("opening a Clickteam Fusion lesson keeps the engine chosen for other lessons", async ({
   page,
 }) => {
-  await page.goto("/#/lesson/unity-2d-starter-path-1?step=1");
+  await page.goto("/#/lesson/godot-4-fundamentals-1?step=1");
   const tab = page
     .getByRole("group", { name: "Engine" })
     .getByRole("button", { name: /Godot/ });
   await tab.click();
   await page.goto("/#/lesson/clickteam-fusion-starter-1?step=1");
   await expect(page.getByText("This lesson is only for")).toBeVisible();
-  await page.goto("/#/lesson/unity-2d-starter-path-1?step=1");
+  await page.goto("/#/lesson/godot-4-fundamentals-1?step=1");
   await expect(tab).toHaveAttribute("aria-pressed", "true");
 });
 

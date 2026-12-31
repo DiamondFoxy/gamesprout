@@ -27,7 +27,7 @@ const stops = [
     ),
   ],
   [
-    "/lesson/unity-2d-starter-path-1",
+    "/lesson/godot-4-fundamentals-1",
     msg("Glossary tooltips"),
     msg("Hover or focus an underlined glossary word to see its definition."),
   ],
