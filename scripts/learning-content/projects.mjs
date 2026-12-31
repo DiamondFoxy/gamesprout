@@ -233,13 +233,19 @@ for (const [task, { start, finished }] of Object.entries(luauPlaces))
     use: use.roblox,
   };
 for (const file of readdirSync(lessons)) {
-  const { files, makes } = (await import(new URL(file, lessons))).default;
-  if (!files && !makes) continue;
-  tasks[file.replace(".mjs", "")] = {
-    start: files ?? {},
-    finished: { ...files, ...makes },
-    use: use.vscode,
-  };
+  const made = (await import(new URL(file, lessons))).default;
+  const id = file.replace(".mjs", "");
+  // A whole course can be in one file.
+  for (const [task, { files, makes }] of made.steps
+    ? [[id, made]]
+    : Object.entries(made).map(([task, one]) => [`${id}-${task}`, one])) {
+    if (!files && !makes) continue;
+    tasks[task] = {
+      start: files ?? {},
+      finished: { ...files, ...makes },
+      use: use.vscode,
+    };
+  }
 }
 
 rmSync(out, { recursive: true, force: true });

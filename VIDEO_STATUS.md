@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 708   |
-| Recorded task videos                             | 556   |
-| Checked task videos                              | 556   |
-| Tasks without a video                            | 152   |
+| Tasks                                            | 712   |
+| Recorded task videos                             | 572   |
+| Checked task videos                              | 572   |
+| Tasks without a video                            | 140   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -236,6 +236,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `blender-for-games-6-s2`: Animate a lid: Let the lid swing (60 s)
 - `blender-for-games-7-s1`: Export to your engine: Export the crate (40 s)
 - `blender-for-games-7-s2`: Export to your engine: Open the crate in Godot (72 s)
+- `build-your-own-engine-1-s1`: A page and a pen: A page and a pen (63 s)
+- `build-your-own-engine-1-s2`: A page and a pen: Shapes, text and a sheep (67 s)
+- `build-your-own-engine-2-s1`: A steady loop: The heart begins to beat (77 s)
+- `build-your-own-engine-2-s2`: A steady loop: Equal steps on every computer (86 s)
+- `build-your-own-engine-3-s1`: Keys with names: Keys that are held (59 s)
+- `build-your-own-engine-3-s2`: Keys with names: One press, one jump (82 s)
+- `build-your-own-engine-4-s1`: Pictures that walk: Load pictures first (82 s)
+- `build-your-own-engine-4-s2`: Pictures that walk: Legs that walk (72 s)
+- `build-your-own-engine-5-s1`: Things that touch: Does it touch? (84 s)
+- `build-your-own-engine-5-s2`: Things that touch: Solid ground (62 s)
+- `build-your-own-engine-6-s1`: Levels and a camera: A level made of letters (88 s)
+- `build-your-own-engine-6-s2`: Levels and a camera: A camera that follows (90 s)
+- `build-your-own-engine-7-s1`: Scenes and sounds: A title, a level, an end (89 s)
+- `build-your-own-engine-7-s2`: Scenes and sounds: Sounds from nothing (95 s)
+- `build-your-own-engine-8-s1`: An editor and a second game: Paint levels with the mouse (79 s)
+- `build-your-own-engine-8-s2`: An editor and a second game: A second game, the same engine (95 s)
 - `visual-studio-code-for-games-1-s1`: Set up VS Code: Install it and look around (69 s)
 - `visual-studio-code-for-games-1-s2`: Set up VS Code: Make it comfortable (65 s)
 - `visual-studio-code-for-games-2-s1`: Make your first project: Make a folder and a page (84 s)

@@ -5,7 +5,7 @@
 import { wherePicture } from "../art/make-where.mjs";
 import mediaNet from "./media-net.mjs";
 import blender from "./tutorials-blender.mjs";
-import mediaOwnEngine from "./media-own-engine.mjs";
+import ownEngine from "./tutorials-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
 import vscode from "./tutorials-vscode.mjs";
 import gdscript from "./tutorials-gdscript.mjs";
@@ -98,8 +98,7 @@ const unrealPlay = photo(
 
 export const media = {
   ...mediaNet,
-  ...mediaOwnEngine,
-  ...mediaOfVideos("vscode", vscode),
+  ...mediaOfVideos("vscode", { ...vscode, ...ownEngine }),
   ...mediaOfVideos("audacity", audacity),
   ...mediaOfVideos("planner", planning),
   ...mediaOfVideos("godot", {
@@ -363,7 +362,6 @@ export function withWhereMaps(item) {
     "gamemaker",
     "clickteam",
     "blender",
-    "custom",
   ]) {
     for (const step of item.how[engine]?.steps ?? []) {
       if (step.image) continue;

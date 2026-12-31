@@ -1,0 +1,190 @@
+{
+  "id": "build-your-own-engine-8-s2",
+  "kind": "tutorial",
+  "title": "An editor and a second game: A second game, the same engine",
+  "parent": "build-your-own-engine-8",
+  "order": 2,
+  "what": {
+    "goal": "Make a completely different game without changing one line of the engine.",
+    "why": "This is the test of every engine. If a new game needs changes in the engine, a piece of the old game was still in it.",
+    "result": "Clover Rain, a finished second game with about 70 lines.",
+    "image": "/learning/tasks/build-your-own-engine-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "rain.html",
+      "breadcrumb": [["Explorer", "rain.html"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-8-s2-1.jpg",
+      "notes": "For real projects, a finished engine saves you years. But now you know what happens inside.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API",
+      "highlight": [
+        {
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make rain.html next to index.html and paste this. It loads only the parts of the engine that this game needs.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s2-1.jpg",
+          "code": {
+            "lang": "html",
+            "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Clover Rain</title>\n    <style>\n        body { margin: 0; background: #17313a; }\n        canvas { display: block; margin: 20px auto; }\n    </style>\n</head>\n<body>\n    <canvas width=\"640\" height=\"360\"></canvas>\n    <script src=\"engine/draw.js\"></script>\n    <script src=\"engine/keys.js\"></script>\n    <script src=\"engine/pictures.js\"></script>\n    <script src=\"engine/touch.js\"></script>\n    <script src=\"engine/scenes.js\"></script>\n    <script src=\"engine/sounds.js\"></script>\n    <script src=\"engine/loop.js\"></script>\n    <script src=\"game/rain.js\"></script>\n</body>\n</html>"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s2-2.jpg",
+              "caption": ["Seven parts"]
+            }
+          ]
+        },
+        {
+          "action": "Make rain.js in the folder game and paste this. Look at what it does not contain: no pen, no loop, no list of keys. Save both.",
+          "where": "Explorer ▸ game ▸ rain.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// A second game with the same engine: catch the clover before it touches the grass.\nconst basket = { x: 280, y: 290, width: 80, height: 16 };\nlet clover;\nlet points;\n\nconst start = {\n  update() {\n    if (wasPressed(\"jump\")) show(round);\n  },\n  draw() {\n    clear(\"#2b2350\");\n    write(\"Clover Rain\", 205, 170, 40, \"white\");\n    write(\"Press Space\", 260, 215, 20, \"white\");\n  },\n};\n\nconst round = {\n  start() {\n    points = 0;\n    newClover();\n  },\n\n  update(seconds) {\n    const steps = isHeld(\"right\") - isHeld(\"left\");\n    basket.x += steps * 380 * seconds;\n    basket.x = Math.max(0, Math.min(canvas.width - basket.width, basket.x));\n\n    clover.y += (120 + points * 15) * seconds; // Faster with every point\n    if (touches(basket, clover)) {\n      points += 1;\n      play(\"caught\", 520, 780, 0.15);\n      newClover();\n    }\n    if (clover.y > 320) {\n      play(\"lost\", 300, 90, 0.5);\n      show(start);\n    }\n  },\n\n  draw() {\n    clear(\"#2b2350\");\n    box(0, 320, 640, 40, \"#3d7a4a\");\n    box(basket.x, basket.y, basket.width, basket.height, \"#e8c04a\");\n    drawPicture(\"clover\", clover.x, clover.y);\n    drawBoxes([basket, clover]);\n    write(\"Points: \" + points, 16, 30, 20, \"white\");\n  },\n};\n\nfunction newClover() {\n  const x = 20 + Math.random() * (canvas.width - 64);\n  clover = { x, y: -24, width: 24, height: 24 };\n}\n\nloadPictures([\"clover\"]).then(() => {\n  show(start);\n  startLoop();\n});"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s2-4.jpg",
+              "caption": ["The rules"]
+            }
+          ]
+        },
+        {
+          "action": "Right-click rain.html and open it. Press Space, and catch the clover with the basket.",
+          "where": "Explorer ▸ rain.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s2-5.jpg",
+          "see": "Clover falls, faster with every point. Even the sounds, their key M and the boxes with B are there.",
+          "highlight": [
+            {
+              "label": "rain.html",
+              "box": [4.14, 65.28, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s2-6.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        },
+        {
+          "action": "Search for the word sheep in the folder engine: press Ctrl+Shift+F.",
+          "where": "Search",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s2-7.jpg",
+          "see": "It is only in the folder game. The engine does not know the sheep.",
+          "highlight": [
+            {
+              "label": "Only in game",
+              "box": [3.83, 19.44, 23.28, 75.28]
+            }
+          ]
+        },
+        {
+          "action": "Open index.html once more.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s2-8.jpg",
+          "see": "Dot's Meadow still works, because nothing in the engine has changed.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 62.22, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s2-9.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "Two games run with the same ten files in the folder engine.",
+      "mistakes": [
+        {
+          "problem": "It says that something is not defined.",
+          "fix": "A part of the engine is missing in rain.html, or a script is loaded before the part that it uses."
+        },
+        {
+          "problem": "Your new game needs something that the engine cannot do.",
+          "fix": "Good. Add it to the engine in a way that both games could use it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What belongs into the folder engine?",
+      "options": [
+        "What two different games can both use",
+        "Everything with more than 50 lines",
+        "The rules and the levels of the game"
+      ],
+      "correct": 0,
+      "explanation": "Boxes, keys and sounds are for all games. That a sheep eats clover is only for this one.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find rain.html?",
+      "options": [
+        "Explorer ▸ engine ▸ level.js",
+        "Explorer ▸ engine ▸ scenes.js",
+        "Explorer ▸ rain.html"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ rain.html. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make rain.html next to index.html and paste this. It loads only the parts of the engine that this game needs.",
+        "Make rain.js in the folder game and paste this. Look at what it does not contain: no pen, no loop, no list of keys. Save both.",
+        "Right-click rain.html and open it. Press Space, and catch the clover with the basket.",
+        "Search for the word sheep in the folder engine: press Ctrl+Shift+F."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make rain.html next to index.html and paste this. It loads only the parts of the engine that this game needs. 2. Make rain.js in the folder game and paste this. Look at what it does not contain: no pen, no loop, no list of keys. Save both. 3. Right-click rain.html and open it. Press Space, and catch the clover with the basket. 4. Search for the word sheep in the folder engine: press Ctrl+Shift+F.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-8-s2.zip"
+}

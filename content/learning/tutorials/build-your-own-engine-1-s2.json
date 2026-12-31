@@ -1,109 +1,150 @@
 {
   "id": "build-your-own-engine-1-s2",
   "kind": "tutorial",
-  "title": "Open a window: Test and improve",
+  "title": "A page and a pen: Shapes, text and a sheep",
   "parent": "build-your-own-engine-1",
   "order": 2,
   "what": {
-    "goal": "Test your “open your first window” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested open your first window result, plus one improvement you noted.",
-    "image": "/learning/photo/custom/w6.jpg",
+    "goal": "Let the engine draw circles and text, and make a sheep from a few shapes.",
+    "why": "A function for a sheep is written once and used a hundred times. That is how a few shapes become a world.",
+    "result": "Three sheep in front of the barn, and a title.",
+    "image": "/learning/tasks/build-your-own-engine-1-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Open a window: Open your first window"]
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
   },
-  "engines": ["custom"],
+  "engines": ["vscode"],
   "where": {
-    "custom": {
+    "vscode": {
       "available": true,
-      "name": "Start Without Debugging",
-      "breadcrumb": [["Debug", "Start Without Debugging"]],
-      "panel": "Game window",
-      "image": "/learning/photo/custom/w6.jpg",
+      "name": "circle",
+      "breadcrumb": [["Explorer", "engine", "draw.js", "circle"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-1-s2-3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://learn.microsoft.com/en-us/cpp/build/vscpp-step-2-build",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/arc",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0, 0, 100, 100]
+          "label": "game.js",
+          "box": [4.14, 22.5, 22.66, 3.06]
         }
       ]
     }
   },
   "how": {
-    "custom": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: A window named “My engine” opens, you can move it, and the program ends when you close it.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Debug ▸ Start Without Debugging.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Open draw.js. Add these two functions at the end, and save. A circle is an arc that goes all the way around.",
+          "where": "Explorer ▸ engine ▸ draw.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s2-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function circle(x, y, radius, color) {\n  pen.fillStyle = color;\n  pen.beginPath();\n  pen.arc(x, y, radius, 0, Math.PI * 2);\n  pen.fill();\n}\n\nfunction write(text, x, y, size = 20, color = \"#17313a\") {\n  pen.fillStyle = color;\n  pen.font = `bold ${size}px sans-serif`;\n  pen.fillText(text, x, y);\n}"
+          },
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "draw.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s2-2.jpg",
+              "caption": ["New"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/custom/w6.jpg",
-          "see": "A window named “My engine” opens, you can move it, and the program ends when you close it.",
+          "action": "Open game.js. Below the barn, add a sun and one function for a whole sheep. All its parts begin at x and y.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "circle(560, 60, 30, \"#ffd84a\");\n\n// A sheep. Its place is the top left corner, and it is 48 wide and 40 high.\nfunction drawSheep(x, y) {\n  box(x + 13, y + 28, 5, 12, \"#3a3340\");\n  box(x + 27, y + 28, 5, 12, \"#3a3340\");\n  circle(x + 12, y + 20, 9, \"white\");\n  circle(x + 21, y + 14, 10, \"white\");\n  circle(x + 31, y + 17, 9, \"white\");\n  circle(x + 22, y + 25, 10, \"white\");\n  circle(x + 38, y + 16, 7, \"#3a3340\");\n}"
+          },
           "highlight": [
             {
-              "label": "Your game",
-              "box": [0, 0, 100, 100]
+              "label": "game.js",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s2-4.jpg",
+              "caption": ["drawSheep"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Solution Explorer ▸ Source Files ▸ main.cpp.",
-          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
-          "image": "/learning/photo/custom/m3.jpg",
+          "action": "At the end, draw three sheep and the title. Save.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "drawSheep(100, 260);\ndrawSheep(190, 260);\ndrawSheep(330, 260);\nwrite(\"Dot's Meadow\", 20, 40, 28);"
+          },
           "highlight": [
             {
-              "label": "main.cpp",
-              "box": [74.33, 50.59, 7.71, 3.06]
+              "label": "Three sheep",
+              "box": [33.36, 64.44, 23.36, 15.28]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
+          "action": "Open the page.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s2-6.jpg",
+          "see": "A sun, three sheep and the words Dot's Meadow.",
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "index.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s2-7.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        },
+        {
+          "action": "Change the first 260 to 200, save, and reload the page.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s2-8.jpg",
+          "see": "One sheep floats in the air, with all its parts.",
+          "highlight": [
+            {
+              "label": "200",
+              "box": [33.36, 67.5, 13.75, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s2-9.jpg",
+              "caption": ["Reload"]
             }
           ]
         }
       ],
-      "check": "A window named “My engine” opens, you can move it, and the program ends when you close it.",
+      "check": "Add a fourth sheep with one line of code.",
       "mistakes": [
         {
-          "problem": "Visual Studio says it cannot open engine.h.",
-          "fix": "The file has another name or is in another folder. Add it with Ctrl+Shift+A so it is next to main.cpp."
+          "problem": "The sheep falls apart when you move it.",
+          "fix": "One of its parts has a fixed number. Each part needs x + or y + in front."
         },
         {
-          "problem": "There is no Empty Project with C++ in the list.",
-          "fix": "Open the Visual Studio Installer, press Modify and tick “Desktop development with C++”."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The text is not there.",
+          "fix": "Its Y is the line on which the letters stand. With 0, they are above the field."
         }
       ]
     }
@@ -111,41 +152,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Visual Studio, what should you see when “open your first window” works?",
+      "prompt": "In drawSheep, why does every part begin with x + and y +?",
       "options": [
-        "Visual Studio says it cannot open engine.h.",
-        "The box follows the arrow keys and stands still when you press nothing.",
-        "A window named “My engine” opens, you can move it, and the program ends when you close it."
-      ],
-      "correct": 2,
-      "explanation": "Expected result: A window named “My engine” opens, you can move it, and the program ends when you close it.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Visual Studio, where do you start a test run?",
-      "options": [
-        "Debug ▸ Start Without Debugging",
-        "File ▸ Save All",
-        "Build ▸ Clean Solution"
+        "So the whole sheep moves when x and y change",
+        "So the sheep is drawn faster",
+        "Because a circle needs four numbers"
       ],
       "correct": 0,
-      "explanation": "Visual Studio: Debug ▸ Start Without Debugging (Start Without Debugging).",
+      "explanation": "The parts are placed from the corner of the sheep, not from the corner of the field.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In VS Code, where do you find circle?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Run ▸ Start Debugging",
+        "View ▸ Problems",
+        "Explorer ▸ engine ▸ draw.js ▸ circle"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ engine ▸ draw.js ▸ circle. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open draw.js. Add these two functions at the end, and save. A circle is an arc that goes all the way around.",
+        "Open game.js. Below the barn, add a sun and one function for a whole sheep. All its parts begin at x and y.",
+        "At the end, draw three sheep and the title. Save.",
+        "Open the page."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Open draw.js. Add these two functions at the end, and save. A circle is an arc that goes all the way around. 2. Open game.js. Below the barn, add a sun and one function for a whole sheep. All its parts begin at x and y. 3. At the end, draw three sheep and the title. Save. 4. Open the page.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-1-s2.zip"
 }

@@ -1,109 +1,173 @@
 {
   "id": "build-your-own-engine-3-s2",
   "kind": "tutorial",
-  "title": "Draw on a canvas: Test and improve",
+  "title": "Keys with names: One press, one jump",
   "parent": "build-your-own-engine-3",
   "order": 2,
   "what": {
-    "goal": "Test your “draw a moving box” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested draw a moving box result, plus one improvement you noted.",
-    "image": "/learning/photo/custom/w6.jpg",
+    "goal": "Give keys names such as jump, and tell a new press from a key that is held.",
+    "why": "Walking needs a held key, and jumping needs a fresh press. With names, a player can use several keys, and the game does not care which.",
+    "result": "A sheep that jumps once with each press of Space, W or the up key.",
+    "image": "/learning/tasks/build-your-own-engine-3-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Draw on a canvas: Draw a moving box"]
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
   },
-  "engines": ["custom"],
+  "engines": ["vscode"],
   "where": {
-    "custom": {
+    "vscode": {
       "available": true,
-      "name": "Start Without Debugging",
-      "breadcrumb": [["Debug", "Start Without Debugging"]],
-      "panel": "Game window",
-      "image": "/learning/photo/custom/w6.jpg",
+      "name": "wasPressed",
+      "breadcrumb": [["Explorer", "engine", "keys.js", "wasPressed"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-3-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://learn.microsoft.com/en-us/cpp/build/vscpp-step-2-build",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/repeat",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0, 0, 100, 100]
+          "label": "keys.js",
+          "box": [4.14, 19.44, 22.66, 3.06]
         }
       ]
     }
   },
   "how": {
-    "custom": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The box moves smoothly and leaves no trail.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Debug ▸ Start Without Debugging.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Open keys.js and replace everything. It now has a second list for new presses, and names for the keys.",
+          "where": "Explorer ▸ engine ▸ keys.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s2-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// The engine remembers which keys are down, and which were pressed just now.\nconst held = new Set();\nconst pressed = new Set();\nconst actions = {\n  left: [\"ArrowLeft\", \"KeyA\"],\n  right: [\"ArrowRight\", \"KeyD\"],\n  jump: [\"Space\", \"ArrowUp\", \"KeyW\"],\n};\n\naddEventListener(\"keydown\", (event) => {\n  held.add(event.code);\n  if (!event.repeat) pressed.add(event.code);\n});\naddEventListener(\"keyup\", (event) => held.delete(event.code));\n// Another window is in front now, and this one does not hear the keyup.\naddEventListener(\"blur\", () => held.clear());\n\nfunction isHeld(action) {\n  return actions[action].some((key) => held.has(key));\n}\n\nfunction wasPressed(action) {\n  return actions[action].some((key) => pressed.has(key));\n}\n\n// The loop calls this after each step, so a press counts once.\nfunction forgetPresses() {\n  pressed.clear();\n}"
+          },
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "keys.js",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s2-2.jpg",
+              "caption": ["Names"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s2-3.jpg",
+              "caption": ["New presses"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/custom/w6.jpg",
-          "see": "The box moves smoothly and leaves no trail.",
+          "action": "In loop.js, forget the presses after each step. So each one counts exactly once.",
+          "where": "Explorer ▸ engine ▸ loop.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s2-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  while (waiting >= STEP) {\n    update(STEP);\n    forgetPresses();\n    waiting -= STEP;\n  }"
+          },
           "highlight": [
             {
-              "label": "Your game",
-              "box": [0, 0, 100, 100]
+              "label": "loop.js",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s2-5.jpg",
+              "caption": ["Forget"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Solution Explorer ▸ Source Files ▸ main.cpp.",
-          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
-          "image": "/learning/photo/custom/m3.jpg",
+          "action": "In game.js, give the sheep fall: 0, and replace update. A jump is a push up, and then the sheep falls faster and faster. Save all.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s2-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function update(seconds) {\n  if (isHeld(\"left\")) sheep.x -= speed * seconds;\n  if (isHeld(\"right\")) sheep.x += speed * seconds;\n  sheep.x = Math.max(0, Math.min(canvas.width - sheep.width, sheep.x));\n\n  if (isHeld(\"jump\") && sheep.onGround) sheep.fall = -560;\n  sheep.fall += 1400 * seconds;\n  sheep.y += sheep.fall * seconds;\n  sheep.onGround = sheep.y >= 260;\n  if (sheep.onGround) {\n    sheep.y = 260;\n    sheep.fall = 0;\n  }\n}"
+          },
           "highlight": [
             {
-              "label": "main.cpp",
-              "box": [74.33, 50.59, 7.71, 3.06]
+              "label": "game.js",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s2-7.jpg",
+              "caption": ["Jump and fall"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s2-8.jpg",
+              "caption": ["Jump and fall"]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
+          "action": "Open the page, and hold Space.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s2-10.jpg",
+          "see": "The sheep jumps again and again, like a ball.",
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "index.html",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s2-11.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        },
+        {
+          "action": "Change isHeld(\"jump\") to wasPressed(\"jump\"), and save.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s2-12.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  if (wasPressed(\"jump\") && sheep.onGround) sheep.fall = -560;"
+          },
+          "highlight": [
+            {
+              "label": "wasPressed",
+              "box": [33.36, 40, 42.58, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Reload the page, and hold Space again.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s2-13.jpg",
+          "see": "One press is one jump.",
+          "highlight": [
+            {
+              "label": "Reload",
+              "box": [32.27, 10.69, 1.72, 3.06]
             }
           ]
         }
       ],
-      "check": "The box moves smoothly and leaves no trail.",
+      "check": "Space, W and the up key all jump. The game only knows the word jump.",
       "mistakes": [
         {
-          "problem": "The box leaves a long green trail.",
-          "fix": "Clear is missing. Call it before you draw the box."
+          "problem": "The sheep jumps in the air.",
+          "fix": "The question for sheep.onGround is missing."
         },
         {
-          "problem": "The window stays white.",
-          "fix": "Call MakeCanvas after OpenWindow, and Show after drawing."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Sometimes a jump is lost.",
+          "fix": "forgetPresses belongs inside the while loop, after update. A picture without a step would throw the press away."
         }
       ]
     }
@@ -111,41 +175,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Visual Studio, what should you see when “draw a moving box” works?",
+      "prompt": "Which question fits a button that opens a door?",
       "options": [
-        "The box leaves a long green trail.",
-        "Every coin makes a sound and adds one to the title.",
-        "The box moves smoothly and leaves no trail."
+        "wasPressed, because it should happen once",
+        "isHeld, because it reacts faster",
+        "Neither, a door needs the mouse"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The box moves smoothly and leaves no trail.",
-      "review": 3
+      "correct": 0,
+      "explanation": "With isHeld, the door would open and close 60 times a second.",
+      "review": 5
     },
     {
       "type": "location",
-      "prompt": "In Visual Studio, where do you start a test run?",
+      "prompt": "In VS Code, where do you find wasPressed?",
       "options": [
-        "File ▸ Save All",
-        "Debug ▸ Start Without Debugging",
-        "Build ▸ Clean Solution"
+        "Activity Bar ▸ Extensions",
+        "Terminal ▸ New Terminal",
+        "Explorer ▸ engine ▸ keys.js ▸ wasPressed"
       ],
-      "correct": 1,
-      "explanation": "Visual Studio: Debug ▸ Start Without Debugging (Start Without Debugging).",
-      "review": 2
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ engine ▸ keys.js ▸ wasPressed. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Open keys.js and replace everything. It now has a second list for new presses, and names for the keys.",
+        "In loop.js, forget the presses after each step. So each one counts exactly once.",
+        "In game.js, give the sheep fall: 0, and replace update. A jump is a push up, and then the sheep falls faster and faster. Save all.",
+        "Open the page, and hold Space."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Open keys.js and replace everything. It now has a second list for new presses, and names for the keys. 2. In loop.js, forget the presses after each step. So each one counts exactly once. 3. In game.js, give the sheep fall: 0, and replace update. A jump is a push up, and then the sheep falls faster and faster. Save all. 4. Open the page, and hold Space.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-3-s2.zip"
 }

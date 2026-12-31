@@ -1,14 +1,14 @@
 {
   "id": "build-your-own-engine-1-s1",
   "kind": "tutorial",
-  "title": "Open a window: Open your first window",
+  "title": "A page and a pen: A page and a pen",
   "parent": "build-your-own-engine-1",
   "order": 1,
   "what": {
-    "goal": "Make a C++ project with two files and open your own empty window.",
-    "why": "Every game needs a window. Unity and Godot ask Windows for one too; here you do it yourself.",
-    "result": "A window with the title “My engine” that closes cleanly.",
-    "image": "/learning/photo/custom/w1.jpg",
+    "goal": "Make a page with a field to draw on, and the first two functions of your engine.",
+    "why": "Every engine begins with one small ability: it puts color on the screen. All else is built on top of it.",
+    "result": "A meadow with a barn, drawn by your own engine.",
+    "image": "/learning/tasks/build-your-own-engine-1-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
@@ -16,156 +16,138 @@
       "gems": 2
     },
     "prerequisites": [
-      "Windows, and Visual Studio Community with “Desktop development with C++” (free)",
-      "You know what a variable and a function are"
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
     ]
   },
-  "engines": ["custom"],
+  "engines": ["vscode"],
   "where": {
-    "custom": {
+    "vscode": {
       "available": true,
-      "name": "Empty Project",
-      "breadcrumb": [["Create a new project", "Empty Project (C++)"]],
-      "panel": "Create a new project",
-      "image": "/learning/photo/custom/template.jpg",
-      "notes": "engine.h will hold your engine. main.cpp will hold the game that uses it. This course works on Windows only.",
+      "name": "draw.js",
+      "breadcrumb": [["Explorer", "engine", "draw.js"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-1-s1-4.jpg",
+      "notes": "X counts to the right and Y counts down. The corner at the top left is 0, 0.",
       "verified": true,
-      "docs": "https://learn.microsoft.com/en-us/windows/win32/learnwin32/creating-a-window",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes",
       "highlight": [
         {
-          "label": "Empty Project",
-          "box": [44.36, 20.1, 51.92, 14.34]
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
         }
       ]
     }
   },
   "how": {
-    "custom": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open Visual Studio and choose “Create a new project”. Search for Empty Project, click the one with C++ and press Next.",
-          "where": "Create a new project ▸ Empty Project",
-          "image": "/learning/photo/custom/template.jpg",
-          "highlight": [
-            {
-              "label": "Empty Project",
-              "box": [44.36, 20.1, 51.92, 14.34]
-            },
-            {
-              "label": "Next",
-              "box": [84.76, 93.18, 13.66, 4.37]
-            }
-          ]
-        },
-        {
-          "action": "Name it MyEngine and press Create.",
-          "where": "Configure your new project ▸ Project name",
-          "image": "/learning/photo/custom/config.jpg",
-          "highlight": [
-            {
-              "label": "Project name",
-              "box": [1.69, 24.48, 62.42, 4.55]
-            },
-            {
-              "label": "Create",
-              "box": [84.76, 93.18, 13.66, 4.37]
-            }
-          ]
-        },
-        {
-          "action": "Press Ctrl+Shift+A, type main.cpp and press Add. Do the same again for engine.h.",
-          "where": "Project ▸ Add New Item",
-          "image": "/learning/photo/custom/add.jpg",
-          "see": "Both files are in Solution Explorer.",
-          "highlight": [
-            {
-              "label": "Add New Item",
-              "box": [4.97, 55.28, 31.6, 7.5]
-            },
-            {
-              "label": "Name",
-              "box": [48.65, 63.33, 48.31, 8.61]
-            },
-            {
-              "label": "Add",
-              "box": [60.72, 83.06, 16.93, 8.61]
-            }
-          ]
-        },
-        {
-          "action": "Open engine.h and replace everything in it with this. OnMessage is called when something happens to the window.",
-          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
-          "image": "/learning/photo/custom/e1.jpg",
+          "action": "Open an empty folder with File ▸ Open Folder. Make index.html in it, paste this and save. The canvas is the field, and two scripts will draw on it.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s1-1.jpg",
           "code": {
-            "lang": "cpp",
-            "text": "#pragma once\n#define NOMINMAX\n#include <windows.h>\n#pragma comment(lib, \"user32.lib\")\n\nHWND window;\nbool running = true;\n\nLRESULT CALLBACK OnMessage(HWND hwnd, UINT message, WPARAM w, LPARAM l) {\n    if (message == WM_DESTROY) running = false;\n    return DefWindowProcW(hwnd, message, w, l);\n}"
+            "lang": "html",
+            "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Dot's Meadow</title>\n    <style>\n        body { margin: 0; background: #17313a; }\n        canvas { display: block; margin: 20px auto; }\n    </style>\n</head>\n<body>\n    <canvas width=\"640\" height=\"360\"></canvas>\n    <script src=\"engine/draw.js\"></script>\n    <script src=\"game/game.js\"></script>\n</body>\n</html>"
           },
           "highlight": [
             {
-              "label": "New code",
-              "box": [6.66, 16.71, 59.61, 30.12]
-            },
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
             {
-              "label": "engine.h",
-              "box": [74.33, 40, 7.71, 3.06]
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s1-2.jpg",
+              "caption": ["The field"]
             }
           ]
         },
         {
-          "action": "Add this below it. The first function opens the window. The second one reads what Windows has to say, such as “the user closed the window”.",
-          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
-          "image": "/learning/photo/custom/e1.jpg",
+          "action": "Make the folder engine. Everything in it works for any game.",
+          "where": "Explorer ▸ New Folder",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "New Folder...",
+              "box": [21.17, 10, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Make draw.js in it, paste this and save. The pen belongs to the engine, and clear is only a box as large as the field.",
+          "where": "Explorer ▸ engine ▸ draw.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s1-4.jpg",
           "code": {
-            "lang": "cpp",
-            "text": "void OpenWindow(const wchar_t* title, int width, int height) {\n    WNDCLASSW type = {};\n    type.lpfnWndProc = OnMessage;\n    type.hInstance = GetModuleHandleW(nullptr);\n    type.hCursor = LoadCursorW(nullptr, MAKEINTRESOURCEW(32512));\n    type.lpszClassName = L\"MyEngine\";\n    RegisterClassW(&type);\n\n    // The size is for the inside, so add room for the title bar.\n    DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;\n    RECT size = { 0, 0, width, height };\n    AdjustWindowRect(&size, style, FALSE);\n    window = CreateWindowW(L\"MyEngine\", title, style | WS_VISIBLE,\n        CW_USEDEFAULT, CW_USEDEFAULT,\n        size.right - size.left, size.bottom - size.top,\n        nullptr, nullptr, type.hInstance, nullptr);\n}\n\nvoid ReadMessages() {\n    MSG message;\n    while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {\n        TranslateMessage(&message);\n        DispatchMessageW(&message);\n    }\n}"
+            "lang": "javascript",
+            "text": "// The engine draws. A game only says what and where.\nconst canvas = document.querySelector(\"canvas\");\nconst pen = canvas.getContext(\"2d\");\n\nfunction clear(color) {\n  box(0, 0, canvas.width, canvas.height, color);\n}\n\nfunction box(x, y, width, height, color) {\n  pen.fillStyle = color;\n  pen.fillRect(x, y, width, height);\n}"
           },
           "highlight": [
             {
-              "label": "New code",
-              "box": [6.66, 49.18, 59.61, 42.82]
-            },
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
             {
-              "label": "engine.h",
-              "box": [74.33, 40, 7.71, 3.06]
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s1-5.jpg",
+              "caption": ["box"]
             }
           ]
         },
         {
-          "action": "Open main.cpp and add this. It is your whole game for now.",
-          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
-          "image": "/learning/photo/custom/m1.jpg",
+          "action": "Make the folder game, and game.js in it. The game says what and where, and never touches the pen. Save.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s1-6.jpg",
           "code": {
-            "lang": "cpp",
-            "text": "#include \"engine.h\"\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    while (running) {\n        ReadMessages();\n        Sleep(1);\n    }\n}"
+            "lang": "javascript",
+            "text": "// The first picture: a meadow with a barn.\nclear(\"#9fd8f0\");\nbox(0, 300, 640, 60, \"#5fae57\");\nbox(430, 190, 120, 110, \"#b5543c\");\nbox(470, 240, 40, 60, \"#5b2c20\");"
           },
           "highlight": [
             {
-              "label": "The game",
-              "box": [6.66, 16.71, 59.61, 75.29]
+              "label": "New Folder...",
+              "box": [21.17, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s1-7.jpg",
+              "caption": ["New File..."]
             },
             {
-              "label": "main.cpp",
-              "box": [74.33, 50.59, 7.71, 3.06]
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s1-8.jpg",
+              "caption": ["What and where"]
             }
           ]
         },
         {
-          "action": "Press Ctrl+F5 to run it.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/w1.jpg",
-          "see": "An empty white window. A black text window opens too; you can ignore it.",
-          "caption": ["Your own window."]
+          "action": "Open the page. Right-click index.html for it.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-1-s1-9.jpg",
+          "see": "Blue sky, green grass and a red barn.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-1-s1-10.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
         }
       ],
-      "check": "A window named “My engine” opens, you can move it, and the program ends when you close it.",
+      "check": "Change a number in game.js, save, and reload the page. The picture changes, and draw.js stays as it is.",
       "mistakes": [
         {
-          "problem": "Visual Studio says it cannot open engine.h.",
-          "fix": "The file has another name or is in another folder. Add it with Ctrl+Shift+A so it is next to main.cpp."
+          "problem": "The field is dark and empty.",
+          "fix": "A name is wrong. The folders are engine and game, and the page looks for engine/draw.js and game/game.js."
         },
         {
-          "problem": "There is no Empty Project with C++ in the list.",
-          "fix": "Open the Visual Studio Installer, press Modify and tick “Desktop development with C++”."
+          "problem": "The barn is behind the grass or the sky.",
+          "fix": "What is drawn later lies on top. Put clear first."
         }
       ]
     }
@@ -173,41 +155,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What happens when a program stops reading its messages?",
+      "prompt": "Why does game.js not use the pen itself?",
       "options": [
-        "Windows says that it is not responding",
-        "The window gets bigger",
-        "The game runs faster"
+        "The engine can then change how it draws, and no game has to change",
+        "The pen only works once",
+        "A game may not have variables"
       ],
       "correct": 0,
-      "explanation": "Moving, closing and clicking all arrive as messages. If nobody reads them, the window is stuck.",
-      "review": 5
+      "explanation": "Unity and Godot do the same: you ask for a picture, and do not care how it gets to the screen.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In Visual Studio, where do you find Empty Project?",
+      "prompt": "In VS Code, where do you find draw.js?",
       "options": [
-        "Build ▸ Build Solution",
-        "View ▸ Error List",
-        "Create a new project ▸ Empty Project (C++)"
+        "Terminal ▸ New Terminal",
+        "Run ▸ Start Debugging",
+        "Explorer ▸ engine ▸ draw.js"
       ],
       "correct": 2,
-      "explanation": "Visual Studio: Create a new project ▸ Empty Project (C++). It is in the Create a new project.",
+      "explanation": "VS Code: Explorer ▸ engine ▸ draw.js. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Visual Studio steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Open Visual Studio and choose “Create a new project”. Search for Empty Project, click the one with C++ and press Next.",
-        "Name it MyEngine and press Create.",
-        "Press Ctrl+Shift+A, type main.cpp and press Add. Do the same again for engine.h.",
-        "Open engine.h and replace everything in it with this. OnMessage is called when something happens to the window."
+        "Open an empty folder with File ▸ Open Folder. Make index.html in it, paste this and save. The canvas is the field, and two scripts will draw on it.",
+        "Make the folder engine. Everything in it works for any game.",
+        "Make draw.js in it, paste this and save. The pen belongs to the engine, and clear is only a box as large as the field.",
+        "Make the folder game, and game.js in it. The game says what and where, and never touches the pen. Save."
       ],
       "correct": 0,
-      "explanation": "In Visual Studio: 1. Open Visual Studio and choose “Create a new project”. Search for Empty Project, click the one with C++ and press Next. 2. Name it MyEngine and press Create. 3. Press Ctrl+Shift+A, type main.cpp and press Add. Do the same again for engine.h. 4. Open engine.h and replace everything in it with this. OnMessage is called when something happens to the window.",
+      "explanation": "In VS Code: 1. Open an empty folder with File ▸ Open Folder. Make index.html in it, paste this and save. The canvas is the field, and two scripts will draw on it. 2. Make the folder engine. Everything in it works for any game. 3. Make draw.js in it, paste this and save. The pen belongs to the engine, and clear is only a box as large as the field. 4. Make the folder game, and game.js in it. The game says what and where, and never touches the pen. Save.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-1-s1.zip"
 }

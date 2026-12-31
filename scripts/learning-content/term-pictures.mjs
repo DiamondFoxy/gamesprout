@@ -5,6 +5,14 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "build-your-own-engine": {
+    canvas: "1-s1",
+    function: "1-s2",
+    asset: "4-s1",
+    synthesizer: "7-s2",
+    editor: "8-s1",
+    "game-engine": "8-s2",
+  },
   "enemy-ai-behavior-trees": {
     waypoint: "1-s1",
     aggro: "3-s1",

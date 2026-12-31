@@ -1,109 +1,166 @@
 {
   "id": "build-your-own-engine-4-s2",
   "kind": "tutorial",
-  "title": "Read the keyboard: Test and improve",
+  "title": "Pictures that walk: Legs that walk",
   "parent": "build-your-own-engine-4",
   "order": 2,
   "what": {
-    "goal": "Test your “move with the arrow keys” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested move with the arrow keys result, plus one improvement you noted.",
-    "image": "/learning/photo/custom/w6.jpg",
+    "goal": "Draw one part of a strip of pictures, choose it by time, and turn it around.",
+    "why": "Four pictures in a row are enough for a walk. The engine cuts out the right one, and can mirror it, so you draw only one direction.",
+    "result": "A sheep that walks with its legs, to the left and to the right.",
+    "image": "/learning/tasks/build-your-own-engine-4-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 8,
+    "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Read the keyboard: Move with the arrow keys"]
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
   },
-  "engines": ["custom"],
+  "engines": ["vscode"],
   "where": {
-    "custom": {
+    "vscode": {
       "available": true,
-      "name": "Start Without Debugging",
-      "breadcrumb": [["Debug", "Start Without Debugging"]],
-      "panel": "Game window",
-      "image": "/learning/photo/custom/w6.jpg",
+      "name": "drawFrame",
+      "breadcrumb": [["Explorer", "engine", "pictures.js", "drawFrame"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-4-s2-2.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://learn.microsoft.com/en-us/cpp/build/vscpp-step-2-build",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0, 0, 100, 100]
+          "label": "pictures.js",
+          "box": [4.14, 25.56, 22.66, 3.06]
         }
       ]
     }
   },
   "how": {
-    "custom": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The box follows the arrow keys and stands still when you press nothing.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Debug ▸ Start Without Debugging.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Click walk.svg. The four pictures are beside each other, and each one is 48 pixels wide.",
+          "where": "Explorer ▸ pictures ▸ walk.svg",
+          "image": "/learning/photo/vscode/build-your-own-engine-4-s2-1.jpg",
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "walk.svg",
+              "box": [4.14, 50, 22.66, 3.06]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/custom/w6.jpg",
-          "see": "The box follows the arrow keys and stands still when you press nothing.",
+          "action": "At the end of pictures.js, add drawFrame. It cuts out one part. To mirror it, the engine turns the paper and not the picture. Save.",
+          "where": "Explorer ▸ engine ▸ pictures.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-4-s2-2.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Draws one part of a strip. All parts are beside each other and equally wide.\nfunction drawFrame(name, number, width, x, y, toTheLeft = false) {\n  const { height } = pictures[name];\n  pen.save();\n  pen.translate(x, y);\n  if (toTheLeft) {\n    pen.translate(width, 0);\n    pen.scale(-1, 1);\n  }\n  pen.drawImage(\n    pictures[name],\n    ...[number * width, 0, width, height], // This part of the strip …\n    ...[0, 0, width, height], // … goes to this place.\n  );\n  pen.restore();\n}"
+          },
           "highlight": [
             {
-              "label": "Your game",
-              "box": [0, 0, 100, 100]
+              "label": "pictures.js",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-4-s2-3.jpg",
+              "caption": ["drawFrame"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-4-s2-4.jpg",
+              "caption": ["Mirror"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Solution Explorer ▸ Source Files ▸ main.cpp.",
-          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
-          "image": "/learning/photo/custom/m3.jpg",
+          "action": "In game.js, the sheep gets two more values.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-4-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const sheep = {\n  ...{ x: 100, y: 260, width: 48, height: 40, fall: 0 },\n  walked: 0, // Seconds since the first step\n  toTheLeft: false,\n};"
+          },
           "highlight": [
             {
-              "label": "main.cpp",
-              "box": [74.33, 50.59, 7.71, 3.06]
+              "label": "game.js",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-4-s2-6.jpg",
+              "caption": ["New values"]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
+          "action": "In update, count how long it walks, and remember its direction.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-4-s2-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  const steps = isHeld(\"right\") - isHeld(\"left\"); // 1, 0 or -1\n  if (steps) sheep.toTheLeft = steps < 0;\n  sheep.walked = steps ? sheep.walked + seconds : 0;"
+          },
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "Count",
+              "box": [33.36, 52.22, 43.28, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "In draw, ten pictures a second make the walk. The % begins again after the fourth one.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-4-s2-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  const number = Math.floor(sheep.walked * 10) % 4;\n  drawFrame(\"walk\", number, 48, sheep.x, sheep.y, sheep.toTheLeft);"
+          },
+          "highlight": [
+            {
+              "label": "Choose a picture",
+              "box": [33.36, 86.25, 46.02, 6.11]
+            }
+          ]
+        },
+        {
+          "action": "Load \"walk\" in place of \"sheep\", save, and open the page.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-4-s2-9.jpg",
+          "see": "The sheep walks with its legs, looks to where it goes, and stands still without a key.",
+          "highlight": [
+            {
+              "label": "walk",
+              "box": [33.36, 89.03, 46.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-4-s2-10.jpg",
+              "caption": ["index.html"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-4-s2-11.jpg",
+              "caption": ["Open in Integrated Browser"]
             }
           ]
         }
       ],
-      "check": "The box follows the arrow keys and stands still when you press nothing.",
+      "check": "Walk to the left and stop. The sheep still looks to the left.",
       "mistakes": [
         {
-          "problem": "The box moves while you type in another program.",
-          "fix": "The check with GetForegroundWindow is missing in KeyDown."
+          "problem": "Two halves of a sheep can be seen.",
+          "fix": "The width is wrong. The strip is 192 wide, and has 4 parts of 48."
         },
         {
-          "problem": "Nothing moves.",
-          "fix": "Click the game window first. The black text window may be in front."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "All sheep of the game are mirrored.",
+          "fix": "pen.restore() is missing. It turns the paper back."
         }
       ]
     }
@@ -111,41 +168,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Visual Studio, what should you see when “move with the arrow keys” works?",
+      "prompt": "The walk has 4 pictures. Which one is shown for the number 6?",
       "options": [
-        "The box moves while you type in another program.",
-        "A window named “My engine” opens, you can move it, and the program ends when you close it.",
-        "The box follows the arrow keys and stands still when you press nothing."
+        "Picture 2, because 6 % 4 is 2",
+        "Picture 4, because it is the last one",
+        "None, there is no picture 6"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The box follows the arrow keys and stands still when you press nothing.",
-      "review": 3
+      "correct": 0,
+      "explanation": "The rest of a division runs through 0, 1, 2, 3 and begins again.",
+      "review": 5
     },
     {
       "type": "location",
-      "prompt": "In Visual Studio, where do you start a test run?",
+      "prompt": "In VS Code, where do you find drawFrame?",
       "options": [
-        "Debug ▸ Start Without Debugging",
-        "File ▸ Save All",
-        "Build ▸ Clean Solution"
+        "Explorer ▸ New Folder",
+        "Activity Bar ▸ Extensions",
+        "Explorer ▸ engine ▸ pictures.js ▸ drawFrame"
       ],
-      "correct": 0,
-      "explanation": "Visual Studio: Debug ▸ Start Without Debugging (Start Without Debugging).",
-      "review": 2
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ engine ▸ pictures.js ▸ drawFrame. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Click walk.svg. The four pictures are beside each other, and each one is 48 pixels wide.",
+        "At the end of pictures.js, add drawFrame. It cuts out one part. To mirror it, the engine turns the paper and not the picture. Save.",
+        "In game.js, the sheep gets two more values.",
+        "In update, count how long it walks, and remember its direction."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Click walk.svg. The four pictures are beside each other, and each one is 48 pixels wide. 2. At the end of pictures.js, add drawFrame. It cuts out one part. To mirror it, the engine turns the paper and not the picture. Save. 3. In game.js, the sheep gets two more values. 4. In update, count how long it walks, and remember its direction.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-4-s2.zip"
 }

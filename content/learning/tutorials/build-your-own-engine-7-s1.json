@@ -1,0 +1,231 @@
+{
+  "id": "build-your-own-engine-7-s1",
+  "kind": "tutorial",
+  "title": "Scenes and sounds: A title, a level, an end",
+  "parent": "build-your-own-engine-7",
+  "order": 1,
+  "what": {
+    "goal": "Divide the game into scenes, and let the engine show one at a time.",
+    "why": "Without scenes, each line has to ask: is this the title, or the game? With scenes, each part knows only itself.",
+    "result": "A game with a beginning, a danger and an end.",
+    "image": "/learning/tasks/build-your-own-engine-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "scenes.js",
+      "breadcrumb": [["Explorer", "engine", "scenes.js"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "highlight": [
+        {
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make scenes.js in the folder engine and paste this. A scene can have a start, which makes everything new.",
+          "where": "Explorer ▸ engine ▸ scenes.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s1-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// The engine shows one scene at a time: a title, a level, an end.\nlet scene;\n\nfunction show(next) {\n  scene = next;\n  scene.start?.();\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s1-2.jpg",
+              "caption": ["show"]
+            }
+          ]
+        },
+        {
+          "action": "In index.html, load it above loop.js. Save both files.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s1-3.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <script src=\"engine/scenes.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 53.06, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s1-4.jpg",
+              "caption": ["New script"]
+            }
+          ]
+        },
+        {
+          "action": "In loop.js, update and draw now belong to the scene.",
+          "where": "Explorer ▸ engine ▸ loop.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s1-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  while (waiting >= STEP) {\n    scene.update(STEP);\n    forgetPresses();\n    waiting -= STEP;\n  }\n  scene.draw();"
+          },
+          "highlight": [
+            {
+              "label": "loop.js",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s1-6.jpg",
+              "caption": ["scene"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s1-7.jpg",
+              "caption": ["scene"]
+            }
+          ]
+        },
+        {
+          "action": "In levels.js, make two gaps in the ground.",
+          "where": "Explorer ▸ game ▸ levels.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s1-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "########..#########..###########"
+          },
+          "highlight": [
+            {
+              "label": "levels.js",
+              "box": [4.14, 46.94, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s1-9.jpg",
+              "caption": ["Two gaps"]
+            }
+          ]
+        },
+        {
+          "action": "Open game.js and replace everything. The old game is the scene walk. Around it are a title and an end. Save all.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s1-10.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Dot's Meadow: a title, a level and an end.\nconst speed = 200; // Pixels in each second\nlet level;\nlet sheep;\nlet eaten;\n\nconst title = {\n  update() {\n    if (wasPressed(\"jump\")) show(walk);\n  },\n  draw() {\n    drawSky();\n    write(\"Dot's Meadow\", 190, 170, 40);\n    write(\"Press Space\", 260, 215, 20);\n  },\n};\n\nconst walk = {\n  start() {\n    level = readLevel(meadow);\n    eaten = 0;\n    camera.x = 0;\n    sheep = {\n      ...level.start,\n      ...{ width: 48, height: 40, fall: 0 },\n      walked: 0, // Seconds since the first step\n      toTheLeft: false,\n    };\n  },\n\n  update(seconds) {\n    const steps = isHeld(\"right\") - isHeld(\"left\"); // 1, 0 or -1\n    if (steps) sheep.toTheLeft = steps < 0;\n    sheep.walked = steps ? sheep.walked + seconds : 0;\n\n    if (wasPressed(\"jump\") && sheep.onGround) sheep.fall = -560;\n    sheep.fall += 1400 * seconds;\n    move(sheep, steps * speed * seconds, sheep.fall * seconds, level.blocks);\n    sheep.x = Math.max(0, Math.min(level.width - sheep.width, sheep.x));\n\n    const left = level.clovers.filter((clover) => !touches(sheep, clover));\n    eaten += level.clovers.length - left.length;\n    level.clovers = left;\n    follow(sheep, level.width);\n\n    if (sheep.y > canvas.height) show(walk); // Fell into a gap\n    if (touches(sheep, level.gate)) show(end);\n  },\n\n  draw() {\n    drawSky();\n    throughCamera(() => {\n      drawLevel(level);\n      const number = Math.floor(sheep.walked * 10) % 4;\n      drawFrame(\"walk\", number, 48, sheep.x, sheep.y, sheep.toTheLeft);\n      drawBoxes([sheep, ...level.clovers, ...level.blocks]);\n    });\n    write(\"Clover: \" + eaten, 16, 30);\n  },\n};\n\nconst end = {\n  update() {\n    if (wasPressed(\"jump\")) show(title);\n  },\n  draw() {\n    drawSky();\n    write(\"Home again!\", 200, 170, 40);\n    write(\"Dot found \" + eaten + \" clovers\", 230, 215, 20);\n  },\n};\n\nfunction drawSky() {\n  clear(\"#9fd8f0\");\n  drawPicture(\"cloud\", 90, 40);\n  drawPicture(\"cloud\", 420, 80);\n}\n\nfunction drawLevel(level) {\n  for (const { x, y } of level.blocks) {\n    box(x, y, TILE, TILE, \"#8a5a3a\");\n    box(x, y, TILE, 10, \"#5fae57\");\n  }\n  for (const { x, y } of level.clovers) drawPicture(\"clover\", x, y);\n  if (level.gate) drawPicture(\"gate\", level.gate.x, level.gate.y);\n}\n\nloadPictures([\"walk\", \"cloud\", \"clover\", \"gate\"])\n  .then(() => {\n    show(title);\n    startLoop();\n  })\n  .catch((problem) => {\n    clear(\"#17313a\");\n    write(problem, 20, 40, 20, \"white\");\n  });"
+          },
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 43.89, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s1-11.jpg",
+              "caption": ["A scene"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s1-12.jpg",
+              "caption": ["Two ways out"]
+            }
+          ]
+        },
+        {
+          "action": "Open the page and press Space. Fall into a gap, and then walk home.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s1-13.jpg",
+          "see": "After a fall, the level begins again. At the gate, the end counts your clovers.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 53.06, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s1-14.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "Play twice. The second round begins with all clovers and with 0.",
+      "mistakes": [
+        {
+          "problem": "The second round begins at the gate.",
+          "fix": "Everything that changes in a round must be made new in start."
+        },
+        {
+          "problem": "It says: Cannot read properties of undefined.",
+          "fix": "The loop runs before there is a scene. Call show(title) before startLoop()."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You want a page that explains the keys. What do you do?",
+      "options": [
+        "Write one more scene, and show it from the title",
+        "Ask in each scene whether it is open",
+        "Copy the engine"
+      ],
+      "correct": 0,
+      "explanation": "The other scenes do not have to know that it exists.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find scenes.js?",
+      "options": [
+        "Explorer ▸ engine ▸ level.js",
+        "Explorer ▸ engine ▸ editor.js",
+        "Explorer ▸ engine ▸ scenes.js"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ engine ▸ scenes.js. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make scenes.js in the folder engine and paste this. A scene can have a start, which makes everything new.",
+        "In index.html, load it above loop.js. Save both files.",
+        "In loop.js, update and draw now belong to the scene.",
+        "In levels.js, make two gaps in the ground."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make scenes.js in the folder engine and paste this. A scene can have a start, which makes everything new. 2. In index.html, load it above loop.js. Save both files. 3. In loop.js, update and draw now belong to the scene. 4. In levels.js, make two gaps in the ground.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-7-s1.zip"
+}

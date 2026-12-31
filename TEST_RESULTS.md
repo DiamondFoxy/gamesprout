@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,160 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,177 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,330 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,340 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Build Your Own Engine** (checkpoint 091)
+
+- All 32 projects were opened in a browser, and none of them reported an error. A test player walked through the versions that have a level, and reached the gate each time. On a computer that is made slow on purpose, the sheep jumps exactly as high as on a fast one (92 and 92), and before that lesson it does not (95 and 72). A key that is held gives one jump. A missing picture is named on the field. A level from the editor is still there after the page is loaded again. The second game was played ten times in a row and reached 4 points each time.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. Three failed at first, because the test player could not find its way or a button had another name. It was corrected, and they were recorded again.
+- In the first full browser run, eight tests failed: one test, for four kinds of user, on two screen sizes. The cover of the course still pointed to an old photo that is gone. It was corrected. The 28 tests of that file and of the course passed after that, so all 1,340 tests have passed, but the other 1,312 were not run again after this small change.
+- The check of the real Windows app passed.
+- Not tested: Safari, Firefox, and whether beginners can follow the speed of the lessons.
 
 **Enemy AI & Behavior Trees** (checkpoint 090)
 

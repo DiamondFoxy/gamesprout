@@ -1,0 +1,215 @@
+{
+  "id": "build-your-own-engine-7-s2",
+  "kind": "tutorial",
+  "title": "Scenes and sounds: Sounds from nothing",
+  "parent": "build-your-own-engine-7",
+  "order": 2,
+  "what": {
+    "goal": "Let the engine make short tones, and show them as text, too.",
+    "why": "A tone that goes up feels like a success, and one that goes down like a loss. For that, a game needs no sound file at all.",
+    "result": "Four sounds, a key that turns them off, and a caption for each one.",
+    "image": "/learning/tasks/build-your-own-engine-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "sounds.js",
+      "breadcrumb": [["Explorer", "engine", "sounds.js"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-7-s2-1.jpg",
+      "notes": "The video has no sound, but its captions show when you would hear one.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API",
+      "highlight": [
+        {
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make sounds.js in the folder engine and paste this. An oscillator makes the tone, and a gain makes it quieter until it is gone.",
+          "where": "Explorer ▸ engine ▸ sounds.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s2-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// The engine makes its own sounds, without any file.\nlet audio;\nlet mute = false;\nconst caption = { text: \"\", until: 0 };\n\n// A browser allows sounds only after the player has pressed something.\naddEventListener(\"keydown\", (event) => {\n  audio ??= new AudioContext();\n  if (event.code === \"KeyM\") mute = !mute;\n});\n\n// A tone that slides from one pitch to another one.\nfunction play(name, from, to, seconds) {\n  caption.text = \"♪ \" + name;\n  caption.until = performance.now() + 700;\n  if (!audio || mute) return;\n  const tone = audio.createOscillator();\n  const volume = audio.createGain();\n  const now = audio.currentTime;\n  tone.type = \"triangle\";\n  tone.frequency.setValueAtTime(from, now);\n  tone.frequency.exponentialRampToValueAtTime(to, now + seconds);\n  volume.gain.setValueAtTime(0.2, now);\n  volume.gain.exponentialRampToValueAtTime(0.001, now + seconds);\n  tone.connect(volume).connect(audio.destination);\n  tone.start(now);\n  tone.stop(now + seconds);\n}\n\n// Shows what can be heard, for everyone who plays without sound.\nfunction drawCaption() {\n  if (performance.now() < caption.until) write(caption.text, 16, 346, 16);\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s2-2.jpg",
+              "caption": ["The tone"]
+            }
+          ]
+        },
+        {
+          "action": "In index.html, load it above loop.js. Save both files.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s2-3.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <script src=\"engine/sounds.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 56.11, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s2-4.jpg",
+              "caption": ["New script"]
+            }
+          ]
+        },
+        {
+          "action": "In game.js, a jump gets a tone that goes up.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (wasPressed(\"jump\") && sheep.onGround) {\n      sheep.fall = -560;\n      play(\"hop\", 260, 520, 0.15);\n    }"
+          },
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 46.94, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s2-6.jpg",
+              "caption": ["hop"]
+            }
+          ]
+        },
+        {
+          "action": "A clover gets one, too. Write it before eaten is counted.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s2-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (left.length < level.clovers.length) play(\"clover\", 660, 990, 0.2);"
+          },
+          "highlight": [
+            {
+              "label": "clover",
+              "box": [33.36, 89.31, 50.86, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "A fall goes down, and the way home goes far up.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s2-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    if (sheep.y > canvas.height) {\n      play(\"fell\", 300, 80, 0.5);\n      show(walk);\n    }\n    if (touches(sheep, level.gate)) {\n      play(\"home\", 440, 1320, 0.6);\n      show(end);\n    }"
+          },
+          "highlight": [
+            {
+              "label": "fell and home",
+              "box": [33.36, 67.92, 25.39, 24.44]
+            }
+          ]
+        },
+        {
+          "action": "At the end of the scene walk, call drawCaption() after the number. Save, open the page, and play.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-7-s2-9.jpg",
+          "see": "You hear each sound, and read its name at the bottom left. M turns the sound off, and the text stays.",
+          "highlight": [
+            {
+              "label": "Caption",
+              "box": [33.36, 89.31, 12.34, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s2-10.jpg",
+              "caption": ["index.html"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-7-s2-11.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "Play one round with M. You still know what happened, because you can read it.",
+      "mistakes": [
+        {
+          "problem": "There is no sound at all.",
+          "fix": "Browsers wait until the player has pressed a key. The very first press may stay silent. Look at M, too."
+        },
+        {
+          "problem": "Each sound clicks at its end.",
+          "fix": "The volume must fade out. A tone that is cut off clicks."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does play(\"fell\", 300, 80, 0.5) sound like?",
+      "options": [
+        "A tone that slides down for half a second",
+        "A tone that gets higher",
+        "80 short clicks"
+      ],
+      "correct": 0,
+      "explanation": "It begins at 300 hertz and ends at 80. Lower numbers sound deeper.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find sounds.js?",
+      "options": [
+        "Explorer ▸ engine ▸ editor.js",
+        "View ▸ Command Palette",
+        "Explorer ▸ engine ▸ sounds.js"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ engine ▸ sounds.js. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make sounds.js in the folder engine and paste this. An oscillator makes the tone, and a gain makes it quieter until it is gone.",
+        "In index.html, load it above loop.js. Save both files.",
+        "In game.js, a jump gets a tone that goes up.",
+        "A clover gets one, too. Write it before eaten is counted."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make sounds.js in the folder engine and paste this. An oscillator makes the tone, and a gain makes it quieter until it is gone. 2. In index.html, load it above loop.js. Save both files. 3. In game.js, a jump gets a tone that goes up. 4. A clover gets one, too. Write it before eaten is counted.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-7-s2.zip"
+}

@@ -1,111 +1,182 @@
 {
   "id": "build-your-own-engine-5-s1",
   "kind": "tutorial",
-  "title": "Stop at walls: Add solid walls",
+  "title": "Things that touch: Does it touch?",
   "parent": "build-your-own-engine-5",
   "order": 1,
   "what": {
-    "goal": "Put walls in the level and stop the player exactly at their edge.",
-    "why": "This is the smallest version of a physics engine: move, look for an overlap, and push the player back out.",
-    "result": "A small room with two walls that nobody can walk through.",
-    "image": "/learning/photo/custom/w5.jpg",
+    "goal": "Find out whether two boxes touch, and let the sheep eat clover.",
+    "why": "Collecting, hitting, reaching a door: behind all of them is the same small question. Four comparisons answer it.",
+    "result": "Clover that disappears when the sheep touches it, and a number that counts it.",
+    "image": "/learning/tasks/build-your-own-engine-5-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Read the keyboard"]
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
   },
-  "engines": ["custom"],
+  "engines": ["vscode"],
   "where": {
-    "custom": {
+    "vscode": {
       "available": true,
-      "name": "Error List",
-      "breadcrumb": [["View", "Error List"]],
-      "panel": "Menu bar",
-      "image": "/learning/photo/custom/m5.jpg",
-      "notes": "If something does not build, open the Error List and start with the first line. The others often come from the same mistake.",
+      "name": "touches",
+      "breadcrumb": [["Explorer", "engine", "touch.js"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-5-s1-1.jpg",
+      "notes": "Large engines first look for things that are near, and ask this question only for them.",
       "verified": true,
-      "docs": "https://learn.microsoft.com/en-us/visualstudio/ide/reference/error-list-window",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/strokeRect",
       "highlight": [
         {
-          "label": "View",
-          "box": [9.12, 0.71, 2.66, 3.06]
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
         }
       ]
     }
   },
   "how": {
-    "custom": {
+    "vscode": {
       "steps": [
         {
-          "action": "Add this at the end of engine.h. Touching tells you if two boxes overlap. MoveBox moves one box and pushes it out of the walls.",
-          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
-          "image": "/learning/photo/custom/e5.jpg",
+          "action": "Make touch.js in the folder engine and paste this. Two boxes touch when neither is completely beside, above or below the other one.",
+          "where": "Explorer ▸ engine ▸ touch.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s1-1.jpg",
           "code": {
-            "lang": "cpp",
-            "text": "#include <vector>\n\nbool Touching(Box a, Box b) {\n    return a.x < b.x + b.w && b.x < a.x + a.w &&\n           a.y < b.y + b.h && b.y < a.y + a.h;\n}\n\n// Moves sideways first, then up or down, and stops at every wall.\nvoid MoveBox(Box& box, float dx, float dy, const std::vector<Box>& walls) {\n    box.x += dx;\n    for (const Box& wall : walls)\n        if (Touching(box, wall)) box.x = dx > 0 ? wall.x - box.w : wall.x + wall.w;\n    box.y += dy;\n    for (const Box& wall : walls)\n        if (Touching(box, wall)) box.y = dy > 0 ? wall.y - box.h : wall.y + wall.h;\n}"
+            "lang": "javascript",
+            "text": "// The engine knows what touches what. Everything is a box here.\nlet showBoxes = false;\naddEventListener(\"keydown\", (event) => {\n  if (event.code === \"KeyB\") showBoxes = !showBoxes;\n});\n\nfunction touches(a, b) {\n  return (\n    a.x < b.x + b.width &&\n    b.x < a.x + a.width &&\n    a.y < b.y + b.height &&\n    b.y < a.y + a.height\n  );\n}\n\nfunction drawBoxes(things) {\n  if (!showBoxes) return;\n  pen.strokeStyle = \"#e0245e\";\n  pen.lineWidth = 2;\n  for (const { x, y, width, height } of things)\n    pen.strokeRect(x, y, width, height);\n}"
           },
           "highlight": [
             {
-              "label": "New code",
-              "box": [6.66, 52.94, 59.61, 39.06]
-            },
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
             {
-              "label": "engine.h",
-              "box": [74.33, 40, 7.71, 3.06]
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s1-2.jpg",
+              "caption": ["touches"]
             }
           ]
         },
         {
-          "action": "Replace everything in main.cpp with this.",
-          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
-          "image": "/learning/photo/custom/m5.jpg",
+          "action": "In index.html, load it above loop.js. Save both files.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s1-3.jpg",
           "code": {
-            "lang": "cpp",
-            "text": "#include \"engine.h\"\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    MakeCanvas(800, 450);\n    Box player = { 100, 200, 40, 40 };\n    const float speed = 240;\n    std::vector<Box> walls = {\n        { 0, 0, 800, 20 }, { 0, 430, 800, 20 },\n        { 0, 0, 20, 450 }, { 780, 0, 20, 450 },\n        { 300, 120, 40, 210 }, { 500, 20, 40, 200 },\n    };\n    while (running) {\n        ReadMessages();\n        while (NextStep()) {\n            float move = speed * float(stepTime);\n            float dx = 0, dy = 0;\n            if (KeyDown(VK_LEFT)) dx -= move;\n            if (KeyDown(VK_RIGHT)) dx += move;\n            if (KeyDown(VK_UP)) dy -= move;\n            if (KeyDown(VK_DOWN)) dy += move;\n            MoveBox(player, dx, dy, walls);\n        }\n        Clear(RGB(24, 26, 48));\n        for (const Box& wall : walls) DrawBox(wall, RGB(90, 96, 150));\n        DrawBox(player, RGB(80, 220, 140));\n        Show();\n        Sleep(1);\n    }\n}"
+            "lang": "html",
+            "text": "    <script src=\"engine/touch.js\"></script>"
           },
           "highlight": [
             {
-              "label": "The game",
-              "box": [6.66, 16.71, 59.61, 75.29]
-            },
+              "label": "index.html",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
             {
-              "label": "main.cpp",
-              "box": [74.33, 50.59, 7.71, 3.06]
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s1-4.jpg",
+              "caption": ["New script"]
             }
           ]
         },
         {
-          "action": "Press Ctrl+F5 to run it.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/w5.jpg",
-          "see": "A room with four outer walls and two walls inside.",
-          "caption": ["The box stops exactly at the wall."]
-        },
-        {
-          "action": "Walk against a wall, and then along it.",
-          "where": "Your game",
-          "image": "/learning/photo/custom/w5.jpg",
-          "see": "The box stops at the edge and still slides along the wall.",
+          "action": "In game.js, below speed, add a list with three clovers. Each one is a box.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s1-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "let clovers = [\n  { x: 260, y: 276, width: 24, height: 24 },\n  { x: 380, y: 200, width: 24, height: 24 },\n  { x: 540, y: 276, width: 24, height: 24 },\n];\nlet eaten = 0;"
+          },
           "highlight": [
             {
-              "label": "Your player",
-              "box": [32.5, 48.02, 5, 8.32]
+              "label": "game.js",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s1-6.jpg",
+              "caption": ["Clovers"]
+            }
+          ]
+        },
+        {
+          "action": "At the end of update, keep only the clovers that the sheep does not touch. What is missing was eaten.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s1-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  const left = clovers.filter((clover) => !touches(sheep, clover));\n  eaten += clovers.length - left.length;\n  clovers = left;"
+          },
+          "highlight": [
+            {
+              "label": "Eaten",
+              "box": [33.36, 80.14, 46.02, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "In draw, show the clovers before the sheep, and the boxes and the number after it. Load the picture clover, too. Save.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s1-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  for (const { x, y } of clovers) drawPicture(\"clover\", x, y);\n  const number = Math.floor(sheep.walked * 10) % 4;\n  drawFrame(\"walk\", number, 48, sheep.x, sheep.y, sheep.toTheLeft);\n  drawBoxes([sheep, ...clovers]);\n  write(\"Clover: \" + eaten, 16, 30);"
+          },
+          "highlight": [
+            {
+              "label": "Draw",
+              "box": [33.36, 89.31, 42.58, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s1-9.jpg",
+              "caption": ["Draw"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s1-10.jpg",
+              "caption": ["Draw"]
+            }
+          ]
+        },
+        {
+          "action": "Open the page, eat all three, and press B to see the boxes.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s1-11.jpg",
+          "see": "Clover: 3. The box of the sheep is a little larger than the sheep.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s1-12.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s1-13.jpg",
+              "caption": ["Reload"]
             }
           ]
         }
       ],
-      "check": "The box never enters a wall, and never gets stuck on one.",
+      "check": "Press B and walk up to a clover slowly. It disappears when the two boxes meet.",
       "mistakes": [
         {
-          "problem": "The box jumps to the other side of a wall.",
-          "fix": "Move x and check the walls first. Only then move y and check again."
+          "problem": "The clover disappears, although the sheep is far away.",
+          "fix": "A box has a wrong width or height. Press B and look."
         },
         {
-          "problem": "A fast box goes through a thin wall.",
-          "fix": "One step is longer than the wall is wide. Make the wall thicker or the speed lower."
+          "problem": "The number does not count.",
+          "fix": "eaten must be counted before clovers = left. Afterwards, both lists are equal."
         }
       ]
     }
@@ -113,41 +184,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why does MoveBox move x and y one after the other?",
+      "prompt": "Two boxes are at the same height, but a is completely to the left of b. Which comparison says no?",
       "options": [
-        "So it knows which side was hit and can still slide",
-        "So the code runs twice as fast",
-        "So the player cannot move diagonally"
+        "b.x < a.x + a.width",
+        "a.y < b.y + b.height",
+        "b.y < a.y + a.height"
       ],
       "correct": 0,
-      "explanation": "If the x move causes the overlap, only x is corrected. The y move goes on, so the box slides along the wall.",
+      "explanation": "The right edge of a is not beyond the left edge of b, so they cannot touch.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Visual Studio, where do you find Error List?",
+      "prompt": "In VS Code, where do you find touches?",
       "options": [
-        "Solution Explorer ▸ Header Files ▸ engine.h",
-        "Solution Explorer ▸ Source Files ▸ main.cpp",
-        "View ▸ Error List"
+        "View ▸ Command Palette",
+        "File ▸ Open Folder",
+        "Explorer ▸ engine ▸ touch.js"
       ],
       "correct": 2,
-      "explanation": "Visual Studio: View ▸ Error List. It is in the Menu bar.",
+      "explanation": "VS Code: Explorer ▸ engine ▸ touch.js. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Visual Studio steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Add this at the end of engine.h. Touching tells you if two boxes overlap. MoveBox moves one box and pushes it out of the walls.",
-        "Replace everything in main.cpp with this.",
-        "Press Ctrl+F5 to run it.",
-        "Walk against a wall, and then along it."
+        "Make touch.js in the folder engine and paste this. Two boxes touch when neither is completely beside, above or below the other one.",
+        "In index.html, load it above loop.js. Save both files.",
+        "In game.js, below speed, add a list with three clovers. Each one is a box.",
+        "At the end of update, keep only the clovers that the sheep does not touch. What is missing was eaten."
       ],
       "correct": 0,
-      "explanation": "In Visual Studio: 1. Add this at the end of engine.h. Touching tells you if two boxes overlap. MoveBox moves one box and pushes it out of the walls. 2. Replace everything in main.cpp with this. 3. Press Ctrl+F5 to run it. 4. Walk against a wall, and then along it.",
+      "explanation": "In VS Code: 1. Make touch.js in the folder engine and paste this. Two boxes touch when neither is completely beside, above or below the other one. 2. In index.html, load it above loop.js. Save both files. 3. In game.js, below speed, add a list with three clovers. Each one is a box. 4. At the end of update, keep only the clovers that the sheep does not touch. What is missing was eaten.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-5-s1.zip"
 }

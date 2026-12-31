@@ -4,7 +4,6 @@
 // terms, courses and chapter sections use them for their ① picture.
 // Highlights are stored as percentages of the 2560×1392 capture.
 import { readFileSync } from "node:fs";
-import { shots } from "./shots.mjs";
 
 const unityPanels = JSON.parse(
   readFileSync(new URL("./unity-panels.json", import.meta.url), "utf8"),
@@ -467,26 +466,12 @@ const clickteamViews = [
   [/frame/, F("frame", ct.frame)],
 ];
 
-/* ---------- Your own engine: Visual Studio, 1426 x 850 ---------- */
-const VS = shots("custom", [1426, 850]);
-const customViews = [
-  [
-    /game window|your game/,
-    shots("custom", [800, 481])("w6", ["Your game", [0, 0, 800, 481]]),
-  ],
-  [/start without|toolbar/, VS("m6", ["Start", [838, 44, 26, 26]])],
-  [/engine\.h/, VS("e2", ["engine.h", [1060, 340, 110, 26]])],
-  [/main\.cpp/, VS("m3", ["main.cpp", [1060, 430, 110, 26]])],
-  [/build/, VS("m4", ["Build", [284, 6, 40, 26]])],
-];
-
 /** The real photo and highlighted panels for an engine's "where" panel. */
 export function wherePhoto(engine, panel) {
   const own = {
     roblox: robloxViews,
     gamemaker: gamemakerViews,
     clickteam: clickteamViews,
-    custom: customViews,
   }[engine];
   if (own)
     return own.find(([rule]) => rule.test(panel.toLowerCase()))?.[1] ?? null;
@@ -585,7 +570,7 @@ export const coursePhotos = {
   "gamemaker-starter": photo("gamemaker", "play"),
   "clickteam-fusion-starter": photo("clickteam", "play"),
   "blender-for-games": "/learning/tasks/blender-for-games-5-s2.jpg",
-  "build-your-own-engine": photo("custom", "w6"),
+  "build-your-own-engine": "/learning/tasks/build-your-own-engine-7-s2.jpg",
   "gdscript-for-beginners": "/learning/tasks/gdscript-for-beginners-9-s2.jpg",
   "luau-for-beginners": "/learning/tasks/luau-for-beginners-12-s1.jpg",
   "2d-lighting-in-godot": "/learning/tasks/2d-lighting-in-godot-6-s1.jpg",

@@ -1,5 +1,20 @@
 # Completed tasks
 
+## Checkpoint 091 (31 December 2026)
+
+**Build Your Own Engine is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Visual Studio Code. The learners write ten short engine files in JavaScript and two games that run on them: Dot's Meadow, about a sheep that loves clover, and Clover Rain.
+- It replaces six lessons in C++ for Visual Studio, which had no videos and only worked on Windows. They are still in the Git history. The course is still free.
+- Every task has a project to download, at its start and at its end. They open in a browser without a server. All pictures and sounds were made by programs of this project.
+- An introduction, 4 chapters, a final test and a final project. This is the 33rd complete course.
+- Pictures from lessons for six terms of the glossary: canvas, function, asset, synthesizer, editor and game engine.
+- The recorder for Visual Studio Code can hold keys, paint with the mouse and play inside the integrated browser.
+
+**GitHub**
+
+- On 31 December 2026, checkpoint 090 was pushed to the branch `codex/stage6-mvp`. The owner then allowed the work to go on without a question after each course. The new brief of the same day says not to push, so nothing after checkpoint 090 is sent until the owner says so. Releases, `main`, the website, downloads and purchases still need a yes.
+
 ## Checkpoint 090 (31 December 2026)
 
 **Enemy AI & Behavior Trees is complete**

@@ -291,6 +291,11 @@ export async function openCode({
   };
 
   // ---- What a lesson can do ----
+  const gameKeys = {
+    ArrowLeft: { key: "ArrowLeft", windowsVirtualKeyCode: 37 },
+    ArrowRight: { key: "ArrowRight", windowsVirtualKeyCode: 39 },
+    Space: { key: " ", windowsVirtualKeyCode: 32 },
+  };
   const keyNames = {
     Control: "Ctrl",
     ArrowUp: "↑",
@@ -548,8 +553,8 @@ export async function openCode({
         name,
       );
     },
-    async openGame() {
-      await v.click(v.file("index.html"), "index.html", { button: "right" });
+    async openGame(name = "index.html") {
+      await v.click(v.file(name), name, { button: "right" });
       await v.choose("Open in Integrated Browser");
       await sleep(1);
     },
@@ -820,11 +825,37 @@ export async function openCode({
       web.session
         .send("Input.dispatchKeyEvent", {
           type,
-          key,
+          ...(gameKeys[key] ?? {
+            key: key.replace("Key", "").toLowerCase(),
+            windowsVirtualKeyCode: key.at(-1).charCodeAt(0),
+          }),
           code: key,
-          windowsVirtualKeyCode: key === "ArrowLeft" ? 37 : 39,
         })
         .catch(() => 0),
+    /** The mouse in the game, in pixels of the page. It draws while it is down. */
+    async paint(places, label) {
+      const [x, y] = await v.place(".browser-container");
+      const mouse = (type, spot, down) =>
+        web.session.send("Input.dispatchMouseEvent", {
+          ...{ type, x: spot[0], y: spot[1], button: "left", clickCount: 1 },
+          buttons: down ? 1 : 0,
+        });
+      const go = async (spot, down) => {
+        await v.move([x + spot[0], y + spot[1]]);
+        await mouse("mouseMoved", spot, down);
+        await sleep(0.15);
+      };
+      await go(places[0], false);
+      if (label)
+        pictures.push({
+          ...{ step, label, t: now() - began },
+          box: [x + places[0][0] - 20, y + places[0][1] - 20, 40, 40],
+        });
+      await mouse("mousePressed", places[0], true);
+      await sleep(0.2);
+      for (const spot of places.slice(1)) await go(spot, true);
+      await mouse("mouseReleased", places.at(-1), false);
+    },
     async play(key, seconds) {
       await v.key(key, "rawKeyDown");
       await sleep(seconds);

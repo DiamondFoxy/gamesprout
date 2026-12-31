@@ -58,6 +58,13 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Build Your Own Engine**
+
+- Learners who used the six old lessons keep their progress, although the lessons teach something else now. The old version was written in C++.
+- The engine is made for learning. It draws in 2D without a graphics card API, tests every block of a level, and its editor changes one level that is kept in the browser.
+- Its file for levels still knows the word clover. The course says so, and the last assignment repairs it.
+- The projects were tried in the browser of the tests and in Visual Studio Code, not in Safari or Firefox. The games need a keyboard, so they cannot be played on a phone.
+
 **Enemy AI & Behavior Trees**
 
 - Learners who used the eight old lessons keep their progress, although the lessons teach something else now. The old version had steps for Unity and Unreal, and the new one only shows Godot. Unreal's own Behavior Tree editor is not shown any more.
@@ -177,12 +184,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 15 courses can be learned, but are not complete. Most lack videos.
+- The other 14 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 239 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 233 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.

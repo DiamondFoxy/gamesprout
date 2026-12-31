@@ -95,7 +95,8 @@ const longerCourses = [
   // Game Audio Basics had its lessons 4 to 7 here, before it was written again.
   ["", 4],
   ["blender-for-games", 1],
-  ["build-your-own-engine", 1],
+  // Build Your Own Engine had its six lessons here, before it was written again.
+  ["", 1],
   ["visual-studio-code-for-games", 1],
   ["gdscript-for-beginners", 1],
   ["luau-for-beginners", 1],
@@ -127,6 +128,7 @@ const longerCourses = [
   ["mobile-game-development", 1],
   ["game-audio-basics", 1],
   ["enemy-ai-behavior-trees", 1],
+  ["build-your-own-engine", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
@@ -152,6 +154,9 @@ const questionOrder = data.lessons
       ? [{ id: "", at: 2 }]
       : []),
     ...(/^game-audio-basics-[4-7]$/.test(lesson.id) ? [{ id: "", at: 4 }] : []),
+    ...(/^build-your-own-engine-[1-6]$/.test(lesson.id)
+      ? [{ id: "", at: 6 }]
+      : []),
     { id: lesson.id, at: later(lesson) },
   ])
   .toSorted((one, other) => one.at - other.at)

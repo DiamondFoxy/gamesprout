@@ -1,109 +1,190 @@
 {
   "id": "build-your-own-engine-6-s2",
   "kind": "tutorial",
-  "title": "Play a sound: Test and improve",
+  "title": "Levels and a camera: A camera that follows",
   "parent": "build-your-own-engine-6",
   "order": 2,
   "what": {
-    "goal": "Test your “add coins with a sound” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested add coins with a sound result, plus one improvement you noted.",
-    "image": "/learning/photo/custom/w6.jpg",
+    "goal": "Make a level that is wider than the window, and look at the part around the sheep.",
+    "why": "The camera does not move anything in the level. Only the drawing is shifted, and all rules of the game stay as they are.",
+    "result": "A level twice as wide, and a camera that glides after the sheep.",
+    "image": "/learning/tasks/build-your-own-engine-6-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 11,
+    "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Play a sound: Add coins with a sound"]
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
   },
-  "engines": ["custom"],
+  "engines": ["vscode"],
   "where": {
-    "custom": {
+    "vscode": {
       "available": true,
-      "name": "Start Without Debugging",
-      "breadcrumb": [["Debug", "Start Without Debugging"]],
-      "panel": "Game window",
-      "image": "/learning/photo/custom/w6.jpg",
+      "name": "camera.js",
+      "breadcrumb": [["Explorer", "engine", "camera.js"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-6-s2-5.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://learn.microsoft.com/en-us/cpp/build/vscpp-step-2-build",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/translate",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0, 0, 100, 100]
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
         }
       ]
     }
   },
   "how": {
-    "custom": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Every coin makes a sound and adds one to the title.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Debug ▸ Start Without Debugging.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Replace levels.js with a level that is 32 letters wide. The window shows only 16.",
+          "where": "Explorer ▸ game ▸ levels.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-6-s2-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Each letter is a square: # earth, * clover, S start, G gate.\nconst meadow = `\n................................\n................................\n................................\n...............*............*...\n..............###..........##...\n...*....................*.......\n..###......##..........###......\n.S....*..........*............G.\n################################\n`;"
+          },
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "levels.js",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-6-s2-2.jpg",
+              "caption": ["Twice as wide"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/custom/w6.jpg",
-          "see": "Every coin makes a sound and adds one to the title.",
+          "action": "Open the page, and walk to the right.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-6-s2-3.jpg",
+          "see": "The sheep leaves the window, and walks on where nobody sees it.",
           "highlight": [
             {
-              "label": "Your game",
-              "box": [0, 0, 100, 100]
+              "label": "index.html",
+              "box": [4.14, 46.94, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-6-s2-4.jpg",
+              "caption": ["Open in Integrated Browser"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Solution Explorer ▸ Source Files ▸ main.cpp.",
-          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
-          "image": "/learning/photo/custom/m3.jpg",
+          "action": "Make camera.js in the folder engine and paste this. In each step, it goes a tenth of the way to the sheep.",
+          "where": "Explorer ▸ engine ▸ camera.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-6-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// The engine looks at a part of the level.\nconst camera = { x: 0 };\n\n// Follows a thing softly, and stops at both ends of the level.\nfunction follow(thing, levelWidth) {\n  const goal = thing.x + thing.width / 2 - canvas.width / 2;\n  camera.x += (goal - camera.x) * 0.1;\n  camera.x = Math.max(0, Math.min(levelWidth - canvas.width, camera.x));\n}\n\n// Everything that is drawn in here moves with the level.\nfunction throughCamera(drawAll) {\n  pen.save();\n  pen.translate(-Math.round(camera.x), 0);\n  drawAll();\n  pen.restore();\n}"
+          },
           "highlight": [
             {
-              "label": "main.cpp",
-              "box": [74.33, 50.59, 7.71, 3.06]
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-6-s2-6.jpg",
+              "caption": ["follow"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-6-s2-7.jpg",
+              "caption": ["throughCamera"]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
+          "action": "In index.html, load it above loop.js. Save both files.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/build-your-own-engine-6-s2-8.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <script src=\"engine/camera.js\"></script>"
+          },
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "index.html",
+              "box": [4.14, 50, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-6-s2-9.jpg",
+              "caption": ["New script"]
+            }
+          ]
+        },
+        {
+          "action": "In game.js, call follow at the end of update.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-6-s2-10.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  follow(sheep, level.width);"
+          },
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-6-s2-11.jpg",
+              "caption": ["follow"]
+            }
+          ]
+        },
+        {
+          "action": "In draw, put everything that belongs to the level into throughCamera. The clouds and the number stay outside. Save.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-6-s2-12.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  throughCamera(() => {\n    drawLevel(level);\n    const number = Math.floor(sheep.walked * 10) % 4;\n    drawFrame(\"walk\", number, 48, sheep.x, sheep.y, sheep.toTheLeft);\n    drawBoxes([sheep, ...level.clovers, ...level.blocks]);\n  });"
+          },
+          "highlight": [
+            {
+              "label": "Through the camera",
+              "box": [33.36, 74.03, 47.42, 18.33]
+            }
+          ]
+        },
+        {
+          "action": "Reload the page, and walk to the gate.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/build-your-own-engine-6-s2-13.jpg",
+          "see": "The camera glides along. The clouds and the number stand still.",
+          "highlight": [
+            {
+              "label": "Reload",
+              "box": [32.27, 10.69, 1.72, 3.06]
             }
           ]
         }
       ],
-      "check": "Every coin makes a sound and adds one to the title.",
+      "check": "At both ends, the camera stops, and the sheep walks on to the edge.",
       "mistakes": [
         {
-          "problem": "You hear nothing.",
-          "fix": "Check the volume of Windows. Then check that PlayTone is inside the if with Touching."
+          "problem": "The number of clovers walks out of the window.",
+          "fix": "write is inside throughCamera. It belongs behind it."
         },
         {
-          "problem": "The game stops for a moment at every coin.",
-          "fix": "SND_ASYNC is missing. Without it the game waits until the sound is over."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Thin lines flicker between the blocks.",
+          "fix": "Math.round is missing in throughCamera. Squares must be drawn at whole pixels."
         }
       ]
     }
@@ -111,41 +192,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Visual Studio, what should you see when “add coins with a sound” works?",
-      "options": [
-        "You hear nothing.",
-        "The box moves smoothly and leaves no trail.",
-        "Every coin makes a sound and adds one to the title."
-      ],
-      "correct": 2,
-      "explanation": "Expected result: Every coin makes a sound and adds one to the title.",
+      "prompt": "The camera is at 200, and the sheep at 500. Where on the window is the sheep drawn?",
+      "options": ["At 300", "At 700", "At 500"],
+      "correct": 0,
+      "explanation": "The camera is subtracted from the place in the level.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Visual Studio, where do you start a test run?",
+      "prompt": "In VS Code, where do you find camera.js?",
       "options": [
-        "File ▸ Save All",
-        "Debug ▸ Start Without Debugging",
-        "Build ▸ Clean Solution"
+        "View ▸ Command Palette",
+        "File ▸ Open Folder",
+        "Explorer ▸ engine ▸ camera.js"
       ],
-      "correct": 1,
-      "explanation": "Visual Studio: Debug ▸ Start Without Debugging (Start Without Debugging).",
-      "review": 2
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ engine ▸ camera.js. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Replace levels.js with a level that is 32 letters wide. The window shows only 16.",
+        "Open the page, and walk to the right.",
+        "Make camera.js in the folder engine and paste this. In each step, it goes a tenth of the way to the sheep.",
+        "In index.html, load it above loop.js. Save both files."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Replace levels.js with a level that is 32 letters wide. The window shows only 16. 2. Open the page, and walk to the right. 3. Make camera.js in the folder engine and paste this. In each step, it goes a tenth of the way to the sheep. 4. In index.html, load it above loop.js. Save both files.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-6-s2.zip"
 }

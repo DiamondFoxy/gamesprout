@@ -1,109 +1,151 @@
 {
   "id": "build-your-own-engine-5-s2",
   "kind": "tutorial",
-  "title": "Stop at walls: Test and improve",
+  "title": "Things that touch: Solid ground",
   "parent": "build-your-own-engine-5",
   "order": 2,
   "what": {
-    "goal": "Test your “add solid walls” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested add solid walls result, plus one improvement you noted.",
-    "image": "/learning/photo/custom/w6.jpg",
+    "goal": "Let the sheep stand on blocks, and stop at their sides.",
+    "why": "To touch is one thing, and to stop is another. When both directions are solved one after the other, no corner can catch the player.",
+    "result": "A sheep that jumps onto blocks, and cannot walk through them.",
+    "image": "/learning/tasks/build-your-own-engine-5-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 10,
+    "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Stop at walls: Add solid walls"]
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
   },
-  "engines": ["custom"],
+  "engines": ["vscode"],
   "where": {
-    "custom": {
+    "vscode": {
       "available": true,
-      "name": "Start Without Debugging",
-      "breadcrumb": [["Debug", "Start Without Debugging"]],
-      "panel": "Game window",
-      "image": "/learning/photo/custom/w6.jpg",
+      "name": "move",
+      "breadcrumb": [["Explorer", "engine", "touch.js", "move"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-5-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://learn.microsoft.com/en-us/cpp/build/vscpp-step-2-build",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0, 0, 100, 100]
+          "label": "touch.js",
+          "box": [4.14, 28.61, 22.66, 3.06]
         }
       ]
     }
   },
   "how": {
-    "custom": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The box never enters a wall, and never gets stuck on one.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Debug ▸ Start Without Debugging.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "At the end of touch.js, add move. It goes to the side and pushes the thing out of every block. Then it does the same up or down. Save.",
+          "where": "Explorer ▸ engine ▸ touch.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s2-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Moves a thing, and stops it at the blocks: first to the side, then up or down.\nfunction move(thing, right, down, blocks) {\n  thing.x += right;\n  for (const block of blocks)\n    if (touches(thing, block))\n      thing.x = right > 0 ? block.x - thing.width : block.x + block.width;\n\n  thing.y += down;\n  thing.onGround = false;\n  for (const block of blocks)\n    if (touches(thing, block)) {\n      thing.onGround = down > 0;\n      thing.y = down > 0 ? block.y - thing.height : block.y + block.height;\n      thing.fall = 0;\n    }\n}"
+          },
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "touch.js",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s2-2.jpg",
+              "caption": ["move"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s2-3.jpg",
+              "caption": ["Up or down"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/custom/w6.jpg",
-          "see": "The box never enters a wall, and never gets stuck on one.",
+          "action": "In game.js, the ground is a block now, and there are three more. The clovers get new places.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s2-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const blocks = [\n  { x: 0, y: 300, width: 640, height: 60 },\n  { x: 180, y: 220, width: 120, height: 20 },\n  { x: 340, y: 150, width: 100, height: 20 },\n  { x: 540, y: 240, width: 30, height: 60 },\n];\nlet clovers = [\n  { x: 240, y: 190, width: 24, height: 24 },\n  { x: 380, y: 120, width: 24, height: 24 },\n  { x: 608, y: 276, width: 24, height: 24 },\n];\nlet eaten = 0;"
+          },
           "highlight": [
             {
-              "label": "Your game",
-              "box": [0, 0, 100, 100]
+              "label": "game.js",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s2-5.jpg",
+              "caption": ["Blocks"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Solution Explorer ▸ Source Files ▸ main.cpp.",
-          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
-          "image": "/learning/photo/custom/m3.jpg",
+          "action": "Replace the first part of update. The number 260 is gone: the engine finds the ground by itself.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s2-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  const steps = isHeld(\"right\") - isHeld(\"left\"); // 1, 0 or -1\n  if (steps) sheep.toTheLeft = steps < 0;\n  sheep.walked = steps ? sheep.walked + seconds : 0;\n\n  if (wasPressed(\"jump\") && sheep.onGround) sheep.fall = -560;\n  sheep.fall += 1400 * seconds;\n  move(sheep, steps * speed * seconds, sheep.fall * seconds, blocks);\n  sheep.x = Math.max(0, Math.min(canvas.width - sheep.width, sheep.x));"
+          },
           "highlight": [
             {
-              "label": "main.cpp",
-              "box": [74.33, 50.59, 7.71, 3.06]
+              "label": "move",
+              "box": [33.36, 82.5, 48.83, 9.17]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/m6.jpg",
+          "action": "In draw, remove the green box, and draw all blocks. Give them to drawBoxes, too. Save.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s2-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  for (const { x, y, width, height } of blocks)\n    box(x, y, width, height, \"#5fae57\");"
+          },
           "highlight": [
             {
-              "label": "Start",
-              "box": [58.77, 5.18, 1.82, 3.06]
+              "label": "Draw the blocks",
+              "box": [33.36, 89.17, 32.27, 6.11]
+            }
+          ]
+        },
+        {
+          "action": "Open the page. Jump onto the blocks, against one from below, and walk against the high one.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-5-s2-8.jpg",
+          "see": "The sheep stands on every block, and never gets inside one.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-5-s2-9.jpg",
+              "caption": ["Open in Integrated Browser"]
             }
           ]
         }
       ],
-      "check": "The box never enters a wall, and never gets stuck on one.",
+      "check": "All three clovers can be reached. The last one is behind the high block.",
       "mistakes": [
         {
-          "problem": "The box jumps to the other side of a wall.",
-          "fix": "Move x and check the walls first. Only then move y and check again."
+          "problem": "The sheep cannot jump any more.",
+          "fix": "onGround must be true after it fell on a block: thing.onGround = down > 0."
         },
         {
-          "problem": "A fast box goes through a thin wall.",
-          "fix": "One step is longer than the wall is wide. Make the wall thicker or the speed lower."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The sheep jumps to the side of a block when it lands on it.",
+          "fix": "Both directions are solved at once. First x with its blocks, and then y with its blocks."
         }
       ]
     }
@@ -111,41 +153,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Visual Studio, what should you see when “add solid walls” works?",
+      "prompt": "Why does move go to the side first, and then up or down?",
       "options": [
-        "The box jumps to the other side of a wall.",
-        "The number in the title goes up by one every second.",
-        "The box never enters a wall, and never gets stuck on one."
+        "It then knows for sure from which side the thing came into the block",
+        "It is only half the work",
+        "Falling is slower than walking"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The box never enters a wall, and never gets stuck on one.",
-      "review": 3
+      "correct": 0,
+      "explanation": "When only x has changed, the block must be to the left or to the right.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Visual Studio, where do you start a test run?",
+      "prompt": "In VS Code, where do you find move?",
       "options": [
-        "File ▸ Save All",
-        "Build ▸ Clean Solution",
-        "Debug ▸ Start Without Debugging"
+        "File ▸ Open Folder",
+        "Explorer ▸ New Folder",
+        "Explorer ▸ engine ▸ touch.js ▸ move"
       ],
       "correct": 2,
-      "explanation": "Visual Studio: Debug ▸ Start Without Debugging (Start Without Debugging).",
-      "review": 2
+      "explanation": "VS Code: Explorer ▸ engine ▸ touch.js ▸ move. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "At the end of touch.js, add move. It goes to the side and pushes the thing out of every block. Then it does the same up or down. Save.",
+        "In game.js, the ground is a block now, and there are three more. The clovers get new places.",
+        "Replace the first part of update. The number 260 is gone: the engine finds the ground by itself.",
+        "In draw, remove the green box, and draw all blocks. Give them to drawBoxes, too. Save."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. At the end of touch.js, add move. It goes to the side and pushes the thing out of every block. Then it does the same up or down. Save. 2. In game.js, the ground is a block now, and there are three more. The clovers get new places. 3. Replace the first part of update. The number 260 is gone: the engine finds the ground by itself. 4. In draw, remove the green box, and draw all blocks. Give them to drawBoxes, too. Save.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-5-s2.zip"
 }

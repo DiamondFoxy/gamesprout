@@ -1,156 +1,181 @@
 {
   "id": "build-your-own-engine-3-s1",
   "kind": "tutorial",
-  "title": "Draw on a canvas: Draw a moving box",
+  "title": "Keys with names: Keys that are held",
   "parent": "build-your-own-engine-3",
   "order": 1,
   "what": {
-    "goal": "Draw a green box that slides over a dark background without flickering.",
-    "why": "If you draw straight into the window, the player can see half-finished pictures. So you draw on a hidden canvas first and then copy it in one go.",
-    "result": "A green box that moves to the right and comes back on the left.",
-    "image": "/learning/photo/custom/w3.jpg",
+    "goal": "Let the engine remember which keys are down, and walk with the arrow keys.",
+    "why": "The browser only tells you when a key goes down or up. A game wants to know in every step whether it is down now.",
+    "result": "A sheep that walks as long as you hold an arrow key.",
+    "image": "/learning/tasks/build-your-own-engine-3-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Run a steady game loop"]
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
   },
-  "engines": ["custom"],
+  "engines": ["vscode"],
   "where": {
-    "custom": {
+    "vscode": {
       "available": true,
-      "name": "main.cpp",
-      "breadcrumb": [["Solution Explorer", "Source Files", "main.cpp"]],
-      "panel": "Solution Explorer",
-      "image": "/learning/photo/custom/m3.jpg",
-      "notes": "x goes to the right and y goes down. The point 0, 0 is the top left corner.",
+      "name": "keys.js",
+      "breadcrumb": [["Explorer", "engine", "keys.js"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-3-s1-1.jpg",
+      "notes": "event.code is the place of a key. KeyW is at the same place on every keyboard, whatever letter is printed on it.",
       "verified": true,
-      "docs": "https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-bitblt",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code",
       "highlight": [
         {
-          "label": "main.cpp",
-          "box": [74.33, 50.59, 7.71, 3.06]
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
         }
       ]
     }
   },
   "how": {
-    "custom": {
+    "vscode": {
       "steps": [
         {
-          "action": "Add this at the end of engine.h. A Box has a place and a size. MakeCanvas makes the hidden canvas.",
-          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
-          "image": "/learning/photo/custom/e3.jpg",
+          "action": "Make keys.js in the folder engine and paste this. held is a list of all keys that are down.",
+          "where": "Explorer ▸ engine ▸ keys.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s1-1.jpg",
           "code": {
-            "lang": "cpp",
-            "text": "#pragma comment(lib, \"gdi32.lib\")\n\nstruct Box { float x, y, w, h; };\n\nHDC canvas;\nint canvasWidth, canvasHeight;\n\nvoid MakeCanvas(int width, int height) {\n    HDC screen = GetDC(window);\n    canvas = CreateCompatibleDC(screen);\n    SelectObject(canvas, CreateCompatibleBitmap(screen, width, height));\n    ReleaseDC(window, screen);\n    canvasWidth = width;\n    canvasHeight = height;\n}"
+            "lang": "javascript",
+            "text": "// The engine remembers which keys are down.\nconst held = new Set();\n\naddEventListener(\"keydown\", (event) => held.add(event.code));\naddEventListener(\"keyup\", (event) => held.delete(event.code));\n// Another window is in front now, and this one does not hear the keyup.\naddEventListener(\"blur\", () => held.clear());"
           },
           "highlight": [
             {
-              "label": "New code",
-              "box": [6.66, 52.94, 59.61, 39.06]
-            },
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
             {
-              "label": "engine.h",
-              "box": [74.33, 40, 7.71, 3.06]
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s1-2.jpg",
+              "caption": ["Down and up"]
             }
           ]
         },
         {
-          "action": "Add this below it. Clear fills the canvas, DrawBox draws on it, and Show copies it to the window.",
-          "where": "Solution Explorer ▸ Header Files ▸ engine.h",
-          "image": "/learning/photo/custom/e3.jpg",
+          "action": "In index.html, load it above loop.js. Save both files.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s1-3.jpg",
           "code": {
-            "lang": "cpp",
-            "text": "void DrawBox(Box box, COLORREF color) {\n    RECT area = { int(box.x), int(box.y), int(box.x + box.w), int(box.y + box.h) };\n    HBRUSH brush = CreateSolidBrush(color);\n    FillRect(canvas, &area, brush);\n    DeleteObject(brush);\n}\n\nvoid Clear(COLORREF color) {\n    DrawBox({ 0, 0, float(canvasWidth), float(canvasHeight) }, color);\n}\n\nvoid Show() {\n    HDC screen = GetDC(window);\n    BitBlt(screen, 0, 0, canvasWidth, canvasHeight, canvas, 0, 0, SRCCOPY);\n    ReleaseDC(window, screen);\n}"
+            "lang": "html",
+            "text": "    <script src=\"engine/keys.js\"></script>"
           },
           "highlight": [
             {
-              "label": "engine.h",
-              "box": [74.33, 40, 7.71, 3.06]
+              "label": "index.html",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s1-4.jpg",
+              "caption": ["New script"]
             }
           ]
         },
         {
-          "action": "Replace everything in main.cpp with this.",
-          "where": "Solution Explorer ▸ Source Files ▸ main.cpp",
-          "image": "/learning/photo/custom/m3.jpg",
+          "action": "Open game.js and replace everything. Only update is new: it asks for both keys, and keeps the sheep on the field.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s1-5.jpg",
           "code": {
-            "lang": "cpp",
-            "text": "#include \"engine.h\"\n\nint main() {\n    OpenWindow(L\"My engine\", 800, 450);\n    MakeCanvas(800, 450);\n    Box player = { 100, 200, 40, 40 };\n    while (running) {\n        ReadMessages();\n        while (NextStep()) {\n            player.x += 2;\n            if (player.x > 800) player.x = -40;\n        }\n        Clear(RGB(24, 26, 48));\n        DrawBox(player, RGB(80, 220, 140));\n        Show();\n        Sleep(1);\n    }\n}"
+            "lang": "javascript",
+            "text": "// Dot, the sheep, listens to the arrow keys.\nconst sheep = { x: 100, y: 260, width: 48, height: 40 };\nconst speed = 200; // Pixels in each second\n\nfunction update(seconds) {\n  if (held.has(\"ArrowLeft\")) sheep.x -= speed * seconds;\n  if (held.has(\"ArrowRight\")) sheep.x += speed * seconds;\n  sheep.x = Math.max(0, Math.min(canvas.width - sheep.width, sheep.x));\n}\n\nfunction draw() {\n  clear(\"#9fd8f0\");\n  box(0, 300, 640, 60, \"#5fae57\");\n  drawSheep(sheep.x, sheep.y);\n}\n\nfunction drawSheep(x, y) {\n  box(x + 13, y + 28, 5, 12, \"#3a3340\");\n  box(x + 27, y + 28, 5, 12, \"#3a3340\");\n  circle(x + 12, y + 20, 9, \"white\");\n  circle(x + 21, y + 14, 10, \"white\");\n  circle(x + 31, y + 17, 9, \"white\");\n  circle(x + 22, y + 25, 10, \"white\");\n  circle(x + 38, y + 16, 7, \"#3a3340\");\n}\n\nstartLoop();"
           },
           "highlight": [
             {
-              "label": "The game",
-              "box": [6.66, 16.71, 59.61, 75.29]
-            },
+              "label": "game.js",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
             {
-              "label": "main.cpp",
-              "box": [74.33, 50.59, 7.71, 3.06]
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s1-6.jpg",
+              "caption": ["Two keys"]
             }
           ]
         },
         {
-          "action": "Press Ctrl+F5 to run it.",
-          "where": "Debug ▸ Start Without Debugging",
-          "image": "/learning/photo/custom/w3.jpg",
-          "see": "A green box slides to the right over dark blue.",
-          "caption": ["The box on its way to the right."]
+          "action": "Save, open the page, and hold the right arrow key. Then hold both.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-3-s1-7.jpg",
+          "see": "The sheep walks, and stops at the edge. With both keys, it stands still.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-3-s1-8.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
         }
       ],
-      "check": "The box moves smoothly and leaves no trail.",
+      "check": "Hold the right key, and tap the left one. The sheep only pauses for a moment.",
       "mistakes": [
         {
-          "problem": "The box leaves a long green trail.",
-          "fix": "Clear is missing. Call it before you draw the box."
+          "problem": "The keys do nothing.",
+          "fix": "Click into the game once. Keys go to the part of the window that you clicked last."
         },
         {
-          "problem": "The window stays white.",
-          "fix": "Call MakeCanvas after OpenWindow, and Show after drawing."
+          "problem": "The sheep walks on by itself after you changed the window.",
+          "fix": "The line with blur is missing. Another window got the keyup."
         }
       ]
     }
   },
   "questions": [
     {
-      "type": "order",
-      "prompt": "Put one picture of the game in order.",
+      "type": "choice",
+      "prompt": "Why not move the sheep directly in keydown?",
       "options": [
-        "Clear the canvas",
-        "Draw the boxes on the canvas",
-        "Copy the canvas to the window"
+        "The events come late and uneven, and stop when another key is pressed",
+        "keydown works only once",
+        "The sheep has no place there"
       ],
       "correct": 0,
-      "explanation": "First wipe, then draw, then show. The player only ever sees finished pictures.",
-      "review": 3
+      "explanation": "After the first press, the keyboard waits a moment before it repeats.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Visual Studio, where do you find main.cpp?",
+      "prompt": "In VS Code, where do you find keys.js?",
       "options": [
-        "Toolbar ▸ Solution Configurations ▸ Release",
-        "Create a new project ▸ Empty Project (C++)",
-        "Solution Explorer ▸ Source Files ▸ main.cpp"
+        "Explorer ▸ New Folder",
+        "Activity Bar ▸ Extensions",
+        "Explorer ▸ engine ▸ keys.js"
       ],
       "correct": 2,
-      "explanation": "Visual Studio: Solution Explorer ▸ Source Files ▸ main.cpp. It is in the Solution Explorer.",
+      "explanation": "VS Code: Explorer ▸ engine ▸ keys.js. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Visual Studio steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Add this at the end of engine.h. A Box has a place and a size. MakeCanvas makes the hidden canvas.",
-        "Add this below it. Clear fills the canvas, DrawBox draws on it, and Show copies it to the window.",
-        "Replace everything in main.cpp with this.",
-        "Press Ctrl+F5 to run it."
+        "Make keys.js in the folder engine and paste this. held is a list of all keys that are down.",
+        "In index.html, load it above loop.js. Save both files.",
+        "Open game.js and replace everything. Only update is new: it asks for both keys, and keeps the sheep on the field.",
+        "Save, open the page, and hold the right arrow key. Then hold both."
       ],
       "correct": 0,
-      "explanation": "In Visual Studio: 1. Add this at the end of engine.h. A Box has a place and a size. MakeCanvas makes the hidden canvas. 2. Add this below it. Clear fills the canvas, DrawBox draws on it, and Show copies it to the window. 3. Replace everything in main.cpp with this. 4. Press Ctrl+F5 to run it.",
+      "explanation": "In VS Code: 1. Make keys.js in the folder engine and paste this. held is a list of all keys that are down. 2. In index.html, load it above loop.js. Save both files. 3. Open game.js and replace everything. Only update is new: it asks for both keys, and keeps the sheep on the field. 4. Save, open the page, and hold the right arrow key. Then hold both.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-3-s1.zip"
 }

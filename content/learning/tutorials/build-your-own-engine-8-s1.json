@@ -1,0 +1,212 @@
+{
+  "id": "build-your-own-engine-8-s1",
+  "kind": "tutorial",
+  "title": "An editor and a second game: Paint levels with the mouse",
+  "parent": "build-your-own-engine-8",
+  "order": 1,
+  "what": {
+    "goal": "Build a small level editor into the engine, and keep the level after the game is closed.",
+    "why": "The large engines are known for their editors. Yours is only one more scene, and it uses the same level and the same camera as the game.",
+    "result": "Press E, paint earth and clover, press E again, and play your level.",
+    "image": "/learning/tasks/build-your-own-engine-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, which is free, on Windows, macOS or Linux",
+      "You know variables, if and functions. Visual Studio Code for Games shows the editor"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "editor.js",
+      "breadcrumb": [["Explorer", "engine", "editor.js"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/build-your-own-engine-8-s1-1.jpg",
+      "notes": "To keep a level for ever, read editor.text in the console and copy the text into levels.js.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+      "highlight": [
+        {
+          "label": "New File...",
+          "box": [19.3, 10, 1.56, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Make editor.js in the folder engine and paste this. It changes single letters of the level, and the rest of the engine does what it always does.",
+          "where": "Explorer ▸ engine ▸ editor.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s1-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// A level editor. It is only one more scene.\nconst mouse = { x: 0, y: 0, down: false };\ncanvas.addEventListener(\"pointermove\", (event) => {\n  mouse.x = event.offsetX;\n  mouse.y = event.offsetY;\n});\ncanvas.addEventListener(\"pointerdown\", () => (mouse.down = true));\naddEventListener(\"pointerup\", () => (mouse.down = false));\n\nconst letters = { Digit1: \"#\", Digit2: \"*\", Digit3: \".\" };\n\nconst editor = {\n  letter: \"#\",\n  text: \"\", // The level that is changed\n  drawLevel: undefined, // How the game draws a level\n\n  update(seconds) {\n    if (isHeld(\"left\")) camera.x -= 400 * seconds;\n    if (isHeld(\"right\")) camera.x += 400 * seconds;\n    const width = readLevel(editor.text).width;\n    camera.x = Math.max(0, Math.min(width - canvas.width, camera.x));\n    for (const key in letters)\n      if (pressed.has(key)) editor.letter = letters[key];\n    if (mouse.down) editor.paint();\n  },\n\n  // Puts the letter into the square below the mouse.\n  paint() {\n    const rows = editor.text.trim().split(\"\\n\");\n    const right = Math.floor((mouse.x + camera.x) / TILE);\n    const down = Math.floor(mouse.y / TILE);\n    const row = [...rows[down]];\n    if (\"SG\".includes(row[right])) return; // Start and gate stay.\n    row[right] = editor.letter;\n    rows[down] = row.join(\"\");\n    editor.text = rows.join(\"\\n\");\n  },\n\n  draw() {\n    editor.drawLevel(readLevel(editor.text));\n    const x = Math.floor((mouse.x + camera.x) / TILE) * TILE - camera.x;\n    pen.strokeStyle = \"#ffffff\";\n    pen.lineWidth = 2;\n    pen.strokeRect(x, Math.floor(mouse.y / TILE) * TILE, TILE, TILE);\n    write(\"1 earth   2 clover   3 nothing   E play\", 16, 26, 16);\n  },\n};"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s1-2.jpg",
+              "caption": ["paint"]
+            }
+          ]
+        },
+        {
+          "action": "In index.html, load it above loop.js. Save both files.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s1-3.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <script src=\"engine/editor.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 59.17, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s1-4.jpg",
+              "caption": ["New script"]
+            }
+          ]
+        },
+        {
+          "action": "In game.js, below eaten, give the level to the editor. E changes between painting and playing, and keeps the level.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s1-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "editor.text = localStorage.getItem(\"meadow\") ?? meadow;\neditor.drawLevel = (level) => {\n  drawSky();\n  throughCamera(() => drawLevel(level));\n};\naddEventListener(\"keydown\", (event) => {\n  if (event.code !== \"KeyE\") return;\n  localStorage.setItem(\"meadow\", editor.text);\n  show(scene === editor ? walk : editor);\n});"
+          },
+          "highlight": [
+            {
+              "label": "game.js",
+              "box": [4.14, 50, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s1-6.jpg",
+              "caption": ["E"]
+            }
+          ]
+        },
+        {
+          "action": "In the scene walk, read the level from the editor. Save.",
+          "where": "Explorer ▸ game ▸ game.js",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s1-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "    level = readLevel(editor.text);"
+          },
+          "highlight": [
+            {
+              "label": "From the editor",
+              "box": [33.36, 89.31, 24.06, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Open the page and press E. Take earth with 1 and paint a platform. Take clover with 2 and put some on it.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s1-8.jpg",
+          "see": "The level changes below the mouse.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 59.17, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s1-9.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/build-your-own-engine-8-s1-10.jpg",
+              "caption": ["Earth"]
+            }
+          ]
+        },
+        {
+          "action": "Press E again, and play your level. Then reload the page.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/build-your-own-engine-8-s1-12.jpg",
+          "see": "Your level is still there.",
+          "highlight": [
+            {
+              "label": "Reload",
+              "box": [32.27, 10.69, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "Paint a level that a friend can finish, but not at the first try.",
+      "mistakes": [
+        {
+          "problem": "You want the old level back.",
+          "fix": "Open the console of the browser and run localStorage.removeItem(\"meadow\"). Then reload."
+        },
+        {
+          "problem": "The earth appears beside the mouse.",
+          "fix": "The camera must be added to the place of the mouse, because the level is shifted."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the editor add camera.x to the place of the mouse?",
+      "options": [
+        "The mouse is on the window, but the letters belong to the level",
+        "The mouse is always a little late",
+        "So the camera follows the mouse"
+      ],
+      "correct": 0,
+      "explanation": "It is the other direction of what the camera does when it draws.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find editor.js?",
+      "options": [
+        "Explorer ▸ engine ▸ touch.js",
+        "Explorer ▸ engine ▸ level.js",
+        "Explorer ▸ engine ▸ editor.js"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ engine ▸ editor.js. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Make editor.js in the folder engine and paste this. It changes single letters of the level, and the rest of the engine does what it always does.",
+        "In index.html, load it above loop.js. Save both files.",
+        "In game.js, below eaten, give the level to the editor. E changes between painting and playing, and keeps the level.",
+        "In the scene walk, read the level from the editor. Save."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Make editor.js in the folder engine and paste this. It changes single letters of the level, and the rest of the engine does what it always does. 2. In index.html, load it above loop.js. Save both files. 3. In game.js, below eaten, give the level to the editor. E changes between painting and playing, and keeps the level. 4. In the scene walk, read the level from the editor. Save.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/build-your-own-engine-8-s1.zip"
+}

@@ -1,0 +1,58 @@
+intro: Game engines look like magic, until you have built one. In this course, you write a small engine of your own in ten short files. It draws, counts time, listens to keys, loads pictures, knows what touches what, reads levels, follows with a camera, changes scenes, makes sounds, and has a level editor. On top of it runs Dot's Meadow, a game about a sheep that loves clover. At the end, a second game runs on the same engine, without one change.
+learn: Write a game loop that behaves the same on every computer | Read keys by name, and tell a press from a key that is held | Load pictures, and animate them from a strip | Find out what touches what, and stop at solid ground | Build levels from letters, with a camera and an editor | Keep an engine free of everything that belongs to one game
+need: A computer with Windows, macOS or Linux | Visual Studio Code, which is free. Nothing else has to be installed | The project of each task, which you download above the steps. The pictures are in it
+before: You can open a folder and make a file in Visual Studio Code. Visual Studio Code for Games shows it | You know variables, if and functions
+# A picture that lives | 1-2 | fixed-timestep | canvas, function, game-loop, delta-time, fixed-timestep
+what: An engine draws the whole picture new, many times each second. Between two pictures, the game takes small steps of the same length.
+when: Every game with movement needs a loop. A calm card game can also wait for the next click.
+how: The engine owns the pen and the clock. The game has two parts, update and draw, and the engine calls them.
+stuck: Nothing moves? Look if startLoop is called. Everything leaves a trail? Clear the field at the start of each picture.
+fast: Let the time decide how many steps are taken, and draw only once after them.
+sum: The game says what and where, and the engine knows how | update moves, draw only draws | Equal steps make a game fair on every computer
+work: Draw a small scene of your own with at least three functions, such as a tree, a fence and a bird. Let one of them move.
+# Hands and faces | 3-4 | sprite-sheet | player-input, input-action, asset, sprite, sprite-sheet
+what: Keys tell the game what the player wants, and pictures give it a face. Both come from outside, and the engine makes them easy to use.
+when: Give keys names from the first day. Take shapes instead of pictures as long as you still try out the rules.
+how: Remember in a list which keys are down, and forget new presses after each step. Load all pictures before the loop begins.
+stuck: The hero cannot be moved? Click into the game once. A picture is missing? The engine writes its name on the field.
+fast: One strip with all pictures of a walk loads faster than many files, and needs only one name.
+sum: Held is for walking, and pressed is for jumping | The game asks for an action, not for a key | A promise tells you when a file is there
+work: Give the sheep a second action, such as a short dash with the Shift key. Let the player use it only once in a second.
+# A world to walk in | 5-6 | bounding-box | bounding-box, collision-detection, tilemap, level, camera
+what: Everything in the world is a box with a place and a size. A map of letters says where they are, and the camera chooses the part that you see.
+when: Boxes are enough for most 2D games. Take circles or finer shapes only when players complain.
+how: Move to the side, and push the thing out. Then do the same up or down. Draw everything in the level through the camera.
+stuck: The hero hangs in a wall? Press B and look at the boxes. Something slides with the camera? It is on the wrong side of throughCamera.
+fast: Large levels do not have to test all blocks. With squares, you can calculate which ones are near.
+sum: Four comparisons tell whether two boxes touch | First to the side, then up or down | The level stands still, and only the view moves
+work: Draw a level on paper with squares first. Then write it with letters, and test if everything can be reached.
+# From an engine to games | 7-8 | state-machine | scene, synthesizer, editor, serialization, game-engine
+what: Scenes give a game a beginning and an end, sounds give it a voice, and an editor lets people build who do not write code.
+when: Add an editor when you change levels more often than code. Begin a second game when the first one is finished.
+how: A scene has start, update and draw. The engine shows one at a time, and the editor is only one more of them.
+stuck: A second round begins with old values? Make them new in start. No sound? Press a key first, and look at M.
+fast: Keep the folder engine clean. When a word from your game appears in it, move that line into the game.
+sum: Each scene knows only itself | Everything that can be heard can also be read | An engine is what is left when you take the game away
+work: The file level.js still knows the word clover. Change readLevel so that the game tells it what each letter means.
+? Why does game.js never use the pen? | So the engine can change how it draws, and no game has to change | Because a page allows only one script with a pen | Because functions are faster than variables | The game says what and where. How it gets to the screen is the work of the engine. | 1
+? A tree has the parts x + 10 and 40. You move the tree, and one part stays behind. Which one? | The one with 40, because it does not begin at the corner of the tree | The one with x + 10 | Both parts stay behind | Every part has to begin at the place of the whole thing. | 1
+? The sheep leaves a long trail on the field. What is missing? | The field is not cleared at the start of draw | The sheep moves too fast | The loop runs twice | The old pictures stay until something is drawn over them. | 2
+? One computer draws 30 pictures a second, and another one 120. Steps are 1/60 of a second long. How many steps does each take in one second? | Both take 60 | 30 and 120 | 120 and 30 | The time decides about the steps, and not the number of pictures. | 2
+? Why does the loop count at most a quarter of a second at once? | After a long pause, the game would have to catch up with hundreds of steps | A browser cannot measure longer times | Steps would get longer | Else the game would race or freeze after a visit to another tab. | 2
+? The window loses its focus while a key is held. What does the engine do? | It forgets all keys, because the keyup goes to another window | It closes the game | It presses the key again | Without this, the hero would walk on by itself. | 3
+? A door opens with isHeld, and it flickers. Why? | It opens and closes in every step while the key is down | The picture is too large | The key is broken | A single action needs wasPressed. | 3
+? Presses are forgotten outside the while loop, once for each picture. What can go wrong? | A picture without a step throws a press away | The game gets louder | Keys get other names | A press must stay until a step has seen it. | 3
+? What does Promise.all wait for? | Until the last picture is there | Until the first picture is there | One second for each picture | Then the game begins with all pictures at once. | 4
+? A strip is 300 wide, and has 6 equal parts. Where does part number 2 begin, when you count from 0? | At 100 | At 50 | At 150 | Each part is 50 wide, and 2 times 50 is 100. | 4
+? Two boxes overlap from left to right, but one is far above the other one. Do they touch? | No, both directions have to overlap | Yes, one direction is enough | Only if they are equally wide | One no is enough, and all four comparisons must say yes. | 5
+? The hero stands on the ground and walks to the right. Why is the ground no wall for it? | Its lower edge is exactly at the upper edge of the ground, and that does not count as touching | The ground is not in the list | Gravity is off while it walks | The comparisons use smaller than, and not smaller than or equal. | 5
+? What is the letter * in the map? | What readLevel makes of it, here a clover | Always a star | A comment | The engine could turn the same letter into something completely different. | 6
+? The camera is at 400, and the window is 640 wide. Which part of the level can be seen? | From 400 to 1040 | From 0 to 640 | From 240 to 640 | The view begins at the camera, and is as wide as the window. | 6
+? Where do you draw the number of points? | Outside of throughCamera, so that it stays on the window | Inside, next to the hero | In the level map | What belongs to the window does not move with the level. | 6
+? What belongs into the start of a scene? | Everything that has to be new in each round | All pictures of the game | The loop | Else the second round begins with the values of the first one. | 7
+? Why does the engine write the names of its sounds on the field? | So that people who play without sound also know what happened | To find mistakes in the sound card | A browser wants it | Important sounds need a second way to the player. | 7
+? How do you see that an engine is clean? | A different game runs on it without a change | It has only one file | It is older than the game | What only one game needs belongs into that game. | 8
+project: A third game on your engine | build-your-own-engine-8-s2
+brief: Build a game of your own on this engine. It can be a new adventure with other levels, a game without jumping, or something that nobody expects. Let the engine grow when your game needs it, but keep it clean.
+must: A page of its own that loads the engine | A title, at least one level or round, and an end | A hero that you drew yourself, with at least two pictures of movement | Keys with names, and at least two actions | Something to collect or avoid, found with touches | At least three sounds, each with its caption | One new ability of the engine that two games could use, for example a timer or a health bar | Dot's Meadow and Clover Rain still work | No word from your game is in the folder engine | A short text that explains each file of the engine in one sentence | One person has played it while you stayed silent
+extra: Two levels, and the editor can change between them | A save of the best result | Gamepad keys for the same actions

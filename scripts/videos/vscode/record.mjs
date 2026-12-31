@@ -43,8 +43,14 @@ async function alone(work) {
 const ids = process.argv.slice(2).filter((id) => !id.startsWith("--"));
 const clear = (path) =>
   fs.rmSync(path, { recursive: true, force: true, maxRetries: 20 });
-const lessonOf = async (id) =>
-  (await import(pathToFileURL(resolve(here, `lessons/${id}.mjs`)))).default;
+/** A lesson has its own file, or its whole course has one with all tasks. */
+const lessonOf = async (id) => {
+  const own = resolve(here, `lessons/${id}.mjs`);
+  const [, course, task] = id.match(/^(.*)-(\d+-s\d)$/);
+  if (fs.existsSync(own)) return (await import(pathToFileURL(own))).default;
+  const all = resolve(here, `lessons/${course}.mjs`);
+  return (await import(pathToFileURL(all))).default[task];
+};
 const basic = {
   "chat.disableAIFeatures": true,
   "telemetry.telemetryLevel": "off",
@@ -135,6 +141,7 @@ for (const id of ids) {
       SystemRoot,
       SystemRoot + "\\System32\\WindowsPowerShell\\v1.0",
       ProgramFiles + "\\Git\\cmd",
+      ProgramFiles + "\\dotnet",
       dirname(process.execPath),
       LOCALAPPDATA + "\\Programs\\Microsoft VS Code\\bin",
     ].join(";"),
@@ -149,6 +156,11 @@ for (const id of ids) {
     USERNAME: "Player",
     GIT_CONFIG_GLOBAL: own + "\\.gitconfig",
     GIT_CONFIG_NOSYSTEM: "1",
+    DOTNET_NOLOGO: "1",
+    DOTNET_CLI_TELEMETRY_OPTOUT: "1",
+    DOTNET_CLI_USE_MSBUILD_SERVER: "0",
+    // It would add a certificate to Windows.
+    DOTNET_GENERATE_ASPNET_CERTIFICATE: "false",
   };
   const git = (...args) =>
     execFileSync("git", args, { cwd: project, env, encoding: "utf8" });
@@ -186,7 +198,9 @@ for (const id of ids) {
   }
   for (const [file, text] of Object.entries(makes)) {
     const made = fs.readFileSync(`${project}/${file}`, "utf8");
-    if (made.replaceAll("\r\n", "\n").trimEnd() !== text.trimEnd())
+    // The templates of .NET begin with an invisible mark.
+    const plain = made.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
+    if (plain.trimEnd() !== text.trimEnd())
       throw Error(`${id}: ${file} is not as planned:\n${made}`);
   }
   if (!only) {
