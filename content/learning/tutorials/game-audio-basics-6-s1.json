@@ -1,308 +1,119 @@
 {
   "id": "game-audio-basics-6-s1",
   "kind": "tutorial",
-  "title": "Pause and mute all sound: Pause and mute",
+  "title": "Make your own music: A beat from sixteen steps",
   "parent": "game-audio-basics-6",
   "order": 1,
   "what": {
-    "goal": "Pause the game sounds while the music keeps playing, and add a key that mutes everything.",
-    "why": "An engine that keeps roaring on the pause screen feels broken. And many players need to silence a game quickly.",
-    "result": "P pauses the game and its sounds. M mutes everything.",
-    "image": "/learning/photo/godot/sound-pause.jpg",
+    "goal": "Write a rhythm as text, and let the game play it.",
+    "why": "You do not have to play an instrument to make music for a game. Most beats are a row of sixteen steps, and at each step there is a hit or there is none.",
+    "result": "Kick, clap and hat that play a calm beat for the bakery.",
+    "image": "/learning/tasks/game-audio-basics-6-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Fade between two music tracks"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "pausing sounds",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no pausing sounds. Closest alternative: make two lists: sounds that should stop on the pause screen, and sounds that should go on.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "AudioListener.pause",
-      "breadcrumb": [["Code editor", "AudioListener.pause"]],
-      "panel": "Code editor and Inspector",
-      "image": "/learning/photo/unity/sound-pause.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AudioListener-pause.html",
-      "highlight": [
-        {
-          "label": "Pause Sound",
-          "box": [76.67, 11.71, 23.19, 7.91]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Set Game Paused",
-      "breadcrumb": [["Event Graph", "Right-click", "Set Game Paused"]],
-      "panel": "Event Graph and Sound Class",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Game/SetGamePaused?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Process Mode",
-      "breadcrumb": [["Inspector", "Node", "Process", "Mode"]],
-      "panel": "Inspector and Script editor",
-      "image": "/learning/photo/godot/sound-pause.jpg",
-      "notes": "",
+      "name": "Step sequencer",
+      "breadcrumb": [["Script", "beat.gd", "PATTERN"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-6-s1-step2.jpg",
+      "notes": "Steps can only begin with a new picture, so they are up to 17 milliseconds late at 60 pictures a second. For a small beat this is fine. For a game about rhythm, use a finished music file and the link above.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/pausing_games.html",
-      "highlight": [
-        {
-          "label": "Process Mode",
-          "box": [78.33, 87.76, 20.28, 3.95]
-        }
-      ]
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/sync_with_audio.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add two objects with a looping Audio Source: Music, and Engine for a sound of the game.",
-          "where": "Inspector ▸ Add Component ▸ Audio Source",
-          "image": "/learning/photo/unity/sound-pause.jpg",
-          "highlight": [
-            {
-              "label": "Music and Engine",
-              "box": [2.08, 11.71, 16.67, 4.11]
-            }
-          ]
-        },
-        {
-          "action": "Create a script named PauseSound and add it to an empty object named Pause.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/sound-pause.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class PauseSound : MonoBehaviour\n{\n    [SerializeField] AudioSource music;\n\n    void Start() => music.ignoreListenerPause = true;\n\n    void Update()\n    {\n        if (Keyboard.current.pKey.wasPressedThisFrame)\n        {\n            AudioListener.pause = !AudioListener.pause;\n            Time.timeScale = AudioListener.pause ? 0 : 1;\n        }\n        if (Keyboard.current.mKey.wasPressedThisFrame)\n            AudioListener.volume = AudioListener.volume > 0 ? 0 : 1;\n    }\n}"
-          },
-          "highlight": [
-            {
-              "label": "Pause Sound",
-              "box": [76.67, 11.71, 23.19, 7.91]
-            }
-          ]
-        },
-        {
-          "action": "Drag Music into the Music field.",
-          "where": "Inspector ▸ Pause Sound ▸ Music",
-          "image": "/learning/photo/unity/sound-pause.jpg",
-          "highlight": [
-            {
-              "label": "Music",
-              "box": [77.08, 16.77, 22.78, 2.22]
-            }
-          ]
-        },
-        {
-          "action": "Play. Press P twice, then M twice.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
-      "mistakes": [
-        {
-          "problem": "The music stops too.",
-          "fix": "Drag Music into the field. The script sets ignoreListenerPause for it."
-        },
-        {
-          "problem": "The next scene starts silent or frozen.",
-          "fix": "AudioListener.pause, AudioListener.volume and Time.timeScale stay as they are. Set them back before you load a scene."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Open the Sound Class of your music and turn on Is UISound. Sounds of this class go on while the game is paused.",
-          "where": "Content Browser ▸ SC_Music ▸ Details panel",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "In the Player Controller, pause and continue with P. Turn on Execute when Paused for the key.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "Keyboard Event P (Execute when Paused ✓)\n  → Flip Flop\n      A → Set Game Paused (✓)\n      B → Set Game Paused (✗)"
-          },
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Mute with M by setting the volume of your main Sound Class to 0.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "Event BeginPlay → Push Sound Mix Modifier (Mix_Settings)\nKeyboard Event M (Execute when Paused ✓)\n  → Flip Flop\n      A → Set Sound Mix Class Override (Mix_Settings, SC_Main, Volume 0.0)\n      B → Set Sound Mix Class Override (Mix_Settings, SC_Main, Volume 1.0)"
-          },
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play and press P and M.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "P stops the game sounds but not the music. M silences everything.",
-      "mistakes": [
-        {
-          "problem": "P does not continue the game.",
-          "fix": "Turn on Execute when Paused for the key."
-        },
-        {
-          "problem": "M does not mute the music.",
-          "fix": "SC_Music must be a child of SC_Main."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add two AudioStreamPlayers with a looping sound and Autoplay: Music, and Engine for a sound of the game.",
-          "where": "Scene dock ▸ + ▸ AudioStreamPlayer",
-          "image": "/learning/photo/godot/sound-pause.jpg",
+          "action": "Press F6. The bakery has lost its music. You will make your own now.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-6-s1-1.jpg",
           "highlight": [
             {
-              "label": "Music and Engine",
-              "box": [0.56, 21.71, 21.11, 7.11]
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
             }
           ]
         },
         {
-          "action": "Set Process Mode of Music to Always, so it goes on while the game is paused.",
-          "where": "Inspector ▸ Node ▸ Process ▸ Mode",
-          "image": "/learning/photo/godot/sound-pause.jpg",
-          "highlight": [
-            {
-              "label": "Process Mode",
-              "box": [78.33, 87.76, 20.28, 3.95]
-            }
-          ]
-        },
-        {
-          "action": "Add a Node named Pause, also with Process Mode Always, and attach this script.",
-          "where": "Script editor",
-          "image": "/learning/photo/godot/sound-pause-script.jpg",
+          "action": "Open beat.gd. Write three sounds and their pattern. Each x is a hit, and each point is a rest.",
+          "where": "Script ▸ beat.gd ▸ PATTERN",
+          "image": "/learning/photo/godot/game-audio-basics-6-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "extends Node\n\nfunc _unhandled_key_input(event):\n\tif not event.pressed or event.echo: return\n\tif event.keycode == KEY_P:\n\t\tget_tree().paused = not get_tree().paused\n\telif event.keycode == KEY_M:\n\t\tAudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0))"
+            "text": "const DRUMS := {\n\t\"kick\": preload(\"res://kick.wav\"),\n\t\"clap\": preload(\"res://clap.wav\"),\n\t\"hat\": preload(\"res://hat.wav\"),\n}\n## A bar has 16 steps, and x is a hit.\nconst PATTERN := {\n\t\"kick\": \"x.....x.x.......\",\n\t\"clap\": \"....x.......x...\",\n\t\"hat\":  \"x.x.x.x.x.x.x.xx\",\n}\nconst STEP := 60.0 / 100 / 4 # 100 beats in a minute, and 4 steps in a beat"
           },
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [38.89, 17.24, 38.61, 69.47]
-            }
+          "caption": [
+            "A bar has 16 steps. Each x is a hit, and each point is a rest: kick, clap and hat."
           ]
         },
         {
-          "action": "Run. Press P twice, then M twice.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
-      "mistakes": [
-        {
-          "problem": "P pauses the game but does not continue it.",
-          "fix": "The Pause node must have Process Mode Always. Otherwise it is paused too."
+          "action": "Give this player a table for many sounds, as you did with the voices.",
+          "where": "Script ▸ beat.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-audio-basics-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var voices: AudioStreamPlaybackPolyphonic\nvar time := 0.0\nvar step := 0\n\nfunc _ready():\n\tstream = AudioStreamPolyphonic.new()\n\tplay()\n\tvoices = get_stream_playback()"
+          },
+          "caption": ["This player gets a table for many sounds, too."]
         },
         {
-          "problem": "The music stops too.",
-          "fix": "Set Process Mode of Music to Always."
+          "action": "Count the time. Whenever a step is over, play the next one, and after 16 steps begin again.",
+          "where": "Script ▸ beat.gd ▸ _process",
+          "image": "/learning/photo/godot/game-audio-basics-6-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\ttime += delta\n\twhile time >= STEP:\n\t\ttime -= STEP\n\t\tplay_step()\n\t\tstep = (step + 1) % 16"
+          },
+          "caption": [
+            "Count the time. Whenever a step is over, play the next one, and after 16 begin again."
+          ]
+        },
+        {
+          "action": "Play all drums that have an x at this step.",
+          "where": "Script ▸ beat.gd ▸ play_step",
+          "image": "/learning/photo/godot/game-audio-basics-6-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func play_step():\n\tfor drum in PATTERN:\n\t\tif PATTERN[drum][step] == \"x\":\n\t\t\tvoices.play_stream(DRUMS[drum], 0, -10)"
+          },
+          "caption": ["And play every drum that has an x at this step."]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-6-s1-2.jpg",
+          "see": "The beat plays, again and again.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Give the kick \"x...x...x...x...\". This beat makes you walk. Then write one that sounds tired.",
+      "mistakes": [
+        {
+          "problem": "The beat slowly gets out of time.",
+          "fix": "Take STEP away from time, and do not set time to 0. Otherwise a small piece is lost at every step."
+        },
+        {
+          "problem": "An error speaks of an index out of bounds.",
+          "fix": "One of the patterns does not have exactly 16 characters."
         }
       ]
     }
@@ -310,41 +121,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What is the difference between pausing and muting a sound?",
+      "prompt": "Where does the clap belong in most songs with 16 steps?",
       "options": [
-        "A paused sound stops and continues later. A muted sound plays on, but you cannot hear it",
-        "There is no difference",
-        "A muted sound starts again from the beginning"
+        "On steps 5 and 13, which are the second and the fourth beat",
+        "On step 1 only",
+        "On every step"
       ],
       "correct": 0,
-      "explanation": "Mute only turns the volume to nothing. Pause stops the sound at its place.",
-      "review": 3
+      "explanation": "Four steps make one beat. Clap along to a song, and you will clap there, too.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find AudioListener.pause?",
+      "prompt": "In Godot, where do you find Step sequencer?",
       "options": [
-        "Inspector ▸ Add Component ▸ Netcode ▸ Network Transform",
-        "Code editor ▸ NetworkManager.SceneManager.LoadScene",
-        "Code editor ▸ AudioListener.pause"
+        "Script ▸ beat.gd ▸ PATTERN",
+        "Script ▸ far.gd",
+        "Script ▸ people.gd"
       ],
-      "correct": 2,
-      "explanation": "Unity: Code editor ▸ AudioListener.pause. It is in the Code editor and Inspector.",
+      "correct": 0,
+      "explanation": "Godot: Script ▸ beat.gd ▸ PATTERN. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add two AudioStreamPlayers with a looping sound and Autoplay: Music, and Engine for a sound of the game.",
-        "Set Process Mode of Music to Always, so it goes on while the game is paused.",
-        "Add a Node named Pause, also with Process Mode Always, and attach this script.",
-        "Run. Press P twice, then M twice."
+        "Press F6. The bakery has lost its music. You will make your own now.",
+        "Open beat.gd. Write three sounds and their pattern. Each x is a hit, and each point is a rest.",
+        "Give this player a table for many sounds, as you did with the voices.",
+        "Count the time. Whenever a step is over, play the next one, and after 16 steps begin again."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Add two AudioStreamPlayers with a looping sound and Autoplay: Music, and Engine for a sound of the game. 2. Set Process Mode of Music to Always, so it goes on while the game is paused. 3. Add a Node named Pause, also with Process Mode Always, and attach this script. 4. Run. Press P twice, then M twice.",
+      "explanation": "In Godot: 1. Press F6. The bakery has lost its music. You will make your own now. 2. Open beat.gd. Write three sounds and their pattern. Each x is a hit, and each point is a rest. 3. Give this player a table for many sounds, as you did with the voices. 4. Count the time. Whenever a step is over, play the next one, and after 16 steps begin again.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-6-s1.zip"
 }

@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,125 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,143 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,302 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,318 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Game Audio Basics** (checkpoint 089)
+
+- All 32 projects were started, and none of them reported an error of its scripts. A test player kneaded, baked and sold, and measured how loud each moment is. Rush hour goes 3.2 dB above the limit at first, and stays 5.4 dB below it after the repair. The filter makes the oven 19 dB quieter at the pitches of the bell, and leaves its deep hum alone.
+- The check of lesson 8 finds one sound that is 21 dB too quiet, and one that comes 0.30 seconds late. After the import settings are changed, all four are good.
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. Each one has sound. Two were recorded a second time: in one the meter was red for too short a time to see, and in the other a panel covered the code.
+- The database tests did not start in time in one run, while the videos were decoded beside them. Alone, and in the next full run, all unit tests passed.
+- In the first full browser run, ten tests failed: five searches, on two screen sizes. They looked for old lessons that are gone, and the search did not lead to the lessons that teach the same today. The summaries and the Arabic words were improved, and the tests now ask for the new lessons. The second full run passed with all 1,318 tests, and so did the check of the real Windows app.
+- Not tested: the small speaker of a real phone, and the judgement of a person who mixes sound.
 
 **Mobile Game Development** (checkpoint 088)
 

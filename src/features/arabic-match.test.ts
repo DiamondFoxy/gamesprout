@@ -70,6 +70,7 @@ describe("Arabic searches", () => {
     ["تايل ماب", "Tilemaps & World Building"],
     ["خرائط البلاط", "Tilemaps & World Building"],
     ["صوت الألعاب", "Game Audio Basics"],
+    ["مؤثرات صوتية للعبة", "Game Audio Basics"],
     ["الزنزانات", "Roguelike Dungeons"],
     ["نظام المخزون", "Inventory & Crafting"],
     ["تحريك الشخصيات", "2D Game Art & Animation"],

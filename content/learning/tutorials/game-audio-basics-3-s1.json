@@ -1,247 +1,119 @@
 {
   "id": "game-audio-basics-3-s1",
   "kind": "tutorial",
-  "title": "Add variation: Add sound variation",
+  "title": "Notes and scales: Notes that mean something",
   "parent": "game-audio-basics-3",
   "order": 1,
   "what": {
-    "goal": "Make repeated sounds (footsteps, hits) vary slightly so they don't feel robotic.",
-    "why": "The same sound played 100 times becomes tiring. Small random changes in pitch or clip keep it natural.",
-    "result": "Footsteps or hits that vary in pitch or clip each time.",
-    "image": "/learning/photo/unity/audio-mixer.jpg",
+    "goal": "Say yes and no with a few notes from one single sound.",
+    "why": "Everybody understands it at once: notes that rise are good, and notes that fall are not. You need no words for that, and no translation.",
+    "result": "A loaf that is ready with four notes, a sale that climbs, and a no that sinks.",
+    "image": "/learning/tasks/game-audio-basics-3-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Balance the mix"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Random node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Random", "Add node"],
-        ["Create", "Your project", "Node", "Play Sound", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "AudioSource.pitch",
-      "breadcrumb": [["Inspector", "Audio Source", "Pitch"]],
-      "panel": "Inspector",
-      "image": "/learning/photo/unity/main-player.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource-pitch.html",
-      "highlight": [
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Sound Cue Random",
-      "breadcrumb": [
-        ["Content Browser", "Add", "Audio", "Sound Cue"],
-        ["Sound Cue editor", "Palette", "Random"]
-      ],
-      "panel": "Sound Cue editor",
-      "image": "/learning/photo/unreal/metasound.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "MetaSound editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "AudioStreamRandomizer",
-      "breadcrumb": [["Inspector", "Stream", "New AudioStreamRandomizer"]],
-      "panel": "Inspector",
-      "image": "/learning/where/godot-inspector.svg",
-      "notes": "",
+      "name": "Pitch from half steps",
+      "breadcrumb": [["Script", "sound.gd", "play_note"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-3-s1-step3.jpg",
+      "notes": "One file is enough for all of them. That saves work, and the moments sound like one family.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_audiostreamrandomizer.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamplaybackpolyphonic.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Add Random and two Play Sound nodes with different sounds.",
-          "where": "Node ▸ Random ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect the event to Random, and Random to the sounds.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Play and repeat the action.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The sound changes between repeats.",
-      "mistakes": [
-        {
-          "problem": "Always the same sound.",
-          "fix": "Check Random connects to both sounds."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add 2–3 footstep clips to an array.",
-          "where": "Inspector ▸ your script ▸ Clips",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Pick a random clip and pitch.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "[SerializeField] AudioClip[] clips;\npublic void Step()\n{\n    source.pitch = Random.Range(0.95f, 1.05f);\n    source.PlayOneShot(clips[Random.Range(0, clips.Length)]);\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play and walk.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Steps sound slightly different each time.",
-      "mistakes": [
-        {
-          "problem": "Pitch drifts.",
-          "fix": "Set the pitch each time instead of adding to it."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create a Sound Cue.",
-          "where": "Content Browser ▸ Add ▸ Audio ▸ Sound Cue",
-          "image": "/learning/photo/unreal/metasound.jpg",
-          "highlight": [
-            {
-              "label": "MetaSound editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Add Wave Players into a Random node, then a Modulator.",
-          "where": "Sound Cue editor ▸ Palette ▸ Random",
-          "image": "/learning/photo/unreal/metasound.jpg",
-          "highlight": [
-            {
-              "label": "MetaSound editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Set Pitch Min 0.95 and Max 1.05 on the Modulator.",
-          "where": "Details panel ▸ Modulator",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Use the cue in Play Sound and Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "code": {
-        "lang": "blueprint",
-        "text": "Wave Players → Random → Modulator (0.95–1.05) → Output"
-      },
-      "check": "Each play varies.",
-      "mistakes": [
-        {
-          "problem": "Repeats the same clip.",
-          "fix": "Turn off Randomize Without Replacement only if you want repeats."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "On the AudioStreamPlayer, set Stream to New AudioStreamRandomizer.",
-          "where": "Inspector ▸ Stream ▸ New AudioStreamRandomizer",
-          "image": ""
-        },
-        {
-          "action": "Add your clips to Streams.",
-          "where": "Inspector ▸ Streams ▸ Add Element",
-          "image": ""
-        },
-        {
-          "action": "Set Random Pitch to 1.05.",
-          "where": "Inspector ▸ Random Pitch",
-          "image": ""
-        },
-        {
-          "action": "Run and repeat.",
+          "action": "Press F6, and bake a loaf. Good and bad news are noises, and you have to learn them by heart.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/game-audio-basics-3-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Take dough, done, sale and oops out of LIST. They will be notes from now on.",
+          "where": "Script ▸ sound.gd ▸ LIST",
+          "image": "/learning/photo/godot/game-audio-basics-3-s1-step2.jpg",
+          "caption": [
+            "Notes need no learning. Take these four noises out of the list."
+          ]
+        },
+        {
+          "action": "Write a small melody for each of them. The numbers count half steps, like the keys of a piano: 0 is C, 4 is E, 7 is G, and 12 is the next C.",
+          "where": "Script ▸ sound.gd ▸ MELODY",
+          "image": "/learning/photo/godot/game-audio-basics-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const NOTE := preload(\"res://note.wav\")\n## Notes, counted in half steps from C.\nconst MELODY := {\n\t\"dough\": [0, 4],\n\t\"done\": [7, 12, 7, 12],\n\t\"sale\": [7, 12, 16],\n\t\"oops\": [-4, -5],\n}"
+          },
+          "caption": [
+            "Write a small melody for each. Count half steps, like piano keys: 0 is C, 7 is G, 12 is the next C."
+          ]
+        },
+        {
+          "action": "When a moment has a melody, sing it. Otherwise, take the sound from the list.",
+          "where": "Script ▸ sound.gd ▸ hear",
+          "image": "/learning/photo/godot/game-audio-basics-3-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event in MELODY:\n\t\tsing(MELODY[event])\n\telif event in LIST:"
+          },
+          "caption": [
+            "A moment with a melody sings. All others still use the list."
+          ]
+        },
+        {
+          "action": "Play one note after the other. Twelve half steps higher is twice as fast, so each half step is the twelfth root of two.",
+          "where": "Script ▸ sound.gd ▸ sing",
+          "image": "/learning/photo/godot/game-audio-basics-3-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func sing(notes: Array):\n\tfor half_steps in notes:\n\t\tplay_note(half_steps, -4)\n\t\tawait get_tree().create_timer(0.1).timeout\n\nfunc play_note(half_steps: int, decibels: float):\n\t# Twelve half steps higher is twice as fast.\n\tvoices.play_stream(NOTE, 0, decibels, pow(2.0, half_steps / 12.0))"
+          },
+          "caption": [
+            "One wooden sound is enough for all notes. Twelve half steps higher means twice as fast."
+          ]
+        },
+        {
+          "action": "Press F6, and bake and sell a loaf. Then press D once more, although nobody is there.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-3-s1-2.jpg",
+          "see": "Good news rises, and the no goes down.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Each play varies.",
+      "check": "Turn a melody around, and write 16, 12, 7 for the sale. Does it still feel like good news?",
       "mistakes": [
         {
-          "problem": "Too much variation.",
-          "fix": "Keep pitch changes small (about ±5%)."
+          "problem": "All notes sound at the same time.",
+          "fix": "The await in sing is missing. It waits a tenth of a second after each note."
+        },
+        {
+          "problem": "High notes are shorter than low ones.",
+          "fix": "That is normal here. The same file is played faster, so it ends earlier."
         }
       ]
     }
@@ -249,37 +121,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What's a good pitch variation range for footsteps?",
-      "options": ["About ±5%", "±200%", "None"],
+      "prompt": "You want the next C above. By how many half steps do you go up?",
+      "options": ["12", "7", "8"],
       "correct": 0,
-      "explanation": "Small changes stay natural.",
+      "explanation": "After twelve half steps, the same note comes again, and it vibrates twice as fast.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find AudioStreamRandomizer?",
+      "prompt": "In Godot, where do you find Pitch from half steps?",
       "options": [
-        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D",
-        "Script editor ▸ Click left of the line number",
-        "Inspector ▸ Stream ▸ New AudioStreamRandomizer"
+        "TileSet panel ▸ Select ▸ Animation",
+        "Script ▸ main.gd ▸ build",
+        "Script ▸ sound.gd ▸ play_note"
       ],
       "correct": 2,
-      "explanation": "Godot: Inspector ▸ Stream ▸ New AudioStreamRandomizer. It is in the Inspector.",
+      "explanation": "Godot: Script ▸ sound.gd ▸ play_note. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Create a Sound Cue.",
-        "Add Wave Players into a Random node, then a Modulator.",
-        "Set Pitch Min 0.95 and Max 1.05 on the Modulator.",
-        "Use the cue in Play Sound and Play."
+        "Press F6, and bake a loaf. Good and bad news are noises, and you have to learn them by heart.",
+        "Take dough, done, sale and oops out of LIST. They will be notes from now on.",
+        "Write a small melody for each of them. The numbers count half steps, like the keys of a piano: 0 is C, 4 is E, 7 is G, and 12 is the next C.",
+        "When a moment has a melody, sing it. Otherwise, take the sound from the list."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Create a Sound Cue. 2. Add Wave Players into a Random node, then a Modulator. 3. Set Pitch Min 0.95 and Max 1.05 on the Modulator. 4. Use the cue in Play Sound and Play.",
+      "explanation": "In Godot: 1. Press F6, and bake a loaf. Good and bad news are noises, and you have to learn them by heart. 2. Take dough, done, sale and oops out of LIST. They will be notes from now on. 3. Write a small melody for each of them. The numbers count half steps, like the keys of a piano: 0 is C, 4 is E, 7 is G, and 12 is the next C. 4. When a moment has a melody, sing it. Otherwise, take the sound from the list.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-3-s1.zip"
 }

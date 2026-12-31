@@ -1,378 +1,111 @@
 {
   "id": "game-audio-basics-7-s1",
   "kind": "tutorial",
-  "title": "Add volume settings that are saved: Save the volume",
+  "title": "Sounds that inform: Hear how far it is",
   "parent": "game-audio-basics-7",
   "order": 1,
   "what": {
-    "goal": "Give the player a slider for music and one for effects, and remember both the next time the game starts.",
-    "why": "Every player hears differently. If they must set the volume again at every start, they stop playing.",
-    "result": "Two sliders that change the sound at once and keep their place.",
-    "image": "/learning/photo/godot/volume-play.jpg",
+    "goal": "Let the oven tick, faster and higher, so that the ears know when the loaf is ready.",
+    "why": "The eyes can only be at one place. Whoever has to look at the oven all the time cannot knead. A ticking tells it without a look.",
+    "result": "An oven that you can use while you look somewhere else.",
+    "image": "/learning/tasks/game-audio-basics-7-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 18,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Pause and mute all sound"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "volume settings",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no volume settings. Closest alternative: draw a settings page with two sliders and write down good starting values for both.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Exposed parameter",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "UI", "Slider"],
-        ["Audio Mixer", "Music", "Inspector", "Volume", "Right-click"]
-      ],
-      "panel": "Audio Mixer and Inspector",
-      "image": "/learning/photo/unity/sound-slider.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Audio.AudioMixer.SetFloat.html",
-      "highlight": [
-        {
-          "label": "Volume Setting",
-          "box": [76.67, 73.42, 23.19, 9.49]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Set Sound Mix Class Override",
-      "breadcrumb": [
-        ["Event Graph", "Right-click", "Set Sound Mix Class Override"]
-      ],
-      "panel": "Widget Blueprint",
-      "image": "/learning/photo/unreal/widget-designer.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Audio/SetSoundMixClassOverride?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Widget Blueprint Designer",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "ConfigFile",
-      "breadcrumb": [["Bottom panel", "Audio", "Add Bus"], ["Script editor"]],
-      "panel": "Script editor and Audio panel",
-      "image": "/learning/photo/godot/sound-volume-script.jpg",
-      "notes": "",
+      "name": "Sound as a display",
+      "breadcrumb": [["Script", "sound.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-7-s1-step4.jpg",
+      "notes": "People notice changes, and not states. An even tick is forgotten after a few seconds, but one that gets faster is not.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_configfile.html",
-      "highlight": [
-        {
-          "label": "Script editor",
-          "box": [38.89, 17.24, 38.61, 69.47]
-        }
-      ]
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamplaybackpolyphonic.html#class-audiostreamplaybackpolyphonic-method-play-stream"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Use the Audio Mixer with the groups Music and SFX from “Balance the mix”. Set the Output of each Audio Source to its group.",
-          "where": "Window ▸ Audio ▸ Audio Mixer",
-          "image": "/learning/photo/unity/audio-mixer.jpg",
-          "highlight": [
-            {
-              "label": "Audio Mixer",
-              "box": [25.55, 34.2, 74.41, 62.5]
-            }
-          ]
-        },
-        {
-          "action": "Select Music. Right-click Volume and choose Expose. Do the same for SFX.",
-          "where": "Inspector ▸ Attenuation ▸ Volume",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Rename the two parameters to MusicVolume and SFXVolume.",
-          "where": "Audio Mixer ▸ Exposed Parameters",
-          "image": "/learning/photo/unity/audio-mixer.jpg",
-          "highlight": [
-            {
-              "label": "Audio Mixer",
-              "box": [25.55, 34.2, 74.41, 62.5]
-            }
-          ]
-        },
-        {
-          "action": "Add two sliders. Some versions call the menu UI (Canvas).",
-          "where": "Hierarchy ▸ Right-click ▸ UI ▸ Slider",
-          "image": "/learning/photo/unity/sound-slider.jpg",
-          "highlight": [
-            {
-              "label": "The two sliders",
-              "box": [2.08, 15.51, 16.67, 3.8]
-            }
-          ]
-        },
-        {
-          "action": "Create a script named VolumeSetting and add it to both sliders.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/sound-slider.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.Audio;\nusing UnityEngine.UI;\n\npublic class VolumeSetting : MonoBehaviour\n{\n    [SerializeField] AudioMixer mixer;\n    [SerializeField] string parameter = \"MusicVolume\";\n\n    void Start()\n    {\n        var slider = GetComponent<Slider>();\n        slider.value = PlayerPrefs.GetFloat(parameter, 0.8f);\n        Change(slider.value);\n        slider.onValueChanged.AddListener(Change);\n    }\n\n    void Change(float amount)\n    {\n        var decibels = Mathf.Log10(Mathf.Max(amount, 0.0001f)) * 20;\n        mixer.SetFloat(parameter, decibels);\n        PlayerPrefs.SetFloat(parameter, amount);\n    }\n}"
-          },
-          "highlight": [
-            {
-              "label": "Volume Setting",
-              "box": [76.67, 73.42, 23.19, 9.49]
-            }
-          ]
-        },
-        {
-          "action": "Drag the mixer into Mixer. Set Parameter to MusicVolume on one slider and to SFXVolume on the other.",
-          "where": "Inspector ▸ Volume Setting",
-          "image": "/learning/photo/unity/sound-slider.jpg",
-          "highlight": [
-            {
-              "label": "Mixer and Parameter",
-              "box": [77.08, 78.32, 22.78, 4.75]
-            }
-          ]
-        },
-        {
-          "action": "Play, move the sliders, stop, and play again.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/volume-play.jpg",
-          "caption": ["Music at half, effects at the start value of 0.8."]
-        }
-      ],
-      "check": "The sound changes while you move a slider. After a restart both sliders are where you left them.",
-      "mistakes": [
-        {
-          "problem": "“Exposed name does not exist” appears.",
-          "fix": "The name in the Audio Mixer must be exactly the same as Parameter."
-        },
-        {
-          "problem": "The slider changes nothing.",
-          "fix": "Set the Output of the Audio Source to the Music group."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Make a Save Game Blueprint named BP_Settings with a Float named MusicVolume and a start value of 0.8. Add SFXVolume the same way.",
-          "where": "Content Browser ▸ Add ▸ Blueprint Class ▸ SaveGame",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "Make a Widget Blueprint with a Slider for the music.",
-          "where": "Widget editor ▸ Palette ▸ Slider",
-          "image": "/learning/photo/unreal/widget-designer.jpg",
-          "highlight": [
-            {
-              "label": "Widget Blueprint Designer",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Load the settings when the widget opens.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "Event Construct\n  → Does Save Game Exist (Settings)?\n      True → Load Game from Slot (Settings) → Cast to BP_Settings → Set Settings\n      False → Create Save Game Object (BP_Settings) → Set Settings\n  → Push Sound Mix Modifier (Mix_Settings)\n  → Set Sound Mix Class Override (Mix_Settings, SC_Music, Settings.MusicVolume)\n  → Slider: Set Value (Settings.MusicVolume)"
-          },
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Change and save the volume when the slider moves.",
-          "where": "Details panel ▸ Events ▸ On Value Changed",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "On Value Changed (Value)\n  → Set Sound Mix Class Override (Mix_Settings, SC_Music, Value)\n  → Set MusicVolume in Settings (Value)\n  → Save Game to Slot (Settings)"
-          },
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Do the same for the effects with SC_SFX and SFXVolume.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play, move the sliders, stop, and play again.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "After a restart both sliders are where you left them.",
-      "mistakes": [
-        {
-          "problem": "The slider changes nothing.",
-          "fix": "Push the Sound Mix first, and check the Sound Class of the music."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Use the buses Music and SFX from “Balance the mix”.",
-          "where": "Bottom panel ▸ Audio ▸ Add Bus",
-          "image": "/learning/photo/godot/sound-buses.jpg",
+          "action": "Press F6. Put a loaf in with S, press E for the dark screen, and guess when it is ready.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-7-s1-1.jpg",
           "highlight": [
             {
-              "label": "Audio panel",
-              "box": [22.78, 33.42, 54.44, 58.68]
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
             }
           ]
         },
         {
-          "action": "Set Bus of your music player to Music, and of your effects to SFX.",
-          "where": "Inspector ▸ AudioStreamPlayer ▸ Bus",
-          "image": "/learning/photo/godot/sound-buses.jpg",
-          "highlight": [
-            {
-              "label": "Bus",
-              "box": [78.33, 69.47, 20.83, 3.95]
-            }
-          ]
-        },
-        {
-          "action": "Add a VBoxContainer with two HSliders named MusicSlider and SFXSlider. Add a Label above each.",
-          "where": "Scene dock ▸ + ▸ HSlider",
-          "image": "/learning/photo/godot/sound-slider.jpg",
-          "highlight": [
-            {
-              "label": "Labels and sliders",
-              "box": [0.56, 25.26, 21.11, 17.89]
-            }
-          ]
-        },
-        {
-          "action": "Attach this script to both sliders.",
-          "where": "Script editor",
-          "image": "/learning/photo/godot/sound-volume-script.jpg",
+          "action": "Open sound.gd, and add a tick and the time until the next one.",
+          "where": "Script ▸ sound.gd",
+          "image": "/learning/photo/godot/game-audio-basics-7-s1-step2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "extends HSlider\n\nconst FILE := \"user://settings.cfg\"\n@export var bus := \"Music\"\n\nfunc _ready():\n\tmax_value = 1\n\tstep = 0.01\n\tvar file := ConfigFile.new()\n\tfile.load(FILE)\n\tvalue = file.get_value(\"volume\", bus, 0.8)\n\tapply(value)\n\tvalue_changed.connect(change)\n\nfunc apply(amount: float):\n\tAudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(amount))\n\nfunc change(amount: float):\n\tapply(amount)\n\tvar file := ConfigFile.new()\n\tfile.load(FILE)\n\tfile.set_value(\"volume\", bus, amount)\n\tfile.save(FILE)"
+            "text": "const TICK := preload(\"res://tick.wav\")\n\nvar next_tick := 0.0"
           },
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [38.89, 17.24, 38.61, 69.47]
-            }
+          "caption": [
+            "Let the oven tick. We need the sound, and the time until the next tick."
           ]
         },
         {
-          "action": "Set Bus of the second slider to SFX.",
-          "where": "Inspector ▸ Bus",
-          "image": "/learning/photo/godot/sound-slider.jpg",
-          "highlight": [
-            {
-              "label": "Bus",
-              "box": [78.33, 27.63, 20.28, 3.95]
-            }
+          "action": "Work out how far the loaf is. 0 is raw, 1 is ready, and 1.6 is burnt.",
+          "where": "Script ▸ sound.gd ▸ _process",
+          "image": "/learning/photo/godot/game-audio-basics-7-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## Ticks faster and higher until the loaf is ready, and still faster until it burns.\nfunc _process(delta):\n\tvar part: float = $\"..\".oven / $\"..\".BAKED\n\tnext_tick -= delta\n\tif part < 0 or part > 1.6 or next_tick > 0:\n\t\treturn"
+          },
+          "caption": [
+            "How far is the loaf? 0 is raw, 1 is ready, and at 1.6 it burns."
           ]
         },
         {
-          "action": "Run, move the sliders, close the game, and run again.",
+          "action": "The further it is, the shorter the pause and the higher the tick.",
+          "where": "Script ▸ sound.gd ▸ _process",
+          "image": "/learning/photo/godot/game-audio-basics-7-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tnext_tick = 0.8 - 0.4 * part\n\tvoices.play_stream(TICK, 0, -10, 1.0 + part)"
+          },
+          "caption": [
+            "The further it is, the shorter the pause, and the higher the tick."
+          ]
+        },
+        {
+          "action": "Press F6, put a loaf in, and press E at once. Take the loaf out by ear.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "/learning/photo/godot/volume-play.jpg",
-          "caption": ["Music at half, effects at the start value of 0.8."]
+          "image": "/learning/photo/godot/game-audio-basics-7-s1-2.jpg",
+          "see": "The ticking gets faster, the four notes say ready, and the screen is still black.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The sound changes while you move a slider. After a restart both sliders are where you left them.",
+      "check": "Play for a minute while somebody holds a hand in front of the oven. How many loaves burn now, and how many burnt before?",
       "mistakes": [
         {
-          "problem": "Both sliders change the music.",
-          "fix": "Set Bus of the second slider to SFX."
+          "problem": "It ticks although the oven is empty.",
+          "fix": "An empty oven is -1, so part is below 0. The function has to return then."
         },
         {
-          "problem": "An error says that bus index -1 is out of bounds.",
-          "fix": "The name in Bus must be exactly the same as in the Audio panel."
+          "problem": "The ticking makes me nervous.",
+          "fix": "It may, shortly before the loaf burns. If it is too much from the beginning, lower the -10."
         }
       ]
     }
@@ -380,41 +113,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why does the code turn the slider value into decibels?",
+      "prompt": "What else could a game tell with a sound that changes?",
       "options": [
-        "The mixer works in decibels, and a slider gives a number from 0 to 1",
-        "Decibels take less space in the file",
-        "Sliders cannot be saved without it"
+        "How little air is left under water",
+        "The name of the hero",
+        "The color of a door"
       ],
       "correct": 0,
-      "explanation": "Half on the slider is about -6 dB. The code changes one kind of number into the other.",
-      "review": 3
+      "explanation": "Everything that slowly becomes more or less fits: air, time, distance or danger.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Exposed parameter?",
+      "prompt": "In Godot, where do you find Sound as a display?",
       "options": [
-        "Project ▸ Right-click ▸ Create ▸ 2D ▸ Sprite Atlas",
-        "Window ▸ Animation ▸ Animator",
-        "Audio Mixer ▸ Music ▸ Inspector ▸ Volume ▸ Right-click"
+        "Script ▸ sound.gd ▸ _process",
+        "Script ▸ main.gd ▸ build",
+        "Script ▸ main.gd ▸ _unhandled_input"
       ],
-      "correct": 2,
-      "explanation": "Unity: Audio Mixer ▸ Music ▸ Inspector ▸ Volume ▸ Right-click. It is in the Audio Mixer and Inspector.",
+      "correct": 0,
+      "explanation": "Godot: Script ▸ sound.gd ▸ _process. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Use the buses Music and SFX from “Balance the mix”.",
-        "Set Bus of your music player to Music, and of your effects to SFX.",
-        "Add a VBoxContainer with two HSliders named MusicSlider and SFXSlider. Add a Label above each.",
-        "Attach this script to both sliders."
+        "Press F6. Put a loaf in with S, press E for the dark screen, and guess when it is ready.",
+        "Open sound.gd, and add a tick and the time until the next one.",
+        "Work out how far the loaf is. 0 is raw, 1 is ready, and 1.6 is burnt.",
+        "The further it is, the shorter the pause and the higher the tick."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Use the buses Music and SFX from “Balance the mix”. 2. Set Bus of your music player to Music, and of your effects to SFX. 3. Add a VBoxContainer with two HSliders named MusicSlider and SFXSlider. Add a Label above each. 4. Attach this script to both sliders.",
+      "explanation": "In Godot: 1. Press F6. Put a loaf in with S, press E for the dark screen, and guess when it is ready. 2. Open sound.gd, and add a tick and the time until the next one. 3. Work out how far the loaf is. 0 is raw, 1 is ready, and 1.6 is burnt. 4. The further it is, the shorter the pause and the higher the tick.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-7-s1.zip"
 }

@@ -1,354 +1,123 @@
 {
   "id": "game-audio-basics-6-s2",
   "kind": "tutorial",
-  "title": "Pause and mute all sound: Test and improve",
+  "title": "Make your own music: Chords, bass and a melody",
   "parent": "game-audio-basics-6",
   "order": 2,
   "what": {
-    "goal": "Test your “pause and mute” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested pause and mute result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/audio-mixer.jpg",
+    "goal": "Let four chords go round, and let the game find its own melody.",
+    "why": "A short piece of music gets on your nerves after ten minutes. Music with rules is never quite the same, and it still always fits.",
+    "result": "Music in four bars that goes on without a gap and never repeats exactly.",
+    "image": "/learning/tasks/game-audio-basics-6-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 11,
+    "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Pause and mute all sound: Pause and mute"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no pausing sounds. Closest alternative: make two lists: sounds that should stop on the pause screen, and sounds that should go on.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Generated music",
+      "breadcrumb": [["Script", "beat.gd", "CHORDS"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-6-s2-step5.jpg",
+      "notes": "Kneading still uses the five notes from lesson 3. They fit above all four chords, because the whole song stays in C.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamplaybackpolyphonic.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Pause Sound ▸ Music.",
-          "where": "Inspector ▸ Pause Sound ▸ Music",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
-      "mistakes": [
-        {
-          "problem": "The music stops too.",
-          "fix": "Drag Music into the field. The script sets ignoreListenerPause for it."
-        },
-        {
-          "problem": "The next scene starts silent or frozen.",
-          "fix": "AudioListener.pause, AudioListener.volume and Time.timeScale stay as they are. Set them back before you load a scene."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: P stops the game sounds but not the music. M silences everything.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "P stops the game sounds but not the music. M silences everything.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "P stops the game sounds but not the music. M silences everything.",
-      "mistakes": [
-        {
-          "problem": "P does not continue the game.",
-          "fix": "Turn on Execute when Paused for the key."
-        },
-        {
-          "problem": "M does not mute the music.",
-          "fix": "SC_Music must be a child of SC_Main."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6. There is a beat, but no harmony.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/game-audio-basics-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent."
+          "action": "Write one chord for each bar, in half steps from C: C, A minor, F and G. Thousands of songs use these four.",
+          "where": "Script ▸ beat.gd ▸ CHORDS",
+          "image": "/learning/photo/godot/game-audio-basics-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const NOTE := preload(\"res://note.wav\")\nconst BASS := preload(\"res://bass.wav\")\n## One chord for each bar: C, A minor, F and G.\nconst CHORDS := [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]]"
+          },
+          "caption": [
+            "Four chords, one for each bar: C, A minor, F and G. Thousands of songs use them."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Count the bars in a new variable. At the end of _process, choose the next chord after 16 steps.",
+          "where": "Script ▸ beat.gd ▸ _process",
+          "image": "/learning/photo/godot/game-audio-basics-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var bar := 0\n\n\t\tif step == 0:\n\t\t\tbar = (bar + 1) % CHORDS.size()"
+          },
+          "caption": [
+            "Count the bars. After every 16 steps, the next chord comes."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "The bass plays the first note of the chord together with the kick, and once more at the end. On the first step, all three notes sound softly.",
+          "where": "Script ▸ beat.gd ▸ play_step",
+          "image": "/learning/photo/godot/game-audio-basics-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar chord: Array = CHORDS[bar]\n\tif step in [0, 6, 8, 14]:\n\t\tplay_note(BASS, chord[0], -6)\n\tif step == 0:\n\t\tfor half_steps in chord:\n\t\t\tplay_note(NOTE, half_steps, -20)"
+          },
+          "caption": [
+            "The bass plays the first note of the chord. On step one, all three notes sound softly."
+          ]
+        },
+        {
+          "action": "For the melody, take any note of the chord, an octave higher. In four of ten cases, leave it out. Music needs rests.",
+          "where": "Script ▸ beat.gd ▸ play_step",
+          "image": "/learning/photo/godot/game-audio-basics-6-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t# The melody takes any note of the chord, or rests.\n\tif step % 2 == 0 and randf() < 0.6:\n\t\tplay_note(NOTE, chord.pick_random() + 12, -16)\n\nfunc play_note(sound: AudioStream, half_steps: int, decibels: float):\n\tvoices.play_stream(sound, 0, decibels, pow(2.0, half_steps / 12.0))"
+          },
+          "caption": [
+            "The melody is chance with a rule: any note of the chord, and sometimes a rest."
+          ]
+        },
+        {
+          "action": "Press F6, listen for four bars, and then knead along.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/game-audio-basics-6-s2-2.jpg",
+          "see": "Bass and chords change with every bar, and the melody is always new.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "With P the engine stops, the music goes on, and the engine continues where it stopped. With M everything is silent.",
+      "check": "Change the order of the chords, and begin with A minor. The same notes sound sadder now.",
       "mistakes": [
         {
-          "problem": "P pauses the game but does not continue it.",
-          "fix": "The Pause node must have Process Mode Always. Otherwise it is paused too."
+          "problem": "A melody note sounds wrong.",
+          "fix": "pick_random must take from chord, and not from all twelve notes."
         },
         {
-          "problem": "The music stops too.",
-          "fix": "Set Process Mode of Music to Always."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The music covers the bell.",
+          "fix": "Lower Volume dB of the node Music. Its parts keep their order."
         }
       ]
     }
@@ -356,41 +125,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “pause and mute” works?",
+      "prompt": "The melody is chosen by chance. Why does it still sound good?",
       "options": [
-        "P does not continue the game.",
-        "P stops the game sounds but not the music. M silences everything.",
-        "The other character walks smoothly with the Average profile."
-      ],
-      "correct": 1,
-      "explanation": "Expected result: P stops the game sounds but not the music. M silences everything.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
-      "options": [
-        "Run bar ▸ Run Current Scene (F6)",
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play"
+        "Chance may only choose from the notes of the chord",
+        "Chance always sounds good",
+        "The notes are very quiet"
       ],
       "correct": 0,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
+      "explanation": "Good rules make good chance. That is true for levels, too.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Generated music?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Script ▸ beat.gd ▸ CHORDS",
+        "Script ▸ people.gd",
+        "Script ▸ maps.gd"
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "Godot: Script ▸ beat.gd ▸ CHORDS. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. There is a beat, but no harmony.",
+        "Write one chord for each bar, in half steps from C: C, A minor, F and G. Thousands of songs use these four.",
+        "Count the bars in a new variable. At the end of _process, choose the next chord after 16 steps.",
+        "The bass plays the first note of the chord together with the kick, and once more at the end. On the first step, all three notes sound softly."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. There is a beat, but no harmony. 2. Write one chord for each bar, in half steps from C: C, A minor, F and G. Thousands of songs use these four. 3. Count the bars in a new variable. At the end of _process, choose the next chord after 16 steps. 4. The bass plays the first note of the chord together with the kick, and once more at the end. On the first step, all three notes sound softly.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-6-s2.zip"
 }

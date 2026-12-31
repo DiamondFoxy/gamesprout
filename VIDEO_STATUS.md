@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 706   |
-| Recorded task videos                             | 524   |
-| Checked task videos                              | 524   |
-| Tasks without a video                            | 182   |
+| Tasks                                            | 708   |
+| Recorded task videos                             | 540   |
+| Checked task videos                              | 540   |
+| Tasks without a video                            | 168   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -46,6 +46,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `godot-4-fundamentals-7-s2`: Points and a menu: Build a start menu (66 s)
 - `godot-4-fundamentals-8-s1`: Finish and export: Give the game a name and a start (39 s)
 - `godot-4-fundamentals-8-s2`: Finish and export: Prepare the export (48 s)
+- `game-audio-basics-1-s1`: A sound for every moment: The list of all sounds (73 s)
+- `game-audio-basics-1-s2`: A sound for every moment: Every moment has a voice (60 s)
+- `game-audio-basics-2-s1`: Loudness and headroom: What matters most? (47 s)
+- `game-audio-basics-2-s2`: Loudness and headroom: Room at the top (75 s)
+- `game-audio-basics-3-s1`: Notes and scales: Notes that mean something (76 s)
+- `game-audio-basics-3-s2`: Notes and scales: In tune with the music (43 s)
+- `game-audio-basics-4-s1`: Clear sounds with a spectrum: See where sounds sit (93 s)
+- `game-audio-basics-4-s2`: Clear sounds with a spectrum: Make room for the bell (50 s)
+- `game-audio-basics-5-s1`: Build-up and silence: Before, now, after (60 s)
+- `game-audio-basics-5-s2`: Build-up and silence: Silence is a sound, too (57 s)
+- `game-audio-basics-6-s1`: Make your own music: A beat from sixteen steps (64 s)
+- `game-audio-basics-6-s2`: Make your own music: Chords, bass and a melody (70 s)
+- `game-audio-basics-7-s1`: Sounds that inform: Hear how far it is (55 s)
+- `game-audio-basics-7-s2`: Sounds that inform: For everyone who cannot hear it (77 s)
+- `game-audio-basics-8-s1`: Small speakers and a sound check: On a small speaker (77 s)
+- `game-audio-basics-8-s2`: Small speakers and a sound check: The last check (109 s)
 - `level-design-101-1-s1`: A gray level: Draw a gray level (47 s)
 - `level-design-101-1-s2`: A gray level: Measure the jump (59 s)
 - `level-design-101-2-s1`: Finding the way: Show the right way (50 s)

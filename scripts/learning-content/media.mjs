@@ -5,7 +5,6 @@
 import { wherePicture } from "../art/make-where.mjs";
 import mediaAi from "./media-ai.mjs";
 import mediaNet from "./media-net.mjs";
-import mediaSound from "./media-sound.mjs";
 import blender from "./tutorials-blender.mjs";
 import mediaOwnEngine from "./media-own-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
@@ -27,6 +26,7 @@ import shaders from "./tutorials-shaders.mjs";
 import tilemaps from "./tutorials-tilemaps.mjs";
 import ui from "./tutorials-ui.mjs";
 import mobile from "./tutorials-mobile.mjs";
+import audio from "./tutorials-audio.mjs";
 import rogue from "./tutorials-roguelike.mjs";
 import multiplayer from "./tutorials-multiplayer.mjs";
 import physics from "./tutorials-physics.mjs";
@@ -99,7 +99,6 @@ const unrealPlay = photo(
 export const media = {
   ...mediaAi,
   ...mediaNet,
-  ...mediaSound,
   ...mediaOwnEngine,
   ...mediaOfVideos("vscode", vscode),
   ...mediaOfVideos("audacity", audacity),
@@ -125,6 +124,7 @@ export const media = {
     ...tilemaps,
     ...ui,
     ...mobile,
+    ...audio,
     ...physics,
     ...captions,
     ...blender,

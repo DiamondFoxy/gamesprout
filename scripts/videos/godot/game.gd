@@ -564,6 +564,22 @@ func act(op: Array):
 					if is_equal_approx(goal_x, w.LANES[w.lane]) or not w.playing: break
 					await flick(1 if goal_x > w.LANES[w.lane] else -1)
 					await wait(0.06)
+		"bake": # Works in the bakery, one word after the other: keys, ready, guest or seconds.
+			var bakery = get_tree().current_scene
+			for word in op[1].split(" "):
+				if word == "ready":
+					while bakery.oven >= 0 and bakery.oven < bakery.BAKED: await wait(0.05)
+				elif word == "burnt":
+					while bakery.oven >= 0 and bakery.oven < bakery.BURNT: await wait(0.05)
+				elif word == "guest":
+					while not bakery.guest: await wait(0.05)
+				elif word.is_valid_float(): await wait(float(word))
+				else:
+					for key_name in word:
+						press(key_name, true)
+						await wait(0.05)
+						press(key_name, false)
+						await wait(0.2)
 		"hold": # keys, seconds
 			for down in [true, false]:
 				for k in op[1]: press(k, down)

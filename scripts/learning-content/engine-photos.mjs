@@ -565,7 +565,7 @@ export const coursePhotos = {
   "publishing-monetization": u("build-profiles"),
   "c-for-game-developers": u("code-editor"),
   "intro-to-pixel-art": u("inspector-import"),
-  "game-audio-basics": u("audio-mixer"),
+  "game-audio-basics": "/learning/tasks/game-audio-basics-5-s1.jpg",
   "level-design-101": "/learning/tasks/level-design-101-8-s2.jpg",
   "your-first-game-jam": r("project-browser"),
   "unity-3d-third-person-game": r("play-output-log"),

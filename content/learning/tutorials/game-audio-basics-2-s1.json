@@ -1,267 +1,110 @@
 {
   "id": "game-audio-basics-2-s1",
   "kind": "tutorial",
-  "title": "Balance the mix: Balance the mix",
+  "title": "Loudness and headroom: What matters most?",
   "parent": "game-audio-basics-2",
   "order": 1,
   "what": {
-    "goal": "Put music and sound effects on separate buses and set their volumes so effects are always heard.",
-    "why": "Separate buses let you balance music against effects and give players volume sliders.",
-    "result": "Music and SFX on separate groups, with SFX clearly audible over music.",
-    "image": "/learning/photo/unity/audio-mixer.jpg",
+    "goal": "Order the sounds by importance, and make the less important ones quieter.",
+    "why": "When everything is loud, nothing is important. You knead a hundred times, but the bell rings once. Whoever misses it loses a guest.",
+    "result": "A bell and a finished loaf that stand out, and kneading that stays in the background.",
+    "image": "/learning/tasks/game-audio-basics-2-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Record a sound"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play Sound node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Play Sound", "Add node"]
-      ],
-      "panel": "Inspector",
-      "image": "/learning/where/visual-inspector.svg",
-      "notes": "Our editor has no mixer buses. Closest alternative: lower each Play Sound node's value so effects stay audible.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Audio Mixer",
-      "breadcrumb": [
-        ["Project", "Right-click", "Create", "Audio", "Audio Mixer"],
-        ["Window", "Audio", "Audio Mixer"]
-      ],
-      "panel": "Audio Mixer window",
-      "image": "/learning/photo/unity/audio-mixer.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AudioMixer.html",
-      "highlight": [
-        {
-          "label": "Audio Mixer",
-          "box": [25.55, 34.2, 74.41, 62.5]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Sound Class",
-      "breadcrumb": [
-        ["Content Browser", "Add", "Audio", "Classes", "Sound Class"],
-        ["Content Browser", "Add", "Audio", "Mix", "Sound Class Mix"]
-      ],
-      "panel": "Content Browser and Details",
-      "image": "/learning/photo/unreal/level-crate.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-classes-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Content Browser",
-          "box": [0, 65.52, 79.77, 30.32]
-        },
-        {
-          "label": "Details",
-          "box": [79.88, 34.05, 20.12, 61.78]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Audio buses",
-      "breadcrumb": [
-        ["Bottom panel", "Audio", "Add Bus"],
-        ["Inspector", "Bus"]
-      ],
-      "panel": "Audio bus panel",
-      "image": "/learning/where/godot-audio-bus-panel.svg",
-      "notes": "",
+      "name": "Levels in decibels",
+      "breadcrumb": [["Script", "sound.gd", "QUIETER"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-2-s1-step3.jpg",
+      "notes": "All files of this project have about the same highest peak. That is why the numbers in the script are enough.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/audio/audio_buses.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html#decibel-scale"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Select a Play Sound node.",
-          "where": "Graph ▸ Play Sound",
-          "image": ""
-        },
-        {
-          "action": "Lower its value.",
-          "where": "Inspector ▸ Play Sound value",
-          "image": ""
-        },
-        {
-          "action": "Play and listen.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Effects are clearly audible.",
-      "mistakes": [
-        {
-          "problem": "Everything is loud.",
-          "fix": "Lower the background sounds first."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create an Audio Mixer.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Audio ▸ Audio Mixer",
-          "image": "/learning/photo/unity/audio-mixer.jpg",
-          "highlight": [
-            {
-              "label": "Audio Mixer",
-              "box": [25.55, 34.2, 74.41, 62.5]
-            }
-          ]
-        },
-        {
-          "action": "Add Music and SFX groups.",
-          "where": "Window ▸ Audio ▸ Audio Mixer ▸ Groups ▸ +",
-          "image": "/learning/photo/unity/audio-mixer.jpg",
-          "highlight": [
-            {
-              "label": "Audio Mixer",
-              "box": [25.55, 34.2, 74.41, 62.5]
-            }
-          ]
-        },
-        {
-          "action": "Set each Audio Source's Output to its group.",
-          "where": "Inspector ▸ Audio Source ▸ Output",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play and lower Music by about −6 dB.",
-          "where": "Audio Mixer ▸ Music fader",
-          "image": "/learning/photo/unity/audio-mixer.jpg",
-          "highlight": [
-            {
-              "label": "Audio Mixer",
-              "box": [25.55, 34.2, 74.41, 62.5]
-            }
-          ]
-        }
-      ],
-      "check": "Effects stay clear over music.",
-      "mistakes": [
-        {
-          "problem": "Edits in Play mode lost.",
-          "fix": "Enable Edit in Play Mode in the mixer."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Create SC_Music and SC_SFX sound classes.",
-          "where": "Content Browser ▸ Add ▸ Audio ▸ Classes ▸ Sound Class",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "Assign the class on each sound asset.",
-          "where": "Details panel ▸ Sound ▸ Class",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Lower SC_Music Volume.",
-          "where": "Details panel ▸ Properties ▸ Volume",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "SFX are clear over music.",
-      "mistakes": [
-        {
-          "problem": "Class ignored.",
-          "fix": "Set the class on the sound asset itself."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add Music and SFX buses.",
-          "where": "Bottom panel ▸ Audio ▸ Add Bus",
-          "image": ""
-        },
-        {
-          "action": "Set each player's Bus.",
-          "where": "Inspector ▸ Bus",
-          "image": ""
-        },
-        {
-          "action": "Lower Music by about −6 dB.",
-          "where": "Bottom panel ▸ Audio ▸ Music fader",
-          "image": ""
-        },
-        {
-          "action": "Run.",
+          "action": "Press F6, and knead until the bell rings. The knocking is as loud as the bell.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/game-audio-basics-2-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Divide the moments into three groups. Signals that call you: guest, done, burnt and oops. Answers to what you do: oven, dough, bread and sale. And what you hear all the time: knead.",
+          "where": "On paper",
+          "image": "/learning/photo/godot/game-audio-basics-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Which is which?",
+              "box": [23.83, 26.53, 27.81, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "Write how much quieter each answer is, in decibels. 6 decibels less is about half as strong, and 20 less is a tenth.",
+          "where": "Script ▸ sound.gd ▸ QUIETER",
+          "image": "/learning/photo/godot/game-audio-basics-2-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## How much quieter than the most important sounds, in decibels.\nconst QUIETER := {\"knead\": 16.0, \"oven\": 10.0, \"bread\": 6.0, \"dough\": 10.0, \"sale\": 6.0}"
+          },
+          "caption": [
+            "Signals keep their strength. Answers get 6 or 10 decibels less, and kneading gets 16 less."
+          ]
+        },
+        {
+          "action": "Use the number while playing. A moment that is not in the list gets 0, which means as loud as the file is.",
+          "where": "Script ▸ sound.gd ▸ hear",
+          "image": "/learning/photo/godot/game-audio-basics-2-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvoices.play_stream(LIST[event], 0, -QUIETER.get(event, 0.0))"
+          },
+          "caption": [
+            "Take this number away while playing. What is not in the list gets 0, so it stays as it is."
+          ]
+        },
+        {
+          "action": "Press F6, and knead until the bell rings.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-2-s1-3.jpg",
+          "see": "The bell now stands above everything else.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "code": {
-        "lang": "gdscript",
-        "text": "AudioServer.set_bus_volume_db(AudioServer.get_bus_index(\"Music\"), -6.0)"
-      },
-      "check": "SFX are clear over music.",
+      "check": "Ask somebody to knead and talk to you at the same time. Do they turn around when the bell rings?",
       "mistakes": [
         {
-          "problem": "Bus missing at runtime.",
-          "fix": "Save the bus layout (default_bus_layout.tres)."
+          "problem": "The numbers make the sounds louder.",
+          "fix": "There is a minus missing before QUIETER.get. Above 0, a sound becomes stronger than its file."
+        },
+        {
+          "problem": "One sound is still too loud, although its number is right.",
+          "fix": "Its file is louder than the others. Bring all files to one loudness first, as in Sound Effects in Audacity."
         }
       ]
     }
@@ -269,41 +112,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why put music and effects on different buses?",
+      "prompt": "Which sound of the bakery should be the quietest?",
       "options": [
-        "So you can balance them separately",
-        "So they play in different scenes",
-        "So the game loads faster"
+        "Kneading, because you hear it all the time",
+        "The bell, because it is rare",
+        "The loaf that burns"
       ],
       "correct": 0,
-      "explanation": "Separate buses give separate volume control.",
-      "review": 2
+      "explanation": "What repeats often tires the ear. What is rare and important may be loud.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Audio Mixer?",
+      "prompt": "In Godot, where do you find Levels in decibels?",
       "options": [
-        "Code editor ▸ Click left of the line number",
-        "Project ▸ Right-click ▸ Create ▸ Audio ▸ Audio Mixer",
-        "Hierarchy ▸ Right-click ▸ Create Empty"
+        "Script ▸ meadow.gd",
+        "Script ▸ far.gd",
+        "Script ▸ sound.gd ▸ QUIETER"
       ],
-      "correct": 1,
-      "explanation": "Unity: Project ▸ Right-click ▸ Create ▸ Audio ▸ Audio Mixer. It is in the Audio Mixer window.",
+      "correct": 2,
+      "explanation": "Godot: Script ▸ sound.gd ▸ QUIETER. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Godot steps in order.",
       "options": [
-        "Add Music and SFX buses.",
-        "Set each player's Bus.",
-        "Lower Music by about −6 dB.",
-        "Run."
+        "Press F6, and knead until the bell rings. The knocking is as loud as the bell.",
+        "Divide the moments into three groups. Signals that call you: guest, done, burnt and oops. Answers to what you do: oven, dough, bread and sale. And what you hear all the time: knead.",
+        "Write how much quieter each answer is, in decibels. 6 decibels less is about half as strong, and 20 less is a tenth.",
+        "Use the number while playing. A moment that is not in the list gets 0, which means as loud as the file is."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Add Music and SFX buses. 2. Set each player's Bus. 3. Lower Music by about −6 dB. 4. Run.",
+      "explanation": "In Godot: 1. Press F6, and knead until the bell rings. The knocking is as loud as the bell. 2. Divide the moments into three groups. Signals that call you: guest, done, burnt and oops. Answers to what you do: oven, dough, bread and sale. And what you hear all the time: knead. 3. Write how much quieter each answer is, in decibels. 6 decibels less is about half as strong, and 20 less is a tenth. 4. Use the number while playing. A moment that is not in the list gets 0, which means as loud as the file is.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-2-s1.zip"
 }

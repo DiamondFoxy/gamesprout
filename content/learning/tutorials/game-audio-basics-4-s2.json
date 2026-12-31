@@ -1,350 +1,132 @@
 {
   "id": "game-audio-basics-4-s2",
   "kind": "tutorial",
-  "title": "Place a sound in the world: Test and improve",
+  "title": "Clear sounds with a spectrum: Make room for the bell",
   "parent": "game-audio-basics-4",
   "order": 2,
   "what": {
-    "goal": "Test your “give a sound a place” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested give a sound a place result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/audio-mixer.jpg",
+    "goal": "Take away only those pitches of the oven that the bell needs.",
+    "why": "You do not have to choose between a warm oven and a clear bell. The oven is a deep sound. Its high whistle is not important to anybody.",
+    "result": "A bell that is clear while the oven runs, and an oven that still hums.",
+    "image": "/learning/tasks/game-audio-basics-4-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 8,
+    "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Place a sound in the world: Give a sound a place"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no sounds with a place. Closest alternative: draw your level from above and make a circle around each thing that should be heard. The circle shows how far its sound reaches.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Low-pass filter",
+      "breadcrumb": [["Audio", "Room", "LowPassFilter"]],
+      "panel": "Audio",
+      "image": "/learning/photo/godot/game-audio-basics-4-s2-5.jpg",
+      "notes": "We measured it: at the pitches of the bell, the oven is 19 decibels quieter now, and its deep hum is just as strong as before.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audioeffectlowpassfilter.html",
+      "highlight": [
+        {
+          "label": "Cutoff",
+          "box": [88.59, 25.83, 10.78, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Code editor.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
-      "mistakes": [
-        {
-          "problem": "The sound is equally loud everywhere.",
-          "fix": "Spatial Blend is still on 2D."
-        },
-        {
-          "problem": "It never goes silent.",
-          "fix": "With Logarithmic Rolloff a sound stays a little audible past Max Distance. Choose Linear Rolloff."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The sound gets quieter as you walk away and is silent after 15 metres.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The sound gets quieter as you walk away and is silent after 15 metres.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel ▸ Attenuation ▸ Attenuation Settings.",
-          "where": "Details panel ▸ Attenuation ▸ Attenuation Settings",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The sound gets quieter as you walk away and is silent after 15 metres.",
-      "mistakes": [
-        {
-          "problem": "The sound comes from everywhere.",
-          "fix": "Use a mono sound and keep Enable Spatialization on."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, then S at once, and wait for the bell while the oven runs. The bars show why it gets lost.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/game-audio-basics-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent."
+          "action": "Open Audio, choose Add Bus, and name it Room. Everything that only fills the room belongs here.",
+          "where": "Audio ▸ Add Bus",
+          "image": "/learning/photo/godot/game-audio-basics-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Audio",
+              "box": [34.61, 93.89, 4.3, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/game-audio-basics-4-s2-3.jpg",
+              "caption": ["Add Bus"]
+            },
+            {
+              "image": "/learning/photo/godot/game-audio-basics-4-s2-4.jpg",
+              "caption": ["Room"]
+            }
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Give Room the effect LowPassFilter. It lets deep pitches pass, and holds back the high ones.",
+          "where": "Audio ▸ Room ▸ Add Effect",
+          "image": "/learning/photo/godot/game-audio-basics-4-s2-step3.jpg",
+          "caption": [
+            "Give Room the effect LowPassFilter. Deep pitches pass, and high ones are held back."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Click the effect, and set Cutoff to 400 Hz. The bell begins at about 1200.",
+          "where": "Inspector ▸ Cutoff",
+          "image": "/learning/photo/godot/game-audio-basics-4-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Cutoff",
+              "box": [88.59, 25.83, 10.78, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Select Hum, and set its Bus to Room.",
+          "where": "Inspector ▸ Bus",
+          "image": "/learning/photo/godot/game-audio-basics-4-s2-6.jpg",
+          "highlight": [
+            {
+              "label": "Bus",
+              "box": [88.28, 65.42, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, press S at once, and wait for the bell again.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/game-audio-basics-4-s2-7.jpg",
+          "see": "The turquoise bars stay empty until the bell fills them.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
+      "check": "Set Cutoff to 100, and then to 2000. When does the oven lose its warmth, and when does the bell get lost again?",
       "mistakes": [
         {
-          "problem": "The sound plays once and stops.",
-          "fix": "Set Loop Mode in the Import dock and press Reimport."
+          "problem": "Nothing has changed.",
+          "fix": "Look at the Bus of Hum. As long as it is Master, the sound does not pass through Room."
         },
         {
-          "problem": "It is equally loud everywhere.",
-          "fix": "You used AudioStreamPlayer. Only AudioStreamPlayer2D and AudioStreamPlayer3D have a place."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The bell sounds dull as well.",
+          "fix": "The filter is on Master and not on Room."
         }
       ]
     }
@@ -352,41 +134,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “give a sound a place” works?",
+      "prompt": "Why is the filter not simply on Master?",
       "options": [
-        "The sound plays once and stops.",
-        "Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
-        "WASD moves the body relative to where it faces."
+        "It would take the high pitches from the bell, too",
+        "Master allows no effects",
+        "It would be too slow"
       ],
-      "correct": 1,
-      "explanation": "Expected result: Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
-      "review": 3
+      "correct": 0,
+      "explanation": "Only sounds that may become dull go through this bus.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In Godot, where do you find Low-pass filter?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play"
+        "Script editor",
+        "Audio ▸ Room ▸ LowPassFilter",
+        "Project ▸ Project Settings ▸ Display ▸ Window"
       ],
       "correct": 1,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "explanation": "Godot: Audio ▸ Room ▸ LowPassFilter. It is in the Audio.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Press F6, then S at once, and wait for the bell while the oven runs. The bars show why it gets lost.",
+        "Open Audio, choose Add Bus, and name it Room. Everything that only fills the room belongs here.",
+        "Give Room the effect LowPassFilter. It lets deep pitches pass, and holds back the high ones.",
+        "Click the effect, and set Cutoff to 400 Hz. The bell begins at about 1200."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, then S at once, and wait for the bell while the oven runs. The bars show why it gets lost. 2. Open Audio, choose Add Bus, and name it Room. Everything that only fills the room belongs here. 3. Give Room the effect LowPassFilter. It lets deep pitches pass, and holds back the high ones. 4. Click the effect, and set Cutoff to 400 Hz. The bell begins at about 1200.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-4-s2.zip"
 }

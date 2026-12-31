@@ -1,0 +1,203 @@
+{
+  "id": "game-audio-basics-8-s2",
+  "kind": "tutorial",
+  "title": "Small speakers and a sound check: The last check",
+  "parent": "game-audio-basics-8",
+  "order": 2,
+  "what": {
+    "goal": "Let a program listen to all sounds before the players do, and repair what it finds.",
+    "why": "One wrong file is easily forgotten between fifty others: too quiet, or with a pause at the beginning. Nobody listens to all of them before every new version. A program does.",
+    "result": "A list that says good four times, and a finished bakery.",
+    "image": "/learning/tasks/game-audio-basics-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Sound check",
+      "breadcrumb": [["Script", "check.gd", "look_at"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-8-s2-2.jpg",
+      "notes": "A program finds what can be measured. Whether a sound is beautiful, and whether it fits, only ears can tell.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamplayback.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and use the oven. Something is wrong with two sounds, but what?",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open check.gd. With C, it goes through the whole list from lesson 1.",
+          "where": "Script ▸ check.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/game-audio-basics-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_key_input(event):\n\tif event.pressed and event.keycode == KEY_C:\n\t\tvar list: Dictionary = $\"../Sound\".LIST\n\t\tfor name_of_event in list:\n\t\t\tprint(name_of_event, \": \", look_at(list[name_of_event]))"
+          },
+          "caption": [
+            "Do not search by ear. With C, a program goes through the whole list."
+          ]
+        },
+        {
+          "action": "Let a sound play into a list of numbers, without hearing it. Look for the loudest number, and for the place where the sound begins.",
+          "where": "Script ▸ check.gd ▸ look_at",
+          "image": "/learning/photo/godot/game-audio-basics-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func look_at(sound: AudioStream) -> String:\n\tvar player := sound.instantiate_playback()\n\tplayer.start()\n\tvar rate := AudioServer.get_mix_rate()\n\tvar begins := -1\n\tvar top := 0.0\n\tvar samples := player.mix_audio(1.0, int(sound.get_length() * rate))\n\tfor i in samples.size():\n\t\tvar strength := absf(samples[i].x)\n\t\ttop = maxf(top, strength)\n\t\tif begins < 0 and strength > 0.02:\n\t\t\tbegins = i"
+          },
+          "caption": [
+            "It plays a sound into a list of numbers. It looks for the loudest one, and for the beginning."
+          ]
+        },
+        {
+          "action": "Say what is wrong. Below 0.2 it is too quiet, and after 0.05 seconds it is too late.",
+          "where": "Script ▸ check.gd ▸ look_at",
+          "image": "/learning/photo/godot/game-audio-basics-8-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif begins < 0 or top < 0.2:\n\t\treturn \"TOO QUIET, %d dB\" % linear_to_db(top)\n\tif begins / rate > 0.05:\n\t\treturn \"TOO LATE, by %.2f seconds\" % (begins / rate)\n\treturn \"good\""
+          },
+          "caption": ["Below 0.2 is too quiet. After 0.05 seconds is too late."]
+        },
+        {
+          "action": "Press F6, and then C. Read the Output.",
+          "where": "Output",
+          "image": "/learning/photo/godot/game-audio-basics-8-s2-2.jpg",
+          "see": "The oven is too quiet, and burnt comes too late.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/game-audio-basics-8-s2-3.jpg",
+              "caption": ["Two problems"]
+            }
+          ]
+        },
+        {
+          "action": "Select door.wav, switch on Normalize in the tab Import, and press Reimport. For burnt.wav, switch on Trim and reimport it, too.",
+          "where": "FileSystem dock ▸ door.wav",
+          "image": "/learning/photo/godot/game-audio-basics-8-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Import",
+              "box": [5.86, 5.56, 6.17, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/game-audio-basics-8-s2-5.jpg",
+              "caption": ["Normalize"]
+            },
+            {
+              "image": "/learning/photo/godot/game-audio-basics-8-s2-6.jpg",
+              "caption": ["Reimport"]
+            }
+          ]
+        },
+        {
+          "action": "Press F6, and then C again. After that, play a whole night.",
+          "where": "Output",
+          "image": "/learning/photo/godot/game-audio-basics-8-s2-10.jpg",
+          "see": "Four times good.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/game-audio-basics-8-s2-11.jpg",
+              "caption": ["Four times good"]
+            }
+          ]
+        }
+      ],
+      "check": "Play your game once with E and once with M. If it works without the picture and also without the sound, you have done it.",
+      "mistakes": [
+        {
+          "problem": "All sounds are too late.",
+          "fix": "The 0.02 is too small, and a soft noise counts as the beginning. Try 0.05."
+        },
+        {
+          "problem": "Normalize makes one sound too loud in the game.",
+          "fix": "It brings the file to full strength. Lower it with QUIETER, as in lesson 2."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A sound begins 0.3 seconds after the click. What do players say?",
+      "options": [
+        "The game reacts slowly",
+        "The sound is too quiet",
+        "Nothing, nobody notices"
+      ],
+      "correct": 0,
+      "explanation": "A late sound makes the whole game feel late, even if the picture is fast.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Sound check?",
+      "options": [
+        "Script ▸ check.gd ▸ look_at",
+        "Project ▸ Project Settings ▸ Display ▸ Window",
+        "Script ▸ finger.gd ▸ decide"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ check.gd ▸ look_at. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and use the oven. Something is wrong with two sounds, but what?",
+        "Open check.gd. With C, it goes through the whole list from lesson 1.",
+        "Let a sound play into a list of numbers, without hearing it. Look for the loudest number, and for the place where the sound begins.",
+        "Say what is wrong. Below 0.2 it is too quiet, and after 0.05 seconds it is too late."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and use the oven. Something is wrong with two sounds, but what? 2. Open check.gd. With C, it goes through the whole list from lesson 1. 3. Let a sound play into a list of numbers, without hearing it. Look for the loudest number, and for the place where the sound begins. 4. Say what is wrong. Below 0.2 it is too quiet, and after 0.05 seconds it is too late.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/game-audio-basics-8-s2.zip"
+}

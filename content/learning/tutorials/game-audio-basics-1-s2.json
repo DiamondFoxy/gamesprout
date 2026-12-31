@@ -1,342 +1,111 @@
 {
   "id": "game-audio-basics-1-s2",
   "kind": "tutorial",
-  "title": "Record a sound: Test and improve",
+  "title": "A sound for every moment: Every moment has a voice",
   "parent": "game-audio-basics-1",
   "order": 2,
   "what": {
-    "goal": "Test your “record and add a sound” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested record and add a sound result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/audio-mixer.jpg",
+    "goal": "Fill the whole list, and let many sounds play at the same time.",
+    "why": "If one player plays everything, each new sound cuts off the last one. The dough is finished, but the plop is lost under the next knock on the table.",
+    "result": "A bakery where every moment is heard until its end.",
+    "image": "/learning/tasks/game-audio-basics-1-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Record a sound: Record and add a sound"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Polyphonic player",
+      "breadcrumb": [["Script", "sound.gd", "AudioStreamPolyphonic"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-1-s2-step3.jpg",
+      "notes": "polyphony is 32 at first. When all places are taken, a new sound is not played. A small game never needs so many.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreampolyphonic.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The sound plays once per jump.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The sound plays once per jump."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Choose output ▸ Choose input ▸ Connect nodes.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The sound plays once per jump.",
-      "mistakes": [
-        {
-          "problem": "No sound.",
-          "fix": "Assign a sound to the Play Sound node."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The sound plays on each jump.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The sound plays on each jump.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Code editor.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The sound plays on each jump.",
-      "mistakes": [
-        {
-          "problem": "Sound at start.",
-          "fix": "Untick Play On Awake."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The sound plays on each jump.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The sound plays on each jump.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Content Browser and Event Graph.",
-          "where": "Content Browser and Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The sound plays on each jump.",
-      "mistakes": [
-        {
-          "problem": "Too loud.",
-          "fix": "Lower Volume Multiplier on the node."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The sound plays on each jump.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, and press A and S quickly. The oven door cuts off the kneading, and many moments are silent.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/game-audio-basics-1-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The sound plays on each jump."
+          "action": "Write the seven other moments into the list. The files are in the project.",
+          "where": "Script ▸ sound.gd ▸ LIST",
+          "image": "/learning/photo/godot/game-audio-basics-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"bread\": preload(\"res://crust.wav\"),\n\t\"burnt\": preload(\"res://burnt.wav\"),\n\t\"guest\": preload(\"res://bell.wav\"),\n\t\"dough\": preload(\"res://dough.wav\"),\n\t\"done\": preload(\"res://done.wav\"),\n\t\"sale\": preload(\"res://sale.wav\"),\n\t\"oops\": preload(\"res://oops.wav\"),"
+          },
+          "caption": [
+            "First, fill the list. Every moment of the bakery gets its sound."
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Give the player Voice a polyphonic stream. It is like a table with room for 32 sounds.",
+          "where": "Script ▸ sound.gd ▸ _ready",
+          "image": "/learning/photo/godot/game-audio-basics-1-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var voices: AudioStreamPlaybackPolyphonic\n\nfunc _ready():\n\t$\"..\".happened.connect(hear)\n\t$Voice.stream = AudioStreamPolyphonic.new()\n\t$Voice.play()\n\tvoices = $Voice.get_stream_playback()"
+          },
+          "caption": [
+            "Then give the player a polyphonic stream. That is a table with room for 32 sounds."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Now hear puts each sound onto this table, instead of exchanging the one before.",
+          "where": "Script ▸ sound.gd ▸ hear",
+          "image": "/learning/photo/godot/game-audio-basics-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hear(event: String):\n\tif event in LIST:\n\t\tvoices.play_stream(LIST[event])\n\telse:\n\t\tprint(\"Silent: \", event)"
+          },
+          "caption": [
+            "Now each sound is put onto this table, and the others go on."
+          ]
+        },
+        {
+          "action": "Press F6, and bake one loaf as fast as you can.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/game-audio-basics-1-s2-2.jpg",
+          "see": "All sounds go on until their end, and the Output stays empty.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The sound plays on each jump.",
+      "check": "Press E, and bake with your eyes closed. Bell, oven, coins: can you sell a loaf without seeing anything?",
       "mistakes": [
         {
-          "problem": "Sound repeats.",
-          "fix": "Only call play() when the jump starts."
+          "problem": "voices is null.",
+          "fix": "Call play first. Only a player that runs has a table for sounds."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "One moment still has no sound.",
+          "fix": "Look into the Output. The name of the moment is printed there."
         }
       ]
     }
@@ -344,41 +113,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “record and add a sound” works?",
+      "prompt": "Why did the plop of the finished dough get lost before?",
       "options": [
-        "Too loud.",
-        "The sound plays on each jump.",
-        "The component tree shows collision with the mesh under it."
+        "One player held only one sound, and the next one took its place",
+        "The file was too short",
+        "The plop was too quiet"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The sound plays on each jump.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
-      "options": [
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)",
-        "Level Editor toolbar ▸ Play"
-      ],
-      "correct": 1,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
+      "correct": 0,
+      "explanation": "An AudioStreamPlayer has one stream. A new stream ends the old one.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Polyphonic player?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Script ▸ sound.gd ▸ AudioStreamPolyphonic",
+        "Scene tabs ▸ + ▸ Other Node ▸ Area2D",
+        "Project ▸ Project Settings ▸ Input Map"
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "Godot: Script ▸ sound.gd ▸ AudioStreamPolyphonic. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and press A and S quickly. The oven door cuts off the kneading, and many moments are silent.",
+        "Write the seven other moments into the list. The files are in the project.",
+        "Give the player Voice a polyphonic stream. It is like a table with room for 32 sounds.",
+        "Now hear puts each sound onto this table, instead of exchanging the one before."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and press A and S quickly. The oven door cuts off the kneading, and many moments are silent. 2. Write the seven other moments into the list. The files are in the project. 3. Give the player Voice a polyphonic stream. It is like a table with room for 32 sounds. 4. Now hear puts each sound onto this table, instead of exchanging the one before.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-1-s2.zip"
 }

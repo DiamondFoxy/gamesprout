@@ -1,346 +1,128 @@
 {
   "id": "game-audio-basics-4-s1",
   "kind": "tutorial",
-  "title": "Place a sound in the world: Give a sound a place",
+  "title": "Clear sounds with a spectrum: See where sounds sit",
   "parent": "game-audio-basics-4",
   "order": 1,
   "what": {
-    "goal": "Put a campfire sound in your level that gets quieter as the player walks away.",
-    "why": "Players hear where things are before they see them. A sound with a place can lead them to a campfire or warn them about an enemy.",
-    "result": "A campfire that is loud up close, silent far away, and heard on the correct side.",
-    "image": "/learning/photo/unity/campfire-play.jpg",
+    "goal": "Build a picture of all pitches, and find out why the bell gets lost.",
+    "why": "The bell is loud enough, and still people miss it while the oven runs. Then more volume does not help. Two sounds sit at the same place.",
+    "result": "Forty bars in the game that show the oven and the bell at the same pitches.",
+    "image": "/learning/tasks/game-audio-basics-4-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Add variation"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "sounds with a place",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no sounds with a place. Closest alternative: draw your level from above and make a circle around each thing that should be heard. The circle shows how far its sound reaches.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Spatial Blend",
-      "breadcrumb": [["Inspector", "Audio Source", "Spatial Blend"]],
-      "panel": "Inspector",
-      "image": "/learning/photo/unity/sound-source.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/class-AudioSource.html",
-      "highlight": [
-        {
-          "label": "Spatial Blend",
-          "box": [77.08, 53.96, 22.78, 3.8]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Sound Attenuation",
-      "breadcrumb": [["Content Browser", "Add", "Audio", "Sound Attenuation"]],
-      "panel": "Content Browser and Details",
-      "image": "/learning/photo/unreal/level-crate.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Content Browser",
-          "box": [0, 65.52, 79.77, 30.32]
-        },
-        {
-          "label": "Details",
-          "box": [79.88, 34.05, 20.12, 61.78]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "AudioStreamPlayer3D",
-      "breadcrumb": [["Scene dock", "+", "AudioStreamPlayer3D"]],
-      "panel": "Scene dock and Inspector",
-      "image": "/learning/photo/godot/sound-player3d.jpg",
-      "notes": "",
+      "name": "Spectrum analyzer",
+      "breadcrumb": [["Audio", "Master", "SpectrumAnalyzer"]],
+      "panel": "Audio",
+      "image": "/learning/photo/godot/game-audio-basics-4-s1-4.jpg",
+      "notes": "When a loud sound hides another one at the same pitch, this is called masking. It is the reason why a full game can sound like mud.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_audiostreamplayer3d.html",
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audioeffectspectrumanalyzer.html",
       "highlight": [
         {
-          "label": "AudioStreamPlayer3D",
-          "box": [0.56, 35.92, 21.11, 3.42]
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
         }
       ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Add a Cube named Campfire and give it an Audio Source.",
-          "where": "Inspector ▸ Add Component ▸ Audio Source",
-          "image": "/learning/photo/unity/sound-source.jpg",
-          "highlight": [
-            {
-              "label": "Audio Source",
-              "box": [76.67, 19.3, 23.19, 43.04]
-            }
-          ]
-        },
-        {
-          "action": "Drag a short looping sound into the first field. Unity 6.3 calls it Audio Generator. Turn on Loop.",
-          "where": "Inspector ▸ Audio Source",
-          "image": "/learning/photo/unity/sound-source.jpg",
-          "highlight": [
-            {
-              "label": "Your sound",
-              "box": [77.08, 23.1, 22.78, 2.22]
-            },
-            {
-              "label": "Loop",
-              "box": [77.08, 38.77, 22.78, 2.22]
-            }
-          ]
-        },
-        {
-          "action": "Move Spatial Blend all the way to 3D.",
-          "where": "Inspector ▸ Audio Source ▸ Spatial Blend",
-          "image": "/learning/photo/unity/sound-source.jpg",
-          "highlight": [
-            {
-              "label": "Spatial Blend",
-              "box": [77.08, 53.96, 22.78, 3.8]
-            }
-          ]
-        },
-        {
-          "action": "Open 3D Sound Settings. Set Volume Rolloff to Linear Rolloff, Min Distance to 3 and Max Distance to 15.",
-          "where": "Inspector ▸ Audio Source ▸ 3D Sound Settings",
-          "image": "/learning/photo/unity/sound-source.jpg",
-          "highlight": [
-            {
-              "label": "3D Sound Settings",
-              "box": [77.08, 60.28, 22.78, 2.22]
-            }
-          ]
-        },
-        {
-          "action": "Create a script named Walk and add it to the Main Camera. The camera has the Audio Listener: the ears of the game.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Walk : MonoBehaviour\n{\n    [SerializeField] float speed = 5;\n\n    void Update()\n    {\n        var way = 0;\n        if (Keyboard.current.aKey.isPressed) way -= 1;\n        if (Keyboard.current.dKey.isPressed) way += 1;\n        transform.position += Vector3.right * way * speed * Time.deltaTime;\n    }\n}"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play with headphones. Walk away with D and back with A.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/campfire-play.jpg",
-          "caption": [
-            "The camera walked to the right, so the campfire is heard on the left."
-          ]
-        }
-      ],
-      "check": "Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
-      "mistakes": [
-        {
-          "problem": "The sound is equally loud everywhere.",
-          "fix": "Spatial Blend is still on 2D."
-        },
-        {
-          "problem": "It never goes silent.",
-          "fix": "With Logarithmic Rolloff a sound stays a little audible past Max Distance. Choose Linear Rolloff."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Turn on Looping for the campfire sound and drag it into the level.",
-          "where": "Content Browser ▸ double-click the sound ▸ Looping",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "Create a Sound Attenuation asset.",
-          "where": "Content Browser ▸ Add ▸ Audio ▸ Sound Attenuation",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "Set Inner Radius to 300 and Falloff Distance to 1200. That is 3 and 12 metres.",
-          "where": "Details panel ▸ Attenuation (Volume)",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Select the sound in the level and choose your asset.",
-          "where": "Details panel ▸ Attenuation ▸ Attenuation Settings",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Play with headphones and walk around it.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The sound gets quieter as you walk away and is silent after 15 metres.",
-      "mistakes": [
-        {
-          "problem": "The sound comes from everywhere.",
-          "fix": "Use a mono sound and keep Enable Spatialization on."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Click the WAV in the FileSystem dock. Set Loop Mode to Forward and press Reimport.",
-          "where": "Import dock ▸ Loop Mode ▸ Forward",
-          "image": ""
-        },
-        {
-          "action": "Add a Node3D named Campfire with an AudioStreamPlayer3D. Drag the WAV into Stream and turn on Autoplay.",
-          "where": "Scene dock ▸ + ▸ AudioStreamPlayer3D",
-          "image": "/learning/photo/godot/sound-player3d.jpg",
+          "action": "Press F6. Listen to the bell when the bear comes. Then start again, press S at once, and listen to it while the oven runs. One dough is ready for you.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-4-s1-1.jpg",
           "highlight": [
             {
-              "label": "AudioStreamPlayer3D",
-              "box": [0.56, 35.92, 21.11, 3.42]
-            },
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
             {
-              "label": "Stream",
-              "box": [78.33, 27.63, 20.28, 8.95]
-            },
-            {
-              "label": "Autoplay",
-              "box": [78.33, 65, 20.28, 3.68]
+              "image": "/learning/photo/godot/game-audio-basics-4-s1-2.jpg",
+              "caption": ["Run Current Scene"]
             }
           ]
         },
         {
-          "action": "Set Unit Size to 3 and Max Distance to 15.",
-          "where": "Inspector ▸ AudioStreamPlayer3D ▸ Max Distance",
-          "image": "/learning/photo/godot/sound-player3d.jpg",
+          "action": "Open Audio at the bottom. On the bus Master, choose Add Effect and SpectrumAnalyzer. It changes nothing. It only measures.",
+          "where": "Audio ▸ Master ▸ Add Effect",
+          "image": "/learning/photo/godot/game-audio-basics-4-s1-3.jpg",
           "highlight": [
             {
-              "label": "Unit Size",
-              "box": [78.33, 46.45, 20.28, 3.95]
-            },
-            {
-              "label": "Max Distance",
-              "box": [78.33, 74.21, 20.28, 3.95]
+              "label": "Audio",
+              "box": [34.61, 93.89, 4.3, 5.28]
             }
           ]
         },
         {
-          "action": "Attach this script to the Camera3D. The camera is the ears of the game.",
-          "where": "Script editor",
-          "image": "/learning/photo/godot/sound-walk-script.jpg",
+          "action": "Open view.gd. Divide the pitches from 60 to 8000 hertz into 40 bars. Each bar is the same musical step above the last one, because this is how we hear.",
+          "where": "Script ▸ view.gd ▸ hertz",
+          "image": "/learning/photo/godot/game-audio-basics-4-s1-step3.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "extends Camera3D\n\n@export var speed := 5.0\n\nfunc _process(delta):\n\tposition.x += Input.get_axis(\"ui_left\", \"ui_right\") * speed * delta"
+            "text": "const BARS := 40\nconst DEEP := 60.0 # Hertz\nconst HIGH := 8000.0\n\nfunc _process(_delta):\n\tqueue_redraw()\n\n## Each bar is the same musical step higher than the one before.\nfunc hertz(bar: int) -> float:\n\treturn DEEP * pow(HIGH / DEEP, float(bar) / BARS)"
           },
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [38.89, 17.24, 38.61, 69.47]
-            }
+          "caption": [
+            "Divide all pitches into 40 bars, from 60 to 8000 hertz. Each one is the same musical step higher."
           ]
         },
         {
-          "action": "Run with headphones. Walk with the left and right arrow keys.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "/learning/photo/godot/campfire-play.jpg",
+          "action": "Ask the analyzer for the strength of each part, and draw it.",
+          "where": "Script ▸ view.gd ▸ _draw",
+          "image": "/learning/photo/godot/game-audio-basics-4-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tdraw_rect(Rect2(Vector2.ZERO, size), Color(\"#1b1524\"))\n\tvar ear := AudioServer.get_bus_effect_instance(0, 0) as AudioEffectSpectrumAnalyzerInstance\n\tvar wide := size.x / BARS\n\tfor bar in BARS:\n\t\tvar strength := ear.get_magnitude_for_frequency_range(hertz(bar), hertz(bar + 1)).length()\n\t\tvar part := clampf((linear_to_db(strength) + 75) / 60, 0, 1)\n\t\tvar color := Color.from_hsv(0.05 + 0.6 * bar / BARS, 0.7, 1)\n\t\tdraw_rect(Rect2(bar * wide, size.y * (1 - part), wide - 2, size.y * part), color)"
+          },
           "caption": [
-            "The camera walked to the right, so the campfire is heard on the left."
+            "Ask the analyzer how strong each part is, and draw it. Deep is on the left, and high on the right."
+          ]
+        },
+        {
+          "action": "Press F6. Look at the bars when the bell rings, and then when only the oven runs.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-4-s1-4.jpg",
+          "see": "The bell and the whistle of the oven fill the same turquoise bars.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/game-audio-basics-4-s1-5.jpg",
+              "caption": ["Run Current Scene"]
+            }
           ]
         }
       ],
-      "check": "Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent.",
+      "check": "Knead, open the oven, and sell. For each sound, say first whether its bars will be on the left or on the right, and then look.",
       "mistakes": [
         {
-          "problem": "The sound plays once and stops.",
-          "fix": "Set Loop Mode in the Import dock and press Reimport."
+          "problem": "An error speaks of a null value.",
+          "fix": "The analyzer is missing, or it is not the first effect of Master. The script asks for bus 0 and effect 0."
         },
         {
-          "problem": "It is equally loud everywhere.",
-          "fix": "You used AudioStreamPlayer. Only AudioStreamPlayer2D and AudioStreamPlayer3D have a place."
+          "problem": "All bars are at the top or at the bottom.",
+          "fix": "Change the 75. A larger number shows quieter sounds, too."
         }
       ]
     }
@@ -348,41 +130,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "You hear the campfire in your left ear. Where is it?",
+      "prompt": "The bell and the oven have the same pitch. What helps the bell the least?",
       "options": [
-        "To the left of the camera",
-        "To the right of the camera",
-        "Exactly in front of the camera"
+        "Making everything louder",
+        "Taking this pitch away from the oven",
+        "Giving the bell another pitch"
       ],
       "correct": 0,
-      "explanation": "The game compares the place of the sound with the place of the camera, and plays it louder on that side.",
+      "explanation": "If both get louder, they still cover each other just as much.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find AudioStreamPlayer3D?",
+      "prompt": "In Godot, where do you find Spectrum analyzer?",
       "options": [
-        "Project ▸ Project Settings ▸ Input Map",
-        "Scene dock ▸ + ▸ AudioStreamPlayer3D",
-        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D"
+        "Script editor",
+        "Audio ▸ Master ▸ SpectrumAnalyzer",
+        "Project ▸ Project Settings ▸ Display ▸ Window"
       ],
       "correct": 1,
-      "explanation": "Godot: Scene dock ▸ + ▸ AudioStreamPlayer3D. It is in the Scene dock and Inspector.",
+      "explanation": "Godot: Audio ▸ Master ▸ SpectrumAnalyzer. It is in the Audio.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Turn on Looping for the campfire sound and drag it into the level.",
-        "Create a Sound Attenuation asset.",
-        "Set Inner Radius to 300 and Falloff Distance to 1200. That is 3 and 12 metres.",
-        "Select the sound in the level and choose your asset."
+        "Press F6. Listen to the bell when the bear comes. Then start again, press S at once, and listen to it while the oven runs. One dough is ready for you.",
+        "Open Audio at the bottom. On the bus Master, choose Add Effect and SpectrumAnalyzer. It changes nothing. It only measures.",
+        "Open view.gd. Divide the pitches from 60 to 8000 hertz into 40 bars. Each bar is the same musical step above the last one, because this is how we hear.",
+        "Ask the analyzer for the strength of each part, and draw it."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Turn on Looping for the campfire sound and drag it into the level. 2. Create a Sound Attenuation asset. 3. Set Inner Radius to 300 and Falloff Distance to 1200. That is 3 and 12 metres. 4. Select the sound in the level and choose your asset.",
+      "explanation": "In Godot: 1. Press F6. Listen to the bell when the bear comes. Then start again, press S at once, and listen to it while the oven runs. One dough is ready for you. 2. Open Audio at the bottom. On the bus Master, choose Add Effect and SpectrumAnalyzer. It changes nothing. It only measures. 3. Open view.gd. Divide the pitches from 60 to 8000 hertz into 40 bars. Each bar is the same musical step above the last one, because this is how we hear. 4. Ask the analyzer for the strength of each part, and draw it.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-4-s1.zip"
 }

@@ -949,7 +949,7 @@ export const glossary = {
     ),
   },
   ducking: {
-    links: ["game-audio-basics-2-s1", "game-audio-basics-1-s1"],
+    links: ["sound-in-godot-6-s2", "sound-in-godot-6-s1"],
     why: "Ducking keeps important sounds (dialogue, warnings) clear by lowering music for a moment.",
     visual: e(
       "Play Sound",

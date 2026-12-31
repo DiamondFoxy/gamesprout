@@ -1,7 +1,8 @@
 // Counts what really exists, for COURSE_STATUS.md and VIDEO_STATUS.md.
 // node scripts/content-status.mjs [--check]
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { existsSync, globSync, readFileSync, writeFileSync } from "node:fs";
+import { promisify } from "node:util";
 import { format } from "prettier";
 import { planProblems, readCourse } from "../src/features/learning/course.ts";
 
@@ -114,10 +115,11 @@ const tasks = json("content/learning/index.json").filter(
   ({ kind }) => kind !== "glossary",
 );
 const languages = ["en", "ar"];
-const seconds = (file) => {
+const run = promisify(execFile);
+const seconds = async (file) => {
   try {
     // Decodes the whole file, so a broken one is found.
-    execFileSync("ffmpeg", [
+    await run("ffmpeg", [
       "-v",
       "error",
       "-xerror",
@@ -127,29 +129,38 @@ const seconds = (file) => {
       "null",
       "-",
     ]);
-    return Number(
-      execFileSync("ffprobe", [
-        "-v",
-        "error",
-        "-show_entries",
-        "format=duration",
-        "-of",
-        "csv=p=0",
-        file,
-      ]),
-    );
+    const { stdout } = await run("ffprobe", [
+      "-v",
+      "error",
+      "-show_entries",
+      "format=duration",
+      "-of",
+      "csv=p=0",
+      file,
+    ]);
+    return Number(stdout);
   } catch {
     return 0;
   }
 };
+/** Six files are decoded at a time, which leaves room for other work. */
+const lengths = new Map();
+const queue = tasks
+  .map(({ id }) => `public/learning/tasks/${id}.mp4`)
+  .filter((file) => existsSync(file));
+await Promise.all(
+  Array.from({ length: 6 }, async () => {
+    for (let file; (file = queue.pop());)
+      lengths.set(file, await seconds(file));
+  }),
+);
 const videos = tasks.map(({ id, title }) => {
   const file = `public/learning/tasks/${id}.mp4`;
-  const found = existsSync(file);
   return {
     id,
     title,
-    found,
-    length: found ? seconds(file) : 0,
+    found: lengths.has(file),
+    length: lengths.get(file) ?? 0,
     subtitles: languages.filter((l) =>
       existsSync(file.replace("mp4", l + ".vtt")),
     ),

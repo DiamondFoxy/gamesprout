@@ -5,6 +5,11 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "game-audio-basics": {
+    decibel: "2-s2",
+    frequency: "4-s1",
+    equalizer: "4-s2",
+  },
   "tilemaps-world-building": {
     tileset: "1-s1",
   },

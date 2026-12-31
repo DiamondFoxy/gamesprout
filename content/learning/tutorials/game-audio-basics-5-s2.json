@@ -1,350 +1,109 @@
 {
   "id": "game-audio-basics-5-s2",
   "kind": "tutorial",
-  "title": "Fade between two music tracks: Test and improve",
+  "title": "Build-up and silence: Silence is a sound, too",
   "parent": "game-audio-basics-5",
   "order": 2,
   "what": {
-    "goal": "Test your “fade the music” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested fade the music result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/audio-mixer.jpg",
+    "goal": "Make everything quiet for a moment before the greatest reward.",
+    "why": "You cannot make a game louder and louder. But you can make it quiet first. After silence, even a small melody is large.",
+    "result": "Every third loaf becomes a feast: the music stops, and seven notes climb up.",
+    "image": "/learning/tasks/game-audio-basics-5-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 10,
+    "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Fade between two music tracks: Fade the music"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no music fades. Closest alternative: write down the places in your game where the music should change, and how fast each change should be.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Fade and wait",
+      "breadcrumb": [["Script", "sound.gd", "feast"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-5-s2-step4.jpg",
+      "notes": "Use this rarely. If every loaf were a feast, there would be more silence than music.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The music changes in two seconds. A second press turns the fade around without a jump.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The music changes in two seconds. A second press turns the fade around without a jump.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Music Fade.",
-          "where": "Inspector ▸ Music Fade",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The music changes in two seconds. A second press turns the fade around without a jump.",
-      "mistakes": [
-        {
-          "problem": "Both tracks play at full volume.",
-          "fix": "Drag Calm and Battle into the fields of Music Fade."
-        },
-        {
-          "problem": "The new track starts in the middle.",
-          "fix": "That is on purpose: both tracks run together, so they stay in time. Use tracks of the same length."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The calm music fades out while the battle music fades in.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The calm music fades out while the battle music fades in.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The calm music fades out while the battle music fades in.",
-      "mistakes": [
-        {
-          "problem": "The calm music starts from the beginning after a fight.",
-          "fix": "Fade Out to 0 stops a sound. Use Adjust Volume with 0.01 to keep it running."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The music changes in two seconds. A second press turns the fade around without a jump.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
+          "action": "Press F6, bake, and sell the third loaf. The Output says that feast is silent.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/godot/game-audio-basics-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The music changes in two seconds. A second press turns the fade around without a jump."
+          "action": "Open sound.gd. A feast gets a function of its own.",
+          "where": "Script ▸ sound.gd ▸ hear",
+          "image": "/learning/photo/godot/game-audio-basics-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event == \"feast\":\n\t\tfeast()\n\t\treturn"
+          },
+          "caption": ["A feast gets a function of its own."]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
+          "action": "Write feast. First remember how loud the music is, and let it sink to -60 in 0.15 seconds.",
+          "where": "Script ▸ sound.gd ▸ feast",
+          "image": "/learning/photo/godot/game-audio-basics-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "## Silence first. Then nobody can miss what comes.\nfunc feast():\n\tvar music := $\"../Music\"\n\tvar normal: float = music.volume_db\n\tcreate_tween().tween_property(music, \"volume_db\", -60.0, 0.15)"
+          },
+          "caption": [
+            "You cannot always get louder. So get quieter first: the music sinks within 0.15 seconds."
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
+          "action": "Wait 0.8 seconds. Then sing seven notes over two octaves, and let the music come back slowly.",
+          "where": "Script ▸ sound.gd ▸ feast",
+          "image": "/learning/photo/godot/game-audio-basics-5-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tawait get_tree().create_timer(0.8).timeout\n\tsing([0, 4, 7, 12, 16, 19, 24])\n\tawait get_tree().create_timer(1.6).timeout\n\tcreate_tween().tween_property(music, \"volume_db\", normal, 1.0)"
+          },
+          "caption": [
+            "Then nothing, for almost a second. After that, seven notes climb up, and the music returns slowly."
+          ]
+        },
+        {
+          "action": "Press F6, and sell the third loaf again.",
           "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "image": "/learning/photo/godot/game-audio-basics-5-s2-2.jpg",
+          "see": "The music stops, nothing for a moment, and then the notes climb up.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "The music changes in two seconds. A second press turns the fade around without a jump.",
+      "check": "Leave the silence out, by setting 0.8 to 0. Which of the two feasts feels larger, although the notes are the same?",
       "mistakes": [
         {
-          "problem": "The fade is silent for a long time and then jumps up.",
-          "fix": "Decibels are not a straight line. Fade a number from 0 to 1 and use linear_to_db, as the script does."
+          "problem": "The music never comes back.",
+          "fix": "normal has to be read before the music sinks, and not after it."
         },
         {
-          "problem": "The new track starts in the middle.",
-          "fix": "That is on purpose: both tracks run together, so they stay in time. Use tracks of the same length."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The oven still hums during the silence.",
+          "fix": "That is fine here, because it tells you that a loaf is inside. If you want complete silence, let the bus Room sink as well."
         }
       ]
     }
@@ -352,41 +111,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “fade the music” works?",
+      "prompt": "Why does the feast come only with every third loaf?",
       "options": [
-        "The fade is silent for a long time and then jumps up.",
-        "The music changes in two seconds. A second press turns the fade around without a jump.",
-        "Walk right and the campfire moves to your left ear and gets quieter. After 15 metres it is silent."
-      ],
-      "correct": 1,
-      "explanation": "Expected result: The music changes in two seconds. A second press turns the fade around without a jump.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
-      "options": [
-        "Toolbar ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "What happens all the time is no longer special",
+        "The melody needs three loaves of time",
+        "Godot cannot do it faster"
       ],
       "correct": 0,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
+      "explanation": "Surprise and silence only work when they are rare.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Godot, where do you find Fade and wait?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Project ▸ Project Settings ▸ Input Map",
+        "Script ▸ sound.gd ▸ feast",
+        "Scene dock ▸ Main ▸ + ▸ TileMapLayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ sound.gd ▸ feast. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, bake, and sell the third loaf. The Output says that feast is silent.",
+        "Open sound.gd. A feast gets a function of its own.",
+        "Write feast. First remember how loud the music is, and let it sink to -60 in 0.15 seconds.",
+        "Wait 0.8 seconds. Then sing seven notes over two octaves, and let the music come back slowly."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Press F6, bake, and sell the third loaf. The Output says that feast is silent. 2. Open sound.gd. A feast gets a function of its own. 3. Write feast. First remember how loud the music is, and let it sink to -60 in 0.15 seconds. 4. Wait 0.8 seconds. Then sing seven notes over two octaves, and let the music come back slowly.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-5-s2.zip"
 }

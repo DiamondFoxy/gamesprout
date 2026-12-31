@@ -1,271 +1,126 @@
 {
   "id": "game-audio-basics-1-s1",
   "kind": "tutorial",
-  "title": "Record a sound: Record and add a sound",
+  "title": "A sound for every moment: The list of all sounds",
   "parent": "game-audio-basics-1",
   "order": 1,
   "what": {
-    "goal": "Record or pick a short jump sound and play it when the player jumps.",
-    "why": "Sound confirms actions. A short, clean jump sound makes controls feel responsive.",
-    "result": "A jump sound that plays once on every jump.",
-    "image": "/learning/photo/unity/audio-mixer.jpg",
+    "goal": "Give two moments of a silent game their sound, and let the game tell you what is still silent.",
+    "why": "Sounds are often added one by one, wherever somebody thinks of one. In the end, the most important moment is silent, and nobody knows why the game feels empty.",
+    "result": "A mouse that you hear kneading, and a list of six moments without a sound.",
+    "image": "/learning/tasks/game-audio-basics-1-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play Sound node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "Play Sound", "Add node"],
-        ["Create", "Your project", "Assets", "Sound category"]
-      ],
-      "panel": "Node list and Assets",
-      "image": "/learning/where/visual-node-list-and-assets.svg",
-      "notes": "",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Audio Source",
-      "breadcrumb": [["Inspector", "Add Component", "Audio Source"]],
-      "panel": "Inspector",
-      "image": "/learning/photo/unity/main-player.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource.PlayOneShot.html",
-      "highlight": [
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play Sound 2D",
-      "breadcrumb": [
-        ["Content Browser", "Import"],
-        ["Event Graph", "Right-click", "Play Sound 2D"]
-      ],
-      "panel": "Content Browser and Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-in-unreal-engine-5?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "AudioStreamPlayer2D",
-      "breadcrumb": [
-        ["Scene dock", "+", "AudioStreamPlayer2D"],
-        ["Inspector", "Stream"]
-      ],
-      "panel": "Scene dock and Inspector",
-      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
-      "notes": "",
+      "name": "Sound list",
+      "breadcrumb": [["Script", "sound.gd", "LIST"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/game-audio-basics-1-s1-3.jpg",
+      "notes": "The bakery does not know that there are sounds. So you can change all of them in one place, and the game still runs without this script.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/audio/audio_streams.html"
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Pick a sound in Assets.",
-          "where": "Create ▸ Assets ▸ Sound category",
-          "image": ""
-        },
-        {
-          "action": "Add Play Sound and assign the sound.",
-          "where": "Node ▸ Play Sound ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Connect On Key Pressed (jump) to Play Sound.",
-          "where": "Choose output ▸ Choose input ▸ Connect nodes",
-          "image": ""
-        },
-        {
-          "action": "Press Play and jump.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "code": {
-        "lang": "nodes",
-        "text": "On Key Pressed → Jump\nOn Key Pressed → Play Sound (jump)"
-      },
-      "check": "The sound plays once per jump.",
-      "mistakes": [
-        {
-          "problem": "No sound.",
-          "fix": "Assign a sound to the Play Sound node."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Import a short WAV.",
-          "where": "Project ▸ Right-click ▸ Import New Asset",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "highlight": [
-            {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Add an Audio Source to Player. Untick Play On Awake.",
-          "where": "Inspector ▸ Add Component ▸ Audio Source",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play it when jumping.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "[SerializeField] AudioClip jumpClip;\nAudioSource source;\nvoid Awake() => source = GetComponent<AudioSource>();\n// inside your jump code:\nsource.PlayOneShot(jumpClip);"
-          },
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Play and jump.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The sound plays on each jump.",
-      "mistakes": [
-        {
-          "problem": "Sound at start.",
-          "fix": "Untick Play On Awake."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Import the WAV.",
-          "where": "Content Browser ▸ Import",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            }
-          ]
-        },
-        {
-          "action": "After Jump, call Play Sound 2D.",
-          "where": "Event Graph ▸ Right-click ▸ Play Sound 2D",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "IA_Jump (Started) → Jump → Play Sound 2D (S_Jump)"
-          },
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play and jump.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The sound plays on each jump.",
-      "mistakes": [
-        {
-          "problem": "Too loud.",
-          "fix": "Lower Volume Multiplier on the node."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add an AudioStreamPlayer2D named JumpSound under Player.",
-          "where": "Scene dock ▸ + ▸ AudioStreamPlayer2D",
-          "image": ""
+          "action": "Press F6. A kneads the dough, S uses the oven, and D sells bread to the bear. Bake one loaf and sell it. Not a single sound.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/game-audio-basics-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Drag the WAV into Stream.",
-          "where": "Inspector ▸ Stream",
-          "image": ""
-        },
-        {
-          "action": "Play it in the jump code.",
-          "where": "Script editor",
-          "image": "",
+          "action": "Look at bakery.gd. Everything that happens is sent with the signal happened, together with a name such as knead or oven.",
+          "where": "Script ▸ bakery.gd ▸ knead",
+          "image": "/learning/photo/godot/game-audio-basics-1-s1-2.jpg",
           "code": {
             "lang": "gdscript",
-            "text": "if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():\n\tvelocity.y = JUMP_VELOCITY\n\t$JumpSound.play()"
-          }
+            "text": "func knead():\n\tgo_to(195)\n\tif dough == 3:\n\t\thappened.emit(\"oops\")\n\t\treturn\n\tkneads += 1\n\thappened.emit(\"knead\")\n\tif kneads == 5:\n\t\tkneads = 0\n\t\tdough += 1\n\t\thappened.emit(\"dough\")"
+          },
+          "highlight": [
+            {
+              "label": "What happens",
+              "box": [23.83, 46.53, 18.36, 7.22]
+            }
+          ]
         },
         {
-          "action": "Run and jump.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Open sound.gd. Write a list with the name of a moment on the left and its sound on the right.",
+          "where": "Script ▸ sound.gd",
+          "image": "/learning/photo/godot/game-audio-basics-1-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const LIST := {\n\t\"knead\": preload(\"res://knead.wav\"),\n\t\"oven\": preload(\"res://door.wav\"),\n}"
+          },
+          "caption": [
+            "So make a list: the name of a moment on the left, and its sound on the right."
+          ]
+        },
+        {
+          "action": "Listen to the signal of the bakery. When a moment is in the list, play it. If not, print its name.",
+          "where": "Script ▸ sound.gd ▸ hear",
+          "image": "/learning/photo/godot/game-audio-basics-1-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\t$\"..\".happened.connect(hear)\n\nfunc hear(event: String):\n\tif event in LIST:\n\t\t$Voice.stream = LIST[event]\n\t\t$Voice.play()\n\telse:\n\t\tprint(\"Silent: \", event)"
+          },
+          "caption": [
+            "Listen to the signal. What is in the list gets played, and everything else gets printed."
+          ]
+        },
+        {
+          "action": "Press F6, and bake and sell one loaf again. Then read the Output.",
+          "where": "Output",
+          "image": "/learning/photo/godot/game-audio-basics-1-s1-3.jpg",
+          "see": "Kneading and the oven door can be heard. Everything else is printed as silent.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/game-audio-basics-1-s1-4.jpg",
+              "caption": ["Still silent"]
+            }
+          ]
         }
       ],
-      "check": "The sound plays on each jump.",
+      "check": "Press E while the game runs. The screen turns black. Which moments of the bakery can you still follow with your ears?",
       "mistakes": [
         {
-          "problem": "Sound repeats.",
-          "fix": "Only call play() when the jump starts."
+          "problem": "Nothing is played, and nothing is printed.",
+          "fix": "The signal is not connected. Look at the line in _ready."
+        },
+        {
+          "problem": "A name is printed although it is in the list.",
+          "fix": "The name is written differently. It has to be exactly the word that the bakery sends."
         }
       ]
     }
@@ -273,41 +128,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "When should the jump sound play?",
+      "prompt": "What is the use of printing the silent moments?",
       "options": [
-        "Once, at the moment the jump starts",
-        "Every frame while in the air",
-        "Only when landing"
+        "The game shows you itself what you have forgotten",
+        "The sounds load faster",
+        "The players can read them"
       ],
       "correct": 0,
-      "explanation": "One sound per action links the sound to the jump.",
-      "review": 3
+      "explanation": "While you play, you miss a silent moment easily. A list does not.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you find Play Sound node?",
+      "prompt": "In Godot, where do you find Sound list?",
       "options": [
-        "Create ▸ Your project ▸ Export to Web",
-        "Create ▸ Your project ▸ Node ▸ Button ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Play Sound ▸ Add node"
+        "Script ▸ sound.gd ▸ LIST",
+        "Scene dock ▸ Player ▸ Inspector ▸ Script",
+        "Scene tabs ▸ + ▸ Other Node ▸ Area2D"
       ],
-      "correct": 2,
-      "explanation": "Our editor: Create ▸ Your project ▸ Node ▸ Play Sound ▸ Add node. It is in the Node list and Assets.",
+      "correct": 0,
+      "explanation": "Godot: Script ▸ sound.gd ▸ LIST. It is in the Script.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Import a short WAV.",
-        "Add an Audio Source to Player. Untick Play On Awake.",
-        "Play it when jumping.",
-        "Play and jump."
+        "Press F6. A kneads the dough, S uses the oven, and D sells bread to the bear. Bake one loaf and sell it. Not a single sound.",
+        "Look at bakery.gd. Everything that happens is sent with the signal happened, together with a name such as knead or oven.",
+        "Open sound.gd. Write a list with the name of a moment on the left and its sound on the right.",
+        "Listen to the signal of the bakery. When a moment is in the list, play it. If not, print its name."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Import a short WAV. 2. Add an Audio Source to Player. Untick Play On Awake. 3. Play it when jumping. 4. Play and jump.",
+      "explanation": "In Godot: 1. Press F6. A kneads the dough, S uses the oven, and D sells bread to the bear. Bake one loaf and sell it. Not a single sound. 2. Look at bakery.gd. Everything that happens is sent with the signal happened, together with a name such as knead or oven. 3. Open sound.gd. Write a list with the name of a moment on the left and its sound on the right. 4. Listen to the signal of the bakery. When a moment is in the list, play it. If not, print its name.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/game-audio-basics-1-s1.zip"
 }

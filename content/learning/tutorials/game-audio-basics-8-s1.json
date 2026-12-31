@@ -1,0 +1,163 @@
+{
+  "id": "game-audio-basics-8-s1",
+  "kind": "tutorial",
+  "title": "Small speakers and a sound check: On a small speaker",
+  "parent": "game-audio-basics-8",
+  "order": 1,
+  "what": {
+    "goal": "Hear your game like on a phone, and save the bass.",
+    "why": "You mix with good headphones, and many people listen with a speaker as small as a coin. It cannot play deep notes. Your bass is simply not there.",
+    "result": "A key that plays the small speaker, and a bass that is understood there, too.",
+    "image": "/learning/tasks/game-audio-basics-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "Headphones or speakers. The videos describe every sound in their subtitles, too"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "High-pass filter",
+      "breadcrumb": [["Audio", "Master", "HighPassFilter"]],
+      "panel": "Audio",
+      "image": "/learning/photo/godot/game-audio-basics-8-s1-1.jpg",
+      "notes": "The note of the bass vibrates 65 times a second. Small speakers often begin only at about 500. Take away P and phone.gd before you publish, or keep them as a secret.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audioeffecthighpassfilter.html",
+      "highlight": [
+        {
+          "label": "Audio",
+          "box": [34.61, 93.89, 4.3, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open Audio, and give Master the effect HighPassFilter. Set its Cutoff to 500 Hz. It holds back everything deep, like a small speaker.",
+          "where": "Audio ▸ Master ▸ Add Effect",
+          "image": "/learning/photo/godot/game-audio-basics-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Audio",
+              "box": [34.61, 93.89, 4.3, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/game-audio-basics-8-s1-2.jpg",
+              "caption": ["Cutoff"]
+            }
+          ]
+        },
+        {
+          "action": "Open phone.gd. The filter is off at first, and P switches it on and off.",
+          "where": "Script ▸ phone.gd",
+          "image": "/learning/photo/godot/game-audio-basics-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var small := false\n\nfunc _ready():\n\tAudioServer.set_bus_effect_enabled(0, 1, small)\n\nfunc _unhandled_key_input(event):\n\tif event.pressed and event.keycode == KEY_P:\n\t\tsmall = not small\n\t\tAudioServer.set_bus_effect_enabled(0, 1, small)\n\t\t$\"../Screen/Phone\".visible = small"
+          },
+          "caption": ["The filter is off at first. P switches it on and off."]
+        },
+        {
+          "action": "Press F6, and then P. The bass is gone, and the chords have lost their ground.",
+          "where": "Game window ▸ P",
+          "image": "/learning/photo/godot/game-audio-basics-8-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open beat.gd. Play the note of the bass once more, softly and two octaves higher. The ear hears both as one note.",
+          "where": "Script ▸ beat.gd ▸ play_step",
+          "image": "/learning/photo/godot/game-audio-basics-8-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t# The same note, two octaves higher, for speakers without a bass.\n\t\tplay_note(NOTE, chord[0] - 12, -14)"
+          },
+          "caption": [
+            "Play each bass note once more, softly and two octaves higher. The ear hears both as one."
+          ]
+        },
+        {
+          "action": "Press F6, and switch with P back and forth.",
+          "where": "Game window ▸ P",
+          "image": "/learning/photo/godot/game-audio-basics-8-s1-4.jpg",
+          "see": "On the small speaker you can follow the bass, and on the large one it is still deep.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play your game on a real phone, or on the speaker of a laptop. Can you hear every signal from lesson 2?",
+      "mistakes": [
+        {
+          "problem": "It sounds thin, although P is off.",
+          "fix": "_ready has to switch the filter off. It is the second effect of Master, and its number is 1, because counting begins at 0."
+        },
+        {
+          "problem": "The bars at the top still show the deep pitches.",
+          "fix": "The analyzer comes before the filter. It shows what your game plays, and your ears hear what the small speaker leaves over."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "An important warning in your game is a very deep rumble. What is the problem?",
+      "options": [
+        "On a phone, nobody hears it",
+        "It is too long",
+        "It needs too much memory"
+      ],
+      "correct": 0,
+      "explanation": "Signals belong into the middle, where every speaker can play them.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find High-pass filter?",
+      "options": [
+        "Audio ▸ Master ▸ HighPassFilter",
+        "Script editor",
+        "Project ▸ Project Settings ▸ Display ▸ Window"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Audio ▸ Master ▸ HighPassFilter. It is in the Audio.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open Audio, and give Master the effect HighPassFilter. Set its Cutoff to 500 Hz. It holds back everything deep, like a small speaker.",
+        "Open phone.gd. The filter is off at first, and P switches it on and off.",
+        "Press F6, and then P. The bass is gone, and the chords have lost their ground.",
+        "Open beat.gd. Play the note of the bass once more, softly and two octaves higher. The ear hears both as one note."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open Audio, and give Master the effect HighPassFilter. Set its Cutoff to 500 Hz. It holds back everything deep, like a small speaker. 2. Open phone.gd. The filter is off at first, and P switches it on and off. 3. Press F6, and then P. The bass is gone, and the chords have lost their ground. 4. Open beat.gd. Play the note of the bass once more, softly and two octaves higher. The ear hears both as one note.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/game-audio-basics-8-s1.zip"
+}

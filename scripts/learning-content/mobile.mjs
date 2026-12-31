@@ -1222,7 +1222,7 @@ function files(task, end) {
   };
   return Object.fromEntries(Object.entries(all).filter(([, made]) => made));
 }
-export { TASKS };
+export { TASKS, node, resource, text };
 export const projects = Object.fromEntries(
   TASKS.map((task) => [
     task,

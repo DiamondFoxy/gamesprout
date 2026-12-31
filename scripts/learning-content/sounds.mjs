@@ -447,6 +447,10 @@ export function soundFile(name) {
       : wav([loud(wave[id](), levels[id] ?? 0.7)]);
   return made[name];
 }
+/** What the sounds of other courses are made with. */
+export const tools = {
+  ...{ TAU, make, sum, later, loud, low, high, fade, hiss, loop, noiseOf },
+};
 export const soundNames = [
   ...Object.keys(wave).map((id) => id + ".wav"),
   ...Object.keys(music).map((id) => id + ".ogg"),

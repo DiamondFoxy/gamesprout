@@ -91,7 +91,8 @@ const rewardLessons = new Set(
 const longerCourses = [
   ["enemy-ai-behavior-trees", 5],
   ["multiplayer-basics", 5],
-  ["game-audio-basics", 4],
+  // Game Audio Basics had its lessons 4 to 7 here, before it was written again.
+  ["", 4],
   ["blender-for-games", 1],
   ["build-your-own-engine", 1],
   ["visual-studio-code-for-games", 1],
@@ -123,6 +124,7 @@ const longerCourses = [
   ["tilemaps-world-building", 1],
   ["ui-ux-for-games", 1],
   ["mobile-game-development", 1],
+  ["game-audio-basics", 1],
 ];
 const group = (id) => {
   const lesson = id.replace(/-s\d+$/, "");
@@ -140,10 +142,11 @@ const later = (lesson) => Math.max(group(lesson.id), 1);
 // These courses were written again. Their three old lessons keep their numbers, without
 // a lesson, so the questions of all other courses keep their engines.
 const oldLesson =
-  /^(game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|tilemaps-world-building)-[1-3]$|^(shaders-vfx|ui-ux-for-games|mobile-game-development)-[1-4]$/;
+  /^(game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|tilemaps-world-building|game-audio-basics)-[1-3]$|^(shaders-vfx|ui-ux-for-games|mobile-game-development)-[1-4]$/;
 const questionOrder = data.lessons
   .flatMap((lesson) => [
     ...(oldLesson.test(lesson.id) ? [{ id: "", at: 1 }] : []),
+    ...(/^game-audio-basics-[4-7]$/.test(lesson.id) ? [{ id: "", at: 4 }] : []),
     { id: lesson.id, at: later(lesson) },
   ])
   .toSorted((one, other) => one.at - other.at)

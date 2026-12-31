@@ -1,5 +1,21 @@
 # Completed tasks
 
+## Checkpoint 089 (31 December 2026)
+
+**Game Audio Basics is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos with real sound, recorded in Godot 4.8. The learners give the Night Bakery its sounds and its music step by step.
+- It replaces seven lessons that showed several engines without videos. They are still in the Git history. The course is still free.
+- Every task has a project to download, at its start and at its end. All sounds and pictures of the bakery were made by programs of this project. No microphone and no sound of others was used.
+- An introduction, 4 chapters, a final test and a final project. This is the 31st complete course.
+- Pictures from lessons for three terms of the glossary: decibel, frequency and equalizer.
+- The search finds the right lessons for words such as "mute", "fade between music", "الصمت" (silence) and "الطيف" (spectrum), although the old lessons with these names are gone.
+- `scripts/content-status.mjs` checks six videos at a time instead of one.
+
+**GitHub**
+
+- On 31 December 2026, the owner asked to send checkpoint 088. The branch `codex/stage6-mvp` was pushed up to `8f4800b`. Nothing was merged into `main`, and no version was published.
+
 ## Checkpoint 088 (31 December 2026)
 
 **Mobile Game Development is complete**
