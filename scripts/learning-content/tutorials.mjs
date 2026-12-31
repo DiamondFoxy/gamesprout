@@ -9,6 +9,7 @@ import csharp from "./tutorials-csharp.mjs";
 import portfolio from "./tutorials-portfolio.mjs";
 import publishing from "./tutorials-publishing.mjs";
 import pixels from "./tutorials-pixels.mjs";
+import art2d from "./tutorials-art-2d.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import gdscript from "./tutorials-gdscript.mjs";
 import light2d from "./tutorials-light-2d.mjs";
@@ -57,6 +58,7 @@ export const tutorials = {
   ...portfolio,
   ...publishing,
   ...pixels,
+  ...art2d,
   ...vscode,
   ...gdscript,
   ...luau,

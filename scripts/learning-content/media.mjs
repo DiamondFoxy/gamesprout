@@ -9,6 +9,7 @@ import csharp from "./tutorials-csharp.mjs";
 import portfolio from "./tutorials-portfolio.mjs";
 import publishing from "./tutorials-publishing.mjs";
 import pixels from "./tutorials-pixels.mjs";
+import art2d from "./tutorials-art-2d.mjs";
 import ownEngine from "./tutorials-engine.mjs";
 import { mediaOfVideos } from "./media-videos.mjs";
 import vscode from "./tutorials-vscode.mjs";
@@ -114,6 +115,7 @@ export const media = {
   ...mediaOfVideos("planner", planning),
   ...mediaOfVideos("godot", {
     ...firstGame,
+    ...art2d,
     ...gdscript,
     ...light2d,
     ...light3d,

@@ -1,0 +1,153 @@
+{
+  "id": "2d-game-art-animation-5-s2",
+  "kind": "tutorial",
+  "title": "Animations in the game: Squash and stretch",
+  "parent": "2d-game-art-animation-5",
+  "order": 2,
+  "what": {
+    "goal": "Make the fox long at the jump, and flat at the landing.",
+    "why": "This is one of the oldest tricks of animators. Soft things change their shape when they are fast or hit something. It takes nine lines, and players feel it in their thumbs.",
+    "result": "A jump that feels soft, quick and heavy.",
+    "image": "/learning/tasks/2d-game-art-animation-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "A tween for the shape",
+      "breadcrumb": [["Script", "hero.gd", "stretch"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-game-art-animation-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and jump. The fox stays stiff like wood.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open hero.gd, and add stretch at the end. It sets a shape at once, and lets it swing back.",
+          "where": "Script ▸ hero.gd ▸ stretch",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func stretch(wide: float, high: float):\n\t$Look.scale = Vector2(wide, high)\n\tvar tween := create_tween()\n\ttween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)\n\ttween.tween_property($Look, \"scale\", Vector2.ONE, 0.35)"
+          },
+          "caption": [
+            "Write a function that pulls the fox into a shape, and lets it swing back to normal in 0.35 seconds."
+          ]
+        },
+        {
+          "action": "Call it at the jump: thin and tall.",
+          "where": "Script ▸ hero.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tstretch(0.75, 1.3)"
+          },
+          "caption": ["At the jump it gets thin and tall. That is stretch."]
+        },
+        {
+          "action": "At the landing, replace pass: wide and flat.",
+          "where": "Script ▸ hero.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tstretch(1.35, 0.7)"
+          },
+          "caption": [
+            "At the landing it gets wide and flat. That is squash. Wide times high stays close to 1, so the fox keeps its size."
+          ]
+        },
+        {
+          "action": "Press F6, and jump several times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s2-2.jpg",
+          "see": "The fox swings a little too far, and then rests.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Try 3 and 0.3 at the landing. That is far too much, but you see exactly what happens. Then find your own number.",
+      "mistakes": [
+        {
+          "problem": "The fox sinks into the ground.",
+          "fix": "Change the scale of Look. Its point is at the feet, so the feet stay on the ground."
+        },
+        {
+          "problem": "The fox seems to grow.",
+          "fix": "Wide times high should be close to 1. When it gets flatter, it also has to get wider."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The fox gets twice as flat at the landing. How wide should it be?",
+      "options": ["Twice as wide", "Just as wide as before", "Half as wide"],
+      "correct": 0,
+      "explanation": "So it keeps its size, and only the shape changes.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find A tween for the shape?",
+      "options": [
+        "Import dock ▸ Loop Mode",
+        "Script ▸ hero.gd ▸ stretch",
+        "Bottom panel ▸ Audio ▸ Add Bus"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ hero.gd ▸ stretch. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and jump. The fox stays stiff like wood.",
+        "Open hero.gd, and add stretch at the end. It sets a shape at once, and lets it swing back.",
+        "Call it at the jump: thin and tall.",
+        "At the landing, replace pass: wide and flat."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and jump. The fox stays stiff like wood. 2. Open hero.gd, and add stretch at the end. It sets a shape at once, and lets it swing back. 3. Call it at the jump: thin and tall. 4. At the landing, replace pass: wide and flat.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-game-art-animation-5-s2.zip"
+}

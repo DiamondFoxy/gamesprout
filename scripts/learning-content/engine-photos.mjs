@@ -546,7 +546,7 @@ export const coursePhotos = {
   "unity-2d-starter-path": u("play-game-console"),
   "unreal-engine-5-blueprints": r("event-graph"),
   "game-design-basics": "/learning/tasks/game-design-basics-3-s2.jpg",
-  "2d-game-art-animation": u("animation"),
+  "2d-game-art-animation": "/learning/tasks/2d-game-art-animation-8-s2.jpg",
   "publishing-monetization": "/learning/tasks/publishing-monetization-2-s2.jpg",
   "c-for-game-developers": "/learning/tasks/c-for-game-developers-8-s1.jpg",
   "intro-to-pixel-art": "/learning/tasks/intro-to-pixel-art-7-s2.jpg",

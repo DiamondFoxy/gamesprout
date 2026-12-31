@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and 594 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(732);
+    expect(count("tutorial")).toBe(740);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBe(594);
   });
@@ -78,7 +78,7 @@ describe("structured learning content", () => {
 
   it("keeps the Roblox, GameMaker, Clickteam, Blender, VS Code and Audacity courses to their own engine", () => {
     const own = items.filter((item) => item.engines?.length);
-    expect(own).toHaveLength(666);
+    expect(own).toHaveLength(682);
     for (const item of own) {
       const [engine] = item.engines!;
       expect(item.id).toMatch(
@@ -89,7 +89,7 @@ describe("structured learning content", () => {
           blender:
             /^(blender-for-games-[1-6]|character-modeling-in-blender-\d+|animation-in-blender-and-godot-[1-5]|model-and-texture-optimization-[1-3])-s[12]$|^(blender-for-games-7|model-and-texture-optimization-[46])-s1$/,
           godot:
-            /^godot-4-fundamentals-[4-8]-s[12]$|^(gdscript-for-beginners|[23]d-lighting-in-godot|hitboxes-in-godot|physics-in-godot|game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|shaders-vfx|tilemaps-world-building|ui-ux-for-games|mobile-game-development|game-audio-basics|enemy-ai-behavior-trees|multiplayer-in-godot|cutscenes-in-godot|sound-in-godot|optimization-in-godot|large-worlds-in-godot|subtitles-in-godot)-\d+-s[12]$|^(blender-for-games-7|character-modeling-in-blender-11)-s2$|^animation-in-blender-and-godot-([6-9]|10)-s[12]$|^model-and-texture-optimization-([578]-s[12]|[46]-s2)$/,
+            /^godot-4-fundamentals-[4-8]-s[12]$|^(gdscript-for-beginners|[23]d-lighting-in-godot|hitboxes-in-godot|physics-in-godot|game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|shaders-vfx|tilemaps-world-building|2d-game-art-animation|ui-ux-for-games|mobile-game-development|game-audio-basics|enemy-ai-behavior-trees|multiplayer-in-godot|cutscenes-in-godot|sound-in-godot|optimization-in-godot|large-worlds-in-godot|subtitles-in-godot)-\d+-s[12]$|^(blender-for-games-7|character-modeling-in-blender-11)-s2$|^animation-in-blender-and-godot-([6-9]|10)-s[12]$|^model-and-texture-optimization-([578]-s[12]|[46]-s2)$/,
           vscode:
             /^(visual-studio-code-for-games-\d+|(build-your-own-engine|c-for-game-developers|building-a-game-dev-portfolio|publishing-monetization|intro-to-pixel-art)-[1-8])-s[12]$/,
           audacity: /^sound-effects-in-audacity-[1-8]-s[12]$/,
@@ -198,7 +198,9 @@ describe("structured learning content", () => {
   });
 
   it("reports a missing section", () => {
-    const broken = structuredClone(items[0]);
+    const broken = structuredClone(
+      items.find(({ how }) => how.unity && how.godot)!,
+    );
     broken.where.godot.breadcrumb = [];
     broken.how.unity.steps = broken.how.unity.steps.slice(0, 1);
     broken.questions = broken.questions.slice(0, 2);

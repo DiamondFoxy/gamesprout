@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 095 (31 December 2026)
+
+**2D Game Art & Animation is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Godot 4.8. The learners bring a fox to life: with shapes, parts, keys, bones, scripts and particles, in a world of layers.
+- It replaces four short lessons for several engines, which had no videos. They are still in the Git history.
+- All pictures were drawn for this course, from numbers in the source code. The layers of the world are white, and get their colors in Godot. So no drawing program is needed.
+- An introduction, 4 chapters, a final test and a final project. This is the 38th complete course.
+- Pictures from lessons for six terms of the glossary: pivot, keyframe, rig, bone, follow-through and particle.
+- The terms without a picture were counted again in the finished files of the app. At checkpoint 094 there were 212 of them, and not 208 as written then. Now there are 208.
+- `scripts/content-status.mjs` remembers the SHA-256 of each video that it decoded without a fault, and only decodes new or changed ones. `--decode` decodes all of them again.
+
 ## Checkpoint 094 (31 December 2026)
 
 **Intro to Pixel Art is complete**

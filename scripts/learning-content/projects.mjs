@@ -24,6 +24,7 @@ import * as puzzle from "./puzzle.mjs";
 import * as bosses from "./boss.mjs";
 import * as shaders from "./shaders.mjs";
 import * as tilemaps from "./tilemaps.mjs";
+import * as art2d from "./art-2d.mjs";
 import * as ui from "./ui.mjs";
 import * as mobile from "./mobile.mjs";
 import * as bakery from "./bakery.mjs";
@@ -148,6 +149,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["boss-battle-design", bosses],
   ["shaders-vfx", shaders],
   ["tilemaps-world-building", tilemaps],
+  ["2d-game-art-animation", art2d],
   ["ui-ux-for-games", ui],
   ["mobile-game-development", mobile],
   ["game-audio-basics", bakery],

@@ -28,6 +28,7 @@ for (const { id, chapters, learn, test: questions, project } of plans)
         "enemy-ai-behavior-trees",
         "building-a-game-dev-portfolio",
         "publishing-monetization",
+        "2d-game-art-animation",
       ].includes(id)
     )
       await signInAs(page, "pro");

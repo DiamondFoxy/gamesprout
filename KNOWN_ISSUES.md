@@ -58,6 +58,12 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**2D Game Art & Animation**
+
+- The points of the tail already know their bones at the start of the task. How to set points and weights for a picture of your own is only described, not done.
+- The walk has rigid legs without knees. The feet fit the ground at one speed, and nearly at the others.
+- The course is for Godot. The old lessons also named steps for Unity and Unreal, and these are gone.
+
 **Intro to Pixel Art**
 
 - Pixel Desk paints with the mouse or a pen. Its sheet cannot be painted with the keyboard, but the letters in the picture files can be changed with it. It is made for sheets with 8 or 16 pixels, and is no replacement for a large program.
@@ -210,7 +216,7 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 10 courses can be learned, but are not complete. Most lack videos.
+- The other 9 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 

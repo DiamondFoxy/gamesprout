@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 2D Game Art & Animation is new. It grew from 4 to 8 lessons with 16 tasks around one fox with a lantern, made in Godot: shapes that tell who somebody is, a test in grey, layers with their own speed and color, a figure from parts, joints, breathing, a walk with weight, blending, squash and stretch, a tail with bones, a head that follows a firefly, dust, a drawn flash, an evening from five colors, and one great moment.
 - Intro to Pixel Art is new. It grew from 3 to 8 lessons with 16 tasks around one small knight: a dark shape, a sword, six colors, a cap that can be seen everywhere, light and shadow, clean pixels, breathing, a blink, a walk, a strike, an acorn with 8 pixels, a beetle, ground without borders, grass, sharp pixels in the game, and a sheet for an engine. A small page for painting is in every project, so no other program is needed. The course is still free.
 - Publishing & Monetization is new. It grew from 4 to 8 lessons with 16 tasks around the release kit of one small game: a store text, tags, a cover that can be read when it is tiny, five pictures, ways to pay, what is left of a price, a shop without tricks, licences, a test with five people, a sorted list of mistakes, a version, a package, a plan backwards, a press page, answers to players, and numbers after the release. It needs only Visual Studio Code. No store account is opened, and nothing is published.
 - The Arabic search finds lessons about reading, such as reading an error message.

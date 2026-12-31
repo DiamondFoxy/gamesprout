@@ -1,0 +1,162 @@
+{
+  "id": "2d-game-art-animation-6-s2",
+  "kind": "tutorial",
+  "title": "Bones and looks: Eyes that are curious",
+  "parent": "2d-game-art-animation-6",
+  "order": 2,
+  "what": {
+    "goal": "Let the head and the eye follow a firefly.",
+    "why": "A figure that looks at something seems to think. Nobody can make keys for this, because nobody knows where the firefly will be. So the script does it while the game runs.",
+    "result": "A fox that notices what happens around it.",
+    "image": "/learning/tasks/2d-game-art-animation-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Looking at something",
+      "breadcrumb": [["Script", "head.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-game-art-animation-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_node2d.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6. The firefly circles the fox, and nothing happens.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-game-art-animation-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Select Head, and attach a new script, head.gd. It remembers the firefly, and the place of the eye.",
+          "where": "Scene dock ▸ Attach Script",
+          "image": "/learning/photo/godot/2d-game-art-animation-6-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@onready var target: Node2D = get_tree().current_scene.get_node(\"Firefly\")\n@onready var eye: Vector2 = $Eye.position"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Find the way to the firefly, and its angle. clampf keeps the neck in its limits.",
+          "where": "Script ▸ head.gd ▸ _process",
+          "image": "/learning/photo/godot/2d-game-art-animation-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tvar way := target.global_position - global_position\n\tvar angle := clampf(atan2(way.y, absf(way.x)), -0.5, 0.35)"
+          },
+          "caption": [
+            "way points from the head to the firefly. clampf keeps the angle small, because no neck turns all the way."
+          ]
+        },
+        {
+          "action": "Turn the head softly, and move the eye at once.",
+          "where": "Script ▸ head.gd ▸ _process",
+          "image": "/learning/photo/godot/2d-game-art-animation-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\trotation = lerp_angle(rotation, angle, 1.0 - exp(-5.0 * delta))\n\t$Eye.position = eye + way.normalized() * 7.0"
+          },
+          "caption": [
+            "The head follows softly, and the eye at once. Eyes are always faster than heads."
+          ]
+        },
+        {
+          "action": "Press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-game-art-animation-6-s2-3.jpg",
+          "see": "The eye looks first, and the head follows.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change -5.0 to -1.0. The fox seems tired. With -20.0, it is nervous. One number changes the character.",
+      "mistakes": [
+        {
+          "problem": "The head turns all the way around.",
+          "fix": "The line with clampf is missing. A neck cannot turn by more than half a radian here."
+        },
+        {
+          "problem": "The eye leaves the head.",
+          "fix": "normalized makes the way exactly 1 long, and 7.0 says how far the eye may go."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When is it better to move a part with a script than with keys?",
+      "options": [
+        "When it depends on something that happens in the game",
+        "When it always moves in the same way",
+        "When it is large"
+      ],
+      "correct": 0,
+      "explanation": "Keys are for what you know before. A script reacts.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Looking at something?",
+      "options": [
+        "Inspector ▸ Layout ▸ Container Sizing",
+        "Script ▸ head.gd ▸ _process",
+        "Script ▸ main.gd ▸ finish"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ head.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6. The firefly circles the fox, and nothing happens.",
+        "Select Head, and attach a new script, head.gd. It remembers the firefly, and the place of the eye.",
+        "Find the way to the firefly, and its angle. clampf keeps the neck in its limits.",
+        "Turn the head softly, and move the eye at once."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6. The firefly circles the fox, and nothing happens. 2. Select Head, and attach a new script, head.gd. It remembers the firefly, and the place of the eye. 3. Find the way to the firefly, and its angle. clampf keeps the neck in its limits. 4. Turn the head softly, and move the eye at once.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-game-art-animation-6-s2.zip"
+}

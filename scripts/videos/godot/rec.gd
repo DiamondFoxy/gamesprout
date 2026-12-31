@@ -273,7 +273,15 @@ func find(t: Dictionary) -> Rect2:
 					return Rect2()
 				area.position.y = rows[0]
 			if t.has("button"): icon = [c, item]
-			else: area.size.x = minf(area.size.x, 220)
+			else:
+				# Names that lie deep in the list begin further to the right.
+				var deep := 0
+				var up := item.get_parent()
+				while up:
+					deep += 1
+					up = up.get_parent()
+				if deep > 4: area.position.x += 24 * deep
+				area.size.x = minf(area.size.x, 220 if deep < 5 else 120)
 			return screen(c, area)
 		if t.has("prop"):
 			if not c is EditorProperty or (c as EditorProperty).get_edited_property() != t.prop: continue

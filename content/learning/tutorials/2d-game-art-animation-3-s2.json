@@ -1,342 +1,113 @@
 {
   "id": "2d-game-art-animation-3-s2",
   "kind": "tutorial",
-  "title": "Pack sprites: Test and improve",
+  "title": "A figure from parts: Turn at the right point",
   "parent": "2d-game-art-animation-3",
   "order": 2,
   "what": {
-    "goal": "Test your “pack sprites into an atlas” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested pack sprites into an atlas result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/animation.jpg",
+    "goal": "Move the turning point of the arm to the shoulder.",
+    "why": "A door turns at its hinge, and an arm at its shoulder. If this point is wrong, even the best drawing looks broken.",
+    "result": "An arm with a lantern that turns like a real one.",
+    "image": "/learning/tasks/2d-game-art-animation-3-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Pack sprites: Pack sprites into an atlas"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor packs its own assets automatically. Closest alternative: keep sprites the same size and style so they pack well when exported.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
-      "highlight": [
-        {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
+      "name": "Offset and pivot",
+      "breadcrumb": [["Inspector", "Offset", "Offset"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/2d-game-art-animation-3-s2-2.jpg",
+      "notes": "All other parts already have the right offset from here on: the head turns at the neck, and the legs at the hips.",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_sprite2d.html",
+      "highlight": [
+        {
+          "label": "Offset",
+          "box": [88.75, 47.22, 9.92, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Only the sprites you use remain.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "Only the sprites you use remain."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Create ▸ Assets.",
-          "where": "Create ▸ Assets",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Only the sprites you use remain.",
-      "mistakes": [
-        {
-          "problem": "Unused art.",
-          "fix": "Delete sprites the game doesn't show."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The atlas preview shows all sprites on one texture.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The atlas preview shows all sprites on one texture.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Pack Preview.",
-          "where": "Inspector ▸ Pack Preview",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The atlas preview shows all sprites on one texture.",
-      "mistakes": [
-        {
-          "problem": "Atlas not used.",
-          "fix": "Set Edit ▸ Project Settings ▸ Editor ▸ Sprite Packer Mode to Sprite Atlas V2 - Enabled."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Many sprites come from one texture.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "Many sprites come from one texture.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Your art tool.",
-          "where": "Your art tool",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "Many sprites come from one texture.",
-      "mistakes": [
-        {
-          "problem": "Blurry pixels.",
-          "fix": "Right-click the texture ▸ Sprite Actions ▸ Apply Paper2D Texture Settings."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: All frames come from one sheet.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Select ArmFront, and set Rotation to -60. It leaves the shoulder. Set it back to 0.",
+          "where": "Inspector ▸ Transform ▸ Rotation",
+          "image": "/learning/photo/godot/2d-game-art-animation-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Rotation",
+              "box": [88.75, 62.92, 9.92, 4.58]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "action": "Open Offset, and set the second number to 38. The picture now hangs below the turning point.",
+          "where": "Inspector ▸ Offset ▸ Offset",
+          "image": "/learning/photo/godot/2d-game-art-animation-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Offset",
+              "box": [88.75, 47.22, 9.92, 4.58]
+            }
+          ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "All frames come from one sheet."
+          "action": "Set the second number of Position to -30. So the point lies on the shoulder.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/2d-game-art-animation-3-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [88.75, 80.42, 9.92, 4.58]
+            }
+          ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Bottom panel ▸ SpriteFrames ▸ grid icon.",
-          "where": "Bottom panel ▸ SpriteFrames ▸ grid icon",
-          "image": ""
+          "action": "Select Lantern, and set the second number of Position to 82. It is in the hand again.",
+          "where": "Inspector ▸ Transform ▸ Position",
+          "image": "/learning/photo/godot/2d-game-art-animation-3-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "Position",
+              "box": [88.75, 80.42, 9.92, 4.58]
+            }
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
+          "action": "Turn ArmFront by -60 again, and press F6.",
+          "where": "Inspector ▸ Transform ▸ Rotation",
+          "image": "/learning/photo/godot/2d-game-art-animation-3-s2-5.jpg",
+          "see": "The arm stays at the shoulder.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "check": "All frames come from one sheet.",
+      "check": "Try -120 and 30, too. The shoulder never moves, whatever you choose.",
       "mistakes": [
         {
-          "problem": "Frames cut wrong.",
-          "fix": "Set the horizontal and vertical frame counts to match the sheet."
+          "problem": "The arm still turns around its middle.",
+          "fix": "You changed Position only. Offset is what moves the picture away from the point."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The lantern floats beside the hand.",
+          "fix": "Its place counts from the point of the arm, and this point has moved. Set it to 0 and 82."
         }
       ]
     }
@@ -344,41 +115,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “pack sprites into an atlas” works?",
-      "options": [
-        "Blurry pixels.",
-        "The download runs for players.",
-        "Many sprites come from one texture."
-      ],
-      "correct": 2,
-      "explanation": "Expected result: Many sprites come from one texture.",
-      "review": 3
+      "prompt": "Where should the turning point of a leg be?",
+      "options": ["At the hip", "At the foot", "In the middle of the leg"],
+      "correct": 0,
+      "explanation": "Parts turn where they are fixed to the body.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
+      "prompt": "In Godot, where do you find Offset and pivot?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)"
+        "Scene dock ▸ TileMapLayer",
+        "TileSet panel ▸ Paint ▸ Physics Layer 0",
+        "Inspector ▸ Offset ▸ Offset"
       ],
       "correct": 2,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
-      "review": 2
+      "explanation": "Godot: Inspector ▸ Offset ▸ Offset. It is in the Inspector.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Select ArmFront, and set Rotation to -60. It leaves the shoulder. Set it back to 0.",
+        "Open Offset, and set the second number to 38. The picture now hangs below the turning point.",
+        "Set the second number of Position to -30. So the point lies on the shoulder.",
+        "Select Lantern, and set the second number of Position to 82. It is in the hand again."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Godot: 1. Select ArmFront, and set Rotation to -60. It leaves the shoulder. Set it back to 0. 2. Open Offset, and set the second number to 38. The picture now hangs below the turning point. 3. Set the second number of Position to -30. So the point lies on the shoulder. 4. Select Lantern, and set the second number of Position to 82. It is in the hand again.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/2d-game-art-animation-3-s2.zip"
 }

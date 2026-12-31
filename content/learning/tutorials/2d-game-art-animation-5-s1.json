@@ -1,0 +1,159 @@
+{
+  "id": "2d-game-art-animation-5-s1",
+  "kind": "tutorial",
+  "title": "Animations in the game: The right animation at the right time",
+  "parent": "2d-game-art-animation-5",
+  "order": 1,
+  "what": {
+    "goal": "Let a script choose between waiting, walking and jumping.",
+    "why": "Animations are only half of the work. In a game, nobody knows what the player does next. So a few lines decide which one fits, many times a second.",
+    "result": "A fox that waits, walks and jumps, with feet that do not slide.",
+    "image": "/learning/tasks/2d-game-art-animation-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Choosing and blending",
+      "breadcrumb": [["Script", "hero.gd", "animate"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-game-art-animation-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_animationplayer.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and use the arrow keys and Space. The fox moves, but always waits.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Open hero.gd, and add STEP: with this speed, the feet of the animation fit the ground.",
+          "where": "Script ▸ hero.gd",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const STEP := 130.0"
+          },
+          "caption": [
+            "Open hero.gd. In one step of the animation, the feet cover 130 pixels each second. Keep this number."
+          ]
+        },
+        {
+          "action": "Call animate at the end of _physics_process, and write its first part. In the air, it plays jump.",
+          "where": "Script ▸ hero.gd ▸ animate",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tanimate()\n\nfunc animate():\n\tvar moves: AnimationPlayer = $Look/Fox/Moves\n\tif not is_on_floor():\n\t\tmoves.play(\"jump\", 0.1)"
+          },
+          "caption": [
+            "animate looks at what the fox does. In the air it plays jump. 0.1 is the time to blend into it."
+          ]
+        },
+        {
+          "action": "Then walking and waiting. The last number of play is the speed of the animation.",
+          "where": "Script ▸ hero.gd ▸ animate",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\telif absf(velocity.x) > 10.0:\n\t\tmoves.play(\"walk\", 0.15, absf(velocity.x) / STEP)\n\telse:\n\t\tmoves.play(\"idle\", 0.2)"
+          },
+          "caption": [
+            "On the ground it walks. The last number is the speed: twice as fast over the ground, twice as fast with the legs."
+          ]
+        },
+        {
+          "action": "Press F6. Walk, stop, turn around and jump.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-game-art-animation-5-s1-2.jpg",
+          "see": "Each pose flows into the next one.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set SPEED to 100, and run it. The legs are slower now, too, and the feet still fit the ground.",
+      "mistakes": [
+        {
+          "problem": "The feet slide over the ground.",
+          "fix": "STEP does not fit. A larger number makes the legs slower."
+        },
+        {
+          "problem": "The poses change with a jerk.",
+          "fix": "The second number of play is the time for blending. Without it, the change is sudden."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the 0.15 do in moves.play(\"walk\", 0.15, 1.4)?",
+      "options": [
+        "It blends from the old pose to the new one in 0.15 seconds",
+        "It waits 0.15 seconds",
+        "It makes the walk slower"
+      ],
+      "correct": 0,
+      "explanation": "The third number, 1.4, is the speed.",
+      "review": 0
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Choosing and blending?",
+      "options": [
+        "Scene dock ▸ Sword ▸ + ▸ AudioStreamPlayer",
+        "Script ▸ hero.gd ▸ animate",
+        "Import dock ▸ Loop Mode"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ hero.gd ▸ animate. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and use the arrow keys and Space. The fox moves, but always waits.",
+        "Open hero.gd, and add STEP: with this speed, the feet of the animation fit the ground.",
+        "Call animate at the end of _physics_process, and write its first part. In the air, it plays jump.",
+        "Then walking and waiting. The last number of play is the speed of the animation."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and use the arrow keys and Space. The fox moves, but always waits. 2. Open hero.gd, and add STEP: with this speed, the feet of the animation fit the ground. 3. Call animate at the end of _physics_process, and write its first part. In the air, it plays jump. 4. Then walking and waiting. The last number of play is the speed of the animation.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-game-art-animation-5-s1.zip"
+}

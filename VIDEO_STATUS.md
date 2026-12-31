@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 748   |
-| Recorded task videos                             | 636   |
-| Checked task videos                              | 636   |
-| Tasks without a video                            | 112   |
+| Tasks                                            | 756   |
+| Recorded task videos                             | 652   |
+| Checked task videos                              | 652   |
+| Tasks without a video                            | 104   |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -46,6 +46,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `godot-4-fundamentals-7-s2`: Points and a menu: Build a start menu (66 s)
 - `godot-4-fundamentals-8-s1`: Finish and export: Give the game a name and a start (39 s)
 - `godot-4-fundamentals-8-s2`: Finish and export: Prepare the export (48 s)
+- `2d-game-art-animation-1-s1`: Shapes and contrast: Shapes tell who it is (39 s)
+- `2d-game-art-animation-1-s2`: Shapes and contrast: Test it in grey (47 s)
+- `2d-game-art-animation-2-s1`: Layers with depth: Layers with their own speed (55 s)
+- `2d-game-art-animation-2-s2`: Layers with depth: Air between the layers (77 s)
+- `2d-game-art-animation-3-s1`: A figure from parts: Build a figure from parts (81 s)
+- `2d-game-art-animation-3-s2`: A figure from parts: Turn at the right point (44 s)
+- `2d-game-art-animation-4-s1`: Breathing and walking: Let it breathe (46 s)
+- `2d-game-art-animation-4-s2`: Breathing and walking: A walk with weight (71 s)
+- `2d-game-art-animation-5-s1`: Animations in the game: The right animation at the right time (44 s)
+- `2d-game-art-animation-5-s2`: Animations in the game: Squash and stretch (47 s)
+- `2d-game-art-animation-6-s1`: Bones and looks: A tail with bones (52 s)
+- `2d-game-art-animation-6-s2`: Bones and looks: Eyes that are curious (55 s)
+- `2d-game-art-animation-7-s1`: Dust and drawn effects: Dust at the landing (82 s)
+- `2d-game-art-animation-7-s2`: Dust and drawn effects: A flash drawn by hand (66 s)
+- `2d-game-art-animation-8-s1`: Mood and great moments: From day to evening (52 s)
+- `2d-game-art-animation-8-s2`: Mood and great moments: One great moment (57 s)
 - `publishing-monetization-1-s1`: Your store page: A text that makes people curious (47 s)
 - `publishing-monetization-1-s2`: Your store page: Find the right people (35 s)
 - `publishing-monetization-2-s1`: Cover and pictures: A cover that works small (50 s)
@@ -78,6 +94,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `c-for-game-developers-7-s2`: Mistakes and memory: Remember the best result (105 s)
 - `c-for-game-developers-8-s1`: Keys and tests: Move with the arrow keys (82 s)
 - `c-for-game-developers-8-s2`: Keys and tests: Tests that play for you (90 s)
+- `2d-game-art-animation-1-s1`: Shapes and contrast: Shapes and contrast: Shapes tell who it is (39 s)
+- `2d-game-art-animation-1-s2`: Shapes and contrast: Shapes and contrast: Test it in grey (47 s)
+- `2d-game-art-animation-2-s1`: Layers with depth: Layers with depth: Layers with their own speed (55 s)
+- `2d-game-art-animation-2-s2`: Layers with depth: Layers with depth: Air between the layers (77 s)
+- `2d-game-art-animation-3-s1`: A figure from parts: A figure from parts: Build a figure from parts (81 s)
+- `2d-game-art-animation-3-s2`: A figure from parts: A figure from parts: Turn at the right point (44 s)
+- `2d-game-art-animation-4-s1`: Breathing and walking: Breathing and walking: Let it breathe (46 s)
+- `2d-game-art-animation-4-s2`: Breathing and walking: Breathing and walking: A walk with weight (71 s)
+- `2d-game-art-animation-5-s1`: Animations in the game: Animations in the game: The right animation at the right time (44 s)
+- `2d-game-art-animation-5-s2`: Animations in the game: Animations in the game: Squash and stretch (47 s)
+- `2d-game-art-animation-6-s1`: Bones and looks: Bones and looks: A tail with bones (52 s)
+- `2d-game-art-animation-6-s2`: Bones and looks: Bones and looks: Eyes that are curious (55 s)
+- `2d-game-art-animation-7-s1`: Dust and drawn effects: Dust and drawn effects: Dust at the landing (82 s)
+- `2d-game-art-animation-7-s2`: Dust and drawn effects: Dust and drawn effects: A flash drawn by hand (66 s)
+- `2d-game-art-animation-8-s1`: Mood and great moments: Mood and great moments: From day to evening (52 s)
+- `2d-game-art-animation-8-s2`: Mood and great moments: Mood and great moments: One great moment (57 s)
 - `intro-to-pixel-art-1-s1`: Shape first: A shape in one color (56 s)
 - `intro-to-pixel-art-1-s2`: Shape first: Who is it, and where does it look? (51 s)
 - `intro-to-pixel-art-2-s1`: A small palette: A small palette (71 s)

@@ -1,242 +1,110 @@
 {
   "id": "2d-game-art-animation-2-s1",
   "kind": "tutorial",
-  "title": "Plan keyframes: Plan keyframes for a jump",
+  "title": "Layers with depth: Layers with their own speed",
   "parent": "2d-game-art-animation-2",
   "order": 1,
   "what": {
-    "goal": "Plan the key poses of a jump (anticipation, take-off, peak, landing) and set them as keyframes.",
-    "why": "Keyframes are the poses that tell the story. Getting them right first makes the in-betweens easy.",
-    "result": "A four-key jump animation that plays in the engine.",
-    "image": "/learning/photo/unity/animation.jpg",
+    "goal": "Let mountains, hills and trees move at different speeds, without an end.",
+    "why": "Look out of a train: the fence flies by, and the mountains nearly stand still. The same trick, called parallax, turns flat pictures into a deep world.",
+    "result": "A long world with three layers, in which you can feel the distance.",
+    "image": "/learning/tasks/2d-game-art-animation-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Silhouette studies"]
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals"
+    ]
   },
+  "engines": ["godot"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Animation",
-      "breadcrumb": [["Create", "Your project", "Assets"]],
-      "panel": "Assets panel",
-      "image": "/learning/where/visual-assets-panel.svg",
-      "notes": "Our editor has no keyframe timeline. Closest alternative: draw the four key poses on paper and test the timing by changing Jump height.",
-      "verified": true
-    },
-    "unity": {
-      "available": true,
-      "name": "Animation window",
-      "breadcrumb": [
-        ["Window", "Animation", "Animation"],
-        ["Animation window", "Create"]
-      ],
-      "panel": "Animation window",
-      "image": "/learning/photo/unity/animation.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationEditorGuide.html",
-      "highlight": [
-        {
-          "label": "Animation",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Flipbook",
-      "breadcrumb": [
-        ["Content Browser", "Right-click sprites", "Create Flipbook"],
-        ["Flipbook editor", "Keyframes"]
-      ],
-      "panel": "Flipbook editor",
-      "image": "/learning/photo/unreal/flipbook-editor.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-flipbooks-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Flipbook editor",
-          "box": [0, 2.87, 100, 93.03]
-        }
-      ]
-    },
     "godot": {
       "available": true,
-      "name": "AnimationPlayer",
-      "breadcrumb": [
-        ["Scene dock", "+", "AnimationPlayer"],
-        ["Bottom panel", "Animation", "New"]
-      ],
-      "panel": "Animation panel",
-      "image": "/learning/where/godot-animation-panel.svg",
+      "name": "Parallax2D",
+      "breadcrumb": [["Inspector", "Parallax2D", "Scroll Scale"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/2d-game-art-animation-2-s1-3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/tutorials/animation/introduction.html"
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html",
+      "highlight": [
+        {
+          "label": "Repeat Size",
+          "box": [88.75, 47.08, 9.92, 4.58]
+        }
+      ]
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Sketch four poses: crouch, push, peak, land.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Change Jump height and watch the timing.",
-          "where": "Inspector ▸ Jump height",
-          "image": ""
-        },
-        {
-          "action": "Press Play.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can point to each pose's moment in the jump.",
-      "mistakes": [
-        {
-          "problem": "No anticipation.",
-          "fix": "Add a short crouch before take-off."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Select the player and open the Animation window.",
-          "where": "Window ▸ Animation ▸ Animation",
-          "image": "/learning/photo/unity/animation.jpg",
-          "highlight": [
-            {
-              "label": "Animation",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Click Create and save Jump.anim.",
-          "where": "Animation window ▸ Create",
-          "image": "/learning/photo/unity/animation.jpg",
-          "highlight": [
-            {
-              "label": "Animation",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Press Record, then set a sprite or transform at 0, 0.1, 0.3 and 0.5 s.",
-          "where": "Animation window ▸ Record",
-          "image": "/learning/photo/unity/animation.jpg",
-          "highlight": [
-            {
-              "label": "Animation",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Press Play in the Animation window.",
-          "where": "Animation window ▸ Play",
-          "image": "/learning/photo/unity/animation.jpg",
-          "highlight": [
-            {
-              "label": "Animation",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        }
-      ],
-      "check": "The four poses play in order.",
-      "mistakes": [
-        {
-          "problem": "Keys change everything.",
-          "fix": "Turn off Record when you are done."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Select the four pose sprites and create a Flipbook.",
-          "where": "Content Browser ▸ Right-click sprites ▸ Create Flipbook",
-          "image": "/learning/photo/unreal/flipbook-editor.jpg",
-          "highlight": [
-            {
-              "label": "Flipbook editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Set Frames Run per keyframe for timing.",
-          "where": "Flipbook editor ▸ Details ▸ Keyframes",
-          "image": "/learning/photo/unreal/flipbook-editor.jpg",
-          "highlight": [
-            {
-              "label": "Flipbook editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        },
-        {
-          "action": "Preview in the Flipbook editor.",
-          "where": "Flipbook editor ▸ Viewport",
-          "image": "/learning/photo/unreal/flipbook-editor.jpg",
-          "highlight": [
-            {
-              "label": "Flipbook editor",
-              "box": [0, 2.87, 100, 93.03]
-            }
-          ]
-        }
-      ],
-      "check": "The jump plays with clear key poses.",
-      "mistakes": [
-        {
-          "problem": "Frames in the wrong order.",
-          "fix": "Reorder keyframes in the Details list."
-        }
-      ]
-    },
     "godot": {
       "steps": [
         {
-          "action": "Add an AnimationPlayer.",
-          "where": "Scene dock ▸ + ▸ AnimationPlayer",
-          "image": ""
+          "action": "Press F6. The camera moves, but everything moves like one sheet of paper, and it ends at the side.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-game-art-animation-2-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         },
         {
-          "action": "Create an animation named jump.",
-          "where": "Bottom panel ▸ Animation ▸ New",
-          "image": ""
+          "action": "Select Far, and set Scroll Scale to 0.2. The mountains now move with a fifth of the speed.",
+          "where": "Inspector ▸ Scroll Scale",
+          "image": "/learning/photo/godot/2d-game-art-animation-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Scroll Scale",
+              "box": [88.28, 25.83, 8.2, 4.58]
+            }
+          ]
         },
         {
-          "action": "Key the Sprite2D frame or position at four times (click the key icon in the Inspector).",
-          "where": "Inspector ▸ key icon",
-          "image": ""
+          "action": "Open Repeat, and set the first number of Repeat Size to 960, the width of the picture.",
+          "where": "Inspector ▸ Repeat ▸ Repeat Size",
+          "image": "/learning/photo/godot/2d-game-art-animation-2-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Repeat Size",
+              "box": [88.75, 47.08, 9.92, 4.58]
+            }
+          ]
         },
         {
-          "action": "Play the animation.",
-          "where": "Animation panel ▸ Play",
-          "image": ""
+          "action": "Do the same for Hills with 0.45, and for Trees with 0.75.",
+          "where": "Inspector ▸ Scroll Scale",
+          "image": "/learning/photo/godot/2d-game-art-animation-2-s1-step4.jpg",
+          "caption": [
+            "The hills are closer, so they get 0.45. The trees are closest, with 0.75."
+          ]
+        },
+        {
+          "action": "Press F6, and compare the mountains with the ground.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-game-art-animation-2-s1-4.jpg",
+          "see": "What is far away moves slowly.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
         }
       ],
-      "code": {
-        "lang": "gdscript",
-        "text": "$AnimationPlayer.play(\"jump\")"
-      },
-      "check": "The key poses play in order.",
+      "check": "Set Far to 0. It stands still on the screen, like the moon. For a sky, this is right.",
       "mistakes": [
         {
-          "problem": "Keys aren't added.",
-          "fix": "Select the AnimationPlayer first so the key icons appear."
+          "problem": "There is a gap between two copies.",
+          "fix": "Repeat Size has to be exactly the width of the picture, here 960."
+        },
+        {
+          "problem": "The trees seem to be behind the hills.",
+          "fix": "The order in the Scene dock decides what is in front. Far comes first, and Trees comes last."
         }
       ]
     }
@@ -244,37 +112,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Which pose comes right before take-off?",
-      "options": ["Anticipation (a crouch)", "Landing", "Peak"],
+      "prompt": "A cloud is even further away than the mountains, which have 0.2. Which Scroll Scale fits?",
+      "options": ["0.1", "0.6", "1.2"],
       "correct": 0,
-      "explanation": "Anticipation prepares the viewer for the movement.",
+      "explanation": "The further away something is, the slower it moves over the screen.",
       "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Flipbook?",
+      "prompt": "In Godot, where do you find Parallax2D?",
       "options": [
-        "Content Browser ▸ Right-click sprites ▸ Create Flipbook",
-        "Unreal Project Browser ▸ Games ▸ Third Person",
-        "Components ▸ Add ▸ Spring Arm"
+        "Script ▸ main.gd ▸ create_tween",
+        "Inspector ▸ Transform ▸ Position ▸ Key",
+        "Inspector ▸ Parallax2D ▸ Scroll Scale"
       ],
-      "correct": 0,
-      "explanation": "Unreal: Content Browser ▸ Right-click sprites ▸ Create Flipbook. It is in the Flipbook editor.",
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Parallax2D ▸ Scroll Scale. It is in the Inspector.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unity steps in order.",
+      "prompt": "Put these Godot steps in order.",
       "options": [
-        "Select the player and open the Animation window.",
-        "Click Create and save Jump.anim.",
-        "Press Record, then set a sprite or transform at 0, 0.1, 0.3 and 0.5 s.",
-        "Press Play in the Animation window."
+        "Press F6. The camera moves, but everything moves like one sheet of paper, and it ends at the side.",
+        "Select Far, and set Scroll Scale to 0.2. The mountains now move with a fifth of the speed.",
+        "Open Repeat, and set the first number of Repeat Size to 960, the width of the picture.",
+        "Do the same for Hills with 0.45, and for Trees with 0.75."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Select the player and open the Animation window. 2. Click Create and save Jump.anim. 3. Press Record, then set a sprite or transform at 0, 0.1, 0.3 and 0.5 s. 4. Press Play in the Animation window.",
+      "explanation": "In Godot: 1. Press F6. The camera moves, but everything moves like one sheet of paper, and it ends at the side. 2. Select Far, and set Scroll Scale to 0.2. The mountains now move with a fifth of the speed. 3. Open Repeat, and set the first number of Repeat Size to 960, the width of the picture. 4. Do the same for Hills with 0.45, and for Trees with 0.75.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/2d-game-art-animation-2-s1.zip"
 }

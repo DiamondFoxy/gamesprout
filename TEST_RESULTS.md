@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,246 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,263 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,432 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,456 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**2D Game Art & Animation** (checkpoint 095)
+
+- Pictures from the start to the end of all 16 videos were looked at, and all files were decoded without a fault. Two were made again. In lesson 6, the wrong bone was chosen, because the list had moved. In lesson 7, the recording stopped twice: Godot 4.8 has three kinds of repeating, and one click chose “back and forth”. The text now says that it takes two clicks.
+- The first build stopped, because the videos stood in the list of another program. The test script now stops at once when a build fails.
+- The quick browser tests found a test that expected the final project to be visible without the paid plan. The unit tests found one that took the first task and expected Unity in it. Both tests were corrected, not the app.
+- After that, the full browser run passed with all 1,456 tests at the first try, and so did the check of the real Windows app.
+- Not tested: other versions of Godot, and drawing with a pen.
 
 **Intro to Pixel Art** (checkpoint 094)
 
