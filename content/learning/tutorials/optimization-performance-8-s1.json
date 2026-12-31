@@ -1,0 +1,207 @@
+{
+  "id": "optimization-performance-8-s1",
+  "kind": "tutorial",
+  "title": "Guards and quality: A guard for the speed",
+  "parent": "optimization-performance-8",
+  "order": 1,
+  "what": {
+    "goal": "Write two rules with limits into the test, so that you notice when the game gets slow again.",
+    "why": "Games get slow in small steps, over months. A rule finds it on the same day.",
+    "result": "Two green lines below the test, and a red one when somebody forgets what nobody sees.",
+    "image": "/learning/tasks/optimization-performance-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "rules",
+      "breadcrumb": [["Explorer", "test.js", "rules"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-8-s1-5.jpg",
+      "notes": "Teams let such a test run by itself after each change. When it gets red, the change is known, and the search is short.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement",
+      "highlight": [
+        {
+          "label": "The rules",
+          "box": [33.36, 52.64, 62.42, 39.72]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "In bees.js, count how often two bees are compared.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-8-s1-1.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "let asked = 0; // How often two bees were compared\nfunction push(a, b) {\n  asked += 1;"
+          },
+          "highlight": [
+            {
+              "label": "bees.js",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s1-2.jpg",
+              "caption": ["Count"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s1-3.jpg",
+              "caption": ["Count"]
+            }
+          ]
+        },
+        {
+          "action": "In test.js, add the rules at the end. Each one has a name, a value and a limit.",
+          "where": "Explorer ▸ test.js",
+          "image": "/learning/photo/vscode/optimization-performance-8-s1-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// The rules that must always hold\nconst rules = [\n  [\"Comparisons in one step\", asked / 300, 6000],\n  [\"Milliseconds in one step\", all, 8],\n];\nfor (const [name, value, limit] of rules) {\n  const line = document.createElement(\"p\");\n  const good = value <= limit;\n  line.className = good ? \"good\" : \"bad\";\n  line.textContent = `${good ? \"✓\" : \"✗\"} ${name}: ${value.toFixed(1)}, at most ${limit}`;\n  document.body.append(line);\n}"
+          },
+          "highlight": [
+            {
+              "label": "test.js",
+              "box": [4.14, 37.78, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s1-5.jpg",
+              "caption": ["The rules"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and open test.html.",
+          "where": "Explorer ▸ test.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-8-s1-6.jpg",
+          "see": "Two green lines.",
+          "highlight": [
+            {
+              "label": "test.html",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s1-7.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        },
+        {
+          "action": "Now break something: in bees.js, write const near = bees without the filter, and load the test again.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-8-s1-8.jpg",
+          "see": "The comparisons are far above their limit, and the line is red. On a fast computer, the time is still fine.",
+          "highlight": [
+            {
+              "label": "bees.js",
+              "box": [27.58, 5, 7.58, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s1-9.jpg",
+              "caption": ["A mistake"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s1-10.jpg",
+              "caption": ["Speed test"]
+            }
+          ]
+        },
+        {
+          "action": "Put the filter back, and look at the test once more.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-8-s1-12.jpg",
+          "highlight": [
+            {
+              "label": "bees.js",
+              "box": [27.58, 5, 7.58, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s1-13.jpg",
+              "caption": ["Right again"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s1-14.jpg",
+              "caption": ["Speed test"]
+            }
+          ]
+        }
+      ],
+      "check": "The comparisons are the same number on every computer. The milliseconds are not. Which rule can you trust more?",
+      "mistakes": [
+        {
+          "problem": "The rule with the milliseconds is red on a slow computer.",
+          "fix": "Choose the limit for the weakest computer that you support, and measure there."
+        },
+        {
+          "problem": "The limit is exactly today's value.",
+          "fix": "Then every small change makes it red, and soon nobody looks any more. Leave some room."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the test count comparisons, and not only time?",
+      "options": [
+        "The number is the same on every computer and in every run",
+        "Counting is faster than a clock",
+        "Time cannot be measured in a test"
+      ],
+      "correct": 0,
+      "explanation": "Time depends on the computer and on other programs. The number of comparisons depends only on your code.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find rules?",
+      "options": [
+        "Explorer ▸ test.js ▸ rules",
+        "Explorer ▸ index.html ▸ video",
+        "Explorer ▸ lantern-moth.html ▸ h2"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ test.js ▸ rules. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "In bees.js, count how often two bees are compared.",
+        "In test.js, add the rules at the end. Each one has a name, a value and a limit.",
+        "Save, and open test.html.",
+        "Now break something: in bees.js, write const near = bees without the filter, and load the test again."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. In bees.js, count how often two bees are compared. 2. In test.js, add the rules at the end. Each one has a name, a value and a limit. 3. Save, and open test.html. 4. Now break something: in bees.js, write const near = bees without the filter, and load the test again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-performance-8-s1.zip"
+}

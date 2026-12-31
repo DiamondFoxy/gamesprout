@@ -1,0 +1,186 @@
+{
+  "id": "optimization-performance-5-s2",
+  "kind": "tutorial",
+  "title": "Large jobs in small bites: A large job in small bites",
+  "parent": "optimization-performance-5",
+  "order": 2,
+  "what": {
+    "goal": "Calculate the ground row by row, one in each step, instead of everything at once.",
+    "why": "Once in every second, the whole ground is made new. That was the pause that you found in the first lesson.",
+    "result": "Worst of 100 comes close to Usual.",
+    "image": "/learning/tasks/optimization-performance-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "growGround",
+      "breadcrumb": [["Explorer", "bees.js", "growGround"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-5-s2-1.jpg",
+      "notes": "The work is not less. It is only shared, and that is enough against a pause.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+      "highlight": [
+        {
+          "label": "index.html",
+          "box": [4.14, 22.5, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open index.html, and compare Usual with Worst of 100.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-5-s2-1.jpg",
+          "see": "makeGround is in the list, and only runs in one of 60 pictures.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s2-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s2-3.jpg",
+              "caption": ["All at once"]
+            }
+          ]
+        },
+        {
+          "action": "In bees.js, replace makeGround. At the start, all rows are made once. Later, growGround makes one row, and remembers which one is next.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-5-s2-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "for (let y = 0; y < HIGH / SQUARE; y++) makeRow(y);\nlet row = 0;\n// One row in each step. After the last row, it begins again.\nfunction growGround() {\n  makeRow(row);\n  row = (row + 1) % ground.length;\n}"
+          },
+          "highlight": [
+            {
+              "label": "bees.js",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s2-5.jpg",
+              "caption": ["One row"]
+            }
+          ]
+        },
+        {
+          "action": "In step.js, take out the line with 60, and call growGround in each step.",
+          "where": "Explorer ▸ step.js",
+          "image": "/learning/photo/vscode/optimization-performance-5-s2-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function step() {\n  steps += 1;\n  measure(growGround);\n  measure(think);\n  measure(keepApart);\n  measure(moveBees);\n  measure(moveSparks);\n}"
+          },
+          "highlight": [
+            {
+              "label": "step.js",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s2-7.jpg",
+              "caption": ["A small bite"]
+            }
+          ]
+        },
+        {
+          "action": "Save both files, and load index.html again.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/optimization-performance-5-s2-8.jpg",
+          "see": "Both numbers are closer together.",
+          "highlight": [
+            {
+              "label": "Busy Meadow",
+              "box": [27.58, 5, 10.78, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s2-9.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s2-10.jpg",
+              "caption": ["A small bite"]
+            }
+          ]
+        }
+      ],
+      "check": "How long does it take until the whole ground is new? There are 72 rows, and 60 steps in a second.",
+      "mistakes": [
+        {
+          "problem": "ground[y] is undefined.",
+          "fix": "The first loop is missing. Everything has to be there before the first picture."
+        },
+        {
+          "problem": "The ground changes in stripes.",
+          "fix": "That is the price. Here nobody sees it. If it matters, calculate a new list in bites, and swap both at the end."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A path takes 40 ms to calculate, and the budget is 16 ms. What helps?",
+      "options": [
+        "Calculate a part of it in each step, and let the enemy wait for the end",
+        "Calculate it in the picture in which the enemy appears",
+        "Show the average instead of the worst time"
+      ],
+      "correct": 0,
+      "explanation": "An enemy may think for half a second. A game that stops may not.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find growGround?",
+      "options": [
+        "View ▸ Command Palette",
+        "File ▸ Open Folder",
+        "Explorer ▸ bees.js ▸ growGround"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ bees.js ▸ growGround. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open index.html, and compare Usual with Worst of 100.",
+        "In bees.js, replace makeGround. At the start, all rows are made once. Later, growGround makes one row, and remembers which one is next.",
+        "In step.js, take out the line with 60, and call growGround in each step.",
+        "Save both files, and load index.html again."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open index.html, and compare Usual with Worst of 100. 2. In bees.js, replace makeGround. At the start, all rows are made once. Later, growGround makes one row, and remembers which one is next. 3. In step.js, take out the line with 60, and call growGround in each step. 4. Save both files, and load index.html again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-performance-5-s2.zip"
+}

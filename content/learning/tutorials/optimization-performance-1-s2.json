@@ -1,342 +1,137 @@
 {
   "id": "optimization-performance-1-s2",
   "kind": "tutorial",
-  "title": "Measure a baseline: Test and improve",
+  "title": "A budget and its worst moments: The worst moments",
   "parent": "optimization-performance-1",
   "order": 2,
   "what": {
-    "goal": "Test your “measure a baseline” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested measure a baseline result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/profiler.jpg",
+    "goal": "Collect the last 300 times, and show the usual one and the bad ones.",
+    "why": "An average hides single long pictures. But players feel exactly those: the game hangs for a moment.",
+    "result": "Three lines: usual, worst of 100, and the budget.",
+    "image": "/learning/tasks/optimization-performance-1-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Measure a baseline: Measure a baseline"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no profiler. Closest alternative: play your busiest scene and note if it ever stutters.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
+      "name": "sort",
+      "breadcrumb": [["Explorer", "meter.js", "report"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-1-s2-1.jpg",
+      "notes": "The value in the middle is called the median. The other one is the 99th percentile. Many games also call it the “1% low”.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "index.html",
+          "box": [4.14, 22.5, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You have a written baseline.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open index.html, and look at the bees for some seconds.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-1-s2-1.jpg",
+          "see": "About every second, they stop for a moment. The number hardly shows it.",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-1-s2-2.jpg",
+              "caption": ["Open in Integrated Browser"]
             }
           ]
         },
         {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "In meter.js, replace usual by a list with the last 300 times.",
+          "where": "Explorer ▸ meter.js",
+          "image": "/learning/photo/vscode/optimization-performance-1-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const times = [];\n\nfunction note(ms) {\n  times.push(ms);\n  if (times.length > 300) times.shift();\n  if (steps % 30 === 0) report();\n}"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "meter.js",
+              "box": [4.14, 25.56, 22.66, 3.06]
             }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "You have a written baseline.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "image": "/learning/photo/vscode/optimization-performance-1-s2-4.jpg",
+              "caption": ["A list"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
+              "image": "/learning/photo/vscode/optimization-performance-1-s2-5.jpg",
+              "caption": ["A list"]
+            }
+          ]
+        },
+        {
+          "action": "Add report. It sorts a copy of the list. The value in the middle is usual, and 99 of 100 pictures are faster than the last value.",
+          "where": "Explorer ▸ meter.js",
+          "image": "/learning/photo/vscode/optimization-performance-1-s2-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Sorted from short to long: the middle is usual, and the end is bad.\nfunction report() {\n  const sorted = [...times].sort((a, b) => a - b);\n  const at = (part) => sorted[Math.floor(sorted.length * part)].toFixed(1);\n  panel.textContent = `Usual: ${at(0.5)} ms\nWorst of 100: ${at(0.99)} ms\nBudget: ${BUDGET.toFixed(1)} ms`;\n}"
+          },
+          "highlight": [
+            {
+              "label": "Sorted",
+              "box": [33.36, 43.06, 51.56, 27.5]
+            }
+          ]
+        },
+        {
+          "action": "Save, load the page again, and wait five seconds.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/optimization-performance-1-s2-7.jpg",
+          "see": "Worst of 100 is clearly higher than Usual.",
+          "highlight": [
+            {
+              "label": "Busy Meadow",
+              "box": [27.58, 5, 10.78, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-1-s2-8.jpg",
+              "caption": ["Reload"]
             },
             {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Profiler ▸ CPU Usage.",
-          "where": "Profiler ▸ CPU Usage",
-          "image": "/learning/photo/unity/profiler.jpg",
-          "highlight": [
-            {
-              "label": "Profiler",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "image": "/learning/photo/vscode/optimization-performance-1-s2-9.jpg",
+              "caption": ["Usual and worst"]
             }
           ]
         }
       ],
-      "check": "You have a written baseline.",
+      "check": "Which of both numbers changes when you open another program at the same time?",
       "mistakes": [
         {
-          "problem": "Measuring in the Editor only.",
-          "fix": "Confirm with a development build."
+          "problem": "The times are sorted wrongly.",
+          "fix": "sort needs (a, b) => a - b. Without it, JavaScript sorts numbers like words, and 10 comes before 9."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You have a written baseline.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "You have a written baseline.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Viewport.",
-          "where": "Viewport",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "You have a written baseline.",
-      "mistakes": [
-        {
-          "problem": "Editor overhead.",
-          "fix": "Use Standalone Game for cleaner numbers."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You have a written baseline.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "You have a written baseline."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Profiler graph.",
-          "where": "Profiler graph",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "You have a written baseline.",
-      "mistakes": [
-        {
-          "problem": "Profiling a quiet scene.",
-          "fix": "Profile the busiest moment."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The pauses are gone from the list.",
+          "fix": "Without the three points, sort changes the list itself, and shift throws away the shortest time."
         }
       ]
     }
@@ -344,41 +139,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “measure a baseline” works?",
+      "prompt": "99 pictures take 10 ms, and one takes 200 ms. What does the player notice?",
       "options": [
-        "Profiling a quiet scene.",
-        "You have a written baseline.",
-        "player.tscn has the body with sprite and shape children, and no warning icon."
+        "One clear stop, although the average is only about 12 ms",
+        "Nothing, because the average is fine",
+        "That all pictures are a little slower"
       ],
-      "correct": 1,
-      "explanation": "Expected result: You have a written baseline.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
-      "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play"
-      ],
-      "correct": 2,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
+      "correct": 0,
+      "explanation": "So always look at the worst moments, too.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In VS Code, where do you find sort?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Explorer ▸ test.md ▸ Open Preview",
+        "Explorer ▸ game ▸ CHANGELOG.md",
+        "Explorer ▸ meter.js ▸ report"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ meter.js ▸ report. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open index.html, and look at the bees for some seconds.",
+        "In meter.js, replace usual by a list with the last 300 times.",
+        "Add report. It sorts a copy of the list. The value in the middle is usual, and 99 of 100 pictures are faster than the last value.",
+        "Save, load the page again, and wait five seconds."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Open index.html, and look at the bees for some seconds. 2. In meter.js, replace usual by a list with the last 300 times. 3. Add report. It sorts a copy of the list. The value in the middle is usual, and 99 of 100 pictures are faster than the last value. 4. Save, load the page again, and wait five seconds.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/optimization-performance-1-s2.zip"
 }

@@ -1,246 +1,159 @@
 {
   "id": "optimization-performance-3-s1",
   "kind": "tutorial",
-  "title": "Reduce allocations: Reduce allocations",
+  "title": "Fewer questions: Ask only the neighbors",
   "parent": "optimization-performance-3",
   "order": 1,
   "what": {
-    "goal": "Reuse bullets with an object pool instead of creating and destroying them.",
-    "why": "Creating and destroying objects every frame causes garbage-collection stutters. Pools reuse objects.",
-    "result": "Shooting that creates no new objects after warm-up.",
-    "image": "/learning/photo/unity/profiler.jpg",
+    "goal": "Sort the bees into squares, so that each one only looks at the bees near it.",
+    "why": "Each of 2,000 bees asks all 2,000 bees: that makes four million questions in every step. Nearly all answers are “far away”.",
+    "result": "The same bees with the same rules, and keepApart nearly disappears from the top of the list.",
+    "image": "/learning/tasks/optimization-performance-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Find the bottleneck"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "object pooling",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our editor has no object pooling. Closest alternative: limit Spawn with a Timer so few objects exist at once.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "ObjectPool<T>",
-      "breadcrumb": [
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ],
-        ["Window", "Analysis", "Profiler", "Memory"]
-      ],
-      "panel": "Code editor and Profiler",
-      "image": "/learning/photo/unity/profiler.jpg",
-      "notes": "",
+      "name": "squares",
+      "breadcrumb": [["Explorer", "bees.js", "keepApart"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-3-s1-1.jpg",
+      "notes": "Engines do this for you with their physics: the first, rough search is called the broad phase. Collected may change a little, because the pushes are added in another order.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Pool.ObjectPool_1.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection",
       "highlight": [
         {
-          "label": "Profiler",
-          "box": [3.48, 13.51, 93.05, 79.31]
+          "label": "test.html",
+          "box": [4.14, 34.72, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Pooling actors",
-      "breadcrumb": [
-        ["Event Graph", "Right-click", "Set Actor Hidden In Game"]
-      ],
-      "panel": "Event Graph",
-      "image": "/learning/photo/unreal/event-graph.jpg",
-      "notes": "Unreal has no general Blueprint pool; reuse actors by hiding and disabling them.",
-      "verified": false,
-      "highlight": [
-        {
-          "label": "Event Graph",
-          "box": [15.43, 8.76, 59.57, 87.07]
-        },
-        {
-          "label": "My Blueprint",
-          "box": [0, 35.34, 15.31, 38.51]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Reusing nodes",
-      "breadcrumb": [["Script editor"]],
-      "panel": "Script editor",
-      "image": "/learning/where/godot-script-editor.svg",
-      "notes": "Godot uses reference counting for most objects, but reusing nodes still avoids instantiate costs.",
-      "verified": true
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
+          "action": "Open test.html, and write down the time of keepApart.",
+          "where": "Explorer ▸ test.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-3-s1-1.jpg",
+          "see": "It is one of the two slowest parts.",
+          "highlight": [
+            {
+              "label": "test.html",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-3-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-3-s1-3.jpg",
+              "caption": ["keepApart"]
+            }
+          ]
         },
         {
-          "action": "Apply the alternative described above.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Press Play and observe.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Create a pool.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "In bees.js, replace keepApart. First, each bee goes into the list of its square. A square is 10 wide, and bees only push up to a distance of 7.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-3-s1-4.jpg",
           "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine.Pool;\n\nObjectPool<GameObject> pool;\nvoid Awake() => pool = new ObjectPool<GameObject>(\n    () => Instantiate(bullet),\n    b => b.SetActive(true),\n    b => b.SetActive(false));\n\npublic GameObject Fire() => pool.Get();\npublic void Return(GameObject b) => pool.Release(b);"
+            "lang": "javascript",
+            "text": "const CELL = 10;\nconst COLUMNS = Math.ceil(WIDE / CELL) + 1;\nconst ROWS = Math.ceil(HIGH / CELL) + 1;\nfunction keepApart() {\n  // First, each bee goes into the list of its square.\n  const squares = Array.from({ length: COLUMNS * ROWS }, () => []);\n  for (const bee of bees) squares[squareOf(bee.x, bee.y)].push(bee);\n  // Then it only asks its own square, and the eight around it.\n  for (const a of bees)\n    for (let y = -CELL; y <= CELL; y += CELL)\n      for (let x = -CELL; x <= CELL; x += CELL)\n        for (const b of squares[squareOf(a.x + x, a.y + y)] ?? []) push(a, b);\n}"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "bees.js",
+              "box": [4.14, 13.33, 22.66, 3.06]
             }
-          ]
-        },
-        {
-          "action": "Release bullets instead of destroying them.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Check GC Alloc in the Profiler while firing.",
-          "where": "Window ▸ Analysis ▸ Profiler ▸ CPU Usage ▸ GC Alloc",
-          "image": "/learning/photo/unity/profiler.jpg",
-          "highlight": [
-            {
-              "label": "Profiler",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        }
-      ],
-      "check": "GC Alloc stays at 0 while shooting after warm-up.",
-      "mistakes": [
-        {
-          "problem": "Pooled bullets keep old velocity.",
-          "fix": "Reset state in the Get callback."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Spawn 20 bullets at BeginPlay into an array.",
-          "where": "Event Graph ▸ Right-click ▸ Spawn Actor from Class",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
+              "image": "/learning/photo/vscode/optimization-performance-3-s1-5.jpg",
+              "caption": ["Squares"]
             },
             {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "image": "/learning/photo/vscode/optimization-performance-3-s1-6.jpg",
+              "caption": ["Squares"]
             }
           ]
         },
         {
-          "action": "To fire, take a hidden one, unhide and enable it.",
-          "where": "Event Graph ▸ Right-click ▸ Set Actor Hidden In Game",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "On hit, hide and disable instead of Destroy.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        }
-      ],
-      "check": "No new bullets spawn during play.",
-      "mistakes": [
-        {
-          "problem": "Hidden bullets still collide.",
-          "fix": "Also call Set Actor Enable Collision (false)."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Instantiate bullets once into an array.",
-          "where": "Script editor",
-          "image": "",
+          "action": "Add squareOf. It calculates the number of a square from a place.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-3-s1-7.jpg",
           "code": {
-            "lang": "gdscript",
-            "text": "var pool: Array[Node2D] = []\nfunc _ready():\n\tfor i in 20:\n\t\tvar b = bullet_scene.instantiate()\n\t\tb.hide(); b.set_process(false)\n\t\tadd_child(b); pool.append(b)\n\nfunc fire():\n\tfor b in pool:\n\t\tif not b.visible:\n\t\t\tb.show(); b.set_process(true); return b"
-          }
+            "lang": "javascript",
+            "text": "function squareOf(x, y) {\n  return Math.floor(y / CELL) * COLUMNS + Math.floor(x / CELL);\n}"
+          },
+          "highlight": [
+            {
+              "label": "Which square?",
+              "box": [33.36, 83.19, 43.28, 9.17]
+            }
+          ]
         },
         {
-          "action": "Hide bullets instead of queue_free().",
-          "where": "Script editor",
-          "image": ""
+          "action": "Save, and load test.html again.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/optimization-performance-3-s1-8.jpg",
+          "see": "keepApart needs only a small part of its old time.",
+          "highlight": [
+            {
+              "label": "Speed test",
+              "box": [27.58, 5, 9.3, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-3-s1-9.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-3-s1-10.jpg",
+              "caption": ["Much faster"]
+            }
+          ]
         },
         {
-          "action": "Check Object count in Monitors.",
-          "where": "Bottom panel ▸ Debugger ▸ Monitors ▸ Object",
-          "image": ""
+          "action": "Look at the meadow, too.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-3-s1-11.jpg",
+          "see": "The bees fly as before.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-3-s1-12.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
         }
       ],
-      "check": "Object count stays flat while shooting.",
+      "check": "Double the bees to 4,000, and compare. The old way needs four times as long, and the new one far less.",
       "mistakes": [
         {
-          "problem": "Hidden bullets still hit.",
-          "fix": "Disable their collision too."
+          "problem": "Some bees sit on top of each other.",
+          "fix": "The squares are smaller than the distance of a push. Then a neighbor can be two squares away."
+        },
+        {
+          "problem": "undefined is not iterable.",
+          "fix": "At the edge, there is no square. The ?? [] gives an empty list instead."
         }
       ]
     }
@@ -248,44 +161,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What does an object pool do?",
+      "prompt": "A game compares everybody with everybody. The number of enemies grows from 100 to 300. How much longer does it take?",
       "options": [
-        "Reuses objects instead of creating and destroying them",
-        "Adds water to the level",
-        "Groups sounds"
+        "About nine times as long",
+        "Three times as long",
+        "The same time"
       ],
       "correct": 0,
-      "explanation": "Reuse avoids allocation spikes.",
-      "review": 1
+      "explanation": "Three times as many enemies each ask three times as many others.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find ObjectPool<T>?",
+      "prompt": "In VS Code, where do you find squares?",
       "options": [
-        "Window ▸ Analysis ▸ Profiler",
-        "Window ▸ Analysis ▸ Profiler ▸ Memory",
-        "Window ▸ Analysis ▸ Profile Analyzer"
+        "Explorer ▸ bees.js ▸ keepApart",
+        "Right-click in the script ▸ Format Document",
+        "Source Control ▸ Initialize Repository"
       ],
-      "correct": 1,
-      "explanation": "Unity: Window ▸ Analysis ▸ Profiler ▸ Memory. It is in the Code editor and Profiler.",
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ bees.js ▸ keepApart. It is in the Explorer.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Godot steps in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Instantiate bullets once into an array.",
-        "Hide bullets instead of queue_free().",
-        "Check Object count in Monitors."
+        "Open test.html, and write down the time of keepApart.",
+        "In bees.js, replace keepApart. First, each bee goes into the list of its square. A square is 10 wide, and bees only push up to a distance of 7.",
+        "Add squareOf. It calculates the number of a square from a place.",
+        "Save, and load test.html again."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Instantiate bullets once into an array. 2. Hide bullets instead of queue_free(). 3. Check Object count in Monitors.",
+      "explanation": "In VS Code: 1. Open test.html, and write down the time of keepApart. 2. In bees.js, replace keepApart. First, each bee goes into the list of its square. A square is 10 wide, and bees only push up to a distance of 7. 3. Add squareOf. It calculates the number of a square from a place. 4. Save, and load test.html again.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Start a projectile",
-    "to": "/code-lab?track=unity&exercise=unity-5"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/optimization-performance-3-s1.zip"
 }

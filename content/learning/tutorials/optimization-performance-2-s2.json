@@ -1,342 +1,161 @@
 {
   "id": "optimization-performance-2-s2",
   "kind": "tutorial",
-  "title": "Find the bottleneck: Test and improve",
+  "title": "The slowest part: The same run every time",
   "parent": "optimization-performance-2",
   "order": 2,
   "what": {
-    "goal": "Test your “find the bottleneck” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested find the bottleneck result, plus one improvement you noted.",
-    "image": "/learning/photo/unity/profiler.jpg",
+    "goal": "Give the meadow numbers that look like chance but repeat, and build a page that tests the speed.",
+    "why": "When each run is different, you never know if your change helped, or if you were only lucky.",
+    "result": "A test page that always collects the same amount of pollen.",
+    "image": "/learning/tasks/optimization-performance-2-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Find the bottleneck: Find the bottleneck"]
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
   },
+  "engines": ["vscode"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no profiler. Closest alternative: remove half the objects and see if the game runs smoother.",
-      "verified": true
-    },
-    "unity": {
+    "vscode": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
+      "name": "test.js",
+      "breadcrumb": [["Explorer", "test.html", "Speed test"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-2-s2-1.jpg",
+      "notes": "The start number is called a seed. Roguelikes use one to build the same dungeon again.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "step.js",
+          "box": [4.14, 31.67, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
+    "vscode": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: You can describe how the idea would apply to your project.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "You can describe how the idea would apply to your project."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector.",
-          "where": "Inspector",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You can describe how the idea would apply to your project.",
-      "mistakes": [
-        {
-          "problem": "Skipping the idea.",
-          "fix": "Try it in Unity, Unreal or Godot using their tabs."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unity": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You can name the top cost and the bound side.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Look at step.js. The step has its own file now, so the game and the test can use the same one.",
+          "where": "Explorer ▸ step.js",
+          "image": "/learning/photo/vscode/optimization-performance-2-s2-1.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "step.js",
+              "box": [4.14, 31.67, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-2-s2-2.jpg",
+              "caption": ["One step"]
             }
           ]
         },
         {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "In bees.js, replace Math.random by a function of your own. It makes each number from the last one, and always begins with 7.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-2-s2-3.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Numbers that look like chance, and are the same each time\nlet seed = 7;\nfunction random() {\n  seed = (seed * 16807) % 2147483647;\n  return seed / 2147483647;\n}"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "bees.js",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-2-s2-4.jpg",
+              "caption": ["Repeats itself"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "You can name the top cost and the bound side.",
+          "action": "Make test.js. It takes 300 steps without a picture, and shows how long one of them takes.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/optimization-performance-2-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// The same 300 steps each time, without any picture\nconst panel = document.getElementById(\"panel\");\nconst parts = {};\nfunction measure(job) {\n  const began = performance.now();\n  job();\n  parts[job.name] = (parts[job.name] ?? 0) + performance.now() - began;\n}\n\nfor (let i = 0; i < 300; i++) step();\n\nconst lines = Object.entries(parts)\n  .sort((a, b) => b[1] - a[1])\n  .map(([name, ms]) => name.padEnd(12) + (ms / 300).toFixed(2).padStart(6));\nconst all = Object.values(parts).reduce((sum, ms) => sum + ms, 0) / 300;\npanel.textContent = `One step: ${all.toFixed(2)} ms\nCollected: ${collected}\n\n${lines.join(\"\\n\")}`;"
+          },
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-2-s2-6.jpg",
+              "caption": ["300 steps"]
+            }
+          ]
+        },
+        {
+          "action": "Make test.html. It loads the meadow, the step and the test, and no drawing.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/optimization-performance-2-s2-7.jpg",
+          "code": {
+            "lang": "html",
+            "text": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <title>Speed test</title>\n    <link rel=\"stylesheet\" href=\"page.css\" />\n  </head>\n  <body>\n    <pre id=\"panel\">Working …</pre>\n    <script src=\"bees.js\"></script>\n    <script src=\"step.js\"></script>\n    <script src=\"test.js\"></script>\n  </body>\n</html>"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ]
+        },
+        {
+          "action": "Save everything, and open test.html. Load it three times.",
+          "where": "Explorer ▸ test.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-2-s2-8.jpg",
+          "see": "The time changes a little, but Collected is always the same.",
+          "highlight": [
+            {
+              "label": "test.html",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-2-s2-9.jpg",
+              "caption": ["Open in Integrated Browser"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "image": "/learning/photo/vscode/optimization-performance-2-s2-10.jpg",
+              "caption": ["The first run"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Profiler ▸ CPU Usage.",
-          "where": "Profiler ▸ CPU Usage",
-          "image": "/learning/photo/unity/profiler.jpg",
-          "highlight": [
-            {
-              "label": "Profiler",
-              "box": [3.48, 13.51, 93.05, 79.31]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
+          "action": "Write down the time of one step. All later tasks are compared with it.",
+          "where": "Your notes",
+          "image": "/learning/photo/vscode/optimization-performance-2-s2-step6.jpg",
+          "caption": [
+            "Write down the time of one step. All later tasks are compared with it."
           ]
         }
       ],
-      "check": "You can name the top cost and the bound side.",
+      "check": "Change the 7 to 8. Collected is different now, but it still repeats. Put the 7 back.",
       "mistakes": [
         {
-          "problem": "Reading one frame only.",
-          "fix": "Check several slow frames."
+          "problem": "Collected changes from run to run.",
+          "fix": "Somewhere, Math.random is still used, or the test counts seconds instead of steps."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You know which side limits the frame.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "You know which side limits the frame.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in GPU Visualizer.",
-          "where": "GPU Visualizer",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "You know which side limits the frame.",
-      "mistakes": [
-        {
-          "problem": "Frame ≈ GPU but you optimise Blueprints.",
-          "fix": "Fix the GPU cost first."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: You know CPU- or GPU-bound.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "You know CPU- or GPU-bound."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Visual Profiler list.",
-          "where": "Visual Profiler list",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "You know CPU- or GPU-bound.",
-      "mistakes": [
-        {
-          "problem": "Only using the script Profiler.",
-          "fix": "Rendering costs show in the Visual Profiler."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The page stays empty for a moment.",
+          "fix": "That is right. The browser shows nothing before all 300 steps are done."
         }
       ]
     }
@@ -344,41 +163,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “find the bottleneck” works?",
+      "prompt": "Why does the test count steps, and not five seconds?",
       "options": [
-        "Only using the script Profiler.",
-        "You know CPU- or GPU-bound.",
-        "The camera orbits and stays behind walls."
+        "So that each run has exactly the same work",
+        "Because browsers cannot count seconds",
+        "Because steps are shorter than seconds"
       ],
-      "correct": 1,
-      "explanation": "Expected result: You know CPU- or GPU-bound.",
-      "review": 3
+      "correct": 0,
+      "explanation": "A slow computer would do less work in five seconds, and then nothing can be compared.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In VS Code, where do you find test.js?",
       "options": [
-        "Level Editor toolbar ▸ Play",
-        "Run bar ▸ Run Current Scene (F6)",
-        "Toolbar ▸ Play"
+        "Explorer ▸ store.js ▸ short",
+        "Explorer ▸ pictures ▸ cover.svg",
+        "Explorer ▸ test.html ▸ Speed test"
       ],
       "correct": 2,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "explanation": "VS Code: Explorer ▸ test.html ▸ Speed test. It is in the Explorer.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these VS Code steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Look at step.js. The step has its own file now, so the game and the test can use the same one.",
+        "In bees.js, replace Math.random by a function of your own. It makes each number from the last one, and always begins with 7.",
+        "Make test.js. It takes 300 steps without a picture, and shows how long one of them takes.",
+        "Make test.html. It loads the meadow, the step and the test, and no drawing."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In VS Code: 1. Look at step.js. The step has its own file now, so the game and the test can use the same one. 2. In bees.js, replace Math.random by a function of your own. It makes each number from the last one, and always begins with 7. 3. Make test.js. It takes 300 steps without a picture, and shows how long one of them takes. 4. Make test.html. It loads the meadow, the step and the test, and no drawing.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/optimization-performance-2-s2.zip"
 }

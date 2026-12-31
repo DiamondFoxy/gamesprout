@@ -5,10 +5,10 @@ Run on 31 December 2026, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory an
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,263 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,280 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,456 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,478 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Optimization & Performance** (checkpoint 096)
+
+- Pictures from all 16 videos were looked at, and all files were decoded without a fault. The first recordings had mistakes: eleven files were larger than 5 MB, because thousands of bees move, and in two videos the yellow frame marked lines below the visible part of the page. The recorder now fits large files, and rolls to the lines first.
+- One claim was wrong. Lists that are used again did not make the step shorter in two of four measurements, so the lesson now says that the time stays about the same, and what the real gain is.
+- The unit tests found that the right answer was too often the longest one. Wrong answers of the new course were made as long as the right ones, and the limit of the test stays.
+- After that, the full browser run passed with all 1,478 tests at the first try, and so did the check of the real Windows app.
+- Not tested: the speed on a slow computer or on a phone. The slow computer in the last lesson is only pretended.
 
 **2D Game Art & Animation** (checkpoint 095)
 

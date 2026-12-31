@@ -1,0 +1,180 @@
+{
+  "id": "optimization-performance-6-s1",
+  "kind": "tutorial",
+  "title": "Draw once: Draw once, copy often",
+  "parent": "optimization-performance-6",
+  "order": 1,
+  "what": {
+    "goal": "Draw one bee into a small picture of its own, and copy it 2,000 times.",
+    "why": "Each bee has two wings, a body and two stripes. That makes thousands of shapes, and all bees look the same.",
+    "result": "The same bees, and drawBees takes less time.",
+    "image": "/learning/tasks/optimization-performance-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "drawImage",
+      "breadcrumb": [["Explorer", "draw.js", "stamp"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-6-s1-1.jpg",
+      "notes": "Each engine has this idea: sprites, texture atlases and baked light are all work that was done before the game.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas",
+      "highlight": [
+        {
+          "label": "index.html",
+          "box": [4.14, 22.5, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open index.html, and write down the time of drawBees.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-6-s1-1.jpg",
+          "see": "Now that the steps are fast, drawing is at the top of the list.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s1-3.jpg",
+              "caption": ["drawBees"]
+            }
+          ]
+        },
+        {
+          "action": "In draw.js, make a small canvas below drawBees, and draw one bee into it.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-6-s1-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// One bee is drawn into a picture of its own, and then copied.\nconst stamp = document.createElement(\"canvas\");\nstamp.width = 12;\nstamp.height = 12;\ndrawBee(stamp.getContext(\"2d\"), 6, 7);"
+          },
+          "highlight": [
+            {
+              "label": "draw.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s1-5.jpg",
+              "caption": ["One bee"]
+            }
+          ]
+        },
+        {
+          "action": "In drawBees, copy the picture for each bee. The 6 and the 7 are the middle of the bee in it.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-6-s1-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function drawBees() {\n  for (const bee of bees) pen.drawImage(stamp, bee.x - 6, bee.y - 7);\n}"
+          },
+          "highlight": [
+            {
+              "label": "A copy",
+              "box": [33.36, 67.92, 47.42, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save, and load the page again.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/optimization-performance-6-s1-7.jpg",
+          "see": "The bees look the same, and drawBees is faster.",
+          "highlight": [
+            {
+              "label": "Busy Meadow",
+              "box": [27.58, 5, 10.78, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s1-8.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s1-9.jpg",
+              "caption": ["Faster"]
+            }
+          ]
+        }
+      ],
+      "check": "Change the color of the body in drawBee. All bees change, because all are copies.",
+      "mistakes": [
+        {
+          "problem": "The wings are cut off.",
+          "fix": "The small canvas is too small, or the bee is not in its middle."
+        },
+        {
+          "problem": "Nothing got faster, because I draw the stamp in drawBees.",
+          "fix": "The stamp has to be made once, outside of the function."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "When does a finished picture not help?",
+      "options": [
+        "When each thing looks different in every moment",
+        "When there are more than 1,000 copies",
+        "When the picture is small"
+      ],
+      "correct": 0,
+      "explanation": "Then each copy would need a new picture, and nothing is saved.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find drawImage?",
+      "options": [
+        "Explorer ▸ draw.js ▸ stamp",
+        "Explorer ▸ engine ▸ pictures.js",
+        "Explorer ▸ engine ▸ touch.js"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ draw.js ▸ stamp. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open index.html, and write down the time of drawBees.",
+        "In draw.js, make a small canvas below drawBees, and draw one bee into it.",
+        "In drawBees, copy the picture for each bee. The 6 and the 7 are the middle of the bee in it.",
+        "Save, and load the page again."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open index.html, and write down the time of drawBees. 2. In draw.js, make a small canvas below drawBees, and draw one bee into it. 3. In drawBees, copy the picture for each bee. The 6 and the 7 are the middle of the bee in it. 4. Save, and load the page again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-performance-6-s1.zip"
+}

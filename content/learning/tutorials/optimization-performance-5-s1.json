@@ -1,0 +1,176 @@
+{
+  "id": "optimization-performance-5-s1",
+  "kind": "tutorial",
+  "title": "Large jobs in small bites: Everybody thinks, but not at once",
+  "parent": "optimization-performance-5",
+  "order": 1,
+  "what": {
+    "goal": "Let only one of eight bees look for a flower in each step.",
+    "why": "Nobody sees whether a bee decides now or a tenth of a second later. But the computer does.",
+    "result": "think takes about an eighth of its time, and the meadow looks the same.",
+    "image": "/learning/tasks/optimization-performance-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "GROUPS",
+      "breadcrumb": [["Explorer", "bees.js", "think"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-5-s1-1.jpg",
+      "notes": "This is the first change that also changes the rules a little. Always decide whether the player would notice it.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder",
+      "highlight": [
+        {
+          "label": "test.html",
+          "box": [4.14, 34.72, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "In bees.js, change the loop in think. It begins at another bee in each step, and always jumps by eight.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-5-s1-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "const GROUPS = 8;\nfunction think() {\n  // Only one of eight bees thinks in this step. The next ones follow in the next step.\n  for (let i = steps % GROUPS; i < bees.length; i += GROUPS) {\n    const bee = bees[i];"
+          },
+          "highlight": [
+            {
+              "label": "bees.js",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s1-5.jpg",
+              "caption": ["One of eight"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s1-6.jpg",
+              "caption": ["One of eight"]
+            }
+          ]
+        },
+        {
+          "action": "Read it with numbers: step 0 takes the bees 0, 8 and 16, and step 1 takes 1, 9 and 17. After eight steps, everybody had a turn.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-5-s1-7.jpg",
+          "highlight": [
+            {
+              "label": "Takes turns",
+              "box": [33.36, 83.19, 42.58, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Save, and open test.html.",
+          "where": "Explorer ▸ test.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-5-s1-8.jpg",
+          "see": "think is much faster. Collected is a little lower, because hungry bees wait a moment.",
+          "highlight": [
+            {
+              "label": "Speed test",
+              "box": [27.58, 5, 9.3, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s1-9.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s1-10.jpg",
+              "caption": ["Much faster"]
+            }
+          ]
+        },
+        {
+          "action": "Open index.html.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-5-s1-11.jpg",
+          "see": "Can you see a difference?",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-5-s1-12.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "Set GROUPS to 120. Now some bees wait for two seconds, and you see it. Look for the highest number that nobody notices.",
+      "mistakes": [
+        {
+          "problem": "Only some bees ever move.",
+          "fix": "The loop always begins at 0. It needs steps % GROUPS."
+        },
+        {
+          "problem": "All bees think in the same step, and then there is a pause.",
+          "fix": "if (steps % 8 === 0) around the loop does that. The work must be shared, not only be done less often."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which work must be done in every step?",
+      "options": [
+        "Moving the hero that the player steers",
+        "Looking for a new target",
+        "Updating a small map in the corner"
+      ],
+      "correct": 0,
+      "explanation": "Players feel a late answer to a key at once. The others may wait.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find GROUPS?",
+      "options": [
+        "Explorer ▸ bees.js ▸ think",
+        "Explorer ▸ engine ▸ editor.js",
+        "View ▸ Command Palette"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ bees.js ▸ think. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "In bees.js, change the loop in think. It begins at another bee in each step, and always jumps by eight.",
+        "Read it with numbers: step 0 takes the bees 0, 8 and 16, and step 1 takes 1, 9 and 17. After eight steps, everybody had a turn.",
+        "Save, and open test.html.",
+        "Open index.html."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. In bees.js, change the loop in think. It begins at another bee in each step, and always jumps by eight. 2. Read it with numbers: step 0 takes the bees 0, 8 and 16, and step 1 takes 1, 9 and 17. After eight steps, everybody had a turn. 3. Save, and open test.html. 4. Open index.html.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-performance-5-s1.zip"
+}

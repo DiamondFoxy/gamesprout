@@ -1,0 +1,56 @@
+intro: A meadow with 2,000 bees stops for a moment every second. In this course, you find out why, and make it fast: with a clock, a list of the slowest parts, and small changes that you prove with numbers. In the end, it has 12,000 bees and looks after its own speed. You write plain JavaScript in Visual Studio Code, and the ways of thinking fit every engine.
+learn: Measure the work of a picture, and find the worst moments | Find the slowest part, and prove each change with a test that repeats | Ask fewer questions, and use things again instead of making new ones | Share large jobs over many steps, and draw things only once | Skip what nobody sees, without breaking the rules | Guard the speed with limits, and adapt the beauty to the computer
+need: A computer with Windows, macOS or Linux | Visual Studio Code, which is free. Nothing else has to be installed | The project of each task, which you download above the steps
+before: You can read functions, lists and loops. Build Your Own Engine or GDScript for Beginners teaches them | For draw calls, textures and detail levels in an engine, take Optimization in Godot afterwards
+# Numbers instead of guesses | 1-2 | bottleneck | frame-time, frame-rate, bottleneck, profiler, seed
+what: A picture has a budget of time. A clock tells how much of it is used, and a list tells by whom. A test with a fixed seed makes two runs equal.
+when: Measure before every change, and again after it. Without the first number, the second one says nothing.
+how: Take the usual time and one of the worst times. Measure each part alone, and begin with the slowest one. Count steps in a test, and not seconds.
+stuck: Two runs have different results? Look for chance and for clocks in the rules. The parts do not add up? Something is not measured yet.
+fast: Take a part of 1 millisecond out of 20, and you gain at most 1. Leave it alone.
+sum: Milliseconds are easier to add than pictures per second | One long picture is felt, and an average hides it | Equal runs make changes comparable
+work: Take a game or a page of your own, and write down its three slowest parts. Guess first.
+# Less work, less rubbish | 3-4 | spatial-partitioning | spatial-partitioning, for-loop, garbage-collection, object-pool, array
+what: Most time is won by not asking: only neighbors, only hungry bees, only full flowers. What is made once does not have to be cleaned up later.
+when: Look at loops inside of loops first. Look for new lists and objects in everything that runs in each step.
+how: Sort things into squares, and only ask the squares near them. Put cheap questions before expensive ones. Empty lists, and take things out of a pool.
+stuck: Neighbors are missed? The squares are smaller than the distance that counts. A thing from the pool acts strangely? One of its old values is still there.
+fast: Compare the squares of distances. The root is only needed when somebody has to know the distance.
+sum: Twice as many bees make four times as many pairs | The cheapest question comes first | A result that stays the same proves that nothing broke
+work: Find a loop inside of a loop in a project of yours. Write down how many rounds it has now, and with three times as many things.
+# Later, and only once | 5-6 | modulo | modulo, optimization, canvas, sprite
+what: Not all work has to be done now. Groups take turns, large jobs are cut into bites, and finished pictures are kept.
+when: Share work that nobody misses for some steps. Keep a picture when it changes less often than it is shown.
+how: Let a loop begin at another place in each step, and jump. Remember the row that is next. Draw into a canvas of your own, and copy it.
+stuck: Everything still happens in the same step? Then it is only done less often, and not shared. An old picture stays? Something changed, and nobody painted it again.
+fast: Answers to the player never wait. Everything else can ask how late is too late.
+sum: Sharing helps against pauses, even if the work stays the same | One of eight in each step is enough for thinking | Paint what is new, and copy the rest
+work: Write a list of ten things that your game does in every picture. Which three could take turns?
+# Unseen, and guarded | 7-8 | frustum-culling | culling, camera, unit-test, regression
+what: What is outside of the view is not drawn, and may follow simpler rules. Limits in a test tell you when the game gets slow again.
+when: Begin with this when the world is larger than the view. Write the limits as soon as the game is fast enough.
+how: Ask whether a thing is in the view, with some space around it. Count work that is the same on every computer. Let the game lower its beauty, and never its rules.
+stuck: Things jump into the picture? The space around the view is too small. The quality jumps up and down? The two limits are too close.
+fast: Count comparisons as well as time. The number is the same for everybody in your team.
+sum: The world goes on where nobody looks, only simpler | A limit with some room finds real mistakes | Shadows may go, enemies may not
+work: Write three limits for a game of yours: one for time, one for a count, and one for the size of a file.
+? A game has to show 60 pictures in a second. How long may the work for one take? | About 16.7 milliseconds | Exactly 60 milliseconds | About 6 milliseconds | 1000 milliseconds divided by 60. | 1
+? The usual time is 8 ms, and the worst of 100 is 45 ms. What does the player feel? | Small stops about every two seconds | A game that is slow all the time | Nothing, because the usual time is fine | At 60 pictures in a second, one of 100 comes about every 1.7 seconds. | 1
+? Your list says: think 9 ms, moveBees 0.1 ms. What do you change first? | think | moveBees | Both at the same time | Even a moveBees without any time would save only 0.1 ms. | 2
+? Why does the meadow have its own function for chance? | So that each run has the same bees in the same places | Because Math.random is too slow for 2,000 bees in a step | So that the bees fly in straight lines | Only equal runs can be compared. | 2
+? 1,000 things compare each other. How many questions are that? | One million | 2,000 | 10,000 | 1,000 times 1,000. | 3
+? Bees push each other up to a distance of 7. How wide must a square be, when you ask the nine squares around a bee? | At least 7 | Exactly 3 | At most 5 | Then no neighbor can be further away than the next square. | 3
+? Which two distances can you compare without a root? | Any two, when you compare their squares | Only two that are equal | None, a distance always needs its root | The larger distance also has the larger square. | 3
+? A list is made and thrown away in each step. What is the danger? | The computer cleans up in the middle of the game | The list keeps its old values until the next step begins | The game needs a faster disk | This can take time in a bad moment. | 4
+? A bullet from a pool is used again. It flies in the wrong direction. Why? | It still has its old direction | The pool has too many bullets | Pools only work for dust | All values must be set again. | 4
+? 60 enemies take turns in groups of ten steps. How many think in one step? | 6 | 10 | 60 | 60 divided by 10. | 5
+? A job of 30 ms is shared over 30 steps. What is better now? | The worst moment | The sum of the work | The result | The work is the same, but no single picture is long. | 5
+? When do you paint the ground again? | When a part of it has changed, and only this part | In each picture, because the bees move over it | Never | The rest is copied from the finished picture. | 6
+? What does the player see when things outside of the view are not drawn? | Exactly the same picture | Fewer enemies than before | A smaller world | That is why it is such a good change. | 7
+? Which rule may be simpler far away from the player? | Keeping a small distance to others | Whether a door is locked | How much life an enemy still has left | Nobody can notice it later. | 7
+? A test has the limit 6,000, and the value is 3,300. Why is there room between them? | Small changes should not make it red | The test still needs some more rules | The clock is not exact | A test that is always red is ignored. | 8
+? The game takes shadows away on a slow computer. Why not some of the enemies? | The game would be easier for some players than for others | Enemies need no time, because they are only small pictures | Shadows are not beautiful | Quality may change the look, but never the rules. | 8
+project: Make your own game fast | optimization-performance-8-s2
+brief: Take a game or a page that you wrote, or fill the meadow with something of your own: fish, cars, falling leaves. Bring it to at least four times as many things at the same speed, and prove it.
+must: A page with the usual time, the worst of 100 and the time of each part | A test that repeats itself exactly, with a seed | A table with one row for each change: what, before, after | At least one change that asks fewer questions | At least one change that uses things again | At least one change that shares work or draws only once | Nothing outside of the view is drawn | Two limits in the test, and one of them counts instead of measuring time | At least four times as many things as in the beginning, inside of the budget
+extra: Try a slower computer or a phone, and write down its numbers | A menu in which players choose the quality | One change that made it slower, and why

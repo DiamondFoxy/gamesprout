@@ -5,6 +5,14 @@ import { existsSync } from "node:fs";
 import { diagrams } from "../art/make-terms.mjs";
 
 const courses = {
+  "optimization-performance": {
+    profiler: "2-s1",
+    "object-pool": "4-s2",
+    "garbage-collection": "4-s1",
+    culling: "7-s1",
+    optimization: "3-s1",
+    regression: "8-s1",
+  },
   "2d-game-art-animation": {
     pivot: "3-s2",
     keyframe: "4-s1",

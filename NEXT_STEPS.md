@@ -6,9 +6,9 @@ On 31 December 2026, the owner gave a new, large brief: [UPDATE_BRIEF.md](UPDATE
 
 ## Exact next task
 
-Complete the course Optimization & Performance. It is not complete. It is planned in plain JavaScript in Visual Studio Code, so nothing has to be downloaded.
+Complete the course Multiplayer Basics. It is not complete. It is planned in plain JavaScript in Visual Studio Code, so nothing has to be downloaded.
 
-1. Optimization in Godot teaches drawing: draw calls, textures and detail levels. So this course teaches the side of the code for every engine: a budget, the worst moments, a test that repeats, fewer questions, pools, shared work, finished pictures, culling, limits and automatic quality.
+1. Multiplayer in Godot teaches a real network in one engine. So this course teaches the ideas for every engine, with two players and a server in one page and messages that can be seen: who decides, checks, the ping, lost messages, a buffer, prediction, correction, fair hits, coming back, and a test in a bad network. Its lessons 5 to 8 have tested steps for Unity. Keep them for a course about Unity.
 2. Record the videos with English and Arabic subtitles, and make the projects to download.
 3. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`, and run `node scripts/art/make-terms.mjs` before the build when there is a new diagram.
 4. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program. The course Your First Game Jam, for the category Publishing, needs them, too. With them and the Android tools, Otter Run from Mobile Game Development could become a real app.
@@ -27,4 +27,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 096.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 097.

@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 756   |
-| Recorded task videos                             | 652   |
-| Checked task videos                              | 652   |
-| Tasks without a video                            | 104   |
+| Tasks                                            | 764   |
+| Recorded task videos                             | 668   |
+| Checked task videos                              | 668   |
+| Tasks without a video                            | 96    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -94,22 +94,6 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `c-for-game-developers-7-s2`: Mistakes and memory: Remember the best result (105 s)
 - `c-for-game-developers-8-s1`: Keys and tests: Move with the arrow keys (82 s)
 - `c-for-game-developers-8-s2`: Keys and tests: Tests that play for you (90 s)
-- `2d-game-art-animation-1-s1`: Shapes and contrast: Shapes and contrast: Shapes tell who it is (39 s)
-- `2d-game-art-animation-1-s2`: Shapes and contrast: Shapes and contrast: Test it in grey (47 s)
-- `2d-game-art-animation-2-s1`: Layers with depth: Layers with depth: Layers with their own speed (55 s)
-- `2d-game-art-animation-2-s2`: Layers with depth: Layers with depth: Air between the layers (77 s)
-- `2d-game-art-animation-3-s1`: A figure from parts: A figure from parts: Build a figure from parts (81 s)
-- `2d-game-art-animation-3-s2`: A figure from parts: A figure from parts: Turn at the right point (44 s)
-- `2d-game-art-animation-4-s1`: Breathing and walking: Breathing and walking: Let it breathe (46 s)
-- `2d-game-art-animation-4-s2`: Breathing and walking: Breathing and walking: A walk with weight (71 s)
-- `2d-game-art-animation-5-s1`: Animations in the game: Animations in the game: The right animation at the right time (44 s)
-- `2d-game-art-animation-5-s2`: Animations in the game: Animations in the game: Squash and stretch (47 s)
-- `2d-game-art-animation-6-s1`: Bones and looks: Bones and looks: A tail with bones (52 s)
-- `2d-game-art-animation-6-s2`: Bones and looks: Bones and looks: Eyes that are curious (55 s)
-- `2d-game-art-animation-7-s1`: Dust and drawn effects: Dust and drawn effects: Dust at the landing (82 s)
-- `2d-game-art-animation-7-s2`: Dust and drawn effects: Dust and drawn effects: A flash drawn by hand (66 s)
-- `2d-game-art-animation-8-s1`: Mood and great moments: Mood and great moments: From day to evening (52 s)
-- `2d-game-art-animation-8-s2`: Mood and great moments: Mood and great moments: One great moment (57 s)
 - `intro-to-pixel-art-1-s1`: Shape first: A shape in one color (56 s)
 - `intro-to-pixel-art-1-s2`: Shape first: Who is it, and where does it look? (51 s)
 - `intro-to-pixel-art-2-s1`: A small palette: A small palette (71 s)
@@ -222,6 +206,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `ui-ux-for-games-7-s2`: Settings and key rebinding: My keys, your keys (70 s)
 - `ui-ux-for-games-8-s1`: Accessible for everybody: Not with color alone (86 s)
 - `ui-ux-for-games-8-s2`: Accessible for everybody: Larger and calmer (70 s)
+- `optimization-performance-1-s1`: A budget and its worst moments: A frame has a budget (60 s)
+- `optimization-performance-1-s2`: A budget and its worst moments: The worst moments (47 s)
+- `optimization-performance-2-s1`: The slowest part: Who takes the time? (66 s)
+- `optimization-performance-2-s2`: The slowest part: The same run every time (64 s)
+- `optimization-performance-3-s1`: Fewer questions: Ask only the neighbors (59 s)
+- `optimization-performance-3-s2`: Fewer questions: Cheap questions first (68 s)
+- `optimization-performance-4-s1`: Use things again: Empty a list instead of making a new one (48 s)
+- `optimization-performance-4-s2`: Use things again: A pool of dust (78 s)
+- `optimization-performance-5-s1`: Large jobs in small bites: Everybody thinks, but not at once (57 s)
+- `optimization-performance-5-s2`: Large jobs in small bites: A large job in small bites (63 s)
+- `optimization-performance-6-s1`: Draw once: Draw once, copy often (45 s)
+- `optimization-performance-6-s2`: Draw once: Paint only what is new (55 s)
+- `optimization-performance-7-s1`: What nobody sees: Do not draw what nobody sees (61 s)
+- `optimization-performance-7-s2`: What nobody sees: Far away may be simple (57 s)
+- `optimization-performance-8-s1`: Guards and quality: A guard for the speed (87 s)
+- `optimization-performance-8-s2`: Guards and quality: Beauty that adapts (100 s)
 - `building-a-game-dev-portfolio-1-s1`: Who you are: A page with your name (40 s)
 - `building-a-game-dev-portfolio-1-s2`: Who you are: Choose three games (31 s)
 - `building-a-game-dev-portfolio-2-s1`: A calm look: Colors and letters (41 s)

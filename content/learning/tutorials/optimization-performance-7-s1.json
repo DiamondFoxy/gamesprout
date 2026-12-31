@@ -1,0 +1,197 @@
+{
+  "id": "optimization-performance-7-s1",
+  "kind": "tutorial",
+  "title": "What nobody sees: Do not draw what nobody sees",
+  "parent": "optimization-performance-7",
+  "order": 1,
+  "what": {
+    "goal": "Leave out all bees, flowers and grains outside of the view.",
+    "why": "The meadow is 16 times as large now, and has 12,000 bees. The view shows only a small part of it.",
+    "result": "The same picture, with a small part of the work.",
+    "image": "/learning/tasks/optimization-performance-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "seen",
+      "breadcrumb": [["Explorer", "draw.js", "seen"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-7-s1-1.jpg",
+      "notes": "Engines do this by themselves. It is called culling. But they can only leave out whole things, so do not make one large thing out of a whole level.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas",
+      "highlight": [
+        {
+          "label": "index.html",
+          "box": [4.14, 22.5, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open index.html. The view flies over the large meadow.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-7-s1-1.jpg",
+          "see": "All bees are drawn, also those that are far outside.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s1-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s1-3.jpg",
+              "caption": ["Also what nobody sees"]
+            }
+          ]
+        },
+        {
+          "action": "In draw.js, add seen. It answers whether a place is in the view. The 10 is for things that only stick into the picture with one wing.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-7-s1-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Is it in the view, or at least 10 pixels near it?\nfunction seen({ x, y }) {\n  return (\n    x > view.x - 10 &&\n    x < view.x + view.wide + 10 &&\n    y > view.y - 10 &&\n    y < view.y + view.high + 10\n  );\n}"
+          },
+          "highlight": [
+            {
+              "label": "draw.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s1-5.jpg",
+              "caption": ["In the view?"]
+            }
+          ]
+        },
+        {
+          "action": "Ask it in drawFlowers, before anything is drawn.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-7-s1-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function drawFlowers() {\n  for (const flower of flowers) {\n    if (!seen(flower)) continue;"
+          },
+          "highlight": [
+            {
+              "label": "Flowers",
+              "box": [33.36, 89.31, 22.03, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Ask it for the bees and for the dust, too.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-7-s1-7.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function drawBees() {\n  for (const bee of bees)\n    if (seen(bee)) pen.drawImage(stamp, bee.x - 6, bee.y - 7);\n}"
+          },
+          "highlight": [
+            {
+              "label": "Bees and dust",
+              "box": [33.36, 83.19, 42.58, 6.11]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s1-8.jpg",
+              "caption": ["Bees and dust"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and load the page again.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/optimization-performance-7-s1-9.jpg",
+          "see": "drawBees, drawFlowers and drawSparks are faster, and the picture is the same.",
+          "highlight": [
+            {
+              "label": "Busy Meadow",
+              "box": [27.58, 5, 10.78, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s1-10.jpg",
+              "caption": ["Reload"]
+            }
+          ]
+        }
+      ],
+      "check": "Change the 10 to -40. Now you see the edge at which things are left out. Put the 10 back.",
+      "mistakes": [
+        {
+          "problem": "Bees jump into the picture at the edge.",
+          "fix": "The extra space is smaller than the thing. Large things need more of it."
+        },
+        {
+          "problem": "Nothing got faster.",
+          "fix": "seen stands behind the drawing. It has to come first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A tree is 200 wide, and its place is its middle. How much extra space does seen need?",
+      "options": [
+        "At least 100",
+        "10 is enough for everything",
+        "None, because the middle counts"
+      ],
+      "correct": 0,
+      "explanation": "Else the tree disappears while half of it can still be seen.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find seen?",
+      "options": [
+        "Explorer ▸ draw.js ▸ seen",
+        "Explorer ▸ check.js ▸ checkPage",
+        "Explorer ▸ engine ▸ draw.js"
+      ],
+      "correct": 0,
+      "explanation": "VS Code: Explorer ▸ draw.js ▸ seen. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open index.html. The view flies over the large meadow.",
+        "In draw.js, add seen. It answers whether a place is in the view. The 10 is for things that only stick into the picture with one wing.",
+        "Ask it in drawFlowers, before anything is drawn.",
+        "Ask it for the bees and for the dust, too."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open index.html. The view flies over the large meadow. 2. In draw.js, add seen. It answers whether a place is in the view. The 10 is for things that only stick into the picture with one wing. 3. Ask it in drawFlowers, before anything is drawn. 4. Ask it for the bees and for the dust, too.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-performance-7-s1.zip"
+}

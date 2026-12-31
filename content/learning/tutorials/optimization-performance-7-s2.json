@@ -1,0 +1,204 @@
+{
+  "id": "optimization-performance-7-s2",
+  "kind": "tutorial",
+  "title": "What nobody sees: Far away may be simple",
+  "parent": "optimization-performance-7",
+  "order": 2,
+  "what": {
+    "goal": "Only let bees in the view push each other away.",
+    "why": "What cannot be seen may be simpler. But it must go on: the bees outside still fly and eat.",
+    "result": "keepApart only works for a small part of the 12,000 bees.",
+    "image": "/learning/tasks/optimization-performance-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "filter",
+      "breadcrumb": [["Explorer", "bees.js", "keepApart"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-7-s2-1.jpg",
+      "notes": "In a game for several players, there is more than one view. Then ask whether a thing is near any of the players.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "highlight": [
+        {
+          "label": "view.js",
+          "box": [4.14, 40.83, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Look at view.js. The view has its own file now, so the step can ask it, too.",
+          "where": "Explorer ▸ view.js",
+          "image": "/learning/photo/vscode/optimization-performance-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "view.js",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s2-2.jpg",
+              "caption": ["In the view?"]
+            }
+          ]
+        },
+        {
+          "action": "Open test.html, and write down the time of keepApart.",
+          "where": "Explorer ▸ test.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-7-s2-3.jpg",
+          "see": "It is the slowest part again, because there are six times as many bees.",
+          "highlight": [
+            {
+              "label": "test.html",
+              "box": [4.14, 34.72, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s2-4.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s2-5.jpg",
+              "caption": ["keepApart"]
+            }
+          ]
+        },
+        {
+          "action": "In bees.js, make a list of the bees in the view. Only they go into the squares, and only they are pushed.",
+          "where": "Explorer ▸ bees.js",
+          "image": "/learning/photo/vscode/optimization-performance-7-s2-6.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  // Nobody sees whether bees outside of the view touch.\n  const near = bees.filter(seen);\n  for (const bee of near) squares[squareOf(bee.x, bee.y)].push(bee);\n  // Then it only asks its own square, and the eight around it.\n  for (const a of near)"
+          },
+          "highlight": [
+            {
+              "label": "bees.js",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s2-7.jpg",
+              "caption": ["Only near ones"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s2-8.jpg",
+              "caption": ["Only near ones"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and load test.html again.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/optimization-performance-7-s2-9.jpg",
+          "see": "keepApart is much faster.",
+          "highlight": [
+            {
+              "label": "Speed test",
+              "box": [27.58, 5, 9.3, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s2-10.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s2-11.jpg",
+              "caption": ["Faster"]
+            }
+          ]
+        },
+        {
+          "action": "Look at the meadow.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-7-s2-12.jpg",
+          "see": "In the view, nothing has changed.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-7-s2-13.jpg",
+              "caption": ["Open in Integrated Browser"]
+            }
+          ]
+        }
+      ],
+      "check": "Which rules of your own game may be simpler outside of the view? Which ones may not?",
+      "mistakes": [
+        {
+          "problem": "Bees sit on top of each other when the view arrives.",
+          "fix": "They separate after a moment. With a larger edge in seen, that happens before anybody sees it."
+        },
+        {
+          "problem": "I stop the bees outside completely.",
+          "fix": "Then the flowers there never get empty, and the meadow is dead when the view comes back."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What may an enemy skip while it is far away from the player?",
+      "options": [
+        "Fine movements, such as avoiding its friends",
+        "Losing life when a bomb hits it",
+        "Its place in the world"
+      ],
+      "correct": 0,
+      "explanation": "The player can find out about results, but not about details.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find filter?",
+      "options": [
+        "Explorer ▸ engine ▸ draw.js",
+        "Explorer ▸ engine ▸ loop.js",
+        "Explorer ▸ bees.js ▸ keepApart"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ bees.js ▸ keepApart. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Look at view.js. The view has its own file now, so the step can ask it, too.",
+        "Open test.html, and write down the time of keepApart.",
+        "In bees.js, make a list of the bees in the view. Only they go into the squares, and only they are pushed.",
+        "Save, and load test.html again."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Look at view.js. The view has its own file now, so the step can ask it, too. 2. Open test.html, and write down the time of keepApart. 3. In bees.js, make a list of the bees in the view. Only they go into the squares, and only they are pushed. 4. Save, and load test.html again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-performance-7-s2.zip"
+}

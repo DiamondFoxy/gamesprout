@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 096 (31 December 2026)
+
+**Optimization & Performance is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos, recorded in Visual Studio Code. The learners get a meadow with 2,000 bees that works for its whole budget, and end with 12,000 bees in a world that is 16 times as large, with time to spare.
+- Every change is proved with numbers that are measured in the video. A video stops when a change does not help.
+- It replaces four short lessons for several engines, which had no videos. They are still in the Git history. Optimization in Godot teaches the side of drawing, and this course the side of the code.
+- An introduction, 4 chapters, a final test and a final project. This is the 39th complete course.
+- Pictures from lessons for terms of the glossary, such as profiler, object pool and culling.
+
 ## Checkpoint 095 (31 December 2026)
 
 **2D Game Art & Animation is complete**

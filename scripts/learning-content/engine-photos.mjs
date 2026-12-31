@@ -559,7 +559,8 @@ export const coursePhotos = {
   "multiplayer-basics": r("level-crate"),
   "mobile-game-development": "/learning/tasks/mobile-game-development-5-s2.jpg",
   "ui-ux-for-games": "/learning/tasks/ui-ux-for-games-3-s2.jpg",
-  "optimization-performance": u("profiler"),
+  "optimization-performance":
+    "/learning/tasks/optimization-performance-8-s2.jpg",
   "building-a-game-dev-portfolio":
     "/learning/tasks/building-a-game-dev-portfolio-2-s2.jpg",
   "puzzle-game-design": "/learning/tasks/puzzle-game-design-4-s2.jpg",

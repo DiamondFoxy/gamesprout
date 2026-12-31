@@ -1,0 +1,236 @@
+{
+  "id": "optimization-performance-8-s2",
+  "kind": "tutorial",
+  "title": "Guards and quality: Beauty that adapts",
+  "parent": "optimization-performance-8",
+  "order": 2,
+  "what": {
+    "goal": "Let the game take shadows and dust away when a computer is too slow, and bring them back.",
+    "why": "Your players have computers that you never measured. A game that helps itself runs well on more of them.",
+    "result": "A meadow that stays smooth on a slow computer, with fewer shadows and less dust.",
+    "image": "/learning/tasks/optimization-performance-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "quality.js",
+      "breadcrumb": [["Explorer", "quality.js", "adapt"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-8-s2-1.jpg",
+      "notes": "Also give players a menu to choose for themselves. Some like shadows more than smooth movement.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Performance/now",
+      "highlight": [
+        {
+          "label": "index.html",
+          "box": [4.14, 22.5, 22.66, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "Open index.html, and press Slow computer. Now each picture takes five times as long. Wait some seconds, until most of the 300 times are new.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-8-s2-1.jpg",
+          "see": "The time is above the budget, and the bees move more slowly.",
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-2.jpg",
+              "caption": ["Open in Integrated Browser"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-3.jpg",
+              "caption": ["Slow computer"]
+            }
+          ]
+        },
+        {
+          "action": "Make quality.js. Above 80 percent of the budget, the quality falls by one. It only rises after seven good reports in a row, and only below 40 percent.",
+          "where": "Explorer ▸ New File",
+          "image": "/learning/photo/vscode/optimization-performance-8-s2-5.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// Less beauty when the computer is too slow, and more when it has time\nlet quality = 3;\nlet calm = 0; // So many reports in a row were good.\n\nfunction adapt(usual) {\n  calm = usual < BUDGET * 0.4 ? calm + 1 : 0;\n  if (usual > BUDGET * 0.8 && quality > 1) quality -= 1;\n  if (calm > 6 && quality < 3) {\n    quality += 1;\n    calm = 0;\n  }\n}"
+          },
+          "highlight": [
+            {
+              "label": "New File...",
+              "box": [19.3, 10, 1.56, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-6.jpg",
+              "caption": ["A large gap"]
+            }
+          ]
+        },
+        {
+          "action": "In index.html, load it after view.js.",
+          "where": "Explorer ▸ index.html",
+          "image": "/learning/photo/vscode/optimization-performance-8-s2-7.jpg",
+          "code": {
+            "lang": "html",
+            "text": "    <script src=\"view.js\"></script>\n    <script src=\"quality.js\"></script>\n    <script src=\"bees.js\"></script>"
+          },
+          "highlight": [
+            {
+              "label": "index.html",
+              "box": [4.14, 22.5, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-8.jpg",
+              "caption": ["New script"]
+            }
+          ]
+        },
+        {
+          "action": "In meter.js, call adapt with the usual time, and show the quality. A list of 60 times answers faster than one of 300.",
+          "where": "Explorer ▸ meter.js",
+          "image": "/learning/photo/vscode/optimization-performance-8-s2-9.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "  adapt(Number(at(0.5)));\n  panel.textContent = `Quality: ${quality} of 3"
+          },
+          "highlight": [
+            {
+              "label": "meter.js",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-10.jpg",
+              "caption": ["adapt"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-11.jpg",
+              "caption": ["adapt"]
+            }
+          ]
+        },
+        {
+          "action": "In draw.js, shadows need quality 2, and dust needs quality 3.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-8-s2-12.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function draw() {\n  pen.setTransform(1, 0, 0, 1, -view.x, -view.y);\n  measure(drawGround);\n  measure(drawFlowers);\n  if (quality > 1) measure(drawShadows);\n  measure(drawBees);\n  if (quality > 2) measure(drawSparks);\n}"
+          },
+          "highlight": [
+            {
+              "label": "draw.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-13.jpg",
+              "caption": ["Only beauty"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-14.jpg",
+              "caption": ["Only beauty"]
+            }
+          ]
+        },
+        {
+          "action": "Save everything, load the page again, and press Slow computer. Later, switch it off.",
+          "where": "Browser tab ▸ Reload",
+          "image": "/learning/photo/vscode/optimization-performance-8-s2-15.jpg",
+          "see": "The quality falls, and comes back after some seconds.",
+          "highlight": [
+            {
+              "label": "Busy Meadow",
+              "box": [27.58, 5, 10.78, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-16.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-8-s2-17.jpg",
+              "caption": ["Slow computer"]
+            }
+          ]
+        }
+      ],
+      "check": "Write the 0.4 as 0.8, and switch the slow computer on. The quality jumps up and down. Then put the 0.4 back.",
+      "mistakes": [
+        {
+          "problem": "The quality flickers.",
+          "fix": "Both limits are too close to each other. Leave a large gap between them."
+        },
+        {
+          "problem": "On a slow computer, players see fewer bees than others.",
+          "fix": "Never take away what matters for the rules. Only take what is beautiful."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which of these may the game leave out on a slow computer?",
+      "options": [
+        "Grass that moves in the wind",
+        "An enemy behind the player",
+        "The sound of a trap"
+      ],
+      "correct": 0,
+      "explanation": "Everything that helps players to decide has to stay.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find quality.js?",
+      "options": [
+        "Explorer ▸ lantern-moth.html ▸ h2",
+        "Explorer ▸ lantern-moth.html ▸ Who did what",
+        "Explorer ▸ quality.js ▸ adapt"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ quality.js ▸ adapt. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "Open index.html, and press Slow computer. Now each picture takes five times as long. Wait some seconds, until most of the 300 times are new.",
+        "Make quality.js. Above 80 percent of the budget, the quality falls by one. It only rises after seven good reports in a row, and only below 40 percent.",
+        "In index.html, load it after view.js.",
+        "In meter.js, call adapt with the usual time, and show the quality. A list of 60 times answers faster than one of 300."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. Open index.html, and press Slow computer. Now each picture takes five times as long. Wait some seconds, until most of the 300 times are new. 2. Make quality.js. Above 80 percent of the budget, the quality falls by one. It only rises after seven good reports in a row, and only below 40 percent. 3. In index.html, load it after view.js. 4. In meter.js, call adapt with the usual time, and show the quality. A list of 60 times answers faster than one of 300.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-performance-8-s2.zip"
+}

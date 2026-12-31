@@ -36,6 +36,12 @@ const courses: {
   },
   { course: "intro-to-pixel-art", engine: "VS Code", lessons: 8 },
   {
+    course: "optimization-performance",
+    engine: "VS Code",
+    lessons: 8,
+    pro: true,
+  },
+  {
     course: "2d-game-art-animation",
     engine: "Godot",
     lessons: 8,

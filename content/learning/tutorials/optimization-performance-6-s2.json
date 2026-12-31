@@ -1,0 +1,177 @@
+{
+  "id": "optimization-performance-6-s2",
+  "kind": "tutorial",
+  "title": "Draw once: Paint only what is new",
+  "parent": "optimization-performance-6",
+  "order": 2,
+  "what": {
+    "goal": "Keep the ground in a picture, and only paint the one row that has changed.",
+    "why": "The ground has 9,216 squares, and all of them are painted 60 times in a second. But only 128 of them can be new.",
+    "result": "drawGround nearly disappears from the list.",
+    "image": "/learning/tasks/optimization-performance-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Visual Studio Code, on Windows, macOS or Linux",
+      "You know functions, lists and loops"
+    ]
+  },
+  "engines": ["vscode"],
+  "where": {
+    "vscode": {
+      "available": true,
+      "name": "carpet",
+      "breadcrumb": [["Explorer", "draw.js", "drawGround"]],
+      "panel": "Explorer",
+      "image": "/learning/photo/vscode/optimization-performance-6-s2-5.jpg",
+      "notes": "The same idea helps with a score: only write the text when the number has changed.",
+      "verified": true,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas",
+      "highlight": [
+        {
+          "label": "The carpet",
+          "box": [33.36, 24.72, 44.69, 39.72]
+        }
+      ]
+    }
+  },
+  "how": {
+    "vscode": {
+      "steps": [
+        {
+          "action": "In draw.js, make a canvas that is as large as the field. It keeps the ground from picture to picture.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-6-s2-4.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "// The ground has its own picture, and only a new row is painted.\nconst carpet = document.createElement(\"canvas\");\ncarpet.width = WIDE;\ncarpet.height = HIGH;\nconst brush = carpet.getContext(\"2d\");"
+          },
+          "highlight": [
+            {
+              "label": "draw.js",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s2-5.jpg",
+              "caption": ["The carpet"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s2-6.jpg",
+              "caption": ["The carpet"]
+            }
+          ]
+        },
+        {
+          "action": "Add paintRow. It paints one row with the brush. The loop below it paints everything once at the start.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-6-s2-8.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function paintRow(y) {\n  for (let x = 0; x < WIDE / SQUARE; x++) {\n    brush.fillStyle = GREENS[ground[y][x]];\n    brush.fillRect(x * SQUARE, y * SQUARE, SQUARE, SQUARE);\n  }\n}\nfor (let y = 0; y < ground.length; y++) paintRow(y);"
+          },
+          "highlight": [
+            {
+              "label": "One row",
+              "box": [33.36, 40, 40.55, 21.39]
+            }
+          ]
+        },
+        {
+          "action": "Now drawGround only paints the row that comes next, and copies the whole picture.",
+          "where": "Explorer ▸ draw.js",
+          "image": "/learning/photo/vscode/optimization-performance-6-s2-9.jpg",
+          "code": {
+            "lang": "javascript",
+            "text": "function drawGround() {\n  paintRow(row);\n  pen.drawImage(carpet, 0, 0);\n}"
+          },
+          "highlight": [
+            {
+              "label": "And a copy",
+              "box": [33.36, 64.44, 20.63, 9.17]
+            }
+          ]
+        },
+        {
+          "action": "Save, and open index.html.",
+          "where": "Explorer ▸ index.html ▸ Open in Integrated Browser",
+          "image": "/learning/photo/vscode/optimization-performance-6-s2-10.jpg",
+          "see": "drawGround is far down in the list now.",
+          "highlight": [
+            {
+              "label": "Busy Meadow",
+              "box": [27.58, 5, 10.78, 4.31]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s2-11.jpg",
+              "caption": ["Reload"]
+            },
+            {
+              "image": "/learning/photo/vscode/optimization-performance-6-s2-12.jpg",
+              "caption": ["Nearly nothing"]
+            }
+          ]
+        }
+      ],
+      "check": "Take the call of paintRow out of drawGround. The ground never changes again, although the numbers in ground do. Put it back.",
+      "mistakes": [
+        {
+          "problem": "The ground is black.",
+          "fix": "The loop that paints all rows at the start is missing."
+        },
+        {
+          "problem": "Old bees stay on the ground.",
+          "fix": "They were drawn with the brush. Only the ground belongs onto the carpet."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A text shows the number of coins. When do you make it new?",
+      "options": [
+        "When the number of coins has changed",
+        "In every picture",
+        "Once in a second, even if nothing happened"
+      ],
+      "correct": 0,
+      "explanation": "Remember the old value, and compare. That is much cheaper than writing.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In VS Code, where do you find carpet?",
+      "options": [
+        "Explorer ▸ engine ▸ touch.js",
+        "Explorer ▸ engine ▸ level.js",
+        "Explorer ▸ draw.js ▸ drawGround"
+      ],
+      "correct": 2,
+      "explanation": "VS Code: Explorer ▸ draw.js ▸ drawGround. It is in the Explorer.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these VS Code steps in order.",
+      "options": [
+        "In draw.js, make a canvas that is as large as the field. It keeps the ground from picture to picture.",
+        "Add paintRow. It paints one row with the brush. The loop below it paints everything once at the start.",
+        "Now drawGround only paints the row that comes next, and copies the whole picture.",
+        "Save, and open index.html."
+      ],
+      "correct": 0,
+      "explanation": "In VS Code: 1. In draw.js, make a canvas that is as large as the field. It keeps the ground from picture to picture. 2. Add paintRow. It paints one row with the brush. The loop below it paints everything once at the start. 3. Now drawGround only paints the row that comes next, and copies the whole picture. 4. Save, and open index.html.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/optimization-performance-6-s2.zip"
+}
