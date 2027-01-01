@@ -1,37 +1,40 @@
 {
   "id": "gamemaker-starter-3-s2",
   "kind": "tutorial",
-  "title": "Move with the keyboard: Test and improve",
+  "title": "Apples and a Counter: Count the score",
   "parent": "gamemaker-starter-3",
   "order": 2,
   "what": {
-    "goal": "Test your “move with the arrow keys” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested move with the arrow keys result, plus one improvement you noted.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Let an unseen object count the apples, and show the score on the screen.",
+    "why": "Somebody has to remember what belongs to the whole game: the score, the coins, the time. An object of its own keeps this in one place.",
+    "result": "0/2 at the top, which grows with each apple.",
+    "image": "/learning/tasks/gamemaker-starter-3-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Move with the keyboard: Move with the arrow keys"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "Run",
-      "breadcrumb": [["Toolbar", "Run (F5)"]],
-      "panel": "Game window",
-      "image": "/learning/photo/gamemaker/game.jpg",
-      "notes": "",
+      "name": "Draw GUI event",
+      "breadcrumb": [["obj_game", "Add Event", "Draw", "Draw GUI"]],
+      "panel": "obj_game",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-9.jpg",
+      "notes": "Coins, keys and points work in the same way: collect something, and count one more. This number is the score.",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/Introduction/The_Start_Page.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Draw_Events.htm",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0.1, 0.3, 99.7, 99.5]
+          "label": "Draw ▸ Draw GUI",
+          "box": [40.86, 75.97, 7.11, 2.36]
         }
       ]
     }
@@ -40,64 +43,145 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The green square moves with the arrow keys and stops when you let go.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Run (F5).",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Make an object with the name obj_game. It needs no picture.",
+          "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-1.jpg",
           "highlight": [
             {
-              "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "label": "Create Asset",
+              "box": [93.59, 17.22, 1.25, 2.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-2.jpg",
+              "caption": ["Objects"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-3.jpg",
+              "caption": ["Create"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/gamemaker/game.jpg",
-          "see": "The green square moves with the arrow keys and stops when you let go.",
+          "action": "Add its Create event. instance_number counts the apples in the room.",
+          "where": "obj_game ▸ Add Event ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-5.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "apples = 0;\ntotal = instance_number(obj_apple);"
+          },
           "highlight": [
             {
-              "label": "Your game",
-              "box": [0.1, 0.3, 99.7, 99.5]
+              "label": "Add Event",
+              "box": [24.53, 58.19, 16.88, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-6.jpg",
+              "caption": ["Create"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-7.jpg",
+              "caption": ["All apples"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Code window ▸ Step.",
-          "where": "Code window ▸ Step",
-          "image": ""
+          "action": "Add the event Draw, Draw GUI. It paints onto the screen, and not into the room. The text stands at 24, 24, and is three times as large.",
+          "where": "obj_game ▸ Add Event ▸ Draw ▸ Draw GUI",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-8.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "draw_set_colour(c_white);\ndraw_text_transformed(24, 24, $\"{apples}/{total}\", 3, 3, 0);"
+          },
+          "highlight": [
+            {
+              "label": "Add Event",
+              "box": [24.53, 58.19, 16.88, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-9.jpg",
+              "caption": ["Draw ▸ Draw GUI"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-10.jpg",
+              "caption": ["The text"]
+            }
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
+          "action": "Open the event obj_apple of obj_pip, and add the second line.",
+          "where": "obj_pip ▸ Events ▸ obj_apple",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-11.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "instance_destroy(other);\nobj_game.apples += 1;"
+          },
+          "highlight": [
+            {
+              "label": "obj_pip",
+              "box": [82.81, 46.81, 2.66, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-12.jpg",
+              "caption": ["obj_apple"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-13.jpg",
+              "caption": ["One more"]
+            }
+          ]
+        },
+        {
+          "action": "Open Room1, and place one obj_game anywhere, for example at 32, 32.",
+          "where": "Room editor ▸ Instances layer",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-14.jpg",
+          "see": "A small question mark, because it has no picture.",
+          "highlight": [
+            {
+              "label": "Room1",
+              "box": [82.89, 49.31, 2.58, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-15.jpg",
+              "caption": ["Instances"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-16.jpg",
+              "caption": ["obj_game"]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and eat.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s2-18.jpg",
+          "see": "0/2, then 1/2, then 2/2.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "The green square moves with the arrow keys and stops when you let go.",
+      "check": "Place two more apples, and run. Which line has made the second number right, without your help?",
       "mistakes": [
         {
-          "problem": "An error says move_speed is “not set before reading it”.",
-          "fix": "Add the Create event to obj_player and check that it has the line move_speed = 4;"
+          "problem": "GameMaker says: Unable to find instance for object index.",
+          "fix": "obj_game is not in the room. Place it there once."
         },
         {
-          "problem": "The square does not move.",
-          "fix": "Click the game window first, so it gets the keys. Then check that the code is in the Step event."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The text shows {apples} instead of a number.",
+          "fix": "The $ before the first quotation mark is missing: $\"{apples}/{total}\"."
         }
       ]
     }
@@ -105,41 +189,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In GameMaker, what should you see when “move with the arrow keys” works?",
+      "prompt": "Why does obj_game draw the number in Draw GUI, and not in Draw?",
       "options": [
-        "An error says move_speed is “not set before reading it”.",
-        "The green square shows in the game window.",
-        "The green square moves with the arrow keys and stops when you let go."
+        "It stays at its place on the screen when the camera moves",
+        "Draw can only show pictures",
+        "Draw GUI is faster"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The green square moves with the arrow keys and stops when you let go.",
+      "correct": 0,
+      "explanation": "Draw GUI counts from the corner of the screen. Draw counts from the corner of the room.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you start a test run?",
+      "prompt": "In GameMaker, where do you find Draw GUI event?",
       "options": [
-        "File ▸ Save Project",
-        "Toolbar ▸ Run (F5)",
-        "Asset Browser ▸ Room1"
+        "obj_game ▸ Add Event ▸ Draw ▸ Draw GUI",
+        "Object editor ▸ Add Event ▸ Step",
+        "Object editor ▸ Events ▸ Step"
       ],
-      "correct": 1,
-      "explanation": "GameMaker: Toolbar ▸ Run (F5) (Run).",
-      "review": 2
+      "correct": 0,
+      "explanation": "GameMaker: obj_game ▸ Add Event ▸ Draw ▸ Draw GUI. It is in the obj_game.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Make an object with the name obj_game. It needs no picture.",
+        "Add its Create event. instance_number counts the apples in the room.",
+        "Add the event Draw, Draw GUI. It paints onto the screen, and not into the room. The text stands at 24, 24, and is three times as large.",
+        "Open the event obj_apple of obj_pip, and add the second line."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In GameMaker: 1. Make an object with the name obj_game. It needs no picture. 2. Add its Create event. instance_number counts the apples in the room. 3. Add the event Draw, Draw GUI. It paints onto the screen, and not into the room. The text stands at 24, 24, and is three times as large. 4. Open the event obj_apple of obj_pip, and add the second line.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-3-s2.zip"
 }

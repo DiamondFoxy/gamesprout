@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 782   |
-| Recorded task videos                             | 716   |
-| Checked task videos                              | 716   |
-| Tasks without a video                            | 66    |
+| Tasks                                            | 786   |
+| Recorded task videos                             | 732   |
+| Checked task videos                              | 732   |
+| Tasks without a video                            | 54    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -366,6 +366,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `tilemaps-world-building-7-s2`: Islands from noise: Woods and treasures (63 s)
 - `tilemaps-world-building-8-s1`: Change and save the world: Cut and build (70 s)
 - `tilemaps-world-building-8-s2`: Change and save the world: Save only what changed (68 s)
+- `gamemaker-starter-1-s1`: A Garden and a Hedgehog: A garden of grass (39 s)
+- `gamemaker-starter-1-s2`: A Garden and a Hedgehog: Pip moves in (34 s)
+- `gamemaker-starter-2-s1`: Walk in All Directions: The first steps (52 s)
+- `gamemaker-starter-2-s2`: Walk in All Directions: The same speed everywhere (40 s)
+- `gamemaker-starter-3-s1`: Apples and a Counter: Apples to eat (49 s)
+- `gamemaker-starter-3-s2`: Apples and a Counter: Count the score (61 s)
+- `gamemaker-starter-4-s1`: Hedges and a Camera: A hedge in the way (62 s)
+- `gamemaker-starter-4-s2`: Hedges and a Camera: A garden wider than the screen (85 s)
+- `gamemaker-starter-5-s1`: A Mower on Patrol: A mower that patrols (52 s)
+- `gamemaker-starter-5-s2`: A Mower on Patrol: Ouch, and a break (54 s)
+- `gamemaker-starter-6-s1`: Legs, Stars and Sound: Legs that rest (31 s)
+- `gamemaker-starter-6-s2`: Legs, Stars and Sound: A star and a crunch (32 s)
+- `gamemaker-starter-7-s1`: Trees and the Night: In front of or behind a tree (65 s)
+- `gamemaker-starter-7-s2`: Trees and the Night: Night, and a lantern (56 s)
+- `gamemaker-starter-8-s1`: Home in Time: The way home (86 s)
+- `gamemaker-starter-8-s2`: Home in Time: The best time (89 s)
 - `blender-for-games-1-s1`: Move around in Blender: Look around the cube (36 s)
 - `blender-for-games-1-s2`: Move around in Blender: Build a tower from three blocks (45 s)
 - `blender-for-games-2-s1`: Model a crate: Model a crate (62 s)

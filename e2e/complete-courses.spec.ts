@@ -33,6 +33,7 @@ for (const { id, chapters, learn, test: questions, project } of plans)
         "multiplayer-basics",
         "unity-2d-starter-path",
         "unity-3d-third-person-game",
+        "gamemaker-starter",
       ].includes(id)
     )
       await signInAs(page, "pro");

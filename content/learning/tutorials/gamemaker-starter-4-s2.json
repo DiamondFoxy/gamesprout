@@ -1,37 +1,42 @@
 {
   "id": "gamemaker-starter-4-s2",
   "kind": "tutorial",
-  "title": "Collect coins in GameMaker: Test and improve",
+  "title": "Hedges and a Camera: A garden wider than the screen",
   "parent": "gamemaker-starter-4",
   "order": 2,
   "what": {
-    "goal": "Test your “collect a coin” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested collect a coin result, plus one improvement you noted.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Make the room twice as wide, and let a camera follow Pip softly.",
+    "why": "With a camera, a level can be larger than the screen. Players do not see everything at once, and have something to discover.",
+    "result": "A garden that rolls by while Pip walks.",
+    "image": "/learning/tasks/gamemaker-starter-4-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 8,
+    "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Collect coins in GameMaker: Collect a coin"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "Run",
-      "breadcrumb": [["Toolbar", "Run (F5)"]],
-      "panel": "Game window",
-      "image": "/learning/photo/gamemaker/game.jpg",
+      "name": "Viewports and Cameras",
+      "breadcrumb": [
+        ["Inspector", "Viewports and Cameras", "Enable Viewports"]
+      ],
+      "panel": "Inspector",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-8.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/Introduction/The_Start_Page.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Room_Properties/Room_Properties.htm",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0.1, 0.3, 99.7, 99.5]
+          "label": "Viewports and Cameras",
+          "box": [2.42, 92.5, 8.52, 1.81]
         }
       ]
     }
@@ -40,64 +45,126 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The coin disappears and Output shows “Coin collected”.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Run (F5).",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Open Room1, and set Width to 2560. Place one more apple near 1600, 352. The button Centre Fit shows the whole room.",
+          "where": "Inspector ▸ Room Settings",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-1.jpg",
           "highlight": [
             {
-              "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "label": "Room1",
+              "box": [82.89, 51.81, 2.58, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-2.jpg",
+              "caption": ["Width"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-3.jpg",
+              "caption": ["Centre Fit"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/gamemaker/game.jpg",
-          "see": "The coin disappears and Output shows “Coin collected”.",
+          "action": "Click Room1 in the Asset Browser. Open Viewports and Cameras in the Inspector, and switch on Enable Viewports.",
+          "where": "Inspector ▸ Viewports and Cameras",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-7.jpg",
           "highlight": [
             {
-              "label": "Your game",
-              "box": [0.1, 0.3, 99.7, 99.5]
+              "label": "Room1",
+              "box": [82.89, 51.81, 2.58, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-8.jpg",
+              "caption": ["Viewports and Cameras"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-9.jpg",
+              "caption": ["Enable Viewports"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Code window ▸ obj_coin.",
-          "where": "Code window ▸ obj_coin",
-          "image": ""
+          "action": "Open Viewport 0, and switch on Visible. Under Camera Properties and under Viewport Properties, set Width to 1280 and Height to 720.",
+          "where": "Inspector ▸ Viewport 0",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-10.jpg",
+          "highlight": [
+            {
+              "label": "Viewport 0",
+              "box": [2.81, 91.25, 3.98, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-11.jpg",
+              "caption": ["Visible"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-12.jpg",
+              "caption": ["Camera: Width"]
+            }
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
+          "action": "Open obj_game, and add the event Step, End Step. It happens after all Step events, when Pip has already moved.",
+          "where": "obj_game ▸ Add Event ▸ Step ▸ End Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-16.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "var _view = view_camera[0];\nvar _goal = clamp(obj_pip.x - 640, 0, room_width - 1280);\nvar _now = camera_get_view_x(_view);\ncamera_set_view_pos(_view, lerp(_now, _goal, 0.1), 0);"
+          },
+          "highlight": [
+            {
+              "label": "obj_game",
+              "box": [82.81, 44.31, 3.52, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-17.jpg",
+              "caption": ["Add Event"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-18.jpg",
+              "caption": ["Step ▸ End Step"]
+            }
+          ]
+        },
+        {
+          "action": "Look at the last line: lerp goes a tenth of the way in each step. It starts fast, and stops softly.",
+          "where": "obj_game ▸ Events ▸ End Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-19.jpg",
+          "highlight": [
+            {
+              "label": "Softly",
+              "box": [49.22, 39.31, 26.8, 1.53]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and walk to the end of the garden.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s2-20.jpg",
+          "see": "The garden rolls by. The number stays at its place.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "The coin disappears and Output shows “Coin collected”.",
+      "check": "Change 0.1 to 1, and then to 0.02. Which camera would you take for a quiet game?",
       "mistakes": [
         {
-          "problem": "The player disappears instead of the coin.",
-          "fix": "Write instance_destroy(other); with the word other. Without it, the object that runs the code is removed."
+          "problem": "The whole garden is squeezed into the window.",
+          "fix": "Visible is off in Viewport 0, or Enable Viewports."
         },
         {
-          "problem": "Nothing happens when you touch the coin.",
-          "fix": "The Collision event must be in obj_player and must name obj_coin."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The camera shows black at the edge.",
+          "fix": "clamp is missing, or the 1280 in it does not fit the width of the camera."
         }
       ]
     }
@@ -105,41 +172,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In GameMaker, what should you see when “collect a coin” works?",
+      "prompt": "Why does the camera move in End Step, and not in Step?",
       "options": [
-        "The player disappears instead of the coin.",
-        "The green square moves with the arrow keys and stops when you let go.",
-        "The coin disappears and Output shows “Coin collected”."
+        "Pip has already moved then",
+        "End Step happens only once",
+        "Step cannot move a camera"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The coin disappears and Output shows “Coin collected”.",
-      "review": 3
+      "correct": 0,
+      "explanation": "Otherwise the camera might follow the place where Pip was one step ago, and tremble.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you start a test run?",
+      "prompt": "In GameMaker, where do you find Viewports and Cameras?",
       "options": [
-        "Toolbar ▸ Run (F5)",
-        "File ▸ Save Project",
-        "Asset Browser ▸ Room1"
+        "Room editor ▸ Layers ▸ Background",
+        "Object editor ▸ Add Event ▸ Step",
+        "Inspector ▸ Viewports and Cameras ▸ Enable Viewports"
       ],
-      "correct": 0,
-      "explanation": "GameMaker: Toolbar ▸ Run (F5) (Run).",
-      "review": 2
+      "correct": 2,
+      "explanation": "GameMaker: Inspector ▸ Viewports and Cameras ▸ Enable Viewports. It is in the Inspector.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Open Room1, and set Width to 2560. Place one more apple near 1600, 352. The button Centre Fit shows the whole room.",
+        "Click Room1 in the Asset Browser. Open Viewports and Cameras in the Inspector, and switch on Enable Viewports.",
+        "Open Viewport 0, and switch on Visible. Under Camera Properties and under Viewport Properties, set Width to 1280 and Height to 720.",
+        "Open obj_game, and add the event Step, End Step. It happens after all Step events, when Pip has already moved."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In GameMaker: 1. Open Room1, and set Width to 2560. Place one more apple near 1600, 352. The button Centre Fit shows the whole room. 2. Click Room1 in the Asset Browser. Open Viewports and Cameras in the Inspector, and switch on Enable Viewports. 3. Open Viewport 0, and switch on Visible. Under Camera Properties and under Viewport Properties, set Width to 1280 and Height to 720. 4. Open obj_game, and add the event Step, End Step. It happens after all Step events, when Pip has already moved.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-4-s2.zip"
 }

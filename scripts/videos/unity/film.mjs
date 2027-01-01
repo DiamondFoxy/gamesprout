@@ -18,7 +18,8 @@ export function joinCuts(all) {
   return joined;
 }
 
-export function edit(out, seen) {
+/** `hide` is a part of the window with an account: x, y, width and height, and its color */
+export function edit(out, seen, hide = [106, 72, 72, 28, "0x0f0f0f"]) {
   const at = (t) => t - seen.began;
   const s = (t) => at(t).toFixed(3);
   const between = (a, b) => `between(t,${s(a)},${s(b)})`;
@@ -41,7 +42,10 @@ export function edit(out, seen) {
     "fps=30,tpad=stop_mode=clone:stop_duration=30,scale=1920:1080:flags=lanczos,setsar=1",
   );
   // The first letter of an account
-  then("drawbox=x=106:y=72:w=72:h=28:color=0x0f0f0f:t=fill");
+  if (hide) {
+    const [x, y, w, h, color] = hide;
+    then(`drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=${color}:t=fill`);
+  }
   for (const { file, box, from, to } of seen.layers) {
     inputs.push("-i", file);
     const [x, y, w, h] = inFilm(box);
@@ -49,14 +53,16 @@ export function edit(out, seen) {
     then(`overlay=${x}:${y}:enable='${between(from, to)}'`, `[m${input}]`);
     input++;
   }
-  if (seen.game) {
-    const { file, box, began, from, to } = seen.game;
+  for (const [i, game] of [seen.game, ...(seen.games ?? [])]
+    .filter(Boolean)
+    .entries()) {
+    const { file, box, began, from, to } = game;
     inputs.push("-i", file);
     const [x, y, w, h] = inFilm(box);
     chain.push(
-      `[${input}]fps=30,tpad=stop_mode=clone:stop_duration=30,scale=${w}:${h},setpts=PTS+${s(began)}/TB[game]`,
+      `[${input}]fps=30,tpad=stop_mode=clone:stop_duration=30,scale=${w}:${h},setpts=PTS+${s(began)}/TB[game${i}]`,
     );
-    then(`overlay=${x}:${y}:enable='${between(from, to)}'`, "[game]");
+    then(`overlay=${x}:${y}:enable='${between(from, to)}'`, `[game${i}]`);
     input++;
   }
   for (const { box, from, to } of seen.rings) {

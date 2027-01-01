@@ -209,28 +209,7 @@ const robloxViews = [
   [/viewport/, X("overview", studio.view)],
 ];
 
-/* ---------- GameMaker: boxes are in units of the 1456-wide screen picture ---------- */
-// Which part of the screen each picture shows: left, top, width, height.
-const gmCrops = {
-  start: [140, 165, 880, 215],
-  new: [140, 165, 880, 618],
-  room: [0, 17, 1456, 768],
-  toolbar: [0, 17, 420, 130],
-  layers: [0, 56, 700, 440],
-  message: [218, 560, 1018, 225],
-  background: [0, 56, 480, 560],
-  create: [900, 56, 545, 320],
-  resize: [20, 152, 192, 162],
-  sprite: [470, 156, 736, 432],
-  image: [218, 56, 1018, 585],
-  object: [470, 186, 405, 322],
-  addevent: [470, 186, 405, 446],
-  language: [515, 240, 425, 318],
-  step: [225, 130, 1008, 435],
-  collision: [225, 130, 1008, 435],
-  gui: [225, 186, 1008, 435],
-  game: [0, 0, 1366, 768],
-};
+/* ---------- Pictures that show a part of the screen: boxes are in units of 1456 ---------- */
 const cropped = (engine, crops, shot, boxes) => {
   const [left, top, width, height] = crops[shot];
   const part = (value, all) => Math.round((value / all) * 1000) / 10;
@@ -247,85 +226,8 @@ const cropped = (engine, crops, shot, boxes) => {
     })),
   };
 };
-const G = (shot, ...boxes) => cropped("gamemaker", gmCrops, shot, boxes);
-const gm = {
-  assets: ["Asset Browser", [1240, 78, 204, 292]],
-  room: ["Room editor", [384, 90, 848, 505]],
-  inspector: ["Inspector", [14, 302, 202, 270]],
-};
-const gamemakerViews = [
-  [/start page/, G("start", ["New", [155, 208, 160, 28]])],
-  [
-    /new project/,
-    G(
-      "new",
-      ["Blank Game", [172, 446, 98, 98]],
-      ["Name and Let’s Go!", [606, 648, 376, 122]],
-    ),
-  ],
-  [/room editor and inspector/, G("room", gm.room, gm.inspector)],
-  [/room editor and asset/, G("room", gm.room, gm.assets)],
-  [
-    /instances layer/,
-    G(
-      "layers",
-      ["Instances layer", [13, 112, 202, 18]],
-      ["Room editor", [384, 90, 312, 402]],
-    ),
-  ],
-  [/layers/, G("background", ["Background layer", [13, 132, 202, 19]])],
-  [/colour/, G("background", ["Colour", [14, 563, 189, 17]])],
-  [/⊕ ▸ sprites/, G("create", ["Sprites", [1176, 290, 50, 50]])],
-  [/⊕ ▸ objects/, G("create", ["Objects", [1176, 183, 50, 50]])],
-  [/create asset/, G("create", ["Create Asset", [1174, 109, 219, 264]])],
-  [
-    /resize sprite/,
-    G("resize", ["Width", [90, 178, 78, 17]], ["Apply", [26, 290, 66, 18]]),
-  ],
-  [/origin/, G("sprite", ["Origin", [987, 183, 208, 19]])],
-  [
-    /fill tool/,
-    G(
-      "image",
-      ["Colours", [1056, 157, 170, 80]],
-      ["Fill tool", [1163, 324, 24, 23]],
-    ),
-  ],
-  [
-    /ellipse tool/,
-    G(
-      "image",
-      ["Colours", [1056, 157, 170, 80]],
-      ["Ellipse tool", [1083, 351, 24, 23]],
-    ),
-  ],
-  [/object editor ▸ sprite/, G("object", ["Sprite", [486, 263, 156, 60]])],
-  [/add event ▸ create/, G("addevent", ["Create", [772, 387, 85, 16]])],
-  [/add event ▸ step/, G("addevent", ["Step", [772, 438, 85, 16]])],
-  [/add event ▸ collision/, G("addevent", ["Collision", [772, 574, 85, 16]])],
-  [
-    /add event/,
-    G(
-      "addevent",
-      ["Add Event", [679, 378, 186, 19]],
-      ["Collision", [772, 574, 85, 16]],
-    ),
-  ],
-  [/events list/, G("object", ["Events", [678, 192, 189, 207]])],
-  [/scripting preference/, G("language", ["GML Code", [541, 311, 172, 126]])],
-  [/collision code/, G("collision", ["Collision code", [650, 156, 583, 400]])],
-  [/step code/, G("step", ["Step code", [650, 156, 583, 400]])],
-  [/draw gui code/, G("gui", ["Draw GUI code", [650, 211, 583, 400]])],
-  // These windows hold earlier code than the pictures show.
-  [/code window/, null],
-  [/game window/, G("game", ["Your game", [2, 2, 1362, 764]])],
-  [/output/, G("message", ["Output", [220, 644, 1012, 112]])],
-  [/run/, G("toolbar", ["Run", [173, 38, 17, 17]])],
-  [/^file/, G("toolbar", ["File menu", [8, 19, 24, 14]])],
-  [/asset browser/, G("room", gm.assets)],
-];
 
-/* ---------- Clickteam Fusion: the same units as the GameMaker pictures ---------- */
+/* ---------- Clickteam Fusion: units of the 1456-wide screen picture ---------- */
 const ctCrops = {
   filemenu: [0, 0, 300, 262],
   toolbar: [0, 17, 570, 215],
@@ -470,7 +372,6 @@ const clickteamViews = [
 export function wherePhoto(engine, panel) {
   const own = {
     roblox: robloxViews,
-    gamemaker: gamemakerViews,
     clickteam: clickteamViews,
   }[engine];
   if (own)
@@ -570,7 +471,7 @@ export const coursePhotos = {
   "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",
   "tilemaps-world-building": "/learning/tasks/tilemaps-world-building-8-s1.jpg",
   "roblox-studio-starter": photo("roblox", "play"),
-  "gamemaker-starter": photo("gamemaker", "play"),
+  "gamemaker-starter": "/learning/tasks/gamemaker-starter-8-s1.jpg",
   "clickteam-fusion-starter": photo("clickteam", "play"),
   "blender-for-games": "/learning/tasks/blender-for-games-5-s2.jpg",
   "build-your-own-engine": "/learning/tasks/build-your-own-engine-7-s2.jpg",

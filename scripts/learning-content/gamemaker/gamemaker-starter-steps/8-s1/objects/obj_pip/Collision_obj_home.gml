@@ -1,0 +1,1 @@
+if (obj_game.apples == obj_game.total) obj_game.won = true;

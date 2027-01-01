@@ -240,12 +240,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 5 courses can be learned, but are not complete. Most lack videos.
+- The other 4 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 204 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 229 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.
@@ -441,11 +441,11 @@
 
 **GameMaker Starter**
 
-- Checked in GameMaker LTS 2026 on Windows, without signing in. Other versions can look different. The Mac shortcut is the usual Mac key and was not tested.
-- The last button for a new project (Let's Go!), the colour picker and holding Alt to place copies were not used in GameMaker. They come from the official manual and GameMaker's own hints.
-- The test project was built from GameMaker's blank template by a script, with the same objects, code and sizes as the lessons. Nobody has followed the lessons from start to finish by hand yet.
-- Exporting a finished game was not tested and is not part of the course.
-- Lessons are in English only. Code Lab has no GameMaker exercises.
+- Made with GameMaker LTS 2026 on Windows, without signing in. Other versions, macOS and Linux were not tried. The Mac shortcut is the usual Mac key.
+- The videos have no sound, so the crunch in lesson 6 can only be heard in the game itself.
+- Exporting a finished game was not tested, and is not part of the course.
+- Whoever used the six old lessons keeps their progress for the lessons 1 to 6, although these teach something else now.
+- Code Lab has no exercises for GameMaker.
 - The warning below about publishing the online content also applies to these lessons.
 
 **Roblox Studio Starter**

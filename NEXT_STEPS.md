@@ -6,16 +6,16 @@ On 31 December 2026, the owner gave a new, large brief: [UPDATE_BRIEF.md](UPDATE
 
 ## Exact next task
 
-Five courses are not complete: Unreal Engine 5 Blueprints, Roblox Studio Starter, GameMaker Starter, Clickteam Fusion Starter and Your First Game Jam.
+Four courses are not complete: Unreal Engine 5 Blueprints, Roblox Studio Starter, Clickteam Fusion Starter and Your First Game Jam.
 
-1. Ask the owner first: Unreal is not installed, Roblox needs the helper plugin again, and the game jam needs the export templates of Godot (about 1 GB). GameMaker and Clickteam need no download, but a recorder of their own. Look at how the recorder for Unity works (`scripts/videos/unity`): a helper inside of the program, messages instead of the real mouse, and pictures of the menus.
+1. Ask the owner first: Unreal is not installed, Roblox needs the helper plugin again, and the game jam needs the export templates of Godot (about 1 GB). Clickteam Fusion Starter needs no download, but a recorder of its own. The recorders for Unity and GameMaker (`scripts/videos/unity`, `scripts/videos/gamemaker`) show how: a helper inside of the program, and no real mouse.
 2. Record the videos with English and Arabic subtitles, and make the projects to download.
 3. Write `content/courses/<course id>.txt`, and run `node scripts/content-status.mjs`. It names every part that is missing. When old lessons are replaced, add the course to `oldLesson` in `scripts/learning-content/build.mjs`, empty its old pictures in `src/features/learning/device-data.json` and `guest-data.json`, and run `node scripts/art/make-terms.mjs` before the build when there is a new diagram.
 4. If the owner allows the export templates of Godot (about 1 GB), record the last task of Godot 4 Fundamentals again with a finished program. The course Your First Game Jam, for the category Publishing, needs them, too. With them and the Android tools, Otter Run from Mobile Game Development could become a real app.
 
-Three categories have no complete course yet: Unreal, GameMaker and Clickteam. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. Each needs its own recorder.
+Two categories have no complete course yet: Unreal and Clickteam. [COURSE_STATUS.md](COURSE_STATUS.md) shows them. Each needs its own recorder.
 
-Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; each needs its own recorder, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
+Still open from the steps before: subtitles in Unity, Unreal, Roblox Studio, GameMaker and Clickteam (section 21; Unreal and Clickteam need a recorder first, and Roblox the owner's permission), and tutorials for LMMS and REAPER (not installed, so ask the owner before downloading). The owner's own programs and settings stay as they are.
 
 Also open: a second GDScript course, lighting, hitboxes, sound, optimization, large worlds, subtitles and animation in the other engines, Cascadeur (not installed, so ask the owner before downloading), a video for each of the 18 diagrams and 23 game styles, and one each for the idea tab and the Hitboxes part of the Physics Lab.
 
@@ -27,4 +27,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 100.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 101.

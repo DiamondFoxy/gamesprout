@@ -1,13 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openArabic } from "./open-arabic";
 import { signInAs } from "./sign-in";
 
 const goals = [
-  "Open GameMaker, make a blank project, change the colour of the room and run it.",
-  "Draw a green sprite, give it to an object and place that object in the room.",
-  "Add two events to obj_player so the arrow keys move it around the room.",
-  "Make a yellow coin that disappears when the player touches it.",
-  "Show a Coins score on the screen and add one point for every coin.",
-  "Add walls, a win message and a restart key, then test the whole game.",
+  "Give the room a size, and cover its ground with grass.",
+  "Write two events, and let Pip walk with the arrow keys.",
+  "Place apples, and remove each one that Pip touches.",
+  "Let Pip stop at a hedge, slide along it, and stay inside of the garden.",
+  "Let a mower drive to and fro with one line.",
+  "Show the first picture of a sprite while Pip stands still.",
+  "Let a tree stop Pip, and let Pip walk in front of it and behind it.",
+  "Let the game end at Pip's house, when all apples are eaten, and begin again with Enter.",
 ];
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
@@ -31,13 +34,13 @@ for (const role of ["guest", "free", "admin"] as const)
         (await page.evaluate(() => document.documentElement.scrollWidth)) -
         page.viewportSize()!.width;
       expect(wide, goal).toBeLessThanOrEqual(0);
-      if (index === 3)
+      if (index === 2)
         await page.screenshot({
-          path: info.outputPath(role + "-coin.png"),
+          path: info.outputPath(role + "-apple.png"),
           fullPage: true,
         });
       await page.locator(".task-steps input").first().check();
-      await expect(menu(page)).toContainText(/1\/[789]/);
+      await expect(menu(page)).toContainText(/1\/[3-9]/);
     }
     // Saving is grouped for half a second before it is written.
     await page.waitForTimeout(700);
@@ -60,15 +63,15 @@ test("a learner finds the course, passes a lesson and keeps the pass", async ({
   await expect(page.getByRole("link", { name: "Code exercises" })).toHaveCount(
     0,
   );
-  await page.goto("/#/lesson/gamemaker-starter-4?step=1");
+  await page.goto("/#/lesson/gamemaker-starter-3?step=1");
   await expect(page.getByText("GML", { exact: true })).toBeVisible();
   await expect(page.locator(".task-code code")).toContainText(
     "instance_destroy(other);",
   );
   await page.getByRole("button", { name: "I've done it" }).click();
-  await page.getByLabel("The coin that was touched", { exact: true }).check();
+  await page.getByLabel("The apple that was touched", { exact: true }).check();
   await page
-    .getByLabel("obj_player ▸ Add Event ▸ Collision ▸ obj_coin")
+    .getByLabel("Object editor ▸ Add Event ▸ Collision ▸ obj_apple")
     .check();
   await page.getByRole("button", { name: "Check answers" }).click();
   await expect(page.getByText(/[23] of 3 correct/)).toBeVisible();
@@ -114,12 +117,37 @@ test("the main search finds the course and opens a lesson", async ({
   await expect(
     dialog.getByRole("option", { name: /GameMaker Starter/ }).first(),
   ).toBeVisible();
-  await field.fill("Walls and a finished game");
+  await field.fill("Trees and the Night");
   await dialog
-    .getByRole("option", { name: /Walls and a finished/ })
+    .getByRole("option", { name: /Trees and the Night/ })
     .first()
     .click();
   await expect(page).toHaveURL(/lesson\/gamemaker-starter-/);
+});
+
+for (const [words, title] of [
+  ["camera soft", "A garden wider than the screen"],
+  ["lantern", "Night, and a lantern"],
+])
+  test("search finds “" + title + "” with: " + words, async ({ page }) => {
+    await page.goto("/#/");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("combobox").fill(words);
+    await expect(
+      dialog.getByRole("option", { name: new RegExp(title) }).first(),
+    ).toBeVisible();
+  });
+
+test("the course shows its parts", async ({ page }) => {
+  await page.goto("/#/paths/gamemaker-starter");
+  for (const name of ["A garden to explore", "Night, home and time"])
+    await expect(page.locator("main")).toContainText(name);
+});
+
+test("the course opens in Arabic", async ({ page }) => {
+  await openArabic(page, "/paths/gamemaker-starter");
+  await expect(page.locator("main")).toContainText("GameMaker Starter");
 });
 
 test.describe("first guide", () => {

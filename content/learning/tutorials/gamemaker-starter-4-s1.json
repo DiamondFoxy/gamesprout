@@ -1,41 +1,40 @@
 {
   "id": "gamemaker-starter-4-s1",
   "kind": "tutorial",
-  "title": "Collect coins in GameMaker: Collect a coin",
+  "title": "Hedges and a Camera: A hedge in the way",
   "parent": "gamemaker-starter-4",
   "order": 1,
   "what": {
-    "goal": "Make a yellow coin that disappears when the player touches it.",
-    "why": "“When these two things touch, do that” is behind coins, doors, enemies and traps. In GameMaker this is called a Collision event.",
-    "result": "A coin that disappears when you move into it.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Let Pip stop at a hedge, slide along it, and stay inside of the garden.",
+    "why": "Walls make a room out of an empty place. They decide which ways a player can take.",
+    "result": "A hedge that nobody can walk through.",
+    "image": "/learning/tasks/gamemaker-starter-4-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Move with the keyboard"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "Collision event",
-      "breadcrumb": [["obj_player", "Add Event", "Collision", "obj_coin"]],
-      "panel": "Add Event list",
-      "image": "/learning/photo/gamemaker/addevent.jpg",
-      "notes": "This event is inside obj_player. In the code, other means the thing the player touched, so here it is the coin.",
+      "name": "move_and_collide",
+      "breadcrumb": [["Object editor", "Events", "Step"]],
+      "panel": "Object editor",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-13.jpg",
+      "notes": "",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Instances/instance_destroy.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Movement_And_Collisions/Movement/move_and_collide.htm",
       "highlight": [
         {
-          "label": "Add Event",
-          "box": [51.6, 43, 45.9, 4.3]
-        },
-        {
-          "label": "Collision",
-          "box": [74.6, 87, 21, 3.6]
+          "label": "Stop at hedges",
+          "box": [49.22, 46.11, 22.89, 5.28]
         }
       ]
     }
@@ -44,123 +43,109 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Make a sprite called spr_coin. Set its size to 32 as before.",
-          "where": "Asset Browser ▸ ⊕ ▸ Sprites ▸ Create",
-          "image": "/learning/photo/gamemaker/create.jpg",
-          "highlight": [
-            {
-              "label": "Sprites",
-              "box": [50.6, 73.1, 9.2, 15.6]
-            }
-          ]
-        },
-        {
-          "action": "Press Edit Image and pick a yellow. Choose the filled Ellipse tool and drag from one corner to the other.",
-          "where": "Image editor ▸ Toolbox ▸ Ellipse tool",
-          "image": "/learning/photo/gamemaker/image.jpg",
-          "see": "A yellow circle.",
-          "highlight": [
-            {
-              "label": "Colours",
-              "box": [82.3, 17.3, 16.7, 13.7]
-            },
-            {
-              "label": "Ellipse tool",
-              "box": [85, 50.4, 2.4, 3.9]
-            }
-          ]
-        },
-        {
-          "action": "Go back to the sprite editor and set Origin to Middle Centre.",
-          "where": "Sprite editor ▸ Origin",
-          "image": "/learning/photo/gamemaker/sprite.jpg",
-          "highlight": [
-            {
-              "label": "Origin",
-              "box": [70.2, 6.3, 28.3, 4.4]
-            }
-          ]
-        },
-        {
-          "action": "Make an object called obj_coin and give it spr_coin.",
+          "action": "Make an object with the name obj_hedge and the picture spr_hedge. It needs no code.",
           "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
-          "image": "/learning/photo/gamemaker/create.jpg",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-1.jpg",
           "highlight": [
             {
-              "label": "Objects",
-              "box": [50.6, 39.7, 9.2, 15.6]
+              "label": "Create Asset",
+              "box": [93.59, 17.22, 1.25, 2.22]
             }
-          ]
-        },
-        {
-          "action": "Open Room1, select the Instances layer and drag one obj_coin to the right of the player.",
-          "where": "Room editor ▸ Instances layer",
-          "image": "/learning/photo/gamemaker/layers.jpg",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Instances layer",
-              "box": [1.9, 12.7, 28.9, 4.1]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-2.jpg",
+              "caption": ["Objects"]
             },
             {
-              "label": "Room editor",
-              "box": [54.9, 7.7, 44.6, 91.4]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-3.jpg",
+              "caption": ["Create"]
             }
           ]
         },
         {
-          "action": "Open obj_player. Press Add Event, choose Collision and then obj_coin.",
-          "where": "Object editor ▸ Add Event ▸ Collision ▸ obj_coin",
-          "image": "/learning/photo/gamemaker/addevent.jpg",
+          "action": "Place it in the room near 704, 352, right in the way.",
+          "where": "Room editor ▸ Instances layer",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-7.jpg",
           "highlight": [
             {
-              "label": "Collision",
-              "box": [74.6, 87, 21, 3.6]
+              "label": "Room1",
+              "box": [82.89, 51.81, 2.58, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-8.jpg",
+              "caption": ["Instances"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-9.jpg",
+              "caption": ["obj_hedge"]
             }
           ]
         },
         {
-          "action": "Type this code.",
-          "where": "Code window ▸ obj_coin",
-          "image": "",
+          "action": "Open the Step event of obj_pip. Replace the two lines with lengthdir, so move_and_collide takes the step.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-11.jpg",
           "code": {
             "lang": "gml",
-            "text": "instance_destroy(other);\nshow_debug_message(\"Coin collected\");"
-          }
+            "text": "    var _dx = lengthdir_x(move_speed, _way);\n    var _dy = lengthdir_y(move_speed, _way);\n    move_and_collide(_dx, _dy, obj_hedge);"
+          },
+          "highlight": [
+            {
+              "label": "obj_pip",
+              "box": [82.81, 49.31, 2.66, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-12.jpg",
+              "caption": ["Step"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-13.jpg",
+              "caption": ["Stop at hedges"]
+            }
+          ]
         },
         {
-          "action": "Press Run and move into the coin.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The coin disappears.",
+          "action": "Below the block, clamp keeps Pip inside. 40 and 32 are half of its width and of its height.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-15.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "x = clamp(x, 40, room_width - 40);\ny = clamp(y, 32, room_height - 32);"
+          },
+          "highlight": [
+            {
+              "label": "Inside the garden",
+              "box": [49.22, 53.61, 18.59, 3.47]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and push against the hedge. Press up at the same time.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-4-s1-16.jpg",
+          "see": "Pip stops, slides up, and goes around it.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
-            }
-          ]
-        },
-        {
-          "action": "Look for your message at the bottom of GameMaker, then close the game window.",
-          "where": "Output window",
-          "image": "/learning/photo/gamemaker/message.jpg",
-          "see": "The line “Coin collected”.",
-          "highlight": [
-            {
-              "label": "Output",
-              "box": [0.2, 37.3, 99.4, 49.8]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "The coin disappears and Output shows “Coin collected”.",
+      "check": "Place three hedges as a small maze. Can Pip still get through? It needs a gap of more than 64.",
       "mistakes": [
         {
-          "problem": "The player disappears instead of the coin.",
-          "fix": "Write instance_destroy(other); with the word other. Without it, the object that runs the code is removed."
+          "problem": "Pip cannot move at all.",
+          "fix": "It stands inside of a hedge. Place it somewhere else."
         },
         {
-          "problem": "Nothing happens when you touch the coin.",
-          "fix": "The Collision event must be in obj_player and must name obj_coin."
+          "problem": "Pip still walks through the hedge.",
+          "fix": "The old lines with x += and y += are still there. They do not ask for hedges."
         }
       ]
     }
@@ -168,41 +153,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "The Collision event is in obj_player. What does other mean in its code?",
-      "options": [
-        "The coin that was touched",
-        "The player",
-        "Every object in the room"
-      ],
+      "prompt": "clamp(x, 40, 1240): Pip wants to go to x = 1300. Where does it end up?",
+      "options": ["At 1240", "At 1300", "At 40"],
       "correct": 0,
-      "explanation": "other is the second thing in the collision. The code runs in the player, so other is the coin.",
-      "review": 6
+      "explanation": "clamp keeps a number between the smallest and the largest one.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you find Collision event?",
+      "prompt": "In GameMaker, where do you find move_and_collide?",
       "options": [
-        "obj_player ▸ Add Event ▸ Step ▸ Step",
-        "obj_game ▸ Add Event ▸ Draw ▸ Draw GUI",
-        "obj_player ▸ Add Event ▸ Collision ▸ obj_coin"
+        "Object editor ▸ Parent",
+        "obj_game ▸ Add Event ▸ Step",
+        "Object editor ▸ Events ▸ Step"
       ],
       "correct": 2,
-      "explanation": "GameMaker: obj_player ▸ Add Event ▸ Collision ▸ obj_coin. It is in the Add Event list.",
+      "explanation": "GameMaker: Object editor ▸ Events ▸ Step. It is in the Object editor.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Make a sprite called spr_coin. Set its size to 32 as before.",
-        "Press Edit Image and pick a yellow. Choose the filled Ellipse tool and drag from one corner to the other.",
-        "Go back to the sprite editor and set Origin to Middle Centre.",
-        "Make an object called obj_coin and give it spr_coin."
+        "Make an object with the name obj_hedge and the picture spr_hedge. It needs no code.",
+        "Place it in the room near 704, 352, right in the way.",
+        "Open the Step event of obj_pip. Replace the two lines with lengthdir, so move_and_collide takes the step.",
+        "Below the block, clamp keeps Pip inside. 40 and 32 are half of its width and of its height."
       ],
       "correct": 0,
-      "explanation": "In GameMaker: 1. Make a sprite called spr_coin. Set its size to 32 as before. 2. Press Edit Image and pick a yellow. Choose the filled Ellipse tool and drag from one corner to the other. 3. Go back to the sprite editor and set Origin to Middle Centre. 4. Make an object called obj_coin and give it spr_coin.",
+      "explanation": "In GameMaker: 1. Make an object with the name obj_hedge and the picture spr_hedge. It needs no code. 2. Place it in the room near 704, 352, right in the way. 3. Open the Step event of obj_pip. Replace the two lines with lengthdir, so move_and_collide takes the step. 4. Below the block, clamp keeps Pip inside. 40 and 32 are half of its width and of its height.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-4-s1.zip"
 }

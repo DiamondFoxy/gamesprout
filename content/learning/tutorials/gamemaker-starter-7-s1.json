@@ -1,0 +1,221 @@
+{
+  "id": "gamemaker-starter-7-s1",
+  "kind": "tutorial",
+  "title": "Trees and the Night: In front of or behind a tree",
+  "parent": "gamemaker-starter-7",
+  "order": 1,
+  "what": {
+    "goal": "Let a tree stop Pip, and let Pip walk in front of it and behind it.",
+    "why": "A flat picture gets depth when the right thing covers the other one. Many 2D games seen from above use this trick.",
+    "result": "Pip disappears behind the tree, and comes out again in front of it.",
+    "image": "/learning/tasks/gamemaker-starter-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
+  },
+  "engines": ["gamemaker"],
+  "where": {
+    "gamemaker": {
+      "available": true,
+      "name": "Parent",
+      "breadcrumb": [["Object editor", "Parent"]],
+      "panel": "Object editor",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-7.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Parent_Objects.htm",
+      "highlight": [
+        {
+          "label": "Parent",
+          "box": [6.48, 66.53, 14.45, 2.78]
+        }
+      ]
+    }
+  },
+  "how": {
+    "gamemaker": {
+      "steps": [
+        {
+          "action": "Make an object with the name obj_tree and the picture spr_tree.",
+          "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Create Asset",
+              "box": [93.59, 17.22, 1.25, 2.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-2.jpg",
+              "caption": ["Objects"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-3.jpg",
+              "caption": ["Create"]
+            }
+          ]
+        },
+        {
+          "action": "Press Parent, and choose obj_hedge. A child counts as its parent, so the tree stops Pip like a hedge.",
+          "where": "Object editor ▸ Parent",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-7.jpg",
+          "highlight": [
+            {
+              "label": "Parent",
+              "box": [6.48, 66.53, 14.45, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-8.jpg",
+              "caption": ["No Object"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-9.jpg",
+              "caption": ["obj_hedge"]
+            }
+          ]
+        },
+        {
+          "action": "Add the event Create. Whoever stands lower on the screen is nearer. A small depth is drawn in front.",
+          "where": "obj_tree ▸ Add Event ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-10.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "depth = -bbox_bottom;"
+          },
+          "highlight": [
+            {
+              "label": "Add Event",
+              "box": [24.53, 58.19, 16.88, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-11.jpg",
+              "caption": ["Create"]
+            }
+          ]
+        },
+        {
+          "action": "Pip moves, so its depth changes all the time. Add the same line at the end of its Step event.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-12.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "depth = -bbox_bottom;"
+          },
+          "highlight": [
+            {
+              "label": "obj_pip",
+              "box": [82.81, 51.81, 2.66, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-13.jpg",
+              "caption": ["Step"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-14.jpg",
+              "caption": ["Near or far"]
+            }
+          ]
+        },
+        {
+          "action": "Place the tree in the room near 1440, 160.",
+          "where": "Room editor ▸ Instances layer",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-15.jpg",
+          "highlight": [
+            {
+              "label": "Room1",
+              "box": [82.89, 56.81, 2.58, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-16.jpg",
+              "caption": ["Instances"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-17.jpg",
+              "caption": ["Centre Fit"]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and walk around the tree.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s1-20.jpg",
+          "see": "Only the trunk stops Pip. The leaves cover it.",
+          "highlight": [
+            {
+              "label": "Run",
+              "box": [16.17, 7.08, 1.33, 2.36]
+            }
+          ]
+        }
+      ],
+      "check": "Place two more trees close to each other. Does Pip find a way between them?",
+      "mistakes": [
+        {
+          "problem": "Pip is always in front of the tree.",
+          "fix": "The line with depth is missing in one of the two objects."
+        },
+        {
+          "problem": "The leaves stop Pip, too.",
+          "fix": "The collision mask of spr_tree covers the whole picture. In this project it is only as large as the trunk."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "move_and_collide asks only for obj_hedge. Why does it stop at the tree as well?",
+      "options": [
+        "obj_hedge is the parent of obj_tree",
+        "The tree is larger than the hedge",
+        "Every object stops Pip"
+      ],
+      "correct": 0,
+      "explanation": "A child counts as its parent, in collisions as well as in instance_number.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In GameMaker, where do you find Parent?",
+      "options": [
+        "Object editor ▸ Events ▸ Step",
+        "Object editor ▸ Parent",
+        "obj_mower ▸ Add Event ▸ Step"
+      ],
+      "correct": 1,
+      "explanation": "GameMaker: Object editor ▸ Parent. It is in the Object editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these GameMaker steps in order.",
+      "options": [
+        "Make an object with the name obj_tree and the picture spr_tree.",
+        "Press Parent, and choose obj_hedge. A child counts as its parent, so the tree stops Pip like a hedge.",
+        "Add the event Create. Whoever stands lower on the screen is nearer. A small depth is drawn in front.",
+        "Pip moves, so its depth changes all the time. Add the same line at the end of its Step event."
+      ],
+      "correct": 0,
+      "explanation": "In GameMaker: 1. Make an object with the name obj_tree and the picture spr_tree. 2. Press Parent, and choose obj_hedge. A child counts as its parent, so the tree stops Pip like a hedge. 3. Add the event Create. Whoever stands lower on the screen is nearer. A small depth is drawn in front. 4. Pip moves, so its depth changes all the time. Add the same line at the end of its Step event.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-7-s1.zip"
+}

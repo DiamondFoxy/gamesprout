@@ -1,41 +1,40 @@
 {
   "id": "gamemaker-starter-6-s1",
   "kind": "tutorial",
-  "title": "Walls and a finished game: Add walls and finish the game",
+  "title": "Legs, Stars and Sound: Legs that rest",
   "parent": "gamemaker-starter-6",
   "order": 1,
   "what": {
-    "goal": "Add walls, a win message and a restart key, then test the whole game.",
-    "why": "Walls give the room a shape, and an ending tells players they made it. Now your project is a complete small game.",
-    "result": "A small game with a start, a goal, an ending and a way to play again.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Show the first picture of a sprite while Pip stands still.",
+    "why": "A figure that walks on the spot looks wrong at once. One line makes the difference.",
+    "result": "Pip moves its legs only while it walks.",
+    "image": "/learning/tasks/gamemaker-starter-6-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Show a score"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "obj_wall",
-      "breadcrumb": [["Asset Browser", "obj_wall"]],
-      "panel": "Room editor and Asset Browser",
-      "image": "/learning/photo/gamemaker/room.jpg",
-      "notes": "move_and_collide moves the player and keeps it out of the object you name. If it can, the player slides around the wall.",
+      "name": "image_index",
+      "breadcrumb": [["Object editor", "Events", "Step"]],
+      "panel": "Object editor",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-6-s1-4.jpg",
+      "notes": "",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Movement_And_Collisions/Movement/move_and_collide.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Sprites/Sprite_Instance_Variables/image_index.htm",
       "highlight": [
         {
-          "label": "Room editor",
-          "box": [26.4, 9.5, 58.2, 65.8]
-        },
-        {
-          "label": "Asset Browser",
-          "box": [85.2, 7.9, 14, 38]
+          "label": "Stand still",
+          "box": [49.22, 53.61, 11.8, 1.53]
         }
       ]
     }
@@ -44,115 +43,63 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Make a sprite called spr_wall. Keep the size at 64, fill it with a grey-blue and set Origin to Middle Centre.",
-          "where": "Asset Browser ▸ ⊕ ▸ Sprites ▸ Create",
-          "image": "/learning/photo/gamemaker/create.jpg",
+          "action": "Open spr_pip. It holds four pictures, and GameMaker shows one after the other.",
+          "where": "Asset Browser ▸ spr_pip",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-6-s1-1.jpg",
           "highlight": [
             {
-              "label": "Sprites",
-              "box": [50.6, 73.1, 9.2, 15.6]
+              "label": "spr_pip",
+              "box": [82.81, 74.58, 2.66, 1.81]
             }
           ]
         },
         {
-          "action": "Make an object called obj_wall and give it spr_wall.",
-          "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
-          "image": "/learning/photo/gamemaker/create.jpg",
+          "action": "Open the Step event of obj_pip, and add else below the block. image_index chooses the picture, and 0 is the first one.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-6-s1-2.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "else image_index = 0;"
+          },
           "highlight": [
             {
-              "label": "Objects",
-              "box": [50.6, 39.7, 9.2, 15.6]
+              "label": "obj_pip",
+              "box": [82.81, 51.81, 2.66, 1.81]
             }
-          ]
-        },
-        {
-          "action": "Open Room1 and select the Instances layer. Place a row of obj_wall. Hold Alt and click to add more copies.",
-          "where": "Room editor ▸ Instances layer",
-          "image": "/learning/photo/gamemaker/layers.jpg",
-          "see": "A wall made of blocks. Leave space around the player.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Instances layer",
-              "box": [1.9, 12.7, 28.9, 4.1]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-6-s1-3.jpg",
+              "caption": ["Step"]
             },
             {
-              "label": "Room editor",
-              "box": [54.9, 7.7, 44.6, 91.4]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-6-s1-4.jpg",
+              "caption": ["Stand still"]
             }
           ]
         },
         {
-          "action": "Open the Step event of obj_player and replace its code with this.",
-          "where": "Step code window with walls",
-          "image": "/learning/photo/gamemaker/step.jpg",
-          "code": {
-            "lang": "gml",
-            "text": "var _x = keyboard_check(vk_right) - keyboard_check(vk_left);\nvar _y = keyboard_check(vk_down) - keyboard_check(vk_up);\n\nmove_and_collide(_x * move_speed, _y * move_speed, obj_wall);"
-          },
-          "highlight": [
-            {
-              "label": "Step code",
-              "box": [42.2, 6, 57.8, 92]
-            }
-          ]
-        },
-        {
-          "action": "Open the Draw GUI event of obj_game and replace its code with this.",
-          "where": "Draw GUI code window with the win message",
-          "image": "/learning/photo/gamemaker/gui.jpg",
-          "code": {
-            "lang": "gml",
-            "text": "draw_set_colour(c_white);\ndraw_text(24, 24, \"Coins: \" + string(coins));\n\nif (!instance_exists(obj_coin))\n{\n    draw_text(24, 56, \"You win! Press R to play again.\");\n}"
-          },
-          "highlight": [
-            {
-              "label": "Draw GUI code",
-              "box": [42.2, 5.7, 57.8, 92]
-            }
-          ]
-        },
-        {
-          "action": "Add a Step event to obj_game and type this code.",
-          "where": "Code window ▸ Step in obj_game",
-          "image": "",
-          "code": {
-            "lang": "gml",
-            "text": "if (keyboard_check_pressed(ord(\"R\")))\n{\n    room_restart();\n}"
-          }
-        },
-        {
-          "action": "Press Run. Walk into the wall, collect all three coins and press R.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The wall stops you. The win message shows, and R starts again.",
+          "action": "Save and run. Walk, and stop.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-6-s1-5.jpg",
+          "see": "The legs stand still as soon as you let go.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
-            }
-          ]
-        },
-        {
-          "action": "Close the game window and press Ctrl+S (Cmd+S on a Mac) to save your game.",
-          "where": "File ▸ Save Project",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "highlight": [
-            {
-              "label": "File menu",
-              "box": [1.9, 1.5, 5.7, 10.8]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "Walls stop the player, the win message shows after the last coin and R starts the game again.",
+      "check": "Write image_speed = 2; into Create. The legs are twice as fast. Does this fit move_speed = 4?",
       "mistakes": [
         {
-          "problem": "The player can’t move at all.",
-          "fix": "The player may be inside a wall. Move obj_player to an empty place in the room."
+          "problem": "GameMaker shows an error at else.",
+          "fix": "else has to stand right after the } of its if, with nothing in between."
         },
         {
-          "problem": "R does nothing.",
-          "fix": "The check needs a capital letter: ord(\"R\"). The code must be in the Step event of obj_game."
+          "problem": "The legs never move.",
+          "fix": "image_index = 0 is outside of else, so it happens in every step."
         }
       ]
     }
@@ -160,41 +107,37 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "How does the game know that every coin is collected?",
-      "options": [
-        "instance_exists(obj_coin) finds no coins",
-        "The score reaches 100",
-        "The player touches the wall"
-      ],
+      "prompt": "A sprite has 4 pictures. Which numbers can image_index show?",
+      "options": ["0 to 3", "1 to 4", "0 to 4"],
       "correct": 0,
-      "explanation": "instance_exists checks for a coin in the room. The ! in front means “not”, so the message shows when none are left.",
-      "review": 5
+      "explanation": "Computers begin to count at 0, so the fourth picture has the number 3.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you find obj_wall?",
+      "prompt": "In GameMaker, where do you find image_index?",
       "options": [
-        "obj_game ▸ Add Event ▸ Draw ▸ Draw GUI",
-        "Asset Browser ▸ Room1",
-        "Asset Browser ▸ obj_wall"
+        "Room editor ▸ Layers ▸ Background",
+        "Object editor ▸ Add Event ▸ Step",
+        "Object editor ▸ Events ▸ Step"
       ],
       "correct": 2,
-      "explanation": "GameMaker: Asset Browser ▸ obj_wall. It is in the Room editor and Asset Browser.",
+      "explanation": "GameMaker: Object editor ▸ Events ▸ Step. It is in the Object editor.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Make a sprite called spr_wall. Keep the size at 64, fill it with a grey-blue and set Origin to Middle Centre.",
-        "Make an object called obj_wall and give it spr_wall.",
-        "Open Room1 and select the Instances layer. Place a row of obj_wall. Hold Alt and click to add more copies.",
-        "Open the Step event of obj_player and replace its code with this."
+        "Open spr_pip. It holds four pictures, and GameMaker shows one after the other.",
+        "Open the Step event of obj_pip, and add else below the block. image_index chooses the picture, and 0 is the first one.",
+        "Save and run. Walk, and stop."
       ],
       "correct": 0,
-      "explanation": "In GameMaker: 1. Make a sprite called spr_wall. Keep the size at 64, fill it with a grey-blue and set Origin to Middle Centre. 2. Make an object called obj_wall and give it spr_wall. 3. Open Room1 and select the Instances layer. Place a row of obj_wall. Hold Alt and click to add more copies. 4. Open the Step event of obj_player and replace its code with this.",
+      "explanation": "In GameMaker: 1. Open spr_pip. It holds four pictures, and GameMaker shows one after the other. 2. Open the Step event of obj_pip, and add else below the block. image_index chooses the picture, and 0 is the first one. 3. Save and run. Walk, and stop.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-6-s1.zip"
 }

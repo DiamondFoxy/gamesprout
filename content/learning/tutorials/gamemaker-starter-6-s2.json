@@ -1,39 +1,40 @@
 {
   "id": "gamemaker-starter-6-s2",
   "kind": "tutorial",
-  "title": "Walls and a finished game: Test and improve",
+  "title": "Legs, Stars and Sound: A star and a crunch",
   "parent": "gamemaker-starter-6",
   "order": 2,
   "what": {
-    "goal": "Test your “add walls and finish the game” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested add walls and finish the game result, plus one improvement you noted.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Let a star flash and a sound play when Pip eats.",
+    "why": "An answer to the eye and to the ear turns a number into a small joy. Players call this juice.",
+    "result": "Each apple ends with a star and a crunch.",
+    "image": "/learning/tasks/gamemaker-starter-6-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 11,
+    "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
     "prerequisites": [
-      "Walls and a finished game: Add walls and finish the game"
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
     ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "Run",
-      "breadcrumb": [["Toolbar", "Run (F5)"]],
-      "panel": "Game window",
-      "image": "/learning/photo/gamemaker/game.jpg",
-      "notes": "",
+      "name": "effect_create_depth",
+      "breadcrumb": [["Object editor", "Events", "obj_apple"]],
+      "panel": "Object editor",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-6-s2-3.jpg",
+      "notes": "The videos of this course have no sound of their own, so you only hear the crunch in your game.",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/Introduction/The_Start_Page.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Drawing/Particles/effect_create_depth.htm",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0.1, 0.3, 99.7, 99.5]
+          "label": "Star and sound",
+          "box": [49.22, 37.36, 28.28, 7.08]
         }
       ]
     }
@@ -42,64 +43,74 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Walls stop the player, the win message shows after the last coin and R starts the game again.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Run (F5).",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Open the event obj_apple of obj_pip.",
+          "where": "obj_pip ▸ Events ▸ obj_apple",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-6-s2-1.jpg",
           "highlight": [
             {
-              "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "label": "obj_pip",
+              "box": [82.81, 51.81, 2.66, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-6-s2-2.jpg",
+              "caption": ["obj_apple"]
             }
           ]
         },
         {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/gamemaker/game.jpg",
-          "see": "Walls stop the player, the win message shows after the last coin and R starts the game again.",
+          "action": "Remember the place of the apple, and add an effect there. ef_star is a small star, 1 is its size, and -9000 puts it in front of everything.",
+          "where": "obj_pip ▸ Events ▸ obj_apple",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-6-s2-3.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "var _x = other.x;\nvar _y = other.y;\neffect_create_depth(-9000, ef_star, _x, _y, 1, c_yellow);"
+          },
           "highlight": [
             {
-              "label": "Your game",
-              "box": [0.1, 0.3, 99.7, 99.5]
+              "label": "Star and sound",
+              "box": [49.22, 37.36, 28.28, 7.08]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Code window ▸ Step in obj_game.",
-          "where": "Code window ▸ Step in obj_game",
-          "image": ""
+          "action": "Add the sound. 1 is how important it is, and false plays it only once.",
+          "where": "obj_pip ▸ Events ▸ obj_apple",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-6-s2-4.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "audio_play_sound(snd_crunch, 1, false);"
+          },
+          "highlight": [
+            {
+              "label": "The crunch",
+              "box": [49.22, 42.92, 19.61, 1.53]
+            }
+          ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
+          "action": "Save, run, and eat. Switch on your speakers.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-6-s2-5.jpg",
+          "see": "A yellow star where the apple was. You hear a crunch.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "Walls stop the player, the win message shows after the last coin and R starts the game again.",
+      "check": "Try ef_ring, ef_firework and ef_smoke. Which one fits an apple, and which one the mower?",
       "mistakes": [
         {
-          "problem": "The player can’t move at all.",
-          "fix": "The player may be inside a wall. Move obj_player to an empty place in the room."
+          "problem": "I hear nothing.",
+          "fix": "Open snd_crunch with a double click, and press Play. If you hear it there, look at the line in the event."
         },
         {
-          "problem": "R does nothing.",
-          "fix": "The check needs a capital letter: ord(\"R\"). The code must be in the Step event of obj_game."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The star is at the wrong place.",
+          "fix": "other.x and other.y are the place of the apple. Without other, it is the place of Pip."
         }
       ]
     }
@@ -107,41 +118,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In GameMaker, what should you see when “add walls and finish the game” works?",
+      "prompt": "What would audio_play_sound(snd_crunch, 1, true) do?",
       "options": [
-        "The player can’t move at all.",
-        "The corner shows “Coins: 0” and the number goes up by 1 per coin.",
-        "Walls stop the player, the win message shows after the last coin and R starts the game again."
+        "Repeat the crunch without an end",
+        "Play it more loudly",
+        "Play it only once"
       ],
-      "correct": 2,
-      "explanation": "Expected result: Walls stop the player, the win message shows after the last coin and R starts the game again.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In GameMaker, where do you start a test run?",
-      "options": [
-        "File ▸ Save Project",
-        "Toolbar ▸ Run (F5)",
-        "Asset Browser ▸ Room1"
-      ],
-      "correct": 1,
-      "explanation": "GameMaker: Toolbar ▸ Run (F5) (Run).",
+      "correct": 0,
+      "explanation": "The last value says whether a sound begins again when it is over.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In GameMaker, where do you find effect_create_depth?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Object editor ▸ Parent",
+        "obj_game ▸ Add Event ▸ Step",
+        "Object editor ▸ Events ▸ obj_apple"
+      ],
+      "correct": 2,
+      "explanation": "GameMaker: Object editor ▸ Events ▸ obj_apple. It is in the Object editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these GameMaker steps in order.",
+      "options": [
+        "Open the event obj_apple of obj_pip.",
+        "Remember the place of the apple, and add an effect there. ef_star is a small star, 1 is its size, and -9000 puts it in front of everything.",
+        "Add the sound. 1 is how important it is, and false plays it only once.",
+        "Save, run, and eat. Switch on your speakers."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In GameMaker: 1. Open the event obj_apple of obj_pip. 2. Remember the place of the apple, and add an effect there. ef_star is a small star, 1 is its size, and -9000 puts it in front of everything. 3. Add the sound. 1 is how important it is, and false plays it only once. 4. Save, run, and eat. Switch on your speakers.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-6-s2.zip"
 }

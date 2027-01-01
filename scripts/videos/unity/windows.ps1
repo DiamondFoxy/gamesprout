@@ -34,6 +34,15 @@ while ($null -ne ($command = [Console]::In.ReadLine())) {
     # Which window has the keyboard, and gives it back.
     'front' { [W]::GetForegroundWindow() }
     'back' { [void][W]::SetForegroundWindow([IntPtr][int64]$c[1]) }
+    # Asks a window to close, as its X does.
+    'close' { [void][W]::PostMessage([IntPtr][int64]$c[1], 0x10, [IntPtr]0, [IntPtr]0) }
+    # Holds keys in a window for some milliseconds: down, time, number:scan …
+    'hold' {
+      $h = [IntPtr][int64]$c[1]
+      foreach ($k in $c[3..($c.Count - 1)]) { $n = $k.Split(':'); [void][W]::PostMessage($h, 0x100, [IntPtr][int]$n[0], [IntPtr](1 -bor ([int]$n[1] -shl 16))) }
+      Start-Sleep -Milliseconds ([int]$c[2])
+      foreach ($k in $c[3..($c.Count - 1)]) { $n = $k.Split(':'); [void][W]::PostMessage($h, 0x101, [IntPtr][int]$n[0], [IntPtr]([int64]0xC0000001 -bor ([int]$n[1] -shl 16))) }
+    }
     # Presses a key in the window, by its number.
     'key' {
       $h = [IntPtr][int64]$c[1]; $scan = [int]$c[3] -shl 16

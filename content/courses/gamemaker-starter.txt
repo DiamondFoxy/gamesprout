@@ -1,0 +1,56 @@
+intro: Pip the hedgehog is hungry, and night is coming. In this course, you make a complete small game in GameMaker: Pip walks through a garden, eats apples, goes around hedges and escapes from a mower, and gets home with the light of a lantern. You write short pieces of GML, the language of GameMaker. All pictures and the sound come with the projects, and the course is free.
+learn: Build a room with a ground, objects and layers | Let things happen with events, and write your first GML | Move a figure at the same speed in all directions, and stop it at hedges | Make a garden wider than the screen, with a soft camera | Build a danger that is fair, and effects that feel good | Add night, a goal, and a best time that is kept
+need: GameMaker on Windows, macOS or Linux. The free version is enough | The project of each task, which you download above the steps
+before: Nothing. This course is made for your very first game | If you have written code before, you will be faster in the first two lessons
+# A hedgehog that walks | 1-2 | coordinate-system | sprite, event, coordinate-system
+what: A room holds layers, a sprite is a picture, and an object acts. Events say when, and the code says what.
+when: Begin every game like this: a room, one figure, and keys. Make it pleasant to walk before you add anything else.
+how: Put the ground on the layer Background, and objects on Instances. Write numbers such as the speed into Create, and everything that goes on into Step. Turn two keys into one direction.
+stuck: Nothing moves? Look whether the code is in Step, and whether the game has the keys. An error names the object, the event and the line, so read it from the top.
+fast: Ctrl+S and F5 (Cmd+S on a Mac) save and run without the mouse.
+sum: Create happens once, and Step 60 times in a second | Pressed keys are numbers, and can be counted together | The same speed in each direction needs a direction, and not two steps
+work: Write down all objects of a game that you like. Which events does each one need?
+# A garden to explore | 3-4 | clamp | collision, clamp, follow-camera
+what: Collisions let things touch. One object remembers the numbers of the whole game. Walls and a camera make a level out of a room.
+when: Use an object for the game as soon as a number belongs to nobody else.
+how: Write the collision into the figure, and use other for the second object. Show numbers in Draw GUI. Move with move_and_collide, and the camera in End Step.
+stuck: The wrong thing disappears? Look for other. An object cannot be found? It has to be placed in the room once.
+fast: Hold Alt, and click several times to place many copies of one object.
+sum: other is the one that was touched | Draw GUI belongs to the screen, and Draw to the room | lerp makes a camera soft
+work: Draw a garden on paper that is three screens wide. Where do the apples lead the player?
+# Danger and joy | 5-6 | sine-and-cosine | sine-and-cosine, invincibility-frames, feedback
+what: A mower that can be watched, a short protection after a hit, legs that rest, a star and a sound.
+when: Add a danger when walking and eating work. Add effects when the rules are right.
+how: Let a sine swing around the start. Count a number down for the protection. Choose the picture with image_index. Show an effect exactly where something happened.
+stuck: The figure is hit again and again? Ask whether it is safe at the top of the event. It stays invisible? The number is not counted down.
+fast: Try ten different numbers in five minutes, and keep the one that made you smile.
+sum: A danger is fair when it can be understood | One and a half seconds of protection are enough | Each action deserves an answer for the eye and the ear
+work: Play a game without sound for five minutes, and then with sound. Write down three moments that changed.
+# Night, home and time | 7-8 | sorting-layer | sorting-layer, render-target, save-system
+what: Depth puts near things in front. A surface is a picture that your game paints. A goal and a saved time make a whole game.
+when: Save only what the player would miss tomorrow.
+how: Use minus the lower edge as depth. Paint the night, and take the light away from it. Keep the best time in an ini file, and read it when the game begins.
+stuck: The night has no light? The order of the blend modes is wrong. The best time is lost? Compare the names for reading and for writing.
+fast: Give objects a parent, and one rule counts for all of them.
+sum: Who stands lower is nearer | Dark minus light is a lantern | A game needs a goal, an end and a new start
+work: Let three people play your garden, and write down their best times. Where did each of them lose time?
+? Which event is the right place for a speed that is set only once? | Create | Step | Draw GUI | Create happens once, when the object appears. | 1
+? An object has no sprite. What does the player see? | Nothing, but its code still runs | An error, because every object needs a picture | A white square | Objects such as obj_game work without being seen. | 1
+? Right and down are pressed, and the figure is faster than with one key. What helps? | One step into the direction of both keys | A lower number for the steps in a second | A second object for diagonal ways | lengthdir goes the same distance in every direction. | 2
+? What does image_xscale = -1 do? | It mirrors the picture from left to right | It makes the picture smaller by one pixel | It lets the figure walk backwards | The size stays the same, and only the side changes. | 2
+? A coin should disappear when the figure touches it. The event is in the figure. What do you write? | instance_destroy(other); | instance_destroy(); | room_restart(); | Without other, the figure would remove itself. | 3
+? A number should stay in the corner while the camera moves. Where is it drawn? | In Draw GUI | In Draw, at the place of the figure | In Create of the room | Draw GUI belongs to the screen. | 3
+? The camera should reach the figure softly. What helps? | lerp with a small number such as 0.1 | A much larger room around the figure | A second viewport with another size | It goes a part of the way in each step. | 4
+? Why is a figure limited with clamp? | So it cannot leave the room | So it is drawn in front of all other things | So it can be faster | clamp keeps a number between two limits. | 4
+? An enemy swings with a sine. Why is this fair? | Its way repeats, and can be learned | It never touches the figure | It is always slower than the figure, whatever you do | Players can watch it first, and then go. | 5
+? After a hit, a figure is hit again in each step. What is missing? | A short time in which it is safe | A second life for the figure | A larger picture of the enemy | A number that counts down gives this time. | 5
+? A sprite has six pictures. Which number shows the last one? | 5 | 6 | 1 | The first picture has the number 0. | 6
+? An effect appears in the corner of the room instead of at the apple. What is wrong? | The place of the apple was not given to it | The sound is played too early in the event | The apple is too small | Use other.x and other.y. | 6
+? Two things are seen from above. Which one is drawn in front? | The one that stands lower on the screen | The one that was made first in the project | The larger one | Lower on the screen means nearer to us. | 7
+? What is a surface? | A picture that the game paints while it runs | The ground that a figure walks on | A layer for objects in the room | You can draw on it, and then draw it onto the screen. | 7
+? if (apples = total) is written in a friend's code. What do you tell them? | Two = are needed to compare | The numbers have to change their places | if cannot be used with apples | One = sets a value. | 8
+? The best time should still be there tomorrow. Where does it belong? | In a file | In the Create event of the figure | In a larger text on the screen | Everything else is gone when the game is closed. | 8
+project: Your own night garden | gamemaker-starter-8-s1
+brief: Build a garden of your own, with your own figure or with Pip. A new player should need between one and three minutes, and want to try again to be faster. Let two people play it, and change one thing because of what you saw.
+must: A room that is at least three screens wide, with a camera | A figure with the same speed in all directions, which looks where it goes | At least eight things to collect, and two of them well hidden | Hedges or walls that make more than one way | Two dangers with a way that can be watched | A short time of protection after a hit | One effect and one sound that mean something | Something to walk behind, such as a tree | A goal, a new start and a best time that is kept | One change that you made because of your two players
+extra: A second room with a new rule | A lantern that gets smaller with time, and larger with each apple | Pictures that you drew yourself

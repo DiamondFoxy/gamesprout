@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- GameMaker Starter is new, and still free. It grew from 6 to 8 lessons with 16 tasks: a hedgehog in a garden, the same speed in all directions, apples and a counter, hedges, a soft camera, a mower on patrol, effects and a sound, a tree to walk behind, a lantern in the night, a goal and a best time that is kept.
 - Unity 3D Third-Person Game is new. It grew from 4 to 8 lessons with 16 tasks: two islands, a figure that walks and turns, a camera for the mouse that avoids walls, forgiving jumps, a moving platform, flags that save the way, batteries, a guard that finds its way, walking legs, dust, a clock and a break.
 - Unity 2D Starter Path is new, and still free. It grew from 3 to 8 lessons with 16 tasks around Bolt, a small robot that collects batteries at night: a scene with bodies, walking and jumping in C#, prefabs, a camera that follows, triggers and a counter, moving pictures, a danger, light and sparks, a door, and a Windows program. The start page, the help and the tour now open the first lesson of Godot 4 Fundamentals, which shows every engine.
 - Multiplayer Basics is new. It has 8 lessons with 16 tasks around two ducks on one pond, in plain JavaScript: two players and a server in one page, and every message can be seen. Learners build who decides, checks against tricks, the ping, late and lost messages, small messages, smooth moving, moving without waiting, corrections, fair hits, a lost connection, coming back, a lobby with a clock, and robots that test a bad network.

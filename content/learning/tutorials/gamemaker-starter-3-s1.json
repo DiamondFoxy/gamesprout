@@ -1,37 +1,40 @@
 {
   "id": "gamemaker-starter-3-s1",
   "kind": "tutorial",
-  "title": "Move with the keyboard: Move with the arrow keys",
+  "title": "Apples and a Counter: Apples to eat",
   "parent": "gamemaker-starter-3",
   "order": 1,
   "what": {
-    "goal": "Add two events to obj_player so the arrow keys move it around the room.",
-    "why": "Events tell GameMaker when to run your code. Create runs once at the start and Step runs again and again while the game is on.",
-    "result": "A green square you can move in every direction.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Place apples, and remove each one that Pip touches.",
+    "why": "When two things touch, something happens. To collect coins, to open doors and to step into traps all work like this.",
+    "result": "Two apples that disappear when Pip reaches them.",
+    "image": "/learning/tasks/gamemaker-starter-3-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Sprites and objects"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "Step event",
-      "breadcrumb": [["obj_player", "Add Event", "Step", "Step"]],
-      "panel": "Object editor and its Events list",
-      "image": "/learning/photo/gamemaker/object.jpg",
-      "notes": "GameMaker’s language is called GML. keyboard_check gives 1 while a key is held down and 0 when it isn’t.",
+      "name": "Collision event",
+      "breadcrumb": [["Object editor", "Add Event", "Collision", "obj_apple"]],
+      "panel": "Object editor",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-14.jpg",
+      "notes": "",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Game_Input/Keyboard_Input/keyboard_check.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Object_Events.htm",
       "highlight": [
         {
-          "label": "Events",
-          "box": [51.4, 1.9, 46.7, 64.3]
+          "label": "Collision ▸ obj_apple",
+          "box": [40.86, 91.53, 6.17, 2.78]
         }
       ]
     }
@@ -40,90 +43,105 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Double-click obj_player to open it.",
-          "where": "Asset Browser ▸ obj_player",
-          "image": "/learning/photo/gamemaker/room.jpg",
+          "action": "Make an object with the name obj_apple, and give it the picture spr_apple.",
+          "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-1.jpg",
           "highlight": [
             {
-              "label": "Asset Browser",
-              "box": [85.2, 7.9, 14, 38]
+              "label": "Create Asset",
+              "box": [93.59, 17.22, 1.25, 2.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-2.jpg",
+              "caption": ["Objects"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-3.jpg",
+              "caption": ["Create"]
             }
           ]
         },
         {
-          "action": "Press Add Event and choose Create.",
-          "where": "Object editor ▸ Add Event ▸ Create",
-          "image": "/learning/photo/gamemaker/addevent.jpg",
+          "action": "Open Room1, select Instances, and place two apples with Alt and a click: near 480, 352 and 480, 160.",
+          "where": "Room editor ▸ Instances layer",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-7.jpg",
           "highlight": [
             {
-              "label": "Create",
-              "box": [74.6, 45.1, 21, 3.6]
+              "label": "Room1",
+              "box": [82.89, 46.81, 2.58, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-8.jpg",
+              "caption": ["Instances"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-9.jpg",
+              "caption": ["obj_apple"]
             }
           ]
         },
         {
-          "action": "If GameMaker asks for a scripting language, choose GML Code and press OK.",
-          "where": "Scripting Preference ▸ GML Code",
-          "image": "/learning/photo/gamemaker/language.jpg",
-          "see": "An empty code window.",
+          "action": "Open obj_pip, and add the event Collision with obj_apple.",
+          "where": "obj_pip ▸ Add Event ▸ Collision ▸ obj_apple",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-12.jpg",
           "highlight": [
             {
-              "label": "GML Code",
-              "box": [6.1, 22.3, 40.5, 39.6]
+              "label": "obj_pip",
+              "box": [82.81, 44.31, 2.66, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-13.jpg",
+              "caption": ["Add Event"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-14.jpg",
+              "caption": ["Collision ▸ obj_apple"]
             }
           ]
         },
         {
-          "action": "Type this line. It sets the speed of the player.",
-          "where": "Code window ▸ Create",
-          "image": "",
+          "action": "Write one line. other is the one that Pip has touched.",
+          "where": "obj_pip ▸ Events ▸ obj_apple",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-15.jpg",
           "code": {
             "lang": "gml",
-            "text": "move_speed = 4;"
-          }
-        },
-        {
-          "action": "Press Add Event again. Choose Step, then Step.",
-          "where": "Object editor ▸ Add Event ▸ Step",
-          "image": "/learning/photo/gamemaker/addevent.jpg",
+            "text": "instance_destroy(other);"
+          },
           "highlight": [
             {
-              "label": "Step",
-              "box": [74.6, 56.5, 21, 3.6]
+              "label": "Eat it",
+              "box": [49.22, 34.86, 12.34, 1.53]
             }
           ]
         },
         {
-          "action": "Type this code.",
-          "where": "Code window ▸ Step",
-          "image": "",
-          "code": {
-            "lang": "gml",
-            "text": "var _x = keyboard_check(vk_right) - keyboard_check(vk_left);\nvar _y = keyboard_check(vk_down) - keyboard_check(vk_up);\n\nx += _x * move_speed;\ny += _y * move_speed;"
-          }
-        },
-        {
-          "action": "Press Run and hold the arrow keys.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The square moves while you hold a key.",
+          "action": "Save, run, and walk over both apples.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-3-s1-16.jpg",
+          "see": "They disappear, one after the other.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "The green square moves with the arrow keys and stops when you let go.",
+      "check": "Write instance_destroy(); without other, and run. Who disappears now? Put other back.",
       "mistakes": [
         {
-          "problem": "An error says move_speed is “not set before reading it”.",
-          "fix": "Add the Create event to obj_player and check that it has the line move_speed = 4;"
+          "problem": "Pip disappears, and not the apple.",
+          "fix": "The word other is missing. Without it, the object that runs the code removes itself."
         },
         {
-          "problem": "The square does not move.",
-          "fix": "Click the game window first, so it gets the keys. Then check that the code is in the Step event."
+          "problem": "Nothing happens.",
+          "fix": "The event belongs to obj_pip, and has to name obj_apple."
         }
       ]
     }
@@ -131,37 +149,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Which event runs again and again while the game is on?",
-      "options": ["Step", "Create", "Destroy"],
+      "prompt": "The event is in obj_pip, and names obj_apple. What is other?",
+      "options": [
+        "The apple that was touched",
+        "Pip",
+        "All apples in the room"
+      ],
       "correct": 0,
-      "explanation": "Create runs once when the object appears. Step runs many times each second, so it is the place for movement.",
-      "review": 5
+      "explanation": "The code runs in Pip, so other is the second one in this collision.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you find Step event?",
+      "prompt": "In GameMaker, where do you find Collision event?",
       "options": [
-        "obj_player ▸ Add Event ▸ Step ▸ Step",
-        "Asset Browser ▸ ⊕ ▸ Sprites ▸ Create",
-        "obj_player ▸ Add Event ▸ Collision ▸ obj_coin"
+        "Object editor ▸ Add Event ▸ Collision ▸ obj_apple",
+        "Room editor ▸ Layers ▸ Background",
+        "Object editor ▸ Add Event ▸ Step"
       ],
       "correct": 0,
-      "explanation": "GameMaker: obj_player ▸ Add Event ▸ Step ▸ Step. It is in the Object editor and its Events list.",
+      "explanation": "GameMaker: Object editor ▸ Add Event ▸ Collision ▸ obj_apple. It is in the Object editor.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Double-click obj_player to open it.",
-        "Press Add Event and choose Create.",
-        "If GameMaker asks for a scripting language, choose GML Code and press OK.",
-        "Type this line. It sets the speed of the player."
+        "Make an object with the name obj_apple, and give it the picture spr_apple.",
+        "Open Room1, select Instances, and place two apples with Alt and a click: near 480, 352 and 480, 160.",
+        "Open obj_pip, and add the event Collision with obj_apple.",
+        "Write one line. other is the one that Pip has touched."
       ],
       "correct": 0,
-      "explanation": "In GameMaker: 1. Double-click obj_player to open it. 2. Press Add Event and choose Create. 3. If GameMaker asks for a scripting language, choose GML Code and press OK. 4. Type this line. It sets the speed of the player.",
+      "explanation": "In GameMaker: 1. Make an object with the name obj_apple, and give it the picture spr_apple. 2. Open Room1, select Instances, and place two apples with Alt and a click: near 480, 352 and 480, 160. 3. Open obj_pip, and add the event Collision with obj_apple. 4. Write one line. other is the one that Pip has touched.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-3-s1.zip"
 }

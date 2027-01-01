@@ -1,5 +1,16 @@
 # Completed tasks
 
+## Checkpoint 100 (1 January 2027)
+
+**GameMaker Starter is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos. It stays free. Its six old lessons are in the Git history.
+- The pictures and the sound were made for this course by a script that is in the source code.
+- New: a recorder for GameMaker (`scripts/videos/gamemaker`). It works with a project and settings of its own, and never with those of the owner. After each task it compares all code and the room that GameMaker has saved with the plan.
+- Before the videos were made, a small program inside of the game played all stages by itself, and reached the goal, the restart and the best time.
+- The downloads hold exactly the files that GameMaker saved. A new test looks at the names in all project ZIPs, because a stray slash in one of them was found and corrected.
+- This is the 43rd complete course.
+
 ## Checkpoint 099 (1 January 2027)
 
 **Unity 3D Third-Person Game is complete**

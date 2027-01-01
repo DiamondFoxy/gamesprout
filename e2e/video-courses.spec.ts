@@ -54,6 +54,7 @@ const courses: {
     lessons: 8,
     pro: true,
   },
+  { course: "gamemaker-starter", engine: "GameMaker", lessons: 8 },
   {
     course: "2d-game-art-animation",
     engine: "Godot",
@@ -250,6 +251,7 @@ test("a task gives its project, at the start and finished", async ({
       "CanvasModulate",
     ],
     [code + "-3?step=1", "index.html", "game.js", "scripts/star.js"],
+    ["gamemaker-starter-3?step=1", "PipsGarden.yyp", "obj_pip", "obj_apple"],
   ]) {
     await page.goto("/#/lesson/" + lesson);
     const [download] = await Promise.all([

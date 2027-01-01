@@ -1,37 +1,40 @@
 {
   "id": "gamemaker-starter-5-s1",
   "kind": "tutorial",
-  "title": "Show a score: Count the coins",
+  "title": "A Mower on Patrol: A mower that patrols",
   "parent": "gamemaker-starter-5",
   "order": 1,
   "what": {
-    "goal": "Show a Coins score on the screen and add one point for every coin.",
-    "why": "A score gives players a reason to collect things. Keeping it in its own object means every other object can use it.",
-    "result": "The text “Coins: 0” in the corner, which goes up with each coin.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Let a mower drive to and fro with one line.",
+    "why": "Something that moves by itself makes a level exciting. A way that repeats can be watched and understood.",
+    "result": "A mower that swings through the garden.",
+    "image": "/learning/tasks/gamemaker-starter-5-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Collect coins in GameMaker"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "Draw GUI event",
-      "breadcrumb": [["obj_game", "Add Event", "Draw", "Draw GUI"]],
-      "panel": "Collision code window",
-      "image": "/learning/photo/gamemaker/collision.jpg",
-      "notes": "Draw GUI draws on top of the game. Position 0, 0 is the top left corner of the screen.",
+      "name": "sin",
+      "breadcrumb": [["obj_mower", "Add Event", "Step"]],
+      "panel": "obj_mower",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-9.jpg",
+      "notes": "xstart is the place where an object was put into the room. GameMaker remembers it for you.",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Draw_Events.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Maths_And_Numbers/Angles_And_Distance/sin.htm",
       "highlight": [
         {
-          "label": "Collision code",
-          "box": [42.2, 6, 57.8, 92]
+          "label": "There and back",
+          "box": [49.22, 35.42, 21.48, 1.53]
         }
       ]
     }
@@ -40,142 +43,148 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Make an object called obj_game. It does not need a sprite.",
+          "action": "Make an object with the name obj_mower and the picture spr_mower.",
           "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
-          "image": "/learning/photo/gamemaker/create.jpg",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-1.jpg",
           "highlight": [
             {
-              "label": "Objects",
-              "box": [50.6, 39.7, 9.2, 15.6]
+              "label": "Create Asset",
+              "box": [93.59, 17.22, 1.25, 2.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-2.jpg",
+              "caption": ["Objects"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-3.jpg",
+              "caption": ["Create"]
             }
           ]
         },
         {
-          "action": "Add a Create event to obj_game and type this line.",
-          "where": "Code window ▸ Create",
-          "image": "",
+          "action": "Add the event Step. sin swings between -1 and 1. Times 200, the mower goes 200 to both sides of its start.",
+          "where": "obj_mower ▸ Add Event ▸ Step ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-7.jpg",
           "code": {
             "lang": "gml",
-            "text": "coins = 0;"
-          }
-        },
-        {
-          "action": "Press Add Event, choose Draw and then Draw GUI. Type this code.",
-          "where": "Code window ▸ Draw GUI",
-          "image": "",
-          "code": {
-            "lang": "gml",
-            "text": "draw_set_colour(c_white);\ndraw_text(24, 24, \"Coins: \" + string(coins));"
-          }
-        },
-        {
-          "action": "Open the obj_coin event in obj_player and replace its code with this.",
-          "where": "Collision code window",
-          "image": "/learning/photo/gamemaker/collision.jpg",
-          "code": {
-            "lang": "gml",
-            "text": "instance_destroy(other);\nobj_game.coins += 1;"
+            "text": "var _before = x;\nx = xstart + 200 * sin(current_time / 900);"
           },
-          "see": "The new version adds 1 to the score.",
           "highlight": [
             {
-              "label": "Collision code",
-              "box": [42.2, 6, 57.8, 92]
+              "label": "Add Event",
+              "box": [24.53, 58.19, 16.88, 2.78]
             }
-          ]
-        },
-        {
-          "action": "Open Room1 and select the Instances layer. Drag one obj_game into the room.",
-          "where": "Room editor ▸ Instances layer",
-          "image": "/learning/photo/gamemaker/layers.jpg",
-          "see": "A small question mark, because obj_game has no picture.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Instances layer",
-              "box": [1.9, 12.7, 28.9, 4.1]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-8.jpg",
+              "caption": ["Step ▸ Step"]
             },
             {
-              "label": "Room editor",
-              "box": [54.9, 7.7, 44.6, 91.4]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-9.jpg",
+              "caption": ["There and back"]
             }
           ]
         },
         {
-          "action": "Drag two more obj_coin into the room, so there are three.",
-          "where": "Room editor ▸ Instances layer",
-          "image": "/learning/photo/gamemaker/layers.jpg",
+          "action": "Add the last line. Is x larger than before? Then it drives to the right.",
+          "where": "obj_mower ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-10.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "image_xscale = (x > _before) ? 1 : -1;"
+          },
           "highlight": [
             {
-              "label": "Instances layer",
-              "box": [1.9, 12.7, 28.9, 4.1]
-            },
-            {
-              "label": "Room editor",
-              "box": [54.9, 7.7, 44.6, 91.4]
+              "label": "Turn around",
+              "box": [49.22, 37.36, 19.14, 1.53]
             }
           ]
         },
         {
-          "action": "Press Run and collect the coins.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The number goes up by 1 for each coin.",
+          "action": "Place it in the room near 1216, 544, behind the hedge.",
+          "where": "Room editor ▸ Instances layer",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-11.jpg",
+          "highlight": [
+            {
+              "label": "Room1",
+              "box": [82.89, 54.31, 2.58, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-12.jpg",
+              "caption": ["Instances"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-13.jpg",
+              "caption": ["Centre Fit"]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and go there.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s1-16.jpg",
+          "see": "The mower drives to and fro, and turns around.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "The corner shows “Coins: 0” and the number goes up by 1 per coin.",
+      "check": "Change 900 to 300, and then 200 to 400. Which number is the speed, and which one the way?",
       "mistakes": [
         {
-          "problem": "An error says “Unable to find instance for object index”.",
-          "fix": "obj_game is not in the room. Open Room1 and drag one in."
+          "problem": "The mower is at the left edge of the room.",
+          "fix": "xstart is missing. Without it, the way begins at 0."
         },
         {
-          "problem": "The score never shows.",
-          "fix": "Check that the text code is in the Draw GUI event of obj_game, and that obj_game is in the room."
+          "problem": "The mower drives backwards.",
+          "fix": "1 and -1 in the last line are the wrong way around."
         }
       ]
     }
   },
   "questions": [
     {
-      "type": "spot",
-      "prompt": "This line stops the game with an error. What is missing?",
-      "options": ["string(coins)", "A second draw_text", "The word other"],
+      "type": "choice",
+      "prompt": "x = xstart + 50 * sin(current_time / 900). How far from its start does it get at most?",
+      "options": ["50", "900", "100"],
       "correct": 0,
-      "explanation": "You can only join text to text. string() turns the number into text first.",
-      "review": 2,
-      "code": "draw_text(24, 24, \"Coins: \" + coins);"
+      "explanation": "sin is never larger than 1, and 50 times 1 is 50.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you find Draw GUI event?",
+      "prompt": "In GameMaker, where do you find sin?",
       "options": [
-        "obj_player ▸ Add Event ▸ Collision ▸ obj_coin",
-        "Asset Browser ▸ obj_wall",
-        "obj_game ▸ Add Event ▸ Draw ▸ Draw GUI"
+        "Object editor ▸ Parent",
+        "obj_game ▸ Add Event ▸ Step",
+        "obj_mower ▸ Add Event ▸ Step"
       ],
       "correct": 2,
-      "explanation": "GameMaker: obj_game ▸ Add Event ▸ Draw ▸ Draw GUI. It is in the Collision code window.",
+      "explanation": "GameMaker: obj_mower ▸ Add Event ▸ Step. It is in the obj_mower.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Make an object called obj_game. It does not need a sprite.",
-        "Add a Create event to obj_game and type this line.",
-        "Press Add Event, choose Draw and then Draw GUI. Type this code.",
-        "Open the obj_coin event in obj_player and replace its code with this."
+        "Make an object with the name obj_mower and the picture spr_mower.",
+        "Add the event Step. sin swings between -1 and 1. Times 200, the mower goes 200 to both sides of its start.",
+        "Add the last line. Is x larger than before? Then it drives to the right.",
+        "Place it in the room near 1216, 544, behind the hedge."
       ],
       "correct": 0,
-      "explanation": "In GameMaker: 1. Make an object called obj_game. It does not need a sprite. 2. Add a Create event to obj_game and type this line. 3. Press Add Event, choose Draw and then Draw GUI. Type this code. 4. Open the obj_coin event in obj_player and replace its code with this.",
+      "explanation": "In GameMaker: 1. Make an object with the name obj_mower and the picture spr_mower. 2. Add the event Step. sin swings between -1 and 1. Times 200, the mower goes 200 to both sides of its start. 3. Add the last line. Is x larger than before? Then it drives to the right. 4. Place it in the room near 1216, 544, behind the hedge.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-5-s1.zip"
 }

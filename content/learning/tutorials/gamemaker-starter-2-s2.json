@@ -1,37 +1,40 @@
 {
   "id": "gamemaker-starter-2-s2",
   "kind": "tutorial",
-  "title": "Sprites and objects: Test and improve",
+  "title": "Walk in All Directions: The same speed everywhere",
   "parent": "gamemaker-starter-2",
   "order": 2,
   "what": {
-    "goal": "Test your “put a player in the room” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested put a player in the room result, plus one improvement you noted.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Make Pip as fast diagonally as it is straight on, and let it look where it goes.",
+    "why": "Diagonal walking that is too fast is one of the most common mistakes in first games. Players notice it, and use it.",
+    "result": "Pip has the same speed in all directions, and turns around.",
+    "image": "/learning/tasks/gamemaker-starter-2-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 6,
+    "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Sprites and objects: Put a player in the room"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "Run",
-      "breadcrumb": [["Toolbar", "Run (F5)"]],
-      "panel": "Game window",
-      "image": "/learning/photo/gamemaker/game.jpg",
+      "name": "lengthdir_x",
+      "breadcrumb": [["Object editor", "Events", "Step"]],
+      "panel": "Object editor",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-2-s2-4.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/Introduction/The_Start_Page.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Maths_And_Numbers/Angles_And_Distance/lengthdir_x.htm",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0.1, 0.3, 99.7, 99.5]
+          "label": "The same way",
+          "box": [49.22, 39.31, 23.44, 12.78]
         }
       ]
     }
@@ -40,74 +43,78 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The green square shows in the game window.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Run (F5).",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Open the Step event of obj_pip, and look at the last two lines. With two keys, Pip goes 4 to the right and 4 down. Together this is nearly 6.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s2-1.jpg",
           "highlight": [
             {
-              "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "label": "obj_pip",
+              "box": [82.81, 41.81, 2.66, 1.81]
             }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/gamemaker/game.jpg",
-          "see": "The green square shows in the game window.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Your game",
-              "box": [0.1, 0.3, 99.7, 99.5]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Room editor ▸ Instances layer.",
-          "where": "Room editor ▸ Instances layer",
-          "image": "/learning/photo/gamemaker/layers.jpg",
-          "highlight": [
-            {
-              "label": "Instances layer",
-              "box": [1.9, 12.7, 28.9, 4.1]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-2-s2-2.jpg",
+              "caption": ["Step"]
             },
             {
-              "label": "Room editor",
-              "box": [54.9, 7.7, 44.6, 91.4]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-2-s2-3.jpg",
+              "caption": ["Too fast"]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
+          "action": "Replace both lines. point_direction makes a direction from the keys, and lengthdir goes the same distance into it.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s2-4.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (_x != 0 || _y != 0)\n{\n    var _way = point_direction(0, 0, _x, _y);\n    x += lengthdir_x(move_speed, _way);\n    y += lengthdir_y(move_speed, _way);\n}"
+          },
+          "highlight": [
+            {
+              "label": "The same way",
+              "box": [49.22, 39.31, 23.44, 12.78]
+            }
+          ]
+        },
+        {
+          "action": "Add one line below. image_xscale 1 shows the picture as it is, and -1 mirrors it.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s2-5.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (_x != 0) image_xscale = _x;"
+          },
+          "highlight": [
+            {
+              "label": "Turn around",
+              "box": [49.22, 50.42, 16.64, 1.53]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and go a circle.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s2-6.jpg",
+          "see": "Pip looks to the left when it goes to the left.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "The green square shows in the game window.",
+      "check": "Set image_xscale to _x * 2 for a moment. What happens, and why?",
       "mistakes": [
         {
-          "problem": "The sprite becomes thousands of pixels wide.",
-          "fix": "The new number was added after the old one. Select the old number, delete it and type 32."
+          "problem": "Pip jumps to the side when it turns.",
+          "fix": "The Origin of the sprite is not in its middle. Open spr_pip, and set Origin to Middle Centre."
         },
         {
-          "problem": "You can’t drop obj_player in the room.",
-          "fix": "Select the Instances layer first. Objects can’t go on the Background layer."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Pip vanishes when it stands still.",
+          "fix": "The if is missing. Without it, image_xscale gets 0, and the picture is 0 wide."
         }
       ]
     }
@@ -115,41 +122,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In GameMaker, what should you see when “put a player in the room” works?",
+      "prompt": "Why does the line with image_xscale begin with if (_x != 0)?",
       "options": [
-        "The sprite becomes thousands of pixels wide.",
-        "A game window opens and shows the colour you chose.",
-        "The green square shows in the game window."
+        "Otherwise Pip would be 0 wide while it stands",
+        "Otherwise Pip would be too fast",
+        "Every line in Step has to begin with if"
       ],
-      "correct": 2,
-      "explanation": "Expected result: The green square shows in the game window.",
+      "correct": 0,
+      "explanation": "Without a key, _x is 0, and a picture with the scale 0 cannot be seen.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you start a test run?",
+      "prompt": "In GameMaker, where do you find lengthdir_x?",
       "options": [
-        "File ▸ Save Project",
-        "Asset Browser ▸ Room1",
-        "Toolbar ▸ Run (F5)"
+        "Object editor ▸ Events ▸ Step",
+        "Object editor ▸ Add Event ▸ Collision ▸ obj_apple",
+        "obj_mower ▸ Add Event ▸ Step"
       ],
-      "correct": 2,
-      "explanation": "GameMaker: Toolbar ▸ Run (F5) (Run).",
-      "review": 2
+      "correct": 0,
+      "explanation": "GameMaker: Object editor ▸ Events ▸ Step. It is in the Object editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Open the Step event of obj_pip, and look at the last two lines. With two keys, Pip goes 4 to the right and 4 down. Together this is nearly 6.",
+        "Replace both lines. point_direction makes a direction from the keys, and lengthdir goes the same distance into it.",
+        "Add one line below. image_xscale 1 shows the picture as it is, and -1 mirrors it.",
+        "Save, run, and go a circle."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In GameMaker: 1. Open the Step event of obj_pip, and look at the last two lines. With two keys, Pip goes 4 to the right and 4 down. Together this is nearly 6. 2. Replace both lines. point_direction makes a direction from the keys, and lengthdir goes the same distance into it. 3. Add one line below. image_xscale 1 shows the picture as it is, and -1 mirrors it. 4. Save, run, and go a circle.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-2-s2.zip"
 }

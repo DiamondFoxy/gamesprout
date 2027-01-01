@@ -1,37 +1,40 @@
 {
   "id": "gamemaker-starter-5-s2",
   "kind": "tutorial",
-  "title": "Show a score: Test and improve",
+  "title": "A Mower on Patrol: Ouch, and a break",
   "parent": "gamemaker-starter-5",
   "order": 2,
   "what": {
-    "goal": "Test your “count the coins” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested count the coins result, plus one improvement you noted.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Send Pip back when the mower touches it, and protect it for a moment.",
+    "why": "A danger needs a result. But whoever was hit needs a moment to understand it, or is hit again at once.",
+    "result": "Pip goes back to the start, and blinks.",
+    "image": "/learning/tasks/gamemaker-starter-5-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 10,
+    "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Show a score: Count the coins"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "Run",
-      "breadcrumb": [["Toolbar", "Run (F5)"]],
-      "panel": "Game window",
-      "image": "/learning/photo/gamemaker/game.jpg",
+      "name": "safe",
+      "breadcrumb": [["Object editor", "Add Event", "Collision", "obj_mower"]],
+      "panel": "Object editor",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-3.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/Introduction/The_Start_Page.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Object_Events.htm",
       "highlight": [
         {
-          "label": "Your game",
-          "box": [0.1, 0.3, 99.7, 99.5]
+          "label": "Safe for a moment",
+          "box": [49.22, 35.42, 5.08, 1.53]
         }
       ]
     }
@@ -40,74 +43,98 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The corner shows “Coins: 0” and the number goes up by 1 per coin.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Run (F5).",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The game runs and responds to input.",
+          "action": "Open the Create event of obj_pip, and add a second line.",
+          "where": "obj_pip ▸ Events ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-1.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "move_speed = 4;\nsafe = 0;"
+          },
           "highlight": [
             {
-              "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "label": "obj_pip",
+              "box": [82.81, 51.81, 2.66, 1.81]
             }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Game window",
-          "image": "/learning/photo/gamemaker/game.jpg",
-          "see": "The corner shows “Coins: 0” and the number goes up by 1 per coin.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Your game",
-              "box": [0.1, 0.3, 99.7, 99.5]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Room editor ▸ Instances layer.",
-          "where": "Room editor ▸ Instances layer",
-          "image": "/learning/photo/gamemaker/layers.jpg",
-          "highlight": [
-            {
-              "label": "Instances layer",
-              "box": [1.9, 12.7, 28.9, 4.1]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-2.jpg",
+              "caption": ["Create"]
             },
             {
-              "label": "Room editor",
-              "box": [54.9, 7.7, 44.6, 91.4]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-3.jpg",
+              "caption": ["Safe for a moment"]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
+          "action": "Add the event Collision with obj_mower. exit ends the event while Pip is safe. 90 steps are one second and a half.",
+          "where": "obj_pip ▸ Add Event ▸ Collision ▸ obj_mower",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-4.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (safe > 0) exit;\nsafe = 90;\nx = xstart;\ny = ystart;"
+          },
+          "highlight": [
+            {
+              "label": "Add Event",
+              "box": [24.53, 58.19, 16.88, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-5.jpg",
+              "caption": ["Collision ▸ obj_mower"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-6.jpg",
+              "caption": ["Not again at once"]
+            }
+          ]
+        },
+        {
+          "action": "Add these lines at the end of Step. They count down, and switch Pip on and off every 6 steps.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-7.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "// Pip blinks while nothing can hurt it.\nif (safe > 0) safe -= 1;\nvisible = (safe div 6) mod 2 == 0;"
+          },
+          "highlight": [
+            {
+              "label": "Step",
+              "box": [26.48, 33.47, 1.56, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-8.jpg",
+              "caption": ["Blink"]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and walk into the mower.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-5-s2-9.jpg",
+          "see": "Pip is back at its start, and blinks.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "The corner shows “Coins: 0” and the number goes up by 1 per coin.",
+      "check": "Change 90 to 30, and then to 300. When is it unfair, and when is it too easy?",
       "mistakes": [
         {
-          "problem": "An error says “Unable to find instance for object index”.",
-          "fix": "obj_game is not in the room. Open Room1 and drag one in."
+          "problem": "Pip stays invisible.",
+          "fix": "safe is not counted down. Look whether the line with safe -= 1 is in Step."
         },
         {
-          "problem": "The score never shows.",
-          "fix": "Check that the text code is in the Draw GUI event of obj_game, and that obj_game is in the room."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "GameMaker says that safe is not set.",
+          "fix": "The line safe = 0; is missing in Create."
         }
       ]
     }
@@ -115,41 +142,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In GameMaker, what should you see when “count the coins” works?",
-      "options": [
-        "An error says “Unable to find instance for object index”.",
-        "The coin disappears and Output shows “Coin collected”.",
-        "The corner shows “Coins: 0” and the number goes up by 1 per coin."
-      ],
-      "correct": 2,
-      "explanation": "Expected result: The corner shows “Coins: 0” and the number goes up by 1 per coin.",
+      "prompt": "The game runs with 60 steps in a second. How long is Pip safe with safe = 120?",
+      "options": ["2 seconds", "Half a second", "120 seconds"],
+      "correct": 0,
+      "explanation": "120 steps divided by 60 steps in a second.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you start a test run?",
+      "prompt": "In GameMaker, where do you find safe?",
       "options": [
-        "File ▸ Save Project",
-        "Asset Browser ▸ Room1",
-        "Toolbar ▸ Run (F5)"
+        "obj_game ▸ Add Event ▸ Step",
+        "Room editor ▸ Layers ▸ Background",
+        "Object editor ▸ Add Event ▸ Collision ▸ obj_mower"
       ],
       "correct": 2,
-      "explanation": "GameMaker: Toolbar ▸ Run (F5) (Run).",
-      "review": 2
+      "explanation": "GameMaker: Object editor ▸ Add Event ▸ Collision ▸ obj_mower. It is in the Object editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Open the Create event of obj_pip, and add a second line.",
+        "Add the event Collision with obj_mower. exit ends the event while Pip is safe. 90 steps are one second and a half.",
+        "Add these lines at the end of Step. They count down, and switch Pip on and off every 6 steps.",
+        "Save, run, and walk into the mower."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In GameMaker: 1. Open the Create event of obj_pip, and add a second line. 2. Add the event Collision with obj_mower. exit ends the event while Pip is safe. 90 steps are one second and a half. 3. Add these lines at the end of Step. They count down, and switch Pip on and off every 6 steps. 4. Save, run, and walk into the mower.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-5-s2.zip"
 }

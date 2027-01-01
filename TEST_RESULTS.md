@@ -5,10 +5,10 @@ Run on 1 January 2027, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and 
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,331 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,349 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,542 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,562 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,13 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**GameMaker Starter** (checkpoint 100)
+
+- Pictures from all 16 videos were looked at, and all files were decoded without a fault. After each recording, the code and the room that GameMaker had saved were compared with the plan, letter by letter.
+- The code of every task was also played by a small program inside of the game: walking, diagonal speed, collecting, the camera, a hit, the goal, the restart and the best time.
+- The full browser run passed with 1,562 tests, and so did the check of the real Windows app.
+- Not tested: GameMaker on macOS or Linux, other versions of GameMaker, and exporting a game.
 
 **Unity 3D Third-Person Game** (checkpoint 099)
 

@@ -1,0 +1,204 @@
+{
+  "id": "gamemaker-starter-8-s2",
+  "kind": "tutorial",
+  "title": "Home in Time: The best time",
+  "parent": "gamemaker-starter-8",
+  "order": 2,
+  "what": {
+    "goal": "Measure the time of a round, and keep the best one in a small file.",
+    "why": "A number to beat is a reason to play again. And it has to be there tomorrow.",
+    "result": "The time of this round and the best one at the top right.",
+    "image": "/learning/tasks/gamemaker-starter-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
+  },
+  "engines": ["gamemaker"],
+  "where": {
+    "gamemaker": {
+      "available": true,
+      "name": "ini_open",
+      "breadcrumb": [["obj_game", "Events", "Create"]],
+      "panel": "obj_game",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-3.jpg",
+      "notes": "GameMaker keeps best.ini in a folder that belongs to your game, and not in the project.",
+      "verified": true,
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/File_Handling/Ini_Files/ini_open.htm",
+      "highlight": [
+        {
+          "label": "Time and file",
+          "box": [49.22, 41.11, 21.02, 7.08]
+        }
+      ]
+    }
+  },
+  "how": {
+    "gamemaker": {
+      "steps": [
+        {
+          "action": "Add these lines at the end of the Create event of obj_game. ini_read_real reads a number. If there is none yet, it takes 0.",
+          "where": "obj_game ▸ Events ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-1.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "time = 0;\nini_open(\"best.ini\");\nbest = ini_read_real(\"garden\", \"time\", 0);\nini_close();"
+          },
+          "highlight": [
+            {
+              "label": "obj_game",
+              "box": [82.81, 44.31, 3.52, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-2.jpg",
+              "caption": ["Create"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-3.jpg",
+              "caption": ["Time and file"]
+            }
+          ]
+        },
+        {
+          "action": "Write this line at the top of the Step event. delta_time is the length of the last step, in millionths of a second.",
+          "where": "obj_game ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-4.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (!won) time += delta_time / 1000000;"
+          },
+          "highlight": [
+            {
+              "label": "Step",
+              "box": [26.48, 33.47, 1.56, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-5.jpg",
+              "caption": ["The clock"]
+            }
+          ]
+        },
+        {
+          "action": "Add two lines at the end of Draw GUI.",
+          "where": "obj_game ▸ Events ▸ Draw GUI",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-6.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "var _times = $\"{time} s, best {best}\";\ndraw_text_transformed(860, 24, _times, 2, 2, 0);"
+          },
+          "highlight": [
+            {
+              "label": "Draw GUI",
+              "box": [26.48, 38.47, 3.52, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-7.jpg",
+              "caption": ["Both times"]
+            }
+          ]
+        },
+        {
+          "action": "Open the event obj_home of obj_pip, and write it new. It saves the time when it is better than the best one, or the first one.",
+          "where": "obj_pip ▸ Events ▸ obj_home",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-8.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (obj_game.apples < obj_game.total || obj_game.won) exit;\nobj_game.won = true;\n\n// A new best time is written into a small file.\nif (obj_game.best == 0 || obj_game.time < obj_game.best)\n{\n    obj_game.best = obj_game.time;\n    ini_open(\"best.ini\");\n    ini_write_real(\"garden\", \"time\", obj_game.best);\n    ini_close();\n}"
+          },
+          "highlight": [
+            {
+              "label": "obj_pip",
+              "box": [82.81, 54.31, 2.66, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-9.jpg",
+              "caption": ["obj_home"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-10.jpg",
+              "caption": ["Write it down"]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and play two rounds.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s2-11.jpg",
+          "see": "The best time stays, even when you close the game and open it again.",
+          "highlight": [
+            {
+              "label": "Run",
+              "box": [16.17, 7.08, 1.33, 2.36]
+            }
+          ]
+        }
+      ],
+      "check": "Ask a friend to beat your time. Then watch where they lose seconds.",
+      "mistakes": [
+        {
+          "problem": "The best time is always 0.",
+          "fix": "Both lines have to use the same names: garden and time, in best.ini."
+        },
+        {
+          "problem": "The time goes on after the end.",
+          "fix": "if (!won) is missing before time +=."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the code ask whether best is 0?",
+      "options": [
+        "0 means that there is no best time yet",
+        "0 seconds is the best time possible",
+        "Files cannot hold a 0"
+      ],
+      "correct": 0,
+      "explanation": "Otherwise no time would ever be smaller than 0, and the first one would not be saved.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In GameMaker, where do you find ini_open?",
+      "options": [
+        "Object editor ▸ Events ▸ Step",
+        "obj_game ▸ Events ▸ Create",
+        "obj_mower ▸ Add Event ▸ Step"
+      ],
+      "correct": 1,
+      "explanation": "GameMaker: obj_game ▸ Events ▸ Create. It is in the obj_game.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these GameMaker steps in order.",
+      "options": [
+        "Add these lines at the end of the Create event of obj_game. ini_read_real reads a number. If there is none yet, it takes 0.",
+        "Write this line at the top of the Step event. delta_time is the length of the last step, in millionths of a second.",
+        "Add two lines at the end of Draw GUI.",
+        "Open the event obj_home of obj_pip, and write it new. It saves the time when it is better than the best one, or the first one."
+      ],
+      "correct": 0,
+      "explanation": "In GameMaker: 1. Add these lines at the end of the Create event of obj_game. ini_read_real reads a number. If there is none yet, it takes 0. 2. Write this line at the top of the Step event. delta_time is the length of the last step, in millionths of a second. 3. Add two lines at the end of Draw GUI. 4. Open the event obj_home of obj_pip, and write it new. It saves the time when it is better than the best one, or the first one.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-8-s2.zip"
+}

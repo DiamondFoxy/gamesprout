@@ -1,0 +1,177 @@
+{
+  "id": "gamemaker-starter-7-s2",
+  "kind": "tutorial",
+  "title": "Trees and the Night: Night, and a lantern",
+  "parent": "gamemaker-starter-7",
+  "order": 2,
+  "what": {
+    "goal": "Cover the garden with a dark picture, and cut a hole of light into it.",
+    "why": "Light leads the eyes. And what is hidden in the dark makes a small garden larger.",
+    "result": "A dark garden with a circle of light around Pip.",
+    "image": "/learning/tasks/gamemaker-starter-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
+  },
+  "engines": ["gamemaker"],
+  "where": {
+    "gamemaker": {
+      "available": true,
+      "name": "surface_create",
+      "breadcrumb": [["obj_game", "Events", "Draw GUI"]],
+      "panel": "obj_game",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-5.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/Surfaces.htm",
+      "highlight": [
+        {
+          "label": "Night and light",
+          "box": [49.22, 33.61, 27.81, 24.03]
+        }
+      ]
+    }
+  },
+  "how": {
+    "gamemaker": {
+      "steps": [
+        {
+          "action": "Open the Create event of obj_game, and add night. -1 means that there is no picture yet.",
+          "where": "obj_game ▸ Events ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-1.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "night = -1;"
+          },
+          "highlight": [
+            {
+              "label": "obj_game",
+              "box": [82.81, 44.31, 3.52, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-2.jpg",
+              "caption": ["Create"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-3.jpg",
+              "caption": ["The night"]
+            }
+          ]
+        },
+        {
+          "action": "Write these lines at the top of Draw GUI. A surface is a picture that your game paints itself. It gets black, and three quarters thick.",
+          "where": "obj_game ▸ Events ▸ Draw GUI",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-4.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (!surface_exists(night))\n    night = surface_create(1280, 720);\n\n// A dark picture, with a hole of light where Pip is\nsurface_set_target(night);\ndraw_clear_alpha(c_black, 0.75);"
+          },
+          "highlight": [
+            {
+              "label": "Draw GUI",
+              "box": [26.48, 35.97, 3.52, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-5.jpg",
+              "caption": ["Night and light"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-6.jpg",
+              "caption": ["A dark picture"]
+            }
+          ]
+        },
+        {
+          "action": "Go on with the light. bm_subtract takes away from the dark. At the end, the whole picture is drawn over the garden, and the number stays above it.",
+          "where": "obj_game ▸ Events ▸ Draw GUI",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-7.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "gpu_set_blendmode(bm_subtract);\nvar _view = camera_get_view_x(view_camera[0]);\ndraw_sprite(spr_light, 0, obj_pip.x - _view, obj_pip.y);\ngpu_set_blendmode(bm_normal);\nsurface_reset_target();\ndraw_surface(night, 0, 0);"
+          },
+          "highlight": [
+            {
+              "label": "A hole of light",
+              "box": [49.22, 44.86, 27.81, 7.08]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, and walk through the night.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-7-s2-8.jpg",
+          "see": "Only the place around Pip is bright.",
+          "highlight": [
+            {
+              "label": "Run",
+              "box": [16.17, 7.08, 1.33, 2.36]
+            }
+          ]
+        }
+      ],
+      "check": "Change 0.75 to 0.95. Would you still find all the apples? Which number is exciting, and not annoying?",
+      "mistakes": [
+        {
+          "problem": "Everything is dark, without any light.",
+          "fix": "gpu_set_blendmode(bm_subtract) has to stand before draw_sprite, and bm_normal after it."
+        },
+        {
+          "problem": "The light does not stay with Pip.",
+          "fix": "The screen does not know the camera. Take _view away from obj_pip.x."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the code ask for surface_exists in every step?",
+      "options": [
+        "A surface can vanish, for example when the window changes",
+        "Each step needs a new night",
+        "Otherwise the night would be too dark"
+      ],
+      "correct": 0,
+      "explanation": "Surfaces live in the memory of the graphics card. Make them again when they are gone.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In GameMaker, where do you find surface_create?",
+      "options": [
+        "obj_mower ▸ Add Event ▸ Step",
+        "obj_game ▸ Events ▸ Draw GUI",
+        "Object editor ▸ Events ▸ Step"
+      ],
+      "correct": 1,
+      "explanation": "GameMaker: obj_game ▸ Events ▸ Draw GUI. It is in the obj_game.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these GameMaker steps in order.",
+      "options": [
+        "Open the Create event of obj_game, and add night. -1 means that there is no picture yet.",
+        "Write these lines at the top of Draw GUI. A surface is a picture that your game paints itself. It gets black, and three quarters thick.",
+        "Go on with the light. bm_subtract takes away from the dark. At the end, the whole picture is drawn over the garden, and the number stays above it.",
+        "Save, run, and walk through the night."
+      ],
+      "correct": 0,
+      "explanation": "In GameMaker: 1. Open the Create event of obj_game, and add night. -1 means that there is no picture yet. 2. Write these lines at the top of Draw GUI. A surface is a picture that your game paints itself. It gets black, and three quarters thick. 3. Go on with the light. bm_subtract takes away from the dark. At the end, the whole picture is drawn over the garden, and the number stays above it. 4. Save, run, and walk through the night.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-7-s2.zip"
+}

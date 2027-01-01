@@ -11,6 +11,19 @@ const taken = (engine) =>
   );
 /** The best picture of a place that has no button of its own: a label, or a step. */
 const shows = {
+  // GameMaker Starter
+  "Step event": "Step ▸ Step",
+  lengthdir_x: "The same way",
+  "Collision event": "Collision ▸ obj_apple",
+  "Draw GUI event": "Draw ▸ Draw GUI",
+  move_and_collide: "Stop at hedges",
+  sin: "There and back",
+  safe: "Safe for a moment",
+  image_index: "Stand still",
+  effect_create_depth: "Star and sound",
+  surface_create: "Night and light",
+  room_restart: "Step ▸ Step",
+  ini_open: "Time and file",
   "Go to Definition": "starIsCaught",
   "Start Debugging": "Paused here",
   "Edit Breakpoint": "Edit Breakpoint...",

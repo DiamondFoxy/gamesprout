@@ -1,40 +1,40 @@
 {
   "id": "gamemaker-starter-2-s1",
   "kind": "tutorial",
-  "title": "Sprites and objects: Put a player in the room",
+  "title": "Walk in All Directions: The first steps",
   "parent": "gamemaker-starter-2",
   "order": 1,
   "what": {
-    "goal": "Draw a green sprite, give it to an object and place that object in the room.",
-    "why": "A sprite is a picture. An object is a thing in your game that uses the picture and follows your code. Nearly everything you see in a GameMaker game is made this way.",
-    "result": "A green square in the room that also shows when you run the game.",
-    "image": "/learning/photo/gamemaker/play.jpg",
+    "goal": "Write two events, and let Pip walk with the arrow keys.",
+    "why": "Events are the heart of GameMaker. They say when something happens, and the code says what.",
+    "result": "Pip walks in all directions.",
+    "image": "/learning/tasks/gamemaker-starter-2-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Make a project and a room"]
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
   },
   "engines": ["gamemaker"],
   "where": {
     "gamemaker": {
       "available": true,
-      "name": "obj_player",
-      "breadcrumb": [
-        ["Asset Browser", "⊕", "Sprites", "Create"],
-        ["Asset Browser", "⊕", "Objects", "Create"]
-      ],
-      "panel": "Create Asset window",
-      "image": "/learning/photo/gamemaker/create.jpg",
-      "notes": "Names start with spr_ for sprites and obj_ for objects, so you can tell them apart in code. Use letters, numbers and underscores, without spaces.",
+      "name": "Step event",
+      "breadcrumb": [["Object editor", "Add Event", "Step"]],
+      "panel": "Object editor",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-9.jpg",
+      "notes": "x grows to the right, and y grows downwards. So y += 4 goes down.",
       "verified": true,
-      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Objects.htm",
+      "docs": "https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Object_Events.htm",
       "highlight": [
         {
-          "label": "Create Asset",
-          "box": [50.3, 16.6, 40.2, 82.5]
+          "label": "Step ▸ Step",
+          "box": [40.86, 68.06, 5.23, 2.36]
         }
       ]
     }
@@ -43,122 +43,111 @@
     "gamemaker": {
       "steps": [
         {
-          "action": "Press ⊕ at the top of the Asset Browser, choose Sprites and press Create. Name the sprite spr_player.",
-          "where": "Asset Browser ▸ ⊕ ▸ Sprites ▸ Create",
-          "image": "/learning/photo/gamemaker/create.jpg",
-          "see": "The sprite editor opens with an empty picture.",
+          "action": "Open obj_pip. Press Add Event, and choose Create. It happens once, when Pip appears.",
+          "where": "obj_pip ▸ Add Event ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-1.jpg",
           "highlight": [
             {
-              "label": "Sprites",
-              "box": [50.6, 73.1, 9.2, 15.6]
+              "label": "obj_pip",
+              "box": [82.81, 41.81, 2.66, 1.81]
             }
-          ]
-        },
-        {
-          "action": "Press the size button next to W and H. Delete the old width, type 32 and press Apply.",
-          "where": "Sprite editor ▸ Resize Sprite",
-          "image": "/learning/photo/gamemaker/resize.jpg",
-          "see": "The size is now 32 by 32.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Width",
-              "box": [36.5, 16, 40.6, 10.5]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-2.jpg",
+              "caption": ["Add Event"]
             },
             {
-              "label": "Apply",
-              "box": [3.1, 85.2, 34.4, 11.1]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-3.jpg",
+              "caption": ["Create"]
             }
           ]
         },
         {
-          "action": "Press Edit Image. Pick a green, choose the Fill tool and click the picture.",
-          "where": "Image editor ▸ Toolbox ▸ Fill tool",
-          "image": "/learning/photo/gamemaker/image.jpg",
-          "see": "The whole picture is green.",
+          "action": "If GameMaker asks for the language, take GML Code, and tick Don't ask again for this project. Then write the speed.",
+          "where": "obj_pip ▸ Events ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-4.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "move_speed = 4;"
+          },
           "highlight": [
             {
-              "label": "Colours",
-              "box": [82.3, 17.3, 16.7, 13.7]
+              "label": "GML Code",
+              "box": [38.67, 55.56, 4.06, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-5.jpg",
+              "caption": ["Don't ask again"]
             },
             {
-              "label": "Fill tool",
-              "box": [92.8, 45.8, 2.4, 3.9]
+              "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-6.jpg",
+              "caption": ["OK"]
             }
           ]
         },
         {
-          "action": "Go back to the sprite editor and set Origin to Middle Centre.",
-          "where": "Sprite editor ▸ Origin",
-          "image": "/learning/photo/gamemaker/sprite.jpg",
-          "see": "A small cross in the middle of the picture.",
+          "action": "Add the event Step. It happens 60 times in a second.",
+          "where": "obj_pip ▸ Add Event ▸ Step ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-8.jpg",
           "highlight": [
             {
-              "label": "Origin",
-              "box": [70.2, 6.3, 28.3, 4.4]
+              "label": "Add Event",
+              "box": [24.53, 58.19, 16.88, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-9.jpg",
+              "caption": ["Step ▸ Step"]
             }
           ]
         },
         {
-          "action": "Press ⊕ again, choose Objects and press Create. Name the object obj_player.",
-          "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
-          "image": "/learning/photo/gamemaker/create.jpg",
+          "action": "A pressed key counts as 1, and a key that is not pressed as 0. Right minus left gives the way.",
+          "where": "obj_pip ▸ Events ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-10.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "var _x = keyboard_check(vk_right) - keyboard_check(vk_left);\nvar _y = keyboard_check(vk_down) - keyboard_check(vk_up);\n\nx += _x * move_speed;\ny += _y * move_speed;"
+          },
           "highlight": [
             {
-              "label": "Objects",
-              "box": [50.6, 39.7, 9.2, 15.6]
+              "label": "Two keys, one number",
+              "box": [49.22, 33.61, 29.77, 3.47]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-11.jpg",
+              "caption": ["Move"]
             }
           ]
         },
         {
-          "action": "Press No Sprite and double-click spr_player.",
-          "where": "Object editor ▸ Sprite",
-          "image": "/learning/photo/gamemaker/object.jpg",
-          "see": "The object shows the green square.",
-          "highlight": [
-            {
-              "label": "Sprite",
-              "box": [4, 23.9, 38.5, 18.6]
-            }
-          ]
-        },
-        {
-          "action": "Open Room1 and select the Instances layer. Drag obj_player from the Asset Browser into the room, near the left side.",
-          "where": "Room editor ▸ Instances layer",
-          "image": "/learning/photo/gamemaker/layers.jpg",
-          "see": "The green square is in the room.",
-          "highlight": [
-            {
-              "label": "Instances layer",
-              "box": [1.9, 12.7, 28.9, 4.1]
-            },
-            {
-              "label": "Room editor",
-              "box": [54.9, 7.7, 44.6, 91.4]
-            }
-          ]
-        },
-        {
-          "action": "Press Run, then close the game window.",
-          "where": "Toolbar ▸ Run (F5)",
-          "image": "/learning/photo/gamemaker/toolbar.jpg",
-          "see": "The square is there, but it does not move yet.",
+          "action": "Save and run. Use the arrow keys.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-2-s1-12.jpg",
+          "see": "Pip walks, and stands still when you let go.",
           "highlight": [
             {
               "label": "Run",
-              "box": [41.2, 16.2, 4, 13.1]
+              "box": [16.17, 7.08, 1.33, 2.36]
             }
           ]
         }
       ],
-      "check": "The green square shows in the game window.",
+      "check": "Change move_speed to 8, and then to 1. Which number fits a hedgehog?",
       "mistakes": [
         {
-          "problem": "The sprite becomes thousands of pixels wide.",
-          "fix": "The new number was added after the old one. Select the old number, delete it and type 32."
+          "problem": "GameMaker says that move_speed is not set before reading it.",
+          "fix": "The Create event is missing, or the name is written in another way there."
         },
         {
-          "problem": "You can’t drop obj_player in the room.",
-          "fix": "Select the Instances layer first. Objects can’t go on the Background layer."
+          "problem": "Pip does not move.",
+          "fix": "Click into the window of the game first, so it gets the keys. Then look whether the code is in Step, and not in Create."
         }
       ]
     }
@@ -166,41 +155,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What is the difference between a sprite and an object?",
+      "prompt": "Both keys, left and right, are pressed at once. What is right minus left?",
       "options": [
-        "A sprite is a picture, and an object uses it and follows code",
-        "A sprite moves, and an object never moves",
-        "They are two names for the same thing"
+        "0, so Pip stands still",
+        "2, so Pip is twice as fast",
+        "1, so Pip goes to the right"
       ],
       "correct": 0,
-      "explanation": "spr_player is only the picture. obj_player shows that picture and will hold the code that moves it.",
-      "review": 6
+      "explanation": "1 minus 1 is 0.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In GameMaker, where do you find obj_player?",
+      "prompt": "In GameMaker, where do you find Step event?",
       "options": [
-        "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
-        "Asset Browser ▸ Room1",
-        "obj_player ▸ Add Event ▸ Step ▸ Step"
+        "Object editor ▸ Add Event ▸ Step",
+        "Object editor ▸ Add Event ▸ Collision ▸ obj_apple",
+        "Object editor ▸ Events ▸ Step"
       ],
       "correct": 0,
-      "explanation": "GameMaker: Asset Browser ▸ ⊕ ▸ Objects ▸ Create. It is in the Create Asset window.",
+      "explanation": "GameMaker: Object editor ▸ Add Event ▸ Step. It is in the Object editor.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these GameMaker steps in order.",
       "options": [
-        "Press ⊕ at the top of the Asset Browser, choose Sprites and press Create. Name the sprite spr_player.",
-        "Press the size button next to W and H. Delete the old width, type 32 and press Apply.",
-        "Press Edit Image. Pick a green, choose the Fill tool and click the picture.",
-        "Go back to the sprite editor and set Origin to Middle Centre."
+        "Open obj_pip. Press Add Event, and choose Create. It happens once, when Pip appears.",
+        "If GameMaker asks for the language, take GML Code, and tick Don't ask again for this project. Then write the speed.",
+        "Add the event Step. It happens 60 times in a second.",
+        "A pressed key counts as 1, and a key that is not pressed as 0. Right minus left gives the way."
       ],
       "correct": 0,
-      "explanation": "In GameMaker: 1. Press ⊕ at the top of the Asset Browser, choose Sprites and press Create. Name the sprite spr_player. 2. Press the size button next to W and H. Delete the old width, type 32 and press Apply. 3. Press Edit Image. Pick a green, choose the Fill tool and click the picture. 4. Go back to the sprite editor and set Origin to Middle Centre.",
+      "explanation": "In GameMaker: 1. Open obj_pip. Press Add Event, and choose Create. It happens once, when Pip appears. 2. If GameMaker asks for the language, take GML Code, and tick Don't ask again for this project. Then write the speed. 3. Add the event Step. It happens 60 times in a second. 4. A pressed key counts as 1, and a key that is not pressed as 0. Right minus left gives the way.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-2-s1.zip"
 }

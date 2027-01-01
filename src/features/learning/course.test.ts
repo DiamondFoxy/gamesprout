@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { unzipSync } from "fflate";
 import { describe, expect, it } from "vitest";
 import data from "./device-data.json";
 import { planProblems, readCourse } from "./course";
@@ -9,7 +10,7 @@ const plans = readdirSync(folder).map((file) =>
   readCourse(file.replace(".txt", ""), readFileSync(folder + file, "utf8")),
 );
 describe("complete courses", () => {
-  it("has 42 plans", () => expect(plans).toHaveLength(42));
+  it("has 43 plans", () => expect(plans).toHaveLength(43));
   it.each(plans.map((plan) => [plan.id, plan] as const))(
     "%s has every part",
     (id, plan) => {
@@ -52,4 +53,21 @@ describe("complete courses", () => {
       ]),
     );
   });
+});
+
+// A name such as "/game.yyp" is skipped or refused by some programs that unpack ZIPs.
+it("has only safe names in all project ZIPs", () => {
+  const folder = "public/learning/files/";
+  const zips = readdirSync(folder).filter((file) => file.endsWith(".zip"));
+  expect(zips.length).toBeGreaterThan(700);
+  const wrong = zips.flatMap((file) => {
+    const names: string[] = [];
+    unzipSync(readFileSync(folder + file), {
+      filter: ({ name }) => (names.push(name), false),
+    });
+    return names
+      .filter((name) => /^\/|\/\/|\\|\.\.\//.test(name))
+      .map((name) => `${file}: ${name}`);
+  });
+  expect(wrong).toEqual([]);
 });

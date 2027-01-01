@@ -1,0 +1,225 @@
+{
+  "id": "gamemaker-starter-8-s1",
+  "kind": "tutorial",
+  "title": "Home in Time: The way home",
+  "parent": "gamemaker-starter-8",
+  "order": 1,
+  "what": {
+    "goal": "Let the game end at Pip's house, when all apples are eaten, and begin again with Enter.",
+    "why": "A goal and a new start make a game out of a playground.",
+    "result": "Pip gets home, and a message appears.",
+    "image": "/learning/tasks/gamemaker-starter-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "GameMaker on a computer, and the project of this task. You can download it above the steps",
+      "No account and no earlier course. If you like, read about variables in the glossary first"
+    ]
+  },
+  "engines": ["gamemaker"],
+  "where": {
+    "gamemaker": {
+      "available": true,
+      "name": "room_restart",
+      "breadcrumb": [["obj_game", "Add Event", "Step"]],
+      "panel": "obj_game",
+      "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-19.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Asset_Management/Rooms/room_restart.htm",
+      "highlight": [
+        {
+          "label": "Step ▸ Step",
+          "box": [40.86, 69.31, 5.23, 2.36]
+        }
+      ]
+    }
+  },
+  "how": {
+    "gamemaker": {
+      "steps": [
+        {
+          "action": "Make an object with the name obj_home and the picture spr_home. Place it at the far end, near 2368, 352.",
+          "where": "Asset Browser ▸ ⊕ ▸ Objects ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Create Asset",
+              "box": [93.59, 17.22, 1.25, 2.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-2.jpg",
+              "caption": ["Objects"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-3.jpg",
+              "caption": ["Create"]
+            }
+          ]
+        },
+        {
+          "action": "Open obj_pip, and add the event Collision with obj_home. == asks whether two numbers are the same.",
+          "where": "obj_pip ▸ Add Event ▸ Collision ▸ obj_home",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-12.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (obj_game.apples == obj_game.total) obj_game.won = true;"
+          },
+          "highlight": [
+            {
+              "label": "obj_pip",
+              "box": [82.81, 54.31, 2.66, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-13.jpg",
+              "caption": ["Add Event"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-14.jpg",
+              "caption": ["Collision ▸ obj_home"]
+            }
+          ]
+        },
+        {
+          "action": "Add won at the end of the Create event of obj_game.",
+          "where": "obj_game ▸ Events ▸ Create",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-15.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "won = false;"
+          },
+          "highlight": [
+            {
+              "label": "obj_game",
+              "box": [82.81, 44.31, 3.52, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-16.jpg",
+              "caption": ["Create"]
+            },
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-17.jpg",
+              "caption": ["Not yet won"]
+            }
+          ]
+        },
+        {
+          "action": "Add the event Step to obj_game. && means that both have to be true.",
+          "where": "obj_game ▸ Add Event ▸ Step ▸ Step",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-18.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (won && keyboard_check_pressed(vk_enter)) room_restart();"
+          },
+          "highlight": [
+            {
+              "label": "Add Event",
+              "box": [24.53, 59.31, 16.88, 2.78]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-19.jpg",
+              "caption": ["Step ▸ Step"]
+            }
+          ]
+        },
+        {
+          "action": "Add the message at the end of Draw GUI.",
+          "where": "obj_game ▸ Events ▸ Draw GUI",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-20.jpg",
+          "code": {
+            "lang": "gml",
+            "text": "if (won)\n{\n    var _text = \"Home! Press Enter\";\n    draw_text_transformed(420, 300, _text, 3, 3, 0);\n}"
+          },
+          "highlight": [
+            {
+              "label": "Draw GUI",
+              "box": [26.48, 39.86, 3.52, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-21.jpg",
+              "caption": ["The message"]
+            }
+          ]
+        },
+        {
+          "action": "Save, run, eat all three apples, and go home. Press Enter.",
+          "where": "File ▸ Save Project, and Toolbar ▸ Run",
+          "image": "/learning/photo/gamemaker/gamemaker-starter-8-s1-22.jpg",
+          "see": "Home! Press Enter. Then everything begins again.",
+          "highlight": [
+            {
+              "label": "Run",
+              "box": [16.17, 7.08, 1.33, 2.36]
+            }
+          ]
+        }
+      ],
+      "check": "Go home with only two apples. Nothing happens. How could the game tell the player what is missing?",
+      "mistakes": [
+        {
+          "problem": "The message never appears.",
+          "fix": "Is an apple left? The number at the top tells it. Is the code in the event obj_home of obj_pip?"
+        },
+        {
+          "problem": "The game has won as soon as it starts.",
+          "fix": "One = sets a value, and two ask for it. In the if there have to be two."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the difference between = and ==?",
+      "options": [
+        "= sets a value, and == compares two",
+        "There is none",
+        "== sets two values at once"
+      ],
+      "correct": 0,
+      "explanation": "apples = 3 makes it 3. apples == 3 asks whether it is 3.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In GameMaker, where do you find room_restart?",
+      "options": [
+        "Object editor ▸ Add Event ▸ Collision ▸ obj_apple",
+        "obj_game ▸ Add Event ▸ Step",
+        "Object editor ▸ Events ▸ Step"
+      ],
+      "correct": 1,
+      "explanation": "GameMaker: obj_game ▸ Add Event ▸ Step. It is in the obj_game.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these GameMaker steps in order.",
+      "options": [
+        "Make an object with the name obj_home and the picture spr_home. Place it at the far end, near 2368, 352.",
+        "Open obj_pip, and add the event Collision with obj_home. == asks whether two numbers are the same.",
+        "Add won at the end of the Create event of obj_game.",
+        "Add the event Step to obj_game. && means that both have to be true."
+      ],
+      "correct": 0,
+      "explanation": "In GameMaker: 1. Make an object with the name obj_home and the picture spr_home. Place it at the far end, near 2368, 352. 2. Open obj_pip, and add the event Collision with obj_home. == asks whether two numbers are the same. 3. Add won at the end of the Create event of obj_game. 4. Add the event Step to obj_game. && means that both have to be true.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gamemaker-starter-8-s1.zip"
+}
