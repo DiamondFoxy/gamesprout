@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 786   |
-| Recorded task videos                             | 732   |
-| Checked task videos                              | 732   |
-| Tasks without a video                            | 54    |
+| Tasks                                            | 790   |
+| Recorded task videos                             | 748   |
+| Checked task videos                              | 748   |
+| Tasks without a video                            | 42    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -382,6 +382,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `gamemaker-starter-7-s2`: Trees and the Night: Night, and a lantern (56 s)
 - `gamemaker-starter-8-s1`: Home in Time: The way home (86 s)
 - `gamemaker-starter-8-s2`: Home in Time: The best time (89 s)
+- `clickteam-fusion-starter-1-s1`: A Fish in the Sea: A blue sea (64 s)
+- `clickteam-fusion-starter-1-s2`: A Fish in the Sea: Finn dives in (47 s)
+- `clickteam-fusion-starter-2-s1`: Swim and Stop: Swim with the keys (37 s)
+- `clickteam-fusion-starter-2-s2`: Swim and Stop: The first event (41 s)
+- `clickteam-fusion-starter-3-s1`: Pearls and a Counter: The first pearl (56 s)
+- `clickteam-fusion-starter-3-s2`: Pearls and a Counter: Nine pearls and a number (67 s)
+- `clickteam-fusion-starter-4-s1`: Rocks and Seconds: Rocks in the way (68 s)
+- `clickteam-fusion-starter-4-s2`: Rocks and Seconds: Thirty seconds (65 s)
+- `clickteam-fusion-starter-5-s1`: A Jellyfish on a Path: A jellyfish on its way (61 s)
+- `clickteam-fusion-starter-5-s2`: A Jellyfish on a Path: Three lives (61 s)
+- `clickteam-fusion-starter-6-s1`: Tail and Sound: A tail that swings (54 s)
+- `clickteam-fusion-starter-6-s2`: Tail and Sound: Sounds that answer (34 s)
+- `clickteam-fusion-starter-7-s1`: Treasure or Game Over: The treasure appears (62 s)
+- `clickteam-fusion-starter-7-s2`: Treasure or Game Over: Game over, and once more (114 s)
+- `clickteam-fusion-starter-8-s1`: A Screen for Winners: A screen for winners (105 s)
+- `clickteam-fusion-starter-8-s2`: A Screen for Winners: Your whole game (53 s)
 - `blender-for-games-1-s1`: Move around in Blender: Look around the cube (36 s)
 - `blender-for-games-1-s2`: Move around in Blender: Build a tower from three blocks (45 s)
 - `blender-for-games-2-s1`: Model a crate: Model a crate (62 s)

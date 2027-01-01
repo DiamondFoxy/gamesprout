@@ -1,13 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openArabic } from "./open-arabic";
 import { signInAs } from "./sign-in";
 
 const goals = [
-  "Make a new application, change the colour of its frame, run it and save it.",
-  "Add an Active object, draw a light blue square for it and name it Player.",
-  "Give the player a ready-made movement and try different speeds.",
-  "Make a coin and your first event, so the coin disappears when the player touches it.",
-  "Show a score, add one point for each coin and make five coins at once.",
-  "Add a win message, a restart key and edges, then test the whole game.",
+  "Make a new application, and fill its frame with the sea.",
+  "Choose a ready-made movement, and let Finn glide through the water.",
+  "Let a pearl disappear when Finn touches it.",
+  "Put two rocks into the sea that Finn cannot swim through.",
+  "Let a jellyfish swim up and down on a path that you draw.",
+  "Give Finn moving pictures for both directions.",
+  "Bring a chest into the sea when all pearls are eaten.",
+  "Add a second frame, and send Finn there when it reaches the chest.",
 ];
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
@@ -31,13 +34,13 @@ for (const role of ["guest", "free", "admin"] as const)
         (await page.evaluate(() => document.documentElement.scrollWidth)) -
         page.viewportSize()!.width;
       expect(wide, goal).toBeLessThanOrEqual(0);
-      if (index === 3)
+      if (index === 2)
         await page.screenshot({
-          path: info.outputPath(role + "-coin.png"),
+          path: info.outputPath(role + "-pearl.png"),
           fullPage: true,
         });
       await page.locator(".task-steps input").first().check();
-      await expect(menu(page)).toContainText(/1\/([67]|11)/);
+      await expect(menu(page)).toContainText(/1\/[3-9]/);
     }
     // Saving is grouped for half a second before it is written.
     await page.waitForTimeout(700);
@@ -60,19 +63,19 @@ test("a learner finds the course, passes a lesson and keeps the pass", async ({
   await expect(page.getByRole("link", { name: "Code exercises" })).toHaveCount(
     0,
   );
-  await page.goto("/#/lesson/clickteam-fusion-starter-4?step=1");
+  await page.goto("/#/lesson/clickteam-fusion-starter-3?step=1");
   await expect(page.locator(".task-code-bar")).toHaveText("Events");
   await expect(page.locator(".task-events-condition")).toHaveText(
-    "When: Collision between Player and Coin",
+    "When: Collision between Finn and Pearl",
   );
   await expect(page.locator(".task-events-action")).toHaveText(
-    "Coin ▸ Destroy",
+    "Pearl ▸ Destroy",
   );
   await page.getByRole("button", { name: "I've done it" }).click();
+  await page.getByLabel("Pearl", { exact: true }).check();
   await page
-    .getByLabel("That object has an action in this row", { exact: true })
+    .getByLabel("New condition ▸ Finn ▸ Collisions ▸ Another object")
     .check();
-  await page.getByLabel("Toolbar ▸ Event Editor").check();
   await page.getByRole("button", { name: "Check answers" }).click();
   await expect(page.getByText(/[23] of 3 correct/)).toBeVisible();
   await page.waitForTimeout(700);
@@ -117,12 +120,37 @@ test("the main search finds the course and opens a lesson", async ({
   await expect(
     dialog.getByRole("option", { name: /Clickteam Fusion Starter/ }).first(),
   ).toBeVisible();
-  await field.fill("Score and more coins");
+  await field.fill("A Jellyfish on a Path");
   await dialog
-    .getByRole("option", { name: /Score and more coins/ })
+    .getByRole("option", { name: /A Jellyfish on a Path/ })
     .first()
     .click();
   await expect(page).toHaveURL(/lesson\/clickteam-fusion-starter-/);
+});
+
+for (const [words, title] of [
+  ["jellyfish path", "A jellyfish on its way"],
+  ["second frame", "A screen for winners"],
+])
+  test("search finds “" + title + "” with: " + words, async ({ page }) => {
+    await page.goto("/#/");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("combobox").fill(words);
+    await expect(
+      dialog.getByRole("option", { name: new RegExp(title) }).first(),
+    ).toBeVisible();
+  });
+
+test("the course shows its parts", async ({ page }) => {
+  await page.goto("/#/paths/clickteam-fusion-starter");
+  for (const name of ["A fish in the sea", "Treasure, end and new start"])
+    await expect(page.locator("main")).toContainText(name);
+});
+
+test("the course opens in Arabic", async ({ page }) => {
+  await openArabic(page, "/paths/clickteam-fusion-starter");
+  await expect(page.locator("main")).toContainText("Clickteam Fusion Starter");
 });
 
 test.describe("first guide", () => {

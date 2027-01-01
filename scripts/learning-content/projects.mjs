@@ -84,6 +84,8 @@ const use = {
     "Unpack this ZIP. The first folder holds the sounds a task begins with, and the\nsecond one the result. In Audacity choose File > Import > Audio.",
   planner:
     "Unpack this ZIP. In the app, open the Game Planner and choose the tab Editor. Below the\npaper, choose Open a draw.io file. The same files open in draw.io, too.",
+  clickteam:
+    "Unpack this ZIP. In Clickteam Fusion choose File > Open, and open PearlReef.mfa in one\nof the two folders. The folder pictures has all pictures and sounds of the course.",
   gamemaker:
     "Unpack this ZIP. In GameMaker choose File > Open Project, and open PipsGarden.yyp\nin one of the two folders. Update the project if GameMaker asks for it.",
   unity:
@@ -246,6 +248,13 @@ for (const [task, project] of Object.entries(
   stepProjects("gamemaker", "gamemaker-starter"),
 ))
   tasks["gamemaker-starter-" + task] = { ...project, use: use.gamemaker };
+for (const [task, project] of Object.entries(
+  stepProjects("clickteam", "clickteam-fusion-starter"),
+))
+  tasks["clickteam-fusion-starter-" + task] = {
+    ...project,
+    use: use.clickteam,
+  };
 for (const file of readdirSync(lessons)) {
   const made = (await import(new URL(file, lessons))).default;
   const id = file.replace(".mjs", "");

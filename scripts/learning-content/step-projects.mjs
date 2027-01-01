@@ -1,4 +1,4 @@
-// The projects of the courses for Unity and GameMaker, put together from the start project and the changes
+// The projects of the courses for Unity, GameMaker and Clickteam Fusion, put together from the start project and the changes
 // that each task has made (scripts/videos/states.mjs).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 

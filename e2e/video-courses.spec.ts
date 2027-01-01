@@ -56,6 +56,11 @@ const courses: {
   },
   { course: "gamemaker-starter", engine: "GameMaker", lessons: 8 },
   {
+    course: "clickteam-fusion-starter",
+    engine: "Clickteam Fusion",
+    lessons: 8,
+  },
+  {
     course: "2d-game-art-animation",
     engine: "Godot",
     lessons: 8,

@@ -11,6 +11,12 @@ const taken = (engine) =>
   );
 /** The best picture of a place that has no button of its own: a label, or a step. */
 const shows = {
+  // Clickteam Fusion Starter
+  "Another object": "Collisions ▸ Another object",
+  "Timer ▸ Every": "Every",
+  "Number of Lives": "Number of Lives ▸ Subtract from Number of Lives",
+  "Play Sample": "Samples ▸ Play Sample",
+  "Pick or count": "Pick or count ▸ Have all destroyed",
   // GameMaker Starter
   "Step event": "Step ▸ Step",
   lengthdir_x: "The same way",

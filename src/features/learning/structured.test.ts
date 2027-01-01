@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and 594 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(770);
+    expect(count("tutorial")).toBe(774);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBe(594);
   });
@@ -78,7 +78,7 @@ describe("structured learning content", () => {
 
   it("keeps the Roblox, GameMaker, Clickteam, Blender, VS Code and Audacity courses to their own engine", () => {
     const own = items.filter((item) => item.engines?.length);
-    expect(own).toHaveLength(750);
+    expect(own).toHaveLength(754);
     for (const item of own) {
       const [engine] = item.engines!;
       expect(item.id).toMatch(

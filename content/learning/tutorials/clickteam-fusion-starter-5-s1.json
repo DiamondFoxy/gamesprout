@@ -1,37 +1,40 @@
 {
   "id": "clickteam-fusion-starter-5-s1",
   "kind": "tutorial",
-  "title": "Score and more coins: Count the coins",
+  "title": "A Jellyfish on a Path: A jellyfish on its way",
   "parent": "clickteam-fusion-starter-5",
   "order": 1,
   "what": {
-    "goal": "Show a score, add one point for each coin and make five coins at once.",
-    "why": "One event can have many actions, and it works for every copy of an object. That is why a small list of events can run a whole game.",
-    "result": "Five coins and a number that goes up by 1 for each coin.",
-    "image": "/learning/photo/clickteam/play.jpg",
+    "goal": "Let a jellyfish swim up and down on a path that you draw.",
+    "why": "A danger is fair when it can be watched. This one always swims the same way, so players can wait for the right moment.",
+    "result": "A jellyfish between the pearls.",
+    "image": "/learning/tasks/clickteam-fusion-starter-5-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["The Event Editor"]
+    "prerequisites": [
+      "Clickteam Fusion 2.5 on a Windows computer, and the files of this task. You can download them above the steps. The Free Edition is enough",
+      "No account and no earlier course. If you like, read about events in the glossary first"
+    ]
   },
   "engines": ["clickteam"],
   "where": {
     "clickteam": {
       "available": true,
-      "name": "Counter object",
-      "breadcrumb": [["Insert", "New Object", "Counter"]],
-      "panel": "Create new object with Counter",
-      "image": "/learning/photo/clickteam/objects.jpg",
-      "notes": "A Counter stores a number and shows it on the screen. It starts at 0.",
+      "name": "New Line",
+      "breadcrumb": [["Properties", "Movement", "Path", "Edit", "New Line"]],
+      "panel": "Properties",
+      "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-16.jpg",
+      "notes": "",
       "verified": true,
-      "docs": "https://docs.clickteam.com/clickteam-fusion/the-editors/the-event-editor-menus/",
+      "docs": "https://docs.clickteam.com/clickteam-fusion/non-physical-movements/path-movement/",
       "highlight": [
         {
-          "label": "Counter",
-          "box": [35.1, 45, 11.7, 10]
+          "label": "New Line",
+          "box": [8.83, 38.75, 2.73, 4.86]
         }
       ]
     }
@@ -40,143 +43,178 @@
     "clickteam": {
       "steps": [
         {
-          "action": "Open the Frame Editor with its toolbar button or Ctrl+M.",
-          "where": "Toolbar ▸ Frame Editor",
-          "image": "/learning/photo/clickteam/toolbar.jpg",
+          "action": "Insert an Active object between the first two columns of pearls, near the top. Import jelly.png.",
+          "where": "Insert ▸ New Object ▸ Active",
+          "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-1.jpg",
           "highlight": [
             {
-              "label": "Frame Editor",
-              "box": [42.8, 9.3, 2.6, 6.5]
+              "label": "Insert",
+              "box": [11.64, 5.14, 2.5, 2.5]
             }
-          ]
-        },
-        {
-          "action": "Insert a Counter object in the top left corner.",
-          "where": "Create new object ▸ Counter",
-          "image": "/learning/photo/clickteam/objects.jpg",
-          "see": "The number 0.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Counter",
-              "box": [35.1, 45, 11.7, 10]
-            }
-          ]
-        },
-        {
-          "action": "Right-click the coin and choose Duplicate.",
-          "where": "Frame Editor ▸ Coin ▸ Duplicate",
-          "image": "/learning/photo/clickteam/coinmenu.jpg",
-          "see": "A window with Rows and Columns.",
-          "highlight": [
-            {
-              "label": "Duplicate",
-              "box": [12.1, 38.3, 31.8, 3.7]
-            }
-          ]
-        },
-        {
-          "action": "Set Rows to 5 and Row Spacing to 40, then press OK. If a coin is outside the frame, drag it back in.",
-          "where": "Duplicate Object",
-          "image": "/learning/photo/clickteam/duplicate.jpg",
-          "see": "Five coins below each other.",
-          "highlight": [
-            {
-              "label": "Rows",
-              "box": [32.2, 45.1, 30.4, 8.6]
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-2.jpg",
+              "caption": ["Insert ▸ New Object"]
             },
             {
-              "label": "Row Spacing",
-              "box": [20.9, 67.4, 41.7, 8.6]
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-3.jpg",
+              "caption": ["Active"]
             }
           ]
         },
         {
-          "action": "Open the Event Editor. In row 1, right-click the square under the Counter and choose Add to Counter.",
-          "where": "Event Editor ▸ Counter ▸ Add to Counter",
-          "image": "/learning/photo/clickteam/objects.jpg",
-          "see": "A window that asks for a number.",
+          "action": "Call it Jelly.",
+          "where": "Properties ▸ About ▸ Name",
+          "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-10.jpg",
           "highlight": [
             {
-              "label": "Counter",
-              "box": [35.1, 45, 11.7, 10]
+              "label": "About",
+              "box": [14.14, 50.28, 1.95, 3.19]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-11.jpg",
+              "caption": ["Name"]
             }
           ]
         },
         {
-          "action": "Type 1 and press OK.",
-          "where": "Add to Counter window",
-          "image": "",
-          "code": {
-            "lang": "events",
-            "text": "When: Collision between Player and Coin\nCoin ▸ Destroy\nCounter ▸ Add to Counter ▸ 1"
-          },
-          "see": "Row 1 now has a tick under Coin and under Counter."
-        },
-        {
-          "action": "Press Run Frame and collect the coins.",
-          "where": "Toolbar ▸ Run Frame",
-          "image": "/learning/photo/clickteam/toolbar.jpg",
-          "see": "The number goes up by 1 for each coin.",
+          "action": "In the tab Movement, choose Path as the Type. Then press Edit.",
+          "where": "Properties ▸ Movement ▸ Edit",
+          "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-12.jpg",
           "highlight": [
             {
-              "label": "Run Frame",
-              "box": [87.9, 9.3, 2.6, 6.5]
+              "label": "Movement",
+              "box": [4.92, 50.28, 1.95, 3.19]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-13.jpg",
+              "caption": ["Type"]
+            },
+            {
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-14.jpg",
+              "caption": ["Path"]
+            }
+          ]
+        },
+        {
+          "action": "Press New Line, and click above the rock, straight below the jellyfish.",
+          "where": "Path Movement Setup ▸ New Line",
+          "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-16.jpg",
+          "see": "A line from the jellyfish to this place.",
+          "highlight": [
+            {
+              "label": "New Line",
+              "box": [8.83, 38.75, 2.73, 4.86]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-17.jpg",
+              "caption": ["The end of the way"]
+            }
+          ]
+        },
+        {
+          "action": "Press Reverse at End and Loop the Movement. Set Speed to 25, and press OK.",
+          "where": "Path Movement Setup ▸ Loop the Movement",
+          "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-18.jpg",
+          "highlight": [
+            {
+              "label": "Reverse at End",
+              "box": [19.53, 38.75, 2.73, 4.86]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-19.jpg",
+              "caption": ["Loop the Movement"]
+            },
+            {
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-20.jpg",
+              "caption": ["Speed"]
+            }
+          ]
+        },
+        {
+          "action": "Save and run, and watch it.",
+          "where": "Toolbar ▸ Save, and Toolbar ▸ Run Frame",
+          "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-22.jpg",
+          "see": "The jellyfish swims down and up, again and again.",
+          "highlight": [
+            {
+              "label": "Save",
+              "box": [5, 8.75, 1.95, 3.47]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-23.jpg",
+              "caption": ["Run Frame"]
+            },
+            {
+              "image": "/learning/photo/clickteam/clickteam-fusion-starter-5-s1-24.jpg",
+              "caption": ["Close"]
             }
           ]
         }
       ],
-      "check": "The number starts at 0 and is 5 after the last coin.",
+      "check": "Try the speeds 10 and 60. Which one is exciting, and still fair? Set it back to 25.",
       "mistakes": [
         {
-          "problem": "You get 25 rows of coins instead of 5.",
-          "fix": "The 5 was added after the old number. Press Ctrl+Z, open Duplicate again and delete the old number before you type."
+          "problem": "The jellyfish swims down once, and stays there.",
+          "fix": "Press Edit again, and switch on Reverse at End and Loop the Movement."
         },
         {
-          "problem": "Only the first coin works.",
-          "fix": "The others were made with Clone Object, which makes a new object without events. Delete them and use Duplicate."
+          "problem": "It swims far away.",
+          "fix": "The second point is at the wrong place. Drag it to the right one in the Path Movement Setup."
         }
       ]
     }
   },
   "questions": [
     {
-      "type": "spot",
-      "prompt": "The coins disappear, but the score stays 0. What is missing in this event?",
+      "type": "choice",
+      "prompt": "What does Reverse at End do?",
       "options": [
-        "An action under Counter",
-        "A second condition",
-        "Another Player object"
+        "The object goes back on the same way",
+        "The object jumps to the start",
+        "The picture is mirrored"
       ],
       "correct": 0,
-      "explanation": "The row needs a tick under Counter too, with Add to Counter and the number 1.",
-      "review": 5,
-      "code": "When: Collision between Player and Coin\nCoin ▸ Destroy"
+      "explanation": "Together with Loop the Movement, it goes there and back without an end.",
+      "review": 5
     },
     {
       "type": "location",
-      "prompt": "In Clickteam Fusion, where do you find Counter object?",
+      "prompt": "In Clickteam Fusion, where do you find New Line?",
       "options": [
-        "Insert ▸ New Object ▸ Counter",
-        "Event Editor ▸ New condition",
-        "Workspace Toolbar ▸ Application 1 ▸ Frame 1"
+        "Properties ▸ Movement ▸ Path ▸ Edit ▸ New Line",
+        "Properties ▸ Movement ▸ Type",
+        "New condition ▸ Finn ▸ Collisions ▸ Another object"
       ],
       "correct": 0,
-      "explanation": "Clickteam: Insert ▸ New Object ▸ Counter. It is in the Create new object with Counter.",
+      "explanation": "Clickteam: Properties ▸ Movement ▸ Path ▸ Edit ▸ New Line. It is in the Properties.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Clickteam Fusion steps in order.",
       "options": [
-        "Open the Frame Editor with its toolbar button or Ctrl+M.",
-        "Insert a Counter object in the top left corner.",
-        "Right-click the coin and choose Duplicate.",
-        "Set Rows to 5 and Row Spacing to 40, then press OK. If a coin is outside the frame, drag it back in."
+        "Insert an Active object between the first two columns of pearls, near the top. Import jelly.png.",
+        "Call it Jelly.",
+        "In the tab Movement, choose Path as the Type. Then press Edit.",
+        "Press New Line, and click above the rock, straight below the jellyfish."
       ],
       "correct": 0,
-      "explanation": "In Clickteam Fusion: 1. Open the Frame Editor with its toolbar button or Ctrl+M. 2. Insert a Counter object in the top left corner. 3. Right-click the coin and choose Duplicate. 4. Set Rows to 5 and Row Spacing to 40, then press OK. If a coin is outside the frame, drag it back in.",
+      "explanation": "In Clickteam Fusion: 1. Insert an Active object between the first two columns of pearls, near the top. Import jelly.png. 2. Call it Jelly. 3. In the tab Movement, choose Path as the Type. Then press Edit. 4. Press New Line, and click above the rock, straight below the jellyfish.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/clickteam-fusion-starter-5-s1.zip"
 }
