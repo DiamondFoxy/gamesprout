@@ -1,0 +1,141 @@
+{
+  "id": "farming-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Seeds and Water: Water",
+  "parent": "farming-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Let the can make a cell wet.",
+    "why": "Watering is the daily work of a farm. It asks a small question every morning: how many plants can I care for?",
+    "result": "Dark, wet soil.",
+    "image": "/learning/tasks/farming-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "match",
+      "breadcrumb": [["Script", "main.gd", "use"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Water",
+          "box": [23.83, 31.25, 30.55, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In field.gd, add wet to each cell, and write pour. _draw takes a darker color.",
+          "where": "Script ▸ field.gd ▸ pour",
+          "image": "/learning/photo/godot/farming-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func pour(cell: Vector2i) -> bool:\n\tif not soil.has(cell) or soil[cell].wet:\n\t\treturn false\n\tsoil[cell].wet = true\n\tqueue_redraw()\n\treturn true"
+          },
+          "highlight": [
+            {
+              "label": "Water",
+              "box": [23.83, 31.25, 30.55, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, add the can. match does what fits to the tool.",
+          "where": "Script ▸ main.gd ▸ use",
+          "image": "/learning/photo/godot/farming-game-in-godot-2-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmatch what:\n\t\t\"hoe\":\n\t\t\tdone = $Field.till(cell)\n\t\t\"can\":\n\t\t\tdone = $Field.pour(cell)\n\t\t_:\n\t\t\tdone = $Field.sow(cell, what)"
+          },
+          "highlight": [
+            {
+              "label": "One tool, one action",
+              "box": [23.83, 35.97, 28.52, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene: till, sow, and water.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-2-s2-3.jpg",
+          "see": "The wet cells are darker.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Water an empty cell. Is this useful? Decide, and change pour if you like.",
+      "mistakes": [
+        {
+          "problem": "The can sows plants.",
+          "fix": "The line _: fits to everything that did not fit above it. Put \"can\" before it."
+        },
+        {
+          "problem": "Error: Invalid access to key wet.",
+          "fix": "till has to write wet into each new cell."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does _: mean in match?",
+      "options": [
+        "Everything that did not fit before",
+        "Nothing at all",
+        "The first tool"
+      ],
+      "correct": 0,
+      "explanation": "Here, these are all seeds.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find match?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ main.gd ▸ use",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ use. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In field.gd, add wet to each cell, and write pour. _draw takes a darker color.",
+        "In main.gd, add the can. match does what fits to the tool.",
+        "Run the scene: till, sow, and water."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In field.gd, add wet to each cell, and write pour. _draw takes a darker color. 2. In main.gd, add the can. match does what fits to the tool. 3. Run the scene: till, sow, and water.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-2-s2.zip"
+}

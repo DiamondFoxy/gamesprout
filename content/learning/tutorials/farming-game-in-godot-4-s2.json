@@ -1,0 +1,134 @@
+{
+  "id": "farming-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Harvest and Light: Evening light",
+  "parent": "farming-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Color the whole farm by the hour of the day.",
+    "why": "A number says that it is late. An orange sky lets you feel it, and makes you walk faster.",
+    "result": "Blue mornings and orange evenings.",
+    "image": "/learning/tasks/farming-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "CanvasModulate",
+      "breadcrumb": [["Scene", "Main", "Light"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/farming-game-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasmodulate.html",
+      "highlight": [
+        {
+          "label": "From blue to orange",
+          "box": [23.83, 52.64, 50.08, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at Light, a CanvasModulate. Its color lies over everything.",
+          "where": "Scene ▸ Main ▸ Light",
+          "image": "/learning/photo/godot/farming-game-in-godot-4-s2-step1.jpg",
+          "caption": [
+            "The clock says it, but nobody feels it: evening. Light is a CanvasModulate. Its color lies over the whole picture."
+          ]
+        },
+        {
+          "action": "In main.gd, write light_at. It goes softly from one color to the next.",
+          "where": "Script ▸ main.gd ▸ light_at",
+          "image": "/learning/photo/godot/farming-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func light_at(now: float) -> Color:\n\t# Blue mornings, white days, orange evenings, and dark nights\n\tif now < 8.0:\n\t\treturn Color(\"b9c8f0\").lerp(Color.WHITE, (now - 6.0) / 2.0)\n\tif now < 17.0:\n\t\treturn Color.WHITE\n\tif now < 19.5:\n\t\treturn Color.WHITE.lerp(Color(\"ffc48a\"), (now - 17.0) / 2.5)\n\treturn Color(\"ffc48a\").lerp(Color(\"5a64a8\"), (now - 19.5) / 2.5)"
+          },
+          "highlight": [
+            {
+              "label": "From blue to orange",
+              "box": [23.83, 52.64, 50.08, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and watch a day.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-4-s2-2.jpg",
+          "see": "The numbers on the screen stay bright.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a red moment at sunrise. Which times does it need?",
+      "mistakes": [
+        {
+          "problem": "The color jumps.",
+          "fix": "The second part of lerp has to go from 0 to 1 within its time."
+        },
+        {
+          "problem": "The text gets dark, too.",
+          "fix": "It has to lie below a CanvasLayer. This one has a light of its own."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does WHITE do in a CanvasModulate?",
+      "options": [
+        "Nothing, because all colors stay as they are",
+        "It makes everything white",
+        "It makes it night"
+      ],
+      "correct": 0,
+      "explanation": "Each color is multiplied, and white is 1.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find CanvasModulate?",
+      "options": [
+        "Scene ▸ Main ▸ Light",
+        "Inspector ▸ ColorRect ▸ Color",
+        "Shader Editor ▸ sky.gdshader ▸ fragment"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene ▸ Main ▸ Light. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at Light, a CanvasModulate. Its color lies over everything.",
+        "In main.gd, write light_at. It goes softly from one color to the next.",
+        "Run the scene, and watch a day."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at Light, a CanvasModulate. Its color lies over everything. 2. In main.gd, write light_at. It goes softly from one color to the next. 3. Run the scene, and watch a day.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-4-s2.zip"
+}

@@ -1,0 +1,56 @@
+intro: Rabbit Farm is a small, quiet game: a rabbit tills, sows, waters and harvests, sells its turnips, sleeps, and wakes up in the rain. In this course, you build all of it in Godot, with a field in a dictionary, a clock, evening light, a shop, a hen, orders from the village, and a file that keeps the farm every night.
+learn: Work on the cell in front of a figure, and remember what happens there | Let plants grow from day to day | Make a clock, and light for each hour | Close the circle of sowing, selling and buying | Bring life with rain, chance and an animal | Limit a day, give it goals, and save it
+need: Godot 4.3 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have used functions and dictionaries
+# The field | 1-2 | grid | grid, dictionary, instance
+what: The rabbit knows which cell lies in front of it. The field remembers each tilled cell in a dictionary, and draws it. Plants are data.
+when: Begin with one tool on one cell. When this feels good, every other tool is easy.
+how: Remember the last direction. Let each action say whether it worked. Keep pictures in a constant.
+stuck: Nothing to see? Ask for queue_redraw. White squares? The pictures were not kept. The can sows? Put it before the last case of match.
+fast: One dictionary is enough for the largest field.
+sum: The cell ahead is where you work | Remember only what has changed | A tool is a name and an action
+work: Draw a farm on paper with ten cells. What can be on a cell, and in which order?
+# Days | 3-4 | timeline | delta-time, lerp, sine-and-cosine
+what: A clock runs from morning to night. Plants grow while the rabbit sleeps, but only on wet soil. The light follows the hour.
+when: Add time as soon as there is something to wait for. Without it, waiting has no meaning.
+how: Count hours with a fraction. Let everything that changes over night happen in one function. Move softly between colors.
+stuck: Dry plants grow? Ask for wet before you make them older. The day never ends? Compare with >=.
+fast: Change one number, and the day lasts twice as long.
+sum: Growth happens over night | One function makes the new day | Light tells the time
+work: Look out of the window at three times of the day. Which color has the light?
+# Coins and weather | 5-6 | core-loop | core-loop, game-economy, particle
+what: The harvest becomes coins, and coins become seeds. Rain and a hen make each day a little different.
+when: Add a shop when the first harvest is fun. Add chance when the days are all alike.
+how: Look up prices in one place. Lock what cannot be paid. Let an animal only tell what it has done.
+stuck: Coins without end? Empty the bag. Rain, but dry soil? Grow first, and then pour.
+fast: A new plant is one line and one button.
+sum: Sow, harvest, sell, buy | Good luck may be a gift | Signals keep things apart
+work: Write down what a player does in the first ten minutes of a farming game that you know.
+# A life on the farm | 7-8 | save-system | save-system, serialization, balancing
+what: Energy limits a day, and orders give it a goal. Each night, the farm is saved. After twelve days, there is an end and a new beginning.
+when: Limit the player when there is more to do than time. Save at a moment that comes by itself.
+how: Take energy only for what worked. Turn cells into lists for the file. Remove the old file before a new farm.
+stuck: Plants stand still after loading? Turn their age into a whole number. Cannot go to bed? Ask for the door before the energy.
+fast: A program can play twelve days in a moment, and compare your prices.
+sum: Limits make plans | Sleep is the best moment to save | An end invites to try again
+work: Let somebody play for ten minutes. What do they do first each morning?
+? The rabbit has stopped. How does the game know which cell to till? | It remembers the direction of the last step | It always takes the cell below the rabbit | The player has to click the cell | facing stays when the rabbit stands still. | 1
+? A field has 400 cells, and 12 are tilled. How many entries does soil have? | 12 | 400 | 388 | Only what has changed is remembered. | 1
+? Plants appear as white squares. What is the reason? | Nobody holds the picture that was loaded | The plants are not watered yet | The screen is too bright | Keep the pictures with preload. | 2
+? You choose the can, and press Space on a wet cell. What should happen? | Nothing, and it should cost nothing | The cell gets dry again | A plant appears there | pour gives back false. | 2
+? hour is 8.25. What time is it? | A quarter past eight | 25 minutes to eight | 8 o'clock and 25 seconds | A quarter of an hour is 15 minutes. | 3
+? Two plants were sown on the same day, and one was not watered. What is different the next morning? | Only the wet one has grown | Both have grown, but one less | The dry one has disappeared | Age grows only on wet soil. | 3
+? A ripe turnip stands in front of the rabbit, and it holds a hoe. What should Space do? | Harvest the turnip | Till the cell with the turnip | Ask which one is meant | Ripe plants come first. | 4
+? What does the color of a CanvasModulate change? | The whole picture on its layer | Only the sky behind the farm | The color of the next plant | The numbers lie on another layer. | 4
+? Selling brings coins twice for the same turnip. What was forgotten? | To empty the bag | To lock the box at night | To ask for the price | After selling, nothing may be left. | 5
+? Three buttons should call the same function with different plants. What helps? | bind | await | A function for each of them | It adds the value to the call. | 5
+? It rains on 30 of 100 mornings. Which question gives this? | randf() < 0.3 | randf() > 0.3 | randf() == 0.3 | It is true in three of ten cases. | 6
+? Who decides what happens when the hen has laid an egg? | Whoever listens to its signal | The hen, in its own script | The field below the hen | The hen only tells it. | 6
+? Each action costs energy, and there is less than work. What does the player have to do? | Choose what is most important today | Press Space faster than before | Wait for the next update | This is the decision of each day. | 7
+? An order wants three turnips, and five are in the bag. What should be left? | Two | None | Five | Only what was wanted is taken. | 7
+? Why is sleeping a good moment to save? | It comes every day, and nobody has to think of it | The computer is faster in the evening | Files can be written only at night | And nothing else happens at this moment. | 8
+? After a new start, the old farm is back. What is missing? | Removing the saved file first | A second button for a new farm | A longer last day | load_farm finds the file again. | 8
+project: Your own small farm | farming-game-in-godot-8-s2
+brief: Build a quiet game of your own in which something grows: a garden on a roof, a reef, or mushrooms in a cave. One whole game should take about fifteen minutes. Let two people play it, and change one thing because of what you saw.
+must: A figure that works on the cell in front of it | At least four things that grow, with different times and prices | Three pictures for each of them, or a good reason for fewer | A day with light, and a night in which things grow | Something that happens by chance, and is fair | An animal or a neighbor with a life of its own | Selling and buying | A limit for each day, and two orders | Saving that comes by itself | An end, a new beginning, and one change that you made because of your two players
+extra: Seasons that change which plants grow | A can that gets empty | A festival on day 7

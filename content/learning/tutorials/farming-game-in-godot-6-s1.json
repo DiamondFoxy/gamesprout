@@ -1,0 +1,137 @@
+{
+  "id": "farming-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Rain and a Hen: Rain",
+  "parent": "farming-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Let it rain on some mornings.",
+    "why": "Chance makes days different. Rain is a small gift, because it waters everything, and nobody is angry about it.",
+    "result": "A wet field without work.",
+    "image": "/learning/tasks/farming-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "randf",
+      "breadcrumb": [["Script", "main.gd", "sleep"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html",
+      "highlight": [
+        {
+          "label": "Weather",
+          "box": [23.83, 69.31, 22.42, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, decide about the weather in sleep.",
+          "where": "Script ▸ main.gd ▸ sleep",
+          "image": "/learning/photo/godot/farming-game-in-godot-6-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\training = randf() < 0.3\n\t$Rain.emitting = raining"
+          },
+          "caption": [
+            "Three of ten mornings are rainy. Then all tilled cells are wet, and you have time for something else."
+          ]
+        },
+        {
+          "action": "When it rains, pour water on each tilled cell.",
+          "where": "Script ▸ main.gd ▸ sleep",
+          "image": "/learning/photo/godot/farming-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif raining:\n\t\tfor cell in $Field.soil:\n\t\t\t$Field.pour(cell)"
+          },
+          "highlight": [
+            {
+              "label": "Weather",
+              "box": [23.83, 69.31, 22.42, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and sleep until it rains.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 1.0 instead of 0.3. Is a farm with rain every day still fun?",
+      "mistakes": [
+        {
+          "problem": "It rains, and the field stays dry.",
+          "fix": "First grow, and then pour. Otherwise, grow dries everything again."
+        },
+        {
+          "problem": "I cannot see the rain.",
+          "fix": "Rain has to lie in front of the meadow, and begin above the picture."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How often is randf() < 0.3 true?",
+      "options": [
+        "About three times out of ten",
+        "Every third time exactly",
+        "Thirty times each day"
+      ],
+      "correct": 0,
+      "explanation": "It can also happen three times in a row.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find randf?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ add_monsters",
+        "Script ▸ run.gd ▸ look",
+        "Script ▸ main.gd ▸ sleep"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ sleep. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, decide about the weather in sleep.",
+        "When it rains, pour water on each tilled cell.",
+        "Run the scene, and sleep until it rains."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, decide about the weather in sleep. 2. When it rains, pour water on each tilled cell. 3. Run the scene, and sleep until it rains.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-6-s1.zip"
+}

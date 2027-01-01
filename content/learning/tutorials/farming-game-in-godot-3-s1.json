@@ -1,0 +1,134 @@
+{
+  "id": "farming-game-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Days and Nights: The clock",
+  "parent": "farming-game-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Let a day pass from 6 in the morning until 10 in the evening.",
+    "why": "Time makes a toy into a game. Suddenly it matters what you do first.",
+    "result": "Day 1, 06:00, and a clock that does not wait.",
+    "image": "/learning/tasks/farming-game-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "hour",
+      "breadcrumb": [["Script", "main.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_format_string.html",
+      "highlight": [
+        {
+          "label": "The clock",
+          "box": [23.83, 65.97, 59.61, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write down when a day begins and ends, and how fast it goes.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/farming-game-in-godot-3-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const MORNING := 6.0\nconst NIGHT := 22.0\nconst HOURS_PER_SECOND := 0.25"
+          },
+          "caption": [
+            "A day lasts from 6 in the morning until 10 in the evening. An hour needs four seconds."
+          ]
+        },
+        {
+          "action": "Let hour grow, and show it. The fraction becomes steps of ten minutes.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/farming-game-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\thour += delta * HOURS_PER_SECOND\n\tif hour >= NIGHT:\n\t\thour = MORNING\n\t\tday += 1\n\t$Screen/Clock.text = \"Day %d  %02d:%02d\" % [day, int(hour), int(hour * 6) % 6 * 10]"
+          },
+          "highlight": [
+            {
+              "label": "The clock",
+              "box": [23.83, 65.97, 59.61, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. In the video it is ten times as fast.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-3-s1-2.jpg",
+          "see": "After 22:00, day 2 begins.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How long is a day in seconds? Work it out, and then measure it.",
+      "mistakes": [
+        {
+          "problem": "The clock shows 9:70.",
+          "fix": "int(hour * 6) % 6 * 10 gives 0 to 50. Look at the % 6."
+        },
+        {
+          "problem": "The day never ends.",
+          "fix": "Compare with >=, and not with ==. hour hardly ever is exactly 22."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "hour is 13.5. What does the clock show?",
+      "options": ["13:30", "13:50", "13:05"],
+      "correct": 0,
+      "explanation": "Half an hour is 30 minutes.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find hour?",
+      "options": [
+        "Script ▸ main.gd ▸ _process",
+        "Scene dock ▸ Main ▸ + ▸ ReflectionProbe",
+        "Inspector ▸ Environment ▸ Tonemap"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write down when a day begins and ends, and how fast it goes.",
+        "Let hour grow, and show it. The fraction becomes steps of ten minutes.",
+        "Run the scene. In the video it is ten times as fast."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write down when a day begins and ends, and how fast it goes. 2. Let hour grow, and show it. The fraction becomes steps of ten minutes. 3. Run the scene. In the video it is ten times as fast.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-3-s1.zip"
+}

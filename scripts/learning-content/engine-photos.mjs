@@ -310,6 +310,7 @@ export const coursePhotos = {
   "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",
   "tilemaps-world-building": "/learning/tasks/tilemaps-world-building-8-s1.jpg",
   "tower-defense-in-godot": "/learning/tasks/tower-defense-in-godot-7-s2.jpg",
+  "farming-game-in-godot": "/learning/tasks/farming-game-in-godot-5-s2.jpg",
   "card-game-in-godot": "/learning/tasks/card-game-in-godot-4-s2.jpg",
   "racing-game-in-godot": "/learning/tasks/racing-game-in-godot-6-s2.jpg",
   "3d-adventure-in-godot": "/learning/tasks/3d-adventure-in-godot-6-s2.jpg",

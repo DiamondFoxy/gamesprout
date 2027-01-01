@@ -49,6 +49,7 @@ const plan = [
       "GDScript for Beginners",
       "3D Adventure in Godot",
       "Tower Defense in Godot",
+      "Farming Game in Godot",
       "Card Game in Godot",
       "Racing Game in Godot",
     ],

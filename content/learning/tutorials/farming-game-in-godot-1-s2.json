@@ -1,0 +1,165 @@
+{
+  "id": "farming-game-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "The Cell Ahead: Till the soil",
+  "parent": "farming-game-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Remember each tilled cell in a dictionary, and draw it.",
+    "why": "A field with a hundred cells does not need a hundred nodes. A list of what has changed is enough, and the rest is meadow.",
+    "result": "Brown squares wherever you press Space.",
+    "image": "/learning/tasks/farming-game-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "soil",
+      "breadcrumb": [["Script", "field.gd", "soil"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Attach a script to Field. soil has an entry for each tilled cell.",
+          "where": "Script ▸ field.gd ▸ till",
+          "image": "/learning/photo/godot/farming-game-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var soil := {} # For each tilled cell, what is there\n\nfunc till(cell: Vector2i) -> bool:\n\tif not AREA.has_point(cell) or soil.has(cell):\n\t\treturn false\n\tsoil[cell] = {}\n\tqueue_redraw()\n\treturn true"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Draw a square with three furrows for each of them.",
+          "where": "Script ▸ field.gd ▸ _draw",
+          "image": "/learning/photo/godot/farming-game-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tfor cell in soil:\n\t\tvar place := Vector2(cell) * CELL\n\t\tvar color := Color(\"a8743f\")\n\t\tdraw_rect(Rect2(place + Vector2(3, 3), Vector2(54, 54)), color)\n\t\tfor i in 3:\n\t\t\tdraw_line(place + Vector2(8, 15 + i * 15), place + Vector2(52, 15 + i * 15), color.darkened(0.2), 3.0)"
+          },
+          "caption": [
+            "It draws itself: a brown square with three furrows for each tilled cell."
+          ]
+        },
+        {
+          "action": "Attach a script to Main. It knows the tools.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/farming-game-in-godot-1-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const TOOLS := [\"hoe\"]\n\nvar tool := 0"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "The number keys choose a tool, and Space uses it on the cell ahead.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/farming-game-in-godot-1-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif not event is InputEventKey or not event.pressed or event.echo:\n\t\treturn\n\tif event.keycode >= KEY_1 and event.keycode < KEY_1 + TOOLS.size():\n\t\ttool = event.keycode - KEY_1\n\t\tshow_all()\n\telif event.is_action_pressed(\"ui_accept\"):\n\t\tuse(TOOLS[tool], $Rabbit.cell_ahead())\n\nfunc use(what: String, cell: Vector2i):\n\tif what == \"hoe\":\n\t\t$Field.till(cell)"
+          },
+          "caption": [
+            "The number keys choose a tool, and Space uses it on the cell in front of the rabbit."
+          ]
+        },
+        {
+          "action": "Run the scene, and till four cells.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-1-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Try to till the meadow beside the field. Why does nothing happen?",
+      "mistakes": [
+        {
+          "problem": "I press Space, and see nothing.",
+          "fix": "queue_redraw is missing in till. Godot draws the field only when you ask for it."
+        },
+        {
+          "problem": "Error: Invalid access to key.",
+          "fix": "Ask with soil.has(cell) before you read a cell."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the key in the dictionary soil?",
+      "options": [
+        "The cell, a Vector2i",
+        "The name of the plant",
+        "A number that counts up"
+      ],
+      "correct": 0,
+      "explanation": "So one look is enough to know what is on a cell.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find soil?",
+      "options": [
+        "Script ▸ attacks.gd ▸ PATTERN",
+        "Script ▸ field.gd ▸ soil",
+        "Script ▸ attacks.gd ▸ PHASES"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ field.gd ▸ soil. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Attach a script to Field. soil has an entry for each tilled cell.",
+        "Draw a square with three furrows for each of them.",
+        "Attach a script to Main. It knows the tools.",
+        "The number keys choose a tool, and Space uses it on the cell ahead."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Attach a script to Field. soil has an entry for each tilled cell. 2. Draw a square with three furrows for each of them. 3. Attach a script to Main. It knows the tools. 4. The number keys choose a tool, and Space uses it on the cell ahead.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-1-s2.zip"
+}

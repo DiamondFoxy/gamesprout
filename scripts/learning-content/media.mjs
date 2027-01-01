@@ -15,6 +15,7 @@ import clickteam from "./tutorials-clickteam.mjs";
 import jam from "./tutorials-jam.mjs";
 import forest from "./tutorials-forest.mjs";
 import snails from "./tutorials-snails.mjs";
+import farm from "./tutorials-farm.mjs";
 import owl from "./tutorials-owl.mjs";
 import race from "./tutorials-race.mjs";
 import islands from "./tutorials-islands.mjs";
@@ -153,6 +154,7 @@ export const media = {
     ...jam,
     ...forest,
     ...snails,
+    ...farm,
     ...owl,
     ...race,
     ...audio,

@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 868   |
-| Recorded task videos                             | 844   |
-| Checked task videos                              | 844   |
+| Tasks                                            | 884   |
+| Recorded task videos                             | 860   |
+| Checked task videos                              | 860   |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -858,6 +858,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `card-game-in-godot-7-s2`: A Deck That Grows: Three nights (84 s)
 - `card-game-in-godot-8-s1`: Feeling and Fairness: Feel each hit (75 s)
 - `card-game-in-godot-8-s2`: Feeling and Fairness: 500 nights in a second (94 s)
+- `farming-game-in-godot-1-s1`: The Cell Ahead: A rabbit that looks (59 s)
+- `farming-game-in-godot-1-s2`: The Cell Ahead: Till the soil (95 s)
+- `farming-game-in-godot-2-s1`: Seeds and Water: Sow (96 s)
+- `farming-game-in-godot-2-s2`: Seeds and Water: Water (54 s)
+- `farming-game-in-godot-3-s1`: Days and Nights: The clock (46 s)
+- `farming-game-in-godot-3-s2`: Days and Nights: Good night (56 s)
+- `farming-game-in-godot-4-s1`: Harvest and Light: The harvest (72 s)
+- `farming-game-in-godot-4-s2`: Harvest and Light: Evening light (47 s)
+- `farming-game-in-godot-5-s1`: Coins and Seeds: The box beside the house (42 s)
+- `farming-game-in-godot-5-s2`: Coins and Seeds: The shop (64 s)
+- `farming-game-in-godot-6-s1`: Rain and a Hen: Rain (33 s)
+- `farming-game-in-godot-6-s2`: Rain and a Hen: A hen (71 s)
+- `farming-game-in-godot-7-s1`: Energy and Orders: Tired (37 s)
+- `farming-game-in-godot-7-s2`: Energy and Orders: An order (45 s)
+- `farming-game-in-godot-8-s1`: Save and Finish: Saved every night (77 s)
+- `farming-game-in-godot-8-s2`: Save and Finish: Twelve days (49 s)
 
 ## Recorded, but not complete
 

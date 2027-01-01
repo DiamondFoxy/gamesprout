@@ -1,0 +1,157 @@
+{
+  "id": "farming-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Coins and Seeds: The shop",
+  "parent": "farming-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Buy seeds with buttons.",
+    "why": "Now the circle is closed: sow, harvest, sell, buy. Each round is a little larger than the last one.",
+    "result": "Three buttons, and a plan for tomorrow.",
+    "image": "/learning/tasks/farming-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "bind",
+      "breadcrumb": [["Script", "main.gd", "_ready"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_callable.html",
+      "highlight": [
+        {
+          "label": "Buy a seed",
+          "box": [23.83, 26.53, 28.52, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, count the seeds in a dictionary, and write buy.",
+          "where": "Script ▸ main.gd ▸ buy",
+          "image": "/learning/photo/godot/farming-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func buy(crop: String):\n\tvar price: int = Crops.ALL[crop].seed\n\tif coins < price:\n\t\tsay(\"Not enough coins\")\n\t\treturn\n\tcoins -= price\n\tseeds[crop] += 1\n\tshow_all()"
+          },
+          "highlight": [
+            {
+              "label": "Buy a seed",
+              "box": [23.83, 26.53, 28.52, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "In _ready, connect the three buttons below Shop. bind gives each one its own plant.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/farming-game-in-godot-5-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor button in $Screen/Shop.get_children():\n\t\tbutton.pressed.connect(buy.bind(button.name.to_lower()))"
+          },
+          "highlight": [
+            {
+              "label": "Three buttons",
+              "box": [23.83, 46.53, 44.06, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Lock a button when there are not enough coins.",
+          "where": "Script ▸ main.gd ▸ show_all",
+          "image": "/learning/photo/godot/farming-game-in-godot-5-s2-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tbutton.disabled = coins < Crops.ALL[button.name.to_lower()].seed"
+          },
+          "highlight": [
+            {
+              "label": "Too expensive",
+              "box": [23.83, 62.64, 49.45, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and buy a sunflower.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-5-s2-4.jpg",
+          "see": "sunflower x1, and 10 coins left.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a fourth plant to crops.gd and a button for it. How many places did you have to change?",
+      "mistakes": [
+        {
+          "problem": "All buttons buy the same plant.",
+          "fix": "bind has to be called in the loop, with the name of this button."
+        },
+        {
+          "problem": "I can sow without seeds.",
+          "fix": "use has to ask seeds[what] > 0 first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does buy.bind(\"turnip\") make?",
+      "options": [
+        "A call of buy that knows its plant already",
+        "A new button with this name",
+        "A turnip in the bag"
+      ],
+      "correct": 0,
+      "explanation": "The signal pressed gives no values, so bind adds one.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find bind?",
+      "options": [
+        "Script ▸ main.gd ▸ LESSON",
+        "Inspector ▸ Cat ▸ Asleep",
+        "Script ▸ main.gd ▸ _ready"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ _ready. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, count the seeds in a dictionary, and write buy.",
+        "In _ready, connect the three buttons below Shop. bind gives each one its own plant.",
+        "Lock a button when there are not enough coins.",
+        "Run the scene, and buy a sunflower."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, count the seeds in a dictionary, and write buy. 2. In _ready, connect the three buttons below Shop. bind gives each one its own plant. 3. Lock a button when there are not enough coins. 4. Run the scene, and buy a sunflower.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-5-s2.zip"
+}

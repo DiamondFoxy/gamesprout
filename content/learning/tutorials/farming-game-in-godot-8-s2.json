@@ -1,0 +1,137 @@
+{
+  "id": "farming-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Save and Finish: Twelve days",
+  "parent": "farming-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Give the farm an end, and a new beginning.",
+    "why": "An end is a present. It gives the days a weight, and the question: could I do it better?",
+    "result": "A famous farm!",
+    "image": "/learning/tasks/farming-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "finish",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-8-s2-1.jpg",
+      "notes": "We let a program play twelve days with five plans. Only turnips brought about 560 coins, only pumpkins 700, and a mixed farm 1,500. With our first prices, turnips alone had won, so we changed three numbers.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/change_scenes_manually.html",
+      "highlight": [
+        {
+          "label": "Begin anew",
+          "box": [23.83, 74.58, 25.78, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write finish, and call it after the last day.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/farming-game-in-godot-8-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish():\n\tvar words := \"A quiet start.\"\n\tif coins >= 700:\n\t\twords = \"A famous farm!\"\n\telif coins >= 300:\n\t\twords = \"A good farm.\"\n\t$Screen/End.text = \"%s\\n%d coins in %d days\\nEnter: once more\" % [words, coins, LAST_DAY]\n\t$Screen/End.show()"
+          },
+          "caption": [
+            "Without an end, a farm becomes work. After twelve days, finish counts the coins, and finds fitting words."
+          ]
+        },
+        {
+          "action": "Write begin_again. It removes the file first.",
+          "where": "Script ▸ main.gd ▸ begin_again",
+          "image": "/learning/photo/godot/farming-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin_again():\n\tDirAccess.remove_absolute(FILE)\n\tget_tree().reload_current_scene()"
+          },
+          "highlight": [
+            {
+              "label": "Begin anew",
+              "box": [23.83, 74.58, 25.78, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and play all twelve days.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play three farms with three plans. Write down the coins of each one.",
+      "mistakes": [
+        {
+          "problem": "Enter brings back the old farm.",
+          "fix": "The file has to be removed before the scene is loaded again."
+        },
+        {
+          "problem": "The clock goes on behind the words.",
+          "fix": "_process has to end early while End is visible."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "In a test, one plant brings more than all others, whatever you do. What should you change?",
+      "options": [
+        "Its price or its days, a little, and then measure again",
+        "Remove all other plants",
+        "Nothing, because players will find it out"
+      ],
+      "correct": 0,
+      "explanation": "If one plan always wins, there is no choice any more.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find finish?",
+      "options": [
+        "Script ▸ levels.gd ▸ ORDER",
+        "Script ▸ main.gd ▸ finish",
+        "Script ▸ solver.gd ▸ solve"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write finish, and call it after the last day.",
+        "Write begin_again. It removes the file first.",
+        "Run the scene, and play all twelve days."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write finish, and call it after the last day. 2. Write begin_again. It removes the file first. 3. Run the scene, and play all twelve days.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-8-s2.zip"
+}

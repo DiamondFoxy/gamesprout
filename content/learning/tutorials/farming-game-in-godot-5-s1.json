@@ -1,0 +1,133 @@
+{
+  "id": "farming-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Coins and Seeds: The box beside the house",
+  "parent": "farming-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Turn the harvest into coins.",
+    "why": "Coins are a promise: what you have done today makes more possible tomorrow.",
+    "result": "+208 coins.",
+    "image": "/learning/tasks/farming-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "sell",
+      "breadcrumb": [["Script", "main.gd", "sell"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Sell everything",
+          "box": [23.83, 19.31, 34.61, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at Box. In main.gd, the cell of the box calls sell.",
+          "where": "Script ▸ main.gd ▸ use",
+          "image": "/learning/photo/godot/farming-game-in-godot-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif cell == Vector2i(2, 5):\n\t\tsell()\n\t\treturn"
+          },
+          "caption": [
+            "The wooden box beside the house takes everything. What lies in the bag becomes coins."
+          ]
+        },
+        {
+          "action": "Write sell. It looks up each price, and empties the bag.",
+          "where": "Script ▸ main.gd ▸ sell",
+          "image": "/learning/photo/godot/farming-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func sell():\n\tvar sum := 0\n\tfor thing in bag:\n\t\tsum += bag[thing] * Crops.ALL[thing].price\n\tbag.clear()\n\tcoins += sum\n\tsay(\"+%d coins\" % sum)\n\tshow_all()"
+          },
+          "highlight": [
+            {
+              "label": "Sell everything",
+              "box": [23.83, 19.31, 34.61, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and sell something.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Sell with an empty bag. What does the message say, and what should it say?",
+      "mistakes": [
+        {
+          "problem": "The coins grow with each press.",
+          "fix": "bag.clear() is missing."
+        },
+        {
+          "problem": "Error: Invalid access to key.",
+          "fix": "Something lies in the bag that is not in Crops.ALL."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "3 turnips at 16 and 1 pumpkin at 130. How much is this?",
+      "options": ["178", "146", "438"],
+      "correct": 0,
+      "explanation": "3 times 16 is 48, and 130 more is 178.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find sell?",
+      "options": [
+        "Inspector ▸ Layout ▸ Localization",
+        "Script ▸ main.gd",
+        "Script ▸ main.gd ▸ sell"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ sell. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at Box. In main.gd, the cell of the box calls sell.",
+        "Write sell. It looks up each price, and empties the bag.",
+        "Run the scene, and sell something."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at Box. In main.gd, the cell of the box calls sell. 2. Write sell. It looks up each price, and empties the bag. 3. Run the scene, and sell something.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-5-s1.zip"
+}

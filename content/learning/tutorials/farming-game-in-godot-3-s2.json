@@ -1,0 +1,141 @@
+{
+  "id": "farming-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Days and Nights: Good night",
+  "parent": "farming-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let wet plants grow over night.",
+    "why": "Growing that you cannot see happens in your head. You go to sleep, and look forward to the morning.",
+    "result": "Leaves where yesterday was a sprout.",
+    "image": "/learning/tasks/farming-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "grow",
+      "breadcrumb": [["Script", "field.gd", "grow"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Over night",
+          "box": [23.83, 54.58, 51.48, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In field.gd, write grow. Only wet plants get older, and everything dries.",
+          "where": "Script ▸ field.gd ▸ grow",
+          "image": "/learning/photo/godot/farming-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func grow():\n\t# Only what was wet has grown. In the morning, everything is dry again.\n\tfor cell in soil:\n\t\tvar spot: Dictionary = soil[cell]\n\t\tif spot.crop and spot.wet:\n\t\t\tspot.age += 1\n\t\tspot.wet = false"
+          },
+          "highlight": [
+            {
+              "label": "Over night",
+              "box": [23.83, 54.58, 51.48, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write sleep. Call it at 22:00, and when the rabbit uses the door of its house.",
+          "where": "Script ▸ main.gd ▸ sleep",
+          "image": "/learning/photo/godot/farming-game-in-godot-3-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func sleep():\n\tday += 1\n\thour = MORNING\n\t$Field.grow()\n\tshow_all()"
+          },
+          "highlight": [
+            {
+              "label": "A new day",
+              "box": [23.83, 65.97, 12.89, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Sow two cells, water one of them, and go to the door.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-3-s2-3.jpg",
+          "see": "Only the wet one has grown.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Forget to water for three days. Should a plant die? Write down what you would do as a player.",
+      "mistakes": [
+        {
+          "problem": "Everything grows, also without water.",
+          "fix": "grow has to ask spot.wet before it makes the plant older."
+        },
+        {
+          "problem": "Nothing ever grows.",
+          "fix": "wet is set to false before the question. The order matters."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does grow dry all cells at the end?",
+      "options": [
+        "So that there is something to do each morning",
+        "Wet cells cannot be drawn",
+        "To save water in the can"
+      ],
+      "correct": 0,
+      "explanation": "Without it, watering once would be enough for ever.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find grow?",
+      "options": [
+        "Script ▸ field.gd ▸ grow",
+        "Inspector ▸ Environment ▸ Tonemap",
+        "Scene dock ▸ Main ▸ + ▸ SpotLight3D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ field.gd ▸ grow. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In field.gd, write grow. Only wet plants get older, and everything dries.",
+        "In main.gd, write sleep. Call it at 22:00, and when the rabbit uses the door of its house.",
+        "Run the scene. Sow two cells, water one of them, and go to the door."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In field.gd, write grow. Only wet plants get older, and everything dries. 2. In main.gd, write sleep. Call it at 22:00, and when the rabbit uses the door of its house. 3. Run the scene. Sow two cells, water one of them, and go to the door.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-3-s2.zip"
+}

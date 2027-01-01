@@ -1,0 +1,151 @@
+{
+  "id": "farming-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Rain and a Hen: A hen",
+  "parent": "farming-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Let a hen walk around, and lay an egg each morning.",
+    "why": "Plants wait for you. An animal has a life of its own, and the farm feels inhabited.",
+    "result": "An egg, each day at another place.",
+    "image": "/learning/tasks/farming-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "laid",
+      "breadcrumb": [["Script", "hen.gd", "lay"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/farming-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Attach a script to Hen. It walks to a place, and chooses the next one.",
+          "where": "Script ▸ hen.gd ▸ _process",
+          "image": "/learning/photo/godot/farming-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tif position.distance_to(goal) < 4.0:\n\t\tgoal = Vector2(randf_range(150, 270), randf_range(390, 440))\n\tflip_h = goal.x < position.x\n\tposition = position.move_toward(goal, 30 * delta)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "lay only tells where the egg is.",
+          "where": "Script ▸ hen.gd ▸ lay",
+          "image": "/learning/photo/godot/farming-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func lay():\n\tlaid.emit(position)"
+          },
+          "caption": [
+            "lay only tells where. Who puts an egg there is none of its business."
+          ]
+        },
+        {
+          "action": "In main.gd, listen, put an egg there, and let the rabbit pick it up.",
+          "where": "Script ▸ main.gd ▸ egg_at",
+          "image": "/learning/photo/godot/farming-game-in-godot-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func egg_at(place: Vector2) -> Sprite2D:\n\tvar egg := Sprite2D.new()\n\tegg.texture = preload(\"res://egg.svg\")\n\tegg.position = place\n\treturn egg"
+          },
+          "caption": [
+            "main.gd listens, puts an egg there each morning, and lets the rabbit take it with Space."
+          ]
+        },
+        {
+          "action": "Run the scene, sleep, and find the egg.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/farming-game-in-godot-6-s2-2.jpg",
+          "see": "Bag: egg 1",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Copy the hen. What do you have to change so that both lay eggs?",
+      "mistakes": [
+        {
+          "problem": "The hen trembles on one spot.",
+          "fix": "It steps over its goal. Ask for a small distance, and not for the same place."
+        },
+        {
+          "problem": "Error when I sell an egg.",
+          "fix": "An egg does not stand in Crops.ALL. Give it a price of its own in sell."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the hen only send a signal, and does not make the egg itself?",
+      "options": [
+        "So it works on any farm, whatever happens with its eggs",
+        "Hens cannot make nodes",
+        "Signals are faster than functions"
+      ],
+      "correct": 0,
+      "explanation": "It tells what has happened, and others decide what to do.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find laid?",
+      "options": [
+        "Script ▸ run.gd ▸ look",
+        "Script ▸ main.gd ▸ _unhandled_key_input",
+        "Script ▸ hen.gd ▸ lay"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ hen.gd ▸ lay. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Attach a script to Hen. It walks to a place, and chooses the next one.",
+        "lay only tells where the egg is.",
+        "In main.gd, listen, put an egg there, and let the rabbit pick it up.",
+        "Run the scene, sleep, and find the egg."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Attach a script to Hen. It walks to a place, and chooses the next one. 2. lay only tells where the egg is. 3. In main.gd, listen, put an egg there, and let the rabbit pick it up. 4. Run the scene, sleep, and find the egg.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/farming-game-in-godot-6-s2.zip"
+}

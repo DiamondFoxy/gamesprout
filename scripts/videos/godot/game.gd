@@ -709,6 +709,35 @@ func act(op: Array):
 			var node_path := RegEx.create_from_string("\\$([\\w/]+)")
 			if question.parse(node_path.sub(op[1], "get_node('$1')", true)) != OK or question.execute([], get_tree().current_scene, false) != true:
 				broken = "not true: " + op[1]
+		"farm": # Works on the farm, one word after the other: a cell such as 6,3 (stands below it, looks up, and presses Space), keys such as 2, @4,6 only walks there, or seconds such as 1.5s.
+			var hero: Node2D = get_tree().current_scene.get_node("Rabbit")
+			for word: String in op[1].split(" "):
+				if "," in word:
+					var aim := Vector2(float(word.trim_prefix("@").get_slice(",", 0)), float(word.get_slice(",", 1))) * 60 + Vector2(30, 30)
+					if not word.begins_with("@"): aim.y += 62
+					var until := Time.get_ticks_msec() + 9000
+					while hero.position.distance_to(aim) > 7 and Time.get_ticks_msec() < until:
+						var way := aim - hero.position
+						var want := {"Right": way.x > 4, "Left": way.x < -4, "Down": way.y > 4, "Up": way.y < -4}
+						for k in want: if want[k] != is_down(k): press(k, want[k])
+						await get_tree().process_frame
+					for k in ["Right", "Left", "Down", "Up"]: if is_down(k): press(k, false)
+					if word.begins_with("@"): continue
+					press("Up", true)
+					await get_tree().process_frame
+					await get_tree().process_frame
+					press("Up", false)
+					await wait(0.05)
+					press("Space", true)
+					await wait(0.06)
+					press("Space", false)
+					await wait(0.12)
+				elif word.ends_with("s") and word.trim_suffix("s").is_valid_float(): await wait(float(word))
+				else:
+					press(word, true)
+					await wait(0.06)
+					press(word, false)
+					await wait(0.15)
 		"card": # Plays the first card with this name, as a hand would do it. If it is not there, it comes into the hand before.
 			var table = get_tree().current_scene
 			if not op[1] in table.fight.hand:
@@ -719,6 +748,22 @@ func act(op: Array):
 				if table.get_node("Hand").get_child(n).id == op[1]:
 					await act(["carry", "Hand:%d" % n, [480, 190]])
 					break
+		"call": # Calls a function of the scene without values, for example to show what "set" has changed.
+			get_tree().current_scene.call(op[1])
+		"egg": # Walks to the first egg, and picks it up.
+			var keeper: Node2D = get_tree().current_scene.get_node("Rabbit")
+			var egg: Node2D = get_tree().current_scene.get_node("Eggs").get_child(0)
+			await act(["farm", "@%f,%f" % [(egg.position.x + 20) / 60, (egg.position.y - 30) / 60]])
+			if keeper.position.distance_to(egg.position) > 55: await act(["farm", "@%f,%f" % [(egg.position.x - 30) / 60, (egg.position.y - 30) / 60]])
+			press("Space", true)
+			await wait(0.06)
+			press("Space", false)
+		"rainy": # Sleeps until it rains in the morning. The subtitle has to say so.
+			var rainy_farm = get_tree().current_scene
+			for n in 30:
+				if rainy_farm.raining: break
+				rainy_farm.sleep()
+				await wait(0.3)
 		"set": # Changes one value of the game, such as fight.foe_health = 6. The subtitle has to say so.
 			var sides: PackedStringArray = op[1].split(" = ")
 			var names: PackedStringArray = sides[0].split(".")
