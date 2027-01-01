@@ -1,0 +1,147 @@
+{
+  "id": "racing-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Places and a Map: A small map",
+  "parent": "racing-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Draw the road and all cars into a corner.",
+    "why": "Players look at the road, and have half a second for everything else. A map with three dots answers many questions in this time.",
+    "result": "A white line with three colored dots.",
+    "image": "/learning/tasks/racing-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "draw_polyline",
+      "breadcrumb": [["Script", "map.gd", "_draw"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Map below Screen, and attach a script. It gets the curve and the cars.",
+          "where": "Script ▸ map.gd",
+          "image": "/learning/photo/godot/racing-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@onready var road: Curve3D = $\"../../Road\".curve\n@onready var cars := $\"../../Cars\".get_children()"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write on_map. It makes a place on the screen out of a place in the world.",
+          "where": "Script ▸ map.gd ▸ on_map",
+          "image": "/learning/photo/godot/racing-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func on_map(place: Vector3) -> Vector2:\n\treturn size / 2 + Vector2(place.x, place.z) * SIZE"
+          },
+          "caption": [
+            "on_map makes a place on the screen out of a place in the world. From above, x stays x, and z becomes y."
+          ]
+        },
+        {
+          "action": "Draw the line, and a dot for each car in its own color.",
+          "where": "Script ▸ map.gd ▸ _draw",
+          "image": "/learning/photo/godot/racing-game-in-godot-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tvar line := PackedVector2Array()\n\tfor place in road.get_baked_points():\n\t\tline.append(on_map(place))\n\tdraw_polyline(line, Color(1, 1, 1, 0.8), 6.0)\n\tfor car in cars:\n\t\tdraw_circle(on_map(car.global_position), 5.0, car.paint)"
+          },
+          "caption": [
+            "The same curve that has made the road draws the line. And each car is a dot in its own color."
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-6-s2-2.jpg",
+          "see": "Three dots that go around the lake.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make your own dot larger than the others. Do you find yourself faster now?",
+      "mistakes": [
+        {
+          "problem": "The map stands still.",
+          "fix": "queue_redraw has to be called in _process."
+        },
+        {
+          "problem": "The map is upside down.",
+          "fix": "z grows towards us, and y on the screen grows downwards. So no minus is needed."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which part of a place in the world becomes y on the map?",
+      "options": ["z", "y", "x"],
+      "correct": 0,
+      "explanation": "From above, we cannot see the height.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find draw_polyline?",
+      "options": [
+        "Inspector ▸ Surface Material Override",
+        "Script ▸ map.gd ▸ _draw",
+        "Inspector ▸ Directional Shadow ▸ Max Distance"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ map.gd ▸ _draw. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Map below Screen, and attach a script. It gets the curve and the cars.",
+        "Write on_map. It makes a place on the screen out of a place in the world.",
+        "Draw the line, and a dot for each car in its own color.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Map below Screen, and attach a script. It gets the curve and the cars. 2. Write on_map. It makes a place on the screen out of a place in the world. 3. Draw the line, and a dot for each car in its own color. 4. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-6-s2.zip"
+}

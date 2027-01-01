@@ -1,0 +1,138 @@
+{
+  "id": "racing-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Ghost and Finish: Against yourself",
+  "parent": "racing-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Record your best lap, and let a ghost drive it.",
+    "why": "No opponent fits as well as you from five minutes ago: exactly as good as you, and never unfair.",
+    "result": "A pale blue car in the second lap.",
+    "image": "/learning/tasks/racing-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "best_trail",
+      "breadcrumb": [["Script", "race.gd", "follow_trail"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_transform3d.html",
+      "highlight": [
+        {
+          "label": "Show the same step",
+          "box": [23.83, 69.86, 40, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In race.gd, add two lists: where you were in this lap, and in the best one.",
+          "where": "Script ▸ race.gd",
+          "image": "/learning/photo/godot/racing-game-in-godot-8-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var trail: Array[Transform3D] = [] # Where the player was in this lap\nvar best_trail: Array[Transform3D] = []"
+          },
+          "caption": [
+            "The best opponent is your own best lap. Ghost is a pale car without wheels and without a body. It only shows where you were."
+          ]
+        },
+        {
+          "action": "Write follow_trail. It writes down the place of your car, and shows the ghost at the same step of the best lap.",
+          "where": "Script ▸ race.gd ▸ follow_trail",
+          "image": "/learning/photo/godot/racing-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func follow_trail():\n\ttrail.append(player.global_transform)\n\t$Ghost.visible = trail.size() < best_trail.size()\n\tif $Ghost.visible:\n\t\t$Ghost.global_transform = best_trail[trail.size()]"
+          },
+          "highlight": [
+            {
+              "label": "Show the same step",
+              "box": [23.83, 69.86, 40, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and drive two laps.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-8-s1-2.jpg",
+          "see": "The ghost appears in the second lap.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Save best_trail in a file, as you did with the best time. Then you can race against yourself from yesterday.",
+      "mistakes": [
+        {
+          "problem": "The ghost is faster or slower than I was.",
+          "fix": "Record in _physics_process, which has the same number of steps in each second."
+        },
+        {
+          "problem": "The ghost pushes me off the road.",
+          "fix": "It must have no body and no shape. It is only a picture."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does finish_lap use trail.duplicate()?",
+      "options": [
+        "Otherwise trail.clear() would empty the ghost, too",
+        "To make two ghosts",
+        "To save memory"
+      ],
+      "correct": 0,
+      "explanation": "Without a copy, both names mean the same list.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find best_trail?",
+      "options": [
+        "Script ▸ race.gd ▸ follow_trail",
+        "Script ▸ main.gd",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ race.gd ▸ follow_trail. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In race.gd, add two lists: where you were in this lap, and in the best one.",
+        "Write follow_trail. It writes down the place of your car, and shows the ghost at the same step of the best lap.",
+        "Run the scene, and drive two laps."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In race.gd, add two lists: where you were in this lap, and in the best one. 2. Write follow_trail. It writes down the place of your car, and shows the ghost at the same step of the best lap. 3. Run the scene, and drive two laps.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-8-s1.zip"
+}

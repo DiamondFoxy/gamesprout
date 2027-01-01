@@ -1,0 +1,158 @@
+{
+  "id": "racing-game-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "A Road From a Curve: A road from a curve",
+  "parent": "racing-game-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Pull a flat shape along a curve, and get a road.",
+    "why": "Building a road from single pieces takes days, and changing it takes days again. With a curve, you pull one point.",
+    "result": "A road around the lake.",
+    "image": "/learning/tasks/racing-game-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "CSGPolygon3D",
+      "breadcrumb": [["Scene", "Road", "Shape"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/racing-game-in-godot-2-s1-1.jpg",
+      "notes": "CSG shapes are made for trying things out. For a large game, turn the finished road into a mesh: Mesh ▸ Bake Mesh Instance.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_csgpolygon3d.html",
+      "highlight": [
+        {
+          "label": "Mode",
+          "box": [88.28, 30.14, 10.39, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Road, a Path3D. Its curve leads around the lake.",
+          "where": "Scene ▸ Main ▸ Road",
+          "image": "/learning/photo/godot/racing-game-in-godot-2-s1-step1.jpg",
+          "caption": [
+            "Road is a Path3D. Its curve already leads around the lake, but nobody can see it."
+          ]
+        },
+        {
+          "action": "Select Shape below it. Set Mode to Path, press the field of Path Node, and choose Road.",
+          "where": "Inspector ▸ Mode and Path Node",
+          "image": "/learning/photo/godot/racing-game-in-godot-2-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Mode",
+              "box": [88.28, 30.14, 10.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/racing-game-in-godot-2-s1-2.jpg",
+              "caption": ["Path Node"]
+            },
+            {
+              "image": "/learning/photo/godot/racing-game-in-godot-2-s1-3.jpg",
+              "caption": ["Road"]
+            }
+          ]
+        },
+        {
+          "action": "Switch on Path Joined, and set Path Rotation to PathFollow.",
+          "where": "Inspector ▸ Path Joined",
+          "image": "/learning/photo/godot/racing-game-in-godot-2-s1-4.jpg",
+          "see": "A closed, flat road.",
+          "highlight": [
+            {
+              "label": "Path Joined",
+              "box": [88.28, 73.75, 10.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/racing-game-in-godot-2-s1-5.jpg",
+              "caption": ["Path Rotation"]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and drive one curve.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-2-s1-6.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Select Road, and pull one point of the curve in the 3D view. The road follows at once.",
+      "mistakes": [
+        {
+          "problem": "The road stands on its edge.",
+          "fix": "Set Path Rotation to PathFollow, so that the shape turns with the curve."
+        },
+        {
+          "problem": "There is a gap at the line.",
+          "fix": "Path Joined is off."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You want to make a curve of the road tighter. What do you change?",
+      "options": [
+        "A point of the curve in Road",
+        "The size of the car",
+        "Each piece of the road"
+      ],
+      "correct": 0,
+      "explanation": "The shape is pulled along the curve again, by itself.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find CSGPolygon3D?",
+      "options": [
+        "Script ▸ level.gd ▸ _draw",
+        "Inspector ▸ ColorRect ▸ Color",
+        "Scene ▸ Road ▸ Shape"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene ▸ Road ▸ Shape. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Road, a Path3D. Its curve leads around the lake.",
+        "Select Shape below it. Set Mode to Path, press the field of Path Node, and choose Road.",
+        "Switch on Path Joined, and set Path Rotation to PathFollow.",
+        "Run the scene, and drive one curve."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Road, a Path3D. Its curve leads around the lake. 2. Select Shape below it. Set Mode to Path, press the field of Path Node, and choose Road. 3. Switch on Path Joined, and set Path Rotation to PathFollow. 4. Run the scene, and drive one curve.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-2-s1.zip"
+}

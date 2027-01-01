@@ -1,0 +1,141 @@
+{
+  "id": "racing-game-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Slide and Turbo: Turbo on the road",
+  "parent": "racing-game-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Build a pad that makes cars faster for a moment.",
+    "why": "A pad is a small promise on the road: if you drive here, you get something. So the best line is not always the shortest one.",
+    "result": "Two bright pads that everybody wants.",
+    "image": "/learning/tasks/racing-game-in-godot-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "boost",
+      "breadcrumb": [["Script", "car.gd", "drive"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_area_2d.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open pad.tscn, and attach a script to Pad.",
+          "where": "Script ▸ pad.gd",
+          "image": "/learning/photo/godot/racing-game-in-godot-7-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tbody_entered.connect(_on_body_entered)\n\nfunc _on_body_entered(body):\n\tif body is VehicleBody3D:\n\t\tbody.boost = 1.2"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In car.gd, let boost run down. As long as it lasts, the top speed is higher, and the gas is full.",
+          "where": "Script ▸ car.gd ▸ drive",
+          "image": "/learning/photo/godot/racing-game-in-godot-7-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tboost -= delta\n\tif boost > 0.0:\n\t\ttop = TOP * 1.5\n\t\tgas = 2.0"
+          },
+          "highlight": [
+            {
+              "label": "Turbo",
+              "box": [23.83, 71.25, 16.33, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and drive over both pads.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-7-s2-3.jpg",
+          "see": "More than 100 km/h.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Put a pad directly before the tightest curve. Is it still a present?",
+      "mistakes": [
+        {
+          "problem": "Nothing happens on the pad.",
+          "fix": "Only a VehicleBody3D counts. And the shape of the Pad has to reach up to the car."
+        },
+        {
+          "problem": "The turbo never ends.",
+          "fix": "boost -= delta is missing in drive."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The opponents use the pads, too. Is this good?",
+      "options": [
+        "Yes, the same rules for everybody make a fair race",
+        "No, they are for players only",
+        "It makes no difference"
+      ],
+      "correct": 0,
+      "explanation": "And you can take a pad away from them by driving there first.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find boost?",
+      "options": [
+        "Script ▸ car.gd ▸ drive",
+        "Script ▸ level.gd ▸ ^",
+        "Script ▸ level.gd ▸ MAP"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ car.gd ▸ drive. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open pad.tscn, and attach a script to Pad.",
+        "In car.gd, let boost run down. As long as it lasts, the top speed is higher, and the gas is full.",
+        "Run the scene, and drive over both pads."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open pad.tscn, and attach a script to Pad. 2. In car.gd, let boost run down. As long as it lasts, the top speed is higher, and the gas is full. 3. Run the scene, and drive over both pads.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-7-s2.zip"
+}

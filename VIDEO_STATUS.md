@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 836   |
-| Recorded task videos                             | 812   |
-| Checked task videos                              | 812   |
+| Tasks                                            | 852   |
+| Recorded task videos                             | 828   |
+| Checked task videos                              | 828   |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -826,6 +826,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `tower-defense-in-godot-7-s2`: Improve, Sell and See: Show it before they pay (57 s)
 - `tower-defense-in-godot-8-s1`: Fast and Fair: Three times as fast (41 s)
 - `tower-defense-in-godot-8-s2`: Fast and Fair: Let a program play (120 s)
+- `racing-game-in-godot-1-s1`: A Car and a Camera: A car with real wheels (87 s)
+- `racing-game-in-godot-1-s2`: A Car and a Camera: A camera that runs behind (50 s)
+- `racing-game-in-godot-2-s1`: A Road From a Curve: A road from a curve (43 s)
+- `racing-game-in-godot-2-s2`: A Road From a Curve: Grass is slow (41 s)
+- `racing-game-in-godot-3-s1`: Laps and Times: Laps that nobody can steal (86 s)
+- `racing-game-in-godot-3-s2`: Laps and Times: The clock and the best lap (69 s)
+- `racing-game-in-godot-4-s1`: Start and Help: Three, two, one (57 s)
+- `racing-game-in-godot-4-s2`: Start and Help: Back to the road (75 s)
+- `racing-game-in-godot-5-s1`: Opponents: Opponents (129 s)
+- `racing-game-in-godot-5-s2`: Opponents: Different drivers (62 s)
+- `racing-game-in-godot-6-s1`: Places and a Map: First, second or third (63 s)
+- `racing-game-in-godot-6-s2`: Places and a Map: A small map (62 s)
+- `racing-game-in-godot-7-s1`: Slide and Turbo: Slide through the curve (56 s)
+- `racing-game-in-godot-7-s2`: Slide and Turbo: Turbo on the road (63 s)
+- `racing-game-in-godot-8-s1`: Ghost and Finish: Against yourself (62 s)
+- `racing-game-in-godot-8-s2`: Ghost and Finish: The finish (82 s)
 
 ## Recorded, but not complete
 

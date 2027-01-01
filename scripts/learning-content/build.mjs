@@ -142,6 +142,7 @@ const longerCourses = [
   ["roblox-studio-starter", 1],
   ["3d-adventure-in-godot", 1],
   ["tower-defense-in-godot", 1],
+  ["racing-game-in-godot", 1],
   ["your-first-game-jam", 1],
 ];
 const group = (id) => {

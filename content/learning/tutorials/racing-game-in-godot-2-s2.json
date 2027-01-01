@@ -1,0 +1,151 @@
+{
+  "id": "racing-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "A Road From a Curve: Grass is slow",
+  "parent": "racing-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Make the car slow when it leaves the road.",
+    "why": "A road is only a road when it is better than everything beside it. So players stay on it, and no wall is needed.",
+    "result": "A meadow that nobody likes to cross.",
+    "image": "/learning/tasks/racing-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "get_closest_point",
+      "breadcrumb": [["Script", "car.gd", "off_road"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_curve3d.html",
+      "highlight": [
+        {
+          "label": "On the road?",
+          "box": [16.33, 15.42, 76.64, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In car.gd, get the road.",
+          "where": "Script ▸ car.gd",
+          "image": "/learning/photo/godot/racing-game-in-godot-2-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@onready var road: Path3D = $\"../../Road\""
+          },
+          "caption": [
+            "Whoever drives across the meadow is as fast as on the road. Then nobody needs the road. Open car.gd."
+          ]
+        },
+        {
+          "action": "In drive, lower the top speed on grass.",
+          "where": "Script ▸ car.gd ▸ drive",
+          "image": "/learning/photo/godot/racing-game-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar top := TOP\n\tif off_road():\n\t\ttop = TOP * 0.45"
+          },
+          "caption": [
+            "On grass, the top speed is less than half. The brake does the rest, because we are above it then."
+          ]
+        },
+        {
+          "action": "Write off_road. It asks the curve for its nearest point, and measures how far away it is.",
+          "where": "Script ▸ car.gd ▸ off_road",
+          "image": "/learning/photo/godot/racing-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func off_road() -> bool:\n\tvar nearest := road.curve.get_closest_point(global_position)\n\treturn Vector2(nearest.x, nearest.z).distance_to(Vector2(global_position.x, global_position.z)) > 4.0"
+          },
+          "highlight": [
+            {
+              "label": "On the road?",
+              "box": [16.33, 15.42, 76.64, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. First stay on the road, and then cross the meadow.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-2-s2-2.jpg",
+          "see": "The car brakes by itself on grass.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Try to win time by cutting a curve. Change 0.45 until it is not worth it any more.",
+      "mistakes": [
+        {
+          "problem": "The car is slow everywhere.",
+          "fix": "Is the 4.0 half the width of your road? Ours is 8 meters wide."
+        },
+        {
+          "problem": "Error: null instance in _ready.",
+          "fix": "The path to Road is wrong. The car lies below Cars, so it goes up two times."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does off_road compare only x and z?",
+      "options": [
+        "The height does not tell whether the car is on the road",
+        "y does not exist in 3D",
+        "It makes the car faster"
+      ],
+      "correct": 0,
+      "explanation": "A car that jumps is still above the road.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find get_closest_point?",
+      "options": [
+        "Inspector ▸ ColorRect ▸ Color",
+        "Shader Editor ▸ sky.gdshader ▸ fragment",
+        "Script ▸ car.gd ▸ off_road"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ car.gd ▸ off_road. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In car.gd, get the road.",
+        "In drive, lower the top speed on grass.",
+        "Write off_road. It asks the curve for its nearest point, and measures how far away it is.",
+        "Run the scene. First stay on the road, and then cross the meadow."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In car.gd, get the road. 2. In drive, lower the top speed on grass. 3. Write off_road. It asks the curve for its nearest point, and measures how far away it is. 4. Run the scene. First stay on the road, and then cross the meadow.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-2-s2.zip"
+}

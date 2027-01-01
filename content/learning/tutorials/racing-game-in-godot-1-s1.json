@@ -1,0 +1,169 @@
+{
+  "id": "racing-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "A Car and a Camera: A car with real wheels",
+  "parent": "racing-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Tell Godot which wheels steer and which ones push, and drive.",
+    "why": "You could move a box over the meadow. But only springs, grip and weight make a car that leans, slides and feels heavy.",
+    "result": "A red car that leans in the curves.",
+    "image": "/learning/tasks/racing-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "VehicleWheel3D",
+      "breadcrumb": [["Scene", "Car", "FrontLeft"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/racing-game-in-godot-1-s1-1.jpg",
+      "notes": "A car in Godot drives towards plus z. So the front wheels have a positive z.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_vehiclewheel3d.html",
+      "highlight": [
+        {
+          "label": "Use as Steering",
+          "box": [88.75, 36.94, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open car.tscn. Its root is a VehicleBody3D, with four VehicleWheel3D below it.",
+          "where": "FileSystem ▸ car.tscn",
+          "image": "/learning/photo/godot/racing-game-in-godot-1-s1-step1.jpg",
+          "caption": [
+            "A red car on a meadow. Open car.tscn. It is a VehicleBody3D with four wheels, and each wheel has a spring of its own."
+          ]
+        },
+        {
+          "action": "Select FrontLeft, open VehicleBody3D Motion, and switch on Use as Steering. Do the same with FrontRight.",
+          "where": "Inspector ▸ VehicleBody3D Motion ▸ Use as Steering",
+          "image": "/learning/photo/godot/racing-game-in-godot-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Use as Steering",
+              "box": [88.75, 36.94, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Switch on Use as Traction for BackLeft and BackRight. These two push the car.",
+          "where": "Inspector ▸ VehicleBody3D Motion ▸ Use as Traction",
+          "image": "/learning/photo/godot/racing-game-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Use as Traction",
+              "box": [88.75, 32.64, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Attach a script to Car. The arrow keys give two numbers between -1 and 1.",
+          "where": "Script ▸ car.gd",
+          "image": "/learning/photo/godot/racing-game-in-godot-1-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _physics_process(delta):\n\tvar turn := Input.get_axis(\"ui_right\", \"ui_left\")\n\tvar gas := Input.get_axis(\"ui_down\", \"ui_up\")\n\tdrive(turn, gas, delta)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write drive. It steers softly, pushes until the top speed, and brakes without gas.",
+          "where": "Script ▸ car.gd ▸ drive",
+          "image": "/learning/photo/godot/racing-game-in-godot-1-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func drive(turn: float, gas: float, delta: float):\n\tvar speed := linear_velocity.length()\n\tsteering = move_toward(steering, clampf(turn, -1, 1) * TURN * (1.0 - speed / 45.0), 2.5 * delta)\n\tvar top := TOP\n\tengine_force = gas * POWER if speed < top else 0.0\n\tbrake = 12.0 if speed > top or gas == 0.0 else 0.0"
+          },
+          "caption": [
+            "drive moves the wheels softly, steers less when it is fast, and brakes when nobody gives gas. Godot does the rest."
+          ]
+        },
+        {
+          "action": "Run main.tscn, and drive with the arrow keys.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-1-s1-4.jpg",
+          "see": "The body leans, and the wheels turn.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set POWER to 4000, and then to 400. Which car would you give to a beginner?",
+      "mistakes": [
+        {
+          "problem": "The car does not move.",
+          "fix": "No wheel has Use as Traction. At least one wheel has to push."
+        },
+        {
+          "problem": "The car falls over in every curve.",
+          "fix": "Its center of mass is too high. Look at Center of Mass of the Car: y is -0.1."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the car have a center of mass below its body?",
+      "options": [
+        "So that it does not fall over in curves",
+        "So that it is faster on grass",
+        "So that the wheels can be seen"
+      ],
+      "correct": 0,
+      "explanation": "Real racing cars have their weight far down for the same reason.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find VehicleWheel3D?",
+      "options": [
+        "Scene ▸ Car ▸ FrontLeft",
+        "Scene dock ▸ Main ▸ + ▸ ReflectionProbe",
+        "Inspector ▸ Environment ▸ Tonemap"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene ▸ Car ▸ FrontLeft. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open car.tscn. Its root is a VehicleBody3D, with four VehicleWheel3D below it.",
+        "Select FrontLeft, open VehicleBody3D Motion, and switch on Use as Steering. Do the same with FrontRight.",
+        "Switch on Use as Traction for BackLeft and BackRight. These two push the car.",
+        "Attach a script to Car. The arrow keys give two numbers between -1 and 1."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open car.tscn. Its root is a VehicleBody3D, with four VehicleWheel3D below it. 2. Select FrontLeft, open VehicleBody3D Motion, and switch on Use as Steering. Do the same with FrontRight. 3. Switch on Use as Traction for BackLeft and BackRight. These two push the car. 4. Attach a script to Car. The arrow keys give two numbers between -1 and 1.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-1-s1.zip"
+}

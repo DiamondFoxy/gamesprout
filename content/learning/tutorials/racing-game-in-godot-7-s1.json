@@ -1,0 +1,138 @@
+{
+  "id": "racing-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Slide and Turbo: Slide through the curve",
+  "parent": "racing-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Take away the grip of the back wheels with Space.",
+    "why": "It is not the fastest way around a curve, and everybody does it all the same. Feeling good is a reason, too.",
+    "result": "Smoke, and a car that comes around.",
+    "image": "/learning/tasks/racing-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "wheel_friction_slip",
+      "breadcrumb": [["Script", "car.gd", "slide"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_vehiclewheel3d.html",
+      "highlight": [
+        {
+          "label": "Less grip, and smoke",
+          "box": [23.83, 71.25, 40.7, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In car.gd, call slide in each step, and tell it whether Space is pressed.",
+          "where": "Script ▸ car.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/racing-game-in-godot-7-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tslide(human and Input.is_action_pressed(\"ui_accept\"))"
+          },
+          "caption": [
+            "Sliding through a curve is the best feeling in a racing game. It needs only one thing: less grip at the back."
+          ]
+        },
+        {
+          "action": "Write slide. Both back wheels lose grip, and the smoke begins.",
+          "where": "Script ▸ car.gd ▸ slide",
+          "image": "/learning/photo/godot/racing-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func slide(on: bool):\n\tfor wheel in [$BackLeft, $BackRight]:\n\t\twheel.wheel_friction_slip = 1.7 if on else 3.0\n\t$Smoke.emitting = on and linear_velocity.length() > 6.0"
+          },
+          "highlight": [
+            {
+              "label": "Less grip, and smoke",
+              "box": [23.83, 71.25, 40.7, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and hold Space in the curves.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-7-s1-2.jpg",
+          "see": "The back of the car swings out.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Try 1.0 and 2.5 instead of 1.7. Between spinning around and nothing at all lies your number.",
+      "mistakes": [
+        {
+          "problem": "The car turns around itself.",
+          "fix": "The number is too low for your speed. Or let go of Space earlier. In our tests, 1.1 turned the car around completely."
+        },
+        {
+          "problem": "There is no smoke.",
+          "fix": "It needs a speed of more than 6 meters per second."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do only the back wheels lose grip?",
+      "options": [
+        "The front still steers while the back slides",
+        "The front wheels have no grip anyway",
+        "It makes less smoke"
+      ],
+      "correct": 0,
+      "explanation": "Without grip in front, the car would only go straight on.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find wheel_friction_slip?",
+      "options": [
+        "Script ▸ car.gd ▸ slide",
+        "Script ▸ level.gd ▸ T",
+        "Script ▸ level.gd ▸ ^"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ car.gd ▸ slide. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In car.gd, call slide in each step, and tell it whether Space is pressed.",
+        "Write slide. Both back wheels lose grip, and the smoke begins.",
+        "Run the scene, and hold Space in the curves."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In car.gd, call slide in each step, and tell it whether Space is pressed. 2. Write slide. Both back wheels lose grip, and the smoke begins. 3. Run the scene, and hold Space in the curves.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-7-s1.zip"
+}

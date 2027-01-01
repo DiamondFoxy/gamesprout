@@ -1,0 +1,150 @@
+{
+  "id": "racing-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Start and Help: Back to the road",
+  "parent": "racing-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Help a car that lies on its roof, or stands still.",
+    "why": "An accident is funny when it costs three seconds. It is the end of the evening when it costs the whole race.",
+    "result": "A car that gets up again.",
+    "image": "/learning/tasks/racing-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "global_basis",
+      "breadcrumb": [["Script", "car.gd", "look_for_trouble"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/using_transforms.html",
+      "highlight": [
+        {
+          "label": "Is something wrong?",
+          "box": [23.83, 23.19, 37.27, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In car.gd, count how long the car has been stuck, and call look_for_trouble in each step.",
+          "where": "Script ▸ car.gd",
+          "image": "/learning/photo/godot/racing-game-in-godot-4-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var stuck := 0.0 # Seconds without moving"
+          },
+          "caption": [
+            "Every car ends on its roof some day, or at a tree. Then the race must not be over."
+          ]
+        },
+        {
+          "action": "Write look_for_trouble. A car that is upside down, or does not move, needs help.",
+          "where": "Script ▸ car.gd ▸ look_for_trouble",
+          "image": "/learning/photo/godot/racing-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func look_for_trouble(delta):\n\tvar flipped := global_basis.y.y < 0.3\n\tif linear_velocity.length() > 1.0 and not flipped:\n\t\tstuck = 0.0\n\t\treturn\n\tstuck += delta\n\tif stuck > 2.5 or (flipped and stuck > 1.0):\n\t\tstuck = 0.0\n\t\tback_to_road()"
+          },
+          "highlight": [
+            {
+              "label": "Is something wrong?",
+              "box": [23.83, 23.19, 37.27, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Write back_to_road. Take away the speed, put the car onto the nearest place of the road, and turn it into the right direction. R does it by hand.",
+          "where": "Script ▸ car.gd ▸ back_to_road",
+          "image": "/learning/photo/godot/racing-game-in-godot-4-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func back_to_road():\n\tvar way: float = road.curve.get_closest_offset(global_position)\n\tvar place: Vector3 = road.curve.sample_baked(way)\n\tvar next: Vector3 = road.curve.sample_baked(fmod(way + 2.0, road.curve.get_baked_length()))\n\tlinear_velocity = Vector3.ZERO\n\tangular_velocity = Vector3.ZERO\n\tglobal_position = place + Vector3.UP\n\tlook_at(next + Vector3.UP, Vector3.UP, true)"
+          },
+          "highlight": [
+            {
+              "label": "Back to the road",
+              "box": [23.83, 56.53, 65.08, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, drive into the meadow, and press R.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-4-s2-3.jpg",
+          "see": "The car stands on the road, and looks ahead.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Drive against a tree, and take your hands off the keys. How many seconds does it take, and is this fair?",
+      "mistakes": [
+        {
+          "problem": "The car flies away after R.",
+          "fix": "Set linear_velocity and angular_velocity to zero first."
+        },
+        {
+          "problem": "The car looks backwards.",
+          "fix": "look_at needs true as its third value, because the front of a VehicleBody3D is plus z."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "global_basis.y.y is -1. How does the car lie?",
+      "options": ["On its roof", "On its wheels", "On its left side"],
+      "correct": 0,
+      "explanation": "1 means upright, 0 means on the side, and -1 upside down.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find global_basis?",
+      "options": [
+        "Script ▸ run.gd ▸ look",
+        "Script ▸ main.gd ▸ _unhandled_key_input",
+        "Script ▸ car.gd ▸ look_for_trouble"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ car.gd ▸ look_for_trouble. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In car.gd, count how long the car has been stuck, and call look_for_trouble in each step.",
+        "Write look_for_trouble. A car that is upside down, or does not move, needs help.",
+        "Write back_to_road. Take away the speed, put the car onto the nearest place of the road, and turn it into the right direction. R does it by hand.",
+        "Run the scene, drive into the meadow, and press R."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In car.gd, count how long the car has been stuck, and call look_for_trouble in each step. 2. Write look_for_trouble. A car that is upside down, or does not move, needs help. 3. Write back_to_road. Take away the speed, put the car onto the nearest place of the road, and turn it into the right direction. R does it by hand. 4. Run the scene, drive into the meadow, and press R.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-4-s2.zip"
+}

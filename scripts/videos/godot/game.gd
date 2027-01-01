@@ -135,6 +135,10 @@ func press(k: String, down: bool):
 	e.keycode = OS.find_keycode_from_string(k); e.physical_keycode = e.keycode; e.pressed = down
 	Input.parse_input_event(e)
 
+## Godot lets go of all keys when another window gets the focus. So do not rely on a list.
+func is_down(k: String) -> bool:
+	return Input.is_key_pressed(OS.find_keycode_from_string(k))
+
 func tip(at_place: Vector2, down: bool):
 	var e := InputEventScreenTouch.new()
 	e.position = get_viewport().get_final_transform() * at_place; e.index = 0; e.pressed = down
@@ -272,7 +276,7 @@ func hike(moss: Node3D, goal: Vector3, seconds: float, straight := false, brave 
 		if moss.has_node("Pivot"): way = way.rotated(moss.get_node("Pivot").rotation.y)
 		way = way.normalized()
 		var want := {"Right": way.x > 0.38, "Left": way.x < -0.38, "Down": way.y > 0.38, "Up": way.y < -0.38}
-		for k in want: if want[k] != held.get(k, false):
+		for k in want: if want[k] != is_down(k):
 			press(k, want[k])
 			held[k] = want[k]
 		await get_tree().physics_frame
@@ -707,6 +711,24 @@ func act(op: Array):
 				broken = "not true: " + op[1]
 		"fast": # The whole game runs this many times as fast. The subtitle has to say so.
 			Engine.time_scale = float(op[1])
+		"race": # Drives along the road with the arrow keys: seconds, and a key that is held in curves, such as Space.
+			var track = get_tree().current_scene
+			var auto: Node3D = track.get_node("Cars/Car")
+			var road: Curve3D = track.get_node("Road").curve
+			var until := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var held := {}
+			while Time.get_ticks_msec() < until and is_instance_valid(auto):
+				if auto.get("human") == false: break # After the finish, the computer drives.
+				var ahead: float = road.get_closest_offset(auto.global_position) + 7.0 + auto.linear_velocity.length() * 0.5
+				var aim: Vector3 = auto.to_local(road.sample_baked(fmod(ahead, road.get_baked_length()))).normalized()
+				var side := aim.x if aim.z > 0.0 else signf(aim.x)
+				var want := {"Up": absf(side) < 0.5 or auto.linear_velocity.length() < 6.0, "Left": side > 0.06, "Right": side < -0.06}
+				if op.size() > 2: want[op[2]] = absf(side) > 0.1 and auto.linear_velocity.length() > 12.0
+				for k in want: if want[k] != is_down(k):
+					press(k, want[k])
+					held[k] = want[k]
+				await get_tree().physics_frame
+			for k in held: press(k, false)
 		"meet": # Lets the bear catch Moss.
 			var forest = get_tree().current_scene
 			for n in 80:

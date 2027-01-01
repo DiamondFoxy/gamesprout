@@ -49,6 +49,7 @@ const plan = [
       "GDScript for Beginners",
       "3D Adventure in Godot",
       "Tower Defense in Godot",
+      "Racing Game in Godot",
     ],
   ],
   ["Roblox Studio", 10, ["Roblox Studio Starter", "Luau for Beginners"]],

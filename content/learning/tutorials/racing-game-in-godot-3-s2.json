@@ -1,0 +1,150 @@
+{
+  "id": "racing-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Laps and Times: The clock and the best lap",
+  "parent": "racing-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Measure each lap, and keep the best one.",
+    "why": "A time turns a drive into a goal. And a best time that is still there tomorrow brings people back.",
+    "result": "Best: 11.32, also after the next start.",
+    "image": "/learning/tasks/racing-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "finish_lap",
+      "breadcrumb": [["Script", "race.gd", "finish_lap"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "A new best lap",
+          "box": [23.83, 65.97, 48.83, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In race.gd, let time grow, and show it with two digits after the point.",
+          "where": "Script ▸ race.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/racing-game-in-godot-3-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\ttime += delta\n\t$Screen/Time.text = \"%.2f\" % time"
+          },
+          "caption": [
+            "Now the clock. time grows in each step, and begins anew with each lap."
+          ]
+        },
+        {
+          "action": "Write finish_lap. A better time is kept, and written into a file.",
+          "where": "Script ▸ race.gd ▸ finish_lap",
+          "image": "/learning/photo/godot/racing-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish_lap():\n\tif best == 0.0 or time < best:\n\t\tbest = time\n\t\tFileAccess.open(FILE, FileAccess.WRITE).store_string(str(best))\n\t\t$Screen/Best.text = \"Best: %.2f\" % best\n\ttime = 0.0"
+          },
+          "highlight": [
+            {
+              "label": "A new best lap",
+              "box": [23.83, 65.97, 48.83, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In _ready, read the file, if there is one.",
+          "where": "Script ▸ race.gd ▸ _ready",
+          "image": "/learning/photo/godot/racing-game-in-godot-3-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif FileAccess.file_exists(FILE):\n\t\tbest = float(FileAccess.get_file_as_string(FILE))\n\t\t$Screen/Best.text = \"Best: %.2f\" % best"
+          },
+          "highlight": [
+            {
+              "label": "From the last time",
+              "box": [23.83, 43.19, 39.3, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and drive a lap. Close it, and run it again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-3-s2-3.jpg",
+          "see": "Your best time is still there.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Drive five laps. Which curve costs you the most time?",
+      "mistakes": [
+        {
+          "problem": "The best time is always 0.",
+          "fix": "best == 0.0 means: there is none yet. This question has to come first."
+        },
+        {
+          "problem": "The time jumps.",
+          "fix": "Count in _physics_process, which has equal steps, and not in _process."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does %.2f do with 11.3166?",
+      "options": ["It shows 11.32", "It shows 11", "It shows 1131"],
+      "correct": 0,
+      "explanation": "Two digits after the point are enough to compare laps.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find finish_lap?",
+      "options": [
+        "Script ▸ main.gd",
+        "Scene ▸ Pip ▸ AnimationPlayer",
+        "Script ▸ race.gd ▸ finish_lap"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ race.gd ▸ finish_lap. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In race.gd, let time grow, and show it with two digits after the point.",
+        "Write finish_lap. A better time is kept, and written into a file.",
+        "In _ready, read the file, if there is one.",
+        "Run the scene, and drive a lap. Close it, and run it again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In race.gd, let time grow, and show it with two digits after the point. 2. Write finish_lap. A better time is kept, and written into a file. 3. In _ready, read the file, if there is one. 4. Run the scene, and drive a lap. Close it, and run it again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-3-s2.zip"
+}

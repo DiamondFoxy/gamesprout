@@ -1,0 +1,138 @@
+{
+  "id": "racing-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Start and Help: Three, two, one",
+  "parent": "racing-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let all cars wait, and start at the same moment.",
+    "why": "The countdown costs four seconds, and is often the most exciting part. Everybody has time to put their fingers on the keys.",
+    "result": "Go!",
+    "image": "/learning/tasks/racing-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "count_down",
+      "breadcrumb": [["Script", "race.gd", "count_down"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Everybody at once",
+          "box": [23.83, 56.53, 27.81, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In car.gd, stand on the brake until ready_to_go is true.",
+          "where": "Script ▸ car.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/racing-game-in-godot-4-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif not ready_to_go:\n\t\tbrake = 30.0\n\t\treturn"
+          },
+          "caption": [
+            "Three, two, one: these seconds make a race exciting. Until then, all cars stand on the brake."
+          ]
+        },
+        {
+          "action": "In race.gd, write count_down, and call it in _ready. The clock runs only when running is true.",
+          "where": "Script ▸ race.gd ▸ count_down",
+          "image": "/learning/photo/godot/racing-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func count_down():\n\tfor words in [\"3\", \"2\", \"1\", \"Go!\"]:\n\t\t$Screen/Count.text = words\n\t\tif words == \"Go!\":\n\t\t\trunning = true\n\t\t\tfor car in cars:\n\t\t\t\tcar.ready_to_go = true\n\t\tawait get_tree().create_timer(1.0).timeout\n\t$Screen/Count.text = \"\""
+          },
+          "highlight": [
+            {
+              "label": "Everybody at once",
+              "box": [23.83, 56.53, 27.81, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and keep the key pressed.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-4-s1-2.jpg",
+          "see": "Nobody moves before Go!",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make the pause before Go! a little longer or shorter by chance. Does it get fairer, or only more exciting?",
+      "mistakes": [
+        {
+          "problem": "The cars roll away during the countdown.",
+          "fix": "The brake has to be set before return."
+        },
+        {
+          "problem": "The time does not begin at 0.",
+          "fix": "_physics_process of race.gd has to end early while running is false."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the script of the race start all cars, and not each car itself?",
+      "options": [
+        "So that all of them start at the same moment",
+        "Cars cannot count",
+        "It saves a label"
+      ],
+      "correct": 0,
+      "explanation": "One place decides, and everybody follows.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find count_down?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ add_monsters",
+        "Script ▸ run.gd ▸ look",
+        "Script ▸ race.gd ▸ count_down"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ race.gd ▸ count_down. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In car.gd, stand on the brake until ready_to_go is true.",
+        "In race.gd, write count_down, and call it in _ready. The clock runs only when running is true.",
+        "Run the scene, and keep the key pressed."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In car.gd, stand on the brake until ready_to_go is true. 2. In race.gd, write count_down, and call it in _ready. The clock runs only when running is true. 3. Run the scene, and keep the key pressed.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-4-s1.zip"
+}

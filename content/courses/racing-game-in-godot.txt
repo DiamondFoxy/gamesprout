@@ -1,0 +1,56 @@
+intro: Around the Lake is a small 3D racing game. In this course, you build all of it in Godot: a car with real wheels and springs, a road that grows along a curve, laps and best times, two opponents who drive by the same rules, a map, sliding, turbo pads, and a ghost of your own best lap. Everything is made from simple shapes, which come with the projects.
+learn: Drive a car with VehicleBody3D, and make its speed visible with the camera | Make a road from a curve, and slow down whoever leaves it | Count laps that cannot be stolen, measure times, and keep the best one | Let the computer drive the same car, with its own skill | Work out places, and draw a small map | Record a lap, and show it again as a ghost
+need: Godot 4.4 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have written functions | 3D Adventure in Godot helps, but is not needed
+# Car and road | 1-2 | center-of-mass | center-of-mass, velocity, friction
+what: A VehicleBody3D has wheels with springs and grip. A CSGPolygon3D pulls a flat shape along a Path3D, and this is the road.
+when: Make driving on an empty meadow fun first. Only then, build a road for it.
+how: Keep the weight far down. Steer less when the car is fast. Ask the curve how far away the road is.
+stuck: The car falls over? Lower its center of mass. It stands still? One wheel has to push. The road stands on its edge? Use PathFollow.
+fast: Pull one point of the curve, and the whole road changes.
+sum: Springs make a car out of a box | A wide view means speed | Grass is the cheapest wall
+work: Play a racing game, and look only at the camera. What does it do at the start, and in curves?
+# Laps and the start | 3-4 | spline | checkpoint, respawn, transform
+what: Six parts of the road count in the right order. A clock measures laps, a countdown starts everybody, and lost cars come back.
+when: Add laps when one curve is fun. Add help for lost cars before you let somebody else play.
+how: Let each car remember its own lap and gate. Let one script start all cars. Take away the speed before you move a car.
+stuck: A lap does not count? A part was left out. The car flies away after R? It still had its old speed.
+fast: The parts come from the curve, so a new road needs no new gates.
+sum: Count in an order | One place decides about the start | An accident should cost seconds
+work: Think of three ways to cheat in your race. Which ones work?
+# Opponents and places | 5-6 | steering-behavior | steering-behavior, vector, balancing
+what: The computer presses the same keys as you. It looks at a point ahead, and has a skill and a side of the road. Places and a map tell who is where.
+when: Add opponents when you can drive a lap without an accident. Add the map when there is somebody to look for.
+how: Look farther ahead when the car is fast. Count the cars that have come farther. Draw the same curve that makes the road.
+stuck: Opponents drive in circles? Look at the sign of side. Always first? Compare the cars the other way round.
+fast: Let the computer drive your own car, too, and watch.
+sum: The same rules for everybody | Different drivers make a story | A map answers in half a second
+work: Write down three kinds of drivers: a careful one, a wild one, and one that you would like to beat.
+# Feeling and finish | 7-8 | fixed-timestep | game-feel, feedback, lerp
+what: Sliding, smoke and turbo make driving fun. A ghost shows your best lap. After three laps, there is a place and a new start.
+when: Add these things when the race works. They make a good race better, and do not save a bad one.
+how: Take away grip only at the back. Give everybody the same pads. Record in equal steps, and copy the list.
+stuck: The car turns around itself? Give it more grip. The ghost is not in time? Record in _physics_process.
+fast: One number, wheel_friction_slip, changes the whole feeling.
+sum: Fun is a reason | You are your best opponent | One key for the next race
+work: Let three people drive three laps each. Write down their best times, and where they left the road.
+? Which node makes a car with springs and grip? | VehicleBody3D | StaticBody3D | Camera3D | Its wheels are VehicleWheel3D nodes. | 1
+? Why does the camera not stand exactly behind the car? | A little delay makes speed visible | It would hide the road | Godot does not allow it | The car pulls away, and the camera comes after it. | 1
+? A road should get a new curve. What is the quickest way with our road? | Pull a point of the Path3D | Build new pieces | Move the lake | The shape follows the path. | 2
+? Players cut across the grass and win. What helps without a wall? | A lower top speed on grass | A louder motor | More laps | The shortcut must not be worth it. | 2
+? Why do the parts of the road count only in order? | So that nobody gets a lap by turning around | So that the road looks better | Because six is a small number | Only a whole lap passes all of them. | 3
+? The best time should be there tomorrow, too. What is needed? | A file | A longer lap | A second label | Variables are gone when the game is closed. | 3
+? When do the cars begin to drive after the countdown? | All at the same moment, with Go! | Each one when it likes | One second after each other | One script tells all of them. | 4
+? A car is put back on the road, and shoots away. What was forgotten? | To set its speed to zero | To paint it | To count the lap | A body keeps its speed when you move it. | 4
+? How does the computer know where to steer? | It looks at a point of the road ahead | It follows the keys of the player | It has seen the road before | A point on the left means: steer to the left. | 5
+? Two opponents always drive into each other. What helps? | Give each one a lane of its own | Make both faster | Remove the grip | Then there is room for both, and for you. | 5
+? You are in lap 2, and another car is in lap 3. Who is in front? | The other car, whatever the map shows | You, if you are farther in the lap | Both are equal | Whole laps count first. | 6
+? What does a map need from the 3D world? | x and z | Only y | The color of the road | It shows the world from above. | 6
+? Which wheels lose grip, so that a car slides well? | The ones at the back | The ones in front | All four | The front has to steer. | 7
+? What should a turbo pad do for opponents? | The same as for the player | Nothing | Stop them | The same rules make a fair race. | 7
+? Why does a ghost have no body? | It must not push the player | It saves the best time | Bodies cannot be pale | It is only a picture of an old lap. | 8
+? When should a race say how it went? | Right after the last lap, in large letters | After closing the game | Only when the player has won | This is what players want to know. | 8
+project: Your own race | racing-game-in-godot-8-s2
+brief: Build a racing game of your own, with your own place and your own vehicles: shopping carts in a hall, boats made from boxes, or toy cars in a kitchen. A race should take between one and three minutes. Let two people race, and change one thing because of what you saw.
+must: A road with at least ten points, and two tight curves | A vehicle whose numbers you have changed until you like it | A ground beside the road that makes slow | Laps that cannot be stolen, and a best time in a file | A countdown, and help for lost cars | Three opponents with different skill and lanes | Places and a map | One thing that only makes driving more fun | A finish, and a new race with one key | One change that you made because of your two players
+extra: A second road, and a menu to choose one | Engine sounds that get higher with the speed, as in Sound in Godot | A jump over the lake

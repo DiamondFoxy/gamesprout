@@ -1,0 +1,141 @@
+{
+  "id": "racing-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Ghost and Finish: The finish",
+  "parent": "racing-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "End the race after three laps, and begin again with Enter.",
+    "why": "The last thing that players see is what they tell others. So give them a place, a best time, and one key for the next race.",
+    "result": "Around the Lake, a whole racing game.",
+    "image": "/learning/tasks/racing-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "finish_race",
+      "breadcrumb": [["Script", "race.gd", "finish_race"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/racing-game-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/change_scenes_manually.html",
+      "highlight": [
+        {
+          "label": "The end",
+          "box": [23.83, 57.92, 49.45, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In race.gd, write finish_race, and call it after the last lap. The computer drives your car on.",
+          "where": "Script ▸ race.gd ▸ finish_race",
+          "image": "/learning/photo/godot/racing-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish_race():\n\trunning = false\n\tplayer.human = false # The computer drives on.\n\t$Screen/Count.text = \"Place %d\\nEnter: once more\" % place_of(player)"
+          },
+          "highlight": [
+            {
+              "label": "The end",
+              "box": [23.83, 57.92, 49.45, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Let Enter load the scene again.",
+          "where": "Script ▸ race.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/racing-game-in-godot-8-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif player.lap >= LAPS and event is InputEventKey and event.pressed and event.keycode == KEY_ENTER:\n\t\tget_tree().reload_current_scene()"
+          },
+          "highlight": [
+            {
+              "label": "Once more",
+              "box": [23.83, 74.58, 28.52, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Run your whole game, and drive all three laps.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-8-s2-3.jpg",
+          "see": "Place 1, 2 or 3 in large letters.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let two people race one after the other, and say nothing. Which key do they look for?",
+      "mistakes": [
+        {
+          "problem": "The race ends after two laps.",
+          "fix": "car.lap grows at the line. The third lap is over when it is 3."
+        },
+        {
+          "problem": "Enter starts a new race while I am driving.",
+          "fix": "player.lap >= LAPS has to be part of the question."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the computer drive your car after the finish?",
+      "options": [
+        "It looks better than a car that suddenly stands still",
+        "Otherwise the time would go on",
+        "It can win for you"
+      ],
+      "correct": 0,
+      "explanation": "You have time to read your place, and the picture still moves.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find finish_race?",
+      "options": [
+        "Script ▸ race.gd ▸ finish_race",
+        "Script ▸ main.gd",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ race.gd ▸ finish_race. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In race.gd, write finish_race, and call it after the last lap. The computer drives your car on.",
+        "Let Enter load the scene again.",
+        "Run your whole game, and drive all three laps."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In race.gd, write finish_race, and call it after the last lap. The computer drives your car on. 2. Let Enter load the scene again. 3. Run your whole game, and drive all three laps.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-8-s2.zip"
+}

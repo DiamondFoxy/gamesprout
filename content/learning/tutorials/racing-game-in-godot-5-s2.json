@@ -1,0 +1,156 @@
+{
+  "id": "racing-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Opponents: Different drivers",
+  "parent": "racing-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Give each opponent a skill and a side of the road.",
+    "why": "Two equal opponents are one opponent. A fast one and a slow one tell a story: I have passed Yellow, and now I hunt Blue.",
+    "result": "A race with room to overtake.",
+    "image": "/learning/tasks/racing-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "skill",
+      "breadcrumb": [["Inspector", "Blue", "Skill"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/racing-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_exports.html",
+      "highlight": [
+        {
+          "label": "Skill and lane",
+          "box": [23.83, 64.58, 44.77, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In car.gd, add skill and lane.",
+          "where": "Script ▸ car.gd",
+          "image": "/learning/photo/godot/racing-game-in-godot-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@export var skill := 1.0 # 1 drives as fast as the player can.\n@export var lane := 0.0 # Meters beside the middle of the road"
+          },
+          "caption": [
+            "Both drive the same line with the same gas, and push each other. They need two differences: how well they drive, and where."
+          ]
+        },
+        {
+          "action": "Move the goal to the side with lane, and multiply the gas with skill.",
+          "where": "Script ▸ car.gd ▸ ask_computer",
+          "image": "/learning/photo/godot/racing-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tgoal += linear_velocity.normalized().cross(Vector3.UP) * lane\n\tvar side := to_local(goal).normalized().x\n\tif to_local(goal).z < 0.0: # It looks the wrong way.\n\t\tside = signf(side)\n\tvar gas := 1.0 - minf(absf(side) * 1.2, 0.7)\n\treturn Vector2(side * 2.5, gas * skill)"
+          },
+          "highlight": [
+            {
+              "label": "Skill and lane",
+              "box": [23.83, 64.58, 44.77, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Set Skill of Blue to 0.9, and Lane to -1.8. Yellow gets 0.8 and 1.8.",
+          "where": "Inspector ▸ Skill and Lane",
+          "image": "/learning/photo/godot/racing-game-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Skill",
+              "box": [88.28, 34.58, 10.39, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/racing-game-in-godot-5-s2-3.jpg",
+              "caption": ["Lane"]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and overtake.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/racing-game-in-godot-5-s2-4.jpg",
+          "see": "Each car keeps to its own side.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Find the numbers with which you win every second race. This is where most people have fun.",
+      "mistakes": [
+        {
+          "problem": "The cars still push each other.",
+          "fix": "Are both lanes different? One needs a minus."
+        },
+        {
+          "problem": "Blue is always faster than me.",
+          "fix": "A skill of 1 drives a nearly perfect line. Begin with 0.8."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You win every race by ten seconds. What do you change?",
+      "options": [
+        "The skill of the opponents, a little upwards",
+        "Your own car, downwards",
+        "The number of laps"
+      ],
+      "correct": 0,
+      "explanation": "A race is exciting when it is close.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find skill?",
+      "options": [
+        "Script ▸ tower.gd ▸ improve",
+        "Inspector ▸ Blue ▸ Skill",
+        "Script ▸ main.gd ▸ _ready"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Blue ▸ Skill. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In car.gd, add skill and lane.",
+        "Move the goal to the side with lane, and multiply the gas with skill.",
+        "Set Skill of Blue to 0.9, and Lane to -1.8. Yellow gets 0.8 and 1.8.",
+        "Run the scene, and overtake."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In car.gd, add skill and lane. 2. Move the goal to the side with lane, and multiply the gas with skill. 3. Set Skill of Blue to 0.9, and Lane to -1.8. Yellow gets 0.8 and 1.8. 4. Run the scene, and overtake.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/racing-game-in-godot-5-s2.zip"
+}
