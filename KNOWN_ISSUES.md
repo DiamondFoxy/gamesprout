@@ -240,12 +240,12 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 4 courses can be learned, but are not complete. Most lack videos.
+- The last course, Unreal Engine 5 Blueprints, can be learned, but is not complete. It lacks videos.
 
 **Glossary**
 
 - 545 terms explain a thing, but have no steps for the engines. Only the first 49 have them.
-- 229 terms have no picture. Many of them do not need one, but not all were checked for it.
+- 204 terms have no picture. Many of them do not need one, but not all were checked for it.
 - The Arabic names were not checked by a fluent reader. The explanations are in English, like the lessons.
 - A term is underlined by its spelling. In rare cases, the word has another meaning in a lesson.
 - Learning all terms gives more experience points and gems than before. The prices in the shop were not changed.
@@ -428,17 +428,6 @@
 - The "Choose File" button text comes from the web view, so it follows its own language.
 - Course titles, reward names and theme names added online have no Arabic.
 
-**Clickteam Fusion Starter**
-
-- Checked in Clickteam Fusion 2.5 Free Edition on Windows. Clickteam Fusion runs on Windows only.
-- The exact limits of the Free Edition were not found. The program says that objects and events are limited. For its free export it names 3 frames, 30 active objects, 100 backdrop objects, 150 events, and no global events or behaviors. The course uses 1 frame, 6 Active objects and 4 events, and the program showed no limit message.
-- Three tips were not tried in the program: changing Speed to 30, deleting a tick in the wrong column, and copies made with Clone Object having no events.
-- Nobody else has followed the lessons from start to finish yet.
-- Some pictures show the finished project, so they contain objects that the learner adds later.
-- Exporting a finished game was not tested and is not part of the course.
-- Lessons are in English only. Code Lab has no Clickteam exercises.
-- The warning below about publishing the online content also applies to these lessons.
-
 **GameMaker Starter**
 
 - Made with GameMaker LTS 2026 on Windows, without signing in. Other versions, macOS and Linux were not tried. The Mac shortcut is the usual Mac key.
@@ -448,12 +437,15 @@
 - Code Lab has no exercises for GameMaker.
 - The warning below about publishing the online content also applies to these lessons.
 
-**Roblox Studio Starter**
+**Roblox Studio Starter, Clickteam Fusion Starter, Your First Game Jam and 3D Adventure in Godot**
 
-- The scripts were tested in a place file with the same parts and numbers as the lessons. Studio's own Baseplate template was not opened, and the jumps to the second and third platform were not walked.
-- Checked on Windows only. The Mac shortcuts come from the documentation or the usual Mac keys.
-- Publishing a game was not tested, because it needs an account. It is mentioned as optional.
-- Lessons are in English only, like the other courses. Code Lab has no Roblox exercises.
+- Roblox was recorded with Studio 0.751 on Windows. Studio for Mac was not tried. The game was played by one player only, and was not published.
+- The videos of Roblox and Clickteam have no sound. The tones can only be heard in the games.
+- In the Roblox videos, a helper types the values and the code. The mouse is drawn into the picture. Everything else is Studio itself.
+- Clickteam Fusion 2.5 was used on Windows. The pages say that the Free Edition is enough, but other editions and exports were not tried. For its free export, the program names 3 frames, 30 active objects and 150 events. The game of the course has 2 frames.
+- The jam game was exported for Windows and for the browser. It was not uploaded anywhere, and not started on macOS, Linux or a phone.
+- 3D Adventure in Godot was made with Godot 4.8 on Windows, with the renderer Forward+. Older versions, macOS, Linux and the Compatibility renderer were not tried with it. Its game has no sound.
+- Whoever used the old lessons of these courses keeps their progress for the same numbers, although the lessons teach something else now.
 - Do not publish the online content with these lessons before an app version that supports them. Older versions expect all four engines in every lesson.
 
 **Cinematics Lab**

@@ -1,5 +1,17 @@
 # Completed tasks
 
+## Checkpoint 101 (1 January 2027)
+
+**Clickteam Fusion Starter, Your First Game Jam, Roblox Studio Starter and 3D Adventure in Godot are complete**
+
+- Three courses were made new, and one was added. Each has 8 lessons, 16 tasks and 16 videos. The old lessons are in the Git history.
+- Clickteam: a new recorder (`scripts/videos/clickteam`) works with a copy of the settings, so those of the owner stay as they are. Each download is the file that Fusion saved while it was filmed.
+- Game jam: the game was exported with the official export templates of Godot 4.8, and both the Windows program and the browser version were started and filmed.
+- Roblox: the recorder can now set properties, copy parts, fly the camera and play the climbing game to its end. The helper plugin is removed after each video.
+- The recorder for Roblox counts the acts of each game scene now. Before, it could stop a game too early and still report success, and two videos without an end were found that way.
+- 3D Adventure: a program played the whole game with real keys, from the title to the soup, and was caught by the bear on the way. The numbers of the grass were measured: 12,417 nodes and 2.0 ms before, 418 nodes and 0.3 ms after.
+- Only Unreal Engine 5 Blueprints is left of the 48 courses. 47 are complete.
+
 ## Checkpoint 100 (1 January 2027)
 
 **GameMaker Starter is complete**

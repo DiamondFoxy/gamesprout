@@ -5,10 +5,10 @@ Run on 1 January 2027, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and 
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,349 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,417 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,562 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,642 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Clickteam Fusion Starter, Your First Game Jam, Roblox Studio Starter and 3D Adventure in Godot** (checkpoint 101)
+
+- Pictures from all 64 videos were looked at, and all files were decoded without a fault.
+- After each Roblox recording, the scripts in Studio were compared with the plan, letter by letter. A program played the climbing game with real jumps: four platforms, five coins, the lava, the checkpoint, the gate and the clock.
+- Roblox was recorded more than once: the first places had no shadows, and in two videos the player did not reach the gate although the recorder reported success. The recorder now fails in such a case.
+- The forest game was played by a program with real keys: all mushrooms, the kettle, the stones, the bear, saving, loading and a new round.
+- The jam game was played as a Windows program and in a browser.
+- The full browser run passed with 1,642 tests, and so did the check of the real Windows app.
+- Not tested: Roblox Studio for Mac, a published Roblox game, the forest game on macOS or Linux, other editions of Clickteam Fusion, and the jam game on macOS, Linux or a phone.
 
 **GameMaker Starter** (checkpoint 100)
 
