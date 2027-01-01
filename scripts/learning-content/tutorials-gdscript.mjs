@@ -62,6 +62,10 @@ const course = {
       check: "Output shows both lines after you press F6.",
       mistakes: [
         [
+          "Godot says: Can't run project, no main scene defined.",
+          "You have pressed F5, and Godot does not know yet which scene to start. Save your scene with Ctrl+S, and choose Select Current in this window. Or press F6, which runs the open scene.",
+        ],
+        [
           "A line is red.",
           "Look for a missing colon, bracket or quotation mark in this line and in the one before it.",
         ],

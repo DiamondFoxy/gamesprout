@@ -80,7 +80,7 @@ renderer/rendering_method="gl_compatibility"
 };
 const use = {
   godot:
-    "Unpack this ZIP. In the project list of Godot choose Import, open one of the\ntwo folders and choose project.godot.",
+    "Unpack this ZIP. In the project list of Godot choose Import, open one of the\ntwo folders and choose project.godot.\n\nF6 runs the open scene, and F5 the whole project. If Godot says that no main scene is\ndefined, save your scene with Ctrl+S, press F5 again and choose Select Current.",
   blender:
     "Unpack this ZIP. In Blender choose File > Open and open the .blend file from\none of the two folders.",
   roblox:
@@ -109,12 +109,7 @@ for (const [task, { files, makes }] of Object.entries(gdscript)) {
     ...(task === "10-s2" ? { "main.tscn": c.shopScene } : {}),
   };
   finished["main.tscn"] ??= c.mainScene();
-  // Without a scene there is nothing to run yet.
-  if (!files)
-    start["project.godot"] = start["project.godot"].replace(
-      'run/main_scene="res://main.tscn"\n',
-      "",
-    );
+  // The first task begins without a scene. Its name is set already, so F5 works after saving.
   tasks["gdscript-for-beginners-" + task] = { start, finished, use: use.godot };
 }
 for (const task of Object.keys(light2d)) {
@@ -209,18 +204,8 @@ for (const [lesson, scene, start, made] of [
   const finished = { ...empty, ...start, ...made };
   const id = `godot-4-fundamentals-${lesson}-s`;
   tasks[id + 1] = {
-    start: {
-      ...empty,
-      ...start,
-      ...(lesson < 3
-        ? {
-            "project.godot": empty["project.godot"].replace(
-              /run\/main_scene=.*\n/,
-              "",
-            ),
-          }
-        : {}),
-    },
+    // The first two begin without a scene. Its name is set already, so F5 works after saving.
+    start: { ...empty, ...start },
     finished,
     use: use.godot,
   };

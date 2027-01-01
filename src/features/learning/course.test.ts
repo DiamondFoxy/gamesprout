@@ -71,3 +71,33 @@ it("has only safe names in all project ZIPs", () => {
   });
   expect(wrong).toEqual([]);
 });
+
+// Without a start scene, Godot refuses to run a project: "no main scene defined".
+it("names a start scene in every Godot project", () => {
+  const folder = "public/learning/files/";
+  const wrong: string[] = [];
+  const empty: string[] = [];
+  for (const file of readdirSync(folder)) {
+    const files = unzipSync(readFileSync(folder + file), {
+      filter: ({ name }) => /project\.godot$|\.tscn$/.test(name),
+    });
+    for (const name of Object.keys(files)) {
+      if (!name.endsWith("project.godot")) continue;
+      const main = new TextDecoder()
+        .decode(files[name])
+        .match(/run\/main_scene="res:\/\/([^"]+)"/g)
+        ?.at(-1)
+        ?.match(/res:\/\/([^"]+)/)?.[1];
+      const at = name.replace("project.godot", "");
+      if (!main) wrong.push(`${file}: ${at}`);
+      else if (!files[at + main]) empty.push(`${file}: ${at}${main}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+  // In these three, the first step is to make this scene and to save it with this name.
+  expect(empty).toEqual([
+    "gdscript-for-beginners-1-s1.zip: 1-start/main.tscn",
+    "godot-4-fundamentals-1-s1.zip: 1-start/player.tscn",
+    "godot-4-fundamentals-2-s1.zip: 1-start/control.tscn",
+  ]);
+}, 60_000);

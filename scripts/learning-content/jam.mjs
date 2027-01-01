@@ -424,7 +424,7 @@ function files(task, finished) {
     "plan.md": from("1-s1")
       ? text(...ideas, from("1-s2") && scope, from("8-s2") && after)
       : "# Jam plan\n",
-    "main.tscn": t > 1 && scene,
+    "main.tscn": scene,
     "ball.gd": from("2-s1") && ball,
     "thing.gd": t >= TASKS.indexOf("2-s2") && thing,
     "main.gd": from("2-s2") && main,

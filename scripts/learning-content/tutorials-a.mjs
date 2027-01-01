@@ -734,6 +734,10 @@ export default {
         "player.tscn has the body with sprite and shape children, and no warning icon.",
       mistakes: [
         [
+          "Godot says: Can't run project, no main scene defined.",
+          "You have pressed F5, and Godot does not know yet which scene to start. Save your scene with Ctrl+S, and choose Select Current in this window. Or press F6, which runs the open scene.",
+        ],
+        [
           "Yellow warning triangle on Player.",
           "Add a CollisionShape2D child with a Shape.",
         ],
@@ -877,10 +881,17 @@ export default {
             ],
           },
         ],
-        ["Run and click.", "Run bar ▸ Run Current Scene (F6)"],
+        [
+          "Save as control.tscn. Run and click.",
+          "Run bar ▸ Run Current Scene (F6)",
+        ],
       ],
       check: "Each press increases the number on the label.",
       mistakes: [
+        [
+          "Godot says: Can't run project, no main scene defined.",
+          "You have pressed F5, and Godot does not know yet which scene to start. Save your scene with Ctrl+S, and choose Select Current in this window. Or press F6, which runs the open scene.",
+        ],
         [
           "Function never runs.",
           "The function name must match the one created by Connect.",
