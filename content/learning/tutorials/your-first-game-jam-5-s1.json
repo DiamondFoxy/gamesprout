@@ -1,0 +1,150 @@
+{
+  "id": "your-first-game-jam-5-s1",
+  "kind": "tutorial",
+  "title": "Pictures and Feeling: Five pictures, one style",
+  "parent": "your-first-game-jam-5",
+  "order": 1,
+  "what": {
+    "goal": "Put pictures in the place of the circles.",
+    "why": "On Sunday morning, the rules are ready, so each picture will really be used. The same dark line and few colors make them belong together.",
+    "result": "A snowy hill instead of colored circles.",
+    "image": "/learning/tasks/your-first-game-jam-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "draw_texture",
+      "breadcrumb": [["Script", "thing.gd", "_draw"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/your-first-game-jam-5-s1-step4.jpg",
+      "notes": "Only use pictures that you may use: your own ones, or some with a free licence. Write down where they come from.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at the five pictures in the FileSystem. You can use them, or draw your own ones.",
+          "where": "FileSystem ▸ tree.svg",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s1-step1.jpg",
+          "caption": [
+            "Sunday morning: five pictures in one style. Few colors and the same dark line make them belong together."
+          ]
+        },
+        {
+          "action": "Select Hill, and drag hill.svg onto Texture.",
+          "where": "Inspector ▸ TextureRect ▸ Texture",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Texture",
+              "box": [78.13, 25.83, 20.55, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In ball.gd, draw the picture as large as the radius, and let the ball turn.",
+          "where": "Script ▸ ball.gd ▸ _draw",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tvar size := Vector2(radius, radius) * 2\n\tdraw_texture_rect(preload(\"res://ball.svg\"), Rect2(-size / 2, size), false)"
+          },
+          "caption": [
+            "Draw the ball with its picture, as large as its radius. And let it turn: a small ball turns faster."
+          ]
+        },
+        {
+          "action": "In thing.gd, pictures take the place of the colors.",
+          "where": "Script ▸ thing.gd",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PICTURES := {\n\t\"snow\": preload(\"res://snow.svg\"),\n\t\"tree\": preload(\"res://tree.svg\"),\n\t\"star\": preload(\"res://star.svg\"),\n}\n\nvar kind := \"snow\"\n\nfunc _draw():\n\tvar picture: Texture2D = PICTURES[kind]\n\tdraw_texture(picture, -picture.get_size() / 2)"
+          },
+          "caption": [
+            "In thing.gd, pictures take the place of the colors. Their middle lies on the place of the thing."
+          ]
+        },
+        {
+          "action": "Save, and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s1-2.jpg",
+          "see": "The same rules, and a new game.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Look at the game from two meters away. Can you still tell snow from trees at once?",
+      "mistakes": [
+        {
+          "problem": "The pictures lie beside the place where things touch.",
+          "fix": "Half of the size has to be subtracted, so that the middle is at the right place."
+        },
+        {
+          "problem": "The ball turns in the wrong direction.",
+          "fix": "Change += to -= in the line with rotation."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You have one hour for pictures. What helps the most?",
+      "options": [
+        "The same line and few colors for all of them",
+        "One perfect tree",
+        "As many colors as possible"
+      ],
+      "correct": 0,
+      "explanation": "Simple pictures that fit together look better than one masterpiece among circles.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find draw_texture?",
+      "options": [
+        "Script ▸ settings.gd",
+        "Project Settings ▸ Localization",
+        "Script ▸ thing.gd ▸ _draw"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ thing.gd ▸ _draw. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at the five pictures in the FileSystem. You can use them, or draw your own ones.",
+        "Select Hill, and drag hill.svg onto Texture.",
+        "In ball.gd, draw the picture as large as the radius, and let the ball turn.",
+        "In thing.gd, pictures take the place of the colors."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at the five pictures in the FileSystem. You can use them, or draw your own ones. 2. Select Hill, and drag hill.svg onto Texture. 3. In ball.gd, draw the picture as large as the radius, and let the ball turn. 4. In thing.gd, pictures take the place of the colors.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/your-first-game-jam-5-s1.zip"
+}

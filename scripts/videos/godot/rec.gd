@@ -48,6 +48,8 @@ func mark(area: Rect2, label: String):
 ## A text at the end of an action is the label of its picture.
 func label_of(op: Array) -> String: return op[-1] if op.size() > 2 and op[-1] is String else ""
 
+var outsides := 0
+
 func _enter_tree():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--rec="): run.call_deferred(arg.substr(6))
@@ -548,6 +550,14 @@ func act(op: Array):
 			edit.select(int(op[1]) - 1, int(op[2]) if op[2] >= 0 else edit.get_line(int(op[1]) - 1).length(), int(op[3]) - 1, int(op[4]) if op[4] >= 0 else edit.get_line(int(op[3]) - 1).length())
 			await wait(0.6)
 		"plain": hide_ring()
+		"outside": # The finished game runs outside of Godot. outside.mjs starts and films it.
+			outsides += 1
+			var ask := FileAccess.open("res://.rec/outside.json", FileAccess.WRITE)
+			ask.store_string(JSON.stringify({"n": outsides, "op": op.slice(1)}))
+			ask.close()
+			while FileAccess.get_file_as_string("res://.rec/outside.done") != str(outsides):
+				await wait(0.1)
+			await wait(0.4)
 		"output": # The panel below, where print writes.
 			if find({"cls": "EditorLog"}).size.y < 60: await act(["click", {"tab": "Output"}])
 			if op.size() > 1: await act(["show", {"cls": "EditorLog"}] + op.slice(1))

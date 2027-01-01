@@ -1,0 +1,153 @@
+{
+  "id": "your-first-game-jam-4-s2",
+  "kind": "tutorial",
+  "title": "Faster, and One Extra: One thing from the second list",
+  "parent": "your-first-game-jam-4",
+  "order": 2,
+  "what": {
+    "goal": "Add a star that makes the ball safe for five seconds.",
+    "why": "There are two hours left on Saturday evening. This is the moment for exactly one thing from Only if there is time.",
+    "result": "A golden ball that breaks everything.",
+    "image": "/learning/tasks/your-first-game-jam-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "safe = 5.0",
+      "breadcrumb": [["Script", "main.gd", "safe"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/your-first-game-jam-4-s2-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasitem.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In thing.gd, add the star to the sizes and to the colors.",
+          "where": "Script ▸ thing.gd",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SIZES := {\"snow\": 16.0, \"tree\": 34.0, \"star\": 20.0}\nconst COLORS := {\"snow\": Color.AZURE, \"tree\": Color.SEA_GREEN, \"star\": Color.GOLD}"
+          },
+          "caption": [
+            "It is Saturday evening, and you have two hours left. So one thing from the second list may come in: the star."
+          ]
+        },
+        {
+          "action": "In main.gd, count safe down, and make the ball golden meanwhile.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tsafe -= delta\n\t$Ball.modulate = Color.GOLD if safe > 0.0 else Color.WHITE"
+          },
+          "caption": [
+            "safe counts five seconds down. As long as it is above 0, the ball is golden."
+          ]
+        },
+        {
+          "action": "One of twenty things becomes a star.",
+          "where": "Script ▸ main.gd ▸ add_thing",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif randf() < 0.05:\n\t\tthing.kind = \"star\""
+          },
+          "caption": [
+            "One of twenty things is a star. Rare things feel like a present."
+          ]
+        },
+        {
+          "action": "A star gives five seconds, and then trees break as well. Set safe back in start, too.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\telif thing.kind == \"star\":\n\t\tsafe = 5.0\n\telif $Ball.radius >= BREAKS or safe > 0.0:"
+          },
+          "caption": ["With a star, even a small ball breaks trees."]
+        },
+        {
+          "action": "Save, press F6, and look for a star. Then stop for today.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s2-1.jpg",
+          "see": "A golden ball that no tree can stop.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Ask yourself whether the game is better with the star. If you are not sure, take it out again.",
+      "mistakes": [
+        {
+          "problem": "There are stars everywhere.",
+          "fix": "0.05 means 5 of 100. With 0.5, every second thing is a star."
+        },
+        {
+          "problem": "The ball stays golden.",
+          "fix": "safe is not counted down. Look at safe -= delta."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You have three hours left, and three ideas. What is wise?",
+      "options": [
+        "Finish one of them, and test it",
+        "Begin all three",
+        "Ask for a longer jam"
+      ],
+      "correct": 0,
+      "explanation": "Three half things are worth nothing at the end. One finished thing is worth a lot.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find safe = 5.0?",
+      "options": [
+        "Script ▸ stones.gd",
+        "Script ▸ land.gd",
+        "Script ▸ main.gd ▸ safe"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ safe. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In thing.gd, add the star to the sizes and to the colors.",
+        "In main.gd, count safe down, and make the ball golden meanwhile.",
+        "One of twenty things becomes a star.",
+        "A star gives five seconds, and then trees break as well. Set safe back in start, too."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In thing.gd, add the star to the sizes and to the colors. 2. In main.gd, count safe down, and make the ball golden meanwhile. 3. One of twenty things becomes a star. 4. A star gives five seconds, and then trees break as well. Set safe back in start, too.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/your-first-game-jam-4-s2.zip"
+}

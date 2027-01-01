@@ -71,7 +71,11 @@ for (const language of ["en", "ar"])
 test("the arrow keys keep the chosen result in view", async ({ page }) => {
   await page.goto("/#/");
   await page.keyboard.press("Control+k");
-  await results(page, "Try it");
+  await page
+    .getByRole("dialog", { name: "Search the app" })
+    .getByRole("button", { name: "Steps", exact: true })
+    .click();
+  await results(page, "first");
   for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowDown");
   const chosen = page.locator("dialog[open] [role=option][aria-selected=true]");
   await expect(chosen).toHaveAttribute("id", /-20$/);

@@ -1,0 +1,139 @@
+{
+  "id": "your-first-game-jam-6-s2",
+  "kind": "tutorial",
+  "title": "Sound and First Screen: Help on the first screen",
+  "parent": "your-first-game-jam-6",
+  "order": 2,
+  "what": {
+    "goal": "Show the keys, and let M switch the sound off.",
+    "why": "In a jam, people play forty games in a row, and nobody reads a long text. What you do not show on the first screen does not exist.",
+    "result": "A first screen that explains itself.",
+    "image": "/learning/tasks/your-first-game-jam-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "set_bus_mute",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/your-first-game-jam-6-s2-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write _ready, and put the keys into the title.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/your-first-game-jam-6-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\t$Title.text = \"Snowball Hill\\nArrow keys: steer   M: sound\\nEnter: start\""
+          },
+          "caption": [
+            "Somebody will open your game who knows nothing about it. Tell them the keys on the first screen."
+          ]
+        },
+        {
+          "action": "Let M switch the sound off and on.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/your-first-game-jam-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event is InputEventKey and event.pressed and event.keycode == KEY_M:\n\t\tvar master := AudioServer.get_bus_index(\"Master\")\n\t\tAudioServer.set_bus_mute(master, not AudioServer.is_bus_mute(master))"
+          },
+          "caption": [
+            "And M switches the sound off. People who test forty games in a row will thank you."
+          ]
+        },
+        {
+          "action": "All sounds go through the bus Master, so one line is enough for all of them.",
+          "where": "Audio ▸ Master",
+          "image": "/learning/photo/godot/your-first-game-jam-6-s2-step3.jpg",
+          "caption": [
+            "Master is the bus through which all sounds go. So one line is enough for everything."
+          ]
+        },
+        {
+          "action": "Save, and press F6. Press M during a round.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/your-first-game-jam-6-s2-1.jpg",
+          "see": "The game goes on without sound.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Show the first screen to somebody for five seconds, and close it. Which keys do they remember?",
+      "mistakes": [
+        {
+          "problem": "The text is not in the middle.",
+          "fix": "Select Title, and set Horizontal Alignment to Center."
+        },
+        {
+          "problem": "M also works in the title, but I hear no difference.",
+          "fix": "There is no sound in the title. Begin a round, and eat some snow."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where do you explain the keys in a jam game?",
+      "options": [
+        "On the first screen, in a few words",
+        "Only on the web page",
+        "In a file beside the game"
+      ],
+      "correct": 0,
+      "explanation": "Many people download ten games at once, and never see your page again.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find set_bus_mute?",
+      "options": [
+        "Script ▸ main.gd ▸ LESSON",
+        "Script ▸ main.gd ▸ _unhandled_input",
+        "Inspector ▸ Cat ▸ Asleep"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write _ready, and put the keys into the title.",
+        "Let M switch the sound off and on.",
+        "All sounds go through the bus Master, so one line is enough for all of them.",
+        "Save, and press F6. Press M during a round."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write _ready, and put the keys into the title. 2. Let M switch the sound off and on. 3. All sounds go through the bus Master, so one line is enough for all of them. 4. Save, and press F6. Press M during a round.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/your-first-game-jam-6-s2.zip"
+}

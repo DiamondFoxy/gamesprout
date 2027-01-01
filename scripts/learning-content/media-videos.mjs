@@ -11,6 +11,23 @@ const taken = (engine) =>
   );
 /** The best picture of a place that has no button of its own: a label, or a step. */
 const shows = {
+  // Your First Game Jam
+  "Jam plan": 2,
+  Scope: 3,
+  "ball.gd": 3,
+  add_thing: 4,
+  "touch(thing)": 3,
+  playing: 2,
+  minf: 2,
+  "safe = 5.0": 2,
+  draw_texture: 4,
+  create_tween: 2,
+  AudioStreamPlayer: "Stream of Eat",
+  set_bus_mute: 2,
+  Export: "Add...",
+  "Export filter": "Filter",
+  Web: "Add...",
+  README: 1,
   // Clickteam Fusion Starter
   "Another object": "Collisions ▸ Another object",
   "Timer ▸ Every": "Every",

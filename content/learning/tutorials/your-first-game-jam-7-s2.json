@@ -1,0 +1,171 @@
+{
+  "id": "your-first-game-jam-7-s2",
+  "kind": "tutorial",
+  "title": "Builds and Their Bugs: The bug that only the build has",
+  "parent": "your-first-game-jam-7",
+  "order": 2,
+  "what": {
+    "goal": "Find out why the help is missing in the build, and repair it.",
+    "why": "In the editor, everything worked. A build only holds what Godot has packed. That is why you test the build, and not the project.",
+    "result": "A build that shows the same as the editor.",
+    "image": "/learning/tasks/your-first-game-jam-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Export filter",
+      "breadcrumb": [["Project", "Export…", "Resources"]],
+      "panel": "Project",
+      "image": "/learning/photo/godot/your-first-game-jam-7-s2-4.jpg",
+      "notes": "Another classic: the names Tree.svg and tree.svg are the same in the project on Windows, but not in a build. Write names exactly.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html",
+      "highlight": [
+        {
+          "label": "Filter",
+          "box": [33.75, 55, 50.39, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Press F6, and then start SnowballHill.exe. Compare both first screens.",
+          "where": "build ▸ SnowballHill.exe",
+          "image": "/learning/photo/godot/your-first-game-jam-7-s2-1.jpg",
+          "see": "In the build, only the best score is left.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        },
+        {
+          "action": "Look where the help comes from. Godot packs scenes, scripts, pictures and sounds by itself, but no plain text files.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/your-first-game-jam-7-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Title.text = FileAccess.get_file_as_string(\"res://help.txt\") + \"\\nBest: %d\" % best"
+          },
+          "highlight": [
+            {
+              "label": "help.txt",
+              "box": [23.83, 66.53, 59.61, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Open Export…, and choose the tab Resources. Write *.txt into Filters to export non-resource files/folders.",
+          "where": "Project ▸ Export… ▸ Resources",
+          "image": "/learning/photo/godot/your-first-game-jam-7-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Resources",
+              "box": [40, 31.81, 8.05, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/your-first-game-jam-7-s2-4.jpg",
+              "caption": ["Filter"]
+            }
+          ]
+        },
+        {
+          "action": "Press Export Project… once more, and save into the same file.",
+          "where": "Export ▸ Export Project…",
+          "image": "/learning/photo/godot/your-first-game-jam-7-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Export Project...",
+              "box": [36.64, 78.47, 9.77, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/your-first-game-jam-7-s2-6.jpg",
+              "caption": ["Save"]
+            }
+          ]
+        },
+        {
+          "action": "Start SnowballHill.exe again.",
+          "where": "build ▸ SnowballHill.exe",
+          "image": "/learning/photo/godot/your-first-game-jam-7-s2-step5.jpg",
+          "see": "The help is there.",
+          "caption": [
+            "Start the new build. The help is there, just as in the editor."
+          ]
+        }
+      ],
+      "check": "Copy the folder build to another place, or better to another computer, and try it there. This is the only test that counts.",
+      "mistakes": [
+        {
+          "problem": "The help is still missing.",
+          "fix": "You may have started the old file. Look at its time, and whether *.txt stands in the filter of the right preset."
+        },
+        {
+          "problem": "My game has JSON or CSV files.",
+          "fix": "They need the same care. Write all kinds with commas between them: *.txt, *.json, *.csv."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Something works in the editor, but not in the build. What do you think of first?",
+      "options": [
+        "A file that was not packed, or has another name",
+        "The computer is too slow",
+        "The game needs more trees"
+      ],
+      "correct": 0,
+      "explanation": "In the editor, all files of the project are there. In a build, only what was packed.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Export filter?",
+      "options": [
+        "Inspector ▸ CollisionShape2D ▸ Shape ▸ Radius",
+        "Project ▸ Export… ▸ Resources",
+        "Script ▸ main.gd ▸ print"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Project ▸ Export… ▸ Resources. It is in the Project.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Press F6, and then start SnowballHill.exe. Compare both first screens.",
+        "Look where the help comes from. Godot packs scenes, scripts, pictures and sounds by itself, but no plain text files.",
+        "Open Export…, and choose the tab Resources. Write *.txt into Filters to export non-resource files/folders.",
+        "Press Export Project… once more, and save into the same file."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Press F6, and then start SnowballHill.exe. Compare both first screens. 2. Look where the help comes from. Godot packs scenes, scripts, pictures and sounds by itself, but no plain text files. 3. Open Export…, and choose the tab Resources. Write *.txt into Filters to export non-resource files/folders. 4. Press Export Project… once more, and save into the same file.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/your-first-game-jam-7-s2.zip"
+}

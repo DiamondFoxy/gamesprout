@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 790   |
-| Recorded task videos                             | 748   |
-| Checked task videos                              | 748   |
-| Tasks without a video                            | 42    |
+| Tasks                                            | 800   |
+| Recorded task videos                             | 764   |
+| Checked task videos                              | 764   |
+| Tasks without a video                            | 36    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -158,6 +158,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `level-design-101-7-s2`: Testing: Repair the worst place (61 s)
 - `level-design-101-8-s1`: The finished level: Dress the level (70 s)
 - `level-design-101-8-s2`: The finished level: Build a finale (61 s)
+- `your-first-game-jam-1-s1`: A Theme and a Plan: Ten minutes of ideas (34 s)
+- `your-first-game-jam-1-s2`: A Theme and a Plan: Cut it, and plan the hours (32 s)
+- `your-first-game-jam-2-s1`: Play It with Circles: A circle that steers (53 s)
+- `your-first-game-jam-2-s2`: Play It with Circles: The hill comes up (57 s)
+- `your-first-game-jam-3-s1`: From Rule to Game: The rule of the theme (59 s)
+- `your-first-game-jam-3-s2`: From Rule to Game: Start, points, and again (61 s)
+- `your-first-game-jam-4-s1`: Faster, and One Extra: Faster and faster (49 s)
+- `your-first-game-jam-4-s2`: Faster, and One Extra: One thing from the second list (59 s)
+- `your-first-game-jam-5-s1`: Pictures and Feeling: Five pictures, one style (66 s)
+- `your-first-game-jam-5-s2`: Pictures and Feeling: An hour for the feeling (62 s)
+- `your-first-game-jam-6-s1`: Sound and First Screen: Two sounds (62 s)
+- `your-first-game-jam-6-s2`: Sound and First Screen: Help on the first screen (45 s)
+- `your-first-game-jam-7-s1`: Builds and Their Bugs: The first finished build (93 s)
+- `your-first-game-jam-7-s2`: Builds and Their Bugs: The bug that only the build has (65 s)
+- `your-first-game-jam-8-s1`: Browser, Page and Look Back: A version for the browser (60 s)
+- `your-first-game-jam-8-s2`: Browser, Page and Look Back: Submit, and look back (56 s)
 - `unity-3d-third-person-game-1-s1`: An Island in 3D: An island from cubes (61 s)
 - `unity-3d-third-person-game-1-s2`: An Island in 3D: Bolt, camera and sun (51 s)
 - `unity-3d-third-person-game-2-s1`: Walk and Turn: Walk on the island (59 s)

@@ -12,6 +12,7 @@ import speed from "./tutorials-speed.mjs";
 import bolt from "./tutorials-bolt.mjs";
 import gamemaker from "./tutorials-gamemaker.mjs";
 import clickteam from "./tutorials-clickteam.mjs";
+import jam from "./tutorials-jam.mjs";
 import islands from "./tutorials-islands.mjs";
 import ducks from "./tutorials-ducks.mjs";
 import art2d from "./tutorials-art-2d.mjs";
@@ -144,6 +145,7 @@ export const media = {
     ...tilemaps,
     ...ui,
     ...mobile,
+    ...jam,
     ...audio,
     ...geese,
     ...physics,

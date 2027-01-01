@@ -35,6 +35,7 @@ for (const { id, chapters, learn, test: questions, project } of plans)
         "unity-3d-third-person-game",
         "gamemaker-starter",
         "clickteam-fusion-starter",
+        "your-first-game-jam",
       ].includes(id)
     )
       await signInAs(page, "pro");

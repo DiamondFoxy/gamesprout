@@ -1,0 +1,153 @@
+{
+  "id": "your-first-game-jam-4-s1",
+  "kind": "tutorial",
+  "title": "Faster, and One Extra: Faster and faster",
+  "parent": "your-first-game-jam-4",
+  "order": 1,
+  "what": {
+    "goal": "Let the hill speed up, but never become unfair.",
+    "why": "Without any change, a round has no story. With growing speed, every round ends, and everybody has a best moment.",
+    "result": "A hill that begins gently, and ends wildly.",
+    "image": "/learning/tasks/your-first-game-jam-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "minf",
+      "breadcrumb": [["Script", "main.gd", "speed"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/your-first-game-jam-4-s1-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add time, which counts the seconds of a round.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var time := 0.0"
+          },
+          "caption": [
+            "After one minute, the game is boring, because nothing changes. Let it get faster."
+          ]
+        },
+        {
+          "action": "Let the speed grow with the time. minf stops it at 640.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\ttime += delta\n\tspeed = minf(300.0 + time * 7, 640.0)"
+          },
+          "caption": [
+            "7 more in each second, but never more than 640. A limit keeps it possible."
+          ]
+        },
+        {
+          "action": "Calculate the pause from the speed. So the gaps on the hill stay equally large.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tnext = 210.0 / speed"
+          },
+          "caption": [
+            "The faster the hill, the sooner comes the next thing. So the gaps stay equally large, and always fair."
+          ]
+        },
+        {
+          "action": "In start, set time back to 0.",
+          "where": "Script ▸ main.gd ▸ start",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func start():\n\tfor thing in $Things.get_children():\n\t\tthing.queue_free()\n\t$Ball.radius = 0 # It becomes the smallest size.\n\tpoints = 0\n\ttime = 0.0"
+          },
+          "caption": ["And each round begins slowly again."]
+        },
+        {
+          "action": "Save, and press F6. Play three rounds, and write down how long each one was.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/your-first-game-jam-4-s1-1.jpg",
+          "see": "After half a minute, it is clearly faster.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Your own rounds should last about a minute. New players will need half of it.",
+      "mistakes": [
+        {
+          "problem": "Later there are hardly any things.",
+          "fix": "next is still 0.7. At double speed, the gaps are twice as large then."
+        },
+        {
+          "problem": "The second round begins as fast as the first one ended.",
+          "fix": "time has to be set to 0 in start."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is there a limit of 640 for the speed?",
+      "options": [
+        "At some point, nobody can react any more",
+        "Godot cannot move things faster",
+        "So the numbers stay short"
+      ],
+      "correct": 0,
+      "explanation": "A hard game can be learned. An impossible one only ends.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find minf?",
+      "options": [
+        "Script ▸ ruin.gd",
+        "Script ▸ stones.gd",
+        "Script ▸ main.gd ▸ speed"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ speed. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add time, which counts the seconds of a round.",
+        "Let the speed grow with the time. minf stops it at 640.",
+        "Calculate the pause from the speed. So the gaps on the hill stay equally large.",
+        "In start, set time back to 0."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add time, which counts the seconds of a round. 2. Let the speed grow with the time. minf stops it at 640. 3. Calculate the pause from the speed. So the gaps on the hill stay equally large. 4. In start, set time back to 0.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/your-first-game-jam-4-s1.zip"
+}

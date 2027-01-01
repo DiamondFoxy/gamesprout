@@ -1,0 +1,143 @@
+{
+  "id": "your-first-game-jam-5-s2",
+  "kind": "tutorial",
+  "title": "Pictures and Feeling: An hour for the feeling",
+  "parent": "your-first-game-jam-5",
+  "order": 2,
+  "what": {
+    "goal": "Let the ball get flat, the hill shake, and snow fly.",
+    "why": "Nobody can say why, but everybody feels it: small answers to each touch make a game alive. Three of them are enough.",
+    "result": "Each bite and each crash can be felt.",
+    "image": "/learning/tasks/your-first-game-jam-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You can open a scene and run it, for example from Godot 4 Fundamentals",
+      "You can change a line in a script. GDScript for Beginners teaches it"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "create_tween",
+      "breadcrumb": [["Script", "main.gd", "shake"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/your-first-game-jam-5-s2-step2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In ball.gd, add flat. Below 1, the ball is pressed together, and becomes round again by itself.",
+          "where": "Script ▸ ball.gd",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tscale.y = flat\n\tflat = move_toward(flat, 1.0, delta * 2)"
+          },
+          "caption": [
+            "An hour for the feeling. First, the ball gets flat when it eats, and becomes round again."
+          ]
+        },
+        {
+          "action": "In main.gd, write shake and burst. Flakes is a node that throws snow once.",
+          "where": "Script ▸ main.gd ▸ shake",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func shake(strength: float):\n\tvar tween := create_tween()\n\tfor i in 6:\n\t\tvar far := Vector2.from_angle(randf() * TAU) * strength * (1.0 - i / 6.0)\n\t\ttween.tween_property(self, \"position\", far, 0.04)\n\ttween.tween_property(self, \"position\", Vector2.ZERO, 0.04)\n\nfunc burst(place: Vector2):\n\t$Flakes.position = place\n\t$Flakes.restart()"
+          },
+          "caption": [
+            "Then write shake and burst. The whole hill shakes for a quarter of a second, and Flakes throws snow."
+          ]
+        },
+        {
+          "action": "Call them in touch: a little for a broken tree, and a lot for a crash.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func touch(thing):\n\tif thing.kind == \"snow\":\n\t\t$Ball.radius += 3\n\t\tpoints += 1\n\t\t$Ball.flat = 0.7\n\telif thing.kind == \"star\":\n\t\tsafe = 5.0\n\telif $Ball.radius >= BREAKS or safe > 0.0:\n\t\t$Ball.radius -= 8\n\t\tpoints += 5\n\t\tshake(10)\n\telse:\n\t\tshake(24)\n\t\tend()\n\tburst(thing.position)"
+          },
+          "caption": [
+            "Call them where something happens: a little for a broken tree, and a lot for a crash."
+          ]
+        },
+        {
+          "action": "Save, and press F6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/your-first-game-jam-5-s2-1.jpg",
+          "see": "The ball gets flat, and snow flies with each touch.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set all numbers of shake to 0, and play again. Then you know what they are worth.",
+      "mistakes": [
+        {
+          "problem": "The hill stands crooked after a crash.",
+          "fix": "The last line of shake has to bring it back to Vector2.ZERO."
+        },
+        {
+          "problem": "I feel sick.",
+          "fix": "Take smaller numbers. Some players do not like shaking, so less is better."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which touch should shake the most?",
+      "options": [
+        "The crash that ends the round",
+        "Each bit of snow",
+        "The press on Enter"
+      ],
+      "correct": 0,
+      "explanation": "Strong effects are for important moments. Otherwise nobody notices them any longer.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find create_tween?",
+      "options": [
+        "Project Settings ▸ Localization",
+        "Inspector ▸ Layout ▸ Localization",
+        "Script ▸ main.gd ▸ shake"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ shake. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In ball.gd, add flat. Below 1, the ball is pressed together, and becomes round again by itself.",
+        "In main.gd, write shake and burst. Flakes is a node that throws snow once.",
+        "Call them in touch: a little for a broken tree, and a lot for a crash.",
+        "Save, and press F6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In ball.gd, add flat. Below 1, the ball is pressed together, and becomes round again by itself. 2. In main.gd, write shake and burst. Flakes is a node that throws snow once. 3. Call them in touch: a little for a broken tree, and a lot for a crash. 4. Save, and press F6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/your-first-game-jam-5-s2.zip"
+}

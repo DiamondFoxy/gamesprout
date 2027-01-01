@@ -533,6 +533,42 @@ func act(op: Array):
 			tip(places[-1], false)
 			await wait(0.2)
 			dot.queue_free()
+		"snow": # Rolls down a hill: seconds, and eat, break or crash. It ends sooner when it has crashed.
+			var until := Time.get_ticks_msec() + int(op[1] * 1000)
+			var want: String = op[2] if op.size() > 2 else "eat"
+			var held := ""
+			while Time.get_ticks_msec() < until:
+				await get_tree().process_frame
+				var hill := get_tree().current_scene
+				var ball: Node2D = hill.get_node("Ball")
+				if hill.get("playing") == false: break
+				var hard: bool = ball.radius >= 40 or (hill.get("safe") != null and hill.safe > 0)
+				var best := ball.position.x
+				var least := INF
+				for x in range(30, 931, 30):
+					var cost := absf(x - ball.position.x) * 0.25
+					for thing in hill.get_node("Things").get_children():
+						var far: float = thing.position.y - ball.position.y
+						if far < -40 or far > 430 or thing.is_queued_for_deletion(): continue
+						var beside := absf(x - thing.position.x)
+						var wide: float = thing.SIZES[thing.kind] + ball.radius
+						var liked: bool = thing.kind != "tree" or (hard and want != "eat") or want == "crash"
+						if want == "crash" and thing.kind != "tree": continue
+						if liked:
+							if absf(thing.position.x - ball.position.x) < far * 1.3 + wide and beside < wide * 0.8: cost -= 260 - far * 0.3
+							continue
+						if beside < wide + 16: cost += 900 - far
+						# Never through a tree that is at the same height.
+						if far < wide + 30 and (thing.position.x - ball.position.x) * (thing.position.x - x) < 0: cost += 900
+					if cost < least:
+						least = cost
+						best = x
+				var key := "" if absf(best - ball.position.x) < 12 else ("Left" if best < ball.position.x else "Right")
+				if key != held:
+					if held: press(held, false)
+					if key: press(key, true)
+					held = key
+			if held: press(held, false)
 		"river": # Drifts down a river with three lanes: seconds, and how far at most.
 			var until := Time.get_ticks_msec() + int(float(op[1]) * 1000)
 			var goal: float = op[2] if op.size() > 2 else 1e9

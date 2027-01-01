@@ -292,7 +292,7 @@ export const coursePhotos = {
   "intro-to-pixel-art": "/learning/tasks/intro-to-pixel-art-7-s2.jpg",
   "game-audio-basics": "/learning/tasks/game-audio-basics-5-s1.jpg",
   "level-design-101": "/learning/tasks/level-design-101-8-s2.jpg",
-  "your-first-game-jam": r("project-browser"),
+  "your-first-game-jam": "/learning/tasks/your-first-game-jam-5-s2.jpg",
   "unity-3d-third-person-game":
     "/learning/tasks/unity-3d-third-person-game-8-s1.jpg",
   "shaders-vfx": "/learning/tasks/shaders-vfx-4-s2.jpg",

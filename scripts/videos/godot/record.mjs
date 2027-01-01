@@ -16,6 +16,7 @@ import { pathToFileURL } from "node:url";
 import { film } from "../film.mjs";
 import { finish } from "../finish.mjs";
 import { fillSteps, photos } from "../pictures.mjs";
+import { play } from "./outside.mjs";
 
 const here = import.meta.dirname;
 const base = process.env.GODOT_REC ?? "C:/dev/gs-media/godot-rec";
@@ -141,6 +142,7 @@ for (const id of ids) {
     has = {},
     sound = false,
     windows = 1,
+    templates = false,
   } = await lessonOf(id);
   // Godot remembers choices, so each video starts with fresh settings.
   const own = app + "/editor_data";
@@ -155,6 +157,13 @@ for (const id of ids) {
       `\nnetwork/language_server/remote_port = ${6200 + Number(slot)}` +
       `\nnetwork/debug_adapter/remote_port = ${6300 + Number(slot)}\n`,
   );
+  // What Godot needs to export a game. It was downloaded once.
+  if (templates)
+    fs.cpSync(
+      base + "/templates/4.8.stable",
+      own + "/export_templates/4.8.stable",
+      { recursive: true },
+    );
   const project = `${base}/work/${id}`;
   const out = `${base}/out/${id}`;
   fs.mkdirSync(base + "/out", { recursive: true });
@@ -229,7 +238,9 @@ for (const id of ids) {
   );
   let problems = "";
   editor.stderr.on("data", (text) => (problems += text));
+  const outside = play({ project, home, out, base, film: !only });
   const ended = await new Promise((done) => editor.on("exit", done));
+  await outside.end();
   if (ended !== 0 || /REC FAIL|SCRIPT ERROR/.test(problems)) {
     const lines = problems.split("\n");
     const found = lines.filter((line) => /REC FAIL|SCRIPT ERROR/.test(line));
