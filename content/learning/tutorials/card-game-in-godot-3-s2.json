@@ -1,0 +1,149 @@
+{
+  "id": "card-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Pull and Pay: Three acorns",
+  "parent": "card-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Give each turn a limit, and each card a price.",
+    "why": "With everything allowed, there is only one way to play. With three acorns and five cards, every turn is a small puzzle.",
+    "result": "A hand in which not everything fits.",
+    "image": "/learning/tasks/card-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "energy",
+      "breadcrumb": [["Script", "fight.gd", "energy"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Can I pay for it?",
+          "box": [23.83, 56.53, 27.81, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In fight.gd, add energy.",
+          "where": "Script ▸ fight.gd",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var energy := 3"
+          },
+          "caption": [
+            "If everything can be played, nobody has to choose. The owl gets three acorns for each turn."
+          ]
+        },
+        {
+          "action": "Let play look at the price first. It gives back whether it worked.",
+          "where": "Script ▸ fight.gd ▸ play",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func play(id: String) -> bool:\n\tvar data: Dictionary = Cards.ALL[id]\n\tif data.cost > energy:\n\t\treturn false\n\tenergy -= data.cost\n\thand.erase(id)\n\tdiscard_pile.append(id)\n\treturn true"
+          },
+          "highlight": [
+            {
+              "label": "Can I pay for it?",
+              "box": [23.83, 56.53, 27.81, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, send a card home when it cannot be paid, and show the acorns.",
+          "where": "Script ▸ main.gd ▸ play",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func play(card):\n\tif not fight.play(card.id):\n\t\tcard.go_home()\n\t\treturn"
+          },
+          "caption": ["In main.gd, a card that cannot be paid goes home."]
+        },
+        {
+          "action": "Run the scene, and try to play all cards.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s2-2.jpg",
+          "see": "0 of 3, and the next card slides back.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set energy to 2, and then to 5. With which number do you think the longest about a turn?",
+      "mistakes": [
+        {
+          "problem": "The acorns get negative.",
+          "fix": "The question has to come before energy is made smaller."
+        },
+        {
+          "problem": "The card disappears, although it is too expensive.",
+          "fix": "main.gd has to ask for the answer of play: if not fight.play(card.id)."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does play give back true or false?",
+      "options": [
+        "So that the picture knows whether the card was really played",
+        "So that Godot does not show an error",
+        "To count the cards"
+      ],
+      "correct": 0,
+      "explanation": "The rules decide, and the picture only asks.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find energy?",
+      "options": [
+        "Script ▸ fight.gd ▸ energy",
+        "Scene ▸ Ground ▸ Bake NavigationPolygon",
+        "Script ▸ goose.gd ▸ tree"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ fight.gd ▸ energy. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In fight.gd, add energy.",
+        "Let play look at the price first. It gives back whether it worked.",
+        "In main.gd, send a card home when it cannot be paid, and show the acorns.",
+        "Run the scene, and try to play all cards."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In fight.gd, add energy. 2. Let play look at the price first. It gives back whether it worked. 3. In main.gd, send a card home when it cannot be paid, and show the acorns. 4. Run the scene, and try to play all cards.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-3-s2.zip"
+}

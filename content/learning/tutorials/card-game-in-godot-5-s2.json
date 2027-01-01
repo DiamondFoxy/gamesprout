@@ -1,0 +1,145 @@
+{
+  "id": "card-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Plans of the Thief: A list of moves",
+  "parent": "card-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Give the fox a plan that it follows.",
+    "why": "An enemy with four moves in a fixed order has a character. After two fights you know it, and feel clever.",
+    "result": "Attack, attack, block, and a large attack.",
+    "image": "/learning/tasks/card-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "next_move",
+      "breadcrumb": [["Script", "fight.gd", "next_move"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "One place for both",
+          "box": [23.83, 46.53, 33.2, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In fight.gd, write the moves as a list. Each one is a word and a number.",
+          "where": "Script ▸ fight.gd ▸ _init",
+          "image": "/learning/photo/godot/card-game-in-godot-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmoves = [[\"attack\", 7], [\"attack\", 9], [\"block\", 8], [\"attack\", 13]]"
+          },
+          "caption": [
+            "Always 8 is boring. Write the moves of the fox down as a list. It goes through them, again and again."
+          ]
+        },
+        {
+          "action": "Write next_move. The remainder brings it back to the first move. foe_acts uses the same function.",
+          "where": "Script ▸ fight.gd ▸ next_move",
+          "image": "/learning/photo/godot/card-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func next_move() -> Array:\n\tvar move: Array = moves[turn % moves.size()]\n\treturn move\n\nfunc foe_acts():\n\tvar move := next_move()\n\tfoe_block = 0\n\tif move[0] == \"attack\":\n\t\thealth -= maxi(move[1] - block, 0)\n\telse:\n\t\tfoe_block = move[1]\n\tturn += 1"
+          },
+          "highlight": [
+            {
+              "label": "One place for both",
+              "box": [23.83, 46.53, 33.2, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, make a sentence out of the move.",
+          "where": "Script ▸ main.gd ▸ tell",
+          "image": "/learning/photo/godot/card-game-in-godot-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func tell(move: Array) -> String:\n\treturn \"Attacks for %d\" % move[1] if move[0] == \"attack\" else \"Blocks %d\" % move[1]"
+          },
+          "caption": ["tell makes a sentence out of a move."]
+        },
+        {
+          "action": "Run the scene, and watch three turns.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-5-s2-2.jpg",
+          "see": "Blocks 8 in the third turn.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a fox that only blocks, and attacks once with 30. Is this exciting or boring?",
+      "mistakes": [
+        {
+          "problem": "The sign shows another move than the one that comes.",
+          "fix": "Both have to ask next_move, and turn may grow only after the move."
+        },
+        {
+          "problem": "Error after the fourth turn.",
+          "fix": "% moves.size() is missing, so the list ends."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "There are 4 moves, and turn is 5. Which move comes?",
+      "options": ["The second one", "The fifth one", "The first one"],
+      "correct": 0,
+      "explanation": "5 % 4 is 1, and counting begins at 0.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find next_move?",
+      "options": [
+        "Script ▸ fight.gd ▸ next_move",
+        "Script ▸ slot.gd",
+        "Script ▸ belt.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ fight.gd ▸ next_move. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In fight.gd, write the moves as a list. Each one is a word and a number.",
+        "Write next_move. The remainder brings it back to the first move. foe_acts uses the same function.",
+        "In main.gd, make a sentence out of the move.",
+        "Run the scene, and watch three turns."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In fight.gd, write the moves as a list. Each one is a word and a number. 2. Write next_move. The remainder brings it back to the first move. foe_acts uses the same function. 3. In main.gd, make a sentence out of the move. 4. Run the scene, and watch three turns.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-5-s2.zip"
+}

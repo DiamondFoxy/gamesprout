@@ -2,6 +2,7 @@ import a from "./tutorials-a.mjs";
 import jam from "./tutorials-jam.mjs";
 import forest from "./tutorials-forest.mjs";
 import snails from "./tutorials-snails.mjs";
+import owl from "./tutorials-owl.mjs";
 import race from "./tutorials-race.mjs";
 import c from "./tutorials-c.mjs";
 import gamemaker from "./tutorials-gamemaker.mjs";
@@ -55,6 +56,7 @@ export const tutorials = {
   ...jam,
   ...forest,
   ...snails,
+  ...owl,
   ...race,
   ...c,
   ...roblox,

@@ -1,0 +1,161 @@
+{
+  "id": "card-game-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Pull and Pay: Pull to play",
+  "parent": "card-game-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Play a card by pulling it up.",
+    "why": "A click is quick, but pulling feels like putting a card on the table. And whoever changes their mind simply lets go.",
+    "result": "Cards that go from the hand onto the table.",
+    "image": "/learning/tasks/card-game-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "_gui_input",
+      "breadcrumb": [["Script", "card.gd", "_gui_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html",
+      "highlight": [
+        {
+          "label": "Pull, and let go",
+          "box": [23.83, 53.19, 56.25, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In card.gd, add the signal played, and remember whether the card is held. Move it with the mouse.",
+          "where": "Script ▸ card.gd ▸ _gui_input",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _gui_input(event):\n\tif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:\n\t\theld = event.pressed\n\t\tif not held:\n\t\t\tif position.y < 190:\n\t\t\t\tplayed.emit(self)\n\t\t\telse:\n\t\t\t\tgo_home()\n\telif event is InputEventMouseMotion and held:\n\t\tposition += event.relative"
+          },
+          "highlight": [
+            {
+              "label": "Pull, and let go",
+              "box": [23.83, 53.19, 56.25, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "Look at the line with 190. Above it, the card is played. Below it, it goes home.",
+          "where": "Script ▸ card.gd ▸ _gui_input",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif position.y < 190:\n\t\t\t\tplayed.emit(self)\n\t\t\telse:\n\t\t\t\tgo_home()"
+          },
+          "caption": [
+            "Let go below the line, and it slides back into the hand. So nobody plays a card by mistake."
+          ]
+        },
+        {
+          "action": "In fight.gd, write play. The card goes from the hand to the discarded ones.",
+          "where": "Script ▸ fight.gd ▸ play",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func play(id: String) -> bool:\n\thand.erase(id)\n\tdiscard_pile.append(id)\n\treturn true"
+          },
+          "caption": [
+            "In fight.gd, play moves the card from the hand to the discarded ones."
+          ]
+        },
+        {
+          "action": "In main.gd, listen to each card, and show the fight anew.",
+          "where": "Script ▸ main.gd ▸ play",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func play(card):\n\tfight.play(card.id)\n\tcard.id = \"\" # This one has to go, and not another one with the same name.\n\tshow_fight()"
+          },
+          "caption": ["And main.gd listens to each card."]
+        },
+        {
+          "action": "Run the scene, and play two cards.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-3-s1-2.jpg",
+          "see": "Discard: 2",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Pull a card up only a little, and let go. It has to come back.",
+      "mistakes": [
+        {
+          "problem": "A card slides home while I am pulling it.",
+          "fix": "The mouse has left it for a moment. go_home has to do nothing while held is true."
+        },
+        {
+          "problem": "Another card disappears, with the same name.",
+          "fix": "The played card needs an empty id, so that main.gd knows which one has to go."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does event.relative tell in a mouse movement?",
+      "options": [
+        "How far the mouse has moved since the last event",
+        "Where the mouse is on the screen",
+        "Which card is below the mouse"
+      ],
+      "correct": 0,
+      "explanation": "Adding it to the position lets the card follow.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find _gui_input?",
+      "options": [
+        "Script ▸ card.gd ▸ _gui_input",
+        "Script ▸ goose.gd ▸ hears",
+        "Scene ▸ Ground ▸ Bake NavigationPolygon"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ card.gd ▸ _gui_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In card.gd, add the signal played, and remember whether the card is held. Move it with the mouse.",
+        "Look at the line with 190. Above it, the card is played. Below it, it goes home.",
+        "In fight.gd, write play. The card goes from the hand to the discarded ones.",
+        "In main.gd, listen to each card, and show the fight anew."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In card.gd, add the signal played, and remember whether the card is held. Move it with the mouse. 2. Look at the line with 190. Above it, the card is played. Below it, it goes home. 3. In fight.gd, write play. The card goes from the hand to the discarded ones. 4. In main.gd, listen to each card, and show the fight anew.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-3-s1.zip"
+}

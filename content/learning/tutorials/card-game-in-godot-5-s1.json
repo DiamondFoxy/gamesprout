@@ -1,0 +1,138 @@
+{
+  "id": "card-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Plans of the Thief: Show what will come",
+  "parent": "card-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Write above the fox what it will do next.",
+    "why": "Guessing is not thinking. As soon as players know what comes, each turn becomes a real decision.",
+    "result": "Attacks for 8, above the fox.",
+    "image": "/learning/tasks/card-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Intent",
+      "breadcrumb": [["Scene", "Main", "Intent"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/card-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_label.html",
+      "highlight": [
+        {
+          "label": "Only the rest hurts",
+          "box": [23.83, 69.86, 31.88, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, show the next attack in Intent.",
+          "where": "Script ▸ main.gd ▸ show_fight",
+          "image": "/learning/photo/godot/card-game-in-godot-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Intent.text = \"Attacks for 8\"\n\t$FoeBlock.text = \"Block %d\" % fight.foe_block if fight.foe_block else \"\""
+          },
+          "caption": [
+            "Shall I block, or attack? Nobody can know this without knowing what the fox will do. So show it."
+          ]
+        },
+        {
+          "action": "In fight.gd, give the thief a block, too. hit_foe takes it away first.",
+          "where": "Script ▸ fight.gd ▸ hit_foe",
+          "image": "/learning/photo/godot/card-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hit_foe(damage: int):\n\tvar through := maxi(damage - foe_block, 0)\n\tfoe_block = maxi(foe_block - damage, 0)\n\tfoe_health -= through"
+          },
+          "highlight": [
+            {
+              "label": "Only the rest hurts",
+              "box": [23.83, 69.86, 31.88, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-5-s1-2.jpg",
+          "see": "The attack that stands there really comes.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play one fight with a hand over the sign, and one without. In which one did you think more?",
+      "mistakes": [
+        {
+          "problem": "The sign says 8, and 7 health are lost.",
+          "fix": "Look at your block. It has taken 1."
+        },
+        {
+          "problem": "The text cannot be read.",
+          "fix": "It lies above a bright picture. Move one of them."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do many card games show what the enemy will do?",
+      "options": [
+        "So that players can plan, and not only hope",
+        "So that the enemy is weaker",
+        "Because there is room for it"
+      ],
+      "correct": 0,
+      "explanation": "A loss is fair when you have seen it coming.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Intent?",
+      "options": [
+        "Scene ▸ Main ▸ Intent",
+        "Inspector ▸ Columns",
+        "Script ▸ slot.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Scene ▸ Main ▸ Intent. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, show the next attack in Intent.",
+        "In fight.gd, give the thief a block, too. hit_foe takes it away first.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, show the next attack in Intent. 2. In fight.gd, give the thief a block, too. hit_foe takes it away first. 3. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-5-s1.zip"
+}

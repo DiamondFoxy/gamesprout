@@ -1,0 +1,146 @@
+{
+  "id": "card-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Effects: Cards with two effects",
+  "parent": "card-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Add Hoot, Nest and Dive.",
+    "why": "Simple cards teach the rules. Cards with two effects make players look at their hand and ask: in which order?",
+    "result": "Three cards that change your turn.",
+    "image": "/learning/tasks/card-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "draw",
+      "breadcrumb": [["Script", "cards.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In cards.gd, add the three cards.",
+          "where": "Script ▸ cards.gd ▸ ALL",
+          "image": "/learning/photo/godot/card-game-in-godot-6-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"hoot\": {\"title\": \"Hoot\", \"cost\": 1, \"text\": \"7 damage, draw 1\", \"damage\": 7, \"draw\": 1},\n\t\"nest\": {\"title\": \"Nest\", \"cost\": 2, \"text\": \"10 block, draw 2\", \"block\": 10, \"draw\": 2},\n\t\"dive\": {\"title\": \"Dive\", \"cost\": 1, \"text\": \"15 damage, lose 2\", \"damage\": 15, \"hurt\": 2},"
+          },
+          "caption": [
+            "New cards, with two effects each: Hoot hurts and draws, Nest protects and draws, and Dive hurts both."
+          ]
+        },
+        {
+          "action": "In fight.gd, add a line for each new word. Drawing comes last.",
+          "where": "Script ▸ fight.gd ▸ play",
+          "image": "/learning/photo/godot/card-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\thealth -= data.get(\"hurt\", 0)\n\tdraw(data.get(\"draw\", 0))"
+          },
+          "caption": [
+            "For each new word, play needs one line. Drawing comes last, when the card has left the hand."
+          ]
+        },
+        {
+          "action": "In main.gd, put them into the deck for this test.",
+          "where": "Script ▸ main.gd ▸ deck",
+          "image": "/learning/photo/godot/card-game-in-godot-6-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var deck := [\"peck\", \"peck\", \"feathers\", \"feathers\", \"storm\", \"hoot\", \"nest\", \"dive\"]"
+          },
+          "caption": ["Put the new cards into the deck, only for this test."]
+        },
+        {
+          "action": "Run the scene, and play them.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-6-s1-1.jpg",
+          "see": "Hoot brings a new card at once.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Think of a card that is only good together with another one. Write both down.",
+      "mistakes": [
+        {
+          "problem": "Hoot can draw itself.",
+          "fix": "The card has to leave the hand before draw is called."
+        },
+        {
+          "problem": "Dive does not hurt the owl.",
+          "fix": "The word in cards.gd and the word in play have to be the same."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is it good to play Hoot first in a turn?",
+      "options": [
+        "The new card may change what you do with your acorns",
+        "It gets weaker later",
+        "It costs nothing then"
+      ],
+      "correct": 0,
+      "explanation": "First look at all possibilities, and then decide.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find draw?",
+      "options": [
+        "Script editor ▸ Click left of the line number",
+        "Script ▸ main.gd ▸ connect",
+        "Script ▸ cards.gd ▸ ALL"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ cards.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In cards.gd, add the three cards.",
+        "In fight.gd, add a line for each new word. Drawing comes last.",
+        "In main.gd, put them into the deck for this test.",
+        "Run the scene, and play them."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In cards.gd, add the three cards. 2. In fight.gd, add a line for each new word. Drawing comes last. 3. In main.gd, put them into the deck for this test. 4. Run the scene, and play them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-6-s1.zip"
+}

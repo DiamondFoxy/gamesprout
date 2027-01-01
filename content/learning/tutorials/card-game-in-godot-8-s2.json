@@ -1,0 +1,157 @@
+{
+  "id": "card-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Feeling and Fairness: 500 nights in a second",
+  "parent": "card-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Let a program play, and compare the rewards.",
+    "why": "You cannot feel whether a card is a little too strong. A program that plays 500 nights can measure it.",
+    "result": "A list of cards, with how often each one wins.",
+    "image": "/learning/tasks/card-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Tester",
+      "breadcrumb": [["Scene", "Tester"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/card-game-in-godot-8-s2-1.jpg",
+      "notes": "In our first version, Dive did 9 damage, and made the deck worse: 29 of 100 nights instead of 71. Only the tester has shown it.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_refcounted.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open tester.tscn, and attach a script to Tester. It plays 500 nights for each reward.",
+          "where": "Script ▸ tester.gd ▸ _ready",
+          "image": "/learning/photo/godot/card-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tfor reward in [\"none\", \"hoot\", \"nest\", \"dive\", \"lullaby\", \"storm\"]:\n\t\tvar won := 0\n\t\tfor i in NIGHTS:\n\t\t\tif play_night(reward):\n\t\t\t\twon += 1\n\t\tprint(\"%-8s %d%%\" % [reward, won * 100 / NIGHTS])\n\tget_tree().quit()"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write play_night. It uses the same class Fight as the game.",
+          "where": "Script ▸ tester.gd ▸ play_night",
+          "image": "/learning/photo/godot/card-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func play_night(reward: String) -> bool:\n\tvar main := preload(\"res://main.gd\")\n\tvar deck := [\"peck\", \"peck\", \"peck\", \"peck\", \"feathers\", \"feathers\", \"feathers\", \"feathers\", \"storm\"]\n\tvar health := 40\n\tfor foe in main.FOES:\n\t\tvar fight := Fight.new(deck, health, foe)\n\t\twhile fight.health > 0 and fight.foe_health > 0:\n\t\t\tplay_turn(fight)\n\t\t\tfight.end_turn()\n\t\tif fight.health <= 0:\n\t\t\treturn false\n\t\thealth = fight.health\n\t\tif reward != \"none\":\n\t\t\tdeck.append(reward)\n\treturn true"
+          },
+          "caption": [
+            "play_night goes through all three thieves, and always takes the same reward."
+          ]
+        },
+        {
+          "action": "Write play_turn, a simple player: first the block that is needed, and then the best card.",
+          "where": "Script ▸ tester.gd ▸ play_turn",
+          "image": "/learning/photo/godot/card-game-in-godot-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func play_turn(fight: Fight):\n\t# First the block that is needed, then everything else, the expensive cards first.\n\tfor i in 20:\n\t\tvar move := fight.next_move()\n\t\tvar danger: int = move[1] - fight.block if move[0] == \"attack\" else 0\n\t\tvar best := \"\"\n\t\tvar most := -1\n\t\tfor id in fight.hand:\n\t\t\tvar data: Dictionary = Cards.ALL[id]\n\t\t\tif data.cost > fight.energy or fight.foe_health <= 0:\n\t\t\t\tcontinue\n\t\t\tvar worth: int = data.get(\"damage\", 0) + data.get(\"draw\", 0) * 4 - data.get(\"hurt\", 0)\n\t\t\tworth += mini(data.get(\"block\", 0) + data.get(\"sleep\", 0) * 2, maxi(danger, 0)) * 3\n\t\t\tif worth > most:\n\t\t\t\tmost = worth\n\t\t\t\tbest = id\n\t\tif most <= 0:\n\t\t\treturn\n\t\tfight.play(best)"
+          },
+          "caption": [
+            "play_turn is a simple player: first the block that is needed, and then the best card that can be paid."
+          ]
+        },
+        {
+          "action": "Run this scene with F6, and look at Output.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-8-s2-2.jpg",
+          "see": "none 66%, nest 86% …",
+          "highlight": [
+            {
+              "label": "Results",
+              "box": [22.58, 62.22, 54.77, 31.67]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/card-game-in-godot-8-s2-3.jpg",
+              "caption": ["Run Current Scene"]
+            }
+          ]
+        }
+      ],
+      "check": "Change one number in cards.gd, and run it again. How much does 1 damage more change?",
+      "mistakes": [
+        {
+          "problem": "Every reward is worse than none.",
+          "fix": "Perhaps your tester plays badly. Ours attacked at first when it should have blocked, and good cards looked weak."
+        },
+        {
+          "problem": "The numbers change each time.",
+          "fix": "A little is normal, because the cards are shuffled. Play more nights, and compare only clear differences."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why can the tester play without any picture?",
+      "options": [
+        "The rules are in a class that does not know about pictures",
+        "It is a faster computer",
+        "Godot hides the window"
+      ],
+      "correct": 0,
+      "explanation": "This is the reward for the work in lesson 2.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Tester?",
+      "options": [
+        "Script ▸ main.gd ▸ burst",
+        "Scene ▸ Tester",
+        "Script ▸ goose.gd ▸ patrol"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Scene ▸ Tester. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open tester.tscn, and attach a script to Tester. It plays 500 nights for each reward.",
+        "Write play_night. It uses the same class Fight as the game.",
+        "Write play_turn, a simple player: first the block that is needed, and then the best card.",
+        "Run this scene with F6, and look at Output."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open tester.tscn, and attach a script to Tester. It plays 500 nights for each reward. 2. Write play_night. It uses the same class Fight as the game. 3. Write play_turn, a simple player: first the block that is needed, and then the best card. 4. Run this scene with F6, and look at Output.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-8-s2.zip"
+}

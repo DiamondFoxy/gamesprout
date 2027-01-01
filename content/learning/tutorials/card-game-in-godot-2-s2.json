@@ -1,0 +1,138 @@
+{
+  "id": "card-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Piles and Rising Cards: Cards that rise",
+  "parent": "card-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Let a card come up when the mouse points at it.",
+    "why": "In a fan, each card covers the next one. Instead of making everything smaller, let the one that matters come to the front.",
+    "result": "A card that can be read without a click.",
+    "image": "/learning/tasks/card-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "mouse_entered",
+      "breadcrumb": [["Script", "card.gd", "rise"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_control.html",
+      "highlight": [
+        {
+          "label": "Rise",
+          "box": [23.83, 66.53, 68.44, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In card.gd, connect mouse_entered and mouse_exited.",
+          "where": "Script ▸ card.gd ▸ _ready",
+          "image": "/learning/photo/godot/card-game-in-godot-2-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tmouse_entered.connect(rise)\n\tmouse_exited.connect(go_home)"
+          },
+          "caption": [
+            "Nobody can read a card that is half covered. When the mouse comes, it should rise, and get larger."
+          ]
+        },
+        {
+          "action": "Write rise: to the front, straight, higher and a little larger. go_home does the opposite.",
+          "where": "Script ▸ card.gd ▸ rise",
+          "image": "/learning/photo/godot/card-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func rise():\n\tz_index = 1\n\tvar tween := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)\n\ttween.tween_property(self, \"position\", home + Vector2(0, -60), 0.15)\n\ttween.tween_property(self, \"rotation\", 0.0, 0.15)\n\ttween.tween_property(self, \"scale\", Vector2.ONE * 1.15, 0.15)"
+          },
+          "highlight": [
+            {
+              "label": "Rise",
+              "box": [23.83, 66.53, 68.44, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and go over the cards.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-2-s2-2.jpg",
+          "see": "One card at a time comes up.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Go quickly from left to right. Does every card go home again?",
+      "mistakes": [
+        {
+          "problem": "The card trembles at its lower edge.",
+          "fix": "It rises away from the mouse, and falls back. Let it rise less, or make it larger."
+        },
+        {
+          "problem": "Nothing happens.",
+          "fix": "Something lies on top, and takes the mouse. Its Mouse Filter has to be Ignore."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does z_index = 1 do?",
+      "options": [
+        "It draws this card in front of its neighbors",
+        "It makes the card larger",
+        "It moves the card up"
+      ],
+      "correct": 0,
+      "explanation": "All others have 0, so 1 lies above them.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find mouse_entered?",
+      "options": [
+        "Script ▸ menu.gd",
+        "Script ▸ card.gd ▸ rise",
+        "Scene dock ▸ Sword ▸ + ▸ AudioStreamPlayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ card.gd ▸ rise. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In card.gd, connect mouse_entered and mouse_exited.",
+        "Write rise: to the front, straight, higher and a little larger. go_home does the opposite.",
+        "Run the scene, and go over the cards."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In card.gd, connect mouse_entered and mouse_exited. 2. Write rise: to the front, straight, higher and a little larger. go_home does the opposite. 3. Run the scene, and go over the cards.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-2-s2.zip"
+}

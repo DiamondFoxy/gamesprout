@@ -709,6 +709,23 @@ func act(op: Array):
 			var node_path := RegEx.create_from_string("\\$([\\w/]+)")
 			if question.parse(node_path.sub(op[1], "get_node('$1')", true)) != OK or question.execute([], get_tree().current_scene, false) != true:
 				broken = "not true: " + op[1]
+		"card": # Plays the first card with this name, as a hand would do it. If it is not there, it comes into the hand before.
+			var table = get_tree().current_scene
+			if not op[1] in table.fight.hand:
+				table.fight.hand.append(op[1])
+				table.show_fight()
+				await wait(0.5)
+			for n in table.get_node("Hand").get_child_count():
+				if table.get_node("Hand").get_child(n).id == op[1]:
+					await act(["carry", "Hand:%d" % n, [480, 190]])
+					break
+		"set": # Changes one value of the game, such as fight.foe_health = 6. The subtitle has to say so.
+			var sides: PackedStringArray = op[1].split(" = ")
+			var names: PackedStringArray = sides[0].split(".")
+			var owner_of = get_tree().current_scene
+			for name_of in names.slice(0, -1): owner_of = owner_of.get(name_of)
+			owner_of.set(names[-1], str_to_var(sides[1]))
+			if get_tree().current_scene.has_method("show_fight"): get_tree().current_scene.show_fight()
 		"fast": # The whole game runs this many times as fast. The subtitle has to say so.
 			Engine.time_scale = float(op[1])
 		"race": # Drives along the road with the arrow keys: seconds, and a key that is held in curves, such as Space.

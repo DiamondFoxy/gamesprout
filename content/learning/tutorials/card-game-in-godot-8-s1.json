@@ -1,0 +1,138 @@
+{
+  "id": "card-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Feeling and Fairness: Feel each hit",
+  "parent": "card-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Let numbers fly, and the hurt animal shake.",
+    "why": "Your rules are right already. But players do not read rules, they feel them. A quarter of a second of shaking says more than a bar.",
+    "result": "Hits that you notice without reading.",
+    "image": "/learning/tasks/card-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "create_tween",
+      "breadcrumb": [["Script", "main.gd", "hurt"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "What has changed?",
+          "box": [23.83, 29.86, 53.52, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write hurt: a number that flies away, a shake, and a red moment.",
+          "where": "Script ▸ main.gd ▸ hurt",
+          "image": "/learning/photo/godot/card-game-in-godot-8-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hurt(who: TextureRect, damage: int):\n\tvar number := Label.new()\n\tnumber.text = \"-%d\" % damage\n\tnumber.add_theme_font_size_override(\"font_size\", 40)\n\tnumber.position = who.position + Vector2(50, -10)\n\tadd_child(number)\n\tvar tween := create_tween().set_parallel()\n\ttween.tween_property(number, \"position:y\", number.position.y - 60, 0.7)\n\ttween.tween_property(number, \"modulate:a\", 0.0, 0.7)\n\ttween.chain().tween_callback(number.queue_free)\n\tvar place := who.position\n\tvar shake := create_tween()\n\tfor i in 5:\n\t\tshake.tween_property(who, \"position\", place + Vector2(randf_range(-9, 9), 0), 0.04)\n\tshake.tween_property(who, \"position\", place, 0.04)\n\twho.modulate = Color(1, 0.5, 0.5)\n\tcreate_tween().tween_property(who, \"modulate\", Color.WHITE, 0.3)"
+          },
+          "caption": [
+            "The numbers are right, and it still feels like a table. Each hit needs an answer: a number that flies away, a shake, and a red moment."
+          ]
+        },
+        {
+          "action": "In play and in end_turn, compare the health before and after. Call hurt only when something was lost.",
+          "where": "Script ▸ main.gd ▸ play",
+          "image": "/learning/photo/godot/card-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func play(card):\n\tvar before := fight.foe_health\n\tif not fight.play(card.id):\n\t\tcard.go_home()\n\t\treturn\n\tcard.id = \"\" # This one has to go, and not another one with the same name.\n\tif fight.foe_health < before:\n\t\thurt($Foe, before - fight.foe_health)\n\tshow_fight()\n\tlook_for_end()"
+          },
+          "highlight": [
+            {
+              "label": "What has changed?",
+              "box": [23.83, 29.86, 53.52, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-8-s1-2.jpg",
+          "see": "-6 flies away above the fox.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the shake grow with the damage. A storm should feel different from a peck.",
+      "mistakes": [
+        {
+          "problem": "The fox wanders across the screen.",
+          "fix": "The last step of the shake has to bring it back to its place."
+        },
+        {
+          "problem": "The numbers stay for ever, and nobody sees them.",
+          "fix": "queue_free has to come at the end of the tween."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The block was strong enough, and no health was lost. What should be shown?",
+      "options": [
+        "No red number, because nobody was hurt",
+        "-0 in red",
+        "The same shake as always"
+      ],
+      "correct": 0,
+      "explanation": "An answer has to fit to what has happened.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find create_tween?",
+      "options": [
+        "Shader Editor ▸ ring.gdshader ▸ fragment",
+        "Script ▸ main.gd ▸ hurt",
+        "Script ▸ main.gd ▸ burst"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ hurt. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write hurt: a number that flies away, a shake, and a red moment.",
+        "In play and in end_turn, compare the health before and after. Call hurt only when something was lost.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write hurt: a number that flies away, a shake, and a red moment. 2. In play and in end_turn, compare the health before and after. Call hurt only when something was lost. 3. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-8-s1.zip"
+}

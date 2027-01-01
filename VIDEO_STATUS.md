@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 852   |
-| Recorded task videos                             | 828   |
-| Checked task videos                              | 828   |
+| Tasks                                            | 868   |
+| Recorded task videos                             | 844   |
+| Checked task videos                              | 844   |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -842,6 +842,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `racing-game-in-godot-7-s2`: Slide and Turbo: Turbo on the road (63 s)
 - `racing-game-in-godot-8-s1`: Ghost and Finish: Against yourself (62 s)
 - `racing-game-in-godot-8-s2`: Ghost and Finish: The finish (82 s)
+- `card-game-in-godot-1-s1`: Cards and a Fan: One card (79 s)
+- `card-game-in-godot-1-s2`: Cards and a Fan: A hand like a fan (71 s)
+- `card-game-in-godot-2-s1`: Piles and Rising Cards: Draw, discard, shuffle (88 s)
+- `card-game-in-godot-2-s2`: Piles and Rising Cards: Cards that rise (47 s)
+- `card-game-in-godot-3-s1`: Pull and Pay: Pull to play (80 s)
+- `card-game-in-godot-3-s2`: Pull and Pay: Three acorns (54 s)
+- `card-game-in-godot-4-s1`: Fight: Damage and block (86 s)
+- `card-game-in-godot-4-s2`: Fight: The thief strikes back (70 s)
+- `card-game-in-godot-5-s1`: Plans of the Thief: Show what will come (54 s)
+- `card-game-in-godot-5-s2`: Plans of the Thief: A list of moves (63 s)
+- `card-game-in-godot-6-s1`: Effects: Cards with two effects (73 s)
+- `card-game-in-godot-6-s2`: Effects: A sleepy thief (68 s)
+- `card-game-in-godot-7-s1`: A Deck That Grows: One of three (81 s)
+- `card-game-in-godot-7-s2`: A Deck That Grows: Three nights (84 s)
+- `card-game-in-godot-8-s1`: Feeling and Fairness: Feel each hit (75 s)
+- `card-game-in-godot-8-s2`: Feeling and Fairness: 500 nights in a second (94 s)
 
 ## Recorded, but not complete
 

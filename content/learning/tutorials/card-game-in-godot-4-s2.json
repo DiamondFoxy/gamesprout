@@ -1,0 +1,147 @@
+{
+  "id": "card-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Fight: The thief strikes back",
+  "parent": "card-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "End a turn: the fox attacks, and five new cards come.",
+    "why": "Without an answer, it is no fight. The change between your turn and the other one gives the game its rhythm.",
+    "result": "Turn after turn, until somebody gives up.",
+    "image": "/learning/tasks/card-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "end_turn",
+      "breadcrumb": [["Script", "fight.gd", "end_turn"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Block comes first",
+          "box": [23.83, 73.19, 25.78, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In fight.gd, write end_turn: cards away, the thief acts, and a new hand.",
+          "where": "Script ▸ fight.gd ▸ end_turn",
+          "image": "/learning/photo/godot/card-game-in-godot-4-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func end_turn():\n\tdiscard_pile.append_array(hand)\n\thand.clear()\n\tif foe_health > 0:\n\t\tfoe_acts()\n\tblock = 0\n\tenergy = 3\n\tdraw(HAND)"
+          },
+          "caption": [
+            "The thief strikes back. At the end of a turn, all cards go away, the fox acts, and five new cards come."
+          ]
+        },
+        {
+          "action": "Write foe_acts. Block takes the damage first.",
+          "where": "Script ▸ fight.gd ▸ foe_acts",
+          "image": "/learning/photo/godot/card-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func foe_acts():\n\tvar damage := 8\n\t# Block takes the damage first.\n\thealth -= maxi(damage - block, 0)"
+          },
+          "highlight": [
+            {
+              "label": "Block comes first",
+              "box": [23.83, 73.19, 25.78, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, connect the button End turn.",
+          "where": "Script ▸ main.gd ▸ end_turn",
+          "image": "/learning/photo/godot/card-game-in-godot-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func end_turn():\n\tfight.end_turn()\n\tfor card in $Hand.get_children():\n\t\tcard.id = \"\"\n\tshow_fight()\n\tlook_for_end()"
+          },
+          "caption": [
+            "The button End turn is ready in the scene. main.gd connects it."
+          ]
+        },
+        {
+          "action": "Run the scene, and play two turns.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-4-s2-2.jpg",
+          "see": "The owl loses 8, or less with Feathers.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Leave out the line block = 0. Play five turns. Why do most games take the block away?",
+      "mistakes": [
+        {
+          "problem": "The owl gets healthier when the block is large.",
+          "fix": "maxi(damage - block, 0) is needed. Otherwise, the damage becomes negative."
+        },
+        {
+          "problem": "No new cards come.",
+          "fix": "draw(HAND) has to be the last line of end_turn."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The owl has 5 block, and the fox attacks with 8. How much health is lost?",
+      "options": ["3", "8", "5"],
+      "correct": 0,
+      "explanation": "The block takes 5, and the rest gets through.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find end_turn?",
+      "options": [
+        "Script ▸ fight.gd ▸ end_turn",
+        "Scene dock ▸ Main ▸ + ▸ PinJoint2D",
+        "Script ▸ hero.gd ▸ get_slide_collision"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ fight.gd ▸ end_turn. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In fight.gd, write end_turn: cards away, the thief acts, and a new hand.",
+        "Write foe_acts. Block takes the damage first.",
+        "In main.gd, connect the button End turn.",
+        "Run the scene, and play two turns."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In fight.gd, write end_turn: cards away, the thief acts, and a new hand. 2. Write foe_acts. Block takes the damage first. 3. In main.gd, connect the button End turn. 4. Run the scene, and play two turns.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-4-s2.zip"
+}

@@ -1,0 +1,56 @@
+intro: Night Watch is a small card game: an owl defends her nest against a marten, a fox and a badger, with a deck that grows after each fight. In this course, you build all of it in Godot: cards made from data, a hand like a fan, pulling to play, energy, block, thieves who show their plans, rewards, and a program that plays 500 nights to check whether your cards are fair.
+learn: Make any number of cards from one scene and a list of data | Arrange, raise and pull cards, so that they feel like real ones | Keep the rules in a class of their own, apart from all pictures | Build turns with energy, damage, block and effects that last | Let enemies follow a plan, and show it to the player | Balance cards with a program that plays hundreds of fights
+need: Godot 4.3 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have written functions, signals and dictionaries
+# Cards and piles | 1-2 | dictionary | dictionary, instance, tween
+what: A card is a frame that is filled with data. A hand is a fan of cards. The rules live in a class of their own, with three piles.
+when: Write cards as data from the very first one. Separate the rules before you have many of them.
+how: Give each card a home, and let it slide there. Shuffle a copy of the deck. Let the card under the mouse come to the front.
+stuck: All cards on one spot? Divide by 2.0. Cards turn around a corner? Set Pivot Offset. The deck gets smaller? Use duplicate.
+fast: A new card is one line in cards.gd.
+sum: Data makes many cards cheap | A fan shows all cards | Rules do not need pictures
+work: Write down five cards for your own game on paper, each with one short sentence.
+# Playing and fighting | 3-4 | core-loop | core-loop, drag, health-bar
+what: Cards are pulled up to be played. Three acorns limit each turn. Damage and block change the health, and the thief strikes back.
+when: Add a limit as soon as cards can be played. Two effects are enough for the first fight.
+how: Let the rules say whether a card was played. Read effects with get, so that a card needs only the words it uses.
+stuck: A card slides away while you pull? go_home must wait. Health grows? Use maxi against negative damage.
+fast: Draw and shuffle work for any number of cards.
+sum: Limits make choices | The rules decide, and the picture asks | Block is for one turn
+work: Play a real card game for ten minutes. What is its energy, and what limits a turn?
+# Plans and effects | 5-6 | telegraph | telegraph, modulo, balancing
+what: The thief follows a list of moves, and shows the next one. Cards can draw, hurt their owner, or make the thief sleepy for some turns.
+when: Show the plan of the enemy as soon as there is more than one possible move. Add effects that last when single turns are fun.
+how: Ask one function for the next move, in the rules and in the picture. Make lasting effects smaller after each turn.
+stuck: The sign is wrong? Two places work it out in two ways. An effect never ends? It has to get smaller in foe_acts.
+fast: A new enemy is a list of moves.
+sum: Show what will come | One fact has one place | Effects that last are plans
+work: Write a thief for your game with four moves. Which cards would beat it?
+# A deck of your own | 7-8 | difficulty-curve | loot-table, feedback, playtest
+what: After each victory, one of three cards joins the deck. Three thieves come in three nights. A tester plays hundreds of nights, and compares the cards.
+when: Measure before you add more cards. Add numbers and shakes when the rules are right.
+how: Keep the health from fight to fight. Answer only to real damage. Change one number, and measure again.
+stuck: Hidden cards in the next fight? Make them new. Good cards look bad? Look at how your tester plays.
+fast: The same class Fight works in the game and in the tester.
+sum: Choices make the deck your own | Feeling comes after the rules | Measure, and do not guess
+work: Let two people play three nights. Which cards did they take, and why?
+? You need 50 different cards. What do you make? | One scene, and 50 lines of data | 50 scenes | 50 scripts | The scene is the frame, and the data fills it. | 1
+? Seven cards lie in a fan. Which side has the first one? | -3 | 1 | 0 | The middle one has 0, and there are three on each side. | 1
+? The draw pile is empty, and a card should be drawn. What happens? | The discarded cards are shuffled, and become the new pile | The game is over, because nobody can draw any more | The hand gets smaller for ever | So every card comes back. | 2
+? Why does fight.gd not change any picture? | So that it can be used and tested alone | Because changing pictures takes too much time | Scripts cannot do both | The tester uses the same rules without a screen. | 2
+? A card is pulled up a little, and let go. What should happen? | It slides back into the hand | It is played, because it was touched | It goes to the discarded cards | Changing your mind must cost nothing. | 3
+? You have 1 acorn, and play a card for 2. What should the rules do? | Say no, and change nothing | Play it, and go down to minus 1 acorn | Take the last acorn, and keep the card | Check first, and then change something. | 3
+? The owl has 10 block, and is attacked with 6. How much health is lost? | 0 | 6 | 4 | The block is strong enough. | 4
+? What does get("draw", 0) give for a card that does not draw? | 0 | An error | 1 | The second value is used when the word is missing. | 4
+? The fox shows Attacks for 13. What does the player gain? | They can decide between block and attack | They get one more acorn for this turn | The next attack does less damage | This is the reason why plans are shown. | 5
+? A thief has 3 moves, and it is turn 6, counted from 0. Which one comes? | The first one | The third one | The sixth one | 6 % 3 is 0. | 5
+? An effect should last for three turns. What is needed? | A number that gets smaller after each turn | Three cards with the same name in the deck | A longer animation | At 0, it is over. | 6
+? Two effects stand on one card. Where are they written? | In the data of this card | In a new scene that is made for it | In the button | play reads all words that it knows. | 6
+? After a victory, players choose one of three cards. Why not all three? | A choice makes the deck their own | There is no room for three cards on the screen | The cards are too strong | And a deck of everything has no plan. | 7
+? The health stays between the fights. Which question does this bring? | How much may this victory cost? | How many cards does the next thief have? | Which card is the prettiest? | A careless win hurts later. | 7
+? A number flies away when somebody is hit. What is this for? | Players feel what has happened, without reading | It makes the next hit stronger than the last one | It counts the turns | Feedback answers each action. | 8
+? A tester says: with this card, 99 of 100 nights are won. What do you think? | The card is too strong, because nobody would choose another one | The card is perfect, because everybody who takes it will be happy | The tester is broken | A good choice has more than one good answer. | 8
+project: Your own card game | card-game-in-godot-8-s2
+brief: Build a card game of your own, with your own place: cooks in a kitchen, wizards in a library, or two snowmen. One whole game should take between five and ten minutes. Let two people play it, and change one thing because of what you saw.
+must: At least ten cards, all as data | A hand that can be read and played with the mouse | A limit for each turn, and cards with different prices | Damage, protection, and one effect that lasts | Three enemies with plans that are shown | A choice of new cards after each victory | A win, a loss and a new start | An answer to each hit | A tester, and its results for every reward | One change that you made because of your two players
+extra: A card that can be improved | A shop between the nights | A way with a choice between two thieves

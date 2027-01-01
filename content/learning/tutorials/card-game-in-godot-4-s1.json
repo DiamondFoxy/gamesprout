@@ -1,0 +1,147 @@
+{
+  "id": "card-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Fight: Damage and block",
+  "parent": "card-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let cards do something, with a word and a number.",
+    "why": "With two small effects, you have the whole question of such games: do I hurt the other one, or protect myself?",
+    "result": "Two bars that change.",
+    "image": "/learning/tasks/card-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "data.get",
+      "breadcrumb": [["Script", "fight.gd", "play"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Effects",
+          "box": [23.83, 79.86, 27.11, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In cards.gd, add what each card does.",
+          "where": "Script ▸ cards.gd ▸ ALL",
+          "image": "/learning/photo/godot/card-game-in-godot-4-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ALL := {\n\t\"peck\": {\"title\": \"Peck\", \"cost\": 1, \"text\": \"6 damage\", \"damage\": 6},"
+          },
+          "caption": [
+            "Now the cards get an effect. In cards.gd, each one says what it does, with a word and a number."
+          ]
+        },
+        {
+          "action": "In fight.gd, add the health of both, and the block. play reads the effects.",
+          "where": "Script ▸ fight.gd ▸ play",
+          "image": "/learning/photo/godot/card-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfoe_health -= data.get(\"damage\", 0)\n\tblock += data.get(\"block\", 0)"
+          },
+          "highlight": [
+            {
+              "label": "Effects",
+              "box": [23.83, 79.86, 27.11, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, show the bars, and look after each card whether the fight is over.",
+          "where": "Script ▸ main.gd ▸ look_for_end",
+          "image": "/learning/photo/godot/card-game-in-godot-4-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func look_for_end():\n\tif fight.foe_health <= 0:\n\t\tfinish(\"The thief runs away!\")\n\telif fight.health <= 0:\n\t\tfinish(\"The eggs are gone\")"
+          },
+          "caption": [
+            "main.gd shows the bars, and looks whether somebody has won."
+          ]
+        },
+        {
+          "action": "Run the scene, and play three cards.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-4-s1-2.jpg",
+          "see": "The red bar gets shorter.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a card that does both: 4 damage and 3 block. You need only one line.",
+      "mistakes": [
+        {
+          "problem": "Error: Invalid access to key damage.",
+          "fix": "Feathers has no damage. data.get(\"damage\", 0) gives 0 then."
+        },
+        {
+          "problem": "The bar does not move.",
+          "fix": "max_value of the bar has to fit to the health."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is data.get(\"block\", 0) for the card Peck?",
+      "options": ["0", "6", "An error"],
+      "correct": 0,
+      "explanation": "Peck has no block, so the second value is the answer.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find data.get?",
+      "options": [
+        "Script ▸ fight.gd ▸ play",
+        "Inspector ▸ RigidBody2D ▸ Solver ▸ Contact Monitor",
+        "Scene dock ▸ Main ▸ + ▸ PinJoint2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ fight.gd ▸ play. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In cards.gd, add what each card does.",
+        "In fight.gd, add the health of both, and the block. play reads the effects.",
+        "In main.gd, show the bars, and look after each card whether the fight is over.",
+        "Run the scene, and play three cards."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In cards.gd, add what each card does. 2. In fight.gd, add the health of both, and the block. play reads the effects. 3. In main.gd, show the bars, and look after each card whether the fight is over. 4. Run the scene, and play three cards.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-4-s1.zip"
+}

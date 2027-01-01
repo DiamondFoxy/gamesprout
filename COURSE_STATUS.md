@@ -6,14 +6,14 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 
 | What                                          | Now  | Goal              |
 | --------------------------------------------- | ---- | ----------------- |
-| **Complete courses**                          | 49   | 100 to 150        |
-| All courses that can be learned               | 50   |                   |
-| Lessons in the courses                        | 418  |                   |
+| **Complete courses**                          | 50   | 100 to 150        |
+| All courses that can be learned               | 51   |                   |
+| Lessons in the courses                        | 426  |                   |
 | Chapter sections                              | 16   |                   |
-| Tasks (guided tutorials and chapter sections) | 852  | about 1,200       |
-| Task videos                                   | 828  | one for each task |
+| Tasks (guided tutorials and chapter sections) | 868  | about 1,200       |
+| Task videos                                   | 844  | one for each task |
 | Glossary terms                                | 594  | 500               |
-| Engine and software pictures                  | 6243 |                   |
+| Engine and software pictures                  | 6306 |                   |
 
 ## By category
 
@@ -23,7 +23,7 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Programming                    | 6        | 6   | 16   | **C# for Game Developers**, **Roguelike Dungeons**, **Inventory & Crafting**, **Mobile Game Development**, **Enemy AI & Behavior Trees**, **Build Your Own Engine** |
 | Unity                          | 2        | 2   | 9    | **Unity 2D Starter Path**, **Unity 3D Third-Person Game**                                                                                                           |
 | Unreal Engine                  | 0        | 1   | 9    | Unreal Engine 5 Blueprints                                                                                                                                          |
-| Godot                          | 5        | 5   | 10   | **Godot 4 Fundamentals**, **GDScript for Beginners**, **3D Adventure in Godot**, **Tower Defense in Godot**, **Racing Game in Godot**                               |
+| Godot                          | 6        | 6   | 10   | **Godot 4 Fundamentals**, **GDScript for Beginners**, **3D Adventure in Godot**, **Tower Defense in Godot**, **Card Game in Godot**, **Racing Game in Godot**       |
 | Roblox Studio                  | 2        | 2   | 10   | **Roblox Studio Starter**, **Luau for Beginners**                                                                                                                   |
 | GameMaker                      | 1        | 1   | 8    | **GameMaker Starter**                                                                                                                                               |
 | Clickteam Fusion 2.5           | 1        | 1   | 8    | **Clickteam Fusion Starter**                                                                                                                                        |
@@ -39,4 +39,4 @@ A course is **complete** when it has all parts of section 3 of the brief: an int
 | Publishing and marketing       | 3        | 3   | 4    | **Publishing & Monetization**, **Your First Game Jam**, **Building a Game Dev Portfolio**                                                                           |
 | Subtitles and accessibility    | 1        | 1   | 3    | **Subtitles in Godot**                                                                                                                                              |
 | Visual Studio Code             | 1        | 1   | 2    | **Visual Studio Code for Games**                                                                                                                                    |
-| **Total**                      | 49       | 50  | 152  |                                                                                                                                                                     |
+| **Total**                      | 50       | 51  | 152  |                                                                                                                                                                     |

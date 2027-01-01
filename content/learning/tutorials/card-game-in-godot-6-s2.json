@@ -1,0 +1,149 @@
+{
+  "id": "card-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Effects: A sleepy thief",
+  "parent": "card-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Add an effect that lasts for several turns.",
+    "why": "Damage counts now. An effect that stays is a plan for later, and this makes a turn larger than itself.",
+    "result": "Weaker attacks, and a number that gets smaller.",
+    "image": "/learning/tasks/card-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "sleep",
+      "breadcrumb": [["Script", "fight.gd", "next_move"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/card-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Weaker attacks",
+          "box": [23.83, 39.86, 35.23, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In cards.gd, add Lullaby.",
+          "where": "Script ▸ cards.gd ▸ ALL",
+          "image": "/learning/photo/godot/card-game-in-godot-6-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"lullaby\": {\"title\": \"Lullaby\", \"cost\": 1, \"text\": \"3 sleep\", \"sleep\": 3},"
+          },
+          "caption": [
+            "Lullaby does not hurt. It makes the thief sleepy: as long as it lasts, all attacks are weaker."
+          ]
+        },
+        {
+          "action": "In fight.gd, take sleep off each attack in next_move, and make it smaller by 1 after each turn.",
+          "where": "Script ▸ fight.gd ▸ next_move",
+          "image": "/learning/photo/godot/card-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func next_move() -> Array:\n\tvar move: Array = moves[turn % moves.size()]\n\tif move[0] == \"attack\":\n\t\treturn [\"attack\", maxi(move[1] - sleep, 0)]\n\treturn move\n\nfunc foe_acts():\n\tvar move := next_move()\n\tfoe_block = 0\n\tif move[0] == \"attack\":\n\t\thealth -= maxi(move[1] - block, 0)\n\telse:\n\t\tfoe_block = move[1]\n\tsleep = maxi(sleep - 1, 0)"
+          },
+          "highlight": [
+            {
+              "label": "Weaker attacks",
+              "box": [23.83, 39.86, 35.23, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, show it, and put a Lullaby into the deck.",
+          "where": "Script ▸ main.gd ▸ show_fight",
+          "image": "/learning/photo/godot/card-game-in-godot-6-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Sleep.text = \"Sleep %d\" % fight.sleep if fight.sleep else \"\""
+          },
+          "caption": ["Show it, and put a lullaby into the deck."]
+        },
+        {
+          "action": "Run the scene, and play Lullaby.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/card-game-in-godot-6-s2-2.jpg",
+          "see": "Attacks for 4 instead of 7, at once.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play two lullabies in one turn. Is the effect too strong? Which number would you change?",
+      "mistakes": [
+        {
+          "problem": "The sign above the fox does not change.",
+          "fix": "sleep has to be taken off in next_move, and not in foe_acts."
+        },
+        {
+          "problem": "The fox sleeps for ever.",
+          "fix": "The line that makes sleep smaller is missing at the end of foe_acts."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Sleep is 3, and the attack is 2. What happens?",
+      "options": [
+        "The attack does 0 damage",
+        "The owl gets 1 health",
+        "The fox loses 1 health"
+      ],
+      "correct": 0,
+      "explanation": "maxi keeps the number from going below 0.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find sleep?",
+      "options": [
+        "Script ▸ main.gd ▸ connect",
+        "Script ▸ main.gd ▸ _on_hole_entered",
+        "Script ▸ fight.gd ▸ next_move"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ fight.gd ▸ next_move. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In cards.gd, add Lullaby.",
+        "In fight.gd, take sleep off each attack in next_move, and make it smaller by 1 after each turn.",
+        "In main.gd, show it, and put a Lullaby into the deck.",
+        "Run the scene, and play Lullaby."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In cards.gd, add Lullaby. 2. In fight.gd, take sleep off each attack in next_move, and make it smaller by 1 after each turn. 3. In main.gd, show it, and put a Lullaby into the deck. 4. Run the scene, and play Lullaby.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/card-game-in-godot-6-s2.zip"
+}
