@@ -1,0 +1,138 @@
+{
+  "id": "tower-defense-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Fast and Fair: Three times as fast",
+  "parent": "tower-defense-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Add a button that makes the whole game faster.",
+    "why": "When the plan stands, waiting is no fun. Nearly every game of this kind has this button, and players miss it at once when it is not there.",
+    "result": "A garden in fast motion.",
+    "image": "/learning/tasks/tower-defense-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Engine.time_scale",
+      "breadcrumb": [["Script", "main.gd", "_ready"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tower-defense-in-godot-8-s1-step3.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_engine.html"
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at Fast. Toggle Mode is on, so it stays pressed.",
+          "where": "Inspector ▸ Toggle Mode",
+          "image": "/learning/photo/godot/tower-defense-in-godot-8-s1-step1.jpg",
+          "caption": [
+            "When the plan stands, waiting is boring. The button Fast is a toggle: it stays pressed."
+          ]
+        },
+        {
+          "action": "In main.gd, connect toggled. It tells whether the button is pressed now.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/tower-defense-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Fast.toggled.connect(func(on): Engine.time_scale = 3.0 if on else 1.0)"
+          },
+          "caption": [
+            "Engine.time_scale makes the whole game faster, because every movement counts with delta."
+          ]
+        },
+        {
+          "action": "Set the speed back before a new round.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/tower-defense-in-godot-8-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tEngine.time_scale = 1.0"
+          },
+          "caption": [
+            "A new round has to begin with the usual speed. time_scale belongs to the program, and not to the scene."
+          ]
+        },
+        {
+          "action": "Run the scene, start a wave, and press Fast.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-8-s1-1.jpg",
+          "see": "Snails, pebbles and pauses are all three times as fast.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 20 instead of 3. Do the frogs still hit everything?",
+      "mistakes": [
+        {
+          "problem": "Only some things get faster.",
+          "fix": "Whatever does not count with delta keeps its speed. Look for a number without delta."
+        },
+        {
+          "problem": "The new round is fast, but the button is not pressed.",
+          "fix": "time_scale belongs to the program, and stays when the scene is loaded again."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does one line make snails, pebbles and pauses faster?",
+      "options": [
+        "All of them count with the same time",
+        "They are in the same group",
+        "The button calls each of them"
+      ],
+      "correct": 0,
+      "explanation": "Engine.time_scale changes delta and all timers.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Engine.time_scale?",
+      "options": [
+        "Skeleton3D ▸ Motion Scale",
+        "GeometryInstance3D ▸ Geometry ▸ LOD Bias",
+        "Script ▸ main.gd ▸ _ready"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ _ready. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at Fast. Toggle Mode is on, so it stays pressed.",
+        "In main.gd, connect toggled. It tells whether the button is pressed now.",
+        "Set the speed back before a new round.",
+        "Run the scene, start a wave, and press Fast."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at Fast. Toggle Mode is on, so it stays pressed. 2. In main.gd, connect toggled. It tells whether the button is pressed now. 3. Set the speed back before a new round. 4. Run the scene, start a wave, and press Fast.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-8-s1.zip"
+}

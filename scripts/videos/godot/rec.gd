@@ -24,11 +24,19 @@ var shading := false
 var added := false # Shift is held for a click.
 var scrolled: TreeItem
 
+## A finished job keeps its picture until somebody asks for it. So ask at once.
+func let_go():
+	jobs = jobs.filter(func(job):
+		if not WorkerThreadPool.is_task_completed(job): return true
+		WorkerThreadPool.wait_for_task_completion(job)
+		return false)
+
 ## Keeps the picture that the editor just drew, about 30 times a second.
 func film():
 	var t := Time.get_unix_time_from_system()
 	if not filming or t - last_frame < 0.031: return
 	last_frame = t
+	let_go()
 	var im := root.get_texture().get_image()
 	var file := "%s-frames/e-%.3f.jpg" % [out, t]
 	# With HDR 2D the editor keeps its colors in another form.
@@ -36,7 +44,7 @@ func film():
 	jobs.append(WorkerThreadPool.add_task(func():
 		if linear: im.linear_to_srgb()
 		im.convert(Image.FORMAT_RGB8)
-		im.save_jpg(file, 0.92)))
+		im.save_jpg(file, 0.92), true))
 
 ## Remembers a place for a picture of this step. The mouse is not there yet.
 func mark(area: Rect2, label: String):
@@ -441,7 +449,9 @@ func game(op: Array, second := false):
 	f.close()
 	for i in 1600:
 		await wait(0.05)
-		if FileAccess.file_exists(done) and FileAccess.get_file_as_string(done) == str(number): return
+		var answer := FileAccess.get_file_as_string(done) if FileAccess.file_exists(done) else ""
+		if answer == str(number): return
+		if answer.begins_with("broken"): await fail(answer)
 		if not EditorInterface.is_playing_scene(): break
 	await fail("the game did not answer")
 

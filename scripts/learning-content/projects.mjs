@@ -32,6 +32,7 @@ import * as bakery from "./bakery.mjs";
 import * as geese from "./geese.mjs";
 import * as jam from "./jam.mjs";
 import * as forest from "./forest.mjs";
+import * as snails from "./snails.mjs";
 import * as rogue from "./roguelike.mjs";
 import * as multiplayer from "./multiplayer.mjs";
 import * as physics from "./physics.mjs";
@@ -164,6 +165,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["mobile-game-development", mobile],
   ["your-first-game-jam", jam],
   ["3d-adventure-in-godot", forest],
+  ["tower-defense-in-godot", snails],
   ["game-audio-basics", bakery],
   ["enemy-ai-behavior-trees", geese],
   ["physics-in-godot", physics],

@@ -56,9 +56,10 @@ func _ready():
 		while done == null: # The editor may be reading it.
 			done = FileAccess.open(ask.replace("/ask", "/done"), FileAccess.WRITE)
 			if done == null: await wait(0.02)
-		done.store_string(str(last))
+		done.store_string("broken: " + broken if broken else str(last))
 		done.close()
 
+var broken := ""
 ## The editor may still be writing it. parse_string would report that as an error.
 func read_ask() -> Dictionary:
 	var json := JSON.new()
@@ -71,6 +72,14 @@ func film():
 	if t - last_frame < 0.031: return
 	keep_picture(t, get_window().get_texture().get_image())
 
+## A finished job keeps its picture until somebody asks for it. So ask at once.
+func let_go():
+	jobs = jobs.filter(func(job):
+		if not WorkerThreadPool.is_task_completed(job): return true
+		WorkerThreadPool.wait_for_task_completion(job)
+		return false)
+
+var jobs := []
 var last_picture: Image
 func keep_picture(t: float, im: Image):
 	last_frame = t
@@ -79,11 +88,12 @@ func keep_picture(t: float, im: Image):
 	var linear := get_viewport().use_hdr_2d
 	if first_size == Vector2i.ZERO: first_size = im.get_size()
 	im = im.duplicate()
-	WorkerThreadPool.add_task(func():
+	let_go()
+	jobs.append(WorkerThreadPool.add_task(func():
 		if linear: im.linear_to_srgb()
 		var kept := im if im.get_size() == first_size else framed(im)
 		kept.convert(Image.FORMAT_RGB8)
-		kept.save_jpg(file, 0.92))
+		kept.save_jpg(file, 0.92), true))
 
 var first_size := Vector2i.ZERO
 ## A window with another shape, in the middle of a picture as large as the first ones.
@@ -690,6 +700,13 @@ func act(op: Array):
 					await wait(0.1)
 					press(word, false)
 					await wait(0.2)
+		"is": # Something that must be true in the scene of the game, such as leaves < 10. If not, the recording fails.
+			var question := Expression.new()
+			var node_path := RegEx.create_from_string("\\$([\\w/]+)")
+			if question.parse(node_path.sub(op[1], "get_node('$1')", true)) != OK or question.execute([], get_tree().current_scene, false) != true:
+				broken = "not true: " + op[1]
+		"fast": # The whole game runs this many times as fast. The subtitle has to say so.
+			Engine.time_scale = float(op[1])
 		"meet": # Lets the bear catch Moss.
 			var forest = get_tree().current_scene
 			for n in 80:

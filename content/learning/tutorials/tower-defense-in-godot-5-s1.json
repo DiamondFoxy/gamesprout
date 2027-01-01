@@ -1,0 +1,159 @@
+{
+  "id": "tower-defense-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Water and Bees: Water slows them down",
+  "parent": "tower-defense-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Add a second tower that helps the others.",
+    "why": "A tower that does no harm is a real choice. It is useless alone, and strong in a team.",
+    "result": "Blue, slow snails, and two buttons.",
+    "image": "/learning/tasks/tower-defense-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "way",
+      "breadcrumb": [["Inspector", "Sprinkler", "Way"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/tower-defense-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_exports.html",
+      "highlight": [
+        {
+          "label": "Way",
+          "box": [88.28, 43.19, 10.39, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In snail.gd, count the seconds for which it stays slow.",
+          "where": "Script ▸ snail.gd ▸ _process",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tslow -= delta\n\t$Look.modulate = Color.SKY_BLUE if slow > 0.0 else Color.WHITE\n\tprogress += speed * (0.45 if slow > 0.0 else 1.0) * delta"
+          },
+          "caption": [
+            "Water does not hurt snails, but it makes them slow. The snail counts the seconds itself, and gets blue."
+          ]
+        },
+        {
+          "action": "In tower.gd, add way, a function near for all snails in reach, and the water. _draw shows a ring.",
+          "where": "Script ▸ tower.gd ▸ shoot",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif way == \"water\":\n\t\tring = 1.0\n\t\tfor snail in near():\n\t\t\tsnail.slow = 1.5\n\t\treturn"
+          },
+          "caption": [
+            "One script for all towers: way says what a tower does. near finds all snails in its reach, and a ring shows the water."
+          ]
+        },
+        {
+          "action": "Open sprinkler.tscn, and set Way to water.",
+          "where": "Inspector ▸ Way",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Way",
+              "box": [88.28, 43.19, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, keep all towers in a dictionary, and let two buttons choose.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func choose(kind: String):\n\tchosen = kind"
+          },
+          "caption": [
+            "In main.gd, a dictionary knows the towers, and two buttons choose one of them."
+          ]
+        },
+        {
+          "action": "Run the scene, and build a sprinkler. Then start a wave.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s1-2.jpg",
+          "see": "Snails turn blue, and need twice the time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Put a frog beside the sprinkler, and then far away from it. Count the hits.",
+      "mistakes": [
+        {
+          "problem": "The sprinkler throws pebbles.",
+          "fix": "Way is still pebble. Set it in sprinkler.tscn, and save the scene."
+        },
+        {
+          "problem": "Snails stay slow for ever.",
+          "fix": "slow -= delta is missing in _process of the snail."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the snail count its slow seconds itself?",
+      "options": [
+        "Then every tower can make it slow, and none has to remember it",
+        "Towers cannot count",
+        "It would be blue otherwise"
+      ],
+      "correct": 0,
+      "explanation": "Each thing keeps its own state. This saves many connections between things.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find way?",
+      "options": [
+        "Inspector ▸ Sprinkler ▸ Way",
+        "Import dock ▸ Compress ▸ Mode",
+        "Script ▸ treasure.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Inspector ▸ Sprinkler ▸ Way. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In snail.gd, count the seconds for which it stays slow.",
+        "In tower.gd, add way, a function near for all snails in reach, and the water. _draw shows a ring.",
+        "Open sprinkler.tscn, and set Way to water.",
+        "In main.gd, keep all towers in a dictionary, and let two buttons choose."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In snail.gd, count the seconds for which it stays slow. 2. In tower.gd, add way, a function near for all snails in reach, and the water. _draw shows a ring. 3. Open sprinkler.tscn, and set Way to water. 4. In main.gd, keep all towers in a dictionary, and let two buttons choose.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-5-s1.zip"
+}

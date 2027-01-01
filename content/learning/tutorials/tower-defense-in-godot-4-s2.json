@@ -1,0 +1,158 @@
+{
+  "id": "tower-defense-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Waves: Start, win and lose",
+  "parent": "tower-defense-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let the player start each wave, and give the game an end.",
+    "why": "The quiet moment before the wave is where the thinking happens. It should last as long as the player wants.",
+    "result": "A real round, with a button, an end, and a new start.",
+    "image": "/learning/tasks/tower-defense-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Process Mode",
+      "breadcrumb": [["Inspector", "Node", "Process", "Mode"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/tower-defense-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/pausing_games.html",
+      "highlight": [
+        {
+          "label": "Process Mode",
+          "box": [88.75, 83.47, 9.92, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at Start, Wave and End in the scene. They are ready, and End is hidden.",
+          "where": "Scene ▸ Main ▸ End",
+          "image": "/learning/photo/godot/tower-defense-in-godot-4-s2-step1.jpg",
+          "caption": [
+            "The player decides when it begins. In Screen, the button Start and the text End are ready. At the end, the garden should stand still."
+          ]
+        },
+        {
+          "action": "Set Process ▸ Mode of Main to Always. Path and Towers get Pausable. So they stand still at the end, and Main still hears Enter.",
+          "where": "Inspector ▸ Process ▸ Mode",
+          "image": "/learning/photo/godot/tower-defense-in-godot-4-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Process Mode",
+              "box": [88.75, 83.47, 9.92, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, connect Start. Lock it during the wave, and give 20 dew afterwards.",
+          "where": "Script ▸ main.gd ▸ start_wave",
+          "image": "/learning/photo/godot/tower-defense-in-godot-4-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func start_wave():\n\t$Start.disabled = true\n\tvar plan: Array = WAVES[wave]\n\twave += 1\n\tshow_numbers()\n\tfor i in plan[0]:\n\t\tsend()\n\t\tawait get_tree().create_timer(plan[1], false).timeout\n\t# Wait until the last one is gone, or the lettuce.\n\twhile leaves > 0 and get_tree().get_node_count_in_group(\"snails\") > 0:\n\t\tawait get_tree().process_frame\n\tif leaves <= 0:\n\t\treturn\n\tdew += 20\n\tshow_numbers()\n\tif wave == WAVES.size():\n\t\tfinish(\"The garden is safe!\")\n\telse:\n\t\t$Start.disabled = false"
+          },
+          "caption": [
+            "Start begins one wave, and is locked until the last snail is gone. Then there is dew, and the button is free again."
+          ]
+        },
+        {
+          "action": "Write finish. Both ends use it: no leaves, and no more waves.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/tower-defense-in-godot-4-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish(message: String):\n\t$End.text = message + \"\\nEnter: once more\"\n\t$End.show()\n\tget_tree().paused = true"
+          },
+          "highlight": [
+            {
+              "label": "The end",
+              "box": [23.83, 26.53, 31.88, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene without any frog, and lose. Press Enter.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-4-s2-3.jpg",
+          "see": "The lettuce is gone. Then a new garden.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Win once, too. Both ends have to work, and both have to lead to a new round.",
+      "mistakes": [
+        {
+          "problem": "Enter does nothing at the end.",
+          "fix": "Main is paused, too. Its Mode has to be Always."
+        },
+        {
+          "problem": "Error after the new start: get_node_count_in_group on a null value.",
+          "fix": "The old wave was still waiting. The loop must end when leaves is 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the loop in start_wave also look at the leaves?",
+      "options": [
+        "After losing, this wave must not wait any longer",
+        "To count the snails",
+        "To give more dew"
+      ],
+      "correct": 0,
+      "explanation": "Enter brings a new garden. A function of the old one that still waits would cause an error.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Process Mode?",
+      "options": [
+        "Inspector ▸ Node ▸ Process ▸ Mode",
+        "Script editor ▸ Click left of the line number",
+        "Script ▸ main.gd ▸ connect"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Inspector ▸ Node ▸ Process ▸ Mode. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at Start, Wave and End in the scene. They are ready, and End is hidden.",
+        "Set Process ▸ Mode of Main to Always. Path and Towers get Pausable. So they stand still at the end, and Main still hears Enter.",
+        "In main.gd, connect Start. Lock it during the wave, and give 20 dew afterwards.",
+        "Write finish. Both ends use it: no leaves, and no more waves."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at Start, Wave and End in the scene. They are ready, and End is hidden. 2. Set Process ▸ Mode of Main to Always. Path and Towers get Pausable. So they stand still at the end, and Main still hears Enter. 3. In main.gd, connect Start. Lock it during the wave, and give 20 dew afterwards. 4. Write finish. Both ends use it: no leaves, and no more waves.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-4-s2.zip"
+}

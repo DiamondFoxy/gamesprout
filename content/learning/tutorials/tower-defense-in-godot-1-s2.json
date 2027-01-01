@@ -1,0 +1,164 @@
+{
+  "id": "tower-defense-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Snails on a Path: More and more snails",
+  "parent": "tower-defense-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Send a snail every 1.4 seconds, and count what they eat.",
+    "why": "A danger needs a price. Ten leaves are a price that everybody understands at a glance.",
+    "result": "A row of snails, and a lettuce that gets smaller.",
+    "image": "/learning/tasks/tower-defense-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Timer",
+      "breadcrumb": [["Scene", "Main", "Clock"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/tower-defense-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_timer.html",
+      "highlight": [
+        {
+          "label": "Create Timer",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Delete Snail below Path. snail.tscn is ready as a scene of its own.",
+          "where": "Scene ▸ Path ▸ Snail",
+          "image": "/learning/photo/godot/tower-defense-in-godot-1-s2-step1.jpg",
+          "caption": [
+            "One snail is not a danger. snail.tscn is ready as a scene of its own, so delete the one in Path."
+          ]
+        },
+        {
+          "action": "In snail.gd, say that the snail has arrived, and remove it.",
+          "where": "Script ▸ snail.gd",
+          "image": "/learning/photo/godot/tower-defense-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif progress_ratio >= 1.0:\n\t\tarrived.emit()\n\t\tqueue_free()"
+          },
+          "caption": [
+            "At the end of the way, a snail says that it has arrived, and goes. progress_ratio runs from 0 to 1."
+          ]
+        },
+        {
+          "action": "Add a Timer to Main, and call it Clock. Set Wait Time to 1.4, and switch Autostart on.",
+          "where": "Inspector ▸ Autostart",
+          "image": "/learning/photo/godot/tower-defense-in-godot-1-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Create Timer",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/tower-defense-in-godot-1-s2-2.jpg",
+              "caption": ["Wait Time"]
+            },
+            {
+              "image": "/learning/photo/godot/tower-defense-in-godot-1-s2-3.jpg",
+              "caption": ["Autostart"]
+            }
+          ]
+        },
+        {
+          "action": "Attach a script to Main. It sends a snail each time the clock rings, and counts the leaves.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/tower-defense-in-godot-1-s2-4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var leaves := 10\n\nfunc _ready():\n\t$Clock.timeout.connect(send)\n\tshow_numbers()\n\nfunc send():\n\tvar snail := preload(\"res://snail.tscn\").instantiate()\n\tsnail.arrived.connect(lose_leaf)\n\t$Path.add_child(snail)\n\nfunc lose_leaf():\n\tleaves -= 1\n\tshow_numbers()\n\nfunc show_numbers():\n\t$Leaves.text = \"Leaves: %d\" % leaves"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and wait until the first ones arrive.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-1-s2-5.jpg",
+          "see": "Leaves: 9",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set Wait Time to 0.3. How does the same garden feel now?",
+      "mistakes": [
+        {
+          "problem": "No snails come.",
+          "fix": "Is Autostart on? Without it, the clock stands still."
+        },
+        {
+          "problem": "The leaves never get fewer.",
+          "fix": "signal arrived has to stand at the top of snail.gd, and main.gd has to connect it in send."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is progress_ratio at the end of the path?",
+      "options": ["1", "100", "The length of the path in pixels"],
+      "correct": 0,
+      "explanation": "It runs from 0 to 1, whatever the length of the path is.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Timer?",
+      "options": [
+        "Bottom panel ▸ Replication",
+        "Script ▸ player.gd ▸ @rpc",
+        "Scene ▸ Main ▸ Clock"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene ▸ Main ▸ Clock. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Delete Snail below Path. snail.tscn is ready as a scene of its own.",
+        "In snail.gd, say that the snail has arrived, and remove it.",
+        "Add a Timer to Main, and call it Clock. Set Wait Time to 1.4, and switch Autostart on.",
+        "Attach a script to Main. It sends a snail each time the clock rings, and counts the leaves."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Delete Snail below Path. snail.tscn is ready as a scene of its own. 2. In snail.gd, say that the snail has arrived, and remove it. 3. Add a Timer to Main, and call it Clock. Set Wait Time to 1.4, and switch Autostart on. 4. Attach a script to Main. It sends a snail each time the clock rings, and counts the leaves.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-1-s2.zip"
+}

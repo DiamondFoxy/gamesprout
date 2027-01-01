@@ -1,0 +1,163 @@
+{
+  "id": "tower-defense-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Fast and Fair: Let a program play",
+  "parent": "tower-defense-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Compare three plans with a player that never gets tired.",
+    "why": "Whoever has made a game cannot judge it any more. A small program plays it a hundred times, and only tells the truth.",
+    "result": "Three results that you can compare.",
+    "image": "/learning/tasks/tower-defense-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Tester",
+      "breadcrumb": [["Scene", "Main", "Tester"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/tower-defense-in-godot-8-s2-1.jpg",
+      "notes": "On our computer, the plans kept 1 to 2, 4 to 5, and 8 of 10 leaves.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_engine.html",
+      "highlight": [
+        {
+          "label": "Create Node",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add a Node to Main, call it Tester, and attach a script.",
+          "where": "Scene ▸ Main ▸ Tester",
+          "image": "/learning/photo/godot/tower-defense-in-godot-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Create Node",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/tower-defense-in-godot-8-s2-2.jpg",
+              "caption": ["Attach Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write three plans. Each word is a tower, and the cell in which it stands.",
+          "where": "Script ▸ tester.gd ▸ PLANS",
+          "image": "/learning/photo/godot/tower-defense-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PLANS := {\n\t\"Frogs at the start\": \"frog 2,3 frog 4,3 frog 2,5 frog 4,5 frog 2,1 frog 5,5 frog 4,7 frog 2,7 frog 5,7 frog 1,3 frog 4,1 frog 7,7\",\n\t\"Frogs in the middle\": \"frog 9,5 frog 7,5 frog 9,4 frog 7,4 frog 9,2 frog 7,2 frog 10,4 frog 12,4 frog 7,7 frog 9,7 frog 11,2 frog 6,5\",\n\t\"A mixed team\": \"frog 9,5 frog 7,5 sprinkler 9,4 hive 7,7 frog 7,4 hive 9,2 sprinkler 4,5 hive 12,4 frog 10,4 hive 5,5\",\n}"
+          },
+          "caption": [
+            "Three plans: frogs at the start, frogs in the middle, and a mixed team. Each word is a tower, and its cell."
+          ]
+        },
+        {
+          "action": "Let it build, start the waves, and print the result.",
+          "where": "Script ▸ tester.gd ▸ _process",
+          "image": "/learning/photo/godot/tower-defense-in-godot-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(_delta):\n\tif not active:\n\t\treturn\n\tif get_tree().paused:\n\t\tprint(\"%s: wave %d, %d leaves, %d dew\" % [PLANS.keys()[turn], garden.wave, garden.leaves, garden.dew])\n\t\tturn += 1\n\t\tactive = false\n\t\tEngine.time_scale = 1.0\n\t\tget_tree().paused = false\n\t\tget_tree().reload_current_scene()\n\telif steps and can_pay(steps[0]):\n\t\tvar place := steps[1].split(\",\")\n\t\tgarden.build(Vector2i(int(place[0]), int(place[1])), garden.TOWERS[steps[0]].instantiate())\n\t\tsteps = steps.slice(2)\n\telif not garden.get_node(\"Start\").disabled:\n\t\tgarden.start_wave()"
+          },
+          "caption": [
+            "It builds as soon as there is enough dew, starts each wave, and prints the result at the end."
+          ]
+        },
+        {
+          "action": "Switch Active on, and run the scene. Look at Output. Then switch it off again.",
+          "where": "Output",
+          "image": "/learning/photo/godot/tower-defense-in-godot-8-s2-3.jpg",
+          "see": "The mixed team keeps the most leaves.",
+          "highlight": [
+            {
+              "label": "Active",
+              "box": [88.59, 25.83, 10.78, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/tower-defense-in-godot-8-s2-4.jpg",
+              "caption": ["Run Current Scene"]
+            },
+            {
+              "image": "/learning/photo/godot/tower-defense-in-godot-8-s2-5.jpg",
+              "caption": ["Results"]
+            }
+          ]
+        }
+      ],
+      "check": "Write a fourth plan that beats ours. Then make the hive cost 100. Is the mixed team still the best?",
+      "mistakes": [
+        {
+          "problem": "Nothing happens.",
+          "fix": "Active is off. It has to be off when you play yourself."
+        },
+        {
+          "problem": "The results differ a little each time.",
+          "fix": "At 16 times the speed, each picture is a large step. Compare clear differences, and not a single leaf."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "All three plans win with 10 leaves. What does this tell you?",
+      "options": [
+        "The game is too easy, and every plan is equally good",
+        "The game is perfect",
+        "The tester is broken"
+      ],
+      "correct": 0,
+      "explanation": "Good plans should be rewarded. Make the last waves harder, and measure again.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Tester?",
+      "options": [
+        "GeometryInstance3D ▸ Geometry ▸ LOD Bias",
+        "AnimationMixer ▸ Callback Mode ▸ Process ▸ Manual",
+        "Scene ▸ Main ▸ Tester"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene ▸ Main ▸ Tester. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add a Node to Main, call it Tester, and attach a script.",
+        "Write three plans. Each word is a tower, and the cell in which it stands.",
+        "Let it build, start the waves, and print the result.",
+        "Switch Active on, and run the scene. Look at Output. Then switch it off again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add a Node to Main, call it Tester, and attach a script. 2. Write three plans. Each word is a tower, and the cell in which it stands. 3. Let it build, start the waves, and print the result. 4. Switch Active on, and run the scene. Look at Output. Then switch it off again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-8-s2.zip"
+}

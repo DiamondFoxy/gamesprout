@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 820   |
-| Recorded task videos                             | 796   |
-| Checked task videos                              | 796   |
+| Tasks                                            | 836   |
+| Recorded task videos                             | 812   |
+| Checked task videos                              | 812   |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -810,6 +810,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `3d-adventure-in-godot-7-s2`: Save and Load: Bring it back (76 s)
 - `3d-adventure-in-godot-8-s1`: Grass and a Whole Game: 12,000 blades of grass (51 s)
 - `3d-adventure-in-godot-8-s2`: Grass and a Whole Game: A whole game (94 s)
+- `tower-defense-in-godot-1-s1`: Snails on a Path: A way to the lettuce (75 s)
+- `tower-defense-in-godot-1-s2`: Snails on a Path: More and more snails (80 s)
+- `tower-defense-in-godot-2-s1`: A Frog That Throws: A frog that looks (68 s)
+- `tower-defense-in-godot-2-s2`: A Frog That Throws: Pebbles and health (101 s)
+- `tower-defense-in-godot-3-s1`: Places and Prices: Build where you click (74 s)
+- `tower-defense-in-godot-3-s2`: Places and Prices: Dew for frogs (68 s)
+- `tower-defense-in-godot-4-s1`: Waves: Waves as data (63 s)
+- `tower-defense-in-godot-4-s2`: Waves: Start, win and lose (98 s)
+- `tower-defense-in-godot-5-s1`: Water and Bees: Water slows them down (111 s)
+- `tower-defense-in-godot-5-s2`: Water and Bees: Bees for a crowd (64 s)
+- `tower-defense-in-godot-6-s1`: Ants and Beetles: Ants and beetles (97 s)
+- `tower-defense-in-godot-6-s2`: Ants and Beetles: No nasty surprises (43 s)
+- `tower-defense-in-godot-7-s1`: Improve, Sell and See: Improve or sell (85 s)
+- `tower-defense-in-godot-7-s2`: Improve, Sell and See: Show it before they pay (57 s)
+- `tower-defense-in-godot-8-s1`: Fast and Fair: Three times as fast (41 s)
+- `tower-defense-in-godot-8-s2`: Fast and Fair: Let a program play (120 s)
 
 ## Recorded, but not complete
 

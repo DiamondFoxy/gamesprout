@@ -1,0 +1,138 @@
+{
+  "id": "tower-defense-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Ants and Beetles: No nasty surprises",
+  "parent": "tower-defense-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Show on the button who comes next.",
+    "why": "Losing because of a surprise feels unfair. Losing with a wrong plan makes people try again.",
+    "result": "Start: 3 beetles, 8 ants.",
+    "image": "/learning/tasks/tower-defense-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "next_wave",
+      "breadcrumb": [["Script", "main.gd", "next_wave"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tower-defense-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_string.html",
+      "highlight": [
+        {
+          "label": "Read the wave",
+          "box": [23.83, 59.86, 36.64, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, give the button its text in show_numbers.",
+          "where": "Script ▸ main.gd ▸ show_numbers",
+          "image": "/learning/photo/godot/tower-defense-in-godot-6-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Start.text = next_wave()"
+          },
+          "caption": [
+            "Nobody can plan for a surprise. The button Start should tell who comes next."
+          ]
+        },
+        {
+          "action": "Write next_wave. It reads the same list that sends the animals.",
+          "where": "Script ▸ main.gd ▸ next_wave",
+          "image": "/learning/photo/godot/tower-defense-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func next_wave() -> String:\n\tif wave >= WAVES.size():\n\t\treturn \"No more waves\"\n\tvar names := []\n\tfor group in WAVES[wave]:\n\t\tnames.append(\"%d %ss\" % [group[1], group[0]])\n\treturn \"Start: \" + \", \".join(names)"
+          },
+          "highlight": [
+            {
+              "label": "Read the wave",
+              "box": [23.83, 59.86, 36.64, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and read the button before each wave.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-6-s2-2.jpg",
+          "see": "Start: 6 snails",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change a number in WAVES. The button knows it at once.",
+      "mistakes": [
+        {
+          "problem": "The text is too long for the button.",
+          "fix": "Make the button wider, or the font smaller. Long waves need short names."
+        },
+        {
+          "problem": "Error at the last wave.",
+          "fix": "WAVES[wave] does not exist after the last one. Ask for the size first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the text come from WAVES, and is not written by hand?",
+      "options": [
+        "It stays right when a wave changes",
+        "It is drawn faster",
+        "Players could change it otherwise"
+      ],
+      "correct": 0,
+      "explanation": "One fact has one place. Everything else reads it there.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find next_wave?",
+      "options": [
+        "Script ▸ main.gd ▸ _on_happened",
+        "Script ▸ main.gd ▸ ended",
+        "Script ▸ main.gd ▸ next_wave"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ next_wave. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, give the button its text in show_numbers.",
+        "Write next_wave. It reads the same list that sends the animals.",
+        "Run the scene, and read the button before each wave."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, give the button its text in show_numbers. 2. Write next_wave. It reads the same list that sends the animals. 3. Run the scene, and read the button before each wave.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-6-s2.zip"
+}

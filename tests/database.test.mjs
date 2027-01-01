@@ -75,7 +75,7 @@ describe("database authorization", () => {
         "select catalog() as catalog,lesson_content($1) as free,lesson_content($2) as paid",
         [unity, unreal],
       );
-      expect(result.catalog.paths).toHaveLength(48);
+      expect(result.catalog.paths).toHaveLength(49);
       expect(result.catalog.glossary.length).toBeGreaterThanOrEqual(40);
       expect(result.free.steps[0].text).toContain("robot");
       expect(result.paid).toBeNull();

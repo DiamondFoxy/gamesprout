@@ -1,0 +1,151 @@
+{
+  "id": "tower-defense-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "A Frog That Throws: Pebbles and health",
+  "parent": "tower-defense-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Let the frog throw pebbles until the snail has no health left.",
+    "why": "A hit that takes something away is more exciting than one that removes at once. The bar shows that every pebble counts.",
+    "result": "Snails that need three hits.",
+    "image": "/learning/tasks/tower-defense-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "is_instance_valid",
+      "breadcrumb": [["Script", "pebble.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tower-defense-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_%40globalscope.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In snail.gd, add health, and show it in Bar. hit takes some of it away.",
+          "where": "Script ▸ snail.gd",
+          "image": "/learning/photo/godot/tower-defense-in-godot-2-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hit(damage: int):\n\tif is_queued_for_deletion():\n\t\treturn\n\thealth -= damage\n\t$Bar.value = health\n\tif health <= 0:\n\t\tqueue_free()"
+          },
+          "caption": [
+            "Snails get health, and a small bar that shows it. hit takes some away, and at zero, the snail is gone."
+          ]
+        },
+        {
+          "action": "Open pebble.tscn, and attach a script. The pebble flies to its target. When the target is gone, the pebble goes, too.",
+          "where": "Script ▸ pebble.gd",
+          "image": "/learning/photo/godot/tower-defense-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tif not is_instance_valid(target):\n\t\tqueue_free()\n\t\treturn\n\tposition = position.move_toward(target.global_position, SPEED * delta)\n\tif position.distance_to(target.global_position) < 6.0:\n\t\ttarget.hit(damage)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In tower.gd, wait between two shots, and make a pebble.",
+          "where": "Script ▸ tower.gd ▸ shoot",
+          "image": "/learning/photo/godot/tower-defense-in-godot-2-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func shoot(target: Node2D):\n\tvar pebble := preload(\"res://pebble.tscn\").instantiate()\n\tpebble.position = position\n\tpebble.target = target\n\tpebble.damage = damage\n\tget_parent().add_child(pebble)"
+          },
+          "caption": [
+            "The frog waits for 0.8 seconds between two shots. shoot makes a pebble, and tells it the target."
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-2-s2-2.jpg",
+          "see": "Three hits for each snail.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set Pause to 0.2, and then to 2. Between them lies every tower that you will ever build.",
+      "mistakes": [
+        {
+          "problem": "Error: previously freed.",
+          "fix": "Another pebble was faster. Ask with is_instance_valid before you use the target."
+        },
+        {
+          "problem": "The pebbles come from the corner of the garden.",
+          "fix": "pebble.position = position is missing in shoot."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the pebble ask whether its target still exists?",
+      "options": [
+        "Another pebble may have hit it first",
+        "Snails can become invisible",
+        "Otherwise it flies too fast"
+      ],
+      "correct": 0,
+      "explanation": "A removed node must not be used any more, or the game stops with an error.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find is_instance_valid?",
+      "options": [
+        "Scene dock ▸ Hero ▸ + ▸ Area2D",
+        "Script ▸ pebble.gd",
+        "Inspector ▸ Collision ▸ Layer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ pebble.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In snail.gd, add health, and show it in Bar. hit takes some of it away.",
+        "Open pebble.tscn, and attach a script. The pebble flies to its target. When the target is gone, the pebble goes, too.",
+        "In tower.gd, wait between two shots, and make a pebble.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In snail.gd, add health, and show it in Bar. hit takes some of it away. 2. Open pebble.tscn, and attach a script. The pebble flies to its target. When the target is gone, the pebble goes, too. 3. In tower.gd, wait between two shots, and make a pebble. 4. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-2-s2.zip"
+}

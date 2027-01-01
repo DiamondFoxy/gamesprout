@@ -144,6 +144,8 @@ function scene(root, more = []) {
   );
 }
 
+/** For other games that are built from simple shapes, too */
+export const build3d = { at, copy, look, looks, node, scene, script, solid };
 /** The same forest each time, from numbers that only look like chance. */
 function forest() {
   let seed = 77;

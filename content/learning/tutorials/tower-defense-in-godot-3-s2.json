@@ -1,0 +1,151 @@
+{
+  "id": "tower-defense-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Places and Prices: Dew for frogs",
+  "parent": "tower-defense-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let towers cost something, and give dew for each snail.",
+    "why": "When everything is free, nothing is a decision. With little money, every frog is a small plan.",
+    "result": "60 drops at the start, and a reason to wait.",
+    "image": "/learning/tasks/tower-defense-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "dew",
+      "breadcrumb": [["Script", "main.gd", "dew"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tower-defense-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Pay first",
+          "box": [23.83, 59.86, 17.66, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Give tower.gd a price, and snail.gd a reward. The signal died takes the reward with it.",
+          "where": "Script ▸ snail.gd",
+          "image": "/learning/photo/godot/tower-defense-in-godot-3-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif health <= 0:\n\t\tdied.emit(reward)\n\t\tqueue_free()"
+          },
+          "caption": [
+            "Free frogs make no decisions. Each tower gets a price, and each snail a reward."
+          ]
+        },
+        {
+          "action": "In main.gd, add the dew, show it, and earn some for each snail.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/tower-defense-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func earn(reward: int):\n\tdew += reward\n\tshow_numbers()"
+          },
+          "caption": [
+            "The player pays with dew. There are 60 drops at the start, and 5 for each snail."
+          ]
+        },
+        {
+          "action": "Let build look at the price first. Only then, take the dew.",
+          "where": "Script ▸ main.gd ▸ build",
+          "image": "/learning/photo/godot/tower-defense-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif dew < tower.price:\n\t\ttower.free()\n\t\treturn\n\tdew -= tower.price"
+          },
+          "highlight": [
+            {
+              "label": "Pay first",
+              "box": [23.83, 59.86, 17.66, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Place two frogs, and wait for the third one.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-3-s2-2.jpg",
+          "see": "Dew: 0, and then 5, 10, 15 …",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set the reward to 1, and then to 30. When is the game boring, and when is it unfair?",
+      "mistakes": [
+        {
+          "problem": "The dew gets negative.",
+          "fix": "return is missing after the check of the price."
+        },
+        {
+          "problem": "No dew comes in.",
+          "fix": "Connect died in send, beside arrived."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does build call tower.free() when the dew is not enough?",
+      "options": [
+        "The tower was made already, and nobody needs it now",
+        "To sell the last frog",
+        "To give the dew back"
+      ],
+      "correct": 0,
+      "explanation": "instantiate makes a real node. Without free, it would stay in the memory.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find dew?",
+      "options": [
+        "Script ▸ settings.gd ▸ set_volume",
+        "Script ▸ main.gd ▸ dew",
+        "Script ▸ check.gd ▸ contrast"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ dew. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Give tower.gd a price, and snail.gd a reward. The signal died takes the reward with it.",
+        "In main.gd, add the dew, show it, and earn some for each snail.",
+        "Let build look at the price first. Only then, take the dew.",
+        "Run the scene. Place two frogs, and wait for the third one."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Give tower.gd a price, and snail.gd a reward. The signal died takes the reward with it. 2. In main.gd, add the dew, show it, and earn some for each snail. 3. Let build look at the price first. Only then, take the dew. 4. Run the scene. Place two frogs, and wait for the third one.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-3-s2.zip"
+}

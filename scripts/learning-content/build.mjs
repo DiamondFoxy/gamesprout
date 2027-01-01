@@ -141,6 +141,7 @@ const longerCourses = [
   ["clickteam-fusion-starter", 1],
   ["roblox-studio-starter", 1],
   ["3d-adventure-in-godot", 1],
+  ["tower-defense-in-godot", 1],
   ["your-first-game-jam", 1],
 ];
 const group = (id) => {

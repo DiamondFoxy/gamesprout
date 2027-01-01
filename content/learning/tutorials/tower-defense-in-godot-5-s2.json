@@ -1,0 +1,143 @@
+{
+  "id": "tower-defense-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Water and Bees: Bees for a crowd",
+  "parent": "tower-defense-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Add a tower that hits everybody near it.",
+    "why": "Frogs are good against one, and helpless against twenty. A third tower gives this question an answer.",
+    "result": "A hive in a bend, and many small stings.",
+    "image": "/learning/tasks/tower-defense-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "near()",
+      "breadcrumb": [["Script", "tower.gd", "shoot"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tower-defense-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/best_practices/scenes_versus_scripts.html",
+      "highlight": [
+        {
+          "label": "Way",
+          "box": [88.28, 43.19, 10.39, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In tower.gd, add bees to way. They sting all snails in reach.",
+          "where": "Script ▸ tower.gd ▸ shoot",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif way == \"bees\":\n\t\tring = 1.0\n\t\tfor snail in near():\n\t\t\tsnail.hit(damage)"
+          },
+          "caption": [
+            "Bees sting everybody near the hive at the same time. This is made for crowds."
+          ]
+        },
+        {
+          "action": "Open hive.tscn, and set Way to bees.",
+          "where": "Inspector ▸ Way",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Way",
+              "box": [88.28, 43.19, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, add the hive to TOWERS, and connect its button.",
+          "where": "Script ▸ main.gd ▸ TOWERS",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const TOWERS := {\n\t\"frog\": preload(\"res://frog.tscn\"),\n\t\"sprinkler\": preload(\"res://sprinkler.tscn\"),\n\t\"hive\": preload(\"res://hive.tscn\"),\n}"
+          },
+          "caption": [
+            "In main.gd, add it to the dictionary, and connect its button. Two lines for a whole new tower."
+          ]
+        },
+        {
+          "action": "Run the scene, and put the hive into a bend of the way.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-5-s2-2.jpg",
+          "see": "Several bars get shorter at the same time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Compare a hive at a straight part with one in a bend. How often does each one sting the same snail?",
+      "mistakes": [
+        {
+          "problem": "I cannot build the hive.",
+          "fix": "It costs 50, and you have 60 at the start. Build it first."
+        },
+        {
+          "problem": "Only one snail is stung.",
+          "fix": "The loop has to go over near(), and not over target."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Ten ants come close together. Which tower is best?",
+      "options": ["A hive", "One frog", "A sprinkler alone"],
+      "correct": 0,
+      "explanation": "It hits all of them at the same time. A frog hits one after the other.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find near()?",
+      "options": [
+        "Script ▸ tower.gd ▸ shoot",
+        "Script ▸ treasure.gd",
+        "Script ▸ door.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ tower.gd ▸ shoot. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In tower.gd, add bees to way. They sting all snails in reach.",
+        "Open hive.tscn, and set Way to bees.",
+        "In main.gd, add the hive to TOWERS, and connect its button.",
+        "Run the scene, and put the hive into a bend of the way."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In tower.gd, add bees to way. They sting all snails in reach. 2. Open hive.tscn, and set Way to bees. 3. In main.gd, add the hive to TOWERS, and connect its button. 4. Run the scene, and put the hive into a bend of the way.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-5-s2.zip"
+}

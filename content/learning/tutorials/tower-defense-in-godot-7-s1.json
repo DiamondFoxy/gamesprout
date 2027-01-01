@@ -1,0 +1,151 @@
+{
+  "id": "tower-defense-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Improve, Sell and See: Improve or sell",
+  "parent": "tower-defense-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Let players make a tower better, or give it up.",
+    "why": "Something new, or something better? This one question keeps a tower defense game alive for hours.",
+    "result": "Frogs with a level, and two buttons.",
+    "image": "/learning/tasks/tower-defense-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "improve",
+      "breadcrumb": [["Script", "tower.gd", "improve"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/tower-defense-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Prices",
+          "box": [23.83, 19.86, 27.81, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In tower.gd, write improve. Each level gives more damage, more reach, and shorter pauses.",
+          "where": "Script ▸ tower.gd ▸ improve",
+          "image": "/learning/photo/godot/tower-defense-in-godot-7-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func improve():\n\tlevel += 1\n\tdamage += 2\n\treach += 20.0\n\tpause *= 0.85\n\t$Level.text = str(level)"
+          },
+          "caption": [
+            "Build something new, or make something better? This question is the heart of every tower defense game."
+          ]
+        },
+        {
+          "action": "In main.gd, mark the tower that was clicked, and show two buttons.",
+          "where": "Script ▸ main.gd ▸ mark",
+          "image": "/learning/photo/godot/tower-defense-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func mark(tower: Node2D):\n\tmarked = tower\n\t$Improve.visible = tower != null\n\t$Sell.visible = tower != null\n\tif tower:\n\t\t$Improve.text = \"Improve: %d\" % cost(tower)\n\t\t$Sell.text = \"Sell: %d\" % value(tower)"
+          },
+          "caption": [
+            "A click on a tower marks it. Two buttons appear, with the prices on them."
+          ]
+        },
+        {
+          "action": "Set the prices. Each level costs more, and selling gives half of it back.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/tower-defense-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func cost(tower: Node2D) -> int:\n\treturn tower.price * tower.level\n\nfunc value(tower: Node2D) -> int:\n\treturn tower.price * tower.level / 2"
+          },
+          "highlight": [
+            {
+              "label": "Prices",
+              "box": [23.83, 19.86, 27.81, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Improve one frog, and sell another one.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/tower-defense-in-godot-7-s1-2.jpg",
+          "see": "A 2 on the better frog.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let selling give everything back. Play twice. Do you still think before you build?",
+      "mistakes": [
+        {
+          "problem": "Error when I sell a tower and click again.",
+          "fix": "mark(null) is missing in sell, so marked points to a tower that is gone."
+        },
+        {
+          "problem": "I cannot build where the old tower stood.",
+          "fix": "taken.erase has to free the cell."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does selling give only half back?",
+      "options": [
+        "So that the place of a tower is a real decision",
+        "Because dew dries up",
+        "Otherwise the number gets too large"
+      ],
+      "correct": 0,
+      "explanation": "If a mistake costs nothing, nobody has to plan. If it costs everything, nobody dares to try.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find improve?",
+      "options": [
+        "Inspector ▸ CPUParticles2D",
+        "Script ▸ main.gd ▸ EVENING",
+        "Script ▸ tower.gd ▸ improve"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ tower.gd ▸ improve. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In tower.gd, write improve. Each level gives more damage, more reach, and shorter pauses.",
+        "In main.gd, mark the tower that was clicked, and show two buttons.",
+        "Set the prices. Each level costs more, and selling gives half of it back.",
+        "Run the scene. Improve one frog, and sell another one."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In tower.gd, write improve. Each level gives more damage, more reach, and shorter pauses. 2. In main.gd, mark the tower that was clicked, and show two buttons. 3. Set the prices. Each level costs more, and selling gives half of it back. 4. Run the scene. Improve one frog, and sell another one.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/tower-defense-in-godot-7-s1.zip"
+}

@@ -1,0 +1,56 @@
+intro: Save the Lettuce is a small tower defense game: snails, ants and beetles crawl through a garden, and frogs, a sprinkler and bees stop them. In this course, you build all of it in Godot, from the first snail on a path to five waves, upgrades and a program that checks whether the game is fair. All pictures come with the projects.
+learn: Let enemies follow a path, and send them in waves that are written as data | Build towers that choose a target, throw, slow down or sting | Divide a level into cells, and build with the mouse | Give choices a price with dew, upgrades and selling | Show players what they need to know before they decide | Balance a game with a program that plays it
+need: Godot 4.3 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have written functions and signals
+# Snails and frogs | 1-2 | patrol | waypoint, projectile, instance
+what: Enemies follow a Path2D, and only count how far they have come. A tower looks for the one that is farthest, and throws pebbles at it.
+when: Begin with one enemy and one tower. When watching them is fun, everything else will be, too.
+how: Let things tell what happened with a signal. Find enemies with a group. Ask whether a target still exists before you use it.
+stuck: The snail sits in the corner? The path has no points. The frog looks away? Its picture must look to the right. An error about a freed object? Use is_instance_valid.
+fast: Pull the points of the path in the 2D view. All enemies follow at once.
+sum: progress is the way in pixels | The farthest enemy is the most dangerous one | Removed nodes must not be used
+work: Play a tower defense game for ten minutes. Write down which enemy its towers choose.
+# Places, prices and waves | 3-4 | grid | grid, game-economy, timer
+what: The garden is a grid of cells. Towers cost dew, and enemies bring some. Waves are a list that the game reads.
+when: Add prices as soon as players can build. Write everything down as data that you will change often.
+how: Use a dictionary for cells that are taken. Check the price before you take it. Use await for pauses inside of one function.
+stuck: Towers on the way? Mark its cells at the start. All enemies at once? await is missing. An error after a new start? A wave of the old garden still waits.
+fast: A new wave is one line in a list.
+sum: A grid makes places clear | Little money makes decisions | A wave has a beginning, an end and a rest
+work: Draw a garden on paper, and mark the three best cells. Why are they the best?
+# Teams and enemies | 5-6 | balancing | damage, balancing, cooldown
+what: Water slows, bees sting everybody, and frogs hit one. Ants are fast, and beetles have armor. Each of them asks for another answer.
+when: Add a tower when the old ones have no answer to a question. Add an enemy when one plan always wins.
+how: Use one script with settings. Let each enemy keep its own state. Show who comes next.
+stuck: A new tower does the same as the old one? Look at Way in its scene. Nobody can hurt the beetle? Let at least 1 get through.
+fast: A new enemy is a copy of a scene with three other numbers.
+sum: Helpers need a team | New enemies change plans | Tell players what is coming
+work: Invent one tower and one enemy that belong together like a lock and a key.
+# Choices and fairness | 7-8 | core-loop | user-experience, feedback, playtest
+what: Upgrades and selling make each place a decision. A pale picture shows what will happen. A program compares plans.
+when: Measure as soon as the game has an end. Change one number at a time.
+how: Show the reach and the price before the click. Let a tester play plans that you write down. Compare clear differences only.
+stuck: Errors after selling? Forget the marked tower. Different results each time? Play slower, or more often.
+fast: The button Fast is for players, and the tester is for you.
+sum: A choice needs two good answers | Show it before they pay | Measure, and do not guess
+work: Write down your own best plan, and let the tester play it against the three others.
+? What does an enemy on a Path2D have to know? | How far it has come | Where all towers stand | How many cells the garden has | The path knows the rest. | 1
+? The snail does not move from the top left corner. What is missing? | Points on the path | A second snail | The lettuce | A path without points has no length. | 1
+? Two snails are in reach. Which one should a tower take, so that the lettuce is safe? | The one with the larger progress | The one with more health | The one that is nearer to the tower | It will arrive first. | 2
+? Why is is_instance_valid needed in the pebble? | The snail may be gone already | The pebble may be too slow | The frog may have moved | Another tower can be faster. | 2
+? What does a dictionary of taken cells answer quickly? | Whether a tower may stand here | How much dew is left | Which wave comes next | One look with has is enough. | 3
+? Dew is 20, and a frog costs 30. What should build do? | Nothing, and take nothing | Build it, and go to -10 | Build half a frog | Check first, and then take. | 3
+? Why are waves written as a list? | They can be changed without touching the code | Lists are faster than functions | Godot allows only lists | The same code reads every wave. | 4
+? What stands still while a function waits with await? | Only this function | The whole game | All snails | Everything else goes on. | 4
+? What is a sprinkler good for? | It gives other towers more time | It removes beetles at once | It brings more dew | Slow enemies stay longer in reach. | 5
+? Twenty ants come close together. What helps most? | A hive in a bend | One improved frog | A second lettuce | It stings all of them, and in a bend again and again. | 5
+? An enemy has armor 3, and a hit has 2. What happens in our game? | 1 health goes | Nothing happens | It gets 1 health more | At least 1 always gets through. | 6
+? Why does the button tell who comes next? | So that players can make a plan | So that the wave gets longer | Because the button needs a text | A surprise is no decision. | 6
+? Each level of a tower costs more than the one before. Why? | So that a second tower stays a good choice | Because numbers have to grow | So that nobody improves a tower | Both answers should be good at some time. | 7
+? The reach of a tower is shown as a circle. Which question does it answer? | Will it reach the way from here? | How much does it cost? | How many snails are coming? | Players can see it before they pay. | 7
+? Engine.time_scale is 3. What gets faster? | Everything that counts with delta or timers | Only the snails | Only the buttons | The whole game runs on this time. | 8
+? A tester plays three plans, and the silliest one wins. What do you do? | Change one number, and measure again | Delete the tester | Hide the results | This is what the tester is for. | 8
+project: Your own tower defense | tower-defense-in-godot-8-s2
+brief: Build a tower defense game of your own, with your own place: a kitchen with mice, a beach with crabs, or a space station. A new player should lose the first time, and win the third time. Let two people play it, and change one thing because of what you saw.
+must: A way with at least five corners | Three towers that do really different things | Three enemies that ask for different answers | At least six waves, written as data | Money, upgrades and selling | A view of the reach and the price before the click | A button that tells who comes next | A win, a loss and a new round without an error | A tester with three plans, and its results | One change that you made because of your two players
+extra: A second way that opens in wave four | A tower that makes money | A boss at the end, as in Boss Battle Design
