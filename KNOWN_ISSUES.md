@@ -448,6 +448,13 @@
 - Whoever used the old lessons of these courses keeps their progress for the same numbers, although the lessons teach something else now.
 - Do not publish the online content with these lessons before an app version that supports them. Older versions expect all four engines in every lesson.
 
+**Tower Defense, Racing Game and Card Game in Godot**
+
+- Made with Godot 4.8 on Windows. Older versions, macOS, Linux and phones were not tried. The three games have no sound.
+- The results of the automatic players change a little each time, because they play very fast or with shuffled cards.
+- In some videos the game runs faster, or a thief begins with less health, so that the scene is short. The subtitle says so each time.
+- Nobody else has followed these courses from start to finish yet.
+
 **Cinematics Lab**
 
 - The scene is fixed: flat drawings of a hero, a monster and a tower. They do not move, and there is no sound or free camera placement.

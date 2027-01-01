@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 102 (2 January 2027)
+
+**Three new courses, and 50 complete ones**
+
+- Tower Defense, Racing Game and Card Game in Godot, each with 8 lessons, 16 tasks and 16 videos. A program plays each of the three games, and the numbers in the texts come from it.
+- All Godot downloads name their start scene now. Seven did not, and showed "no main scene defined" with F5. A test looks at all of them.
+- The Godot recorder can check what must be true in a running game. It stopped several videos that looked finished and were not. It also needs about 1 GB of memory instead of 12, so that five videos can be made at the same time.
+- In five courses, the right answer of the final test was often the longest one. The wrong answers were written anew.
+
 ## Checkpoint 101 (1 January 2027)
 
 **Clickteam Fusion Starter, Your First Game Jam, Roblox Studio Starter and 3D Adventure in Godot are complete**

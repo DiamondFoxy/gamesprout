@@ -6,9 +6,9 @@ On 31 December 2026, the owner gave a new, large brief: [UPDATE_BRIEF.md](UPDATE
 
 ## Exact next task
 
-47 of 48 courses are complete. The last one is Unreal Engine 5 Blueprints. Unreal is not installed. The owner has to install it with an Epic account and accept its terms, and it needs a lot of space. Ask once, and go on with the rest meanwhile.
+50 of 51 courses are complete. The last one is Unreal Engine 5 Blueprints. Unreal is not installed. The owner has to install it with an Epic account and accept its terms, and it needs a lot of space. Ask once, and go on with the rest meanwhile.
 
-1. Make new courses towards 100, one after the other. First the gaps that are named below and in [REMAINING_TASKS.md](REMAINING_TASKS.md): lighting, hitboxes, sound, optimization, large worlds, subtitles and animation in Unity.
+1. Make new courses towards 100, one after the other. Ideas that no course covers yet: a farming game, dialogue and quests, a rhythm game, a first-person game, an endless runner, procedural terrain. Then the gaps that are named below and in [REMAINING_TASKS.md](REMAINING_TASKS.md): lighting, hitboxes, sound, optimization, large worlds, subtitles and animation in Unity.
 2. For each course: projects first, then a program that plays them, then videos with English and Arabic subtitles, then `content/courses/<course id>.txt`. `node scripts/content-status.mjs` names every part that is missing.
 3. Record the last task of Godot 4 Fundamentals again with a finished program. The export templates of Godot 4.8 are in `C:\dev\gs-media\godot-rec\templates`.
 
@@ -24,4 +24,4 @@ The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `cont
 
 ## After that
 
-Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 102.
+Follow [REMAINING_TASKS.md](REMAINING_TASKS.md), then make checkpoint 103.

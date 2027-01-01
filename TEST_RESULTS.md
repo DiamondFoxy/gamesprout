@@ -2,17 +2,17 @@
 
 Run on 1 January 2027, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,417 passed                                                                                                                                            |
-| Rust tests                            | 65 passed                                                                                                                                               |
-| Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,642 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
-| Relay tests                           | 5 passed                                                                                                                                                |
-| Lesson structure check                | Pass                                                                                                                                                    |
-| Search for the right guide            | 25 of 25                                                                                                                                                |
-| Secret scan of the web build          | Nothing found                                                                                                                                           |
+| Check                                 | Result                                                                                                                                                                                                      |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                                                                        |
+| Unit tests (Vitest)                   | 1,469 passed                                                                                                                                                                                                |
+| Rust tests                            | 65 passed                                                                                                                                                                                                   |
+| Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                                                                                 |
+| Browser tests, desktop and phone size | 1,706 passed (32 of them only when repeated, see checkpoint 102). 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Relay tests                           | 5 passed                                                                                                                                                                                                    |
+| Lesson structure check                | Pass                                                                                                                                                                                                        |
+| Search for the right guide            | 25 of 25                                                                                                                                                                                                    |
+| Secret scan of the web build          | Nothing found                                                                                                                                                                                               |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -21,6 +21,15 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Tower Defense, Racing Game and Card Game in Godot** (checkpoint 102)
+
+- All 32 stages of each of the three projects were started in Godot without an error, and programs played the finished games. The balance of the tower and card games was measured this way and then changed.
+- The ends of all 48 videos were looked at, and each video checks the running game with its own questions.
+- Every Godot download was checked for a start scene. Seven older downloads had none, so F5 showed an error. They are repaired, and a unit test now guards this.
+- Full browser run: 1,674 tests passed, and 32 stopped at their limit of 30 seconds. 30 of these play videos, and 2 stopped while the browser closed. Too many programs ran at the same time (13 browsers and a Windows build). The same 32 tests were repeated without any change on a quiet computer, and all passed. They were not run again together with all others.
+- The check of the real Windows app passed.
+- Not tested: the three games on macOS, Linux or a phone.
 
 **Clickteam Fusion Starter, Your First Game Jam, Roblox Studio Starter and 3D Adventure in Godot** (checkpoint 101)
 

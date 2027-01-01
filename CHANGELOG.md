@@ -4,6 +4,9 @@
 
 - Godot downloads: every project names its start scene now. Before, two first lessons of Godot and GDScript, and two planning tasks of Your First Game Jam, showed "no main scene defined" with F5. The lessons, the README in each download and the assistant explain the message.
 
+- Card Game in Godot is a new course, with 8 lessons and 16 tasks: an owl defends her nest with a deck of cards. Cards are data, the hand is a fan, thieves show their plans, and a program plays 500 nights to compare the rewards.
+- Racing Game in Godot is a new course, with 8 lessons and 16 tasks: a car with real wheels, a road from a curve, laps, two opponents with the same rules, places, a map, sliding, turbo, and a ghost of the best lap.
+- Tower Defense in Godot is a new course, with 8 lessons and 16 tasks: snails on a path, frogs, water and bees, a grid, prices, waves as data, upgrades, and a program that compares three plans.
 - 3D Adventure in Godot is a new course. It has 8 lessons with 16 tasks around one small 3D game in GDScript: a figure with a red hat, a camera that avoids trees, jumps and soft landings, feet that walk by mathematics, mushrooms and a bag, a kettle with a recipe, a bear that finds its way and can be fooled, saving and loading, 12,000 blades of grass, and a title with a clock.
 - Roblox Studio Starter is new, and still free. It grew from 6 to 8 lessons with 16 tasks around one climbing game: steps into the sky, wood and evening sun, a platform that blinks and one that moves, coins with stars and a sound, a leaderboard, lava, a checkpoint, a pad that makes fast, a golden gate and a clock.
 - Your First Game Jam is new. It grew from 3 to 8 lessons with 16 tasks around one small game in the snow: a theme, a plan with little time, a first version that can be played, sound, a screen for the end, a test with other people, a Windows program, a version for the browser, and a page for the jam. Nothing is uploaded.
