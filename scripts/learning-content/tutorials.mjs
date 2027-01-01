@@ -10,6 +10,7 @@ import publishing from "./tutorials-publishing.mjs";
 import pixels from "./tutorials-pixels.mjs";
 import speed from "./tutorials-speed.mjs";
 import bolt from "./tutorials-bolt.mjs";
+import islands from "./tutorials-islands.mjs";
 import ducks from "./tutorials-ducks.mjs";
 import art2d from "./tutorials-art-2d.mjs";
 import ownEngine from "./tutorials-engine.mjs";
@@ -61,6 +62,7 @@ export const tutorials = {
   ...pixels,
   ...speed,
   ...bolt,
+  ...islands,
   ...ducks,
   ...art2d,
   ...vscode,

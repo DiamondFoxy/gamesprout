@@ -7,11 +7,22 @@ import { inFilm } from "./unity.mjs";
 
 const pictures = resolve(import.meta.dirname, "../roblox");
 
+/** Cuts can lie inside of each other. Each second counts only once. */
+export function joinCuts(all) {
+  const joined = [];
+  for (const [from, to] of all.toSorted(([a], [b]) => a - b)) {
+    const last = joined.at(-1);
+    if (last && from <= last[1]) last[1] = Math.max(last[1], to);
+    else joined.push([from, to]);
+  }
+  return joined;
+}
+
 export function edit(out, seen) {
   const at = (t) => t - seen.began;
   const s = (t) => at(t).toFixed(3);
   const between = (a, b) => `between(t,${s(a)},${s(b)})`;
-  const cuts = [...seen.cuts].sort(([a], [b]) => a - b);
+  const cuts = joinCuts(seen.cuts);
   /** The second in the video, without the parts that are cut out */
   const moment = (t) =>
     at(t) -
@@ -59,17 +70,31 @@ export function edit(out, seen) {
     then(
       `drawtext=fontfile='C\\:/Windows/Fonts/segoeuib.ttf':text='${safe(text)}':fontcolor=0x111111:fontsize=32:box=1:boxcolor=0xffd54a:boxborderw=16:x=(w-text_w)/2:y=h-120:enable='${between(from, to)}'`,
     );
-  seen.keys.filter((item) => !item.at).forEach(write);
+  // A label ends when the next one begins.
+  seen.keys
+    .filter((item) => !item.at)
+    .sort((a, b) => a.from - b.from)
+    .map((item, i, all) => ({
+      ...item,
+      to: Math.min(item.to, all[i + 1]?.from ?? Infinity),
+    }))
+    .forEach(write);
   // The pointer rests between two moves.
   const { moves } = seen;
   if (moves.length) {
-    const path = (i) =>
-      moves.reduceRight((after, { from, to, a, b }, k) => {
-        const [p, q] = [inFilm(a)[i], inFilm(b)[i]];
-        const part = `(t-${s(from)})/${(to - from).toFixed(3)}`;
-        const move = `${p}+(${q - p})*(3-2*${part})*${part}*${part}`;
-        return `if(lt(t,${s(from)}),${p},if(lt(t,${s(to)}),${move},${moves[k + 1] ? after : q}))`;
-      }, "0");
+    // Halves the moves again and again, because ffmpeg only allows about 100 brackets
+    // inside of each other.
+    const path = (i, first = 0, end = moves.length) => {
+      if (end - first > 1) {
+        const middle = (first + end) >> 1;
+        return `if(lt(t,${s(moves[middle].from)}),${path(i, first, middle)},${path(i, middle, end)})`;
+      }
+      const { from, to, a, b } = moves[first];
+      const [p, q] = [inFilm(a)[i], inFilm(b)[i]];
+      const part = `(t-${s(from)})/${(to - from).toFixed(3)}`;
+      const move = `${p}+(${q - p})*(3-2*${part})*${part}*${part}`;
+      return `if(lt(t,${s(from)}),${p},if(lt(t,${s(to)}),${move},${q}))`;
+    };
     if (seen.clicks.length) {
       inputs.push("-i", `${pictures}/ring.png`);
       const names = seen.clicks.map((_, i) => `[r${i}]`);
@@ -144,6 +169,14 @@ export function edit(out, seen) {
     ],
     { stdio: "inherit" },
   );
+  const made = Number(
+    execFileSync("ffprobe", [
+      ...["-v", "error", "-show_entries", "format=duration"],
+      ...["-of", "csv=p=0", out + ".mkv"],
+    ]),
+  );
+  if (Math.abs(made - total) > 0.4)
+    throw Error(`The film has ${made} seconds, and not ${total}`);
   const cueAt = (t) =>
     seen.cues.findLast((cue) => cue.step && cue.t <= t + 0.3);
   const marks = [

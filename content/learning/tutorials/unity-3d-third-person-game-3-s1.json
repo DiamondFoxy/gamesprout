@@ -1,294 +1,182 @@
 {
   "id": "unity-3d-third-person-game-3-s1",
   "kind": "tutorial",
-  "title": "Build a jump: Build a jump",
+  "title": "A Third-Person Camera: A camera that turns",
   "parent": "unity-3d-third-person-game-3",
   "order": 1,
   "what": {
-    "goal": "Make the player jump when you press Space, only when grounded.",
-    "why": "A consistent jump is the base of 3D platforming. Grounded checks stop infinite jumps.",
-    "result": "A 3D character that jumps a set height and can't jump in mid-air.",
-    "image": "/learning/photo/unreal/play-output-log.jpg",
+    "goal": "Let the camera follow Bolt, and turn around it with the mouse.",
+    "why": "In a 3D game, players look around all the time. The camera decides whether they enjoy it, or feel sick.",
+    "result": "A camera that circles around Bolt while you hold the right mouse button.",
+    "image": "/learning/tasks/unity-3d-third-person-game-3-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Orbit a camera"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Jump node",
-      "breadcrumb": [["Create", "Your project", "Node", "Jump", "Add node"]],
-      "panel": "Node list and Inspector",
-      "image": "/learning/where/visual-node-list-and-inspector.svg",
-      "notes": "",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "CharacterController.isGrounded",
-      "breadcrumb": [
-        ["Inspector", "ThirdPersonMove", "Jump Height"],
-        [
-          "Project",
-          "Right-click",
-          "Create",
-          "Scripting",
-          "MonoBehaviour Script"
-        ]
-      ],
-      "panel": "Code editor and Inspector",
-      "image": "/learning/photo/unity/code-editor.jpg",
+      "name": "LateUpdate",
+      "breadcrumb": [["Code editor", "OrbitCamera.cs", "LateUpdate"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CharacterController-isGrounded.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Quaternion.Euler.html",
       "highlight": [
         {
-          "label": "Code editor",
-          "box": [0, 7.18, 82.42, 71.84]
+          "label": "Scripts",
+          "box": [17.58, 67.08, 2.81, 2.36]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Jump Z Velocity",
-      "breadcrumb": [
-        ["Components", "Character Movement", "Jump Z Velocity"],
-        ["Event Graph", "Right-click", "Jump"]
-      ],
-      "panel": "Components and Details",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "Components",
-          "box": [0, 8.76, 15.31, 26.72]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "is_on_floor()",
-      "breadcrumb": [
-        ["Script editor"],
-        ["Project", "Project Settings", "Input Map"]
-      ],
-      "panel": "Script editor",
-      "image": "/learning/where/godot-script-editor.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_characterbody3d.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Add On Key Pressed → Jump.",
-          "where": "Node ▸ Jump ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Set Jump height.",
-          "where": "Inspector ▸ Jump height",
-          "image": ""
-        },
-        {
-          "action": "Play and press Space.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Space jumps.",
-      "mistakes": [
-        {
-          "problem": "Too floaty.",
-          "fix": "Raise Gravity."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Open ThirdPersonMove.",
-          "where": "Project ▸ double-click script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "action": "In Scripts, make a script with the name OrbitCamera.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-1.jpg",
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            },
+              "label": "Scripts",
+              "box": [17.58, 67.08, 2.81, 2.36]
+            }
+          ],
+          "more": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-2.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
             }
           ]
         },
         {
-          "action": "Add a jump.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "Write it. The mouse changes two angles: side has no limit, and up stays between -10 and 70.",
+          "where": "Code editor ▸ OrbitCamera.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-3.jpg",
           "code": {
             "lang": "csharp",
-            "text": "[SerializeField] float jumpHeight = 1.5f;\n// in Update, after the grounded check:\nif (controller.isGrounded && Keyboard.current.spaceKey.wasPressedThisFrame)\n    fall.y = Mathf.Sqrt(jumpHeight * -2f * Physics.gravity.y);"
+            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class OrbitCamera : MonoBehaviour\n{\n    public Transform target;\n    public float distance = 6;\n    public float speed = 0.15f;\n    float side, up = 20;\n\n    void LateUpdate()\n    {\n        if (Mouse.current.rightButton.isPressed)\n        {\n            Vector2 mouse = Mouse.current.delta.ReadValue();\n            side += mouse.x * speed;\n            up = Mathf.Clamp(up - mouse.y * speed, -10, 70);\n        }\n\n        Quaternion turn = Quaternion.Euler(up, side, 0);\n        Vector3 middle = target.position + Vector3.up * 1.2f;\n        transform.position = middle + turn * Vector3.back * distance;\n        transform.rotation = turn;\n    }\n}"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "OrbitCamera.cs",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-4.jpg",
+              "caption": ["Two angles"]
             }
           ]
         },
         {
-          "action": "Play and press Space.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The player jumps about 1.5 m.",
+          "action": "Look at the last lines. The camera starts in the middle of Bolt, and goes back by distance, in the direction of both angles.",
+          "where": "Code editor ▸ OrbitCamera.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-5.jpg",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Behind Bolt",
+              "box": [33.36, 70.56, 47.42, 12.22]
             }
           ]
-        }
-      ],
-      "check": "The player jumps 1.5 m and only from the ground.",
-      "mistakes": [
+        },
         {
-          "problem": "Jump sometimes fails.",
-          "fix": "Keep a small downward speed when grounded so isGrounded stays true."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Set Jump Z Velocity (e.g. 600).",
-          "where": "Components ▸ Character Movement ▸ Jump Z Velocity",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
+          "action": "Pull the script onto Main Camera. Select the camera, and pull Bolt into the field Target.",
+          "where": "Inspector ▸ Orbit Camera ▸ Target",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-6.jpg",
           "highlight": [
             {
-              "label": "Components",
-              "box": [0, 8.76, 15.31, 26.72]
+              "label": "OrbitCamera",
+              "box": [14.77, 71.53, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-7.jpg",
+              "caption": ["Main Camera"]
             },
             {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-8.jpg",
+              "caption": ["Target"]
             }
           ]
         },
         {
-          "action": "Bind IA_Jump to Jump / Stop Jumping.",
-          "where": "Event Graph ▸ Right-click ▸ Jump",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "Save, press Play, hold the right mouse button, and move the mouse.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s1-9.jpg",
+          "see": "The camera circles around Bolt, and follows when it walks.",
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
           ]
         }
       ],
-      "check": "The character jumps and can't double jump.",
+      "check": "Take Mathf.Clamp away for a moment, and pull the mouse far down. The camera turns over, and left and right are exchanged.",
       "mistakes": [
         {
-          "problem": "Double jumps.",
-          "fix": "Jump Max Count should be 1."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Open the player script.",
-          "where": "Scene dock ▸ script icon",
-          "image": ""
+          "problem": "The camera trembles while Bolt walks.",
+          "fix": "The code is in Update. In LateUpdate, Bolt has already moved."
         },
         {
-          "action": "Add the jump.",
-          "where": "Script editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "const JUMP_VELOCITY = 4.5\n\nif Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():\n\tvelocity.y = JUMP_VELOCITY"
-          }
-        },
-        {
-          "action": "Run and press Space.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The player jumps from the floor only.",
-      "mistakes": [
-        {
-          "problem": "No jump.",
-          "fix": "In 3D up is positive Y; use a positive velocity."
+          "problem": "Up and down feel wrong.",
+          "fix": "Some people like it the other way around. Change the minus before mouse.y into a plus. Many games have a setting for it."
         }
       ]
     }
   },
   "questions": [
     {
-      "type": "spot",
-      "prompt": "This Unity jump works in mid-air too. What's missing?",
-      "options": ["A controller.isGrounded check", "A Rigidbody", "A camera"],
+      "type": "choice",
+      "prompt": "Why is the angle up limited?",
+      "options": [
+        "So that the camera does not turn over",
+        "So that the game runs faster",
+        "Because Unity only knows 90 degrees"
+      ],
       "correct": 0,
-      "explanation": "Only allow jumping when grounded.",
-      "review": 2,
-      "code": "if (Keyboard.current.spaceKey.wasPressedThisFrame)\n    fall.y = jumpSpeed;"
+      "explanation": "Above 90 degrees, everything would stand on its head.",
+      "review": 2
     },
     {
       "type": "location",
-      "prompt": "In our Visual Editor, where do you find Jump node?",
+      "prompt": "In Unity, where do you find LateUpdate?",
       "options": [
-        "Create ▸ Your project ▸ Node ▸ Jump ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ On Collision ▸ Add node",
-        "Create ▸ Your project ▸ Node ▸ Collider ▸ Add node"
+        "Inspector ▸ Add Component ▸ Rigidbody 2D",
+        "Code editor ▸ OrbitCamera.cs ▸ LateUpdate",
+        "Unity Hub ▸ New project ▸ Universal 2D"
       ],
-      "correct": 0,
-      "explanation": "Our editor: Create ▸ Your project ▸ Node ▸ Jump ▸ Add node. It is in the Node list and Inspector.",
+      "correct": 1,
+      "explanation": "Unity: Code editor ▸ OrbitCamera.cs ▸ LateUpdate. It is in the Code editor.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Unity steps in order.",
       "options": [
-        "Open ThirdPersonMove.",
-        "Add a jump.",
-        "Play and press Space."
+        "In Scripts, make a script with the name OrbitCamera.",
+        "Write it. The mouse changes two angles: side has no limit, and up stays between -10 and 70.",
+        "Look at the last lines. The camera starts in the middle of Bolt, and goes back by distance, in the direction of both angles.",
+        "Pull the script onto Main Camera. Select the camera, and pull Bolt into the field Target."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Open ThirdPersonMove. 2. Add a jump. 3. Play and press Space.",
+      "explanation": "In Unity: 1. In Scripts, make a script with the name OrbitCamera. 2. Write it. The mouse changes two angles: side has no limit, and up stays between -10 and 70. 3. Look at the last lines. The camera starts in the middle of Bolt, and goes back by distance, in the direction of both angles. 4. Pull the script onto Main Camera. Select the camera, and pull Bolt into the field Target.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Jump on command",
-    "to": "/code-lab?track=unity&exercise=unity-3"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-3-s1.zip"
 }

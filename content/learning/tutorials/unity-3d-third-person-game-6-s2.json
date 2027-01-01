@@ -1,0 +1,234 @@
+{
+  "id": "unity-3d-third-person-game-6-s2",
+  "kind": "tutorial",
+  "title": "Batteries and a Guard: A guard that finds its way",
+  "parent": "unity-3d-third-person-game-6",
+  "order": 2,
+  "what": {
+    "goal": "Let a guard hunt Bolt when it comes near, and go home when it is gone.",
+    "why": "An opponent does not have to be clever. It has to be understood: I came too close, and now it is coming.",
+    "result": "A red guard on the second island.",
+    "image": "/learning/tasks/unity-3d-third-person-game-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "NavMeshSurface",
+      "breadcrumb": [["Component", "Navigation", "NavMesh Surface"]],
+      "panel": "Component",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Packages/com.unity.ai.navigation@2.0/manual/index.html",
+      "highlight": [
+        {
+          "label": "Island (1)",
+          "box": [5.16, 24.58, 13.67, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Select Island (1), add a NavMesh Surface, and press Bake. The blue area is where the guard can walk.",
+          "where": "Inspector ▸ NavMeshSurface ▸ Bake",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Island (1)",
+              "box": [5.16, 24.58, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-2.jpg",
+              "caption": ["Component ▸ Navigation ▸ NavMesh Surface"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-3.jpg",
+              "caption": ["Bake"]
+            }
+          ]
+        },
+        {
+          "action": "Make an empty object with the name Guard, at 2, 0, 27. Pull GuardModel onto it, and set the model to 0, 0, 0.",
+          "where": "GameObject ▸ Create Empty",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-4.jpg",
+          "highlight": [
+            {
+              "label": "GameObject ▸ Create Empty",
+              "box": [7.73, 6.11, 17.89, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-5.jpg",
+              "caption": ["Position X"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-6.jpg",
+              "caption": ["Position Y"]
+            }
+          ]
+        },
+        {
+          "action": "Give Guard a Nav Mesh Agent, and a Sphere Collider with Is Trigger. Set the Y of its Center to 0.7.",
+          "where": "Component ▸ Navigation ▸ Nav Mesh Agent",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-13.jpg",
+          "highlight": [
+            {
+              "label": "Guard",
+              "box": [5.16, 45.14, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-14.jpg",
+              "caption": ["Component ▸ Navigation ▸ Nav Mesh Agent"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-15.jpg",
+              "caption": ["Component ▸ Physics ▸ Sphere Collider"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name Guard.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-18.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 80.14, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-19.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. Nearer than sight, it goes to Bolt, and otherwise home. The agent finds the way around everything.",
+          "where": "Code editor ▸ Guard.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-20.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\nusing UnityEngine.AI;\n\npublic class Guard : MonoBehaviour\n{\n    public Transform prey;\n    public float sight = 6;\n    NavMeshAgent feet;\n    Vector3 home;\n\n    void Awake()\n    {\n        feet = GetComponent<NavMeshAgent>();\n        home = transform.position;\n    }\n\n    void Update()\n    {\n        bool near = Vector3.Distance(transform.position, prey.position) < sight;\n        feet.SetDestination(near ? prey.position : home);\n    }\n\n    void OnTriggerEnter(Collider other)\n    {\n        if (other.TryGetComponent(out BoltLife life)) life.Return();\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Guard.cs",
+              "box": [4.14, 25.56, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-21.jpg",
+              "caption": ["Near or not"]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto Guard, and Bolt into the field Prey.",
+          "where": "Inspector ▸ Guard ▸ Prey",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-22.jpg",
+          "highlight": [
+            {
+              "label": "Guard.cs",
+              "box": [14.77, 77.08, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-23.jpg",
+              "caption": ["Guard"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-24.jpg",
+              "caption": ["Prey"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and go near it.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s2-25.jpg",
+          "see": "The guard comes, and Bolt is back at the flag. Then the guard goes home.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Set Speed of the Nav Mesh Agent to 6. Bolt goes 5. Can anybody still win? A guard should be a little slower than the player.",
+      "mistakes": [
+        {
+          "problem": "“SetDestination can only be called on an active agent”",
+          "fix": "Guard does not stand on the blue area. Look at its place, and press Bake again."
+        },
+        {
+          "problem": "After I moved a tree, the guard walks through it.",
+          "fix": "The area is only calculated when you press Bake."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does Bake do?",
+      "options": [
+        "It calculates where the agents can walk",
+        "It makes the shadows softer",
+        "It builds the finished game"
+      ],
+      "correct": 0,
+      "explanation": "The result is a map of the ground, which is stored with the scene.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find NavMeshSurface?",
+      "options": [
+        "Component ▸ Navigation ▸ NavMesh Surface",
+        "Hierarchy ▸ Right-click ▸ UI ▸ Button - TextMeshPro",
+        "Inspector ▸ Add Component ▸ Rigidbody 2D"
+      ],
+      "correct": 0,
+      "explanation": "Unity: Component ▸ Navigation ▸ NavMesh Surface. It is in the Component.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Select Island (1), add a NavMesh Surface, and press Bake. The blue area is where the guard can walk.",
+        "Make an empty object with the name Guard, at 2, 0, 27. Pull GuardModel onto it, and set the model to 0, 0, 0.",
+        "Give Guard a Nav Mesh Agent, and a Sphere Collider with Is Trigger. Set the Y of its Center to 0.7.",
+        "In Scripts, make a script with the name Guard."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Select Island (1), add a NavMesh Surface, and press Bake. The blue area is where the guard can walk. 2. Make an empty object with the name Guard, at 2, 0, 27. Pull GuardModel onto it, and set the model to 0, 0, 0. 3. Give Guard a Nav Mesh Agent, and a Sphere Collider with Is Trigger. Set the Y of its Center to 0.7. 4. In Scripts, make a script with the name Guard.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-6-s2.zip"
+}

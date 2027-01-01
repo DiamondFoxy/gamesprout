@@ -1,5 +1,15 @@
 # Completed tasks
 
+## Checkpoint 099 (1 January 2027)
+
+**Unity 3D Third-Person Game is complete**
+
+- The course was made new, with 8 lessons, 16 tasks and 16 videos. It stays in the plan Pro. Its four old lessons are in the Git history.
+- The models (Bolt, battery, guard, tree and flag) were made for this course from simple shapes, by a script that is in the source code.
+- While recording, the running game was asked whether Bolt reaches the block, still jumps behind the edge, rides over, comes back to the right flag, is caught, and wins.
+- The video Count and show of Unity 2D Starter Path was put together again. Its subtitles were 3.6 seconds early in checkpoint 098, and its end was missing. The recorder now compares the length of each video with its subtitles.
+- This is the 42nd complete course.
+
 ## Checkpoint 098 (1 January 2027)
 
 **Unity 2D Starter Path is complete, and there is a recorder for Unity**

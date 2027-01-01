@@ -1,0 +1,214 @@
+{
+  "id": "unity-3d-third-person-game-8-s2",
+  "kind": "tutorial",
+  "title": "A Goal and a Break: A break",
+  "parent": "unity-3d-third-person-game-8",
+  "order": 2,
+  "what": {
+    "goal": "Stop the game with P, and start again with R.",
+    "why": "The phone rings, or the cat sits on the keyboard. A game without a break is a game that people stop playing.",
+    "result": "A game that can wait.",
+    "image": "/learning/tasks/unity-3d-third-person-game-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Time.timeScale",
+      "breadcrumb": [["Inspector", "Pause", "Message"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Time-timeScale.html",
+      "highlight": [
+        {
+          "label": "Canvas",
+          "box": [5.16, 37.78, 13.67, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Select Canvas, and add a text with the name Break: Pos X 0, Pos Y 20, Width 500. Write: Pause. R starts again.",
+          "where": "GameObject ▸ UI ▸ Text - TextMeshPro",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Canvas",
+              "box": [5.16, 37.78, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-2.jpg",
+              "caption": ["GameObject ▸ UI ▸ Text - TextMeshPro"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-3.jpg",
+              "caption": ["Pos X"]
+            }
+          ]
+        },
+        {
+          "action": "Switch the text off with the box beside its name.",
+          "where": "Inspector ▸ Break",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Off",
+              "box": [79.3, 13.75, 1.25, 2.22]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name Pause.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [17.58, 67.08, 2.81, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-9.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. P changes between break and game. R only works during a break.",
+          "where": "Code editor ▸ Pause.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-10.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\nusing UnityEngine.SceneManagement;\n\npublic class Pause : MonoBehaviour\n{\n    public GameObject message;\n\n    void Update()\n    {\n        if (Keyboard.current.pKey.wasPressedThisFrame) Stop(!message.activeSelf);\n\n        if (message.activeSelf && Keyboard.current.rKey.wasPressedThisFrame)\n        {\n            Stop(false);\n            SceneManager.LoadScene(0);\n        }\n    }\n\n    void Stop(bool stop)\n    {\n        message.SetActive(stop);\n        Time.timeScale = stop ? 0 : 1;\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Pause.cs",
+              "box": [4.14, 40.83, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-11.jpg",
+              "caption": ["Two keys"]
+            }
+          ]
+        },
+        {
+          "action": "Look at Stop. Before the scene is loaded again, timeScale goes back to 1.",
+          "where": "Code editor ▸ Pause.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-12.jpg",
+          "highlight": [
+            {
+              "label": "Stop and go",
+              "box": [33.36, 70.56, 26.09, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto Canvas, and Break into its field. On Break itself, the script would sleep as long as the text is off.",
+          "where": "Inspector ▸ Pause ▸ Message",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-13.jpg",
+          "highlight": [
+            {
+              "label": "Pause.cs",
+              "box": [14.77, 86.39, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-14.jpg",
+              "caption": ["Canvas"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-15.jpg",
+              "caption": ["Break"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and press P while you ride on the platform.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s2-16.jpg",
+          "see": "Everything stands still. P goes on, and R begins again.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Build the game as a program, with File, Build Profiles, Build. Or take the script BuildBolt from Unity 2D Starter Path with you.",
+      "mistakes": [
+        {
+          "problem": "After R, nothing moves.",
+          "fix": "timeScale is still 0. It is kept when a scene is loaded."
+        },
+        {
+          "problem": "P does nothing.",
+          "fix": "The script is on Break, which is switched off. Scripts on such objects do not run."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the script on the Canvas, and not on the text Break?",
+      "options": [
+        "Scripts on switched off objects do not run",
+        "Texts cannot have scripts",
+        "The Canvas is larger"
+      ],
+      "correct": 0,
+      "explanation": "Break is off at the start, so it could never hear the key.",
+      "review": 6
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Time.timeScale?",
+      "options": [
+        "Code editor ▸ OrbitCamera.cs ▸ LateUpdate",
+        "Code editor ▸ BoltWalk.cs ▸ isGrounded",
+        "Inspector ▸ Pause ▸ Message"
+      ],
+      "correct": 2,
+      "explanation": "Unity: Inspector ▸ Pause ▸ Message. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Select Canvas, and add a text with the name Break: Pos X 0, Pos Y 20, Width 500. Write: Pause. R starts again.",
+        "Switch the text off with the box beside its name.",
+        "In Scripts, make a script with the name Pause.",
+        "Write it. P changes between break and game. R only works during a break."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Select Canvas, and add a text with the name Break: Pos X 0, Pos Y 20, Width 500. Write: Pause. R starts again. 2. Switch the text off with the box beside its name. 3. In Scripts, make a script with the name Pause. 4. Write it. P changes between break and game. R only works during a break.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-8-s2.zip"
+}

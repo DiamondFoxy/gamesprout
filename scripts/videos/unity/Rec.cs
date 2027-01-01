@@ -78,6 +78,7 @@ public static class Rec
         catch (Exception) { }
     }
     static Job naming;
+    static Vector2 mouse;
     static string name;
     static DateTime end;
     /** Something new waits for its name in a field. It is written there, without any keys. */
@@ -105,6 +106,8 @@ public static class Rec
     }
     static void Update()
     {
+        if (mouse != Vector2.zero && EditorApplication.isPlaying)
+            UnityEngine.InputSystem.InputSystem.QueueStateEvent(UnityEngine.InputSystem.Mouse.current, new UnityEngine.InputSystem.LowLevel.MouseState { delta = mouse }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Right));
         if (naming != null) { Name(); return; }
         while (true)
         {
@@ -254,6 +257,22 @@ public static class Rec
                 return DragAndDrop.visualMode + " " + Selection.activeObject;
             }
             // Keys for the running game: all that are down now.
+            // The mouse in the running game: so many pixels in each picture, with the right button
+            case "mouse":
+            {
+                mouse = new Vector2(float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture));
+                if (mouse == Vector2.zero) UnityEngine.InputSystem.InputSystem.QueueStateEvent(UnityEngine.InputSystem.Mouse.current, new UnityEngine.InputSystem.LowLevel.MouseState());
+                return "ok";
+            }
+            // Where the Scene window looks: a place, two angles and the size
+            case "eye":
+            {
+                var n = a.Skip(1).Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                var scene = (SceneView)Window("Scene");
+                scene.LookAtDirect(new Vector3(n[0], n[1], n[2]), Quaternion.Euler(n[3], n[4], 0), n[5]);
+                scene.Repaint();
+                return "ok";
+            }
             case "hold":
             {
                 var keys = a.Skip(1).Where(k => k != "").Select(k => (UnityEngine.InputSystem.Key)Enum.Parse(typeof(UnityEngine.InputSystem.Key), k)).ToArray();

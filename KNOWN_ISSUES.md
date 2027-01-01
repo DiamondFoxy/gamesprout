@@ -58,6 +58,12 @@
 - When you press Play while a video is still loading, nothing happens, and you have to press it again. This is repaired in the source, but not published yet.
 - There is no "Standalone Setup" ZIP with all packages any more. It would have several gigabytes.
 
+**Unity 3D Third-Person Game**
+
+- Made with Unity 6.3 on Windows. Other versions, macOS and Linux were not tried. Nobody has tried it with a gamepad.
+- Legs and arms are moved by a script. The Animator of Unity is not part of the course.
+- Whoever used the four old lessons keeps their progress for the lessons 1 to 4, although these teach something else now.
+
 **Unity 2D Starter Path**
 
 - The course was made with Unity 6.3 on Windows. Other versions and macOS were not tried. The build for Windows needs Windows.
@@ -234,7 +240,7 @@
 - The final projects were planned from the lessons, but not built from start to end by a person.
 - The final tests are in English, like the lessons. The names of the parts are translated, and not reviewed.
 - The texts of the chapters are part of the app. The public content feed does not carry them, so a correction needs a new version of the app.
-- The other 6 courses can be learned, but are not complete. Most lack videos.
+- The other 5 courses can be learned, but are not complete. Most lack videos.
 
 **Glossary**
 

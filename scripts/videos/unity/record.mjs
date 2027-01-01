@@ -5,6 +5,7 @@
 // It works in a project of its own (UNITY_REC), never in another one. Each task begins
 // with the project that the task before it has made. Scripts are written in Visual Studio
 // Code. --try works fast through the steps, and keeps pictures instead of a video.
+// --edit puts a video together again from what was filmed before.
 import * as fs from "node:fs";
 import { resolve } from "node:path";
 import { finish } from "../finish.mjs";
@@ -69,6 +70,35 @@ function keep(project, to) {
     to + "/Packages/manifest.json",
     JSON.stringify(manifest, null, 2) + "\n",
   );
+}
+
+/** Puts the video together, with its subtitles and pictures. */
+function publish(id, out, seen, shows) {
+  const result = edit(out, seen);
+  fs.writeFileSync(
+    out + ".json",
+    JSON.stringify({
+      seconds: result.seconds,
+      times: result.cues.map(({ t }) => t),
+    }),
+  );
+  fs.writeFileSync(out + ".lead", "0");
+  finish({
+    ...{ id, engine: "unity", out },
+    steps: result.cues.map(({ en, ar, step }) => ["say", en, ar, step]),
+    shows: shows && result.seconds - shows,
+  });
+  photos("unity", id, out, result.pictures);
+  fillSteps("unity", id);
+  console.log(id, "ok", result.seconds, "s", seen.cues.length, "sentences");
+}
+/** Puts a video together again from what was filmed, without Unity. */
+async function again(id) {
+  const [, course, task] = /^(.+?)-(\d+-s\d)$/.exec(id);
+  const { tasks } = (await import(`./lessons/${course}.mjs`)).default;
+  const out = `${base}/out/${id}`;
+  const seen = JSON.parse(fs.readFileSync(out + ".seen.json", "utf8"));
+  publish(id, out, seen, tasks[task].shows);
 }
 
 async function record(id) {
@@ -162,23 +192,7 @@ async function record(id) {
       console.log(id, "ok", seen.cues.length, "sentences");
       return;
     }
-    const result = edit(out, seen);
-    fs.writeFileSync(
-      out + ".json",
-      JSON.stringify({
-        seconds: result.seconds,
-        times: result.cues.map(({ t }) => t),
-      }),
-    );
-    fs.writeFileSync(out + ".lead", "0");
-    finish({
-      ...{ id, engine: "unity", out },
-      steps: result.cues.map(({ en, ar, step }) => ["say", en, ar, step]),
-      shows: tasks[task].shows && result.seconds - tasks[task].shows,
-    });
-    photos("unity", id, out, result.pictures);
-    fillSteps("unity", id);
-    console.log(id, "ok", result.seconds, "s", seen.cues.length, "sentences");
+    publish(id, out, seen, tasks[task].shows);
   } catch (error) {
     await u?.fail().catch(() => 0);
     throw error;
@@ -188,11 +202,13 @@ async function record(id) {
 }
 
 for (const id of import.meta.url.endsWith("?dev") ? [] : ids)
-  await record(id).catch((error) => {
-    console.error(
-      id,
-      "FAILED:",
-      error.stack.split("\n").slice(0, 6).join("\n"),
-    );
-    process.exitCode = 1;
-  });
+  await (process.argv.includes("--edit") ? again : record)(id).catch(
+    (error) => {
+      console.error(
+        id,
+        "FAILED:",
+        error.stack.split("\n").slice(0, 6).join("\n"),
+      );
+      process.exitCode = 1;
+    },
+  );

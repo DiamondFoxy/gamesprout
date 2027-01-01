@@ -10,6 +10,7 @@ import publishing from "./tutorials-publishing.mjs";
 import pixels from "./tutorials-pixels.mjs";
 import speed from "./tutorials-speed.mjs";
 import bolt from "./tutorials-bolt.mjs";
+import islands from "./tutorials-islands.mjs";
 import ducks from "./tutorials-ducks.mjs";
 import art2d from "./tutorials-art-2d.mjs";
 import ownEngine from "./tutorials-engine.mjs";
@@ -104,7 +105,7 @@ const unrealPlay = photo(
 );
 
 export const media = {
-  ...mediaOfVideos("unity", bolt),
+  ...mediaOfVideos("unity", { ...bolt, ...islands }),
   ...mediaOfVideos("vscode", {
     ...vscode,
     ...ownEngine,

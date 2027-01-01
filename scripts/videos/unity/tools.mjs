@@ -1,5 +1,6 @@
 // What a lesson in Unity can do. Places are boxes in pixels of the screen: [x, y, w, h].
 import * as fs from "node:fs";
+import { joinCuts } from "./film.mjs";
 import {
   ask,
   camera,
@@ -52,7 +53,8 @@ export function lessonTools({ unity, project, out, record, openCode }) {
   let at = [1000, 620];
   let code;
   let shots = 0;
-  const lost = () => seen.cuts.reduce((sum, [a, b]) => sum + b - a, 0);
+  const lost = () =>
+    joinCuts(seen.cuts).reduce((sum, [a, b]) => sum + b - a, 0);
   const filmed = () => now() - began - lost();
   // A try needs no film.
   const stop = record ? camera(main, out + ".raw.mkv", began) : () => 0;
@@ -114,6 +116,12 @@ export function lessonTools({ unity, project, out, record, openCode }) {
           );
       });
     },
+    /** Where the Scene window looks. This is not in the film. */
+    eye: (...numbers) =>
+      u.cut(async () => {
+        await ask("eye", ...numbers);
+        await sleep(0.4);
+      }),
     /** A place of the game world in the Scene window, as it is at the start */
     spotOf: (x, y) => [Math.min(1470, 975 + 24.5 * x), 456 - 24.5 * y],
     row: (name) => u.find("Hierarchy", name),
@@ -239,6 +247,16 @@ export function lessonTools({ unity, project, out, record, openCode }) {
         .readdirSync(packages)
         .find((item) => item.startsWith("com.unity.ugui"));
       return `${packages}/${name}/Package Resources/TMP Essential Resources.unitypackage`;
+    },
+    /** Shows the children of something in the Hierarchy, with the small triangle. */
+    async expand(name, child) {
+      const seenNow = async () =>
+        (await ask("find", "Hierarchy", child)).startsWith("True");
+      if (await seenNow()) return;
+      const [x, y, , h] = await u.row(name);
+      await u.click([x - 42, y, 18, h]);
+      await until(child, seenNow, 4);
+      await sleep(0.2);
     },
     /** The list for the tag, and the box that switches a thing on and off */
     tag: () => [1609, 217, 143, 27],
@@ -477,6 +495,36 @@ export function lessonTools({ unity, project, out, record, openCode }) {
         );
         await sleep(1);
       });
+    },
+    /** Turns the view in the game with the mouse. */
+    async turn(x, y, seconds) {
+      const t = now();
+      await ask("mouse", x, y);
+      await sleep(seconds);
+      await ask("mouse", 0, 0);
+      seen.keys.push({ from: t, to: now(), text: "Right mouse button" });
+      await sleep(0.1);
+    },
+    /** Goes to a place in 3D, while the camera looks along Z. `jump` is a place to jump at. */
+    async go(name, x, z, { seconds = 8, near = 0.25 } = {}) {
+      const start = now();
+      let held = "";
+      for (const end = now() + seconds; now() < end;) {
+        const [hx, hy, hz] = await u.spot(name);
+        if (hy < -4) break;
+        const keys = [
+          ...(x - hx > near ? ["D"] : hx - x > near ? ["A"] : []),
+          ...(z - hz > near ? ["W"] : hz - z > near ? ["S"] : []),
+        ];
+        if (keys.join() !== held) {
+          held = keys.join();
+          await ask("hold", ...(keys.length ? keys : [""]));
+        }
+        if (!keys.length) break;
+        await sleep(0.01);
+      }
+      await ask("hold", "");
+      seen.keys.push({ from: start, to: now(), text: "W A S D" });
     },
     /** Starts a finished game, and films its window for some seconds. */
     async program(file, seconds) {

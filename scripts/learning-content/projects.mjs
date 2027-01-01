@@ -237,7 +237,7 @@ for (const [task, { start, finished }] of Object.entries(luauPlaces))
     finished: { "game.rbxlx": finished },
     use: use.roblox,
   };
-for (const course of ["unity-2d-starter-path"])
+for (const course of ["unity-2d-starter-path", "unity-3d-third-person-game"])
   for (const [task, project] of Object.entries(unityProjects(course)))
     tasks[`${course}-${task}`] = { ...project, use: use.unity };
 for (const file of readdirSync(lessons)) {

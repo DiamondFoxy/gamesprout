@@ -5,10 +5,10 @@ Run on 1 January 2027, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and 
 | Check                                 | Result                                                                                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,314 passed                                                                                                                                            |
+| Unit tests (Vitest)                   | 1,331 passed                                                                                                                                            |
 | Rust tests                            | 65 passed                                                                                                                                               |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,520 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 1,542 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                |
 | Lesson structure check                | Pass                                                                                                                                                    |
 | Search for the right guide            | 25 of 25                                                                                                                                                |
@@ -21,6 +21,14 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Unity 3D Third-Person Game** (checkpoint 099)
+
+- Pictures from all 16 videos were looked at, and all files were decoded without a fault. While recording, the running game was asked whether Bolt really walks, jumps, rides, comes back, is caught and wins.
+- The lengths of all Unity videos were compared with their subtitles. One video of Unity 2D Starter Path in checkpoint 098 was wrong (Count and show: subtitles 3.6 seconds early, end missing). It is corrected.
+- In five videos, two names of keys were on top of each other for a moment. They were put together again.
+- The full browser run passed with all 1,542 tests at the first try, and so did the check of the real Windows app. Before it, one new test was corrected that was written wrongly.
+- Not tested: Unity on macOS or Linux, other versions of Unity, and playing with a gamepad.
 
 **Unity 2D Starter Path** (checkpoint 098)
 

@@ -1,342 +1,140 @@
 {
   "id": "unity-3d-third-person-game-3-s2",
   "kind": "tutorial",
-  "title": "Build a jump: Test and improve",
+  "title": "A Third-Person Camera: Forward is where you look",
   "parent": "unity-3d-third-person-game-3",
   "order": 2,
   "what": {
-    "goal": "Test your “build a jump” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested build a jump result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/play-output-log.jpg",
+    "goal": "Let W go where the camera looks, and keep the camera out of walls.",
+    "why": "These two things separate a tech demo from a game. Nobody notices them when they are there, and everybody when they are missing.",
+    "result": "Controls that follow the camera, and a view that is never blocked.",
+    "image": "/learning/tasks/unity-3d-third-person-game-3-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Build a jump: Build a jump"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": true,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
-      "notes": "",
+      "name": "Physics.SphereCast",
+      "breadcrumb": [["Code editor", "OrbitCamera.cs", "SphereCast"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-1.jpg",
+      "notes": "Only the side angle turns the way. With the whole rotation of the camera, W would press Bolt into the ground.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Physics.SphereCast.html",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "BoltWalk.cs",
+          "box": [4.14, 13.33, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: Space jumps.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "Space jumps."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Jump height.",
-          "where": "Inspector ▸ Jump height",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "Space jumps.",
-      "mistakes": [
-        {
-          "problem": "Too floaty.",
-          "fix": "Raise Gravity."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The player jumps 1.5 m and only from the ground.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "In BoltWalk, add the field view, and turn the way by the side angle of the camera.",
+          "where": "Code editor ▸ BoltWalk.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-1.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        // Forward is where the camera looks.\n        Vector3 way = Quaternion.Euler(0, view.eulerAngles.y, 0) * new Vector3(keys.x, 0, keys.y);"
+          },
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "BoltWalk.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-2.jpg",
+              "caption": ["Forward"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-3.jpg",
+              "caption": ["Forward"]
             }
           ]
         },
         {
-          "action": "Start a test run with Toolbar ▸ Play.",
+          "action": "In OrbitCamera, let a ball fly back from Bolt. Where it hits something, the camera stops.",
+          "where": "Code editor ▸ OrbitCamera.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-4.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        Vector3 back = turn * Vector3.back;\n        float free = distance;\n        // A ball flies back from Bolt. Where it hits a wall, the camera stops.\n        if (Physics.SphereCast(middle, 0.3f, back, out RaycastHit wall, distance))\n            free = wall.distance;\n        transform.position = middle + back * free;"
+          },
+          "highlight": [
+            {
+              "label": "OrbitCamera.cs",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-5.jpg",
+              "caption": ["No walls"]
+            }
+          ]
+        },
+        {
+          "action": "Select Bolt, and pull Main Camera into the field View.",
+          "where": "Inspector ▸ Bolt Walk ▸ View",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-6.jpg",
+          "highlight": [
+            {
+              "label": "Bolt",
+              "box": [5.16, 28.47, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-7.jpg",
+              "caption": ["View"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, turn the camera, and press W.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        },
+        {
+          "action": "Walk behind the block, and look at Bolt from the front.",
           "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The player jumps 1.5 m and only from the ground.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            },
-            {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Code editor.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
-          "highlight": [
-            {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
+          "image": "/learning/photo/unity/unity-3d-third-person-game-3-s2-step5.jpg",
+          "see": "The camera comes closer, instead of hiding behind the stone.",
+          "caption": [
+            "The camera comes closer, instead of hiding behind the stone."
           ]
         }
       ],
-      "check": "The player jumps 1.5 m and only from the ground.",
+      "check": "Set Distance of the camera to 12, and walk around the block. The camera jumps forward and back often. Which distance fits this small island?",
       "mistakes": [
         {
-          "problem": "Jump sometimes fails.",
-          "fix": "Keep a small downward speed when grounded so isGrounded stays true."
+          "problem": "“UnassignedReferenceException: view”",
+          "fix": "The field View is empty. Pull Main Camera into it."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The character jumps and can't double jump.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The character jumps and can't double jump.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ Right-click ▸ Jump.",
-          "where": "Event Graph ▸ Right-click ▸ Jump",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The character jumps and can't double jump.",
-      "mistakes": [
-        {
-          "problem": "Double jumps.",
-          "fix": "Jump Max Count should be 1."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The player jumps from the floor only.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The player jumps from the floor only."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The player jumps from the floor only.",
-      "mistakes": [
-        {
-          "problem": "No jump.",
-          "fix": "In 3D up is positive Y; use a positive velocity."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "The camera is always very close.",
+          "fix": "The ball hits Bolt itself. It has to start inside of its capsule, so keep the height of 1.2."
         }
       ]
     }
@@ -344,45 +142,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Unreal, what should you see when “build a jump” works?",
+      "prompt": "The camera looks to the right. The player presses W. Where should the figure go?",
       "options": [
-        "Double jumps.",
-        "The character jumps and can't double jump.",
-        "The player respawns at the checkpoint."
+        "To the right, where the camera looks",
+        "Along Z, as always",
+        "Towards the camera"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The character jumps and can't double jump.",
-      "review": 3
+      "correct": 0,
+      "explanation": "Players think in what they see, and not in the axes of the world.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you start a test run?",
+      "prompt": "In Unity, where do you find Physics.SphereCast?",
       "options": [
-        "Run bar ▸ Run Current Scene (F6)",
-        "Create ▸ Your project ▸ Play",
-        "Toolbar ▸ Play"
+        "Unity Hub ▸ New project ▸ Universal 2D",
+        "Code editor ▸ OrbitCamera.cs ▸ SphereCast",
+        "File ▸ Build Profiles"
       ],
-      "correct": 0,
-      "explanation": "Godot: Run bar ▸ Run Current Scene (F6) (Run Current Scene).",
-      "review": 2
+      "correct": 1,
+      "explanation": "Unity: Code editor ▸ OrbitCamera.cs ▸ SphereCast. It is in the Code editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "In BoltWalk, add the field view, and turn the way by the side angle of the camera.",
+        "In OrbitCamera, let a ball fly back from Bolt. Where it hits something, the camera stops.",
+        "Select Bolt, and pull Main Camera into the field View.",
+        "Save, press Play, turn the camera, and press W."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Unity: 1. In BoltWalk, add the field view, and turn the way by the side angle of the camera. 2. In OrbitCamera, let a ball fly back from Bolt. Where it hits something, the camera stops. 3. Select Bolt, and pull Main Camera into the field View. 4. Save, press Play, turn the camera, and press W.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Jump on command",
-    "to": "/code-lab?track=unity&exercise=unity-3"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-3-s2.zip"
 }

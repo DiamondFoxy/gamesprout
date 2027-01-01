@@ -49,6 +49,12 @@ const courses: {
   },
   { course: "unity-2d-starter-path", engine: "Unity", lessons: 8 },
   {
+    course: "unity-3d-third-person-game",
+    engine: "Unity",
+    lessons: 8,
+    pro: true,
+  },
+  {
     course: "2d-game-art-animation",
     engine: "Godot",
     lessons: 8,

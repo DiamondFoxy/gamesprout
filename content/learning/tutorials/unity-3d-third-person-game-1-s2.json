@@ -1,346 +1,153 @@
 {
   "id": "unity-3d-third-person-game-1-s2",
   "kind": "tutorial",
-  "title": "Set up a controller: Test and improve",
+  "title": "An Island in 3D: Bolt, camera and sun",
   "parent": "unity-3d-third-person-game-1",
   "order": 2,
   "what": {
-    "goal": "Test your “set up a character controller” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested set up a character controller result, plus one improvement you noted.",
-    "image": "/learning/photo/unreal/play-output-log.jpg",
+    "goal": "Put Bolt on the island, place the camera behind it, and turn the sun.",
+    "why": "A figure with a parent of its own can be changed later without breaking anything. And a good camera is half of a 3D game.",
+    "result": "Bolt on its island, seen from behind.",
+    "image": "/learning/tasks/unity-3d-third-person-game-1-s2.jpg",
     "difficulty": "Intermediate",
-    "minutes": 5,
+    "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Set up a controller: Set up a character controller"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Play",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Create toolbar",
-      "image": "/learning/where/visual-create-toolbar.svg",
-      "notes": "Our Visual Editor has no direct equivalent for this task. Our editor is 2D only. Closest alternative: the Top-down collector template moves in four directions.",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Play mode",
-      "breadcrumb": [
-        ["Toolbar", "Play"],
-        ["Window", "General", "Console"]
-      ],
-      "panel": "Toolbar, Game view and Console",
-      "image": "/learning/photo/unity/play-game-console.jpg",
+      "name": "Create Empty",
+      "breadcrumb": [["GameObject", "Create Empty"]],
+      "panel": "GameObject",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/class-GameObject.html",
       "highlight": [
         {
-          "label": "Toolbar",
-          "box": [0.04, 4.45, 99.92, 3.23]
-        },
-        {
-          "label": "Game view",
-          "box": [18.83, 7.76, 57.42, 50.65]
-        },
-        {
-          "label": "Console",
-          "box": [0.04, 60.78, 76.33, 34.12]
+          "label": "GameObject ▸ Create Empty",
+          "box": [7.73, 6.11, 17.89, 2.36]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Play In Editor",
-      "breadcrumb": [
-        ["Level Editor toolbar", "Play"],
-        ["Window", "Output Log"]
-      ],
-      "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/photo/unreal/play-output-log.jpg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
-      "highlight": [
-        {
-          "label": "Level Editor toolbar",
-          "box": [0, 5.03, 79.77, 3.59]
-        },
-        {
-          "label": "Output Log",
-          "box": [0.39, 63.22, 98.83, 32.69]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Run Current Scene",
-      "breadcrumb": [
-        ["Run bar", "Run Current Scene (F6)"],
-        ["Bottom panel", "Output"]
-      ],
-      "panel": "Run bar and Output panel",
-      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The player moves in four directions.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Create ▸ Your project ▸ Play.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Create toolbar",
-          "image": "",
-          "see": "The player moves in four directions."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Inspector ▸ Move value.",
-          "where": "Inspector ▸ Move value",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Create ▸ Your project ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The player moves in four directions.",
-      "mistakes": [
-        {
-          "problem": "Too fast.",
-          "fix": "Lower Move value."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The capsule walks, falls off edges and stops at walls.",
-          "where": "Your notes",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Make an empty object with the name Bolt, at 0, 0, 0. It will carry the scripts.",
+          "where": "GameObject ▸ Create Empty",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-1.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "GameObject ▸ Create Empty",
+              "box": [7.73, 6.11, 17.89, 2.36]
             }
-          ]
-        },
-        {
-          "action": "Start a test run with Toolbar ▸ Play.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Toolbar, Game view and Console",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "see": "The capsule walks, falls off edges and stops at walls.",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-2.jpg",
+              "caption": ["Position X"]
             },
             {
-              "label": "Game view",
-              "box": [18.83, 7.76, 57.42, 50.65]
-            },
-            {
-              "label": "Console",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-3.jpg",
+              "caption": ["Position Y"]
             }
           ]
         },
         {
-          "action": "Stop the run and change one value you set in the previous task, in Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "action": "Pull BoltModel onto Bolt in the Hierarchy, and set its Position to 0, 0, 0. It counts from its parent now.",
+          "where": "Hierarchy ▸ Bolt ▸ BoltModel",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-5.jpg",
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "label": "Models",
+              "box": [17.58, 67.08, 2.89, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-6.jpg",
+              "caption": ["BoltModel"]
             },
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-7.jpg",
+              "caption": ["Position X"]
             }
           ]
         },
         {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
+          "action": "Select Main Camera. Set its Position to 0, 4, -8, and the X of its Rotation to 20.",
+          "where": "Hierarchy ▸ Main Camera",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-10.jpg",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Main Camera",
+              "box": [5.16, 17.22, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-11.jpg",
+              "caption": ["Position X"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-12.jpg",
+              "caption": ["Position Y"]
+            }
+          ]
+        },
+        {
+          "action": "Select Directional Light, and change the Y of its Rotation. Watch how the shadows go around.",
+          "where": "Hierarchy ▸ Directional Light",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-15.jpg",
+          "highlight": [
+            {
+              "label": "Directional Light",
+              "box": [5.16, 19.03, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-16.jpg",
+              "caption": ["Rotation Y"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-17.jpg",
+              "caption": ["Rotation Y"]
+            }
+          ]
+        },
+        {
+          "action": "Save, and press Play.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s2-18.jpg",
+          "see": "Bolt stands in the middle, and you see its back.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
           ]
         }
       ],
-      "check": "The capsule walks, falls off edges and stops at walls.",
+      "check": "Change the X of the light from 50 to 10. The shadows get long, like in the evening.",
       "mistakes": [
         {
-          "problem": "Floating capsule.",
-          "fix": "Apply gravity yourself; CharacterController has none."
+          "problem": "The model stands beside Bolt.",
+          "fix": "Its Position is not 0, 0, 0. As a child, this means: exactly where the parent is."
         },
         {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The character walks at the new speed.",
-          "where": "Your notes",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "Start a test run with Level Editor toolbar ▸ Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "see": "The game runs and responds to input.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Level Editor toolbar and Output Log",
-          "image": "/learning/photo/unreal/play-output-log.jpg",
-          "see": "The character walks at the new speed.",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            },
-            {
-              "label": "Output Log",
-              "box": [0.39, 63.22, 98.83, 32.69]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Details panel ▸ Max Walk Speed.",
-          "where": "Details panel ▸ Max Walk Speed",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The character walks at the new speed.",
-      "mistakes": [
-        {
-          "problem": "Changes lost.",
-          "fix": "Compile and Save."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Write one sentence about what you expect to see: The capsule walks on the floor.",
-          "where": "Your notes",
-          "image": ""
-        },
-        {
-          "action": "Start a test run with Run bar ▸ Run Current Scene (F6).",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": "",
-          "see": "The game runs and responds to input."
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Run bar and Output panel",
-          "image": "",
-          "see": "The capsule walks on the floor."
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Attach Script ▸ Template ▸ CharacterBody3D: Basic Movement.",
-          "where": "Attach Script ▸ Template ▸ CharacterBody3D: Basic Movement",
-          "image": ""
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The capsule walks on the floor.",
-      "mistakes": [
-        {
-          "problem": "Falls forever.",
-          "fix": "Add a floor with collision."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "I see Bolt's face, and not its back.",
+          "fix": "The camera is at Z 8 instead of -8, or the model is turned."
         }
       ]
     }
@@ -348,45 +155,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Godot, what should you see when “set up a character controller” works?",
+      "prompt": "Why does the model get an empty parent?",
       "options": [
-        "Falls forever.",
-        "The capsule walks on the floor.",
-        "The entry plays on the jam page."
+        "Scripts stay on the parent when the model is changed",
+        "Models cannot stand alone",
+        "The game gets faster"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The capsule walks on the floor.",
-      "review": 3
+      "correct": 0,
+      "explanation": "You can replace the model later, and everything else goes on working.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you start a test run?",
+      "prompt": "In Unity, where do you find Create Empty?",
       "options": [
-        "Create ▸ Your project ▸ Play",
-        "Level Editor toolbar ▸ Play",
-        "Toolbar ▸ Play"
+        "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
+        "Project ▸ Right-click ▸ Create ▸ Input Actions",
+        "GameObject ▸ Create Empty"
       ],
       "correct": 2,
-      "explanation": "Unity: Toolbar ▸ Play (Play mode).",
-      "review": 2
+      "explanation": "Unity: GameObject ▸ Create Empty. It is in the GameObject.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Make an empty object with the name Bolt, at 0, 0, 0. It will carry the scripts.",
+        "Pull BoltModel onto Bolt in the Hierarchy, and set its Position to 0, 0, 0. It counts from its parent now.",
+        "Select Main Camera. Set its Position to 0, 4, -8, and the X of its Rotation to 20.",
+        "Select Directional Light, and change the Y of its Rotation. Watch how the shadows go around."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Unity: 1. Make an empty object with the name Bolt, at 0, 0, 0. It will carry the scripts. 2. Pull BoltModel onto Bolt in the Hierarchy, and set its Position to 0, 0, 0. It counts from its parent now. 3. Select Main Camera. Set its Position to 0, 4, -8, and the X of its Rotation to 20. 4. Select Directional Light, and change the Y of its Rotation. Watch how the shadows go around.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Move a character with an axis",
-    "to": "/code-lab?track=unreal&exercise=unreal-8"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-1-s2.zip"
 }

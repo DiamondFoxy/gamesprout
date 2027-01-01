@@ -1,0 +1,220 @@
+{
+  "id": "unity-3d-third-person-game-8-s1",
+  "kind": "tutorial",
+  "title": "A Goal and a Break: A goal and a clock",
+  "parent": "unity-3d-third-person-game-8",
+  "order": 1,
+  "what": {
+    "goal": "Stop the time when Bolt reaches the last flag with all batteries.",
+    "why": "A time turns one round into many. People do not only want to finish, they want to be faster than yesterday.",
+    "result": "A clock, a goal, and a result.",
+    "image": "/learning/tasks/unity-3d-third-person-game-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "TMP_Text",
+      "breadcrumb": [["Inspector", "Goal", "Message"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Time-deltaTime.html",
+      "highlight": [
+        {
+          "label": "Models",
+          "box": [3.2, 74.58, 9.61, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Pull one more FlagModel into the scene, to 0, 0, 31. Give it a Box Collider with Is Trigger and a Size of 3, 3, 3.",
+          "where": "Project ▸ Models ▸ FlagModel",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Models",
+              "box": [3.2, 74.58, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-2.jpg",
+              "caption": ["FlagModel"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-3.jpg",
+              "caption": ["Position X"]
+            }
+          ]
+        },
+        {
+          "action": "Select Canvas, and add a text with the name Clock: Pos X 0, Pos Y 110, Width 600.",
+          "where": "GameObject ▸ UI ▸ Text - TextMeshPro",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-11.jpg",
+          "highlight": [
+            {
+              "label": "Canvas",
+              "box": [5.16, 37.78, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-12.jpg",
+              "caption": ["GameObject ▸ UI ▸ Text - TextMeshPro"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-13.jpg",
+              "caption": ["Pos X"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name Goal.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-16.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 80.14, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-17.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. {time:0.0} shows one digit after the point.",
+          "where": "Code editor ▸ Goal.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-18.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using TMPro;\nusing UnityEngine;\n\npublic class Goal : MonoBehaviour\n{\n    public TMP_Text message;\n    float time;\n    bool won;\n\n    void Update()\n    {\n        if (won) return;\n        time += Time.deltaTime;\n        message.text = $\"{time:0.0}\";\n    }\n\n    void OnTriggerEnter(Collider other)\n    {\n        if (won || !Score.Instance.Complete) return;\n        if (!other.TryGetComponent(out BoltLife _)) return;\n        won = true;\n        message.text = $\"You made it in {time:0.0} seconds!\";\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Goal.cs",
+              "box": [4.14, 28.61, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-19.jpg",
+              "caption": ["The clock"]
+            }
+          ]
+        },
+        {
+          "action": "Look at OnTriggerEnter. It asks three questions before you win: not yet won, everything collected, and really Bolt.",
+          "where": "Code editor ▸ Goal.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-20.jpg",
+          "highlight": [
+            {
+              "label": "The result",
+              "box": [33.36, 67.5, 41.95, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto the new flag, and Clock into the field Message.",
+          "where": "Inspector ▸ Goal ▸ Message",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-21.jpg",
+          "highlight": [
+            {
+              "label": "Goal",
+              "box": [14.77, 79.03, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-22.jpg",
+              "caption": ["FlagModel (1)"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-23.jpg",
+              "caption": ["Clock"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and play the whole way.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-8-s1-24.jpg",
+          "see": "The clock stops, and shows your time.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Let a friend play three rounds. Do they get faster? Then the way is clear, and the game is good to learn.",
+      "mistakes": [
+        {
+          "problem": "The clock does not stop.",
+          "fix": "A battery is still missing. Look at the number at the top."
+        },
+        {
+          "problem": "The guard can win, too.",
+          "fix": "The question for BoltLife is missing. The guard also touches the flag."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does {time:0.0} do with 12.3456?",
+      "options": ["It shows 12.3", "It shows 12.3456", "It shows 0.0"],
+      "correct": 0,
+      "explanation": "One digit after the point is enough for a clock.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find TMP_Text?",
+      "options": [
+        "Component ▸ Physics ▸ Character Controller",
+        "Code editor ▸ OrbitCamera.cs ▸ LateUpdate",
+        "Inspector ▸ Goal ▸ Message"
+      ],
+      "correct": 2,
+      "explanation": "Unity: Inspector ▸ Goal ▸ Message. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Pull one more FlagModel into the scene, to 0, 0, 31. Give it a Box Collider with Is Trigger and a Size of 3, 3, 3.",
+        "Select Canvas, and add a text with the name Clock: Pos X 0, Pos Y 110, Width 600.",
+        "In Scripts, make a script with the name Goal.",
+        "Write it. {time:0.0} shows one digit after the point."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Pull one more FlagModel into the scene, to 0, 0, 31. Give it a Box Collider with Is Trigger and a Size of 3, 3, 3. 2. Select Canvas, and add a text with the name Clock: Pos X 0, Pos Y 110, Width 600. 3. In Scripts, make a script with the name Goal. 4. Write it. {time:0.0} shows one digit after the point.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-8-s1.zip"
+}

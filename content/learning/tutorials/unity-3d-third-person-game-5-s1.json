@@ -1,0 +1,219 @@
+{
+  "id": "unity-3d-third-person-game-5-s1",
+  "kind": "tutorial",
+  "title": "Platforms and Checkpoints: A platform that carries",
+  "parent": "unity-3d-third-person-game-5",
+  "order": 1,
+  "what": {
+    "goal": "Build a second island, and a platform that carries Bolt over the gap.",
+    "why": "A moving platform asks for timing instead of speed. And it teaches how two scripts work together.",
+    "result": "A ride from one island to the other one.",
+    "image": "/learning/tasks/unity-3d-third-person-game-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Mathf.SmoothStep",
+      "breadcrumb": [["Inspector", "Moving Platform", "Way"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Mathf.SmoothStep.html",
+      "highlight": [
+        {
+          "label": "Island",
+          "box": [5.16, 22.78, 13.67, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Select Island, and duplicate it with Ctrl+D. Set its Z to 26, and the Z of its Scale to 14.",
+          "where": "Edit ▸ Duplicate",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Island",
+              "box": [5.16, 22.78, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-2.jpg",
+              "caption": ["Edit ▸ Duplicate"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-3.jpg",
+              "caption": ["Position Z"]
+            }
+          ]
+        },
+        {
+          "action": "Make a cube with the name Platform: Position 0, -0.25, 8 and Scale 3, 0.5, 3. Pull Wood onto it.",
+          "where": "GameObject ▸ 3D Object ▸ Cube",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-5.jpg",
+          "highlight": [
+            {
+              "label": "GameObject ▸ 3D Object ▸ Cube",
+              "box": [25.7, 15.69, 12.19, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-6.jpg",
+              "caption": ["Position X"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-7.jpg",
+              "caption": ["Position Y"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name MovingPlatform.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-14.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 78.19, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-15.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. PingPong goes from 0 to 1 and back, and SmoothStep brakes at both ends. Step remembers how far it went in this picture.",
+          "where": "Code editor ▸ MovingPlatform.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-16.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\n// It moves first, so Bolt already knows the step.\n[DefaultExecutionOrder(-10)]\npublic class MovingPlatform : MonoBehaviour\n{\n    public Vector3 way = new(0, 0, 9);\n    public float seconds = 4;\n    Vector3 start;\n\n    public Vector3 Step { get; private set; }\n\n    void Start() => start = transform.position;\n\n    void Update()\n    {\n        Vector3 before = transform.position;\n        float part = Mathf.PingPong(Time.time / seconds, 1);\n        transform.position = start + way * Mathf.SmoothStep(0, 1, part);\n        Step = transform.position - before;\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "MovingPlatform.cs",
+              "box": [4.14, 16.39, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-17.jpg",
+              "caption": ["Its step"]
+            }
+          ]
+        },
+        {
+          "action": "In BoltWalk, look down with a ray at the end of Update. If a platform is there, take the same step.",
+          "where": "Code editor ▸ BoltWalk.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-18.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        // Whoever stands on a platform goes along with it.\n        if (Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, out RaycastHit below, 0.6f)\n            && below.collider.TryGetComponent(out MovingPlatform ride))\n            body.Move(ride.Step);"
+          },
+          "highlight": [
+            {
+              "label": "BoltWalk.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-19.jpg",
+              "caption": ["Go along"]
+            }
+          ]
+        },
+        {
+          "action": "Pull MovingPlatform onto Platform. Save, press Play, and ride over.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-20.jpg",
+          "see": "Bolt stands still on the platform, and goes along.",
+          "highlight": [
+            {
+              "label": "MovingPlatform",
+              "box": [14.77, 71.53, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s1-21.jpg",
+              "caption": ["Play"]
+            }
+          ]
+        }
+      ],
+      "check": "Set Way to 0, 6, 0. The platform is a lift now, and carries Bolt up, too.",
+      "mistakes": [
+        {
+          "problem": "The platform slides away below Bolt.",
+          "fix": "The ray does not reach it, or the script is not on Platform."
+        },
+        {
+          "problem": "Bolt trembles on the platform.",
+          "fix": "The platform has to move first. DefaultExecutionOrder(-10) takes care of this."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the platform get DefaultExecutionOrder(-10)?",
+      "options": [
+        "So that it has moved before Bolt asks for its step",
+        "So that it is ten times faster",
+        "So that it moves backwards"
+      ],
+      "correct": 0,
+      "explanation": "Smaller numbers run earlier.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Mathf.SmoothStep?",
+      "options": [
+        "Inspector ▸ Moving Platform ▸ Way",
+        "Code editor ▸ BoltWalk.cs ▸ isGrounded",
+        "Inspector ▸ Sphere Collider ▸ Is Trigger"
+      ],
+      "correct": 0,
+      "explanation": "Unity: Inspector ▸ Moving Platform ▸ Way. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Select Island, and duplicate it with Ctrl+D. Set its Z to 26, and the Z of its Scale to 14.",
+        "Make a cube with the name Platform: Position 0, -0.25, 8 and Scale 3, 0.5, 3. Pull Wood onto it.",
+        "In Scripts, make a script with the name MovingPlatform.",
+        "Write it. PingPong goes from 0 to 1 and back, and SmoothStep brakes at both ends. Step remembers how far it went in this picture."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Select Island, and duplicate it with Ctrl+D. Set its Z to 26, and the Z of its Scale to 14. 2. Make a cube with the name Platform: Position 0, -0.25, 8 and Scale 3, 0.5, 3. Pull Wood onto it. 3. In Scripts, make a script with the name MovingPlatform. 4. Write it. PingPong goes from 0 to 1 and back, and SmoothStep brakes at both ends. Step remembers how far it went in this picture.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-5-s1.zip"
+}

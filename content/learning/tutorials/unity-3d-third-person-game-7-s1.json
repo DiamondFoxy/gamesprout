@@ -1,0 +1,188 @@
+{
+  "id": "unity-3d-third-person-game-7-s1",
+  "kind": "tutorial",
+  "title": "Legs and Dust: Legs that walk",
+  "parent": "unity-3d-third-person-game-7",
+  "order": 1,
+  "what": {
+    "goal": "Swing the arms and legs of Bolt with a script.",
+    "why": "Walking tells how fast somebody is, and how heavy. A sine is enough for a first version, and needs no animation program.",
+    "result": "A robot that walks, instead of gliding.",
+    "image": "/learning/tasks/unity-3d-third-person-game-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "localEulerAngles",
+      "breadcrumb": [["Code editor", "BoltSteps.cs", "localEulerAngles"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Transform-localEulerAngles.html",
+      "highlight": [
+        {
+          "label": "LegL",
+          "box": [7.03, 35.83, 11.8, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Open Bolt and BoltModel in the Hierarchy, and select LegL. Set the X of its Rotation to 40, look at it, and set it back to 0.",
+          "where": "Hierarchy ▸ Bolt ▸ BoltModel ▸ LegL",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "LegL",
+              "box": [7.03, 35.83, 11.8, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-2.jpg",
+              "caption": ["Rotation X"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-3.jpg",
+              "caption": ["Rotation X"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make a script with the name BoltSteps.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [17.58, 67.08, 2.81, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-5.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write it. way adds up how far Bolt has walked, and the sine makes a swing from it.",
+          "where": "Code editor ▸ BoltSteps.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-6.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class BoltSteps : MonoBehaviour\n{\n    CharacterController body;\n    Transform legL, legR, armL, armR;\n    float way;\n\n    void Awake()\n    {\n        body = GetComponentInParent<CharacterController>();\n        legL = transform.Find(\"LegL\");\n        legR = transform.Find(\"LegR\");\n        armL = transform.Find(\"Body/ArmL\");\n        armR = transform.Find(\"Body/ArmR\");\n    }\n\n    void Update()\n    {\n        Vector3 speed = body.velocity;\n        speed.y = 0;\n        // The legs follow the way on the floor, and not the clock.\n        way += speed.magnitude * Time.deltaTime;\n        float swing = Mathf.Sin(way * 4) * 8 * speed.magnitude;\n        if (!body.isGrounded) swing = 35;\n\n        legL.localEulerAngles = new Vector3(swing, 0, 0);\n        legR.localEulerAngles = new Vector3(-swing, 0, 0);\n        armL.localEulerAngles = new Vector3(-swing, 0, 0);\n        armR.localEulerAngles = new Vector3(swing, 0, 0);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "BoltSteps.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-7.jpg",
+              "caption": ["The swing"]
+            }
+          ]
+        },
+        {
+          "action": "Look at the last four lines. The left leg and the right arm get the same sign.",
+          "where": "Code editor ▸ BoltSteps.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-8.jpg",
+          "highlight": [
+            {
+              "label": "Crosswise",
+              "box": [33.36, 82.5, 39.84, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto BoltModel, because it looks for LegL among its own children. Save, and press Play.",
+          "where": "Project ▸ Scripts ▸ BoltSteps",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-9.jpg",
+          "see": "Bolt walks with arms and legs, and spreads them in the air.",
+          "highlight": [
+            {
+              "label": "BoltSteps",
+              "box": [14.77, 73.33, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s1-10.jpg",
+              "caption": ["Play"]
+            }
+          ]
+        }
+      ],
+      "check": "Change the 4 in Mathf.Sin to 8, and then to 2. With which number do the feet slide least?",
+      "mistakes": [
+        {
+          "problem": "“NullReferenceException” in Update.",
+          "fix": "The script is on Bolt, and not on BoltModel. So Find looks in the wrong place."
+        },
+        {
+          "problem": "The legs go on swinging while Bolt stands.",
+          "fix": "The swing has to be multiplied by the speed. At 0, nothing is left of it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the swing follow the way, and not the time?",
+      "options": [
+        "The feet fit the ground at every speed",
+        "A sine does not know the time",
+        "It saves memory"
+      ],
+      "correct": 0,
+      "explanation": "Twice as fast means twice as many steps.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find localEulerAngles?",
+      "options": [
+        "Inspector ▸ Circle Collider 2D ▸ Is Trigger",
+        "Inspector ▸ Bolt Look ▸ Idle",
+        "Code editor ▸ BoltSteps.cs ▸ localEulerAngles"
+      ],
+      "correct": 2,
+      "explanation": "Unity: Code editor ▸ BoltSteps.cs ▸ localEulerAngles. It is in the Code editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Open Bolt and BoltModel in the Hierarchy, and select LegL. Set the X of its Rotation to 40, look at it, and set it back to 0.",
+        "In Scripts, make a script with the name BoltSteps.",
+        "Write it. way adds up how far Bolt has walked, and the sine makes a swing from it.",
+        "Look at the last four lines. The left leg and the right arm get the same sign."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Open Bolt and BoltModel in the Hierarchy, and select LegL. Set the X of its Rotation to 40, look at it, and set it back to 0. 2. In Scripts, make a script with the name BoltSteps. 3. Write it. way adds up how far Bolt has walked, and the sine makes a swing from it. 4. Look at the last four lines. The left leg and the right arm get the same sign.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-7-s1.zip"
+}

@@ -1,0 +1,221 @@
+{
+  "id": "unity-3d-third-person-game-7-s2",
+  "kind": "tutorial",
+  "title": "Legs and Dust: Dust when it lands",
+  "parent": "unity-3d-third-person-game-7",
+  "order": 2,
+  "what": {
+    "goal": "Let a little dust fly up when Bolt lands after a jump.",
+    "why": "Players feel weight when the world answers. Dust, sound and a small shake are the cheapest answers of all.",
+    "result": "Sixteen small clouds after each jump.",
+    "image": "/learning/tasks/unity-3d-third-person-game-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "ParticleSystem.Emit",
+      "breadcrumb": [["Inspector", "Particle System", "Play On Awake"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/ParticleSystem.Emit.html",
+      "highlight": [
+        {
+          "label": "GameObject ▸ Effects ▸ Particle System",
+          "box": [25.7, 18.19, 14.77, 2.36]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Make a Particle System with the name Dust, pull it onto Bolt, and set its Position to 0, 0.1, 0.",
+          "where": "GameObject ▸ Effects ▸ Particle System",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "GameObject ▸ Effects ▸ Particle System",
+              "box": [25.7, 18.19, 14.77, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-2.jpg",
+              "caption": ["Dust"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-3.jpg",
+              "caption": ["Position X"]
+            }
+          ]
+        },
+        {
+          "action": "Switch off Looping and Play On Awake. Now it waits for a script.",
+          "where": "Inspector ▸ Particle System ▸ Looping, Play On Awake",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-6.jpg",
+          "highlight": [
+            {
+              "label": "Looping",
+              "box": [85.16, 41.94, 1.02, 1.53]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-7.jpg",
+              "caption": ["Play On Awake"]
+            }
+          ]
+        },
+        {
+          "action": "Set Start Lifetime to 0.5, Start Speed to 2, and Start Size to 0.25.",
+          "where": "Inspector ▸ Particle System ▸ Start Lifetime",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "Start Lifetime",
+              "box": [85.16, 38.19, 12.58, 1.53]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-9.jpg",
+              "caption": ["Start Speed"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-10.jpg",
+              "caption": ["Start Size"]
+            }
+          ]
+        },
+        {
+          "action": "In BoltSteps, add the field dust and the time in the air.",
+          "where": "Code editor ▸ BoltSteps.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-11.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "    public ParticleSystem dust;\n    CharacterController body;\n    Transform legL, legR, armL, armR;\n    float way, airTime;"
+          },
+          "highlight": [
+            {
+              "label": "BoltSteps.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-12.jpg",
+              "caption": ["Dust"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-13.jpg",
+              "caption": ["Dust"]
+            }
+          ]
+        },
+        {
+          "action": "In Update, ask for a landing: Bolt stands, and was longer than 0.3 seconds in the air.",
+          "where": "Code editor ▸ BoltSteps.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-14.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "        // Dust only after a real jump, and not after each small bump\n        if (body.isGrounded && airTime > 0.3f) dust.Emit(16);\n        airTime = body.isGrounded ? 0 : airTime + Time.deltaTime;"
+          },
+          "highlight": [
+            {
+              "label": "A real jump",
+              "box": [33.36, 80.14, 47.42, 12.22]
+            }
+          ]
+        },
+        {
+          "action": "Select BoltModel, and pull Dust into its field. Save, press Play, and jump.",
+          "where": "Inspector ▸ Bolt Steps ▸ Dust",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-15.jpg",
+          "see": "Dust flies up under its feet, but not after small steps.",
+          "highlight": [
+            {
+              "label": "BoltModel",
+              "box": [6.09, 32.08, 11.72, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-16.jpg",
+              "caption": ["Dust"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-7-s2-17.jpg",
+              "caption": ["Play"]
+            }
+          ]
+        }
+      ],
+      "check": "Set 0.3 to 0. Now dust comes with every small bump. A good effect is rare enough to mean something.",
+      "mistakes": [
+        {
+          "problem": "Dust comes all the time.",
+          "fix": "Looping and Play On Awake are still on."
+        },
+        {
+          "problem": "The dust sticks to Bolt.",
+          "fix": "Set Simulation Space to World. Then the clouds stay where they were born."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is there a question about 0.3 seconds?",
+      "options": [
+        "Small bumps should not make dust",
+        "Particles need this time to load",
+        "A jump always takes 0.3 seconds"
+      ],
+      "correct": 0,
+      "explanation": "On uneven ground, Bolt is in the air for tiny moments.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find ParticleSystem.Emit?",
+      "options": [
+        "Inspector ▸ Bolt Look ▸ Idle",
+        "Inspector ▸ Roller ▸ Way",
+        "Inspector ▸ Particle System ▸ Play On Awake"
+      ],
+      "correct": 2,
+      "explanation": "Unity: Inspector ▸ Particle System ▸ Play On Awake. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Make a Particle System with the name Dust, pull it onto Bolt, and set its Position to 0, 0.1, 0.",
+        "Switch off Looping and Play On Awake. Now it waits for a script.",
+        "Set Start Lifetime to 0.5, Start Speed to 2, and Start Size to 0.25.",
+        "In BoltSteps, add the field dust and the time in the air."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Make a Particle System with the name Dust, pull it onto Bolt, and set its Position to 0, 0.1, 0. 2. Switch off Looping and Play On Awake. Now it waits for a script. 3. Set Start Lifetime to 0.5, Start Speed to 2, and Start Size to 0.25. 4. In BoltSteps, add the field dust and the time in the air.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-7-s2.zip"
+}

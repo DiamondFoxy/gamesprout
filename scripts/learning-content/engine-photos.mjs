@@ -553,7 +553,8 @@ export const coursePhotos = {
   "game-audio-basics": "/learning/tasks/game-audio-basics-5-s1.jpg",
   "level-design-101": "/learning/tasks/level-design-101-8-s2.jpg",
   "your-first-game-jam": r("project-browser"),
-  "unity-3d-third-person-game": r("play-output-log"),
+  "unity-3d-third-person-game":
+    "/learning/tasks/unity-3d-third-person-game-8-s1.jpg",
   "shaders-vfx": "/learning/tasks/shaders-vfx-4-s2.jpg",
   "enemy-ai-behavior-trees": "/learning/tasks/enemy-ai-behavior-trees-5-s1.jpg",
   "multiplayer-basics": "/learning/tasks/multiplayer-basics-8-s1.jpg",

@@ -32,6 +32,7 @@ for (const { id, chapters, learn, test: questions, project } of plans)
         "optimization-performance",
         "multiplayer-basics",
         "unity-2d-starter-path",
+        "unity-3d-third-person-game",
       ].includes(id)
     )
       await signInAs(page, "pro");

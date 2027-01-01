@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 774   |
-| Recorded task videos                             | 700   |
-| Checked task videos                              | 700   |
-| Tasks without a video                            | 74    |
+| Tasks                                            | 782   |
+| Recorded task videos                             | 716   |
+| Checked task videos                              | 716   |
+| Tasks without a video                            | 66    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -21,7 +21,7 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `unity-2d-starter-path-3-s1`: Platforms & Prefabs: Platforms from one pattern (61 s)
 - `unity-2d-starter-path-3-s2`: Platforms & Prefabs: A camera that follows (64 s)
 - `unity-2d-starter-path-4-s1`: Batteries and a Counter: Collect batteries (71 s)
-- `unity-2d-starter-path-4-s2`: Batteries and a Counter: Count and show (59 s)
+- `unity-2d-starter-path-4-s2`: Batteries and a Counter: Count and show (63 s)
 - `unity-2d-starter-path-5-s1`: Moving Pictures: A flip book (59 s)
 - `unity-2d-starter-path-5-s2`: Moving Pictures: Look and jump (45 s)
 - `unity-2d-starter-path-6-s1`: A Danger with a Pattern: Something that rolls (58 s)
@@ -158,6 +158,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `level-design-101-7-s2`: Testing: Repair the worst place (61 s)
 - `level-design-101-8-s1`: The finished level: Dress the level (70 s)
 - `level-design-101-8-s2`: The finished level: Build a finale (61 s)
+- `unity-3d-third-person-game-1-s1`: An Island in 3D: An island from cubes (61 s)
+- `unity-3d-third-person-game-1-s2`: An Island in 3D: Bolt, camera and sun (51 s)
+- `unity-3d-third-person-game-2-s1`: Walk and Turn: Walk on the island (59 s)
+- `unity-3d-third-person-game-2-s2`: Walk and Turn: Look where you go (34 s)
+- `unity-3d-third-person-game-3-s1`: A Third-Person Camera: A camera that turns (48 s)
+- `unity-3d-third-person-game-3-s2`: A Third-Person Camera: Forward is where you look (42 s)
+- `unity-3d-third-person-game-4-s1`: Jumps That Feel Good: Jump onto the block (36 s)
+- `unity-3d-third-person-game-4-s2`: Jumps That Feel Good: Forgiving jumps (40 s)
+- `unity-3d-third-person-game-5-s1`: Platforms and Checkpoints: A platform that carries (85 s)
+- `unity-3d-third-person-game-5-s2`: Platforms and Checkpoints: Fall and come back (89 s)
+- `unity-3d-third-person-game-6-s1`: Batteries and a Guard: Batteries to collect (123 s)
+- `unity-3d-third-person-game-6-s2`: Batteries and a Guard: A guard that finds its way (102 s)
+- `unity-3d-third-person-game-7-s1`: Legs and Dust: Legs that walk (52 s)
+- `unity-3d-third-person-game-7-s2`: Legs and Dust: Dust when it lands (65 s)
+- `unity-3d-third-person-game-8-s1`: A Goal and a Break: A goal and a clock (93 s)
+- `unity-3d-third-person-game-8-s2`: A Goal and a Break: A break (77 s)
 - `shaders-vfx-1-s1`: First colors: A program for each pixel (41 s)
 - `shaders-vfx-1-s2`: First colors: Paint an evening (45 s)
 - `shaders-vfx-2-s1`: Wind: Wind in the grass (60 s)

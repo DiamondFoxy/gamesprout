@@ -1,0 +1,217 @@
+{
+  "id": "unity-3d-third-person-game-5-s2",
+  "kind": "tutorial",
+  "title": "Platforms and Checkpoints: Fall and come back",
+  "parent": "unity-3d-third-person-game-5",
+  "order": 2,
+  "what": {
+    "goal": "Bring Bolt back when it falls, and save the place with a flag.",
+    "why": "Nobody likes to play the same part ten times. A flag at the right place turns anger into one more try.",
+    "result": "A flag that remembers how far you came.",
+    "image": "/learning/tasks/unity-3d-third-person-game-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Checkpoint",
+      "breadcrumb": [["Inspector", "Box Collider", "Is Trigger"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-20.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Collider.OnTriggerEnter.html",
+      "highlight": [
+        {
+          "label": "Checkpoint",
+          "box": [14.77, 73.33, 61.64, 1.81]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "In Scripts, make two scripts: BoltLife and Checkpoint.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [17.58, 67.08, 2.81, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-2.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-3.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write BoltLife. The controller holds its place, so it is switched off for a moment while Bolt is moved.",
+          "where": "Code editor ▸ BoltLife.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-4.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class BoltLife : MonoBehaviour\n{\n    CharacterController body;\n    Vector3 start;\n\n    void Awake()\n    {\n        body = GetComponent<CharacterController>();\n        start = transform.position;\n    }\n\n    public void Remember(Vector3 place) => start = place;\n\n    public void Return()\n    {\n        // The controller holds its place, so it is switched off for a moment.\n        body.enabled = false;\n        transform.position = start;\n        body.enabled = true;\n    }\n\n    void Update()\n    {\n        if (transform.position.y < -10) Return();\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "BoltLife.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-5.jpg",
+              "caption": ["Back again"]
+            }
+          ]
+        },
+        {
+          "action": "Write Checkpoint. Whoever comes in and has a BoltLife gets a new place to come back to.",
+          "where": "Code editor ▸ Checkpoint.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-6.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class Checkpoint : MonoBehaviour\n{\n    void OnTriggerEnter(Collider other)\n    {\n        if (other.TryGetComponent(out BoltLife life))\n            life.Remember(transform.position + Vector3.up);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Checkpoint.cs",
+              "box": [4.14, 19.44, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-7.jpg",
+              "caption": ["Remember"]
+            }
+          ]
+        },
+        {
+          "action": "Pull BoltLife onto Bolt. Pull FlagModel into the scene, to -3, 0, 21.",
+          "where": "Project ▸ Models ▸ FlagModel",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-8.jpg",
+          "highlight": [
+            {
+              "label": "BoltLife",
+              "box": [14.77, 69.58, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-9.jpg",
+              "caption": ["Models"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-10.jpg",
+              "caption": ["FlagModel"]
+            }
+          ]
+        },
+        {
+          "action": "Give the flag a Box Collider with Is Trigger and a Size of 3, 3, 3. Then pull Checkpoint onto it.",
+          "where": "Inspector ▸ Box Collider ▸ Is Trigger, Size",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-14.jpg",
+          "highlight": [
+            {
+              "label": "Component ▸ Physics ▸ Box Collider",
+              "box": [27.89, 29.03, 12.58, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-15.jpg",
+              "caption": ["Is Trigger"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-16.jpg",
+              "caption": ["Size X"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and fall. Then ride over, touch the flag, and fall again.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-5-s2-21.jpg",
+          "see": "First Bolt comes back to the start, and then to the flag.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Put a second flag on the first island. Which one counts when you touched both? The last one, because Remember writes over the old place.",
+      "mistakes": [
+        {
+          "problem": "Bolt is not moved.",
+          "fix": "body.enabled = false is missing. The controller puts Bolt back to where it was."
+        },
+        {
+          "problem": "The flag does nothing.",
+          "fix": "Is Trigger is off, or BoltLife is not on Bolt."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where does a checkpoint help most?",
+      "options": [
+        "Right before a difficult part",
+        "In the middle of a fight",
+        "Only at the end of the game"
+      ],
+      "correct": 0,
+      "explanation": "Then only the difficult part has to be played again.",
+      "review": 5
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Checkpoint?",
+      "options": [
+        "Inspector ▸ Box Collider ▸ Is Trigger",
+        "Inspector ▸ Sphere Collider ▸ Is Trigger",
+        "Code editor ▸ BoltSteps.cs ▸ localEulerAngles"
+      ],
+      "correct": 0,
+      "explanation": "Unity: Inspector ▸ Box Collider ▸ Is Trigger. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "In Scripts, make two scripts: BoltLife and Checkpoint.",
+        "Write BoltLife. The controller holds its place, so it is switched off for a moment while Bolt is moved.",
+        "Write Checkpoint. Whoever comes in and has a BoltLife gets a new place to come back to.",
+        "Pull BoltLife onto Bolt. Pull FlagModel into the scene, to -3, 0, 21."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. In Scripts, make two scripts: BoltLife and Checkpoint. 2. Write BoltLife. The controller holds its place, so it is switched off for a moment while Bolt is moved. 3. Write Checkpoint. Whoever comes in and has a BoltLife gets a new place to come back to. 4. Pull BoltLife onto Bolt. Pull FlagModel into the scene, to -3, 0, 21.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-5-s2.zip"
+}

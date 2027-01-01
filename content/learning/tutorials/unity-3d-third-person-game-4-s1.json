@@ -1,304 +1,117 @@
 {
   "id": "unity-3d-third-person-game-4-s1",
   "kind": "tutorial",
-  "title": "Finish a checkpoint: Add a checkpoint",
+  "title": "Jumps That Feel Good: Jump onto the block",
   "parent": "unity-3d-third-person-game-4",
   "order": 1,
   "what": {
-    "goal": "Add a checkpoint that saves the player's position and respawns them there after falling.",
-    "why": "Checkpoints reduce frustration. Players retry hard parts instead of replaying the whole level.",
-    "result": "A trigger that saves a respawn point, and a kill zone that sends the player back to it.",
-    "image": "/learning/photo/unreal/play-output-log.jpg",
+    "goal": "Add a jump that is high enough for the stone block.",
+    "why": "Up is the third direction, and the reason for a 3D game. One line is enough for it.",
+    "result": "Bolt jumps, and lands on the block.",
+    "image": "/learning/tasks/unity-3d-third-person-game-4-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Build a jump"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "On Collision node",
-      "breadcrumb": [
-        ["Create", "Your project", "Node", "On Collision", "Add node"],
-        ["Create", "Your project", "Node", "Change Scene", "Add node"]
-      ],
-      "panel": "Node list",
-      "image": "/learning/where/visual-node-list.svg",
-      "notes": "Our editor has no saved respawn point. Closest alternative: use On Collision → Change Scene to restart a shorter scene.",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Box Collider (Is Trigger)",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "3D Object", "Cube"],
-        ["Inspector", "Box Collider", "Is Trigger"]
-      ],
-      "panel": "Hierarchy and Inspector",
-      "image": "/learning/photo/unity/main-player.jpg",
+      "name": "isGrounded",
+      "breadcrumb": [["Code editor", "BoltWalk.cs", "isGrounded"]],
+      "panel": "Code editor",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-4-s1-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/CharacterController-isGrounded.html",
       "highlight": [
         {
-          "label": "Hierarchy",
-          "box": [0.04, 7.76, 18.79, 50.65]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
+          "label": "BoltWalk.cs",
+          "box": [4.14, 13.33, 22.66, 3.06]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Trigger Box",
-      "breadcrumb": [
-        [
-          "Quickly Add to the Project",
-          "Place Actors",
-          "Volumes",
-          "Trigger Box"
-        ],
-        [
-          "Quickly Add to the Project",
-          "Place Actors",
-          "Volumes",
-          "Kill Z Volume"
-        ]
-      ],
-      "panel": "Place Actors",
-      "image": "/learning/photo/unreal/level-place-actors.jpg",
-      "notes": "",
-      "verified": false,
-      "highlight": [
-        {
-          "label": "Place Actors",
-          "box": [0, 8.91, 18.44, 56.47]
-        },
-        {
-          "label": "Details",
-          "box": [79.88, 34.05, 20.12, 61.78]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "Area3D",
-      "breadcrumb": [
-        ["Scene dock", "+", "Area3D"],
-        ["Node dock", "Signals", "body_entered"]
-      ],
-      "panel": "Scene dock and Node dock",
-      "image": "/learning/where/godot-scene-dock-and-node-dock.svg",
-      "notes": "",
-      "verified": true
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Split the level into two scenes.",
-          "where": "Create ▸ Add scene",
-          "image": ""
-        },
-        {
-          "action": "Use On Collision → Change Scene at the halfway point.",
-          "where": "Node ▸ Change Scene ▸ Add node",
-          "image": ""
-        },
-        {
-          "action": "Play and fall after the halfway point.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "You restart from the second scene.",
-      "mistakes": [
-        {
-          "problem": "Wrong scene.",
-          "fix": "Pick the Destination scene in the Inspector."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Create a Cube named Checkpoint, tick Is Trigger and hide its Mesh Renderer.",
-          "where": "Inspector ▸ Box Collider ▸ Is Trigger",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
-            {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Add a Checkpoint script.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "action": "In BoltWalk, add the number jump, the action leap, and find the action Jump in Awake.",
+          "where": "Code editor ▸ BoltWalk.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-4-s1-1.jpg",
           "code": {
             "lang": "csharp",
-            "text": "public class Checkpoint : MonoBehaviour\n{\n    public static Vector3 respawn;\n    void OnTriggerEnter(Collider other)\n    {\n        if (other.CompareTag(\"Player\")) respawn = transform.position;\n    }\n}"
+            "text": "    public Transform view;\n    public float speed = 5;\n    public float jump = 8;\n    public float turn = 720; // Degrees in a second\n    CharacterController body;\n    InputAction move, leap;\n    float fall; // The speed up and down\n\n    void Awake()\n    {\n        body = GetComponent<CharacterController>();\n        move = InputSystem.actions.FindAction(\"Move\");\n        leap = InputSystem.actions.FindAction(\"Jump\");"
           },
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "label": "BoltWalk.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-4-s1-2.jpg",
+              "caption": ["Jump"]
             },
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-4-s1-3.jpg",
+              "caption": ["Jump"]
             }
           ]
         },
         {
-          "action": "Make a KillZone trigger below the level that moves the player back.",
-          "where": "Code editor",
-          "image": "/learning/photo/unity/code-editor.jpg",
+          "action": "Below the line with fall = -2, add the jump. Then gravity makes the speed smaller by itself.",
+          "where": "Code editor ▸ BoltWalk.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-4-s1-5.jpg",
           "code": {
             "lang": "csharp",
-            "text": "void OnTriggerEnter(Collider other)\n{\n    if (!other.CompareTag(\"Player\")) return;\n    var cc = other.GetComponent<CharacterController>();\n    cc.enabled = false; // allow teleport\n    other.transform.position = Checkpoint.respawn;\n    cc.enabled = true;\n}"
+            "text": "        if (body.isGrounded && fall < 0) fall = -2;\n        if (leap.WasPressedThisFrame() && body.isGrounded) fall = jump;"
           },
           "highlight": [
             {
-              "label": "Code editor",
-              "box": [0, 7.18, 82.42, 71.84]
+              "label": "Up",
+              "box": [33.36, 89.31, 48.83, 3.06]
             }
           ]
         },
         {
-          "action": "Play, pass the checkpoint and fall.",
+          "action": "Save the script, press Play, and press Space.",
           "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-4-s1-6.jpg",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
             }
+          ]
+        },
+        {
+          "action": "Stand before the block, and jump with Space and W.",
+          "where": "Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-4-s1-step4.jpg",
+          "see": "Bolt lands on the block, which is 2 high.",
+          "caption": [
+            "The block is 2 high. Jump 8 brings Bolt up to 3.2, so it can land on it."
           ]
         }
       ],
-      "check": "After falling you reappear at the checkpoint.",
+      "check": "Set Jump to 5. Bolt does not reach the block any more. The height is jump times jump, divided by 19.6. So 5 gives 1.3, and 8 gives 3.3.",
       "mistakes": [
         {
-          "problem": "Teleport ignored.",
-          "fix": "Disable the CharacterController before moving it."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Place a Trigger Box as the checkpoint.",
-          "where": "Quickly Add to the Project ▸ Place Actors ▸ Volumes ▸ Trigger Box",
-          "image": "/learning/photo/unreal/level-place-actors.jpg",
-          "highlight": [
-            {
-              "label": "Place Actors",
-              "box": [0, 8.91, 18.44, 56.47]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
+          "problem": "Some jumps are missed.",
+          "fix": "isGrounded is only true when the last Move pressed Bolt down. This is why fall is -2, and not 0."
         },
         {
-          "action": "In the Level Blueprint, store the location on overlap.",
-          "where": "Blueprints ▸ Open Level Blueprint",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "code": {
-            "lang": "blueprint",
-            "text": "OnActorBeginOverlap (Trigger Box) → Set RespawnLocation (Trigger Box Location)"
-          },
-          "highlight": [
-            {
-              "label": "Level viewport",
-              "box": [0, 8.91, 79.77, 56.47]
-            },
-            {
-              "label": "Outliner",
-              "box": [79.88, 8.76, 20.12, 25.14]
-            }
-          ]
-        },
-        {
-          "action": "When the player falls, Set Actor Location to RespawnLocation.",
-          "where": "Event Graph ▸ Right-click ▸ Set Actor Location",
-          "image": "/learning/photo/unreal/event-graph.jpg",
-          "highlight": [
-            {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
-            {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The player respawns at the checkpoint.",
-      "mistakes": [
-        {
-          "problem": "Kill Z destroys the pawn.",
-          "fix": "Handle falling in Blueprint before Kill Z, or respawn on Destroyed."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Add an Area3D checkpoint with a CollisionShape3D.",
-          "where": "Scene dock ▸ + ▸ Area3D",
-          "image": ""
-        },
-        {
-          "action": "Store the respawn point on body_entered.",
-          "where": "Node dock ▸ Signals ▸ body_entered ▸ Connect",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "func _on_body_entered(body):\n\tif body.is_in_group(\"player\"):\n\t\tbody.respawn = global_position"
-          }
-        },
-        {
-          "action": "In the player, respawn when falling too low.",
-          "where": "Script editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "var respawn := Vector3.ZERO\nfunc _physics_process(delta):\n\tif global_position.y < -10:\n\t\tglobal_position = respawn\n\t\tvelocity = Vector3.ZERO"
-          }
-        },
-        {
-          "action": "Run.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "check": "The player respawns at the checkpoint.",
-      "mistakes": [
-        {
-          "problem": "Signal not firing.",
-          "fix": "Add the player to the group player."
+          "problem": "Bolt jumps again and again.",
+          "fix": "You used IsPressed instead of WasPressedThisFrame."
         }
       ]
     }
@@ -306,41 +119,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What should a checkpoint store?",
+      "prompt": "Jump 8 reaches 3.3. About how high is a jump with 16?",
       "options": [
-        "The position to respawn at",
-        "The player's sound volume",
-        "The camera colour"
+        "About 13, four times as high",
+        "About 6.6, twice as high",
+        "Also 3.3"
       ],
       "correct": 0,
-      "explanation": "The respawn point is where the player returns after failing.",
-      "review": 2
+      "explanation": "The height grows with the square of the speed.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In Unity, where do you find Box Collider (Is Trigger)?",
+      "prompt": "In Unity, where do you find isGrounded?",
       "options": [
-        "Unity Hub ▸ New project ▸ Universal 2D",
-        "Inspector ▸ Box Collider ▸ Is Trigger",
-        "File ▸ Build Profiles"
+        "Inspector ▸ Roller ▸ Way",
+        "Code editor ▸ BoltWalk.cs ▸ isGrounded",
+        "GameObject ▸ Light ▸ Spot Light 2D"
       ],
       "correct": 1,
-      "explanation": "Unity: Inspector ▸ Box Collider ▸ Is Trigger. It is in the Hierarchy and Inspector.",
+      "explanation": "Unity: Code editor ▸ BoltWalk.cs ▸ isGrounded. It is in the Code editor.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Godot steps in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Add an Area3D checkpoint with a CollisionShape3D.",
-        "Store the respawn point on body_entered.",
-        "In the player, respawn when falling too low.",
-        "Run."
+        "In BoltWalk, add the number jump, the action leap, and find the action Jump in Awake.",
+        "Below the line with fall = -2, add the jump. Then gravity makes the speed smaller by itself.",
+        "Save the script, press Play, and press Space.",
+        "Stand before the block, and jump with Space and W."
       ],
       "correct": 0,
-      "explanation": "In Godot: 1. Add an Area3D checkpoint with a CollisionShape3D. 2. Store the respawn point on body_entered. 3. In the player, respawn when falling too low. 4. Run.",
+      "explanation": "In Unity: 1. In BoltWalk, add the number jump, the action leap, and find the action Jump in Awake. 2. Below the line with fall = -2, add the jump. Then gravity makes the speed smaller by itself. 3. Save the script, press Play, and press Space. 4. Stand before the block, and jump with Space and W.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-4-s1.zip"
 }

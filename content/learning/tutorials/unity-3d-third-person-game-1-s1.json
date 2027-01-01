@@ -1,271 +1,157 @@
 {
   "id": "unity-3d-third-person-game-1-s1",
   "kind": "tutorial",
-  "title": "Set up a controller: Set up a character controller",
+  "title": "An Island in 3D: An island from cubes",
   "parent": "unity-3d-third-person-game-1",
   "order": 1,
   "what": {
-    "goal": "Make a 3D capsule walk with WASD using a CharacterController.",
-    "why": "A CharacterController handles slopes and steps without physics surprises, which makes movement predictable.",
-    "result": "A capsule that walks around a 3D floor and can't walk through walls.",
-    "image": "/learning/photo/unreal/play-output-log.jpg",
+    "goal": "Build a small island from cubes, with colors and a tree.",
+    "why": "Nearly every 3D level begins with simple blocks. They show in minutes whether a place is good to play in.",
+    "result": "A green island with a stone block and a tree.",
+    "image": "/learning/tasks/unity-3d-third-person-game-1-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["None"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Top-down collector",
-      "breadcrumb": [["Create", "Top-down collector"]],
-      "panel": "Create",
-      "image": "/learning/where/visual-create.svg",
-      "notes": "Our editor is 2D only. Closest alternative: the Top-down collector template moves in four directions.",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Character Controller",
-      "breadcrumb": [
-        ["Hierarchy", "Right-click", "3D Object", "Capsule"],
-        ["Inspector", "Add Component", "Character Controller"]
-      ],
-      "panel": "Hierarchy and Inspector",
-      "image": "/learning/photo/unity/main-player.jpg",
+      "name": "Position and Scale",
+      "breadcrumb": [["Inspector", "Transform", "Scale"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-CharacterController.html",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/class-Transform.html",
       "highlight": [
         {
-          "label": "Hierarchy",
-          "box": [0.04, 7.76, 18.79, 50.65]
-        },
-        {
-          "label": "Inspector",
-          "box": [76.41, 7.76, 23.48, 87.21]
+          "label": "GameObject ▸ 3D Object ▸ Cube",
+          "box": [25.7, 15.69, 12.19, 2.36]
         }
       ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Character Movement",
-      "breadcrumb": [
-        ["Unreal Project Browser", "Games", "Third Person"],
-        ["Components", "Character Movement"]
-      ],
-      "panel": "Project Browser and Components",
-      "image": "/learning/photo/unreal/project-browser.jpg",
-      "notes": "",
-      "verified": true,
-      "highlight": [
-        {
-          "label": "New Project (Project Browser)",
-          "box": [20.94, 11.14, 58.01, 76.01]
-        }
-      ]
-    },
-    "godot": {
-      "available": true,
-      "name": "CharacterBody3D",
-      "breadcrumb": [
-        ["Scene dock", "+", "CharacterBody3D"],
-        ["Inspector", "Script", "New Script", "Template: Basic Movement"]
-      ],
-      "panel": "Scene dock and Attach Script dialog",
-      "image": "/learning/where/godot-scene-dock-and-attach-script-dialog.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_characterbody3d.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open Top-down collector.",
-          "where": "Create ▸ Top-down collector",
-          "image": ""
-        },
-        {
-          "action": "Change Move value.",
-          "where": "Inspector ▸ Move value",
-          "image": ""
-        },
-        {
-          "action": "Play.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The player moves in four directions.",
-      "mistakes": [
-        {
-          "problem": "Too fast.",
-          "fix": "Lower Move value."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Create a Capsule named Player and remove its Capsule Collider.",
-          "where": "Hierarchy ▸ Right-click ▸ 3D Object ▸ Capsule",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open the project. In the Scene window, X goes to the right, Y up, and Z away from you.",
+          "where": "Scene",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-step1.jpg",
+          "caption": [
+            "A new 3D project. X goes to the right, Y goes up, and Z goes away from you."
+          ]
+        },
+        {
+          "action": "Make a cube, and call it Island.",
+          "where": "GameObject ▸ 3D Object ▸ Cube",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-1.jpg",
           "highlight": [
             {
-              "label": "Hierarchy",
-              "box": [0.04, 7.76, 18.79, 50.65]
+              "label": "GameObject ▸ 3D Object ▸ Cube",
+              "box": [25.7, 15.69, 12.19, 2.36]
+            }
+          ]
+        },
+        {
+          "action": "Set its Position to 0, -0.5, 0 and its Scale to 12, 1, 12. A cube is 1 high, and half of it lies below its middle. So the top is exactly at 0.",
+          "where": "Inspector ▸ Transform ▸ Scale",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Position X",
+              "box": [86.95, 22.92, 3.2, 2.08]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-3.jpg",
+              "caption": ["Position Y"]
             },
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-4.jpg",
+              "caption": ["Position Z"]
             }
           ]
         },
         {
-          "action": "Add a Character Controller.",
-          "where": "Inspector ▸ Add Component ▸ Character Controller",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Open the folder Materials, and pull Grass onto Island in the Hierarchy.",
+          "where": "Project ▸ Materials ▸ Grass",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-7.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Materials",
+              "box": [3.2, 72.64, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-8.jpg",
+              "caption": ["Grass"]
             }
           ]
         },
         {
-          "action": "Add a movement script.",
-          "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
-          "code": {
-            "lang": "csharp",
-            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\n[RequireComponent(typeof(CharacterController))]\npublic class ThirdPersonMove : MonoBehaviour\n{\n    [SerializeField] float speed = 4f;\n    CharacterController controller;\n    InputAction move;\n    Vector3 fall;\n\n    void Awake()\n    {\n        controller = GetComponent<CharacterController>();\n        move = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 v = move.ReadValue<Vector2>();\n        Vector3 dir = new Vector3(v.x, 0, v.y);\n        if (controller.isGrounded) fall.y = -1f;\n        else fall.y += Physics.gravity.y * Time.deltaTime;\n        controller.Move((dir * speed + fall) * Time.deltaTime);\n    }\n}"
-          },
+          "action": "Make another cube with the name Block: Position 3, 1, 3 and Scale 2, 2, 2. Pull Stone onto it.",
+          "where": "Project ▸ Materials ▸ Stone",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-9.jpg",
           "highlight": [
             {
-              "label": "Project window",
-              "box": [0.04, 60.78, 76.33, 34.12]
+              "label": "GameObject ▸ 3D Object ▸ Cube",
+              "box": [25.7, 15.69, 12.19, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-10.jpg",
+              "caption": ["Position X"]
             },
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-11.jpg",
+              "caption": ["Position Y"]
             }
           ]
         },
         {
-          "action": "Play and walk.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
+          "action": "Pull Tree from the folder Models into the scene, and set its Position to -4, 0, 3. Save.",
+          "where": "Project ▸ Models ▸ Tree",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-17.jpg",
+          "see": "An island with a block and a tree. Their feet stand exactly on the grass.",
           "highlight": [
             {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
+              "label": "Models",
+              "box": [3.2, 74.58, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-18.jpg",
+              "caption": ["Tree"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-1-s1-19.jpg",
+              "caption": ["Position X"]
             }
           ]
         }
       ],
-      "check": "The capsule walks, falls off edges and stops at walls.",
+      "check": "Set the Y of Block to 0.5. It sinks into the ground. How high must a cube with a Scale of 3 stand? Try 1.5.",
       "mistakes": [
         {
-          "problem": "Floating capsule.",
-          "fix": "Apply gravity yourself; CharacterController has none."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Start from the Third Person template.",
-          "where": "Unreal Project Browser ▸ Games ▸ Third Person",
-          "image": "/learning/photo/unreal/project-browser.jpg",
-          "highlight": [
-            {
-              "label": "New Project (Project Browser)",
-              "box": [20.94, 11.14, 58.01, 76.01]
-            }
-          ]
+          "problem": "The block floats, or is half in the ground.",
+          "fix": "Its Y has to be half of its height, when the ground is at 0."
         },
         {
-          "action": "Open BP_ThirdPersonCharacter and select Character Movement.",
-          "where": "Components ▸ Character Movement",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "Components",
-              "box": [0, 8.76, 15.31, 26.72]
-            },
-            {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
-            }
-          ]
-        },
-        {
-          "action": "Change Max Walk Speed.",
-          "where": "Details panel ▸ Max Walk Speed",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
-            },
-            {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
-            }
-          ]
-        },
-        {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
-          "highlight": [
-            {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
-            }
-          ]
-        }
-      ],
-      "check": "The character walks at the new speed.",
-      "mistakes": [
-        {
-          "problem": "Changes lost.",
-          "fix": "Compile and Save."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Add a CharacterBody3D with a MeshInstance3D (CapsuleMesh) and CollisionShape3D (CapsuleShape3D).",
-          "where": "Scene dock ▸ + ▸ CharacterBody3D",
-          "image": ""
-        },
-        {
-          "action": "Attach a script with the Basic Movement template.",
-          "where": "Attach Script ▸ Template ▸ CharacterBody3D: Basic Movement",
-          "image": ""
-        },
-        {
-          "action": "Add a Camera3D and a floor, then run.",
-          "where": "Run bar ▸ Run Current Scene (F6)",
-          "image": ""
-        }
-      ],
-      "code": {
-        "lang": "gdscript",
-        "text": "var input := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")\nvar dir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()"
-      },
-      "check": "The capsule walks on the floor.",
-      "mistakes": [
-        {
-          "problem": "Falls forever.",
-          "fix": "Add a floor with collision."
+          "problem": "I got lost in the Scene window.",
+          "fix": "Select something in the Hierarchy, and press F with the mouse over the scene. The view flies there."
         }
       ]
     }
@@ -273,45 +159,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Why use a CharacterController in Unity?",
-      "options": [
-        "Predictable movement on slopes and steps without physics surprises",
-        "It adds animations automatically",
-        "It replaces the camera"
-      ],
+      "prompt": "The ground is at 0. A cube has a Scale of 4 in Y. Which Y lets it stand on the ground?",
+      "options": ["2", "4", "0"],
       "correct": 0,
-      "explanation": "It is made for character movement you control directly.",
-      "review": 2
+      "explanation": "Half of its height lies below the middle.",
+      "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Godot, where do you find CharacterBody3D?",
+      "prompt": "In Unity, where do you find Position and Scale?",
       "options": [
-        "Scene dock ▸ + ▸ CharacterBody3D",
-        "Project ▸ Export… ▸ Add… ▸ Web",
-        "Scene dock ▸ + ▸ SpringArm3D"
+        "Code editor ▸ Door.cs ▸ LoadScene",
+        "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
+        "Inspector ▸ Transform ▸ Scale"
       ],
-      "correct": 0,
-      "explanation": "Godot: Scene dock ▸ + ▸ CharacterBody3D. It is in the Scene dock and Attach Script dialog.",
+      "correct": 2,
+      "explanation": "Unity: Inspector ▸ Transform ▸ Scale. It is in the Inspector.",
       "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put these Unreal steps in order.",
+      "prompt": "Put these Unity steps in order.",
       "options": [
-        "Start from the Third Person template.",
-        "Open BP_ThirdPersonCharacter and select Character Movement.",
-        "Change Max Walk Speed.",
-        "Play."
+        "Open the project. In the Scene window, X goes to the right, Y up, and Z away from you.",
+        "Make a cube, and call it Island.",
+        "Set its Position to 0, -0.5, 0 and its Scale to 12, 1, 12. A cube is 1 high, and half of it lies below its middle. So the top is exactly at 0.",
+        "Open the folder Materials, and pull Grass onto Island in the Hierarchy."
       ],
       "correct": 0,
-      "explanation": "In Unreal: 1. Start from the Third Person template. 2. Open BP_ThirdPersonCharacter and select Character Movement. 3. Change Max Walk Speed. 4. Play.",
+      "explanation": "In Unity: 1. Open the project. In the Scene window, X goes to the right, Y up, and Z away from you. 2. Make a cube, and call it Island. 3. Set its Position to 0, -0.5, 0 and its Scale to 12, 1, 12. A cube is 1 high, and half of it lies below its middle. So the top is exactly at 0. 4. Open the folder Materials, and pull Grass onto Island in the Hierarchy.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Move a character with an axis",
-    "to": "/code-lab?track=unreal&exercise=unreal-8"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-1-s1.zip"
 }

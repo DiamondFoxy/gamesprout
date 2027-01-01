@@ -1,268 +1,166 @@
 {
   "id": "unity-3d-third-person-game-2-s1",
   "kind": "tutorial",
-  "title": "Orbit a camera: Orbit a camera",
+  "title": "Walk and Turn: Walk on the island",
   "parent": "unity-3d-third-person-game-2",
   "order": 1,
   "what": {
-    "goal": "Make the camera orbit the player with the mouse and follow it smoothly.",
-    "why": "A good third-person camera shows where you are going and never fights the player.",
-    "result": "A camera that circles the player with the mouse and follows behind.",
-    "image": "/learning/photo/unreal/play-output-log.jpg",
+    "goal": "Let Bolt walk with W, A, S and D.",
+    "why": "A Character Controller knows stairs, slopes and walls. So you only say where to go.",
+    "result": "Bolt walks over the island, and stops at the block.",
+    "image": "/learning/tasks/unity-3d-third-person-game-2-s1.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Set up a controller"]
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
   },
+  "engines": ["unity"],
   "where": {
-    "visual": {
-      "available": false,
-      "name": "Camera",
-      "breadcrumb": [["Create", "Your project", "Play"]],
-      "panel": "Scene preview",
-      "image": "/learning/where/visual-scene-preview.svg",
-      "notes": "Our editor's camera is fixed. Closest alternative: design the level to fit the fixed view.",
-      "verified": true
-    },
     "unity": {
       "available": true,
-      "name": "Cinemachine Orbital Follow",
-      "breadcrumb": [
-        ["Window", "Package Manager", "Unity Registry", "Cinemachine"],
-        ["GameObject", "Cinemachine", "Targeted Cameras", "FreeLook Camera"]
-      ],
-      "panel": "Package Manager and GameObject menu",
-      "image": "/learning/photo/unity/package-manager.jpg",
-      "notes": "",
-      "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineOrbitalFollow.html",
-      "highlight": [
-        {
-          "label": "Package Manager",
-          "box": [3.48, 13.51, 93.05, 79.31]
-        }
-      ]
-    },
-    "unreal": {
-      "available": true,
-      "name": "Spring Arm",
-      "breadcrumb": [
-        ["Components", "Add", "Spring Arm"],
-        ["Details panel", "Use Pawn Control Rotation"]
-      ],
-      "panel": "Components and Details",
-      "image": "/learning/photo/unreal/blueprint-variable.jpg",
+      "name": "Character Controller",
+      "breadcrumb": [["Component", "Physics", "Character Controller"]],
+      "panel": "Component",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-2.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine?application_version=5.4",
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/CharacterController.Move.html",
       "highlight": [
         {
-          "label": "Components",
-          "box": [0, 8.76, 15.31, 26.72]
-        },
-        {
-          "label": "Details",
-          "box": [75.08, 8.76, 24.92, 87.07]
+          "label": "Component ▸ Physics ▸ Character Controller",
+          "box": [27.89, 29.03, 12.58, 2.36]
         }
       ]
-    },
-    "godot": {
-      "available": true,
-      "name": "SpringArm3D",
-      "breadcrumb": [
-        ["Scene dock", "+", "SpringArm3D"],
-        ["Scene dock", "SpringArm3D", "+", "Camera3D"]
-      ],
-      "panel": "Scene dock",
-      "image": "/learning/where/godot-scene-dock.svg",
-      "notes": "",
-      "verified": true,
-      "docs": "https://docs.godotengine.org/en/4.3/classes/class_springarm3d.html"
     }
   },
   "how": {
-    "visual": {
-      "steps": [
-        {
-          "action": "Open your project.",
-          "where": "Create ▸ Platformer",
-          "image": ""
-        },
-        {
-          "action": "Keep the level within the view.",
-          "where": "Scene preview",
-          "image": ""
-        },
-        {
-          "action": "Play.",
-          "where": "Create toolbar ▸ Play",
-          "image": ""
-        }
-      ],
-      "check": "The whole level is visible.",
-      "mistakes": [
-        {
-          "problem": "Level off-screen.",
-          "fix": "Move tiles into view."
-        }
-      ]
-    },
     "unity": {
       "steps": [
         {
-          "action": "Install Cinemachine.",
-          "where": "Window ▸ Package Manager ▸ Unity Registry ▸ Cinemachine",
-          "image": "/learning/photo/unity/package-manager.jpg",
+          "action": "Select Bolt, and add a Character Controller.",
+          "where": "Component ▸ Physics ▸ Character Controller",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-1.jpg",
           "highlight": [
             {
-              "label": "Package Manager",
-              "box": [3.48, 13.51, 93.05, 79.31]
+              "label": "Bolt",
+              "box": [5.16, 28.47, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-2.jpg",
+              "caption": ["Component ▸ Physics ▸ Character Controller"]
             }
           ]
         },
         {
-          "action": "Add a FreeLook Camera.",
-          "where": "GameObject ▸ Cinemachine ▸ Targeted Cameras ▸ FreeLook Camera",
-          "image": "/learning/photo/unity/main-player.jpg",
+          "action": "Set the Y of Center to 0.75, Radius to 0.4, and Height to 1.5. The green capsule fits around the robot now.",
+          "where": "Inspector ▸ Character Controller ▸ Center, Radius, Height",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-3.jpg",
           "highlight": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
+              "label": "Center Y",
+              "box": [91.64, 43.19, 3.2, 2.08]
             }
-          ]
-        },
-        {
-          "action": "Set Tracking Target to the player.",
-          "where": "Inspector ▸ CinemachineCamera ▸ Tracking Target",
-          "image": "/learning/photo/unity/main-player.jpg",
-          "highlight": [
+          ],
+          "more": [
             {
-              "label": "Inspector",
-              "box": [76.41, 7.76, 23.48, 87.21]
-            }
-          ]
-        },
-        {
-          "action": "Play and move the mouse.",
-          "where": "Toolbar ▸ Play",
-          "image": "/learning/photo/unity/play-game-console.jpg",
-          "highlight": [
-            {
-              "label": "Toolbar",
-              "box": [0.04, 4.45, 99.92, 3.23]
-            }
-          ]
-        }
-      ],
-      "check": "The camera orbits with the mouse and follows the player.",
-      "mistakes": [
-        {
-          "problem": "Camera doesn't respond to mouse.",
-          "fix": "Add a Cinemachine Input Axis Controller component."
-        }
-      ]
-    },
-    "unreal": {
-      "steps": [
-        {
-          "action": "Add a Spring Arm with a Camera child.",
-          "where": "Components ▸ Add ▸ Spring Arm",
-          "image": "/learning/photo/unreal/blueprint-variable.jpg",
-          "highlight": [
-            {
-              "label": "Components",
-              "box": [0, 8.76, 15.31, 26.72]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-4.jpg",
+              "caption": ["Radius"]
             },
             {
-              "label": "Details",
-              "box": [75.08, 8.76, 24.92, 87.07]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-5.jpg",
+              "caption": ["Height"]
             }
           ]
         },
         {
-          "action": "Tick Use Pawn Control Rotation on the Spring Arm.",
-          "where": "Details panel ▸ Camera Settings ▸ Use Pawn Control Rotation",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Make a folder with the name Scripts, and in it a script with the name BoltWalk.",
+          "where": "Assets ▸ Create ▸ MonoBehaviour Script",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-6.jpg",
           "highlight": [
             {
-              "label": "Content Browser",
-              "box": [0, 65.52, 79.77, 30.32]
+              "label": "Assets ▸ Create ▸ Folder",
+              "box": [25, 6.11, 13.36, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-7.jpg",
+              "caption": ["Scripts"]
             },
             {
-              "label": "Details",
-              "box": [79.88, 34.05, 20.12, 61.78]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-8.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
             }
           ]
         },
         {
-          "action": "Feed mouse input to Add Controller Yaw/Pitch Input.",
-          "where": "Event Graph",
-          "image": "/learning/photo/unreal/event-graph.jpg",
+          "action": "Write it. The keys give X and Y, and on the ground, the second number belongs to Z.",
+          "where": "Code editor ▸ BoltWalk.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-9.jpg",
           "code": {
-            "lang": "blueprint",
-            "text": "IA_Look (Triggered) → Add Controller Yaw Input (X) → Add Controller Pitch Input (Y)"
+            "lang": "csharp",
+            "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class BoltWalk : MonoBehaviour\n{\n    public float speed = 5;\n    CharacterController body;\n    InputAction move;\n    float fall; // The speed up and down\n\n    void Awake()\n    {\n        body = GetComponent<CharacterController>();\n        move = InputSystem.actions.FindAction(\"Move\");\n    }\n\n    void Update()\n    {\n        Vector2 keys = move.ReadValue<Vector2>();\n        Vector3 way = new(keys.x, 0, keys.y);\n\n        fall += Physics.gravity.y * Time.deltaTime;\n        if (body.isGrounded && fall < 0) fall = -2;\n        body.Move((way * speed + Vector3.up * fall) * Time.deltaTime);\n    }\n}"
           },
           "highlight": [
             {
-              "label": "Event Graph",
-              "box": [15.43, 8.76, 59.57, 87.07]
-            },
+              "label": "BoltWalk.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
             {
-              "label": "My Blueprint",
-              "box": [0, 35.34, 15.31, 38.51]
+              "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-10.jpg",
+              "caption": ["The way"]
             }
           ]
         },
         {
-          "action": "Play.",
-          "where": "Level Editor toolbar ▸ Play",
-          "image": "/learning/photo/unreal/level-crate.jpg",
+          "action": "Look at fall. A controller has no gravity of its own. While Bolt stands, -2 presses it softly on the ground.",
+          "where": "Code editor ▸ BoltWalk.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-11.jpg",
           "highlight": [
             {
-              "label": "Level Editor toolbar",
-              "box": [0, 5.03, 79.77, 3.59]
+              "label": "Gravity",
+              "box": [33.36, 76.67, 48.13, 9.17]
+            }
+          ]
+        },
+        {
+          "action": "Pull the script onto Bolt. Save, press Play, and walk.",
+          "where": "Project ▸ Scripts ▸ BoltWalk",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-12.jpg",
+          "see": "Bolt walks, and cannot go through the block.",
+          "highlight": [
+            {
+              "label": "BoltWalk",
+              "box": [14.77, 69.58, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-2-s1-13.jpg",
+              "caption": ["Play"]
             }
           ]
         }
       ],
-      "check": "The camera orbits with the mouse.",
+      "check": "Walk over the edge. Bolt falls for ever. A later lesson brings it back. For now, stop and play again.",
       "mistakes": [
         {
-          "problem": "Camera clips walls.",
-          "fix": "Keep Do Collision Test on."
-        }
-      ]
-    },
-    "godot": {
-      "steps": [
-        {
-          "action": "Add a SpringArm3D under the player, with a Camera3D child.",
-          "where": "Scene dock ▸ + ▸ SpringArm3D",
-          "image": ""
+          "problem": "Bolt hovers above the ground.",
+          "fix": "Center does not fit. For a height of 1.5, its Y is 0.75."
         },
         {
-          "action": "Rotate the arm with the mouse.",
-          "where": "Script editor",
-          "image": "",
-          "code": {
-            "lang": "gdscript",
-            "text": "@onready var arm: SpringArm3D = $SpringArm3D\n\nfunc _unhandled_input(event):\n\tif event is InputEventMouseMotion:\n\t\tarm.rotation.y -= event.relative.x * 0.005\n\t\tarm.rotation.x = clamp(arm.rotation.x - event.relative.y * 0.005, -1.2, 0.3)"
-          }
-        },
-        {
-          "action": "Capture the mouse and run.",
-          "where": "Script editor ▸ Input.mouse_mode = Input.MOUSE_MODE_CAPTURED",
-          "image": ""
-        }
-      ],
-      "check": "The camera orbits and stays behind walls.",
-      "mistakes": [
-        {
-          "problem": "Camera flips.",
-          "fix": "Clamp the vertical rotation."
+          "problem": "It is much faster on another computer.",
+          "fix": "Time.deltaTime is missing in Move. It makes the speed the same everywhere."
         }
       ]
     }
@@ -270,45 +168,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What does a spring arm do?",
+      "prompt": "What does Time.deltaTime do in Move?",
       "options": [
-        "Keeps the camera at a distance and pulls it in when a wall is in the way",
-        "Makes the player jump",
-        "Adds gravity"
+        "It makes the speed the same on every computer",
+        "It makes Bolt twice as fast",
+        "It switches gravity on"
       ],
       "correct": 0,
-      "explanation": "It prevents the camera going through walls.",
-      "review": 2
+      "explanation": "A fast computer draws more pictures, and each of them gets a smaller step.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In Unreal, where do you find Spring Arm?",
+      "prompt": "In Unity, where do you find Character Controller?",
       "options": [
-        "Components ▸ Add ▸ Spring Arm",
-        "Content Browser ▸ Add ▸ Blueprint Class ▸ Pawn",
-        "Content Browser ▸ Add ▸ User Interface ▸ Widget Blueprint"
+        "Code editor ▸ BoltSteps.cs ▸ localEulerAngles",
+        "Inspector ▸ Goal ▸ Message",
+        "Component ▸ Physics ▸ Character Controller"
       ],
-      "correct": 0,
-      "explanation": "Unreal: Components ▸ Add ▸ Spring Arm. It is in the Components and Details.",
+      "correct": 2,
+      "explanation": "Unity: Component ▸ Physics ▸ Character Controller. It is in the Component.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Unity steps in order.",
       "options": [
-        "Install Cinemachine.",
-        "Add a FreeLook Camera.",
-        "Set Tracking Target to the player.",
-        "Play and move the mouse."
+        "Select Bolt, and add a Character Controller.",
+        "Set the Y of Center to 0.75, Radius to 0.4, and Height to 1.5. The green capsule fits around the robot now.",
+        "Make a folder with the name Scripts, and in it a script with the name BoltWalk.",
+        "Write it. The keys give X and Y, and on the ground, the second number belongs to Z."
       ],
       "correct": 0,
-      "explanation": "In Unity: 1. Install Cinemachine. 2. Add a FreeLook Camera. 3. Set Tracking Target to the player. 4. Play and move the mouse.",
+      "explanation": "In Unity: 1. Select Bolt, and add a Character Controller. 2. Set the Y of Center to 0.75, Radius to 0.4, and Height to 1.5. The green capsule fits around the robot now. 3. Make a folder with the name Scripts, and in it a script with the name BoltWalk. 4. Write it. The keys give X and Y, and on the ground, the second number belongs to Z.",
       "review": 1
     }
   ],
-  "practice": {
-    "label": "Practise in Code Practice: Follow the player",
-    "to": "/code-lab?track=unity&exercise=unity-4"
-  },
-  "links": []
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-2-s1.zip"
 }

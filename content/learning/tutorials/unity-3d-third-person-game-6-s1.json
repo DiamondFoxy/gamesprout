@@ -1,0 +1,242 @@
+{
+  "id": "unity-3d-third-person-game-6-s1",
+  "kind": "tutorial",
+  "title": "Batteries and a Guard: Batteries to collect",
+  "parent": "unity-3d-third-person-game-6",
+  "order": 1,
+  "what": {
+    "goal": "Place three batteries that turn, and count them on the screen.",
+    "why": "Things to collect lead players to places that they would miss. Put them where something is worth seeing.",
+    "result": "Three batteries, and a number at the top.",
+    "image": "/learning/tasks/unity-3d-third-person-game-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Unity 6.3 with the template Universal 3D, and the project of this task. You can download it above the steps",
+      "You can write a short script and pull it onto something, for example from Unity 2D Starter Path"
+    ]
+  },
+  "engines": ["unity"],
+  "where": {
+    "unity": {
+      "available": true,
+      "name": "Sphere Collider",
+      "breadcrumb": [["Inspector", "Sphere Collider", "Is Trigger"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-11.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.unity3d.com/6000.3/Documentation/Manual/class-SphereCollider.html",
+      "highlight": [
+        {
+          "label": "Component ▸ Physics ▸ Sphere Collider",
+          "box": [27.89, 34.86, 12.58, 2.36]
+        }
+      ]
+    }
+  },
+  "how": {
+    "unity": {
+      "steps": [
+        {
+          "action": "Make an empty object with the name Battery, at -4, 0.9, -3. Pull BatteryModel onto it, and set the model to 0, 0, 0.",
+          "where": "GameObject ▸ Create Empty",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "GameObject ▸ Create Empty",
+              "box": [7.73, 6.11, 17.89, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-2.jpg",
+              "caption": ["Position X"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-3.jpg",
+              "caption": ["Position Y"]
+            }
+          ]
+        },
+        {
+          "action": "Select Battery, and add a Sphere Collider with Is Trigger.",
+          "where": "Component ▸ Physics ▸ Sphere Collider",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-10.jpg",
+          "highlight": [
+            {
+              "label": "Battery",
+              "box": [5.16, 35.83, 13.67, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-11.jpg",
+              "caption": ["Component ▸ Physics ▸ Sphere Collider"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-12.jpg",
+              "caption": ["Is Trigger"]
+            }
+          ]
+        },
+        {
+          "action": "Add a text with the name Score, with Pos X 0 and Pos Y 150. If Unity asks for TMP Essentials, press Import. On the Canvas, choose Scale With Screen Size.",
+          "where": "GameObject ▸ UI ▸ Text - TextMeshPro",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-13.jpg",
+          "highlight": [
+            {
+              "label": "GameObject ▸ UI ▸ Text - TextMeshPro",
+              "box": [25.7, 30.42, 14.45, 2.36]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-14.jpg",
+              "caption": ["Pos X"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-15.jpg",
+              "caption": ["Pos Y"]
+            }
+          ]
+        },
+        {
+          "action": "In Scripts, make the scripts Score and Battery. Write Score first.",
+          "where": "Code editor ▸ Score.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-18.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using TMPro;\nusing UnityEngine;\n\npublic class Score : MonoBehaviour\n{\n    public static Score Instance { get; private set; }\n    TMP_Text label;\n    int count, all;\n\n    public bool Complete => count == all;\n\n    void Awake()\n    {\n        Instance = this;\n        label = GetComponent<TMP_Text>();\n        all = FindObjectsByType<Battery>(FindObjectsSortMode.None).Length;\n        Show();\n    }\n\n    public void Add()\n    {\n        count++;\n        Show();\n    }\n\n    void Show() => label.text = $\"{count} / {all}\";\n}"
+          },
+          "highlight": [
+            {
+              "label": "Scripts",
+              "box": [3.2, 78.19, 9.61, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-19.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-20.jpg",
+              "caption": ["Assets ▸ Create ▸ MonoBehaviour Script"]
+            }
+          ]
+        },
+        {
+          "action": "Write Battery. It turns by 120 degrees in a second, and disappears when Bolt touches it.",
+          "where": "Code editor ▸ Battery.cs",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-23.jpg",
+          "code": {
+            "lang": "csharp",
+            "text": "using UnityEngine;\n\npublic class Battery : MonoBehaviour\n{\n    void Update() => transform.Rotate(0, 120 * Time.deltaTime, 0);\n\n    void OnTriggerEnter(Collider other)\n    {\n        if (!other.TryGetComponent(out BoltLife _)) return;\n        Score.Instance.Add();\n        Destroy(gameObject);\n    }\n}"
+          },
+          "highlight": [
+            {
+              "label": "Battery.cs",
+              "box": [4.14, 13.33, 22.66, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-24.jpg",
+              "caption": ["Collected"]
+            }
+          ]
+        },
+        {
+          "action": "Pull each script onto its object. Pull Battery into a new folder Prefabs, and place two more: 3, 2.9, 3 and -3, 0.9, 29.",
+          "where": "Project ▸ Prefabs ▸ Battery",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-25.jpg",
+          "highlight": [
+            {
+              "label": "Score.cs",
+              "box": [14.77, 80.83, 61.64, 1.81]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-26.jpg",
+              "caption": ["Battery.cs"]
+            },
+            {
+              "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-27.jpg",
+              "caption": ["Assets ▸ Create ▸ Folder"]
+            }
+          ]
+        },
+        {
+          "action": "Save, press Play, and collect two of them.",
+          "where": "File ▸ Save, and Toolbar ▸ Play",
+          "image": "/learning/photo/unity/unity-3d-third-person-game-6-s1-38.jpg",
+          "see": "The text says 2 / 3.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [50.08, 6.81, 1.95, 2.22]
+            }
+          ]
+        }
+      ],
+      "check": "Put one battery at a place that can only be reached with a jump from the platform. Is it fun, or only annoying?",
+      "mistakes": [
+        {
+          "problem": "“NullReferenceException” at a battery.",
+          "fix": "Score is not on the text, so Instance is empty."
+        },
+        {
+          "problem": "Only the model turns strangely.",
+          "fix": "The model is not at 0, 0, 0 below Battery, so it goes in a circle."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the parent get the collider and the script, and not the model?",
+      "options": [
+        "The model can be replaced without losing them",
+        "Models cannot have colliders",
+        "It makes the battery turn faster"
+      ],
+      "correct": 0,
+      "explanation": "The parent is the battery, and the model is only its look.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Unity, where do you find Sphere Collider?",
+      "options": [
+        "Inspector ▸ Sphere Collider ▸ Is Trigger",
+        "Hierarchy ▸ Right-click ▸ Create Empty",
+        "Hierarchy ▸ Right-click ▸ UI ▸ Button - TextMeshPro"
+      ],
+      "correct": 0,
+      "explanation": "Unity: Inspector ▸ Sphere Collider ▸ Is Trigger. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Unity steps in order.",
+      "options": [
+        "Make an empty object with the name Battery, at -4, 0.9, -3. Pull BatteryModel onto it, and set the model to 0, 0, 0.",
+        "Select Battery, and add a Sphere Collider with Is Trigger.",
+        "Add a text with the name Score, with Pos X 0 and Pos Y 150. If Unity asks for TMP Essentials, press Import. On the Canvas, choose Scale With Screen Size.",
+        "In Scripts, make the scripts Score and Battery. Write Score first."
+      ],
+      "correct": 0,
+      "explanation": "In Unity: 1. Make an empty object with the name Battery, at -4, 0.9, -3. Pull BatteryModel onto it, and set the model to 0, 0, 0. 2. Select Battery, and add a Sphere Collider with Is Trigger. 3. Add a text with the name Score, with Pos X 0 and Pos Y 150. If Unity asks for TMP Essentials, press Import. On the Canvas, choose Scale With Screen Size. 4. In Scripts, make the scripts Score and Battery. Write Score first.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/unity-3d-third-person-game-6-s1.zip"
+}

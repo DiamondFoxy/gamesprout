@@ -1,0 +1,56 @@
+intro: Bolt leaves the city, and lands on two green islands. In this course, you make a complete 3D game in Unity: Bolt walks, jumps, rides on a platform and escapes from a guard, while a camera follows that you can turn with the mouse. You write short scripts in C#, and learn the small tricks that make a game feel good. All models come with the projects.
+learn: Build a 3D level from simple shapes, with light and colors | Move a figure with a Character Controller, and turn it softly | Make a camera that follows, turns and avoids walls | Write jumps that forgive small mistakes | Build platforms, checkpoints, things to collect, and a guard that finds its way | Add walking legs, dust, a clock and a break
+need: Unity 6.3 with a free Personal licence, and about 10 GB of space | A code editor, such as Visual Studio Code, which is free | The project of each task, which you download above the steps
+before: You can write a short script and pull it onto something. Unity 2D Starter Path teaches it, and is free | You know what a collider and a prefab are
+# Walk in three directions | 1-2 | coordinate-system | coordinate-system, delta-time, parent-and-child
+what: X, Y and Z describe every place. A parent carries its children along. A Character Controller moves the figure, and stops at walls.
+when: Build with plain cubes first, and try the way. Make it beautiful when it is fun to walk there.
+how: Put scripts and colliders on an empty parent, and the model below it. Multiply every speed by Time.deltaTime. Turn softly into the direction of the way.
+stuck: The figure hovers or sinks? Compare Center and Height of the controller. The model stands beside its parent? Set its place to 0, 0, 0.
+fast: Half of the height is the Y at which a cube stands on the ground.
+sum: Y goes up, and Z goes away from you | The parent acts, and the model only shows | A soft turn tells where the figure will go
+work: Draw your room from above, with its size in steps. Which cubes would you need to build it?
+# A camera and a jump | 3-4 | coyote-time | follow-camera, clamp, coyote-time
+what: Two angles and a distance describe the camera. The keys follow its view. A jump is one new speed, and gravity does the rest.
+when: Spend time on camera and jump early. Players use them in every second of the game.
+how: Move the camera in LateUpdate. Limit the angle up and down. Let a ball fly back, and stop the camera at walls. Remember when the figure last stood, and when the key was pressed.
+stuck: The camera trembles? It moves before the figure. The jump is missed? Look whether the figure is pressed to the ground while it stands.
+fast: Change the numbers for speed, jump and turn while the game runs, and write down the best ones.
+sum: Forward is where the camera looks | The camera comes closer, and never hides behind a wall | Forgive a tenth of a second
+work: Play a game that you like for five minutes, and only watch its camera. When does it move by itself?
+# A way with dangers | 5-6 | pathfinding | pathfinding, trigger, prefab
+what: Platforms carry the figure, flags remember a place, batteries lead the way, and a guard makes it exciting.
+when: Put a flag before each difficult part. Put things to collect where players should look.
+how: Let the platform move first, and give its step to whoever stands on it. Bake the ground, so the guard knows where it can walk. Make it a little slower than the player.
+stuck: The guard stands still? It has to start on the baked ground. The figure is not brought back? Switch the controller off for this moment.
+fast: Bake again after every change of the ground.
+sum: Two scripts can share one number, such as the step of a platform | Losing should cost seconds, not minutes | An opponent has to be understood, not clever
+work: Draw a third island on paper, with one new danger. Where does its flag stand, and why?
+# It feels like a game | 7-8 | easing | walk-cycle, particle, game-loop
+what: Legs that walk, dust after a jump, a clock and a break make the difference between a test and a game.
+when: Add these things when the way through the level works from beginning to end.
+how: Let the legs follow the distance, and not the time. Show dust only after real jumps. Ask at the goal whether everything is done. Stop the time for a break.
+stuck: A text or a script does nothing? Look whether its object is switched on. After a new start nothing moves? timeScale is still 0.
+fast: One sine can replace a whole walking animation in a first version.
+sum: The feet fit the ground when they follow the way | Effects are rare, and mean something | A game has to be able to wait
+work: Let two people play three rounds each, and write down their times. Who gets faster, and where?
+? A cube has a height of 3 and should stand on ground at 0. What is its Y? | 1.5 | 3 | 0 | Half of its height lies below its middle. | 1
+? The model of a figure is replaced by a new one. What should stay the same? | The parent with its scripts and collider | The colors of the old model and its children | Nothing, everything has to be made again | The parent acts, and the model only shows. | 1
+? A figure is twice as fast on a friend's computer. What is missing? | Time.deltaTime | A second Character Controller | A stronger light | Each picture needs a step that fits its time. | 2
+? A figure turns around in one single picture. How do you make it soft? | Limit how many degrees it turns in a second | Let it walk more slowly over the ground | Turn the camera instead of the figure | RotateTowards does exactly this. | 2
+? The camera can turn over the head of the figure and stands upside down. What helps? | Clamp for the angle up and down | A larger distance behind the figure | Another picture for the sky | The angle stays between two limits. | 3
+? The player presses W, and the figure goes to the side of the screen. Why? | The way does not follow the view of the camera | The key W is broken on this keyboard | The figure is too heavy for its speed | Forward should be where the camera looks. | 3
+? What is coyote time? | A short time after the edge in which a jump still works | The time that a figure needs to turn around once | A break between two rounds of the game | It forgives a key that comes too late. | 4
+? The jump should be four times as high. What happens to its speed? | It is doubled | It is four times as large | It stays the same | The height grows with the square of the speed. | 4
+? A figure stands on a moving platform, but stays behind. What is missing? | It has to take the same step as the platform | The platform needs a brighter color and a light | The platform has to be much larger | A controller does not go along by itself. | 5
+? Where is a good place for a flag that saves the way? | Before a difficult part | In the middle of a long fall between two islands | Beside the first step of the game | Then only the difficult part is repeated. | 5
+? A guard walks through a new wall. What did you forget? | To bake the ground again | To give the wall a color | To make the guard slower than the player | The map of the ground is only made when you bake. | 6
+? How fast should a guard be that hunts the player? | A little slower than the player | Twice as fast, so that it always wins | It should not be able to move | Then running away is possible, but exciting. | 6
+? The legs of a figure slide over the ground. What should the swing follow? | The distance that it walks | The number of pictures in a second | The place of the sun | Then the steps fit every speed. | 7
+? Dust flies up all the time while the figure walks. What do you ask for? | A landing after some time in the air | A faster computer for all the particles | A second figure | Small bumps are not a landing. | 7
+? A script should switch on a text that is off. Where does the script belong? | On another object that is on | On the text itself, because it belongs to it | In no scene at all | Scripts on switched off objects do not run. | 8
+? After a break and a new start, everything stands still. What do you do? | Set timeScale back to 1 before the scene is loaded | Load the scene two times, one after the other | Remove the text for the break | timeScale is kept when a scene is loaded. | 8
+project: Your own islands | unity-3d-third-person-game-8-s1
+brief: Build a world of at least three islands for Bolt, or for a figure of your own. A new player should need between two and four minutes, and want to try again to be faster. Let two people play it, and change one thing because of what you saw.
+must: At least three islands, and two different ways to get from one to the next | At least five things to collect, and one of them well hidden | Two flags that save the way | One guard, or another danger that can be watched first | A camera that never gets stuck behind a wall | Jumps that forgive a tenth of a second | A clock, a goal and a break | Legs that walk, and one effect that means something | The best time of two people, and one change that you made because of them
+extra: A platform that goes up and down | A second figure with its own way of walking | A list with the best three times
