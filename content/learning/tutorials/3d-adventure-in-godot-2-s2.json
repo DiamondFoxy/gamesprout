@@ -1,0 +1,154 @@
+{
+  "id": "3d-adventure-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Jump and Turn: Turn, and stop softly",
+  "parent": "3d-adventure-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Let Moss look where they go, and speed up within a moment.",
+    "why": "A figure that starts and stops at once looks like a chess piece. A tenth of a second makes a body out of it.",
+    "result": "Moss turns on the shortest way, and slides a little.",
+    "image": "/learning/tasks/3d-adventure-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "lerp_angle",
+      "breadcrumb": [["Script", "moss.gd", "_physics_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-2-s2-1.jpg",
+      "notes": "Only Body turns, and not Moss. Otherwise, the camera would turn along.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_%40globalscope.html",
+      "highlight": [
+        {
+          "label": "Softer",
+          "box": [23.83, 69.86, 47.42, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In moss.gd, write down how quickly the speed changes.",
+          "where": "Script ▸ moss.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-2-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const GRIP := 30.0 # How quickly the speed changes."
+          },
+          "caption": [
+            "Moss walks backwards, and stops like a stone. Both make a figure look lifeless."
+          ]
+        },
+        {
+          "action": "Replace the two lines about the speed. move_toward goes one small step nearer to the goal each time.",
+          "where": "Script ▸ moss.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvelocity.x = move_toward(velocity.x, way.x * SPEED, GRIP * delta)\n\tvelocity.z = move_toward(velocity.z, way.z * SPEED, GRIP * delta)"
+          },
+          "highlight": [
+            {
+              "label": "Softer",
+              "box": [23.83, 69.86, 47.42, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Turn the body. atan2 makes an angle out of a direction, and lerp_angle takes the shortest way to it.",
+          "where": "Script ▸ moss.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-2-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif way:\n\t\t$Body.rotation.y = lerp_angle($Body.rotation.y, atan2(way.x, way.z), 12 * delta)"
+          },
+          "highlight": [
+            {
+              "label": "Look where you go",
+              "box": [23.83, 76.53, 60.31, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the game, and change the direction often.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-2-s2-3.jpg",
+          "see": "Moss looks where they go.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set GRIP to 5. Now the forest is covered with ice. Which games could need that?",
+      "mistakes": [
+        {
+          "problem": "Moss walks sideways or backwards.",
+          "fix": "The order matters: atan2(way.x, way.z), with x first."
+        },
+        {
+          "problem": "Moss turns once around itself.",
+          "fix": "You have used lerpf. Only lerp_angle knows that 359 and 1 degree are neighbors."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does only Body turn, and not the root Moss?",
+      "options": [
+        "The camera hangs on the root, and would turn, too",
+        "Roots can never turn",
+        "The feet would fall off"
+      ],
+      "correct": 0,
+      "explanation": "What belongs to the figure lies below Body. What belongs to the view lies below Pivot.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find lerp_angle?",
+      "options": [
+        "Script ▸ flock.gd ▸ tell",
+        "Script ▸ sign.gd ▸ SIGNS",
+        "Script ▸ moss.gd ▸ _physics_process"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ moss.gd ▸ _physics_process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In moss.gd, write down how quickly the speed changes.",
+        "Replace the two lines about the speed. move_toward goes one small step nearer to the goal each time.",
+        "Turn the body. atan2 makes an angle out of a direction, and lerp_angle takes the shortest way to it.",
+        "Run the game, and change the direction often."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In moss.gd, write down how quickly the speed changes. 2. Replace the two lines about the speed. move_toward goes one small step nearer to the goal each time. 3. Turn the body. atan2 makes an angle out of a direction, and lerp_angle takes the shortest way to it. 4. Run the game, and change the direction often.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-2-s2.zip"
+}

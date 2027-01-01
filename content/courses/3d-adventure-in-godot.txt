@@ -1,0 +1,56 @@
+intro: Mushroom Soup is a small 3D game: Moss, with a red hat, gathers mushrooms in a forest, jumps onto stones, hides from a bear, and cooks a soup against the clock. In this course, you write all of it in GDScript. The forest is built from simple shapes and comes with the projects, so you need no models and no other program.
+learn: Move a figure in 3D, with a camera that follows and avoids trees | Make jumps, turns, steps and landings that feel good | Give a figure states, and animate it with code | Collect things, count them in a dictionary, and cook with a recipe | Let a bear find its way around trees, and see what is in front of it | Save and load a game, grow 12,000 blades of grass, and build a beginning and an end
+need: Godot 4.4 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have written functions and signals | If you have never opened Godot, begin with Godot 4 Fundamentals
+# A figure in three dimensions | 1-2 | coordinate-system | velocity, gravity, camera
+what: The ground lies between x and z, and y goes up. A CharacterBody3D is moved by your code. The camera hangs on an arm behind it.
+when: Make walking, looking and jumping pleasant before you build anything else. Players do them all the time.
+how: Turn the direction of the keys like the camera. Let speed and angle change within a moment. Pull harder when the figure falls.
+stuck: Falls through the ground? A shape is missing. Walks to the wrong side? Turn the direction with the pivot. Sees nothing? The camera has to lie at 0, 0, 0 below the arm.
+fast: F6 runs the open scene, and Ctrl+Shift+F11 gives the script the whole window.
+sum: In 3D, up is plus y | A spring arm gets shorter before a tree | Soft changes make a body out of a shape
+work: Play a 3D game, and look only at its camera for five minutes. When does it help you, and when is it in the way?
+# Feet, states and mushrooms | 3-4 | state-machine | state-machine, tween, signal
+what: A sine wave swings the feet, a state says what the figure does, and a tween answers each change. An Area3D notices who comes in.
+when: Use states as soon as a figure can do three things. Use one scene with settings when things differ only a little.
+how: Let the steps grow with the way, and not with the time. Answer only when the state is new. Let things tell what happened with a signal.
+stuck: The feet slide? Change the number in walk_legs. Nothing can be picked? The shape is missing, or the signal is not connected.
+fast: An export setting makes red, blue and golden mushrooms out of one scene.
+sum: sin is enough for walking | A change gets one answer | A dictionary counts anything
+work: Film somebody who jumps. What happens to the body just before, and just after?
+# A kettle and a bear | 5-6 | pathfinding | pathfinding, raycast, dictionary
+what: The kettle notices who is near, and compares the bag with a recipe. The bear walks along a map of the ground, and looks with a ray.
+when: Give an enemy senses like a person: a limited distance, a front and a back, and walls that hide.
+how: Check everything first, and then take it. Ask the agent for the next point, and not for the goal. Shoot the ray one meter above the ground.
+stuck: The bear stands still? The map was not baked. It sees through trees? Look at the height of the ray. The bag gets negative? Two loops are needed.
+fast: Debug, Visible Navigation shows the map while the game runs.
+sum: Say what is missing | A navigation map leads around everything | Near, in front, and nothing between
+work: Write down how three enemies from games that you know can be tricked.
+# A game that stays | 7-8 | save-system | serialization, instancing, draw-call
+what: The bag and the place are written into a file, and come back. A MultiMesh draws a whole meadow as one thing. Title, pause and clock make a game out of it.
+when: Save as soon as somebody could lose more than five minutes. Measure before you make something faster.
+how: Put everything into one dictionary with a version. Check the file before you use it. Use a MultiMesh for equal things that nobody touches.
+stuck: The file is not written? Its name has to begin with user://. Enter does nothing in the pause? Main needs the mode Always.
+fast: Project, Open User Data Folder shows the saved file.
+sum: Never trust a file | Nodes cost something, even when they only stand there | A beginning and an end make a game
+work: Let three people play until the soup is ready. Write down their times, and where they met the bear.
+? Moss stands at y 0. Where is the hat? | At a larger y | At a smaller y | At a larger x | In 3D, y grows upwards. | 1
+? The camera looks to the east, and the player presses Up. Where should Moss go? | To the east, away from the camera | Always to the north | Towards the camera | The direction of the keys is turned like the pivot of the camera. | 1
+? What does move_toward do with the speed? | It goes one small step nearer to the goal | It jumps to the goal at once | It makes the speed 0 | So starting and stopping take a moment. | 2
+? Moss turns from 350 to 10 degrees. Which function takes the short way? | lerp_angle | lerpf | absf | It knows that 360 degrees are a full circle. | 2
+? The feet should fit to the speed. What does the sine wave get? | A number that grows with the way | The time since the start | A random number | Fast walking makes the number grow faster. | 3
+? Why does change_state end early when the state is the same? | Only a change needs an answer | The function is too slow | States may be used only once | Otherwise, a new tween would begin in each step. | 3
+? Which node notices a figure, but does not stop it? | Area3D | StaticBody3D | CharacterBody3D | Areas see who comes in, and let them through. | 4
+? You want blue and red mushrooms. What is the best way? | One scene with a setting for the kind | A scene for each color | One script for each mushroom | One scene can be changed in one place. | 4
+? The player has too few mushrooms. What is the best answer? | Still missing: 1 blue | Not possible | Nothing at all | It tells the player what to do next. | 5
+? Why does cook check the whole recipe before it takes anything? | Otherwise something would be gone without a soup | The dictionary is locked meanwhile | It looks better on the screen | First check, then take. | 5
+? An enemy should walk around trees. What does it need? | A navigation map and an agent | A longer arm | More lives | The map knows where the ground is free. | 6
+? The bear looks for Moss with a ray, and a tree is between them. What does the ray hit? | The tree | Moss | Nothing | So the bear does not see Moss, and you can hide. | 6
+? Where does a game save its files? | Below user:// | Below res:// | In the folder of Godot | The project itself cannot be changed in a finished game. | 7
+? A saved file is broken. What should a game do? | Begin anew, and go on working | Close itself | Delete all other files | Check the contents before you use them. | 7
+? A meadow has 12,000 equal blades. What draws them cheaply? | One MultiMeshInstance3D | 12,000 MeshInstance3D | 12,000 Area3D | One node draws the same mesh in many places. | 8
+? The game is paused, and a script has to hear Enter. Which mode does its node need? | Always | Pausable | Disabled | Everything else waits, and this node goes on. | 8
+project: Your own small forest | 3d-adventure-in-godot-8-s2
+brief: Build a small 3D adventure with your own place and your own figure: a beach, a cave, or a city of toys. A new player should need between two and five minutes. Let two people play it, and change one thing because of what you saw.
+must: A figure that walks, turns, jumps and lands softly | A camera that follows, and never stays behind a wall | At least three kinds of things to collect, from one scene | A bag on the screen | A place that wants a recipe, and says what is missing | Somebody who walks around obstacles, and can be tricked | Saving and loading, also when the file is broken | Something that stands there a thousand times, as a MultiMesh | A title, a clock, an end and a new round | One change that you made because of your two players
+extra: A second recipe that opens a new place | Footsteps and a sound for each mushroom, as in Sound in Godot | A bear that hears running

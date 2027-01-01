@@ -1,0 +1,154 @@
+{
+  "id": "3d-adventure-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Feet and States: States, long and flat",
+  "parent": "3d-adventure-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Give names to what Moss does, and answer when it changes.",
+    "why": "As soon as a figure can do three things, questions like “in the air, or not?” are everywhere. A state answers them once.",
+    "result": "A soft landing, and quiet feet in the air.",
+    "image": "/learning/tasks/3d-adventure-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "enum State",
+      "breadcrumb": [["Script", "moss.gd", "change_state"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Which state is it?",
+          "box": [23.83, 26.53, 38.67, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In moss.gd, write an enum with three states, and a variable for the current one.",
+          "where": "Script ▸ moss.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-3-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "enum State { IDLE, WALK, AIR }\n\nvar state := State.IDLE"
+          },
+          "caption": [
+            "In the air, the feet still walk. Moss needs to know what it is doing: an enum gives these states names."
+          ]
+        },
+        {
+          "action": "Write change_state. It finds the state that fits now, and goes back at once when nothing is new.",
+          "where": "Script ▸ moss.gd ▸ change_state",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func change_state():\n\tvar next := State.IDLE\n\tif not is_on_floor():\n\t\tnext = State.AIR\n\telif Vector2(velocity.x, velocity.z).length() > 0.5:\n\t\tnext = State.WALK\n\tif next == state:\n\t\treturn"
+          },
+          "highlight": [
+            {
+              "label": "Which state is it?",
+              "box": [23.83, 26.53, 38.67, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Answer a change: long when Moss jumps, and flat when it lands. A tween brings the body back. Call change_state below move_and_slide, and walk_legs only while walking.",
+          "where": "Script ▸ moss.gd ▸ squash",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-3-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif state == State.AIR:\n\t\tsquash(Vector3(1.25, 0.7, 1.25))\n\telif next == State.AIR:\n\t\tsquash(Vector3(0.85, 1.2, 0.85))\n\tstate = next\n\nfunc squash(size: Vector3):\n\t$Body.scale = size\n\tvar tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)\n\ttween.tween_property($Body, \"scale\", Vector3.ONE, 0.3)"
+          },
+          "highlight": [
+            {
+              "label": "Long and flat",
+              "box": [23.83, 53.19, 27.81, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the game, and jump.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-3-s2-3.jpg",
+          "see": "Moss stretches, and lands softly.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 2 and 0.3 instead of 1.25 and 0.7. Now it is a cartoon. Where is your limit?",
+      "mistakes": [
+        {
+          "problem": "Moss stays flat.",
+          "fix": "The tween has to end at Vector3.ONE, and squash has to set the size first."
+        },
+        {
+          "problem": "Moss wobbles all the time.",
+          "fix": "if next == state has to end the function. Otherwise, it answers in each step."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does change_state do when Moss goes on walking?",
+      "options": [
+        "Nothing. It ends with return",
+        "It starts a new tween",
+        "It sets the state to IDLE"
+      ],
+      "correct": 0,
+      "explanation": "Only a change gets an answer. This is the whole trick.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find enum State?",
+      "options": [
+        "Script ▸ levels.gd ▸ ORDER",
+        "Script ▸ moss.gd ▸ change_state",
+        "Script ▸ solver.gd ▸ solve"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ moss.gd ▸ change_state. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In moss.gd, write an enum with three states, and a variable for the current one.",
+        "Write change_state. It finds the state that fits now, and goes back at once when nothing is new.",
+        "Answer a change: long when Moss jumps, and flat when it lands. A tween brings the body back. Call change_state below move_and_slide, and walk_legs only while walking.",
+        "Run the game, and jump."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In moss.gd, write an enum with three states, and a variable for the current one. 2. Write change_state. It finds the state that fits now, and goes back at once when nothing is new. 3. Answer a change: long when Moss jumps, and flat when it lands. A tween brings the body back. Call change_state below move_and_slide, and walk_legs only while walking. 4. Run the game, and jump.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-3-s2.zip"
+}

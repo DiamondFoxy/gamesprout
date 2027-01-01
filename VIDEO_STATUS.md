@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 804   |
-| Recorded task videos                             | 780   |
-| Checked task videos                              | 780   |
+| Tasks                                            | 820   |
+| Recorded task videos                             | 796   |
+| Checked task videos                              | 796   |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -794,6 +794,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `multiplayer-in-godot-7-s2`: Coming and going: Join in the middle of a game (44 s)
 - `multiplayer-in-godot-8-s1`: The star game: Wait until everybody is ready (49 s)
 - `multiplayer-in-godot-8-s2`: The star game: Play a round and find the winner (70 s)
+- `3d-adventure-in-godot-1-s1`: Walk and Look: First steps in 3D (55 s)
+- `3d-adventure-in-godot-1-s2`: Walk and Look: A camera on an arm (85 s)
+- `3d-adventure-in-godot-2-s1`: Jump and Turn: A jump that feels good (54 s)
+- `3d-adventure-in-godot-2-s2`: Jump and Turn: Turn, and stop softly (41 s)
+- `3d-adventure-in-godot-3-s1`: Feet and States: Feet that walk (44 s)
+- `3d-adventure-in-godot-3-s2`: Feet and States: States, long and flat (58 s)
+- `3d-adventure-in-godot-4-s1`: Mushrooms and a Bag: A mushroom to pick (66 s)
+- `3d-adventure-in-godot-4-s2`: Mushrooms and a Bag: Kinds, colors and a bag (95 s)
+- `3d-adventure-in-godot-5-s1`: The Kettle: Press E at the kettle (78 s)
+- `3d-adventure-in-godot-5-s2`: The Kettle: A recipe (64 s)
+- `3d-adventure-in-godot-6-s1`: The Bear: A bear finds its way (99 s)
+- `3d-adventure-in-godot-6-s2`: The Bear: Does it see me? (92 s)
+- `3d-adventure-in-godot-7-s1`: Save and Load: Write it down (84 s)
+- `3d-adventure-in-godot-7-s2`: Save and Load: Bring it back (76 s)
+- `3d-adventure-in-godot-8-s1`: Grass and a Whole Game: 12,000 blades of grass (51 s)
+- `3d-adventure-in-godot-8-s2`: Grass and a Whole Game: A whole game (94 s)
 
 ## Recorded, but not complete
 

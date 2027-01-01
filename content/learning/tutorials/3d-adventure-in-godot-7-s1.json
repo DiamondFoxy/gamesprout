@@ -1,0 +1,157 @@
+{
+  "id": "3d-adventure-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Save and Load: Write it down",
+  "parent": "3d-adventure-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Save the bag, the picked mushrooms and the place of Moss in a file.",
+    "why": "Nobody finishes a game at one go. Whoever finds their forest as they have left it comes back.",
+    "result": "A file with everything that matters.",
+    "image": "/learning/tasks/3d-adventure-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "FileAccess",
+      "breadcrumb": [["Script", "main.gd", "save_game"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "One dictionary",
+          "box": [23.83, 53.19, 37.97, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, choose a file below user://, and remember the names of the picked mushrooms.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-7-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const FILE := \"user://forest.json\""
+          },
+          "caption": [
+            "Close the game, and everything is gone. Let us write down what matters: the bag, the picked mushrooms, the soup and the place."
+          ]
+        },
+        {
+          "action": "Add the name of the mushroom to the signal with bind, and give pick a second parameter.",
+          "where": "Script ▸ main.gd ▸ pick",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func pick(kind: String, who: String):\n\tbag[kind] = bag.get(kind, 0) + 1\n\tgone.append(who)\n\tshow_bag()\n\tsave_game()"
+          },
+          "caption": [
+            "bind adds the name of the mushroom to the signal. So we know which ones are gone, and not only how many."
+          ]
+        },
+        {
+          "action": "Write save_game. One dictionary holds everything, with a version number, and becomes JSON.",
+          "where": "Script ▸ main.gd ▸ save_game",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func save_game():\n\tvar place: Vector3 = $Moss.global_position\n\tvar data := {\n\t\t\"version\": 1,\n\t\t\"bag\": bag,\n\t\t\"gone\": gone,\n\t\t\"cooked\": cooked,\n\t\t\"place\": [place.x, place.y, place.z],\n\t}\n\tvar file := FileAccess.open(FILE, FileAccess.WRITE)\n\tfile.store_string(JSON.stringify(data, \"\\t\"))"
+          },
+          "highlight": [
+            {
+              "label": "One dictionary",
+              "box": [23.83, 53.19, 37.97, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the game, and pick two mushrooms.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-7-s1-2.jpg",
+          "see": "Output says: Saved with 2 mushrooms picked.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-adventure-in-godot-7-s1-3.jpg",
+              "caption": ["Saved"]
+            }
+          ]
+        }
+      ],
+      "check": "Choose Project ▸ Open User Data Folder, and open forest.json in a text editor. Can you read your own game?",
+      "mistakes": [
+        {
+          "problem": "Output says: Cannot call method store_string on a null value.",
+          "fix": "The file could not be opened. The name has to begin with user://, and not with res://."
+        },
+        {
+          "problem": "pick expects 2 arguments.",
+          "fix": "bind is missing in the line with connect."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the file have a version number?",
+      "options": [
+        "A later game can notice that the file is an old one",
+        "JSON does not work without it",
+        "It makes the file shorter"
+      ],
+      "correct": 0,
+      "explanation": "When you change your game, old files have other contents. With the number, you can answer that.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find FileAccess?",
+      "options": [
+        "Import dock ▸ Compress ▸ Mode",
+        "Script ▸ numbers.gd",
+        "Script ▸ main.gd ▸ save_game"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ save_game. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, choose a file below user://, and remember the names of the picked mushrooms.",
+        "Add the name of the mushroom to the signal with bind, and give pick a second parameter.",
+        "Write save_game. One dictionary holds everything, with a version number, and becomes JSON.",
+        "Run the game, and pick two mushrooms."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, choose a file below user://, and remember the names of the picked mushrooms. 2. Add the name of the mushroom to the signal with bind, and give pick a second parameter. 3. Write save_game. One dictionary holds everything, with a version number, and becomes JSON. 4. Run the game, and pick two mushrooms.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-7-s1.zip"
+}

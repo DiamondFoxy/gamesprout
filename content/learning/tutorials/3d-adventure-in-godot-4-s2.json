@@ -1,0 +1,164 @@
+{
+  "id": "3d-adventure-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Mushrooms and a Bag: Kinds, colors and a bag",
+  "parent": "3d-adventure-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Give each mushroom a kind, and count them in a dictionary.",
+    "why": "One scene with a setting is better than three scenes. And a dictionary counts kinds that you have not even thought of yet.",
+    "result": "Red, blue and golden mushrooms, and a bag on the screen.",
+    "image": "/learning/tasks/3d-adventure-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "@export_enum",
+      "breadcrumb": [["Inspector", "Mushroom", "Kind"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_exports.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In mushroom.gd, add a signal, the colors, and a kind that can be chosen in the Inspector.",
+          "where": "Script ▸ mushroom.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-4-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "signal picked(kind)\n\nconst COLORS := {\"red\": Color.CRIMSON, \"blue\": Color.ROYAL_BLUE, \"gold\": Color.GOLD}\n\n@export_enum(\"red\", \"blue\", \"gold\") var kind := \"red\""
+          },
+          "caption": [
+            "Nine mushrooms, all red. Each one should have a kind, and the color that belongs to it. Open mushroom.gd."
+          ]
+        },
+        {
+          "action": "Paint the cap in _ready. And tell the kind before the mushroom disappears.",
+          "where": "Script ▸ mushroom.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar paint := StandardMaterial3D.new()\n\tpaint.albedo_color = COLORS[kind]\n\t$Cap.material_override = paint"
+          },
+          "caption": [
+            "Before it disappears, it tells its kind with a signal of its own: picked."
+          ]
+        },
+        {
+          "action": "Attach a script with the name main.gd to Main. Listen to all mushrooms, and count with a dictionary.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var bag := {}\n\nfunc _ready():\n\tfor mushroom in $Mushrooms.get_children():\n\t\tmushroom.picked.connect(pick)\n\tshow_bag()\n\nfunc pick(kind: String):\n\tbag[kind] = bag.get(kind, 0) + 1\n\tshow_bag()\n\nfunc show_bag():\n\tvar lines := []\n\tfor kind in bag:\n\t\tlines.append(\"%s: %d\" % [kind, bag[kind]])\n\t$Screen/Bag.text = \"\\n\".join(lines) if lines else \"The bag is empty\""
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-adventure-in-godot-4-s2-2.jpg",
+              "caption": ["One more of this kind"]
+            }
+          ]
+        },
+        {
+          "action": "Save. Then select Mushroom3, Mushroom5 and Mushroom7, one after the other, and set Kind to blue. Mushroom9 on the stones gets gold.",
+          "where": "Inspector ▸ Kind",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-4-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Kind",
+              "box": [88.28, 25.83, 10.39, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the game, and fill your bag.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-4-s2-4.jpg",
+          "see": "red: 2 and blue: 1, at the top left.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a green kind. In how many places do you have to change something?",
+      "mistakes": [
+        {
+          "problem": "Kind is not in the Inspector.",
+          "fix": "Save the script first. And select the mushroom in main.tscn."
+        },
+        {
+          "problem": "Output says: Invalid access to key.",
+          "fix": "bag.get(kind, 0) gives 0 for a new kind. bag[kind] alone cannot do that."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does bag.get(kind, 0) give for a kind that is not in the bag yet?",
+      "options": ["0", "An error", "The first kind of the bag"],
+      "correct": 0,
+      "explanation": "The second value is the answer when nothing is found.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find @export_enum?",
+      "options": [
+        "Inspector ▸ Item",
+        "Inspector ▸ Mushroom ▸ Kind",
+        "Script ▸ bag.gd ▸ add"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Inspector ▸ Mushroom ▸ Kind. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In mushroom.gd, add a signal, the colors, and a kind that can be chosen in the Inspector.",
+        "Paint the cap in _ready. And tell the kind before the mushroom disappears.",
+        "Attach a script with the name main.gd to Main. Listen to all mushrooms, and count with a dictionary.",
+        "Save. Then select Mushroom3, Mushroom5 and Mushroom7, one after the other, and set Kind to blue. Mushroom9 on the stones gets gold."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In mushroom.gd, add a signal, the colors, and a kind that can be chosen in the Inspector. 2. Paint the cap in _ready. And tell the kind before the mushroom disappears. 3. Attach a script with the name main.gd to Main. Listen to all mushrooms, and count with a dictionary. 4. Save. Then select Mushroom3, Mushroom5 and Mushroom7, one after the other, and set Kind to blue. Mushroom9 on the stones gets gold.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-4-s2.zip"
+}

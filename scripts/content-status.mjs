@@ -41,7 +41,11 @@ const plan = [
   ],
   ["Unity", 9, ["Unity 2D Starter Path", "Unity 3D Third-Person Game"]],
   ["Unreal Engine", 9, ["Unreal Engine 5 Blueprints"]],
-  ["Godot", 10, ["Godot 4 Fundamentals", "GDScript for Beginners"]],
+  [
+    "Godot",
+    10,
+    ["Godot 4 Fundamentals", "GDScript for Beginners", "3D Adventure in Godot"],
+  ],
   ["Roblox Studio", 10, ["Roblox Studio Starter", "Luau for Beginners"]],
   ["GameMaker", 8, ["GameMaker Starter"]],
   ["Clickteam Fusion 2.5", 8, ["Clickteam Fusion Starter"]],

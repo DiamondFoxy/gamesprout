@@ -13,6 +13,7 @@ import bolt from "./tutorials-bolt.mjs";
 import gamemaker from "./tutorials-gamemaker.mjs";
 import clickteam from "./tutorials-clickteam.mjs";
 import jam from "./tutorials-jam.mjs";
+import forest from "./tutorials-forest.mjs";
 import islands from "./tutorials-islands.mjs";
 import ducks from "./tutorials-ducks.mjs";
 import art2d from "./tutorials-art-2d.mjs";
@@ -147,6 +148,7 @@ export const media = {
     ...ui,
     ...mobile,
     ...jam,
+    ...forest,
     ...audio,
     ...geese,
     ...physics,

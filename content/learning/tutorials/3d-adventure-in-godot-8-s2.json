@@ -1,0 +1,146 @@
+{
+  "id": "3d-adventure-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Grass and a Whole Game: A whole game",
+  "parent": "3d-adventure-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Add a title, a pause, a clock and a new round.",
+    "why": "Without a beginning and an end, it is a forest. With both, it is a game that you can show to somebody.",
+    "result": "Mushroom Soup, from Enter to Enter.",
+    "image": "/learning/tasks/3d-adventure-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Process Mode",
+      "breadcrumb": [["Inspector", "Node", "Process", "Mode"]],
+      "panel": "Inspector",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-8-s2-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/pausing_games.html",
+      "highlight": [
+        {
+          "label": "Process Mode",
+          "box": [89.06, 49.72, 10.31, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.tscn, show Title below Screen with the eye beside it.",
+          "where": "Scene ▸ Main ▸ Screen ▸ Title",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-8-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Show Title",
+              "box": [19.22, 47.5, 1.95, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Main has to work during the pause: set Process ▸ Mode to Always. Moss and Bear get Pausable.",
+          "where": "Inspector ▸ Process ▸ Mode",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Process Mode",
+              "box": [89.06, 49.72, 10.31, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, add a clock and a pause at the start. Enter begins, and begins again after the soup.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-8-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tif playing and not cooked:\n\t\ttime += delta\n\t\t$Screen/Time.text = \"%d:%02d\" % [time / 60, int(time) % 60]"
+          },
+          "caption": [
+            "The script gets a clock, a pause at the start, and Enter for starting and for one more round."
+          ]
+        },
+        {
+          "action": "Run your whole game: start, gather, escape from the bear, and cook.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-8-s2-3.jpg",
+          "see": "The soup is ready, with your time.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let two people play, and say nothing. Where do they stop, and what do they ask?",
+      "mistakes": [
+        {
+          "problem": "Enter does nothing at the start.",
+          "fix": "Main is paused, too. Its Mode has to be Always."
+        },
+        {
+          "problem": "The bear walks while the title is there.",
+          "fix": "Bear inherits Always from Main. Set its own Mode to Pausable."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does Main need the mode Always?",
+      "options": [
+        "It has to hear Enter while everything else waits",
+        "So that the game never ends",
+        "Because it has the most children"
+      ],
+      "correct": 0,
+      "explanation": "A paused script gets no keys, so nobody could end the pause.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Process Mode?",
+      "options": [
+        "Script ▸ main.gd",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer",
+        "Inspector ▸ Node ▸ Process ▸ Mode"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Inspector ▸ Node ▸ Process ▸ Mode. It is in the Inspector.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.tscn, show Title below Screen with the eye beside it.",
+        "Main has to work during the pause: set Process ▸ Mode to Always. Moss and Bear get Pausable.",
+        "In main.gd, add a clock and a pause at the start. Enter begins, and begins again after the soup.",
+        "Run your whole game: start, gather, escape from the bear, and cook."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.tscn, show Title below Screen with the eye beside it. 2. Main has to work during the pause: set Process ▸ Mode to Always. Moss and Bear get Pausable. 3. In main.gd, add a clock and a pause at the start. Enter begins, and begins again after the soup. 4. Run your whole game: start, gather, escape from the bear, and cook.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-8-s2.zip"
+}

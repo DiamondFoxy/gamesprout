@@ -1,0 +1,170 @@
+{
+  "id": "3d-adventure-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "The Bear: Does it see me?",
+  "parent": "3d-adventure-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Let the bear follow Moss, but only when it can see them.",
+    "why": "An enemy that knows everything is unfair. One that can be tricked makes players creep, wait and laugh.",
+    "result": "A bear that can be fooled with a tree.",
+    "image": "/learning/tasks/3d-adventure-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "intersect_ray",
+      "breadcrumb": [["Script", "bear.gd", "sees_moss"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-6-s2-1.jpg",
+      "notes": "Moss walks with 5 meters per second, and the bear runs with 4. So running away always works, when you begin in time.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html",
+      "highlight": [
+        {
+          "label": "Near, in front, free",
+          "box": [23.83, 53.19, 67.11, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In bear.gd, add a signal, the speed for running, and how far it sees.",
+          "where": "Script ▸ bear.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-6-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const RUN := 4.0\nconst SIGHT := 7.0"
+          },
+          "caption": [
+            "Until now, the bear sees nobody. It should follow Moss, but only when it can really see them."
+          ]
+        },
+        {
+          "action": "Write sees_moss with three questions: near, in front, and nothing between?",
+          "where": "Script ▸ bear.gd ▸ sees_moss",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func sees_moss() -> bool:\n\tvar to := moss.global_position - global_position\n\t# Too far away, or behind its back\n\tif to.length() > SIGHT or to.dot(global_basis.z) < 0:\n\t\treturn false\n\tvar up := Vector3.UP\n\tvar ray := PhysicsRayQueryParameters3D.create(global_position + up, moss.global_position + up)\n\tray.exclude = [get_rid()]\n\tvar hit := get_world_3d().direct_space_state.intersect_ray(ray)\n\treturn hit and hit.collider == moss"
+          },
+          "highlight": [
+            {
+              "label": "Near, in front, free",
+              "box": [23.83, 53.19, 67.11, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "While it hunts, Moss is the goal. After a catch, it begins at its first place again. Otherwise, it goes on with its rounds.",
+          "where": "Script ▸ bear.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-6-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\thunting = sees_moss()\n\tif hunting:\n\t\tguide.target_position = moss.global_position\n\t\tif global_position.distance_to(moss.global_position) < 1.5:\n\t\t\tcaught.emit()\n\t\t\tglobal_position = ROUNDS[0] # Far away from Moss\n\telif guide.is_navigation_finished():"
+          },
+          "highlight": [
+            {
+              "label": "Hunt, or walk the rounds",
+              "box": [23.83, 29.86, 46.09, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, connect caught, and carry Moss home.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-6-s2-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func go_home():\n\t$Moss.global_position = HOME\n\t$Moss.velocity = Vector3.ZERO\n\t$Screen/Message.text = \"The bear has carried you home.\""
+          },
+          "caption": [
+            "Nobody gets hurt: the bear carries Moss home, and begins its rounds again. Add this to main.gd."
+          ]
+        },
+        {
+          "action": "Run the game, and let it catch you once. Then hide behind a tree.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-6-s2-3.jpg",
+          "see": "The bear has carried you home.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Walk behind the bear. How near can you come before it notices you?",
+      "mistakes": [
+        {
+          "problem": "The bear sees through trees.",
+          "fix": "The ray has to start and end one meter above the ground. On the ground it hits nothing, or only grass."
+        },
+        {
+          "problem": "The bear never sees anybody.",
+          "fix": "Without exclude, the ray hits the bear itself."
+        },
+        {
+          "problem": "Moss cannot move after a catch.",
+          "fix": "The bear still stands there, and catches Moss again and again. The line with ROUNDS[0] sends it away."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does to.dot(global_basis.z) < 0 mean?",
+      "options": [
+        "Moss is behind the back of the bear",
+        "Moss is too far away",
+        "Moss is below the ground"
+      ],
+      "correct": 0,
+      "explanation": "The dot product is positive in front, and negative behind.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find intersect_ray?",
+      "options": [
+        "Script ▸ bear.gd ▸ sees_moss",
+        "Inspector ▸ Environment ▸ Tonemap",
+        "Scene dock ▸ Main ▸ + ▸ SpotLight3D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ bear.gd ▸ sees_moss. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In bear.gd, add a signal, the speed for running, and how far it sees.",
+        "Write sees_moss with three questions: near, in front, and nothing between?",
+        "While it hunts, Moss is the goal. After a catch, it begins at its first place again. Otherwise, it goes on with its rounds.",
+        "In main.gd, connect caught, and carry Moss home."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In bear.gd, add a signal, the speed for running, and how far it sees. 2. Write sees_moss with three questions: near, in front, and nothing between? 3. While it hunts, Moss is the goal. After a catch, it begins at its first place again. Otherwise, it goes on with its rounds. 4. In main.gd, connect caught, and carry Moss home.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-6-s2.zip"
+}

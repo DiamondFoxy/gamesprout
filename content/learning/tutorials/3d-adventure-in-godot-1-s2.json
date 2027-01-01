@@ -1,0 +1,190 @@
+{
+  "id": "3d-adventure-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Walk and Look: A camera on an arm",
+  "parent": "3d-adventure-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Let the camera follow, turn with the mouse, and avoid trees.",
+    "why": "In a 3D game, the camera is half of the steering. When it is bad, players say that the whole game is bad.",
+    "result": "A view over the shoulder that never gets stuck in a tree.",
+    "image": "/learning/tasks/3d-adventure-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "SpringArm3D",
+      "breadcrumb": [["Scene", "Moss", "Pivot", "Arm"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-5.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/3d/spring_arm.html",
+      "highlight": [
+        {
+          "label": "Create SpringArm3D",
+          "box": [32.73, 83.75, 8.52, 5.28]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.tscn, select Camera and delete it.",
+          "where": "Scene ▸ Main ▸ Camera",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Camera",
+              "box": [0.63, 47.5, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "In moss.tscn, add a Node3D below Moss, and call it Pivot. Set y of its Position to 1.4, and x of its Rotation to -23.",
+          "where": "Inspector ▸ Transform",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Create Node3D",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-3.jpg",
+              "caption": ["Position of Pivot"]
+            },
+            {
+              "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-4.jpg",
+              "caption": ["Rotation of Pivot"]
+            }
+          ]
+        },
+        {
+          "action": "Below Pivot, add a SpringArm3D, call it Arm, and set Spring Length to 7. It gets shorter when something is in the way.",
+          "where": "Inspector ▸ Spring Length",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-5.jpg",
+          "highlight": [
+            {
+              "label": "Create SpringArm3D",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-6.jpg",
+              "caption": ["Spring Length"]
+            }
+          ]
+        },
+        {
+          "action": "Below Arm, add a Camera3D, call it Camera, and set Fov to 60.",
+          "where": "Inspector ▸ Fov",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-7.jpg",
+          "highlight": [
+            {
+              "label": "Create Camera3D",
+              "box": [32.73, 83.75, 8.52, 5.28]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-8.jpg",
+              "caption": ["Fov"]
+            }
+          ]
+        },
+        {
+          "action": "In moss.gd, turn the direction like the pivot, below var way. At the end, let the right mouse button turn the view.",
+          "where": "Script ▸ moss.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:\n\t\t$Pivot.rotation.y -= event.relative.x * 0.006\n\t\t$Pivot.rotation.x = clampf($Pivot.rotation.x - event.relative.y * 0.006, -1.0, 0.2)"
+          },
+          "caption": [
+            "Now the script. Up should mean away from the camera, so turn the direction like the pivot. And the right mouse button turns the view."
+          ]
+        },
+        {
+          "action": "Run the game. Hold the right mouse button to look around, and walk.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s2-9.jpg",
+          "see": "Up always means: away from the camera.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Walk backwards against a tree. The camera has to come nearer, and the tree must not hide Moss.",
+      "mistakes": [
+        {
+          "problem": "I see only grey, or nothing at all.",
+          "fix": "The Camera3D has to lie below Arm, and its own Position has to be 0."
+        },
+        {
+          "problem": "Up walks to the side when I have turned the view.",
+          "fix": "The line with way.rotated is missing. It stands directly below var way."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does a SpringArm3D do when a tree is behind Moss?",
+      "options": [
+        "It gets shorter, and brings the camera nearer",
+        "It hides the tree",
+        "It pushes Moss forwards"
+      ],
+      "correct": 0,
+      "explanation": "So the camera stays in front of the tree, and we can still see Moss.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find SpringArm3D?",
+      "options": [
+        "Script ▸ level.gd ▸ T",
+        "Script ▸ level.gd ▸ ^",
+        "Scene ▸ Moss ▸ Pivot ▸ Arm"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene ▸ Moss ▸ Pivot ▸ Arm. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.tscn, select Camera and delete it.",
+        "In moss.tscn, add a Node3D below Moss, and call it Pivot. Set y of its Position to 1.4, and x of its Rotation to -23.",
+        "Below Pivot, add a SpringArm3D, call it Arm, and set Spring Length to 7. It gets shorter when something is in the way.",
+        "Below Arm, add a Camera3D, call it Camera, and set Fov to 60."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.tscn, select Camera and delete it. 2. In moss.tscn, add a Node3D below Moss, and call it Pivot. Set y of its Position to 1.4, and x of its Rotation to -23. 3. Below Pivot, add a SpringArm3D, call it Arm, and set Spring Length to 7. It gets shorter when something is in the way. 4. Below Arm, add a Camera3D, call it Camera, and set Fov to 60.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-1-s2.zip"
+}

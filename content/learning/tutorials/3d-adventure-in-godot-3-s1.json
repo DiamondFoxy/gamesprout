@@ -1,0 +1,151 @@
+{
+  "id": "3d-adventure-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Feet and States: Feet that walk",
+  "parent": "3d-adventure-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Let two feet swing, with one line of mathematics.",
+    "why": "You do not need an animator for a small figure. A sine wave swings like a leg, and it always fits to the speed.",
+    "result": "Moss walks, and the hat hops along.",
+    "image": "/learning/tasks/3d-adventure-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "sin",
+      "breadcrumb": [["Script", "moss.gd", "walk_legs"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/interpolation.html",
+      "highlight": [
+        {
+          "label": "Feet and body",
+          "box": [23.83, 73.19, 42.03, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In moss.gd, add a variable that counts the way.",
+          "where": "Script ▸ moss.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-3-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var steps := 0.0"
+          },
+          "caption": [
+            "Moss floats over the grass. Two feet and one line of mathematics change that."
+          ]
+        },
+        {
+          "action": "Write walk_legs. steps grows with the way that Moss has gone, and not with the time.",
+          "where": "Script ▸ moss.gd ▸ walk_legs",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func walk_legs(delta):\n\tvar fast := Vector2(velocity.x, velocity.z).length()\n\tsteps += fast * delta * 2.5"
+          },
+          "caption": [
+            "steps grows with the way that Moss has gone. So fast steps belong to fast walking, by themselves."
+          ]
+        },
+        {
+          "action": "sin goes up and down between -1 and 1. One foot gets the number, and the other one the opposite. Call the function below move_and_slide.",
+          "where": "Script ▸ moss.gd ▸ walk_legs",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar swing := sin(steps) * 0.22 * fast / SPEED\n\t$Body/FootLeft.position.z = swing\n\t$Body/FootRight.position.z = -swing\n\t$Body.position.y = absf(cos(steps)) * 0.08 * fast / SPEED"
+          },
+          "highlight": [
+            {
+              "label": "Feet and body",
+              "box": [23.83, 73.19, 42.03, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the game, and look at the feet.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-3-s1-2.jpg",
+          "see": "Left, right, left, right, and still when Moss stands.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change 2.5 to 5, and then to 1. When does Moss look busy, and when tired?",
+      "mistakes": [
+        {
+          "problem": "The feet slide over the grass.",
+          "fix": "The number 2.5 is too small or too large for your SPEED. Try others."
+        },
+        {
+          "problem": "The feet go on while Moss stands.",
+          "fix": "steps has to grow with fast * delta, and not only with delta."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does steps grow with the speed, and not only with the time?",
+      "options": [
+        "So the feet fit to how fast Moss walks",
+        "sin does not know any time",
+        "Otherwise Moss would fall over"
+      ],
+      "correct": 0,
+      "explanation": "Slow walking gives slow steps, and standing gives none.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find sin?",
+      "options": [
+        "Script ▸ levels.gd ▸ ALL",
+        "Script ▸ moss.gd ▸ walk_legs",
+        "Script ▸ levels.gd ▸ ORDER"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ moss.gd ▸ walk_legs. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In moss.gd, add a variable that counts the way.",
+        "Write walk_legs. steps grows with the way that Moss has gone, and not with the time.",
+        "sin goes up and down between -1 and 1. One foot gets the number, and the other one the opposite. Call the function below move_and_slide.",
+        "Run the game, and look at the feet."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In moss.gd, add a variable that counts the way. 2. Write walk_legs. steps grows with the way that Moss has gone, and not with the time. 3. sin goes up and down between -1 and 1. One foot gets the number, and the other one the opposite. Call the function below move_and_slide. 4. Run the game, and look at the feet.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-3-s1.zip"
+}

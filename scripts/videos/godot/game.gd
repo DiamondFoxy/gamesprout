@@ -238,6 +238,36 @@ func delve_step(run, hunt := false, mode := "delve") -> Vector2i:
 		if way.get(run.cell + side, 999) < way.get(run.cell, 999): return side
 	return Vector2i.ZERO
 
+## Walks to a place in 3D with the arrow keys, around trees, and away from a bear that hunts.
+func hike(moss: Node3D, goal: Vector3, seconds: float, straight := false, brave := false):
+	var flat := func(a: Vector3) -> Vector2: return Vector2(a.x, a.z)
+	var until := Time.get_ticks_msec() + int(seconds * 1000)
+	var bear := moss.get_node_or_null("../Bear")
+	var held := {}
+	while is_instance_valid(moss) and flat.call(moss.global_position).distance_to(flat.call(goal)) > 0.3 and Time.get_ticks_msec() < until:
+		var next := goal
+		if bear and bear.get("hunting") and not brave:
+			var best := -99.0
+			for place in [Vector3(0, 0, 6), Vector3(-7, 0, 1), Vector3(8, 0, -8), Vector3(1, 0, -10), Vector3(-1, 0, 10), Vector3(11, 0, 1)]:
+				var score: float = place.distance_to(bear.global_position) - place.distance_to(moss.global_position)
+				if score > best:
+					best = score
+					next = place
+		if not straight:
+			for place in NavigationServer3D.map_get_path(moss.get_world_3d().navigation_map, moss.global_position, next, true):
+				if flat.call(place).distance_to(flat.call(moss.global_position)) > 0.7:
+					next = place
+					break
+		var way: Vector2 = flat.call(next) - flat.call(moss.global_position)
+		if moss.has_node("Pivot"): way = way.rotated(moss.get_node("Pivot").rotation.y)
+		way = way.normalized()
+		var want := {"Right": way.x > 0.38, "Left": way.x < -0.38, "Down": way.y > 0.38, "Up": way.y < -0.38}
+		for k in want: if want[k] != held.get(k, false):
+			press(k, want[k])
+			held[k] = want[k]
+		await get_tree().physics_frame
+	for k in held: press(k, false)
+
 func act(op: Array):
 	match op[0]:
 		"shot":
@@ -654,6 +684,46 @@ func act(op: Array):
 						await get_tree().physics_frame
 					for k in held: press(k, false)
 					if garden.caught != caught: break # A goose was faster.
+				elif word.is_valid_float(): await wait(float(word))
+				else:
+					press(word, true)
+					await wait(0.1)
+					press(word, false)
+					await wait(0.2)
+		"meet": # Lets the bear catch Moss.
+			var forest = get_tree().current_scene
+			for n in 80:
+				if "carried" in forest.get_node("Screen/Message").text: break
+				var bear: Node3D = forest.get_node("Bear")
+				await hike(forest.get_node("Moss"), bear.global_position + bear.global_basis.z * 2, 0.3, false, true)
+		"hike": # Walks as Moss in 3D, one word after the other: a place such as 3,-4 (^3,-4 jumps first), turn:300 turns the camera with the right mouse button, soup gathers what the recipe needs, keys, or seconds.
+			for word: String in op[1].split(" "):
+				var forest = get_tree().current_scene
+				var moss: Node3D = forest.get_node("Moss")
+				if word.begins_with("turn:"):
+					at = Vector2(480, 300)
+					button(true, MOUSE_BUTTON_RIGHT)
+					var far := float(word.substr(5))
+					for n in 40:
+						var m := InputEventMouseMotion.new()
+						m.position = at; m.relative = Vector2(far / 40, 0); m.button_mask = MOUSE_BUTTON_MASK_RIGHT
+						Input.parse_input_event(m)
+						await wait(0.025)
+					button(false, MOUSE_BUTTON_RIGHT)
+				elif word == "soup":
+					for n in 40:
+						var need := {"red": 3, "blue": 2}
+						var wanted: Array = forest.get_node("Mushrooms").get_children().filter(func(one): return not one.is_queued_for_deletion() and one.position.y < 1 and forest.bag.get(one.kind, 0) < need.get(one.kind, 0))
+						if wanted.is_empty(): break
+						wanted.sort_custom(func(a, b): return moss.position.distance_to(a.position) < moss.position.distance_to(b.position))
+						await hike(moss, wanted[0].position, 1.0)
+				elif "," in word:
+					var goal := Vector3(float(word.trim_prefix("^").get_slice(",", 0)), 0, float(word.get_slice(",", 1)))
+					if word.begins_with("^"):
+						press("Space", true)
+						await wait(0.06)
+						press("Space", false)
+					await hike(moss, goal, 15.0, word.begins_with("^"))
 				elif word.is_valid_float(): await wait(float(word))
 				else:
 					press(word, true)

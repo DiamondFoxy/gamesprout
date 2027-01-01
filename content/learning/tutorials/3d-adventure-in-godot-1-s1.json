@@ -1,0 +1,155 @@
+{
+  "id": "3d-adventure-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Walk and Look: First steps in 3D",
+  "parent": "3d-adventure-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Let a figure walk through a forest with the arrow keys.",
+    "why": "Most of what you know from 2D stays the same. New is only one direction more, and that up is now plus.",
+    "result": "Moss walks between the trees, and slides along them.",
+    "image": "/learning/tasks/3d-adventure-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "CharacterBody3D",
+      "breadcrumb": [["Scene", "Moss"]],
+      "panel": "Scene",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-1-s1-1.jpg",
+      "notes": "One unit is one meter. Moss is a little less than two meters high, with the hat.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at the forest in main.tscn. Then open moss.tscn.",
+          "where": "FileSystem ▸ moss.tscn",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s1-step1.jpg",
+          "see": "A figure with a red hat, made of simple shapes.",
+          "caption": [
+            "This is Moss, in a forest made of simple shapes. Moss cannot do anything yet. Open the scene moss.tscn."
+          ]
+        },
+        {
+          "action": "Select the root Moss, a CharacterBody3D. Attach a script with the name moss.gd, without a template.",
+          "where": "Scene ▸ Moss ▸ Attach Script",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write the speed, and the gravity. It works as long as no floor is below.",
+          "where": "Script ▸ moss.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SPEED := 5.0\n\nfunc _physics_process(delta):\n\tif not is_on_floor():\n\t\tvelocity += get_gravity() * delta"
+          },
+          "caption": [
+            "First the speed, and gravity: as long as no floor is below, Moss falls faster and faster."
+          ]
+        },
+        {
+          "action": "The ground lies between x and z, and y goes up. Give the keys to x and z, and call move_and_slide.",
+          "where": "Script ▸ moss.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar keys := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")\n\tvar way := Vector3(keys.x, 0, keys.y)\n\tvelocity.x = way.x * SPEED\n\tvelocity.z = way.z * SPEED\n\tmove_and_slide()"
+          },
+          "highlight": [
+            {
+              "label": "x and z",
+              "box": [23.83, 46.53, 28.52, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Run main.tscn, and walk with the arrow keys.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-1-s1-3.jpg",
+          "see": "At a tree, Moss slides along instead of stopping.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Walk into a tree at an angle, and then straight. Feel the difference.",
+      "mistakes": [
+        {
+          "problem": "Moss falls through the ground.",
+          "fix": "Look whether Moss has a CollisionShape3D, and whether move_and_slide is the last line."
+        },
+        {
+          "problem": "Up and down are the wrong way round.",
+          "fix": "In 3D, minus z is forwards. Vector3(keys.x, 0, keys.y) is right, without a minus."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which direction is up in Godot 3D?",
+      "options": ["Plus y", "Plus z", "Minus y, as in 2D"],
+      "correct": 0,
+      "explanation": "In 2D, y grows downwards. In 3D, it grows upwards.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find CharacterBody3D?",
+      "options": [
+        "Script ▸ level.gd ▸ MAP",
+        "Script ▸ level.gd ▸ T",
+        "Scene ▸ Moss"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Scene ▸ Moss. It is in the Scene.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at the forest in main.tscn. Then open moss.tscn.",
+        "Select the root Moss, a CharacterBody3D. Attach a script with the name moss.gd, without a template.",
+        "Write the speed, and the gravity. It works as long as no floor is below.",
+        "The ground lies between x and z, and y goes up. Give the keys to x and z, and call move_and_slide."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at the forest in main.tscn. Then open moss.tscn. 2. Select the root Moss, a CharacterBody3D. Attach a script with the name moss.gd, without a template. 3. Write the speed, and the gravity. It works as long as no floor is below. 4. The ground lies between x and z, and y goes up. Give the keys to x and z, and call move_and_slide.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-1-s1.zip"
+}

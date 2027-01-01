@@ -1,0 +1,145 @@
+{
+  "id": "3d-adventure-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Jump and Turn: A jump that feels good",
+  "parent": "3d-adventure-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Let Moss jump, and fall faster than it rises.",
+    "why": "On the moon, every jump looks like this: slow up, slow down. Games pull harder on the way down, because it feels better.",
+    "result": "Three stones that can be climbed.",
+    "image": "/learning/tasks/3d-adventure-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "get_gravity",
+      "breadcrumb": [["Script", "moss.gd", "_physics_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html",
+      "highlight": [
+        {
+          "label": "Falling and jumping",
+          "box": [23.83, 43.19, 35.23, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open moss.gd.",
+          "where": "FileSystem ▸ moss.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-2-s1-step1.jpg",
+          "caption": [
+            "On the left, three stones lead up to a place that nobody can reach yet. Moss needs a jump. Open moss.gd."
+          ]
+        },
+        {
+          "action": "Write down the speed of a jump in the first moment.",
+          "where": "Script ▸ moss.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const JUMP := 7.0"
+          },
+          "caption": ["JUMP is the speed upwards in the first moment."]
+        },
+        {
+          "action": "Change the part about the floor: pull harder on the way down, and jump with Space.",
+          "where": "Script ▸ moss.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif not is_on_floor():\n\t\tvar pull := 2.2 if velocity.y < 0 else 1.4\n\t\tvelocity += get_gravity() * pull * delta\n\telif Input.is_action_just_pressed(\"ui_accept\"):\n\t\tvelocity.y = JUMP"
+          },
+          "highlight": [
+            {
+              "label": "Falling and jumping",
+              "box": [23.83, 43.19, 35.23, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the game. Go to the stones on the left, and climb them.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-2-s1-2.jpg",
+          "see": "Something waits on the highest stone later on.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set both numbers of pull to 1, and jump. Then set them back. Which jump would you like to do a hundred times?",
+      "mistakes": [
+        {
+          "problem": "Moss jumps again and again in the air.",
+          "fix": "It has to be elif below if not is_on_floor. So jumping needs a floor."
+        },
+        {
+          "problem": "The stones are too high.",
+          "fix": "Jump while you walk. And look at JUMP: 7.0 reaches about 1.7 meters."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the gravity stronger on the way down?",
+      "options": [
+        "The jump ends quickly, and is easier to steer",
+        "Otherwise Moss would never land",
+        "It saves work for the computer"
+      ],
+      "correct": 0,
+      "explanation": "Players decide early where they want to land, and do not like to wait for it.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find get_gravity?",
+      "options": [
+        "Script ▸ goose.gd ▸ tree",
+        "Script ▸ flock.gd ▸ tell",
+        "Script ▸ moss.gd ▸ _physics_process"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ moss.gd ▸ _physics_process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open moss.gd.",
+        "Write down the speed of a jump in the first moment.",
+        "Change the part about the floor: pull harder on the way down, and jump with Space.",
+        "Run the game. Go to the stones on the left, and climb them."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open moss.gd. 2. Write down the speed of a jump in the first moment. 3. Change the part about the floor: pull harder on the way down, and jump with Space. 4. Run the game. Go to the stones on the left, and climb them.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-2-s1.zip"
+}

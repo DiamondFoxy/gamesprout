@@ -1,0 +1,171 @@
+{
+  "id": "3d-adventure-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "The Kettle: Press E at the kettle",
+  "parent": "3d-adventure-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Show a hint when Moss is near, and answer a key.",
+    "why": "Doors, letters, shops and people all need this: am I near, and did somebody press the key?",
+    "result": "A kettle that can be used.",
+    "image": "/learning/tasks/3d-adventure-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "body_exited",
+      "breadcrumb": [["Script", "kettle.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area3d.html",
+      "highlight": [
+        {
+          "label": "Hint",
+          "box": [0.63, 47.5, 11.8, 4.03]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open kettle.tscn, and look at Hint.",
+          "where": "FileSystem ▸ kettle.tscn",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Hint",
+              "box": [0.63, 47.5, 11.8, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Hide Hint with the eye beside it.",
+          "where": "Scene ▸ Kettle ▸ Hint ▸ Eye",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Hide",
+              "box": [19.22, 47.5, 1.95, 4.03]
+            }
+          ]
+        },
+        {
+          "action": "Attach a script to Kettle. Remember who comes and who goes.",
+          "where": "Script ▸ kettle.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s1-3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "signal used\n\nvar near := false\n\nfunc _ready():\n\tbody_entered.connect(_on_body_entered)\n\tbody_exited.connect(_on_body_exited)\n\nfunc _on_body_entered(body):\n\tif body.name == \"Moss\":\n\t\tnear = true\n\t\t$Hint.show()\n\nfunc _on_body_exited(body):\n\tif body.name == \"Moss\":\n\t\tnear = false\n\t\t$Hint.hide()"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "E counts only when Moss is near. The kettle only says that it was used.",
+          "where": "Script ▸ kettle.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif near and event is InputEventKey and event.pressed and not event.echo:\n\t\tif event.keycode == KEY_E:\n\t\t\tused.emit()"
+          },
+          "caption": [
+            "E counts only when near is true. The kettle does not cook itself. It only says that it was used."
+          ]
+        },
+        {
+          "action": "In main.gd, connect the signal in _ready, and write cook.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s1-step5.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func cook():\n\t$Screen/Message.text = \"The water is hot, but there is no recipe yet.\""
+          },
+          "caption": ["In main.gd, connect the signal with a function cook."]
+        },
+        {
+          "action": "Run the game. Go to the kettle, press E, and go away again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s1-4.jpg",
+          "see": "The hint comes and goes.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Press E far away from the kettle. Nothing may happen.",
+      "mistakes": [
+        {
+          "problem": "The hint stays when I go away.",
+          "fix": "body_exited is not connected, or near is not set back to false."
+        },
+        {
+          "problem": "E works more than once when I hold it.",
+          "fix": "event.echo is true for repeated keys. The line with not event.echo keeps them out."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the kettle not cook by itself?",
+      "options": [
+        "It does not know the bag. It only tells that it was used",
+        "Areas cannot call functions",
+        "Cooking would take too long"
+      ],
+      "correct": 0,
+      "explanation": "So you can use the same kettle in another game, without changing it.",
+      "review": 4
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find body_exited?",
+      "options": [
+        "Script ▸ kettle.gd",
+        "Script ▸ main.gd",
+        "Script ▸ player.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ kettle.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open kettle.tscn, and look at Hint.",
+        "Hide Hint with the eye beside it.",
+        "Attach a script to Kettle. Remember who comes and who goes.",
+        "E counts only when Moss is near. The kettle only says that it was used."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open kettle.tscn, and look at Hint. 2. Hide Hint with the eye beside it. 3. Attach a script to Kettle. Remember who comes and who goes. 4. E counts only when Moss is near. The kettle only says that it was used.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-5-s1.zip"
+}

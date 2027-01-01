@@ -36,6 +36,7 @@ for (const { id, chapters, learn, test: questions, project } of plans)
         "gamemaker-starter",
         "clickteam-fusion-starter",
         "roblox-studio-starter",
+        "3d-adventure-in-godot",
         "your-first-game-jam",
       ].includes(id)
     )

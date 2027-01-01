@@ -1,0 +1,154 @@
+{
+  "id": "3d-adventure-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "The Kettle: A recipe",
+  "parent": "3d-adventure-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Compare the bag with a recipe, and say what is missing.",
+    "why": "“Not possible” is the worst answer of a game. “Still missing: 1 blue” sends the player back into the forest, with a plan.",
+    "result": "Your first soup.",
+    "image": "/learning/tasks/3d-adventure-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.4 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "RECIPE",
+      "breadcrumb": [["Script", "main.gd", "cook"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/3d-adventure-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "What is missing?",
+          "box": [23.83, 39.86, 47.42, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write the recipe as a dictionary, and remember whether the soup is cooked.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const RECIPE := {\"red\": 3, \"blue\": 2}"
+          },
+          "caption": [
+            "A recipe is a dictionary, too: three red ones and two blue ones."
+          ]
+        },
+        {
+          "action": "Write cook anew: collect what is missing in a list, and show it.",
+          "where": "Script ▸ main.gd ▸ cook",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar missing := []\n\tfor kind in RECIPE:\n\t\tvar more: int = RECIPE[kind] - bag.get(kind, 0)\n\t\tif more > 0:\n\t\t\tmissing.append(\"%d %s\" % [more, kind])\n\tif missing:\n\t\t$Screen/Message.text = \"Still missing: \" + \", \".join(missing)"
+          },
+          "highlight": [
+            {
+              "label": "What is missing?",
+              "box": [23.83, 39.86, 47.42, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Only when nothing is missing, take the mushrooms out of the bag. Then let the fire grow.",
+          "where": "Script ▸ main.gd ▸ cook",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tbag[kind] -= RECIPE[kind]\n\tcooked = true\n\tshow_bag()\n\t$Screen/Message.text = \"The soup is ready!\"\n\tcreate_tween().tween_property($Kettle/Fire, \"light_energy\", 6.0, 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "Take, and cook",
+              "box": [23.83, 69.86, 50.16, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the game. Ask the kettle first, gather, and cook.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/3d-adventure-in-godot-5-s2-3.jpg",
+          "see": "The soup is ready!",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a recipe with the golden mushroom. How does your game change when it is needed?",
+      "mistakes": [
+        {
+          "problem": "The bag has negative numbers.",
+          "fix": "You take things away before the check is finished. Two loops are needed."
+        },
+        {
+          "problem": "It is ready without all mushrooms.",
+          "fix": "return is missing after the message."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does cook need two loops?",
+      "options": [
+        "First check everything, and only then take it",
+        "A dictionary can be read only once",
+        "One for red and one for blue"
+      ],
+      "correct": 0,
+      "explanation": "With only one loop, the red ones would be gone when a blue one is missing.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find RECIPE?",
+      "options": [
+        "Script ▸ main.gd ▸ cook",
+        "Script ▸ main.gd",
+        "Script ▸ player.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ cook. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write the recipe as a dictionary, and remember whether the soup is cooked.",
+        "Write cook anew: collect what is missing in a list, and show it.",
+        "Only when nothing is missing, take the mushrooms out of the bag. Then let the fire grow.",
+        "Run the game. Ask the kettle first, gather, and cook."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write the recipe as a dictionary, and remember whether the soup is cooked. 2. Write cook anew: collect what is missing in a list, and show it. 3. Only when nothing is missing, take the mushrooms out of the bag. Then let the fire grow. 4. Run the game. Ask the kettle first, gather, and cook.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/3d-adventure-in-godot-5-s2.zip"
+}
