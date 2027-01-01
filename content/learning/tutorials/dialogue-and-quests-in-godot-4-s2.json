@@ -1,0 +1,131 @@
+{
+  "id": "dialogue-and-quests-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Answers: Without the mouse",
+  "parent": "dialogue-and-quests-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Choose answers with the arrow keys and Enter.",
+    "why": "Somebody who walks with keys wants to answer with keys. And it opens your game for gamepads, and for people who cannot use a mouse.",
+    "result": "A frame around the first answer.",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "grab_focus",
+      "breadcrumb": [["Script", "dialog.gd", "show_choices"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/ui/gui_navigation.html",
+      "highlight": [
+        {
+          "label": "The first one",
+          "box": [23.83, 79.31, 29.84, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In dialog.gd, give the focus to the first button.",
+          "where": "Script ▸ dialog.gd ▸ show_choices",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif $Choices.get_child_count() == 1:\n\t\t\tbutton.grab_focus()"
+          },
+          "highlight": [
+            {
+              "label": "The first one",
+              "box": [23.83, 79.31, 29.84, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Godot finds the neighbors by itself. The arrow keys and the stick of a gamepad work at once.",
+          "where": "Inspector ▸ Control ▸ Focus",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-4-s2-step2.jpg",
+          "caption": ["This also makes the game playable with a gamepad."]
+        },
+        {
+          "action": "Run the scene, and play it without the mouse.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Unplug your mouse, or put it away, and play the whole harbor.",
+      "mistakes": [
+        {
+          "problem": "No button has a frame.",
+          "fix": "grab_focus works only after add_child, when the button is in the scene."
+        },
+        {
+          "problem": "An answer is chosen by mistake.",
+          "fix": "The key that completes the line also presses the button. Complete the line first, and mark the key as handled."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the focus?",
+      "options": [
+        "It says which control gets the keys",
+        "The sharpness of a picture",
+        "The button below the mouse"
+      ],
+      "correct": 0,
+      "explanation": "Only one control has it at a time.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find grab_focus?",
+      "options": [
+        "Script ▸ meadow.gd",
+        "Script ▸ far.gd",
+        "Script ▸ dialog.gd ▸ show_choices"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ dialog.gd ▸ show_choices. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In dialog.gd, give the focus to the first button.",
+        "Godot finds the neighbors by itself. The arrow keys and the stick of a gamepad work at once.",
+        "Run the scene, and play it without the mouse."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In dialog.gd, give the focus to the first button. 2. Godot finds the neighbors by itself. The arrow keys and the stick of a gamepad work at once. 3. Run the scene, and play it without the mouse.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-4-s2.zip"
+}

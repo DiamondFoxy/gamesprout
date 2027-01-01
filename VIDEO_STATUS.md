@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 884   |
-| Recorded task videos                             | 860   |
-| Checked task videos                              | 860   |
+| Tasks                                            | 900   |
+| Recorded task videos                             | 876   |
+| Checked task videos                              | 876   |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -874,6 +874,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `farming-game-in-godot-7-s2`: Energy and Orders: An order (45 s)
 - `farming-game-in-godot-8-s1`: Save and Finish: Saved every night (77 s)
 - `farming-game-in-godot-8-s2`: Save and Finish: Twelve days (49 s)
+- `dialogue-and-quests-in-godot-1-s1`: Somebody to Talk To: A fox in the harbor (38 s)
+- `dialogue-and-quests-in-godot-1-s2`: Somebody to Talk To: Who is there? (75 s)
+- `dialogue-and-quests-in-godot-2-s1`: Lines in a Box: The first talk (96 s)
+- `dialogue-and-quests-in-godot-2-s2`: Lines in a Box: Letter by letter (46 s)
+- `dialogue-and-quests-in-godot-3-s1`: Faces and Voices: Faces (43 s)
+- `dialogue-and-quests-in-godot-3-s2`: Faces and Voices: Voices out of one tone (39 s)
+- `dialogue-and-quests-in-godot-4-s1`: Answers: Your answer (90 s)
+- `dialogue-and-quests-in-godot-4-s2`: Answers: Without the mouse (29 s)
+- `dialogue-and-quests-in-godot-5-s1`: Flags: Promises are remembered (79 s)
+- `dialogue-and-quests-in-godot-5-s2`: Flags: They know you (51 s)
+- `dialogue-and-quests-in-godot-6-s1`: Quests: A list of promises (58 s)
+- `dialogue-and-quests-in-godot-6-s2`: Quests: Lost and found (70 s)
+- `dialogue-and-quests-in-godot-7-s1`: Words With Results: Kind or rude (83 s)
+- `dialogue-and-quests-in-godot-7-s2`: Words With Results: Signs above their heads (47 s)
+- `dialogue-and-quests-in-godot-8-s1`: Endings: The harbor remembers (67 s)
+- `dialogue-and-quests-in-godot-8-s2`: Endings: Two endings (61 s)
 
 ## Recorded, but not complete
 

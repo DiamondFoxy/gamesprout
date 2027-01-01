@@ -1,0 +1,137 @@
+{
+  "id": "dialogue-and-quests-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Endings: Two endings",
+  "parent": "dialogue-and-quests-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "End the story in a way that fits to what was said.",
+    "why": "At the end, the harbor looks back at you. This is the moment in which every small answer gets its meaning.",
+    "result": "“The captain salutes you.”",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "await",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-8-s2-1.jpg",
+      "notes": "We let a program play both ways from the first step to the end, with real keys. It found that Enter talked to the mole again at the end, because the fox took the key first.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The end",
+          "box": [23.83, 53.19, 61.02, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In talks.gd, write both endings.",
+          "where": "Script ▸ talks.gd ▸ ENDS",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-8-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ENDS := {\n\t\"all\": \"The mole sees again, and the captain salutes you.\",\n\t\"some\": \"The mole sees again. But the gull still talks about that bird thing.\",\n}"
+          },
+          "caption": [
+            "A story needs an end, and here it has two. Which one you see was decided on the way, by liking."
+          ]
+        },
+        {
+          "action": "In main.gd, write finish. It waits until the box is closed, and stops the fox.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish():\n\t$Screen/End.text = Talks.ENDS[\"all\" if liking > 0 else \"some\"] + \"\\nEnter: once more\"\n\tawait $Screen/Dialog.closed\n\t$Fox.busy = true\n\t$Screen/End.show()"
+          },
+          "highlight": [
+            {
+              "label": "The end",
+              "box": [23.83, 53.19, 61.02, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and find both endings.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a third ending for somebody who never talked to the owl.",
+      "mistakes": [
+        {
+          "problem": "The words cover the last line of the mole.",
+          "fix": "Wait with await until the signal closed comes."
+        },
+        {
+          "problem": "Enter starts a new talk, and not a new game.",
+          "fix": "Set busy, so that the fox does not take the key."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What decides which ending comes?",
+      "options": [
+        "liking, which has changed with your answers",
+        "Chance",
+        "How fast you were"
+      ],
+      "correct": 0,
+      "explanation": "The end was made on the way.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find await?",
+      "options": [
+        "Script ▸ moss.gd ▸ walk_legs",
+        "Script ▸ main.gd ▸ finish",
+        "Scene ▸ Mushroom"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In talks.gd, write both endings.",
+        "In main.gd, write finish. It waits until the box is closed, and stops the fox.",
+        "Run the scene, and find both endings."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In talks.gd, write both endings. 2. In main.gd, write finish. It waits until the box is closed, and stops the fox. 3. Run the scene, and find both endings.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-8-s2.zip"
+}

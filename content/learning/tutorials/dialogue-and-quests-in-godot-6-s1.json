@@ -1,0 +1,137 @@
+{
+  "id": "dialogue-and-quests-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Quests: A list of promises",
+  "parent": "dialogue-and-quests-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Show open quests on the screen.",
+    "why": "After a break, players come back and ask: what did I want to do? The list answers it in one look.",
+    "result": "[  ] Find the glasses of the mole",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "quests",
+      "breadcrumb": [["Script", "main.gd", "show_all"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "The list",
+          "box": [23.83, 69.86, 48.83, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In talks.gd, write the texts of the quests, and give a line quest.",
+          "where": "Script ▸ talks.gd ▸ QUESTS",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-6-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const QUESTS := {\n\t\"glasses\": \"Find the glasses of the mole\",\n}"
+          },
+          "caption": [
+            "Who comes back after a week has forgotten the promise. A list of quests helps. The text stands in talks.gd, like all others."
+          ]
+        },
+        {
+          "action": "In main.gd, open a quest when its line is said, and write the list.",
+          "where": "Script ▸ main.gd ▸ show_all",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_all():\n\t$Screen/Quests.text = \"\"\n\tfor quest in quests:\n\t\tvar mark: String = \"[x]\" if quests[quest] == \"done\" else \"[  ]\"\n\t\t$Screen/Quests.text += \"%s %s\\n\" % [mark, Talks.QUESTS[quest]]"
+          },
+          "highlight": [
+            {
+              "label": "The list",
+              "box": [23.83, 69.86, 48.83, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and promise it.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write the quest as a task: “Find …”. Compare it with “The mole has lost …”. Which one helps more?",
+      "mistakes": [
+        {
+          "problem": "The quest appears without a promise.",
+          "fix": "quest belongs to the line that follows the answer, and not to the question."
+        },
+        {
+          "problem": "The list grows with each talk.",
+          "fix": "Keep quests in a dictionary, so that each name exists only once."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What makes a good text for a quest?",
+      "options": [
+        "It says what to do",
+        "It tells the whole story",
+        "It is a riddle"
+      ],
+      "correct": 0,
+      "explanation": "The story was told already. The list only reminds.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find quests?",
+      "options": [
+        "Scene ▸ Moss",
+        "Script ▸ main.gd ▸ show_all",
+        "Script ▸ moss.gd ▸ _physics_process"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ show_all. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In talks.gd, write the texts of the quests, and give a line quest.",
+        "In main.gd, open a quest when its line is said, and write the list.",
+        "Run the scene, and promise it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In talks.gd, write the texts of the quests, and give a line quest. 2. In main.gd, open a quest when its line is said, and write the list. 3. Run the scene, and promise it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-6-s1.zip"
+}

@@ -1,0 +1,165 @@
+{
+  "id": "dialogue-and-quests-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Lines in a Box: The first talk",
+  "parent": "dialogue-and-quests-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Show one line after the other in a box.",
+    "why": "A talk is a path through lines. If each line names the next one, you can read, move and change the path without touching the code.",
+    "result": "“I lost my glasses. Everything is so soft.”",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Talks.ALL",
+      "breadcrumb": [["Script", "talks.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "A conversation",
+          "box": [23.83, 29.86, 55.55, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Read talks.gd. Each line has a name, who speaks, a text, and perhaps next.",
+          "where": "Script ▸ talks.gd ▸ ALL",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"mole\": {\n\t\t\"start\": {\"who\": \"Mole\", \"text\": \"Hello? Who is there?\", \"next\": \"lost\"},"
+          },
+          "highlight": [
+            {
+              "label": "A conversation",
+              "box": [23.83, 29.86, 55.55, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Attach a script to Dialog. open begins with the line start, and say shows one.",
+          "where": "Script ▸ dialog.gd ▸ say",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func open(name: String):\n\ttalk = Talks.ALL[name]\n\tshow()\n\tsay(\"start\")\n\nfunc say(id: String):\n\tline = talk[id]\n\t$Name.text = line.who\n\t$Text.text = line.text"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Go on with Space. After the last line, hide the box and send closed.",
+          "where": "Script ▸ dialog.gd ▸ _input",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _input(event):\n\tif not visible or not event.is_action_pressed(\"ui_accept\"):\n\t\treturn\n\tget_viewport().set_input_as_handled()\n\tif line.has(\"next\"):\n\t\tsay(line.next)\n\telse:\n\t\thide()\n\t\tclosed.emit()"
+          },
+          "caption": [
+            "Space goes to the next line. When there is none, the box closes, and tells it."
+          ]
+        },
+        {
+          "action": "Stop the fox while somebody talks. main.gd sets busy, and takes it back at the end.",
+          "where": "Script ▸ main.gd ▸ talk_to",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s1-step4.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func talk_to(person):\n\t$Fox.busy = true\n\t$Screen/Dialog.open(person.name.to_lower())"
+          },
+          "caption": [
+            "The fox must not walk away while somebody talks. busy stops it."
+          ]
+        },
+        {
+          "action": "Run the scene, and talk to everybody.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a talk of your own with four lines for the owl.",
+      "mistakes": [
+        {
+          "problem": "The box opens again at once.",
+          "fix": "The same key is used two times. set_input_as_handled tells the others that it is taken."
+        },
+        {
+          "problem": "Error: Invalid access to key.",
+          "fix": "next names a line that does not exist. Look for a typing mistake."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How does the box know that a talk is over?",
+      "options": [
+        "The line has no next",
+        "After four lines",
+        "The fox walks away"
+      ],
+      "correct": 0,
+      "explanation": "Nothing follows, so the box closes.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Talks.ALL?",
+      "options": [
+        "Script ▸ talks.gd ▸ ALL",
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ talks.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Read talks.gd. Each line has a name, who speaks, a text, and perhaps next.",
+        "Attach a script to Dialog. open begins with the line start, and say shows one.",
+        "Go on with Space. After the last line, hide the box and send closed.",
+        "Stop the fox while somebody talks. main.gd sets busy, and takes it back at the end."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Read talks.gd. Each line has a name, who speaks, a text, and perhaps next. 2. Attach a script to Dialog. open begins with the line start, and say shows one. 3. Go on with Space. After the last line, hide the box and send closed. 4. Stop the fox while somebody talks. main.gd sets busy, and takes it back at the end.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-2-s1.zip"
+}

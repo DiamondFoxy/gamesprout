@@ -1,0 +1,133 @@
+{
+  "id": "dialogue-and-quests-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Somebody to Talk To: A fox in the harbor",
+  "parent": "dialogue-and-quests-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Let the fox walk between houses and people.",
+    "why": "Before anybody can talk, somebody has to go there. Walking should feel easy, and never get stuck at a corner.",
+    "result": "A fox that slides along every wall.",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "move_and_slide",
+      "breadcrumb": [["Script", "fox.gd", "_physics_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Fox, and attach a script.",
+          "where": "Scene ▸ Main ▸ Fox",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Read the arrow keys, and move with move_and_slide. clamp keeps the fox in the picture.",
+          "where": "Script ▸ fox.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvelocity = Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\") * SPEED\n\tmove_and_slide()\n\tposition = position.clamp(Vector2(40, 60), Vector2(920, 490))"
+          },
+          "caption": [
+            "It walks with the arrow keys. move_and_slide lets it slide along houses and people, and clamp keeps it in the picture."
+          ]
+        },
+        {
+          "action": "Run the scene, and walk around the houses.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Walk diagonally against a house. What does the fox do, and what would it do without sliding?",
+      "mistakes": [
+        {
+          "problem": "The fox walks through people.",
+          "fix": "Each person needs a StaticBody2D with a shape. An Area2D alone does not stop anybody."
+        },
+        {
+          "problem": "The fox stops far away from a house.",
+          "fix": "Its shape is too large. Only the feet should bump into things."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does only a small shape at the feet of the fox collide?",
+      "options": [
+        "So that its head may be in front of a wall behind it",
+        "Because large shapes are not allowed",
+        "So that it walks faster"
+      ],
+      "correct": 0,
+      "explanation": "In a picture from above, only the feet stand on the ground.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find move_and_slide?",
+      "options": [
+        "Scene ▸ Bear ▸ Guide",
+        "Script ▸ fox.gd ▸ _physics_process",
+        "Script ▸ main.gd ▸ save_game"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ fox.gd ▸ _physics_process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Fox, and attach a script.",
+        "Read the arrow keys, and move with move_and_slide. clamp keeps the fox in the picture.",
+        "Run the scene, and walk around the houses."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Fox, and attach a script. 2. Read the arrow keys, and move with move_and_slide. clamp keeps the fox in the picture. 3. Run the scene, and walk around the houses.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-1-s1.zip"
+}

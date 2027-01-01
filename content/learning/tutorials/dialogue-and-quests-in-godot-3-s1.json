@@ -1,0 +1,134 @@
+{
+  "id": "dialogue-and-quests-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Faces and Voices: Faces",
+  "parent": "dialogue-and-quests-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Show who is speaking.",
+    "why": "A name must be read, and a face is seen. In a talk between two, this makes each change clear.",
+    "result": "The mole, large and short-sighted.",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "FACES",
+      "breadcrumb": [["Script", "talks.gd", "FACES"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_texturerect.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In talks.gd, add a picture for each name.",
+          "where": "Script ▸ talks.gd ▸ FACES",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-3-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const FACES := {\n\t\"Fox\": preload(\"res://fox-face.svg\"),\n\t\"Mole\": preload(\"res://mole-face.svg\"),\n\t\"Owl\": preload(\"res://owl-face.svg\"),\n\t\"Gull\": preload(\"res://gull-face.svg\"),\n}"
+          },
+          "caption": [
+            "A face shows at once who speaks, and how they are. talks.gd gets a picture for each name."
+          ]
+        },
+        {
+          "action": "In dialog.gd, show the face of the one who speaks.",
+          "where": "Script ▸ dialog.gd ▸ say",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Face.texture = Talks.FACES[line.who]"
+          },
+          "caption": [
+            "One line in dialog.gd is enough: the face of the one who speaks."
+          ]
+        },
+        {
+          "action": "Run the scene, and watch when the fox answers.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-3-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw a second face for the mole, and let a line choose it with a key such as \"mood\".",
+      "mistakes": [
+        {
+          "problem": "Error: Invalid access to key.",
+          "fix": "A name in the talks is written differently from the name in FACES."
+        },
+        {
+          "problem": "The face is very large or very small.",
+          "fix": "Look at expand_mode and stretch_mode of the TextureRect."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A new person talks. Where do you add the face?",
+      "options": [
+        "Only in FACES",
+        "In each line that the person says",
+        "In _process of the box"
+      ],
+      "correct": 0,
+      "explanation": "The box finds it with the name.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find FACES?",
+      "options": [
+        "Script ▸ talks.gd ▸ FACES",
+        "Script ▸ sound.gd ▸ QUIETER",
+        "Script ▸ sound.gd ▸ play_note"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ talks.gd ▸ FACES. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In talks.gd, add a picture for each name.",
+        "In dialog.gd, show the face of the one who speaks.",
+        "Run the scene, and watch when the fox answers."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In talks.gd, add a picture for each name. 2. In dialog.gd, show the face of the one who speaks. 3. Run the scene, and watch when the fox answers.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-3-s1.zip"
+}

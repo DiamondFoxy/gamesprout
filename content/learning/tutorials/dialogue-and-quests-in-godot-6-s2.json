@@ -1,0 +1,138 @@
+{
+  "id": "dialogue-and-quests-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Quests: Lost and found",
+  "parent": "dialogue-and-quests-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Pick up the glasses, and bring them back.",
+    "why": "Now the circle closes: a wish, a way, a find, and a thank you. Most quests in the world are built like this.",
+    "result": "“Now I see: you are a fox!”",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "pick_up",
+      "breadcrumb": [["Script", "main.gd", "pick_up"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area2d.html",
+      "highlight": [
+        {
+          "label": "Into the bag",
+          "box": [23.83, 49.86, 25.78, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, listen to each thing, and put it into the bag.",
+          "where": "Script ▸ main.gd ▸ pick_up",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func pick_up(thing: Node2D):\n\tbag.append(thing.name.to_lower())\n\tthing.queue_free()\n\tshow_all()"
+          },
+          "highlight": [
+            {
+              "label": "Into the bag",
+              "box": [23.83, 49.86, 25.78, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In talks.gd, write the line found. It takes the glasses, and closes the quest.",
+          "where": "Script ▸ talks.gd ▸ ALL",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"found\": {\"who\": \"Mole\", \"text\": \"My glasses! Now I see: you are a fox!\", \"take\": \"glasses\", \"done\": \"glasses\", \"set\": \"friend\"},"
+          },
+          "caption": [
+            "Two new lines for the mole. found takes the glasses out of the bag, and closes the quest."
+          ]
+        },
+        {
+          "action": "Run the scene: promise, find, and bring.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-6-s2-2.jpg",
+          "see": "[x] Find the glasses of the mole",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Pick up the glasses before you talk to the mole. Does the story still make sense?",
+      "mistakes": [
+        {
+          "problem": "The glasses stay in the bag for ever.",
+          "fix": "The line found needs take, and happen has to erase it."
+        },
+        {
+          "problem": "I can pick up a thing two times.",
+          "fix": "queue_free has to remove it from the scene."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A player finds the glasses before the mole has asked for them. What should happen?",
+      "options": [
+        "The mole is happy at once",
+        "The glasses disappear",
+        "The mole asks for them first, and then waits"
+      ],
+      "correct": 0,
+      "explanation": "Players do things in their own order. Ask for the glasses before the flag.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find pick_up?",
+      "options": [
+        "Script ▸ moss.gd ▸ _physics_process",
+        "Script ▸ main.gd ▸ pick_up",
+        "Script ▸ moss.gd ▸ walk_legs"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ pick_up. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, listen to each thing, and put it into the bag.",
+        "In talks.gd, write the line found. It takes the glasses, and closes the quest.",
+        "Run the scene: promise, find, and bring."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, listen to each thing, and put it into the bag. 2. In talks.gd, write the line found. It takes the glasses, and closes the quest. 3. Run the scene: promise, find, and bring.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-6-s2.zip"
+}

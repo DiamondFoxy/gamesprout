@@ -1,0 +1,137 @@
+{
+  "id": "dialogue-and-quests-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Faces and Voices: Voices out of one tone",
+  "parent": "dialogue-and-quests-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let a soft tone sound while somebody speaks, with a pitch for each person.",
+    "why": "Recording voices is expensive, and has to be done for each language. A short tone gives everybody a character, in any language.",
+    "result": "A mole that hums, and a gull that squeaks.",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "pitch_scale",
+      "breadcrumb": [["Script", "dialog.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-3-s2-1.jpg",
+      "notes": "The video has no sound. Run the project to hear the voices.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html",
+      "highlight": [
+        {
+          "label": "A voice",
+          "box": [23.83, 65.97, 48.13, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In dialog.gd, give each person a pitch.",
+          "where": "Script ▸ dialog.gd ▸ PITCH",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-3-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PITCH := {\"Fox\": 1.2, \"Mole\": 0.7, \"Owl\": 0.9, \"Gull\": 1.6}"
+          },
+          "caption": [
+            "Nobody records thousands of lines in a small game. One soft tone is enough, when each person has a pitch of their own."
+          ]
+        },
+        {
+          "action": "Play the tone after every third letter, each time a little different.",
+          "where": "Script ▸ dialog.gd ▸ _process",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar before := int(shown / 3)\n\tshown += delta * LETTERS\n\t$Text.visible_characters = int(shown)\n\tif int(shown / 3) > before: # After each third letter\n\t\t$Voice.pitch_scale = PITCH[line.who] * randf_range(0.95, 1.05)\n\t\t$Voice.play()"
+          },
+          "highlight": [
+            {
+              "label": "A voice",
+              "box": [23.83, 65.97, 48.13, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene with sound, and talk to everybody.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Turn the sound off in your game settings. Is anything important lost? It should not be.",
+      "mistakes": [
+        {
+          "problem": "It sounds like a machine.",
+          "fix": "Play it less often, and change the pitch a little with randf_range."
+        },
+        {
+          "problem": "The tone is too loud after a while.",
+          "fix": "Lower volume_db. A sound that you hear a thousand times has to be quiet."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does pitch_scale = 0.7 do?",
+      "options": [
+        "The tone gets lower",
+        "The tone gets quieter",
+        "The tone comes later"
+      ],
+      "correct": 0,
+      "explanation": "Below 1, a sound is played slower and lower.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find pitch_scale?",
+      "options": [
+        "Script ▸ dialog.gd ▸ _process",
+        "Script ▸ sound.gd ▸ play_note",
+        "Audio ▸ Master ▸ SpectrumAnalyzer"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ dialog.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In dialog.gd, give each person a pitch.",
+        "Play the tone after every third letter, each time a little different.",
+        "Run the scene with sound, and talk to everybody."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In dialog.gd, give each person a pitch. 2. Play the tone after every third letter, each time a little different. 3. Run the scene with sound, and talk to everybody.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-3-s2.zip"
+}

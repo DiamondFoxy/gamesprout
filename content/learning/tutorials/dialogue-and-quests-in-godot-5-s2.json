@@ -1,0 +1,137 @@
+{
+  "id": "dialogue-and-quests-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Flags: They know you",
+  "parent": "dialogue-and-quests-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Begin a talk with a line that fits to what has happened.",
+    "why": "Nothing breaks a world faster than somebody who greets you like a stranger, although you have just helped them.",
+    "result": "“Did you look on the pier?”",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "start_of",
+      "breadcrumb": [["Script", "main.gd", "start_of"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "How does it begin?",
+          "box": [23.83, 63.19, 35.23, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write start_of. It asks the flags, and gives back the name of a line.",
+          "where": "Script ▸ main.gd ▸ start_of",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func start_of(who: String) -> String:\n\t# The first line that fits to what has happened\n\tif who == \"Mole\":\n\t\tif flags.has(\"looking\"):\n\t\t\treturn \"wait\"\n\treturn \"start\""
+          },
+          "highlight": [
+            {
+              "label": "How does it begin?",
+              "box": [23.83, 63.19, 35.23, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In dialog.gd, let open take this name.",
+          "where": "Script ▸ dialog.gd ▸ open",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func open(name: String, start := \"start\"):\n\ttalk = Talks.ALL[name]\n\tshow()\n\tsay(start)"
+          },
+          "caption": [
+            "open takes the name of this line. Without a name, it is start."
+          ]
+        },
+        {
+          "action": "Run the scene, and talk to the mole two times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the owl greet you differently the second time.",
+      "mistakes": [
+        {
+          "problem": "Always the same line comes.",
+          "fix": "The question for the latest thing has to come first. The first return wins."
+        },
+        {
+          "problem": "Error: Invalid access to key 'wait'.",
+          "fix": "This line has to be in the talk of the mole, and not in another one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Two things have happened. Which line should start_of ask for first?",
+      "options": [
+        "The one for the latest thing",
+        "The one for the first thing",
+        "It does not matter"
+      ],
+      "correct": 0,
+      "explanation": "The function ends at the first return.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find start_of?",
+      "options": [
+        "Script ▸ rules.gd ▸ undo",
+        "Script ▸ levels.gd ▸ ALL",
+        "Script ▸ main.gd ▸ start_of"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ start_of. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write start_of. It asks the flags, and gives back the name of a line.",
+        "In dialog.gd, let open take this name.",
+        "Run the scene, and talk to the mole two times."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write start_of. It asks the flags, and gives back the name of a line. 2. In dialog.gd, let open take this name. 3. Run the scene, and talk to the mole two times.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-5-s2.zip"
+}

@@ -1,0 +1,154 @@
+{
+  "id": "dialogue-and-quests-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Somebody to Talk To: Who is there?",
+  "parent": "dialogue-and-quests-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Show a hint when the fox comes near, and call the person with Space.",
+    "why": "Players should never guess whether they are close enough. A small hint answers it before they ask.",
+    "result": "“Space” appears below the mole.",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "body_entered",
+      "breadcrumb": [["Script", "person.gd", "_ready"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area2d.html",
+      "highlight": [
+        {
+          "label": "Space begins a talk",
+          "box": [23.83, 63.19, 37.97, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open person.gd. When the fox comes in, tell it who is there. When it leaves, take this back.",
+          "where": "Script ▸ person.gd ▸ _ready",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tbody_entered.connect(func(fox):\n\t\tfox.person = self\n\t\t$Hint.show())\n\tbody_exited.connect(func(fox):\n\t\tif fox.person == self:\n\t\t\tfox.person = null\n\t\t$Hint.hide())"
+          },
+          "caption": [
+            "Each person has a large area around the feet. When the fox comes into it, the area tells the fox who is there, and shows a hint."
+          ]
+        },
+        {
+          "action": "In fox.gd, send the signal talk when Space is pressed beside somebody.",
+          "where": "Script ▸ fox.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif event.is_action_pressed(\"ui_accept\") and person:\n\t\tget_viewport().set_input_as_handled()\n\t\ttalk.emit(person)"
+          },
+          "highlight": [
+            {
+              "label": "Space begins a talk",
+              "box": [23.83, 63.19, 37.97, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Attach a script to Main, and connect the signal.",
+          "where": "Script ▸ main.gd",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\t$Fox.talk.connect(talk_to)\n\nfunc talk_to(person):\n\tprint(\"The fox talks to \", person.name)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and call the mole.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-1-s2-3.jpg",
+          "see": "The fox talks to Mole",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Two people stand close together. Who answers? Find out with the hints.",
+      "mistakes": [
+        {
+          "problem": "Error: Invalid assignment of property 'person'.",
+          "fix": "The area has found a wall or a person, and not the fox. Give the fox a collision layer of its own, and let the areas look only for it."
+        },
+        {
+          "problem": "The fox still talks to somebody who is far away.",
+          "fix": "body_exited has to set person back to null."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does leaving ask: if fox.person == self?",
+      "options": [
+        "The fox may already stand beside somebody else",
+        "An area can be left only once",
+        "So that the hint is hidden faster"
+      ],
+      "correct": 0,
+      "explanation": "Otherwise, leaving the first person would delete the second one.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find body_entered?",
+      "options": [
+        "Script ▸ main.gd ▸ save_game",
+        "Script ▸ person.gd ▸ _ready",
+        "Script ▸ grass.gd ▸ _ready"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ person.gd ▸ _ready. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open person.gd. When the fox comes in, tell it who is there. When it leaves, take this back.",
+        "In fox.gd, send the signal talk when Space is pressed beside somebody.",
+        "Attach a script to Main, and connect the signal.",
+        "Run the scene, and call the mole."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open person.gd. When the fox comes in, tell it who is there. When it leaves, take this back. 2. In fox.gd, send the signal talk when Space is pressed beside somebody. 3. Attach a script to Main, and connect the signal. 4. Run the scene, and call the mole.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-1-s2.zip"
+}

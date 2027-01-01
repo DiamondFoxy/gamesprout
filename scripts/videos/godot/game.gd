@@ -758,6 +758,24 @@ func act(op: Array):
 			press("Space", true)
 			await wait(0.06)
 			press("Space", false)
+		"stroll": # Walks with real keys, one word after the other: 400,300 is a place for the fox, 1.5s waits, and others are keys.
+			var walker: Node2D = get_tree().current_scene.get_node("Fox")
+			for word: String in op[1].split(" "):
+				if "," in word:
+					var target := Vector2(float(word.get_slice(",", 0)), float(word.get_slice(",", 1)))
+					var limit := Time.get_ticks_msec() + 7000
+					while walker.position.distance_to(target) > 8 and Time.get_ticks_msec() < limit:
+						var gap := target - walker.position
+						var keys := {"Right": gap.x > 5, "Left": gap.x < -5, "Down": gap.y > 5, "Up": gap.y < -5}
+						for k in keys: if keys[k] != is_down(k): press(k, keys[k])
+						await get_tree().process_frame
+					for k in ["Right", "Left", "Down", "Up"]: if is_down(k): press(k, false)
+				elif word.ends_with("s") and word.trim_suffix("s").is_valid_float(): await wait(float(word))
+				else:
+					press(word, true)
+					await wait(0.06)
+					press(word, false)
+					await wait(0.15)
 		"rainy": # Sleeps until it rains in the morning. The subtitle has to say so.
 			var rainy_farm = get_tree().current_scene
 			for n in 30:

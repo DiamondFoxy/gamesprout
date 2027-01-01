@@ -33,6 +33,7 @@ import * as geese from "./geese.mjs";
 import * as jam from "./jam.mjs";
 import * as forest from "./forest.mjs";
 import * as snails from "./snails.mjs";
+import * as harbor from "./harbor.mjs";
 import * as farm from "./farm.mjs";
 import * as owl from "./owl-cards.mjs";
 import * as race from "./race.mjs";
@@ -164,6 +165,7 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["your-first-game-jam", jam],
   ["3d-adventure-in-godot", forest],
   ["tower-defense-in-godot", snails],
+  ["dialogue-and-quests-in-godot", harbor],
   ["farming-game-in-godot", farm],
   ["card-game-in-godot", owl],
   ["racing-game-in-godot", race],

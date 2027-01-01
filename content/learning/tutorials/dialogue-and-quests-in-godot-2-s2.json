@@ -1,0 +1,140 @@
+{
+  "id": "dialogue-and-quests-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Lines in a Box: Letter by letter",
+  "parent": "dialogue-and-quests-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Let the text appear slowly, and let fast readers skip it.",
+    "why": "Slow text has a rhythm, like a voice. But nothing makes players more impatient than waiting for words that they have read already.",
+    "result": "A line that writes itself.",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "visible_characters",
+      "breadcrumb": [["Script", "dialog.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_label.html",
+      "highlight": [
+        {
+          "label": "Letter by letter",
+          "box": [23.83, 29.31, 28.52, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In dialog.gd, count the letters with the time, and show so many of them.",
+          "where": "Script ▸ dialog.gd ▸ _process",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tif not visible or is_complete():\n\t\treturn\n\tshown += delta * LETTERS\n\t$Text.visible_characters = int(shown)"
+          },
+          "highlight": [
+            {
+              "label": "Letter by letter",
+              "box": [23.83, 29.31, 28.52, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "While a line is not complete, Space shows all of it.",
+          "where": "Script ▸ dialog.gd ▸ _input",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif not is_complete():\n\t\tshown = line.text.length()\n\t\t$Text.visible_characters = -1\n\t\treturn"
+          },
+          "highlight": [
+            {
+              "label": "Space shows all",
+              "box": [23.83, 72.64, 25.78, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Wait once, and hurry once.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-2-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Try 15 and 120 letters in a second. Which speed fits to the mole, and which to the gull?",
+      "mistakes": [
+        {
+          "problem": "Words jump to the next line while they are written.",
+          "fix": "Use visible_characters, and do not cut the text itself. So Godot knows the whole line from the start."
+        },
+        {
+          "problem": "Space skips a line that I have not read.",
+          "fix": "The first press must only complete the line, and then return."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does visible_characters = -1 mean?",
+      "options": [
+        "All letters can be seen",
+        "No letter can be seen",
+        "The last letter is missing"
+      ],
+      "correct": 0,
+      "explanation": "It is the usual value of a Label.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find visible_characters?",
+      "options": [
+        "Script ▸ dialog.gd ▸ _process",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D",
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ dialog.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In dialog.gd, count the letters with the time, and show so many of them.",
+        "While a line is not complete, Space shows all of it.",
+        "Run the scene. Wait once, and hurry once."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In dialog.gd, count the letters with the time, and show so many of them. 2. While a line is not complete, Space shows all of it. 3. Run the scene. Wait once, and hurry once.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-2-s2.zip"
+}

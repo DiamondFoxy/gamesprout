@@ -1,0 +1,145 @@
+{
+  "id": "dialogue-and-quests-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Flags: Promises are remembered",
+  "parent": "dialogue-and-quests-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Set a flag in a talk, and show answers only when they fit.",
+    "why": "“I help the mole.” Saying this before you know the mole would be strange. Flags let a story react to what has happened.",
+    "result": "An answer that was not there before.",
+    "image": "/learning/tasks/dialogue-and-quests-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "flags",
+      "breadcrumb": [["Script", "main.gd", "flags"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In talks.gd, give a line set, and an answer if.",
+          "where": "Script ▸ talks.gd ▸ ALL",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"help\": {\"who\": \"Mole\", \"text\": \"How kind! I was on the pier this morning.\", \"set\": \"looking\"},"
+          },
+          "caption": [
+            "The harbor has to remember what you have promised. Such a memory is called a flag. The line help sets the flag looking."
+          ]
+        },
+        {
+          "action": "In dialog.gd, tell each line with a signal, and leave out answers that do not fit.",
+          "where": "Script ▸ dialog.gd ▸ show_choices",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif choice.has(\"if\") and not owner.flags.has(choice[\"if\"]):\n\t\t\tcontinue"
+          },
+          "caption": [
+            "The dialog tells each line that is said. And an answer with if appears only when its flag is there."
+          ]
+        },
+        {
+          "action": "In main.gd, keep the flags.",
+          "where": "Script ▸ main.gd ▸ happen",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func happen(line: Dictionary):\n\t# A line can change something in the harbor.\n\tif line.has(\"set\"):\n\t\tflags[line.set] = true"
+          },
+          "caption": ["main.gd keeps the flags."]
+        },
+        {
+          "action": "Run the scene. Ask the owl before and after the mole.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/dialogue-and-quests-in-godot-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a flag for the answer “Sorry, I have no time.” Who could mention it later?",
+      "mistakes": [
+        {
+          "problem": "The answer never appears.",
+          "fix": "The names after set and if have to be the same, letter by letter."
+        },
+        {
+          "problem": "A question has no answers at all.",
+          "fix": "Each question needs one answer without if."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is a flag in a story?",
+      "options": [
+        "A note that something has happened",
+        "The end of a talk",
+        "A picture above a person"
+      ],
+      "correct": 0,
+      "explanation": "Here it is a key in the dictionary flags.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find flags?",
+      "options": [
+        "Script ▸ rules.gd ▸ push",
+        "Script ▸ rules.gd ▸ undo",
+        "Script ▸ main.gd ▸ flags"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ flags. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In talks.gd, give a line set, and an answer if.",
+        "In dialog.gd, tell each line with a signal, and leave out answers that do not fit.",
+        "In main.gd, keep the flags.",
+        "Run the scene. Ask the owl before and after the mole."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In talks.gd, give a line set, and an answer if. 2. In dialog.gd, tell each line with a signal, and leave out answers that do not fit. 3. In main.gd, keep the flags. 4. Run the scene. Ask the owl before and after the mole.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/dialogue-and-quests-in-godot-5-s1.zip"
+}
