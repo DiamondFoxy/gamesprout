@@ -1,40 +1,40 @@
 {
   "id": "roblox-studio-starter-5-s1",
   "kind": "tutorial",
-  "title": "Keep score: Count the coins",
+  "title": "Keep Score: The leaderboard",
   "parent": "roblox-studio-starter-5",
   "order": 1,
   "what": {
-    "goal": "Show a Coins score for each player and add one point for every coin.",
-    "why": "A score gives players a reason to collect things. Roblox draws the leaderboard for you if you use the right folder name.",
-    "result": "A leaderboard in the corner that counts the coins you collect.",
-    "image": "/learning/photo/roblox/play.jpg",
+    "goal": "Show the coins of each player in the list at the top right.",
+    "why": "Everybody can see this list, so it makes a game out of collecting. Roblox draws it for you if you use the right name.",
+    "result": "Your name with the number 0.",
+    "image": "/learning/tasks/roblox-studio-starter-5-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Collect a coin"]
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
   },
   "engines": ["roblox"],
   "where": {
     "roblox": {
       "available": true,
-      "name": "Leaderboard",
-      "breadcrumb": [
-        ["Explorer", "ServerScriptService", "⊕", "Script"],
-        ["Game view", "Leaderboard"]
-      ],
-      "panel": "Leaderboard in the game view",
-      "image": "/learning/photo/roblox/play.jpg",
-      "notes": "The folder must be called leaderstats, in small letters. Roblox looks for that exact name.",
+      "name": "leaderstats",
+      "breadcrumb": [["Game view", "Leaderboard"]],
+      "panel": "Game view",
+      "image": "/learning/photo/roblox/roblox-studio-starter-5-s1-1.jpg",
+      "notes": "",
       "verified": true,
       "docs": "https://create.roblox.com/docs/players/leaderboards",
       "highlight": [
         {
-          "label": "Leaderboard",
-          "box": [84.3, 9.6, 15.5, 13.7]
+          "label": "Script",
+          "box": [52.11, 9.72, 3.2, 7.22]
         }
       ]
     }
@@ -43,92 +43,71 @@
     "roblox": {
       "steps": [
         {
-          "action": "Add a second script to ServerScriptService and change its Name to Leaderboard.",
-          "where": "Explorer ▸ ServerScriptService ▸ ⊕ ▸ Script",
-          "image": "/learning/photo/roblox/insert.jpg",
+          "action": "Make a script with the name Leaderboard in ServerScriptService.",
+          "where": "Explorer ▸ ServerScriptService ▸ Script",
+          "image": "/learning/photo/roblox/roblox-studio-starter-5-s1-1.jpg",
           "highlight": [
             {
-              "label": "Press ⊕, then Script",
-              "box": [66.9, 29, 22.8, 13]
+              "label": "Script",
+              "box": [52.11, 9.72, 3.2, 7.22]
             }
           ]
         },
         {
-          "action": "Delete the example line and type this code. It gives every new player a Coins score of 0.",
+          "action": "For each new player, make a folder. It must be called leaderstats, in small letters.",
           "where": "Script editor ▸ Leaderboard",
-          "image": "/learning/photo/roblox/script.jpg",
+          "image": "/learning/photo/roblox/roblox-studio-starter-5-s1-step2.jpg",
           "code": {
             "lang": "luau",
-            "text": "local Players = game:GetService(\"Players\")\n\nlocal function onPlayerAdded(player)\n    local leaderstats = Instance.new(\"Folder\")\n    leaderstats.Name = \"leaderstats\"\n    leaderstats.Parent = player\n\n    local coins = Instance.new(\"IntValue\")\n    coins.Name = \"Coins\"\n    coins.Value = 0\n    coins.Parent = leaderstats\nend\n\nPlayers.PlayerAdded:Connect(onPlayerAdded)"
+            "text": "local function onPlayerAdded(player)\n    local leaderstats = Instance.new(\"Folder\")\n    leaderstats.Name = \"leaderstats\"\n    leaderstats.Parent = player"
+          },
+          "caption": [
+            "PlayerAdded happens for each new player. Make the folder, with small letters only."
+          ]
+        },
+        {
+          "action": "Put an IntValue into it. Its name is the title of the column. Connect the function at the end.",
+          "where": "Script editor ▸ Leaderboard",
+          "image": "/learning/photo/roblox/roblox-studio-starter-5-s1-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    local coins = Instance.new(\"IntValue\")\n    coins.Name = \"Coins\"\n    coins.Parent = leaderstats\nend\n\nPlayers.PlayerAdded:Connect(onPlayerAdded)"
           },
           "highlight": [
             {
-              "label": "Script editor",
-              "box": [0.2, 14.3, 85.4, 82.4]
+              "label": "The column Coins",
+              "box": [4.3, 36.67, 26.88, 7.22]
             }
           ]
         },
         {
-          "action": "Open the script inside Coin with a double-click and replace its code with this.",
-          "where": "Script editor ▸ Coin script",
-          "image": "/learning/photo/roblox/script.jpg",
-          "code": {
-            "lang": "luau",
-            "text": "local Players = game:GetService(\"Players\")\nlocal coin = script.Parent\n\nlocal function onTouched(otherPart)\n    local player = Players:GetPlayerFromCharacter(otherPart.Parent)\n    local leaderstats = player and player:FindFirstChild(\"leaderstats\")\n    local coins = leaderstats and leaderstats:FindFirstChild(\"Coins\")\n    if coins then\n        coin:Destroy()\n        coins.Value += 1\n    end\nend\n\ncoin.Touched:Connect(onTouched)"
-          },
-          "see": "The new version adds 1 to Coins.",
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [0.2, 14.3, 85.4, 82.4]
-            }
-          ]
-        },
-        {
-          "action": "Select Coin and press Ctrl+D (Cmd+D on a Mac). Set the Position of the copy to 8, 3, -9.",
-          "where": "Properties ▸ Position",
-          "image": "/learning/photo/roblox/properties.jpg",
-          "see": "Two coins next to each other.",
-          "highlight": [
-            {
-              "label": "Properties",
-              "box": [85.8, 80.2, 14, 16.6]
-            }
-          ]
-        },
-        {
-          "action": "Copy it once more and set the Position to 0, 5, -18, so this coin floats above Platform1.",
-          "where": "Properties ▸ Position",
-          "image": "/learning/photo/roblox/properties.jpg",
-          "highlight": [
-            {
-              "label": "Properties",
-              "box": [85.8, 80.2, 14, 16.6]
-            }
-          ]
-        },
-        {
-          "action": "Press Play and collect the coins. Press Tab if the leaderboard is hidden. Then press Stop.",
+          "action": "Press Play. The key Tab shows and hides the list.",
           "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "see": "The Coins number goes up by 1 each time.",
+          "image": "/learning/photo/roblox/roblox-studio-starter-5-s1-3.jpg",
+          "see": "Your name, and 0 below Coins.",
           "highlight": [
             {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/roblox-studio-starter-5-s1-4.jpg",
+              "caption": ["Leaderboard"]
             }
           ]
         }
       ],
-      "check": "The leaderboard shows Coins and the number goes up by 1 per coin.",
+      "check": "Change the name Coins to Stars, and look. Then change it back, because the next task needs it.",
       "mistakes": [
         {
-          "problem": "No leaderboard appears.",
-          "fix": "Check the folder name in the script. It must be leaderstats, all in small letters."
+          "problem": "There is no list.",
+          "fix": "Look at the name leaderstats. One capital letter is enough to hide it."
         },
         {
-          "problem": "A coin stays where it is and the score does not change.",
-          "fix": "The names must match. Use Coins, with a capital C, in both scripts."
+          "problem": "I see only my name.",
+          "fix": "The IntValue has no Parent. Look at the line with coins.Parent."
         }
       ]
     }
@@ -136,37 +115,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "Which folder name makes Roblox show a leaderboard?",
-      "options": ["leaderstats", "Leaderboard", "Scores"],
+      "prompt": "Which name does the folder need?",
+      "options": ["leaderstats", "Leaderboard", "LeaderStats"],
       "correct": 0,
-      "explanation": "Roblox shows the values it finds in a folder called leaderstats inside the player.",
+      "explanation": "Roblox looks for exactly this name.",
       "review": 2
     },
     {
       "type": "location",
-      "prompt": "In Roblox Studio, where do you find Leaderboard?",
+      "prompt": "In Roblox Studio, where do you find leaderstats?",
       "options": [
         "Game view ▸ Leaderboard",
-        "Home ▸ Part",
-        "Window ▸ Explorer"
+        "Properties ▸ Appearance ▸ Material",
+        "Script editor ▸ Coins ▸ sparkle"
       ],
       "correct": 0,
-      "explanation": "Roblox Studio: Game view ▸ Leaderboard. It is in the Leaderboard in the game view.",
+      "explanation": "Roblox Studio: Game view ▸ Leaderboard. It is in the Game view.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Roblox Studio steps in order.",
       "options": [
-        "Add a second script to ServerScriptService and change its Name to Leaderboard.",
-        "Delete the example line and type this code. It gives every new player a Coins score of 0.",
-        "Open the script inside Coin with a double-click and replace its code with this.",
-        "Select Coin and press Ctrl+D (Cmd+D on a Mac). Set the Position of the copy to 8, 3, -9."
+        "Make a script with the name Leaderboard in ServerScriptService.",
+        "For each new player, make a folder. It must be called leaderstats, in small letters.",
+        "Put an IntValue into it. Its name is the title of the column. Connect the function at the end.",
+        "Press Play. The key Tab shows and hides the list."
       ],
       "correct": 0,
-      "explanation": "In Roblox Studio: 1. Add a second script to ServerScriptService and change its Name to Leaderboard. 2. Delete the example line and type this code. It gives every new player a Coins score of 0. 3. Open the script inside Coin with a double-click and replace its code with this. 4. Select Coin and press Ctrl+D (Cmd+D on a Mac). Set the Position of the copy to 8, 3, -9.",
+      "explanation": "In Roblox Studio: 1. Make a script with the name Leaderboard in ServerScriptService. 2. For each new player, make a folder. It must be called leaderstats, in small letters. 3. Put an IntValue into it. Its name is the title of the column. Connect the function at the end. 4. Press Play. The key Tab shows and hides the list.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-5-s1.zip"
 }

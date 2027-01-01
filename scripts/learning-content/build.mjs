@@ -139,6 +139,7 @@ const longerCourses = [
   ["unity-3d-third-person-game", 1],
   ["gamemaker-starter", 1],
   ["clickteam-fusion-starter", 1],
+  ["roblox-studio-starter", 1],
   ["your-first-game-jam", 1],
 ];
 const group = (id) => {
@@ -157,7 +158,7 @@ const later = (lesson) => Math.max(group(lesson.id), 1);
 // These courses were written again. Their three old lessons keep their numbers, without
 // a lesson, so the questions of all other courses keep their engines.
 const oldLesson =
-  /^(unity-2d-starter-path|game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|tilemaps-world-building|game-audio-basics|c-for-game-developers|your-first-game-jam)-[1-3]$|^(shaders-vfx|ui-ux-for-games|mobile-game-development|enemy-ai-behavior-trees|building-a-game-dev-portfolio|publishing-monetization|intro-to-pixel-art|2d-game-art-animation|optimization-performance|multiplayer-basics|unity-3d-third-person-game)-[1-4]$|^(gamemaker-starter|clickteam-fusion-starter)-[1-6]$/;
+  /^(unity-2d-starter-path|game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|tilemaps-world-building|game-audio-basics|c-for-game-developers|your-first-game-jam)-[1-3]$|^(shaders-vfx|ui-ux-for-games|mobile-game-development|enemy-ai-behavior-trees|building-a-game-dev-portfolio|publishing-monetization|intro-to-pixel-art|2d-game-art-animation|optimization-performance|multiplayer-basics|unity-3d-third-person-game)-[1-4]$|^(gamemaker-starter|clickteam-fusion-starter|roblox-studio-starter)-[1-6]$/;
 const questionOrder = data.lessons
   .flatMap((lesson) => [
     ...(oldLesson.test(lesson.id) ? [{ id: "", at: 1 }] : []),

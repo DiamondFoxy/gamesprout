@@ -40,6 +40,15 @@ while ($null -ne ($command = [Console]::In.ReadLine())) {
       Start-Sleep -Milliseconds 40
       [void][W]::PostMessage($h, 0x202, [IntPtr]0, $l)
     }
+    # Pulls something from one place of the window to another one.
+    'drag' {
+      $h = [IntPtr][int64]$c[1]; $from = @([int]$c[2], [int]$c[3]); $to = @([int]$c[4], [int]$c[5])
+      $at = { param($x, $y) [IntPtr](($y -shl 16) -bor $x) }
+      1..4 | ForEach-Object { [void][W]::PostMessage($h, 0x200, [IntPtr]0, (& $at $from[0] $from[1])); Start-Sleep -Milliseconds 20 }
+      [void][W]::PostMessage($h, 0x201, [IntPtr]1, (& $at $from[0] $from[1])); Start-Sleep -Milliseconds 60
+      foreach ($i in 1..12) { $x = [int]($from[0] + ($to[0] - $from[0]) * $i / 12); $y = [int]($from[1] + ($to[1] - $from[1]) * $i / 12); [void][W]::PostMessage($h, 0x200, [IntPtr]1, (& $at $x $y)); Start-Sleep -Milliseconds 25 }
+      [void][W]::PostMessage($h, 0x202, [IntPtr]0, (& $at $to[0] $to[1]))
+    }
     # Turns the wheel down over a place in the window, which is at 60, 40.
     'wheel' {
       $l = [IntPtr]((([int]$c[3] + 40) -shl 16) -bor ([int]$c[2] + 60))

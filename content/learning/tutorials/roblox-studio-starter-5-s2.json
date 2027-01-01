@@ -1,40 +1,40 @@
 {
   "id": "roblox-studio-starter-5-s2",
   "kind": "tutorial",
-  "title": "Keep score: Test and improve",
+  "title": "Keep Score: Count each coin once",
   "parent": "roblox-studio-starter-5",
   "order": 2,
   "what": {
-    "goal": "Test your “count the coins” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested count the coins result, plus one improvement you noted.",
-    "image": "/learning/photo/roblox/play.jpg",
+    "goal": "Add one point for each coin that a player takes.",
+    "why": "Points tell players that they are on the right way. And a small trick makes sure that nobody gets two points for one coin.",
+    "result": "A number that grows with each coin.",
+    "image": "/learning/tasks/roblox-studio-starter-5-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 10,
+    "minutes": 14,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Keep score: Count the coins"]
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
   },
   "engines": ["roblox"],
   "where": {
     "roblox": {
       "available": true,
-      "name": "Play",
-      "breadcrumb": [
-        ["Top bar", "Play (F5)"],
-        ["Window", "Output"]
-      ],
-      "panel": "Top bar and game view",
-      "image": "/learning/photo/roblox/play.jpg",
+      "name": "coins.Value",
+      "breadcrumb": [["Script editor", "Coins", "Value"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/roblox-studio-starter-5-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://create.roblox.com/docs/studio/testing-modes",
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/IntValue",
       "highlight": [
         {
-          "label": "Game view",
-          "box": [0.3, 0.6, 99.4, 98.6]
+          "label": "One more",
+          "box": [4.3, 36.67, 29.92, 2.92]
         }
       ]
     }
@@ -43,70 +43,61 @@
     "roblox": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The leaderboard shows Coins and the number goes up by 1 per coin.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Open the script Coins with a double click.",
+          "where": "Explorer ▸ ServerScriptService ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-5-s2-step1.jpg",
+          "caption": [
+            "Now each coin has to count. Open the script Coins with a double click."
+          ]
         },
         {
-          "action": "Start a test run with Top bar ▸ Play (F5).",
+          "action": "Add 1 to the Coins of this player.",
+          "where": "Script editor ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-5-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "        if player and coin.Parent then\n            player.leaderstats.Coins.Value += 1\n            coin:Destroy()"
+          },
+          "highlight": [
+            {
+              "label": "One more",
+              "box": [4.3, 36.67, 29.92, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Look at coin.Parent. Both feet can touch a coin in the same moment. After Destroy, it has no Parent any more, so it counts only once.",
+          "where": "Script editor ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Only once",
+              "box": [4.3, 34.44, 24.38, 2.92]
+            }
+          ]
+        },
+        {
+          "action": "Press Play, and take the coins on your way.",
           "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "see": "The game runs and responds to input.",
+          "image": "/learning/photo/roblox/roblox-studio-starter-5-s2-3.jpg",
+          "see": "The list shows 4 on the third platform.",
           "highlight": [
             {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Top bar and game view",
-          "image": "/learning/photo/roblox/play.jpg",
-          "see": "The leaderboard shows Coins and the number goes up by 1 per coin.",
-          "highlight": [
-            {
-              "label": "Game view",
-              "box": [0.3, 0.6, 99.4, 98.6]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Properties ▸ Position.",
-          "where": "Properties ▸ Position",
-          "image": "/learning/photo/roblox/properties.jpg",
-          "highlight": [
-            {
-              "label": "Properties",
-              "box": [85.8, 80.2, 14, 16.6]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "highlight": [
-            {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
             }
           ]
         }
       ],
-      "check": "The leaderboard shows Coins and the number goes up by 1 per coin.",
+      "check": "Make one coin worth 5: put it into the folder as a larger ball, and ask for coin.Size.X in the script.",
       "mistakes": [
         {
-          "problem": "No leaderboard appears.",
-          "fix": "Check the folder name in the script. It must be leaderstats, all in small letters."
+          "problem": "Output says: attempt to index nil with Coins.",
+          "fix": "The script Leaderboard is missing, or its folder has another name."
         },
         {
-          "problem": "A coin stays where it is and the score does not change.",
-          "fix": "The names must match. Use Coins, with a capital C, in both scripts."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "I get two points for a coin.",
+          "fix": "Look whether and coin.Parent is there."
         }
       ]
     }
@@ -114,41 +105,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Roblox Studio, what should you see when “count the coins” works?",
+      "prompt": "What does coins.Value += 1 mean?",
       "options": [
-        "No leaderboard appears.",
-        "The leaderboard shows Coins and the number goes up by 1 per coin.",
-        "The lava sends you back to the start pad and your Coins score stays the same."
+        "Take the old number, and add 1",
+        "Set the number to 1",
+        "Make a new coin"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The leaderboard shows Coins and the number goes up by 1 per coin.",
-      "review": 3
-    },
-    {
-      "type": "location",
-      "prompt": "In Roblox Studio, where do you start a test run?",
-      "options": [
-        "File ▸ Save to File",
-        "Top bar ▸ Play (F5)",
-        "Explorer ▸ ServerScriptService"
-      ],
-      "correct": 1,
-      "explanation": "Roblox Studio: Top bar ▸ Play (F5) (Play).",
+      "correct": 0,
+      "explanation": "It is a shorter way to write coins.Value = coins.Value + 1.",
       "review": 2
     },
     {
-      "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find coins.Value?",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Script editor ▸ Coins ▸ sparkle",
+        "Script editor ▸ Gate ▸ SetAttribute",
+        "Script editor ▸ Coins ▸ Value"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Script editor ▸ Coins ▸ Value. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Open the script Coins with a double click.",
+        "Add 1 to the Coins of this player.",
+        "Look at coin.Parent. Both feet can touch a coin in the same moment. After Destroy, it has no Parent any more, so it counts only once.",
+        "Press Play, and take the coins on your way."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Roblox Studio: 1. Open the script Coins with a double click. 2. Add 1 to the Coins of this player. 3. Look at coin.Parent. Both feet can touch a coin in the same moment. After Destroy, it has no Parent any more, so it counts only once. 4. Press Play, and take the coins on your way.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-5-s2.zip"
 }

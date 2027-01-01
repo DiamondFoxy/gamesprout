@@ -1,40 +1,40 @@
 {
   "id": "roblox-studio-starter-4-s2",
   "kind": "tutorial",
-  "title": "Collect a coin: Test and improve",
+  "title": "Coins to Take: One script for all coins",
   "parent": "roblox-studio-starter-4",
   "order": 2,
   "what": {
-    "goal": "Test your “make a coin to collect” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested make a coin to collect result, plus one improvement you noted.",
-    "image": "/learning/photo/roblox/play.jpg",
+    "goal": "Let a single script take care of five coins.",
+    "why": "Five copies of a script are five places for the same mistake. With a loop, one script is enough, also for a hundred coins.",
+    "result": "Coins on the whole way.",
+    "image": "/learning/tasks/roblox-studio-starter-4-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 8,
+    "minutes": 13,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Collect a coin: Make a coin to collect"]
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
   },
   "engines": ["roblox"],
   "where": {
     "roblox": {
       "available": true,
-      "name": "Play",
-      "breadcrumb": [
-        ["Top bar", "Play (F5)"],
-        ["Window", "Output"]
-      ],
-      "panel": "Top bar and game view",
-      "image": "/learning/photo/roblox/play.jpg",
+      "name": "GetChildren",
+      "breadcrumb": [["Script editor", "Coins", "GetChildren"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/roblox-studio-starter-4-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://create.roblox.com/docs/studio/testing-modes",
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/Instance",
       "highlight": [
         {
-          "label": "Game view",
-          "box": [0.3, 0.6, 99.4, 98.6]
+          "label": "Script",
+          "box": [52.11, 9.72, 3.2, 7.22]
         }
       ]
     }
@@ -43,70 +43,77 @@
     "roblox": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The coin disappears and Output shows “Coin collected”.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Delete the old coin. The folder Coins has five new ones, without scripts.",
+          "where": "Explorer ▸ Workspace ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-4-s2-step1.jpg",
+          "caption": [
+            "The folder Coins holds five coins without scripts. Delete the old one. We do not want five copies of a script."
+          ]
         },
         {
-          "action": "Start a test run with Top bar ▸ Play (F5).",
+          "action": "Make a script with the name Coins in ServerScriptService. It finds the folder first.",
+          "where": "Explorer ▸ ServerScriptService ▸ Script",
+          "image": "/learning/photo/roblox/roblox-studio-starter-4-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Players = game:GetService(\"Players\")\nlocal folder = workspace:WaitForChild(\"Coins\")"
+          },
+          "highlight": [
+            {
+              "label": "Script",
+              "box": [52.11, 9.72, 3.2, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Write the function prepare. It does for any coin what the old script did for one.",
+          "where": "Script editor ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-4-s2-step3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local function prepare(coin)\n    coin.Touched:Connect(function(otherPart)\n        local player = Players:GetPlayerFromCharacter(otherPart.Parent)\n        if player then\n            coin:Destroy()\n        end\n    end)"
+          },
+          "caption": [
+            "The function prepare does for any coin what the old script did for one."
+          ]
+        },
+        {
+          "action": "Call it once for each coin in the folder.",
+          "where": "Script editor ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-4-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "for _, coin in folder:GetChildren() do\n    prepare(coin)"
+          },
+          "highlight": [
+            {
+              "label": "For each coin",
+              "box": [4.3, 47.64, 24.38, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press Play, and collect on your way up.",
           "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "see": "The game runs and responds to input.",
+          "image": "/learning/photo/roblox/roblox-studio-starter-4-s2-3.jpg",
+          "see": "Each coin disappears when you touch it.",
           "highlight": [
             {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Top bar and game view",
-          "image": "/learning/photo/roblox/play.jpg",
-          "see": "The coin disappears and Output shows “Coin collected”.",
-          "highlight": [
-            {
-              "label": "Game view",
-              "box": [0.3, 0.6, 99.4, 98.6]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": "/learning/photo/roblox/script.jpg",
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [0.2, 14.3, 85.4, 82.4]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "highlight": [
-            {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
             }
           ]
         }
       ],
-      "check": "The coin disappears and Output shows “Coin collected”.",
+      "check": "Copy a coin inside of the folder, move it, and play. The script does not need a single new line.",
       "mistakes": [
         {
-          "problem": "Nothing happens when you touch the coin.",
-          "fix": "The script must be inside Coin. In the Explorer, drag it onto Coin if it is somewhere else."
+          "problem": "A new coin cannot be taken.",
+          "fix": "It lies outside of the folder Coins. Drag it into the folder."
         },
         {
-          "problem": "The coin falls through the ground when the game starts.",
-          "fix": "Turn on Anchored. With CanCollide off, nothing else holds the coin up."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Output says that Coins is not a valid member.",
+          "fix": "The folder has another name. WaitForChild needs it exactly."
         }
       ]
     }
@@ -114,41 +121,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Roblox Studio, what should you see when “make a coin to collect” works?",
-      "options": [
-        "Nothing happens when you touch the coin.",
-        "The coin disappears and Output shows “Coin collected”.",
-        "The leaderboard shows Coins and the number goes up by 1 per coin."
-      ],
-      "correct": 1,
-      "explanation": "Expected result: The coin disappears and Output shows “Coin collected”.",
-      "review": 3
+      "prompt": "You want to have fifty coins. How many scripts do you need?",
+      "options": ["One", "Fifty", "Five"],
+      "correct": 0,
+      "explanation": "The loop goes through everything in the folder.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In Roblox Studio, where do you start a test run?",
+      "prompt": "In Roblox Studio, where do you find GetChildren?",
       "options": [
-        "File ▸ Save to File",
-        "Explorer ▸ ServerScriptService",
-        "Top bar ▸ Play (F5)"
+        "Script editor ▸ Gate ▸ SetAttribute",
+        "Top bar ▸ Home ▸ Script",
+        "Script editor ▸ Coins ▸ GetChildren"
       ],
       "correct": 2,
-      "explanation": "Roblox Studio: Top bar ▸ Play (F5) (Play).",
-      "review": 2
+      "explanation": "Roblox Studio: Script editor ▸ Coins ▸ GetChildren. It is in the Script editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Roblox Studio steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Delete the old coin. The folder Coins has five new ones, without scripts.",
+        "Make a script with the name Coins in ServerScriptService. It finds the folder first.",
+        "Write the function prepare. It does for any coin what the old script did for one.",
+        "Call it once for each coin in the folder."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Roblox Studio: 1. Delete the old coin. The folder Coins has five new ones, without scripts. 2. Make a script with the name Coins in ServerScriptService. It finds the folder first. 3. Write the function prepare. It does for any coin what the old script did for one. 4. Call it once for each coin in the folder.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-4-s2.zip"
 }

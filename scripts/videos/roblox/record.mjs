@@ -12,6 +12,7 @@ import { resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { setTimeout as sleep } from "node:timers/promises";
 import { luauPlaces } from "../../learning-content/luau-projects.mjs";
+import { starterPlaces } from "../../learning-content/roblox-starter.mjs";
 import { finish } from "../finish.mjs";
 import { fillSteps, photos } from "../pictures.mjs";
 
@@ -27,6 +28,11 @@ const zoom = 1920 / wide;
 const prepare = 24;
 /** Seconds that are cut out after each click on Play. */
 const later = 8;
+/** The places that the tasks of each course begin with */
+const placesOf = {
+  "luau-for-beginners": luauPlaces,
+  "roblox-studio-starter": starterPlaces,
+};
 const newest = (folder, has) =>
   fs
     .readdirSync(folder)
@@ -88,7 +94,7 @@ async function record(id) {
   for (const file of fs.readdirSync(base + "/out"))
     if (file.startsWith(id + ".") || file.startsWith(id + "-"))
       fs.rmSync(`${base}/out/${file}`, { recursive: true });
-  fs.writeFileSync(place, luauPlaces[task].start);
+  fs.writeFileSync(place, placesOf[course][task].start);
   const plan = {
     prepare,
     later,
@@ -125,6 +131,7 @@ async function record(id) {
   };
   const says = [];
   const text = [];
+  let played = 0;
   let start, stop;
   let main;
   try {
@@ -213,11 +220,12 @@ async function record(id) {
     };
     // Panels of other plugins are closed for this session only.
     const extra = (all, below = 550) => {
-      // Only the Explorer stays, and Properties in a task that needs it.
+      // Only the Explorer stays, and Properties in a task that needs it. "only" leaves
+      // the whole height to Properties.
       const stay = all.filter(
         ({ part, h }) =>
           h > 60 &&
-          (part === "rbxm_ExplorerPlugin" ||
+          ((part === "rbxm_ExplorerPlugin" && properties !== "only") ||
             (properties && part === "propertiesWidgetPanel")),
       );
       return all.find(
@@ -316,6 +324,43 @@ async function record(id) {
         seen.lines.push({ from: event.t, to: event.t + 2600, area: op[1] });
         mark(...op[1], event.t + 400);
       }
+      // ["spot", path, label] is something in the 3D view, which begins at 4, 196.
+      if (op[0] === "spot") {
+        const [a, b, c, d, w] = JSON.parse(event.more.replace(/^\d+ /, ""));
+        const size = 1243 / w;
+        const left = Math.max(6, 4 + a * size);
+        const top = Math.max(198, 196 + b * size);
+        const box = [
+          ...[left - 4, top - 4],
+          Math.min(1244, 4 + c * size) - left + 8,
+          Math.min(934, 196 + d * size) - top + 8,
+        ].map(Math.round);
+        seen.lines.push({ from: event.t, to: event.t + 2200, area: box });
+        mark(...box, event.t + 400);
+        seen.clicks.push({
+          ...{ t: event.t + 600, x: box[0] + box[2] / 2 },
+          y: box[1] + box[3] / 2,
+        });
+        go(event.t, box[0] + box[2] / 2, box[1] + box[3] / 2);
+      }
+      // ["item", name, label?] is a row of Explorer or Properties. Its second part is the value.
+      if (op[0] === "item") {
+        // The list can be empty while Studio draws it again.
+        let row;
+        for (let i = 0; i < 6 && !row; i++) {
+          const rows = (await parts()).filter(
+            ({ name, x, w }) => name === op[1] && x > 1240 && w > 0,
+          );
+          row = rows.at(typeof op[2] === "number" ? op[2] : 0);
+        }
+        if (!row) throw Error("No row " + op[1]);
+        const box = [1258, row.y, 334, row.h];
+        seen.lines.push({ from: event.t, to: event.t + 2200, area: box });
+        seen.marks.push({
+          ...{ number, label: label || op[1], box, t: event.t + 400 },
+        });
+        go(event.t, row.x + 90, row.y + row.h / 2);
+      }
       // ["menu", box, [x, y] in the menu, label?]
       if (op[0] === "menu") {
         const [x, y, w = 0, h = 0] = op[1];
@@ -376,7 +421,14 @@ async function record(id) {
           throw Error(id + ": waited for the panels");
       }
       if (op[0] === "stop") await press(event.t, 236, 63);
-      if (op[0] === "shot") still(main.window, `${out}-${op[1]}.png`);
+      if (op[0] === "shot") {
+        still(main.window, `${out}-${op[1]}.png`);
+        if (process.env.LOOK)
+          fs.writeFileSync(
+            `${out}-${op[1]}.txt`,
+            (await parts()).map((p) => Object.values(p).join("|")).join("\n"),
+          );
+      }
     };
     const clock = Date.now();
     if (!only) {
@@ -433,6 +485,7 @@ async function record(id) {
         );
       }
       if (event.what === "game" && process.env.LOOK) console.log(event.more);
+      if (event.what === "did") played++;
       if (event.what === "FAIL") {
         problems.push(event.more);
         going = false;
@@ -444,6 +497,12 @@ async function record(id) {
       film.stdin.write("q");
       await new Promise((done) => film.on("exit", done));
     }
+    // A game that stops too early would leave out its last acts, and their checks.
+    const acts = steps
+      .filter((op) => op[0] === "play")
+      .flatMap((op) => op[2] ?? []);
+    if (played < acts.length)
+      problems.push(`Only ${played} of ${acts.length} acts were played`);
     for (const line of prints)
       if (!text.some((item) => item.includes(line)))
         problems.push("Output has no: " + line);

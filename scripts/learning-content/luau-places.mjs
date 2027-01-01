@@ -1,4 +1,4 @@
-// Writes Roblox place files (.rbxlx) for the course Luau for Beginners.
+// Writes Roblox place files (.rbxlx) for the two Roblox courses.
 const escape = (text) =>
   String(text)
     .replaceAll("&", "&amp;")
@@ -70,8 +70,8 @@ export const label = (type, name, words, position, size, ...children) =>
     ...children,
   );
 
-const ground = [
-  part("Baseplate", [0, -8, 0], [2048, 16, 2048], [91, 93, 105]),
+const ground = (rgb) => [
+  part("Baseplate", [0, -8, 0], [2048, 16, 2048], rgb),
   part("SpawnLocation", [0, 0.5, 0], [12, 1, 12], [163, 162, 165], {
     type: "SpawnLocation",
     // No bubble around the new player, so everything can be seen.
@@ -79,21 +79,28 @@ const ground = [
   }),
 ];
 /** `services` holds lists of items, by the name of their service. */
-export function placeFile({ Workspace = [], ...services }) {
+export function placeFile({
+  Workspace = [],
+  ground: rgb = [91, 93, 105],
+  hour,
+  ...services
+}) {
   const count = { n: 0 };
   const all = {
-    Workspace: [...ground, ...Workspace],
+    Workspace: [...ground(rgb), ...Workspace],
     StarterPlayer: [],
+    ...(hour ? { Lighting: [] } : {}),
     ...services,
   };
-  // As in the Baseplate template, so JumpHeight works.
-  const height = bool("CharacterUseJumpPower", false);
+  const props = {
+    // As in the Baseplate template, so JumpHeight works.
+    StarterPlayer: bool("CharacterUseJumpPower", false),
+    // The light of the Baseplate template. Without a kind of light, Studio would ask about an old one.
+    Lighting: `<float name="ClockTime">${hour}</float><token name="Technology">3</token>${bool("GlobalShadows", true)}<float name="Brightness">3</float><float name="EnvironmentDiffuseScale">1</float><float name="EnvironmentSpecularScale">1</float><float name="ShadowSoftness">0.2</float><Color3 name="Ambient"><R>0.27</R><G>0.27</G><B>0.27</B></Color3><Color3 name="OutdoorAmbient"><R>0.27</R><G>0.27</G><B>0.27</B></Color3>`,
+  };
   return `<roblox version="4">\n${Object.entries(all)
     .map(([name, items]) =>
-      write(
-        item(name, name, name === "StarterPlayer" ? height : "", ...items),
-        count,
-      ),
+      write(item(name, name, props[name] ?? "", ...items), count),
     )
     .join("")}</roblox>\n`;
 }

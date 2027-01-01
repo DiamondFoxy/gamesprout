@@ -309,7 +309,7 @@ export const coursePhotos = {
   "boss-battle-design": "/learning/tasks/boss-battle-design-3-s2.jpg",
   "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",
   "tilemaps-world-building": "/learning/tasks/tilemaps-world-building-8-s1.jpg",
-  "roblox-studio-starter": photo("roblox", "play"),
+  "roblox-studio-starter": "/learning/tasks/roblox-studio-starter-8-s1.jpg",
   "gamemaker-starter": "/learning/tasks/gamemaker-starter-8-s1.jpg",
   "clickteam-fusion-starter":
     "/learning/tasks/clickteam-fusion-starter-7-s1.jpg",

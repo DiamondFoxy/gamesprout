@@ -6,10 +6,10 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 800   |
-| Recorded task videos                             | 764   |
-| Checked task videos                              | 764   |
-| Tasks without a video                            | 36    |
+| Tasks                                            | 804   |
+| Recorded task videos                             | 780   |
+| Checked task videos                              | 780   |
+| Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
 ## Checked
@@ -382,6 +382,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `tilemaps-world-building-7-s2`: Islands from noise: Woods and treasures (63 s)
 - `tilemaps-world-building-8-s1`: Change and save the world: Cut and build (70 s)
 - `tilemaps-world-building-8-s2`: Change and save the world: Save only what changed (68 s)
+- `roblox-studio-starter-1-s1`: A Green World and a Platform: Your first place (38 s)
+- `roblox-studio-starter-1-s2`: A Green World and a Platform: Your first platform (33 s)
+- `roblox-studio-starter-2-s1`: Steps, Wood and Evening Sun: Steps into the sky (35 s)
+- `roblox-studio-starter-2-s2`: Steps, Wood and Evening Sun: Wood and evening sun (36 s)
+- `roblox-studio-starter-3-s1`: Scripts That Move Things: Your first script (35 s)
+- `roblox-studio-starter-3-s2`: Scripts That Move Things: A platform that moves (40 s)
+- `roblox-studio-starter-4-s1`: Coins to Take: A coin to take (45 s)
+- `roblox-studio-starter-4-s2`: Coins to Take: One script for all coins (49 s)
+- `roblox-studio-starter-5-s1`: Keep Score: The leaderboard (38 s)
+- `roblox-studio-starter-5-s2`: Keep Score: Count each coin once (36 s)
+- `roblox-studio-starter-6-s1`: Lava and a Checkpoint: The floor is lava (47 s)
+- `roblox-studio-starter-6-s2`: Lava and a Checkpoint: A checkpoint (58 s)
+- `roblox-studio-starter-7-s1`: Stars, Sound and Speed: Stars and a sound (49 s)
+- `roblox-studio-starter-7-s2`: Stars, Sound and Speed: A pad that makes fast (38 s)
+- `roblox-studio-starter-8-s1`: The Golden Gate: The golden gate (70 s)
+- `roblox-studio-starter-8-s2`: The Golden Gate: Your whole game (65 s)
 - `gamemaker-starter-1-s1`: A Garden and a Hedgehog: A garden of grass (39 s)
 - `gamemaker-starter-1-s2`: A Garden and a Hedgehog: Pip moves in (34 s)
 - `gamemaker-starter-2-s1`: Walk in All Directions: The first steps (52 s)

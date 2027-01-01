@@ -1,0 +1,153 @@
+{
+  "id": "roblox-studio-starter-8-s2",
+  "kind": "tutorial",
+  "title": "The Golden Gate: Your whole game",
+  "parent": "roblox-studio-starter-8",
+  "order": 2,
+  "what": {
+    "goal": "Add the time to the leaderboard, play everything, and save it.",
+    "why": "One number makes people try again: the time. Nobody asks them to, and they do it all the same.",
+    "result": "A complete small game with a start, a danger and a goal.",
+    "image": "/learning/tasks/roblox-studio-starter-8-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "Time",
+      "breadcrumb": [["Script editor", "Leaderboard", "Time"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/roblox-studio-starter-8-s2-1.jpg",
+      "notes": "Publishing is a step of its own. It needs your account, and a new game stays private until you change that.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/players/leaderboards",
+      "highlight": [
+        {
+          "label": "Until the player wins",
+          "box": [4.3, 54.31, 38.59, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Open the script Leaderboard.",
+          "where": "Explorer ▸ ServerScriptService ▸ Leaderboard",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s2-step1.jpg",
+          "caption": [
+            "One number makes people try again: the time. Open the script Leaderboard."
+          ]
+        },
+        {
+          "action": "Add a second IntValue with the name Time.",
+          "where": "Script editor ▸ Leaderboard",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s2-step2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    local seconds = Instance.new(\"IntValue\")\n    seconds.Name = \"Time\"\n    seconds.Parent = leaderstats"
+          },
+          "caption": ["Add a second column with the name Time."]
+        },
+        {
+          "action": "Count the seconds until the player has won, or has left the game.",
+          "where": "Script editor ▸ Leaderboard",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s2-1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    while player.Parent and not player:GetAttribute(\"Won\") do\n        task.wait(1)\n        seconds.Value += 1"
+          },
+          "highlight": [
+            {
+              "label": "Until the player wins",
+              "box": [4.3, 54.31, 38.59, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press Play, and go the whole way. Write down your time.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s2-2.jpg",
+          "see": "The time stops when the words come.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        },
+        {
+          "action": "Press Stop, and save your game on your computer.",
+          "where": "File ▸ Save to File",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s2-step5.jpg",
+          "caption": [
+            "Save it with File, Save to File. Publishing is a step of its own, for when you want to show it to others."
+          ]
+        }
+      ],
+      "check": "Let two friends play on your computer, and only watch. Then change one thing that was not clear.",
+      "mistakes": [
+        {
+          "problem": "The time goes on after the goal.",
+          "fix": "The attribute has to be called Won in both scripts."
+        },
+        {
+          "problem": "Time stays at 0.",
+          "fix": "The loop has to come after seconds.Parent, and inside of onPlayerAdded."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A player leaves the game while the time is running. What ends the loop?",
+      "options": [
+        "player.Parent is empty then",
+        "The loop never ends",
+        "task.wait notices it"
+      ],
+      "correct": 0,
+      "explanation": "Whoever has left is no longer in Players, so the condition is false.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find Time?",
+      "options": [
+        "Home ▸ Script",
+        "Script editor ▸ Coin ▸ Touched",
+        "Script editor ▸ Leaderboard ▸ Time"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Script editor ▸ Leaderboard ▸ Time. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Open the script Leaderboard.",
+        "Add a second IntValue with the name Time.",
+        "Count the seconds until the player has won, or has left the game.",
+        "Press Play, and go the whole way. Write down your time."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Open the script Leaderboard. 2. Add a second IntValue with the name Time. 3. Count the seconds until the player has won, or has left the game. 4. Press Play, and go the whole way. Write down your time.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-8-s2.zip"
+}

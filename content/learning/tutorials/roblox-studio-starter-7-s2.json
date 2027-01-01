@@ -1,0 +1,156 @@
+{
+  "id": "roblox-studio-starter-7-s2",
+  "kind": "tutorial",
+  "title": "Stars, Sound and Speed: A pad that makes fast",
+  "parent": "roblox-studio-starter-7",
+  "order": 2,
+  "what": {
+    "goal": "Give players three seconds of high speed.",
+    "why": "A gift with an end is more exciting than one that stays. Players plan their way around it.",
+    "result": "A violet pad that everybody wants to use.",
+    "image": "/learning/tasks/roblox-studio-starter-7-s2.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "WalkSpeed",
+      "breadcrumb": [["Script editor", "SpeedPad", "WalkSpeed"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/roblox-studio-starter-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
+      "highlight": [
+        {
+          "label": "SpeedPad",
+          "box": [29.92, 60, 9.14, 7.64]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Click the violet SpeedPad beside the start, and press Script.",
+          "where": "Explorer ▸ SpeedPad ▸ Script",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "SpeedPad",
+              "box": [29.92, 60, 9.14, 7.64]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/roblox-studio-starter-7-s2-2.jpg",
+              "caption": ["Script"]
+            }
+          ]
+        },
+        {
+          "action": "Look for a Humanoid with the usual speed of 16, and give it 40.",
+          "where": "Script editor ▸ SpeedPad",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s2-step2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "pad.Touched:Connect(function(otherPart)\n    local humanoid = otherPart.Parent:FindFirstChildWhichIsA(\"Humanoid\")\n    if humanoid and humanoid.WalkSpeed == 16 then\n        humanoid.WalkSpeed = 40"
+          },
+          "caption": [
+            "WalkSpeed is 16 for everybody at the start. Only whoever is not fast yet gets 40."
+          ]
+        },
+        {
+          "action": "Wait for three seconds, and set it back.",
+          "where": "Script editor ▸ SpeedPad",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "        task.wait(3)\n        humanoid.WalkSpeed = 16\n    end\nend)"
+          },
+          "highlight": [
+            {
+              "label": "Three seconds",
+              "box": [4.3, 34.44, 20.08, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press Play, and run over the pad.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s2-4.jpg",
+          "see": "You run more than twice as fast, and then as usual again.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "Try JumpHeight instead of WalkSpeed, with 7.2 and 20. Now it is a trampoline.",
+      "mistakes": [
+        {
+          "problem": "The speed never goes back.",
+          "fix": "The line after task.wait is missing, or has another number than 16."
+        },
+        {
+          "problem": "It works only once.",
+          "fix": "WalkSpeed has to be exactly 16 again. Look at the last number."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the script ask for WalkSpeed == 16?",
+      "options": [
+        "So the gift does not begin again with each step on the pad",
+        "So that slow players get nothing",
+        "Because 16 is the number of the pad"
+      ],
+      "correct": 0,
+      "explanation": "Touched happens many times. Only the first one counts, until the speed is back.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find WalkSpeed?",
+      "options": [
+        "Script editor ▸ Coin ▸ Touched",
+        "Game view ▸ Leaderboard",
+        "Script editor ▸ SpeedPad ▸ WalkSpeed"
+      ],
+      "correct": 2,
+      "explanation": "Roblox Studio: Script editor ▸ SpeedPad ▸ WalkSpeed. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Click the violet SpeedPad beside the start, and press Script.",
+        "Look for a Humanoid with the usual speed of 16, and give it 40.",
+        "Wait for three seconds, and set it back.",
+        "Press Play, and run over the pad."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Click the violet SpeedPad beside the start, and press Script. 2. Look for a Humanoid with the usual speed of 16, and give it 40. 3. Wait for three seconds, and set it back. 4. Press Play, and run over the pad.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-7-s2.zip"
+}

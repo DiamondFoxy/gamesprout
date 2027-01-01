@@ -60,6 +60,7 @@ const courses: {
     engine: "Clickteam Fusion",
     lessons: 8,
   },
+  { course: "roblox-studio-starter", engine: "Roblox Studio", lessons: 8 },
   { course: "your-first-game-jam", engine: "Godot", lessons: 8, pro: true },
   {
     course: "2d-game-art-animation",

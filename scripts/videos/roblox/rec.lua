@@ -59,7 +59,7 @@ if RunService:IsRunning() then
 		local ended = os.clock() + 12
 		while os.clock() < ended do
 			local away = (goal - root.Position) * Vector3.new(1, 0, 1)
-			if away.Magnitude < 1.2 then
+			if away.Magnitude < 1.2 or humanoid.Health <= 0 then
 				break
 			end
 			humanoid:MoveTo(root.Position + away)
@@ -67,9 +67,55 @@ if RunService:IsRunning() then
 		end
 		humanoid:MoveTo(root.Position)
 	end
+	-- Jumps towards a place, and walks the rest of the way after landing.
+	function acts.hop(x, z)
+		local goal = Vector3.new(x, root.Position.Y, z)
+		-- A jump reaches about 8 studs, so it begins near the edge.
+		local far = os.clock() + 2
+		repeat
+			humanoid:MoveTo(goal)
+			task.wait(0.03)
+		until ((goal - root.Position) * Vector3.new(1, 0, 1)).Magnitude < 9.5 or os.clock() > far
+		humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		local ended = os.clock() + 4
+		task.wait(0.25)
+		while os.clock() < ended do
+			local away = (goal - root.Position) * Vector3.new(1, 0, 1)
+			humanoid:MoveTo(root.Position + away)
+			if humanoid.FloorMaterial ~= Enum.Material.Air and away.Magnitude < 1.5 then
+				break
+			end
+			task.wait(0.03)
+		end
+		humanoid:MoveTo(root.Position)
+	end
+	-- Over the moving platform to the island: waits until it comes, walks along, and jumps on.
+	function acts.ride()
+		local mover = workspace:WaitForChild("Mover")
+		local function near(x)
+			local ended = os.clock() + 8
+			while math.abs(mover.Position.X - x) > 1.5 and os.clock() < ended do
+				task.wait(0.03)
+			end
+		end
+		acts.walk(0, -44)
+		near(0)
+		humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		local ended = os.clock() + 1.6
+		while os.clock() < ended do
+			humanoid:MoveTo(Vector3.new(mover.Position.X, root.Position.Y, -58))
+			task.wait(0.03)
+		end
+		acts.hop(math.clamp(mover.Position.X, -9, 9), -67)
+	end
 	function acts.tab()
 		log("tab")
 		task.wait(1.6)
+	end
+	-- Only some scenes may end in the lava.
+	local fatal = true
+	function acts.dies()
+		fatal = false
 	end
 	function acts.wait(seconds)
 		task.wait(seconds)
@@ -158,6 +204,9 @@ if RunService:IsRunning() then
 	end
 	for _, act in run[3] do
 		local ok, problem = pcall(acts[act[1]], table.unpack(act, 2))
+		if ok and fatal and humanoid.Health <= 0 then
+			ok, problem = false, "the player has died"
+		end
 		if not ok then
 			log("FAIL", act[1], problem)
 			return
@@ -219,6 +268,25 @@ function acts.menu()
 	task.wait(3.6)
 end
 function acts.mark() end
+-- Selects something, and tells where it is in the 3D view.
+function acts.spot(path)
+	local item = find(path)
+	Selection:Set({ item })
+	local camera = workspace.CurrentCamera
+	local low, high = Vector2.new(math.huge, math.huge), Vector2.new(-math.huge, -math.huge)
+	for i = 0, 7 do
+		local corner = Vector3.new(i % 2 - 0.5, (i // 2) % 2 - 0.5, i // 4 - 0.5) * item.Size
+		local point = camera:WorldToViewportPoint(item.CFrame * corner)
+		low = Vector2.new(math.min(low.X, point.X), math.min(low.Y, point.Y))
+		high = Vector2.new(math.max(high.X, point.X), math.max(high.Y, point.Y))
+	end
+	return function()
+		task.wait(1.4)
+	end, HttpService:JSONEncode({ low.X, low.Y, high.X, high.Y, camera.ViewportSize.X })
+end
+function acts.item()
+	task.wait(1)
+end
 function acts.wheel(_, count)
 	task.wait(1 + count * 0.04)
 end
@@ -280,6 +348,55 @@ end
 function acts.set(path, property, value)
 	find(path)[property] = value
 	task.wait(0.5)
+end
+-- Settings one after the other, so that each one can be seen in Properties.
+local function change(item, name, value)
+	if name == "Color" then
+		item.Color = Color3.fromRGB(table.unpack(value))
+	elseif name == "Material" then
+		item.Material = Enum.Material[value]
+	elseif name == "Shape" then
+		item.Shape = Enum.PartType[value]
+	elseif name == "Parent" then
+		item.Parent = nil
+	elseif type(value) == "table" then
+		item[name] = Vector3.new(table.unpack(value))
+	else
+		item[name] = value
+	end
+end
+function acts.props(path, list, pause)
+	local item = find(path)
+	for _, pair in list do
+		change(item, pair[1], pair[2])
+		task.wait(pause or 0.8)
+	end
+end
+-- A copy of something, selected and ready for its own settings
+function acts.copy(path, name)
+	local item = find(path)
+	local copy = item:Clone()
+	copy.Parent = item.Parent
+	if name then
+		copy.Name = name
+	end
+	Selection:Set({ copy })
+	task.wait(0.8)
+end
+-- Where the camera of the editor stands, and what it looks at. It flies there softly.
+function acts.view(x, y, z, tx, ty, tz, seconds)
+	local camera = workspace.CurrentCamera
+	local goal = CFrame.lookAt(Vector3.new(x, y, z), Vector3.new(tx, ty, tz))
+	local from = camera.CFrame
+	local long = seconds or 1
+	for i = 1, math.max(1, math.floor(long * 30)) do
+		local part = i / (long * 30)
+		camera.CFrame = from:Lerp(goal, math.min(1, part * part * (3 - 2 * part)))
+		task.wait(1 / 30)
+	end
+	camera.CFrame = goal
+	camera.Focus = CFrame.new(tx, ty, tz)
+	task.wait(0.3)
 end
 function acts.caret(l, c)
 	local text = document():GetLine(l)
@@ -381,7 +498,7 @@ for i, step in plan.steps do
 	-- A step can wait before it is written down, and go on after it.
 	local entry = "step"
 	local ok, more, extra
-	local waits = step[1] == "say" or step[1] == "line"
+	local waits = step[1] == "say" or step[1] == "line" or step[1] == "spot"
 	if not waits then
 		log(entry, i)
 	end

@@ -1,0 +1,160 @@
+{
+  "id": "roblox-studio-starter-7-s1",
+  "kind": "tutorial",
+  "title": "Stars, Sound and Speed: Stars and a sound",
+  "parent": "roblox-studio-starter-7",
+  "order": 1,
+  "what": {
+    "goal": "Let each coin answer with a small celebration.",
+    "why": "A coin that only disappears is sad. Half a second of light and a tone tell the player: well done.",
+    "result": "Golden stars wherever a coin was.",
+    "image": "/learning/tasks/roblox-studio-starter-7-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "ParticleEmitter",
+      "breadcrumb": [["Script editor", "Coins", "sparkle"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/roblox-studio-starter-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/effects/particle-emitters",
+      "highlight": [
+        {
+          "label": "Play",
+          "box": [7.89, 5.42, 1.72, 3.06]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Open the script Coins, and get Debris. It removes things after a while.",
+          "where": "Script editor ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s1-step1.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Debris = game:GetService(\"Debris\")"
+          },
+          "caption": [
+            "A coin that only disappears is sad. Let it answer with stars and a sound. Debris will tidy up."
+          ]
+        },
+        {
+          "action": "Write sparkle. An Attachment is a place without a body, and a ParticleEmitter on it throws stars.",
+          "where": "Script editor ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s1-step2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local function sparkle(place)\n    local spot = Instance.new(\"Attachment\")\n    spot.Position = place\n    spot.Parent = workspace.Terrain\n\n    local stars = Instance.new(\"ParticleEmitter\")\n    stars.Color = ColorSequence.new(Color3.fromRGB(255, 220, 80))\n    stars.Lifetime = NumberRange.new(0.6)\n    stars.Speed = NumberRange.new(10)\n    stars.SpreadAngle = Vector2.new(180, 180)\n    stars.Rate = 120\n    stars.Parent = spot"
+          },
+          "caption": [
+            "An Attachment is a place without a body. A ParticleEmitter on it throws golden stars in all directions."
+          ]
+        },
+        {
+          "action": "Add a Sound at the same place. After 0.3 seconds the stars stop, and after 2 everything is removed.",
+          "where": "Script editor ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s1-step3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "    local sound = Instance.new(\"Sound\")\n    sound.SoundId = \"rbxasset://sounds/electronicpingshort.wav\"\n    sound.Parent = spot\n    sound:Play()\n\n    task.delay(0.3, function()\n        stars.Enabled = false\n    end)\n    Debris:AddItem(spot, 2)"
+          },
+          "caption": [
+            "A Sound at the same place plays a short tone that every Studio has. After two seconds, all of it is removed."
+          ]
+        },
+        {
+          "action": "Call sparkle before the coin is destroyed, because it still knows its place.",
+          "where": "Script editor ▸ Coins",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s1-step4.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "            player.leaderstats.Coins.Value += 1\n            sparkle(coin.Position)\n            coin:Destroy()"
+          },
+          "caption": [
+            "Call sparkle before the coin goes away, because it still knows its place."
+          ]
+        },
+        {
+          "action": "Press Play, and collect.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/roblox-studio-starter-7-s1-1.jpg",
+          "see": "Stars fly in all directions, and you hear a tone.",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "Change Speed to 30, and Rate to 400. When is it too much?",
+      "mistakes": [
+        {
+          "problem": "I see no stars.",
+          "fix": "stars.Parent has to be the last line about the stars, and spot needs its Parent."
+        },
+        {
+          "problem": "The stars fly for ever.",
+          "fix": "task.delay with stars.Enabled = false is missing."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does Debris remove the spot after two seconds?",
+      "options": [
+        "Otherwise invisible things would pile up",
+        "So that the coin comes back",
+        "So that the sound gets louder"
+      ],
+      "correct": 0,
+      "explanation": "After a hundred coins, there would be a hundred forgotten places with sounds.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find ParticleEmitter?",
+      "options": [
+        "Script editor ▸ Coins ▸ sparkle",
+        "Home ▸ Script",
+        "Script editor ▸ Coin ▸ Touched"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Script editor ▸ Coins ▸ sparkle. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Open the script Coins, and get Debris. It removes things after a while.",
+        "Write sparkle. An Attachment is a place without a body, and a ParticleEmitter on it throws stars.",
+        "Add a Sound at the same place. After 0.3 seconds the stars stop, and after 2 everything is removed.",
+        "Call sparkle before the coin is destroyed, because it still knows its place."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Open the script Coins, and get Debris. It removes things after a while. 2. Write sparkle. An Attachment is a place without a body, and a ParticleEmitter on it throws stars. 3. Add a Sound at the same place. After 0.3 seconds the stars stop, and after 2 everything is removed. 4. Call sparkle before the coin is destroyed, because it still knows its place.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-7-s1.zip"
+}

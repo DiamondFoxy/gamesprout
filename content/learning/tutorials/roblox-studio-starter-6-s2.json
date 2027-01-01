@@ -1,42 +1,40 @@
 {
   "id": "roblox-studio-starter-6-s2",
   "kind": "tutorial",
-  "title": "Add lava and finish the game: Test and improve",
+  "title": "Lava and a Checkpoint: A checkpoint",
   "parent": "roblox-studio-starter-6",
   "order": 2,
   "what": {
-    "goal": "Test your “add lava and play your game” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested add lava and play your game result, plus one improvement you noted.",
-    "image": "/learning/photo/roblox/play.jpg",
+    "goal": "Let players come back to the third platform after they were there.",
+    "why": "Losing everything hurts once, and then people leave. A checkpoint says: what you have done counts.",
+    "result": "A white pad that turns blue, and remembers you.",
+    "image": "/learning/tasks/roblox-studio-starter-6-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 11,
+    "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
     "prerequisites": [
-      "Add lava and finish the game: Add lava and play your game"
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
     ]
   },
   "engines": ["roblox"],
   "where": {
     "roblox": {
       "available": true,
-      "name": "Play",
-      "breadcrumb": [
-        ["Top bar", "Play (F5)"],
-        ["Window", "Output"]
-      ],
-      "panel": "Top bar and game view",
-      "image": "/learning/photo/roblox/play.jpg",
+      "name": "CharacterAdded",
+      "breadcrumb": [["Script editor", "Checkpoint", "CharacterAdded"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/roblox-studio-starter-6-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://create.roblox.com/docs/studio/testing-modes",
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/Player",
       "highlight": [
         {
-          "label": "Game view",
-          "box": [0.3, 0.6, 99.4, 98.6]
+          "label": "Checkpoint",
+          "box": [33.2, 58.47, 11.17, 8.47]
         }
       ]
     }
@@ -45,70 +43,68 @@
     "roblox": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: The lava sends you back to the start pad and your Coins score stays the same.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Look at Platform3. A flat white pad lies on it.",
+          "where": "3D view",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Checkpoint",
+              "box": [33.2, 58.47, 11.17, 8.47]
+            }
+          ]
         },
         {
-          "action": "Start a test run with Top bar ▸ Play (F5).",
+          "action": "Click Checkpoint, and press Script. Remember who was here, and show it with a color.",
+          "where": "Explorer ▸ Checkpoint ▸ Script",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s2-2.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Players = game:GetService(\"Players\")\nlocal checkpoint = script.Parent\nlocal reached = {} -- Who was here already\n\ncheckpoint.Touched:Connect(function(otherPart)\n    local player = Players:GetPlayerFromCharacter(otherPart.Parent)\n    if player then\n        reached[player] = true\n        checkpoint.Color = Color3.fromRGB(80, 200, 255)\n    end\nend)"
+          },
+          "highlight": [
+            {
+              "label": "Script",
+              "box": [52.11, 9.72, 3.2, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "CharacterAdded happens after each new start. Whoever is in the list gets a place above the checkpoint.",
+          "where": "Script editor ▸ Checkpoint",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "Players.PlayerAdded:Connect(function(player)\n    player.CharacterAdded:Connect(function(character)\n        if reached[player] then\n            task.wait(0.1)\n            character:PivotTo(checkpoint.CFrame + Vector3.new(0, 4, 0))"
+          },
+          "highlight": [
+            {
+              "label": "Back to the checkpoint",
+              "box": [4.3, 52.08, 44.77, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Press Play. Touch the pad, jump into the lava, and wait.",
           "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "see": "The game runs and responds to input.",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s2-4.jpg",
+          "see": "You wake up on Platform3.",
           "highlight": [
             {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Top bar and game view",
-          "image": "/learning/photo/roblox/play.jpg",
-          "see": "The lava sends you back to the start pad and your Coins score stays the same.",
-          "highlight": [
-            {
-              "label": "Game view",
-              "box": [0.3, 0.6, 99.4, 98.6]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor ▸ Lava script.",
-          "where": "Script editor ▸ Lava script",
-          "image": "/learning/photo/roblox/script.jpg",
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [0.2, 14.3, 85.4, 82.4]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "highlight": [
-            {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
             }
           ]
         }
       ],
-      "check": "The lava sends you back to the start pad and your Coins score stays the same.",
+      "check": "Ask a friend to play without the checkpoint, and then with it. How long do they play each time?",
       "mistakes": [
         {
-          "problem": "You can walk on the lava and nothing happens.",
-          "fix": "The script must be inside Lava, and the last line must connect lava.Touched to onTouched."
+          "problem": "I still begin at the start.",
+          "fix": "Did the pad turn blue? If not, you have not touched it. Walk over its middle."
         },
         {
-          "problem": "Your character jumps over the lava without touching it.",
-          "fix": "Make the lava wider or longer with Size."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "I fall through the platform when I come back.",
+          "fix": "Make the 4 in Vector3.new(0, 4, 0) a little larger."
         }
       ]
     }
@@ -116,41 +112,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Roblox Studio, what should you see when “add lava and play your game” works?",
+      "prompt": "Where does a good checkpoint stand?",
       "options": [
-        "You can walk on the lava and nothing happens.",
-        "The lava sends you back to the start pad and your Coins score stays the same.",
-        "Your character stands on the start pad and can walk on the coloured ground."
+        "Behind a hard part",
+        "Directly beside the start",
+        "Only at the very end"
       ],
-      "correct": 1,
-      "explanation": "Expected result: The lava sends you back to the start pad and your Coins score stays the same.",
-      "review": 3
+      "correct": 0,
+      "explanation": "It rewards something that was difficult, and saves the way before it.",
+      "review": 1
     },
     {
       "type": "location",
-      "prompt": "In Roblox Studio, where do you start a test run?",
+      "prompt": "In Roblox Studio, where do you find CharacterAdded?",
       "options": [
-        "File ▸ Save to File",
-        "Top bar ▸ Play (F5)",
-        "Explorer ▸ ServerScriptService"
+        "Game view ▸ Leaderboard",
+        "Script editor ▸ Coins ▸ sparkle",
+        "Script editor ▸ Checkpoint ▸ CharacterAdded"
       ],
-      "correct": 1,
-      "explanation": "Roblox Studio: Top bar ▸ Play (F5) (Play).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Roblox Studio: Script editor ▸ Checkpoint ▸ CharacterAdded. It is in the Script editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Roblox Studio steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Look at Platform3. A flat white pad lies on it.",
+        "Click Checkpoint, and press Script. Remember who was here, and show it with a color.",
+        "CharacterAdded happens after each new start. Whoever is in the list gets a place above the checkpoint.",
+        "Press Play. Touch the pad, jump into the lava, and wait."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Roblox Studio: 1. Look at Platform3. A flat white pad lies on it. 2. Click Checkpoint, and press Script. Remember who was here, and show it with a color. 3. CharacterAdded happens after each new start. Whoever is in the list gets a place above the checkpoint. 4. Press Play. Touch the pad, jump into the lava, and wait.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-6-s2.zip"
 }

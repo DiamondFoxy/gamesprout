@@ -1,13 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openArabic } from "./open-arabic";
 import { signInAs } from "./sign-in";
 
 const goals = [
-  "Open Roblox Studio, make a place from the Baseplate template and walk around in it.",
-  "Add three parts, set their size and position, and anchor them so they stay in the air.",
-  "Write a script that prints a message and changes the colour of Platform1 every second.",
-  "Make a gold coin that disappears when a player touches it.",
-  "Show a Coins score for each player and add one point for every coin.",
-  "Add lava that sends the player back to the start, then test the whole game.",
+  "Open a place, make its floor green, and walk around in it.",
+  "Copy your platform two times, and make a way out of it.",
+  "Write a script that prints a message, and lets a platform change its color.",
+  "Make a golden ball that disappears when a player touches it.",
+  "Show the coins of each player in the list at the top right.",
+  "Let players begin again when they fall.",
+  "Let each coin answer with a small celebration.",
+  "Let players win when they bring five coins to the gate.",
 ];
 const menu = (page: Page) =>
   page.getByRole("navigation", { name: "Task sections" });
@@ -37,7 +40,7 @@ for (const role of ["guest", "free", "admin"] as const)
           fullPage: true,
         });
       await page.locator(".task-steps input").first().check();
-      await expect(menu(page)).toContainText(/1\/[67]|1\/5/);
+      await expect(menu(page)).toContainText(/1\/[3-9]/);
     }
     // Saving is grouped for half a second before it is written.
     await page.waitForTimeout(700);
@@ -61,13 +64,15 @@ test("a learner finds the course, passes a lesson and keeps the pass", async ({
     0,
   );
   await page.goto("/#/lesson/roblox-studio-starter-4?step=1");
-  await expect(page.getByText("Luau", { exact: true })).toBeVisible();
-  await expect(page.locator(".task-code code")).toContainText(
-    "coin.Touched:Connect(onTouched)",
+  await expect(page.getByText("Luau", { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".task-code code").first()).toContainText(
+    "coin.Touched:Connect(",
   );
   await page.getByRole("button", { name: "I've done it" }).click();
-  await page.getByLabel("The coin", { exact: true }).check();
-  await page.getByLabel("Explorer ▸ Coin ▸ ⊕ ▸ Script").check();
+  await page.getByLabel("Other things can touch the coin, too").check();
+  await page
+    .getByLabel("Script editor ▸ Coin ▸ Touched", { exact: true })
+    .check();
   await page.getByRole("button", { name: "Check answers" }).click();
   await expect(page.getByText(/[23] of 3 correct/)).toBeVisible();
   await page.waitForTimeout(700);
@@ -112,12 +117,40 @@ test("the main search finds the course and opens a lesson", async ({
   await expect(
     dialog.getByRole("option", { name: /Roblox Studio Starter/ }).first(),
   ).toBeVisible();
-  await field.fill("Add lava and finish the game");
+  await field.fill("Lava and a Checkpoint");
   await dialog
-    .getByRole("option", { name: /Add lava/ })
+    .getByRole("option", { name: /Lava and a Checkpoint/ })
     .first()
     .click();
   await expect(page).toHaveURL(/lesson\/roblox-studio-starter-/);
+});
+
+for (const [words, title] of [
+  ["floor lava", "The floor is lava"],
+  ["golden gate", "The golden gate"],
+])
+  test("search finds “" + title + "” with: " + words, async ({ page }) => {
+    await page.goto("/#/");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("combobox").fill(words);
+    await expect(
+      dialog.getByRole("option", { name: new RegExp(title) }).first(),
+    ).toBeVisible();
+  });
+
+test("the course shows its parts", async ({ page }) => {
+  await page.goto("/#/paths/roblox-studio-starter");
+  for (const name of [
+    "A place made of parts",
+    "Effects, a goal and your whole game",
+  ])
+    await expect(page.locator("main")).toContainText(name);
+});
+
+test("the course opens in Arabic", async ({ page }) => {
+  await openArabic(page, "/paths/roblox-studio-starter");
+  await expect(page.locator("main")).toContainText("Roblox Studio Starter");
 });
 
 test.describe("first guide", () => {

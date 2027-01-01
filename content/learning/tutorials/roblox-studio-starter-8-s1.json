@@ -1,0 +1,170 @@
+{
+  "id": "roblox-studio-starter-8-s1",
+  "kind": "tutorial",
+  "title": "The Golden Gate: The golden gate",
+  "parent": "roblox-studio-starter-8",
+  "order": 1,
+  "what": {
+    "goal": "Let players win when they bring five coins to the gate.",
+    "why": "A goal turns a way into a game. And the five coins make sure that nobody runs past everything.",
+    "result": "You made it! on the screen of the winner.",
+    "image": "/learning/tasks/roblox-studio-starter-8-s1.jpg",
+    "difficulty": "Beginner",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
+  },
+  "engines": ["roblox"],
+  "where": {
+    "roblox": {
+      "available": true,
+      "name": "SetAttribute",
+      "breadcrumb": [["Script editor", "Gate", "SetAttribute"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/roblox-studio-starter-8-s1-1.jpg",
+      "notes": "The server decides who has won, and the computer of the player only shows it. So nobody can cheat here.",
+      "verified": true,
+      "docs": "https://create.roblox.com/docs/studio/properties",
+      "highlight": [
+        {
+          "label": "Gate",
+          "box": [35.16, 52.78, 7.58, 16.53]
+        }
+      ]
+    }
+  },
+  "how": {
+    "roblox": {
+      "steps": [
+        {
+          "action": "Look at the island. Click the golden Gate, and press Script.",
+          "where": "Explorer ▸ Gate ▸ Script",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Gate",
+              "box": [35.16, 52.78, 7.58, 16.53]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/roblox-studio-starter-8-s1-2.jpg",
+              "caption": ["Script"]
+            }
+          ]
+        },
+        {
+          "action": "Whoever has at least five coins gets an attribute with the name Won.",
+          "where": "Script editor ▸ Gate",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s1-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local Players = game:GetService(\"Players\")\nlocal gate = script.Parent\n\ngate.Touched:Connect(function(otherPart)\n    local player = Players:GetPlayerFromCharacter(otherPart.Parent)\n    if player and player.leaderstats.Coins.Value >= 5 then\n        player:SetAttribute(\"Won\", true)\n    end\nend)"
+          },
+          "highlight": [
+            {
+              "label": "Five coins",
+              "box": [4.3, 32.22, 36.8, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Open StarterGui and Finish in the Explorer. Point at Words, press ⊕, and choose LocalScript. It runs on the computer of each player.",
+          "where": "Explorer ▸ StarterGui ▸ Finish ▸ Words ▸ LocalScript",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s1-4.jpg",
+          "highlight": [
+            {
+              "label": "StarterGui",
+              "box": [78.05, 46.81, 20.39, 2.64]
+            }
+          ]
+        },
+        {
+          "action": "Wait until Won changes, and then show the words.",
+          "where": "Script editor ▸ Words",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s1-5.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local player = game:GetService(\"Players\").LocalPlayer\nlocal label = script.Parent\n\nplayer:GetAttributeChangedSignal(\"Won\"):Connect(function()\n    label.Visible = true\nend)"
+          },
+          "highlight": [
+            {
+              "label": "Show the words",
+              "box": [4.3, 27.92, 36.8, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press Play. Take all five coins, and go through the gate.",
+          "where": "Top bar ▸ Play (F5)",
+          "image": "/learning/photo/roblox/roblox-studio-starter-8-s1-6.jpg",
+          "see": "You made it!",
+          "highlight": [
+            {
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
+            }
+          ]
+        }
+      ],
+      "check": "Go to the gate with only four coins. Nothing may happen.",
+      "mistakes": [
+        {
+          "problem": "The words never come.",
+          "fix": "Count your coins. The fifth one is on the island, on the right."
+        },
+        {
+          "problem": "The words are there from the start.",
+          "fix": "Select Words, and switch Visible off."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the text shown by a LocalScript?",
+      "options": [
+        "Each player has a screen of their own",
+        "Scripts cannot write texts",
+        "It is faster to type"
+      ],
+      "correct": 0,
+      "explanation": "Only the winner should see the words, and not everybody in the game.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Roblox Studio, where do you find SetAttribute?",
+      "options": [
+        "Script editor ▸ Gate ▸ SetAttribute",
+        "Properties ▸ Transform ▸ Position",
+        "Home ▸ Script"
+      ],
+      "correct": 0,
+      "explanation": "Roblox Studio: Script editor ▸ Gate ▸ SetAttribute. It is in the Script editor.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Roblox Studio steps in order.",
+      "options": [
+        "Look at the island. Click the golden Gate, and press Script.",
+        "Whoever has at least five coins gets an attribute with the name Won.",
+        "Open StarterGui and Finish in the Explorer. Point at Words, press ⊕, and choose LocalScript. It runs on the computer of each player.",
+        "Wait until Won changes, and then show the words."
+      ],
+      "correct": 0,
+      "explanation": "In Roblox Studio: 1. Look at the island. Click the golden Gate, and press Script. 2. Whoever has at least five coins gets an attribute with the name Won. 3. Open StarterGui and Finish in the Explorer. Point at Words, press ⊕, and choose LocalScript. It runs on the computer of each player. 4. Wait until Won changes, and then show the words.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-8-s1.zip"
+}

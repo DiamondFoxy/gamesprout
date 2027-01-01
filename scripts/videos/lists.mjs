@@ -8,5 +8,9 @@ export const readList = (file) =>
   fs.existsSync(file)
     ? JSON.parse(patiently(() => fs.readFileSync(file, "utf8")))
     : {};
-export const writeList = (file, list) =>
-  patiently(() => fs.writeFileSync(file, JSON.stringify(list, null, 2) + "\n"));
+/** In one step, so that a build never reads half of a list. */
+export const writeList = (file, list) => {
+  const next = `${file}.${process.pid}.new`;
+  fs.writeFileSync(next, JSON.stringify(list, null, 2) + "\n");
+  patiently(() => fs.renameSync(next, file));
+};

@@ -49,6 +49,7 @@ import audacity from "./tutorials-audacity.mjs";
 import planning from "./tutorials-planning.mjs";
 import firstGame from "./tutorials-first-game.mjs";
 import luau from "./tutorials-luau.mjs";
+import roblox from "./tutorials-roblox.mjs";
 import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
@@ -155,7 +156,7 @@ export const media = {
     ...animation,
     ...props,
   }),
-  ...mediaOfVideos("roblox", luau),
+  ...mediaOfVideos("roblox", { ...luau, ...roblox }),
   ...mediaOfVideos("blender", {
     ...blender,
     ...characters,

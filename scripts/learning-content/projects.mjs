@@ -11,6 +11,7 @@ import {
 import { strToU8, zipSync } from "fflate";
 import * as c from "./gdscript-code.mjs";
 import { luauPlaces } from "./luau-projects.mjs";
+import { starterPlaces } from "./roblox-starter.mjs";
 import { filesOf, hdr, projects as light2d } from "./light-2d.mjs";
 import * as hitboxes from "./hitboxes.mjs";
 import * as sound from "./sound.mjs";
@@ -237,12 +238,16 @@ for (const task of planning.tasks)
     ...planning.filesFor(task),
     use: use.planner,
   };
-for (const [task, { start, finished }] of Object.entries(luauPlaces))
-  tasks["luau-for-beginners-" + task] = {
-    start: { "game.rbxlx": start },
-    finished: { "game.rbxlx": finished },
-    use: use.roblox,
-  };
+for (const [course, places] of [
+  ["luau-for-beginners", luauPlaces],
+  ["roblox-studio-starter", starterPlaces],
+])
+  for (const [task, { start, finished }] of Object.entries(places))
+    tasks[`${course}-${task}`] = {
+      start: { "game.rbxlx": start },
+      finished: { "game.rbxlx": finished },
+      use: use.roblox,
+    };
 for (const course of ["unity-2d-starter-path", "unity-3d-third-person-game"])
   for (const [task, project] of Object.entries(stepProjects("unity", course)))
     tasks[`${course}-${task}`] = { ...project, use: use.unity };

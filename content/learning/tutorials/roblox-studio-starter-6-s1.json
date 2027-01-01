@@ -1,40 +1,40 @@
 {
   "id": "roblox-studio-starter-6-s1",
   "kind": "tutorial",
-  "title": "Add lava and finish the game: Add lava and play your game",
+  "title": "Lava and a Checkpoint: The floor is lava",
   "parent": "roblox-studio-starter-6",
   "order": 1,
   "what": {
-    "goal": "Add lava that sends the player back to the start, then test the whole game.",
-    "why": "A game needs something that can go wrong. Testing everything together also shows problems you can’t see when you test one part at a time.",
-    "result": "A small game with platforms, coins, a score and lava behind the last platform.",
-    "image": "/learning/photo/roblox/play.jpg",
+    "goal": "Let players begin again when they fall.",
+    "why": "Without a danger, nobody has to be careful. With lava below, the same jump suddenly makes your heart beat.",
+    "result": "A glowing red field under your way.",
+    "image": "/learning/tasks/roblox-studio-starter-6-s1.jpg",
     "difficulty": "Beginner",
     "minutes": 16,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Keep score"]
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
   },
   "engines": ["roblox"],
   "where": {
     "roblox": {
       "available": true,
-      "name": "Lava script",
-      "breadcrumb": [
-        ["Home", "Part"],
-        ["Explorer", "Lava", "⊕", "Script"]
-      ],
-      "panel": "3D viewport",
-      "image": "/learning/photo/roblox/overview.jpg",
-      "notes": "A Humanoid is the part of a character that holds its health. Sharing the game is optional: File ▸ Publish needs your Roblox account, and a new game stays private until you change that.",
+      "name": "Neon",
+      "breadcrumb": [["Properties", "Appearance", "Material"]],
+      "panel": "Properties",
+      "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-1.jpg",
+      "notes": "",
       "verified": true,
-      "docs": "https://create.roblox.com/docs/tutorials/curriculums/core/building/create-player-hazards",
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
       "highlight": [
         {
-          "label": "3D viewport",
-          "box": [0.2, 14.3, 85.4, 82.4]
+          "label": "Part",
+          "box": [35.86, 9.72, 3.2, 7.22]
         }
       ]
     }
@@ -43,98 +43,100 @@
     "roblox": {
       "steps": [
         {
-          "action": "Add a block.",
+          "action": "Add a part, call it Lava, and anchor it.",
           "where": "Home ▸ Part",
-          "image": "/learning/photo/roblox/overview.jpg",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-1.jpg",
           "highlight": [
             {
-              "label": "Home tab",
-              "box": [0.2, 6.2, 62, 5.2]
+              "label": "Part",
+              "box": [35.86, 9.72, 3.2, 7.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-2.jpg",
+              "caption": ["Name"]
             }
           ]
         },
         {
-          "action": "Change Name to Lava, set Size to 40, 0.5, 14 and Position to 0, 0.25, -56.",
-          "where": "Properties ▸ Name, Size and Position",
-          "image": "/learning/photo/roblox/properties.jpg",
-          "see": "A wide flat block behind Platform3.",
+          "action": "Set Size to 60, 0.5, 84, and Position to 0, 0.25, -54.",
+          "where": "Properties ▸ Size and Position",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-3.jpg",
           "highlight": [
             {
-              "label": "Properties",
-              "box": [85.8, 80.2, 14, 16.6]
+              "label": "Size",
+              "box": [77.89, 81.25, 20.7, 2.92]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-4.jpg",
+              "caption": ["Position"]
             }
           ]
         },
         {
-          "action": "Turn on Anchored and choose a red in Color.",
-          "where": "Properties ▸ Anchored and Color",
-          "image": "/learning/photo/roblox/properties.jpg",
+          "action": "Choose a red Color, and the Material Neon.",
+          "where": "Properties ▸ Material",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-5.jpg",
+          "see": "The field glows.",
           "highlight": [
             {
-              "label": "Properties",
-              "box": [85.8, 80.2, 14, 16.6]
+              "label": "Color",
+              "box": [77.89, 34.31, 20.7, 3.33]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-6.jpg",
+              "caption": ["Material"]
             }
           ]
         },
         {
-          "action": "Point at Lava, press ⊕ and choose Script.",
-          "where": "Explorer ▸ Lava ▸ ⊕ ▸ Script",
-          "image": "/learning/photo/roblox/insert.jpg",
-          "highlight": [
-            {
-              "label": "Press ⊕, then Script",
-              "box": [66.9, 29, 22.8, 13]
-            }
-          ]
-        },
-        {
-          "action": "Delete the example line and type this code.",
-          "where": "Script editor ▸ Lava script",
-          "image": "/learning/photo/roblox/script.jpg",
+          "action": "Press Script, and write this. A Humanoid is the part of a character that has health.",
+          "where": "Explorer ▸ Lava ▸ Script",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-7.jpg",
           "code": {
             "lang": "luau",
-            "text": "local Players = game:GetService(\"Players\")\nlocal lava = script.Parent\n\nlocal function onTouched(otherPart)\n    local character = otherPart.Parent\n    local player = Players:GetPlayerFromCharacter(character)\n    local humanoid = player and character:FindFirstChildWhichIsA(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n    end\nend\n\nlava.Touched:Connect(onTouched)"
+            "text": "local lava = script.Parent\n\nlava.Touched:Connect(function(otherPart)\n    local humanoid = otherPart.Parent:FindFirstChildWhichIsA(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n    end\nend)"
           },
           "highlight": [
             {
-              "label": "Script editor",
-              "box": [0.2, 14.3, 85.4, 82.4]
+              "label": "Script",
+              "box": [52.11, 9.72, 3.2, 7.22]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-8.jpg",
+              "caption": ["Health"]
             }
           ]
         },
         {
-          "action": "Press Play. Collect every coin, climb the platforms and then step on the lava.",
+          "action": "Press Play, and step on it once.",
           "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "see": "Your character falls apart and comes back on the start pad a few seconds later.",
+          "image": "/learning/photo/roblox/roblox-studio-starter-6-s1-9.jpg",
+          "see": "Your character falls apart, and comes back on the pad.",
           "highlight": [
             {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
-            }
-          ]
-        },
-        {
-          "action": "Press Stop and save your game.",
-          "where": "File ▸ Save to File",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "highlight": [
-            {
-              "label": "File menu",
-              "box": [1.6, 0.4, 2, 2.4]
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
             }
           ]
         }
       ],
-      "check": "The lava sends you back to the start pad and your Coins score stays the same.",
+      "check": "Play three rounds. Where do you fall most often? This is where your way is too hard, or just right.",
       "mistakes": [
         {
-          "problem": "You can walk on the lava and nothing happens.",
-          "fix": "The script must be inside Lava, and the last line must connect lava.Touched to onTouched."
+          "problem": "I can walk on the lava.",
+          "fix": "The script has to lie inside of Lava. Look in the Explorer."
         },
         {
-          "problem": "Your character jumps over the lava without touching it.",
-          "fix": "Make the lava wider or longer with Size."
+          "problem": "I die on the start pad.",
+          "fix": "The lava is too long, or lies too far in front. Look at Size and Position."
         }
       ]
     }
@@ -142,41 +144,42 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "What does humanoid.Health = 0 do?",
+      "prompt": "What happens when Health of a Humanoid becomes 0?",
       "options": [
-        "The character is out of health and starts again",
-        "The lava disappears",
-        "The score goes back to 0"
+        "The character falls apart, and begins again",
+        "The player has to leave the game",
+        "The lava disappears"
       ],
       "correct": 0,
-      "explanation": "A character with no health falls apart. Roblox then puts the player back at the start pad.",
-      "review": 5
+      "explanation": "After a few seconds, Roblox puts a new character on the start pad.",
+      "review": 4
     },
     {
       "type": "location",
-      "prompt": "In Roblox Studio, where do you find Lava script?",
+      "prompt": "In Roblox Studio, where do you find Neon?",
       "options": [
-        "Explorer ▸ Lava ▸ ⊕ ▸ Script",
-        "Window ▸ Explorer",
-        "Home ▸ Part"
+        "Properties ▸ Appearance ▸ Material",
+        "Script editor ▸ Coin ▸ Touched",
+        "Game view ▸ Leaderboard"
       ],
       "correct": 0,
-      "explanation": "Roblox Studio: Explorer ▸ Lava ▸ ⊕ ▸ Script. It is in the 3D viewport.",
+      "explanation": "Roblox Studio: Properties ▸ Appearance ▸ Material. It is in the Properties.",
       "review": 0
     },
     {
       "type": "order",
       "prompt": "Put these Roblox Studio steps in order.",
       "options": [
-        "Add a block.",
-        "Change Name to Lava, set Size to 40, 0.5, 14 and Position to 0, 0.25, -56.",
-        "Turn on Anchored and choose a red in Color.",
-        "Point at Lava, press ⊕ and choose Script."
+        "Add a part, call it Lava, and anchor it.",
+        "Set Size to 60, 0.5, 84, and Position to 0, 0.25, -54.",
+        "Choose a red Color, and the Material Neon.",
+        "Press Script, and write this. A Humanoid is the part of a character that has health."
       ],
       "correct": 0,
-      "explanation": "In Roblox Studio: 1. Add a block. 2. Change Name to Lava, set Size to 40, 0.5, 14 and Position to 0, 0.25, -56. 3. Turn on Anchored and choose a red in Color. 4. Point at Lava, press ⊕ and choose Script.",
+      "explanation": "In Roblox Studio: 1. Add a part, call it Lava, and anchor it. 2. Set Size to 60, 0.5, 84, and Position to 0, 0.25, -54. 3. Choose a red Color, and the Material Neon. 4. Press Script, and write this. A Humanoid is the part of a character that has health.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-6-s1.zip"
 }

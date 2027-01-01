@@ -1,40 +1,40 @@
 {
   "id": "roblox-studio-starter-3-s2",
   "kind": "tutorial",
-  "title": "Your first script: Test and improve",
+  "title": "Scripts That Move Things: A platform that moves",
   "parent": "roblox-studio-starter-3",
   "order": 2,
   "what": {
-    "goal": "Test your “make a platform change colour” result and improve one thing.",
-    "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
-    "result": "A tested make a platform change colour result, plus one improvement you noted.",
-    "image": "/learning/photo/roblox/play.jpg",
+    "goal": "Let the blue platform go to and fro.",
+    "why": "Things that move ask the player for the right moment. So one moving platform makes more game than ten that stand still.",
+    "result": "A way to the island, for those who can wait.",
+    "image": "/learning/tasks/roblox-studio-starter-3-s2.jpg",
     "difficulty": "Beginner",
-    "minutes": 7,
+    "minutes": 11,
     "reward": {
       "xp": 15,
       "gems": 2
     },
-    "prerequisites": ["Your first script: Make a platform change colour"]
+    "prerequisites": [
+      "Roblox Studio for Windows or Mac, and the place of this task. You can download it above the steps",
+      "A Roblox account to sign in to Studio. It is free, and nothing is published in this course"
+    ]
   },
   "engines": ["roblox"],
   "where": {
     "roblox": {
       "available": true,
-      "name": "Play",
-      "breadcrumb": [
-        ["Top bar", "Play (F5)"],
-        ["Window", "Output"]
-      ],
-      "panel": "Top bar and game view",
-      "image": "/learning/photo/roblox/play.jpg",
+      "name": "TweenService",
+      "breadcrumb": [["Script editor", "Mover", "TweenService"]],
+      "panel": "Script editor",
+      "image": "/learning/photo/roblox/roblox-studio-starter-3-s2-1.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://create.roblox.com/docs/studio/testing-modes",
+      "docs": "https://create.roblox.com/docs/reference/engine/classes/TweenService",
       "highlight": [
         {
-          "label": "Game view",
-          "box": [0.3, 0.6, 99.4, 98.6]
+          "label": "Mover",
+          "box": [29.84, 56.11, 8.52, 6.94]
         }
       ]
     }
@@ -43,70 +43,79 @@
     "roblox": {
       "steps": [
         {
-          "action": "Write one sentence about what you expect to see: Output shows “Hello from my first script” and Platform1 changes colour every second.",
-          "where": "Your notes",
-          "image": ""
+          "action": "Look behind Platform3. The blue Mover and an island are there already.",
+          "where": "3D view",
+          "image": "/learning/photo/roblox/roblox-studio-starter-3-s2-step1.jpg",
+          "caption": [
+            "Behind the third platform, two new parts are waiting: the blue Mover and an island that is too far away."
+          ]
         },
         {
-          "action": "Start a test run with Top bar ▸ Play (F5).",
+          "action": "Click Mover, and press Script. This script lies inside of the part.",
+          "where": "Explorer ▸ Mover ▸ Script",
+          "image": "/learning/photo/roblox/roblox-studio-starter-3-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Mover",
+              "box": [29.84, 56.11, 8.52, 6.94]
+            }
+          ],
+          "more": [
+            {
+              "image": "/learning/photo/roblox/roblox-studio-starter-3-s2-2.jpg",
+              "caption": ["Script"]
+            }
+          ]
+        },
+        {
+          "action": "Get TweenService. script.Parent is the part that the script lies in.",
+          "where": "Script editor ▸ Mover",
+          "image": "/learning/photo/roblox/roblox-studio-starter-3-s2-step3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "local TweenService = game:GetService(\"TweenService\")\nlocal mover = script.Parent"
+          },
+          "caption": [
+            "TweenService moves things softly. script.Parent is the part that the script lies in."
+          ]
+        },
+        {
+          "action": "Write down the time and the goal, and start it. -1 repeats it for ever, and true brings it back.",
+          "where": "Script editor ▸ Mover",
+          "image": "/learning/photo/roblox/roblox-studio-starter-3-s2-3.jpg",
+          "code": {
+            "lang": "luau",
+            "text": "-- 3 seconds, softly, again and again, and back the same way\nlocal info = TweenInfo.new(3, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)\nlocal goal = { Position = mover.Position + Vector3.new(16, 0, 0) }\n\nTweenService:Create(mover, info, goal):Play()"
+          },
+          "highlight": [
+            {
+              "label": "Time and goal",
+              "box": [4.3, 30, 56.56, 5.14]
+            }
+          ]
+        },
+        {
+          "action": "Press Play, and watch it. Then try to get over to the island.",
           "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "see": "The game runs and responds to input.",
+          "image": "/learning/photo/roblox/roblox-studio-starter-3-s2-4.jpg",
+          "see": "It slides to the right and back, and slows down at both ends.",
           "highlight": [
             {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
-            }
-          ]
-        },
-        {
-          "action": "Repeat the action from the previous task and watch the result.",
-          "where": "Top bar and game view",
-          "image": "/learning/photo/roblox/play.jpg",
-          "see": "Output shows “Hello from my first script” and Platform1 changes colour every second.",
-          "highlight": [
-            {
-              "label": "Game view",
-              "box": [0.3, 0.6, 99.4, 98.6]
-            }
-          ]
-        },
-        {
-          "action": "Stop the run and change one value you set in the previous task, in Script editor.",
-          "where": "Script editor",
-          "image": "/learning/photo/roblox/script.jpg",
-          "highlight": [
-            {
-              "label": "Script editor",
-              "box": [0.2, 14.3, 85.4, 82.4]
-            }
-          ]
-        },
-        {
-          "action": "Run it again and write down what changed. Keep the version that plays better.",
-          "where": "Top bar ▸ Play (F5)",
-          "image": "/learning/photo/roblox/overview.jpg",
-          "highlight": [
-            {
-              "label": "Play and Stop",
-              "box": [4.8, 3, 5.2, 3.4]
+              "label": "Play",
+              "box": [7.89, 5.42, 1.72, 3.06]
             }
           ]
         }
       ],
-      "check": "Output shows “Hello from my first script” and Platform1 changes colour every second.",
+      "check": "Change Sine to Linear, and to Bounce. Which one can a player read best?",
       "mistakes": [
         {
-          "problem": "Output says “Infinite yield possible” and names Platform1.",
-          "fix": "The script can’t find the platform. Give the part the exact name Platform1, with a capital P and no space."
+          "problem": "I slide off the platform.",
+          "fix": "It does not carry you. Walk along with it, and jump in the middle."
         },
         {
-          "problem": "Studio stops responding when the test starts.",
-          "fix": "A loop without task.wait never pauses. Check that both task.wait(1) lines are inside the loop."
-        },
-        {
-          "problem": "You changed several things at once and can’t tell which change helped.",
-          "fix": "Undo back to the working version and change one value per run."
+          "problem": "Nothing moves.",
+          "fix": "The script has to lie inside of Mover. Look in the Explorer, and drag it there."
         }
       ]
     }
@@ -114,41 +123,38 @@
   "questions": [
     {
       "type": "choice",
-      "prompt": "In Roblox Studio, what should you see when “make a platform change colour” works?",
-      "options": [
-        "Output says “Infinite yield possible” and names Platform1.",
-        "Output shows “Hello from my first script” and Platform1 changes colour every second.",
-        "The coin disappears and Output shows “Coin collected”."
-      ],
-      "correct": 1,
-      "explanation": "Expected result: Output shows “Hello from my first script” and Platform1 changes colour every second.",
+      "prompt": "A script lies inside of the part Door. What is script.Parent?",
+      "options": ["The part Door", "The player", "The whole workspace"],
+      "correct": 0,
+      "explanation": "Parent is whatever is one step above in the Explorer.",
       "review": 3
     },
     {
       "type": "location",
-      "prompt": "In Roblox Studio, where do you start a test run?",
+      "prompt": "In Roblox Studio, where do you find TweenService?",
       "options": [
-        "Top bar ▸ Play (F5)",
-        "File ▸ Save to File",
-        "Explorer ▸ ServerScriptService"
+        "Top bar ▸ Home ▸ Script",
+        "Explorer ▸ ServerScriptService ▸ Main",
+        "Script editor ▸ Mover ▸ TweenService"
       ],
-      "correct": 0,
-      "explanation": "Roblox Studio: Top bar ▸ Play (F5) (Play).",
-      "review": 2
+      "correct": 2,
+      "explanation": "Roblox Studio: Script editor ▸ Mover ▸ TweenService. It is in the Script editor.",
+      "review": 0
     },
     {
       "type": "order",
-      "prompt": "Put the testing routine in order.",
+      "prompt": "Put these Roblox Studio steps in order.",
       "options": [
-        "Write what you expect to see",
-        "Start a test run",
-        "Compare the result with what you expected",
-        "Change one value and run again"
+        "Look behind Platform3. The blue Mover and an island are there already.",
+        "Click Mover, and press Script. This script lies inside of the part.",
+        "Get TweenService. script.Parent is the part that the script lies in.",
+        "Write down the time and the goal, and start it. -1 repeats it for ever, and true brings it back."
       ],
       "correct": 0,
-      "explanation": "Expect, run, compare, then change one value. Changing one value per run shows which change made the difference.",
+      "explanation": "In Roblox Studio: 1. Look behind Platform3. The blue Mover and an island are there already. 2. Click Mover, and press Script. This script lies inside of the part. 3. Get TweenService. script.Parent is the part that the script lies in. 4. Write down the time and the goal, and start it. -1 repeats it for ever, and true brings it back.",
       "review": 1
     }
   ],
-  "links": []
+  "links": [],
+  "project": "/learning/files/roblox-studio-starter-3-s2.zip"
 }
