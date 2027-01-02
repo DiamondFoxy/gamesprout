@@ -2,17 +2,17 @@
 
 Run on 1 January 2027, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and an RTX 5070 Ti.
 
-| Check                                 | Result                                                                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                    |
-| Unit tests (Vitest)                   | 1,520 passed                                                                                                                                            |
-| Rust tests                            | 65 passed                                                                                                                                               |
-| Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                             |
-| Browser tests, desktop and phone size | 1,770 passed. 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
-| Relay tests                           | 5 passed                                                                                                                                                |
-| Lesson structure check                | Pass                                                                                                                                                    |
-| Search for the right guide            | 25 of 25                                                                                                                                                |
-| Secret scan of the web build          | Nothing found                                                                                                                                           |
+| Check                                 | Result                                                                                                                                                                                                       |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TypeScript, ESLint, Prettier          | Pass                                                                                                                                                                                                         |
+| Unit tests (Vitest)                   | 1,656 passed                                                                                                                                                                                                 |
+| Rust tests                            | 65 passed                                                                                                                                                                                                    |
+| Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                                                                                  |
+| Browser tests, desktop and phone size | 1,938 passed (one of them only when repeated, see checkpoint 104). 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Relay tests                           | 5 passed                                                                                                                                                                                                     |
+| Lesson structure check                | Pass                                                                                                                                                                                                         |
+| Search for the right guide            | 25 of 25                                                                                                                                                                                                     |
+| Secret scan of the web build          | Nothing found                                                                                                                                                                                                |
 
 **Real Windows app** (`scripts/native-ai-smoke.mjs`, debug build with its own data folder)
 
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Eight games in Godot: Endless Runner, Fishing, Point-and-Click Adventure, Match Three, Turn-Based Tactics, Village Builder, 2D Platformer and Survivor** (checkpoint 104)
+
+- All 32 stages of each of the eight projects were started in Godot without an error.
+- A program played each finished game: six towns of the runner, clever and greedy fishing, the whole story of the clock, 72 days at the market, six battles, one village up to the dam, three levels of the platformer, and rounds of the survivor game with dodging and with standing still.
+- These programs found mistakes that were then repaired, among them a crash when two stars are swapped, and ponds without a floor.
+- Pictures from all 128 videos were looked at. Some were recorded again, for example ten in which a fish swam through the air because of the recorder, and two whose buttons were not connected by the lesson.
+- Full browser run: one test for the offline copy stopped at its limit of 30 seconds while a Windows build and many browsers were running. Alone, it passed after 4.6 seconds. All others passed in the first run.
+- The check of the real Windows app passed.
+- Not tested: these games on macOS, Linux, a phone or with a gamepad, and their balance with real players.
 
 **Farming Game, Dialogue and Quests, and Rhythm Game in Godot** (checkpoint 103)
 
