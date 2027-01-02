@@ -1,0 +1,133 @@
+{
+  "id": "idle-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Big Numbers: 48.21M",
+  "parent": "idle-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Write big numbers with a letter.",
+    "why": "Idle games are about absurdly big numbers. They only make you happy when you can read them.",
+    "result": "2.50T light.",
+    "image": "/learning/tasks/idle-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "short",
+      "breadcrumb": [["Script", "main.gd", "short"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_format_string.html",
+      "highlight": [
+        {
+          "label": "Divide by 1000 again and again",
+          "box": [23.83, 23.19, 46.09, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write short. It divides by a thousand until the number is small.",
+          "where": "Script ▸ main.gd ▸ short",
+          "image": "/learning/photo/godot/idle-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func short(number: float) -> String:\n\t# 1234567 becomes 1.23M.\n\tvar names := [\"\", \"K\", \"M\", \"B\", \"T\", \"Qa\", \"Qi\"]\n\tvar step := 0\n\twhile number >= 1000.0 and step < names.size() - 1:\n\t\tnumber /= 1000.0\n\t\tstep += 1\n\treturn (\"%.2f%s\" if step else \"%.0f%s\") % [number, names[step]]"
+          },
+          "highlight": [
+            {
+              "label": "Divide by 1000 again and again",
+              "box": [23.83, 23.19, 46.09, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Use it for the light, for a second, and for prices.",
+          "where": "Script ▸ main.gd ▸ show_all",
+          "image": "/learning/photo/godot/idle-game-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Light.text = short(light)"
+          },
+          "caption": [
+            "short divides by a thousand, until the number is small, and counts how often. Then it puts the letter behind it."
+          ]
+        },
+        {
+          "action": "Run the scene, and watch the letter change.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write your own names, such as spark, flame and sun. Is it still clear which one is more?",
+      "mistakes": [
+        {
+          "problem": "At the end, there is an error.",
+          "fix": "The list of names is over. Stop before it: step < names.size() - 1."
+        },
+        {
+          "problem": "Small numbers have two places behind the point.",
+          "fix": "Ask for step first. Without a letter, write no places."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does short(1500.0) write?",
+      "options": ["1.50K", "1500K", "15.0K"],
+      "correct": 0,
+      "explanation": "Divided by 1000 once.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find short?",
+      "options": [
+        "Inspector ▸ Disabled",
+        "Script ▸ main.gd ▸ short",
+        "Script ▸ arrow.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ short. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write short. It divides by a thousand until the number is small.",
+        "Use it for the light, for a second, and for prices.",
+        "Run the scene, and watch the letter change."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write short. It divides by a thousand until the number is small. 2. Use it for the light, for a second, and for prices. 3. Run the scene, and watch the letter change.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-4-s1.zip"
+}

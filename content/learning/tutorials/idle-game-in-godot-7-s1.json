@@ -1,0 +1,133 @@
+{
+  "id": "idle-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Stars: A new cave",
+  "parent": "idle-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Begin again, and take stars with you.",
+    "why": "You give everything away, and are happy about it. It sounds impossible, and still it is the cleverest idea of these games.",
+    "result": "New cave: +3 stars.",
+    "image": "/learning/tasks/idle-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "new_star",
+      "breadcrumb": [["Script", "main.gd", "new_star"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-7-s1-1.jpg",
+      "notes": "We let a program play that always buys what pays for itself first. At first, stars were so easy that the second cave earned its first one after six seconds. With the third root, the first star comes after about six minutes, and the second cave needs 71 seconds for the same light.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "A thousand times the light, ten times the stars",
+          "box": [23.83, 43.19, 46.09, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Count all light in earn. stars_for says how many stars it is worth.",
+          "where": "Script ▸ main.gd ▸ stars_for",
+          "image": "/learning/photo/godot/idle-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func stars_for(sum: float) -> int:\n\t# A thousand times as much light gives ten times as many stars.\n\treturn int(pow(sum / 1000000.0, 1.0 / 3.0))"
+          },
+          "highlight": [
+            {
+              "label": "A thousand times the light, ten times the stars",
+              "box": [23.83, 43.19, 46.09, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Write new_star. It sets everything back, but not the stars.",
+          "where": "Script ▸ main.gd ▸ new_star",
+          "image": "/learning/photo/godot/idle-game-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func new_star():\n\tvar more := stars_for(all_light)\n\tif more == 0:\n\t\treturn\n\tstars += more\n\tlight = 0.0\n\tall_light = 0.0\n\tbought = []\n\tfor kind in count:\n\t\tcount[kind] = 0\n\tsave_cave()"
+          },
+          "caption": [
+            "new_star sets everything back, but not the stars. Losing your cave has to feel like winning."
+          ]
+        },
+        {
+          "action": "Run the scene, and play until your first star.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 1.0 / 2.0 instead of 1.0 / 3.0. How many stars are 100 million light worth then?",
+      "mistakes": [
+        {
+          "problem": "I lose my stars.",
+          "fix": "Save them, and do not set them back in new_star."
+        },
+        {
+          "problem": "I can get stars without an end.",
+          "fix": "all_light has to begin at 0 again."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You have 2 stars. How much light does everything give?",
+      "options": ["Twice as much", "2 more in a second", "Three times as much"],
+      "correct": 0,
+      "explanation": "1 + 2 x 0.5 = 2.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find new_star?",
+      "options": [
+        "Script ▸ main.gd ▸ new_star",
+        "Script ▸ attacks.gd ▸ PATTERN",
+        "Script ▸ attacks.gd ▸ PHASES"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ new_star. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Count all light in earn. stars_for says how many stars it is worth.",
+        "Write new_star. It sets everything back, but not the stars.",
+        "Run the scene, and play until your first star."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Count all light in earn. stars_for says how many stars it is worth. 2. Write new_star. It sets everything back, but not the stars. 3. Run the scene, and play until your first star.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-7-s1.zip"
+}

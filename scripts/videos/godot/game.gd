@@ -300,6 +300,13 @@ func act(op: Array):
 			for down in [true, false]:
 				button(down, which)
 				await wait(0.12)
+		"catch": # Clicks on something that moves: goes near, and then to the place where it is now.
+			await glide(spot(op[1]))
+			await glide(spot(op[1]))
+			at = spot(op[1])
+			for down in [true, false]:
+				button(down)
+				await wait(0.05)
 		"point": # Only goes there, for example to read a help text.
 			await glide(spot(op[1]))
 		"carry": # Drags something to another place.

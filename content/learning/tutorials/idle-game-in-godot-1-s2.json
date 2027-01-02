@@ -1,0 +1,137 @@
+{
+  "id": "idle-game-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "One Lantern: A click that feels good",
+  "parent": "idle-game-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Let the lantern jump, and let a number fly up.",
+    "why": "You will click hundreds of times. A little movement makes the difference between work and play.",
+    "result": "+1, and it flies away.",
+    "image": "/learning/tasks/idle-game-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "float_up",
+      "breadcrumb": [["Script", "main.gd", "float_up"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "Small, and back",
+          "box": [23.83, 33.19, 48.83, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Make the lantern smaller for a moment. It grows from its middle.",
+          "where": "Script ▸ main.gd ▸ click",
+          "image": "/learning/photo/godot/idle-game-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Lantern.pivot_offset = $Lantern.size / 2\n\t$Lantern.scale = Vector2(0.92, 0.92)\n\tcreate_tween().tween_property($Lantern, \"scale\", Vector2.ONE, 0.12)\n\tfloat_up(\"+%d\" % sum)"
+          },
+          "highlight": [
+            {
+              "label": "Small, and back",
+              "box": [23.83, 33.19, 48.83, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Write float_up. It makes a label that flies up, fades, and removes itself.",
+          "where": "Script ▸ main.gd ▸ float_up",
+          "image": "/learning/photo/godot/idle-game-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func float_up(words: String):\n\tvar spark := Label.new()\n\tspark.text = words\n\tspark.add_theme_font_size_override(\"font_size\", 26)\n\tspark.position = Vector2(randf_range(230, 330), 190)\n\tadd_child(spark)\n\tvar up := create_tween().set_parallel()\n\tup.tween_property(spark, \"position:y\", 110.0, 0.8)\n\tup.tween_property(spark, \"modulate:a\", 0.0, 0.8)\n\tup.chain().tween_callback(spark.queue_free)"
+          },
+          "caption": [
+            "And each click lets a number fly up. When it is gone, its label removes itself."
+          ]
+        },
+        {
+          "action": "Run the scene, and click quickly.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 2 instead of 0.12 for the time of the lantern. Why does it feel so heavy?",
+      "mistakes": [
+        {
+          "problem": "The lantern jumps to the left.",
+          "fix": "It shrinks to its corner. Set pivot_offset to half of its size."
+        },
+        {
+          "problem": "The game gets slower after a while.",
+          "fix": "The labels stay there, and cannot be seen. queue_free removes them."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does each number start at a random place?",
+      "options": [
+        "So that quick clicks do not cover each other",
+        "Labels cannot stand twice at one place",
+        "To make clicking harder"
+      ],
+      "correct": 0,
+      "explanation": "Ten numbers at one place look like one.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find float_up?",
+      "options": [
+        "Script ▸ ball.gd ▸ apply_central_impulse",
+        "Inspector ▸ RigidBody2D ▸ Solver ▸ Contact Monitor",
+        "Script ▸ main.gd ▸ float_up"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ float_up. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Make the lantern smaller for a moment. It grows from its middle.",
+        "Write float_up. It makes a label that flies up, fades, and removes itself.",
+        "Run the scene, and click quickly."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Make the lantern smaller for a moment. It grows from its middle. 2. Write float_up. It makes a label that flies up, fades, and removes itself. 3. Run the scene, and click quickly.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-1-s2.zip"
+}

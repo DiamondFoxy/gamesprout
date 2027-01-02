@@ -1,0 +1,133 @@
+{
+  "id": "idle-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "More Helpers: Almost in reach",
+  "parent": "idle-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Show a helper only when you nearly have enough.",
+    "why": "Something new in the shop! You did not know that it exists, and now you want it. Nothing keeps people longer.",
+    "result": "A new button.",
+    "image": "/learning/tasks/idle-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "button.show",
+      "breadcrumb": [["Script", "main.gd", "show_all"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasitem.html",
+      "highlight": [
+        {
+          "label": "At 30 percent of the price",
+          "box": [23.83, 76.53, 47.42, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Show a button at 30 percent of its price, or when you have one already.",
+          "where": "Script ▸ main.gd ▸ show_all",
+          "image": "/learning/photo/godot/idle-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t# Who is much too dear stays hidden.\n\t\tif light >= Helpers.ALL[kind].price * 0.3 or count[kind] > 0:\n\t\t\tbutton.show()"
+          },
+          "highlight": [
+            {
+              "label": "At 30 percent of the price",
+              "box": [23.83, 76.53, 47.42, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Select Moth in the scene, and look at Visible in the inspector. It is off for the three dear ones.",
+          "where": "Inspector ▸ CanvasItem ▸ Visibility ▸ Visible",
+          "image": "/learning/photo/godot/idle-game-in-godot-3-s2-step2.jpg",
+          "caption": [
+            "They appear at 30 percent of their price. That is a small surprise, and your next goal."
+          ]
+        },
+        {
+          "action": "Run the scene, and play until the moth comes.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 1.0 and then 0.01 instead of 0.3. What do you feel in each of these games?",
+      "mistakes": [
+        {
+          "problem": "The button disappears after I have bought something.",
+          "fix": "Only show it, and never hide it again."
+        },
+        {
+          "problem": "Everything can be seen at the beginning.",
+          "fix": "In the scene, visible has to be off for the three."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is count[kind] > 0 asked as well?",
+      "options": [
+        "A helper that you have should always be seen",
+        "Otherwise, buying would be free",
+        "The first price would change"
+      ],
+      "correct": 0,
+      "explanation": "This matters after loading a saved cave.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find button.show?",
+      "options": [
+        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D",
+        "Script editor ▸ Click left of the line number",
+        "Script ▸ main.gd ▸ show_all"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ show_all. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Show a button at 30 percent of its price, or when you have one already.",
+        "Select Moth in the scene, and look at Visible in the inspector. It is off for the three dear ones.",
+        "Run the scene, and play until the moth comes."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Show a button at 30 percent of its price, or when you have one already. 2. Select Moth in the scene, and look at Visible in the inspector. It is off for the three dear ones. 3. Run the scene, and play until the moth comes.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-3-s2.zip"
+}

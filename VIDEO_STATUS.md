@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 1060  |
-| Recorded task videos                             | 1036  |
-| Checked task videos                              | 1036  |
+| Tasks                                            | 1076  |
+| Recorded task videos                             | 1052  |
+| Checked task videos                              | 1052  |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -1050,6 +1050,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `stealth-game-in-godot-7-s2`: Chase and Key: The locked door (81 s)
 - `stealth-game-in-godot-8-s1`: A Ghost: Another night (47 s)
 - `stealth-game-in-godot-8-s2`: A Ghost: A ghost! (71 s)
+- `idle-game-in-godot-1-s1`: One Lantern: A lantern in the dark (42 s)
+- `idle-game-in-godot-1-s2`: One Lantern: A click that feels good (51 s)
+- `idle-game-in-godot-2-s1`: Glowworms: The first glowworm (69 s)
+- `idle-game-in-godot-2-s2`: Glowworms: 15 percent more (34 s)
+- `idle-game-in-godot-3-s1`: More Helpers: Moth, mushroom, crystal (48 s)
+- `idle-game-in-godot-3-s2`: More Helpers: Almost in reach (32 s)
+- `idle-game-in-godot-4-s1`: Big Numbers: 48.21M (52 s)
+- `idle-game-in-godot-4-s2`: Big Numbers: A hundred at once (56 s)
+- `idle-game-in-godot-5-s1`: Upgrades: Softer moss (78 s)
+- `idle-game-in-godot-5-s2`: Upgrades: The tenth worm (32 s)
+- `idle-game-in-godot-6-s1`: Save and Sleep: Until tomorrow (55 s)
+- `idle-game-in-godot-6-s2`: Save and Sleep: While you slept (53 s)
+- `idle-game-in-godot-7-s1`: Stars: A new cave (72 s)
+- `idle-game-in-godot-7-s2`: Stars: A falling star (49 s)
+- `idle-game-in-godot-8-s1`: Quiet and Honest: A quiet guest (40 s)
+- `idle-game-in-godot-8-s2`: Quiet and Honest: Where is it boring? (61 s)
 
 ## Recorded, but not complete
 

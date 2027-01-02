@@ -1,0 +1,137 @@
+{
+  "id": "idle-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Glowworms: 15 percent more",
+  "parent": "idle-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Let each worm cost more than the one before.",
+    "why": "The first worms are quick presents, and the thirtieth is a big decision. One small number, 1.15, does all of this.",
+    "result": "10, 12, 14, 16 …",
+    "image": "/learning/tasks/idle-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "price_of",
+      "breadcrumb": [["Script", "main.gd", "price_of"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "15 percent more, each time",
+          "box": [23.83, 79.86, 53.52, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Multiply the first price with 1.15, once for each worm that you have.",
+          "where": "Script ▸ main.gd ▸ price_of",
+          "image": "/learning/photo/godot/idle-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func price_of(kind: String) -> float:\n\treturn Helpers.ALL[kind].price * pow(Helpers.ALL[kind].grows, count[kind])"
+          },
+          "highlight": [
+            {
+              "label": "15 percent more, each time",
+              "box": [23.83, 79.86, 53.52, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Write the price on the button. ceilf gives the next whole number.",
+          "where": "Script ▸ main.gd ▸ show_all",
+          "image": "/learning/photo/godot/idle-game-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tbutton.text = \"%s: %d\\n%d light\" % [button.name, count[kind], ceilf(price)]"
+          },
+          "caption": [
+            "pow multiplies 1.15 with itself, once for each worm that you have. After 20 worms, the price is 16 times as high."
+          ]
+        },
+        {
+          "action": "Run the scene. Buy five worms, and watch the price.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 1.5, and then 1.02. How long does each game stay exciting?",
+      "mistakes": [
+        {
+          "problem": "I have exactly 12 light, and cannot buy for 12.",
+          "fix": "The real price is 11.5 or 13.2, and not whole. ceilf writes the next whole number on the button."
+        },
+        {
+          "problem": "The price falls.",
+          "fix": "A number below 1 gets smaller when you multiply it with itself."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "pow(1.15, 0) is 1. What does this mean for the first worm?",
+      "options": [
+        "It costs exactly the first price",
+        "It is free",
+        "It costs 15 percent more"
+      ],
+      "correct": 0,
+      "explanation": "You have none yet, so nothing has grown.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find price_of?",
+      "options": [
+        "Script ▸ bag.gd ▸ add",
+        "Inspector ▸ Columns",
+        "Script ▸ main.gd ▸ price_of"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ price_of. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Multiply the first price with 1.15, once for each worm that you have.",
+        "Write the price on the button. ceilf gives the next whole number.",
+        "Run the scene. Buy five worms, and watch the price."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Multiply the first price with 1.15, once for each worm that you have. 2. Write the price on the button. ceilf gives the next whole number. 3. Run the scene. Buy five worms, and watch the price.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-2-s2.zip"
+}

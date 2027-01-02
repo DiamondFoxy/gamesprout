@@ -1,0 +1,133 @@
+{
+  "id": "idle-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Big Numbers: A hundred at once",
+  "parent": "idle-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Buy 1, 10 or 100 helpers with one click.",
+    "why": "Nobody wants to click a hundred times for a hundred worms. With a little school mathematics, one click is enough.",
+    "result": "Buy 10.",
+    "image": "/learning/tasks/idle-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "price_of",
+      "breadcrumb": [["Script", "main.gd", "price_of"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "No loop needed",
+          "box": [23.83, 39.86, 51.48, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Change price_of. It gives the sum for a whole row of prices.",
+          "where": "Script ▸ main.gd ▸ price_of",
+          "image": "/learning/photo/godot/idle-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func price_of(kind: String, number: int) -> float:\n\t# The sum of a row in which each price is 1.15 times the one before\n\tvar helper: Dictionary = Helpers.ALL[kind]\n\tvar first: float = helper.price * pow(helper.grows, count[kind])\n\treturn first * (pow(helper.grows, number) - 1.0) / (helper.grows - 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "No loop needed",
+              "box": [23.83, 39.86, 51.48, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Write change_many, and use many in buy and show_all.",
+          "where": "Script ▸ main.gd ▸ change_many",
+          "image": "/learning/photo/godot/idle-game-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func change_many():\n\tmany = {1: 10, 10: 100, 100: 1}[many]\n\t$Many.text = \"Buy %d\" % many"
+          },
+          "caption": [
+            "One button changes between 1, 10 and 100. All prices follow it, because they all ask price_of."
+          ]
+        },
+        {
+          "action": "Run the scene, and buy ten worms at once.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add “as many as possible”. How can you find this number?",
+      "mistakes": [
+        {
+          "problem": "Ten cost ten times the first price.",
+          "fix": "Each of them is dearer than the one before. Use the formula, or a loop."
+        },
+        {
+          "problem": "An error when grows is 1.",
+          "fix": "Then you divide by zero. This formula needs prices that grow."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Two worms at the beginning: 10 and 11.5. What does price_of(\"worm\", 2) give?",
+      "options": ["21.5", "20", "23"],
+      "correct": 0,
+      "explanation": "10 x (1.3225 - 1) / 0.15.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find price_of?",
+      "options": [
+        "Script ▸ arrow.gd",
+        "Script ▸ main.gd ▸ price_of",
+        "Script ▸ dummy.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ price_of. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Change price_of. It gives the sum for a whole row of prices.",
+        "Write change_many, and use many in buy and show_all.",
+        "Run the scene, and buy ten worms at once."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Change price_of. It gives the sum for a whole row of prices. 2. Write change_many, and use many in buy and show_all. 3. Run the scene, and buy ten worms at once.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-4-s2.zip"
+}

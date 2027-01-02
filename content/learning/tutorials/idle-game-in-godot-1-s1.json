@@ -1,0 +1,137 @@
+{
+  "id": "idle-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "One Lantern: A lantern in the dark",
+  "parent": "idle-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Count light with each click on the lantern.",
+    "why": "One button and one number. This is the smallest game in the world, and with each task it becomes a little harder to stop.",
+    "result": "1, 2, 3, 4 …",
+    "image": "/learning/tasks/idle-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "earn",
+      "breadcrumb": [["Script", "main.gd", "earn"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Main, and attach a script. Connect the lantern with click.",
+          "where": "Scene ▸ Main",
+          "image": "/learning/photo/godot/idle-game-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\t$Lantern.pressed.connect(click)\n\tshow_all()"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write earn. All light of this game goes through it, from now on.",
+          "where": "Script ▸ main.gd ▸ earn",
+          "image": "/learning/photo/godot/idle-game-in-godot-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func earn(sum: float):\n\tlight += sum\n\nfunc click():\n\tvar sum := 1.0\n\tearn(sum)"
+          },
+          "caption": [
+            "All light goes through one function: earn. This seems too much now, but later a lot will happen there."
+          ]
+        },
+        {
+          "action": "Run the scene, and click on the lantern.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let every tenth click give ten light. Where do you write this?",
+      "mistakes": [
+        {
+          "problem": "Nothing happens when I click.",
+          "fix": "A picture that lies over the lantern can catch the mouse. Its mouse filter has to be Ignore."
+        },
+        {
+          "problem": "The number shows 1.0.",
+          "fix": "%d writes a number without a point."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does click call earn, and does not write light += 1 itself?",
+      "options": [
+        "Later, every light can be counted in one place",
+        "Only functions can add numbers",
+        "So that the click is slower"
+      ],
+      "correct": 0,
+      "explanation": "Stars will need all light together.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find earn?",
+      "options": [
+        "Inspector ▸ Physics Material Override ▸ Bounce",
+        "Script ▸ ball.gd ▸ apply_central_impulse",
+        "Script ▸ main.gd ▸ earn"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ earn. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Main, and attach a script. Connect the lantern with click.",
+        "Write earn. All light of this game goes through it, from now on.",
+        "Run the scene, and click on the lantern."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Main, and attach a script. Connect the lantern with click. 2. Write earn. All light of this game goes through it, from now on. 3. Run the scene, and click on the lantern.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-1-s1.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "idle-game-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Glowworms: The first glowworm",
+  "parent": "idle-game-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Buy a worm that gives light without a click.",
+    "why": "You take your hand from the mouse, and the number still grows. In this moment, your toy becomes an idle game.",
+    "result": "0.5 in a second.",
+    "image": "/learning/tasks/idle-game-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "per_second",
+      "breadcrumb": [["Script", "main.gd", "per_second"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html",
+      "highlight": [
+        {
+          "label": "All helpers together",
+          "box": [23.83, 36.53, 35.94, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write per_second. It adds up what all helpers give.",
+          "where": "Script ▸ main.gd ▸ per_second",
+          "image": "/learning/photo/godot/idle-game-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func per_second() -> float:\n\tvar sum := 0.0\n\tfor kind in count:\n\t\tsum += count[kind] * Helpers.ALL[kind].light\n\treturn sum"
+          },
+          "highlight": [
+            {
+              "label": "All helpers together",
+              "box": [23.83, 36.53, 35.94, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Earn this times delta in each picture, and write buy.",
+          "where": "Script ▸ main.gd ▸ buy",
+          "image": "/learning/photo/godot/idle-game-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func buy(kind: String):\n\tvar price := price_of(kind)\n\tif light < price:\n\t\treturn\n\tlight -= price\n\tcount[kind] += 1"
+          },
+          "caption": [
+            "delta is the time since the last picture. So the cave earns the same on a slow and on a fast computer."
+          ]
+        },
+        {
+          "action": "Run the scene, and buy your first worm.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Leave out delta for a moment. How rich are you after ten seconds?",
+      "mistakes": [
+        {
+          "problem": "I can buy without having enough.",
+          "fix": "Return at once when light is smaller than the price."
+        },
+        {
+          "problem": "Nothing grows with one worm.",
+          "fix": "It gives 0.5 in a second. Wait for two seconds, and look at the number again."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A worm gives 0.5 light in a second. How much is it in one picture, at 50 pictures per second?",
+      "options": ["0.01", "0.5", "25"],
+      "correct": 0,
+      "explanation": "0.5 times 0.02 seconds.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find per_second?",
+      "options": [
+        "Inspector ▸ Item",
+        "Script ▸ bag.gd ▸ add",
+        "Script ▸ main.gd ▸ per_second"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ per_second. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write per_second. It adds up what all helpers give.",
+        "Earn this times delta in each picture, and write buy.",
+        "Run the scene, and buy your first worm."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write per_second. It adds up what all helpers give. 2. Earn this times delta in each picture, and write buy. 3. Run the scene, and buy your first worm.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-2-s1.zip"
+}

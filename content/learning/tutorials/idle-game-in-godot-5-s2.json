@@ -1,0 +1,133 @@
+{
+  "id": "idle-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Upgrades: The tenth worm",
+  "parent": "idle-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Double a helper at 10, 25, 50 and 100.",
+    "why": "“Only two more!” Small goals lie everywhere now, and each of them is a little party.",
+    "result": "4.5 becomes 10.",
+    "image": "/learning/tasks/idle-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "STEPS",
+      "breadcrumb": [["Script", "main.gd", "factor"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "At 10, 25, 50 and 100",
+          "box": [23.83, 74.58, 21.72, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write STEPS, and let factor look at the number of helpers, too.",
+          "where": "Script ▸ main.gd ▸ factor",
+          "image": "/learning/photo/godot/idle-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor step in STEPS:\n\t\tif count[kind] >= step:\n\t\t\ttimes *= 2.0"
+          },
+          "highlight": [
+            {
+              "label": "At 10, 25, 50 and 100",
+              "box": [23.83, 74.58, 21.72, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Look at per_second. It calls factor for each kind, so nothing has to change there.",
+          "where": "Script ▸ main.gd ▸ per_second",
+          "image": "/learning/photo/godot/idle-game-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func per_second() -> float:\n\tvar sum := 0.0\n\tfor kind in count:\n\t\tsum += count[kind] * Helpers.ALL[kind].light * factor(kind)\n\treturn sum"
+          },
+          "caption": [
+            "Now you have to decide: the ninth and tenth worm, or the first moth?"
+          ]
+        },
+        {
+          "action": "Run the scene, and buy the tenth worm.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Show on the button how many are missing until the next step.",
+      "mistakes": [
+        {
+          "problem": "All steps work from the beginning.",
+          "fix": "Compare with count[kind], and not with the number of the step."
+        },
+        {
+          "problem": "Nobody notices the step.",
+          "fix": "Let something fly up when it happens: float_up(\"x2\")."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "With 25 worms, how often do STEPS double them?",
+      "options": ["Two times", "Once", "25 times"],
+      "correct": 0,
+      "explanation": "At 10, and again at 25.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find STEPS?",
+      "options": [
+        "Inspector ▸ CPUParticles2D ▸ Time",
+        "Script ▸ main.gd ▸ factor",
+        "Shader Editor ▸ ring.gdshader ▸ fragment"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ factor. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write STEPS, and let factor look at the number of helpers, too.",
+        "Look at per_second. It calls factor for each kind, so nothing has to change there.",
+        "Run the scene, and buy the tenth worm."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write STEPS, and let factor look at the number of helpers, too. 2. Look at per_second. It calls factor for each kind, so nothing has to change there. 3. Run the scene, and buy the tenth worm.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-5-s2.zip"
+}

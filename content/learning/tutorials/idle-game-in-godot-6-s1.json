@@ -1,0 +1,137 @@
+{
+  "id": "idle-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Save and Sleep: Until tomorrow",
+  "parent": "idle-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Save the cave, and load it again.",
+    "why": "An idle game is a friend for weeks. It has to remember everything, also when the power fails.",
+    "result": "Three worms, still there.",
+    "image": "/learning/tasks/idle-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "save_cave",
+      "breadcrumb": [["Script", "main.gd", "save_cave"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "Everything in one dictionary",
+          "box": [23.83, 27.92, 53.52, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write everything that you cannot calculate into one dictionary, and save it as JSON. Do this after each purchase, and when the window closes.",
+          "where": "Script ▸ main.gd ▸ save_cave",
+          "image": "/learning/photo/godot/idle-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func save_cave():\n\tvar data := {\"light\": light, \"count\": count, \"bought\": bought}\n\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify(data))"
+          },
+          "highlight": [
+            {
+              "label": "Everything in one dictionary",
+              "box": [23.83, 27.92, 53.52, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Write load_cave. Turn the numbers of count and bought into whole ones.",
+          "where": "Script ▸ main.gd ▸ load_cave",
+          "image": "/learning/photo/godot/idle-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func load_cave():\n\tif not FileAccess.file_exists(FILE):\n\t\treturn\n\tvar data = JSON.parse_string(FileAccess.get_file_as_string(FILE))\n\tlight = data.light\n\tfor kind in data.count:\n\t\tcount[kind] = int(data.count[kind])\n\tbought = data.bought.map(func(number): return int(number))"
+          },
+          "caption": [
+            "JSON only knows numbers with a point. So int turns 7.0 into 7 again when the cave is loaded."
+          ]
+        },
+        {
+          "action": "Run the scene, buy something, close it, and run it again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Find the file with Project ▸ Open User Data Folder. Can you read it, and give yourself a present?",
+      "mistakes": [
+        {
+          "problem": "Upgrades do not work after loading.",
+          "fix": "0.0 is in the list, and not 0. int makes it whole."
+        },
+        {
+          "problem": "I want to begin again.",
+          "fix": "Delete cave.json in the user data folder."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is per_second not saved?",
+      "options": [
+        "It can be calculated from what is saved",
+        "It is too long for the file",
+        "JSON has no numbers"
+      ],
+      "correct": 0,
+      "explanation": "What is saved twice can contradict itself.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find save_cave?",
+      "options": [
+        "Script ▸ main.gd ▸ save_cave",
+        "AnimationMixer ▸ Callback Mode ▸ Process ▸ Manual",
+        "GeometryInstance3D ▸ Visibility Range"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ save_cave. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write everything that you cannot calculate into one dictionary, and save it as JSON. Do this after each purchase, and when the window closes.",
+        "Write load_cave. Turn the numbers of count and bought into whole ones.",
+        "Run the scene, buy something, close it, and run it again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write everything that you cannot calculate into one dictionary, and save it as JSON. Do this after each purchase, and when the window closes. 2. Write load_cave. Turn the numbers of count and bought into whole ones. 3. Run the scene, buy something, close it, and run it again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-6-s1.zip"
+}

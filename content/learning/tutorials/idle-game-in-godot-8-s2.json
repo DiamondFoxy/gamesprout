@@ -1,0 +1,133 @@
+{
+  "id": "idle-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Quiet and Honest: Where is it boring?",
+  "parent": "idle-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Draw how the light in a second grows.",
+    "why": "You cannot feel your own game any more after a hundred rounds. A line can. It shows you exactly where the others will yawn.",
+    "result": "A line like a staircase.",
+    "image": "/learning/tasks/idle-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "_draw",
+      "breadcrumb": [["Script", "main.gd", "_draw"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "The last minute",
+          "box": [23.83, 54.58, 49.45, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Once in a second, put per_second into a list, and keep the last 60.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/idle-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\thistory_timer -= delta\n\tif history_timer <= 0.0:\n\t\thistory_timer = 1.0\n\t\thistory.append(per_second())\n\t\tif history.size() > 60:\n\t\t\thistory.pop_front()\n\t\tqueue_redraw()"
+          },
+          "highlight": [
+            {
+              "label": "The last minute",
+              "box": [23.83, 54.58, 49.45, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Draw a line through them. The highest one is always at the top.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/idle-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\t# The last minute of light in a second, as a line\n\tif history.size() < 2:\n\t\treturn\n\tvar most: float = maxf(history.max(), 0.001)\n\tvar points := PackedVector2Array()\n\tfor i in history.size():\n\t\tpoints.append(Vector2(30 + i * 5, 520 - 70 * history[i] / most))\n\tdraw_polyline(points, Color(\"fbe38a\"), 3.0)"
+          },
+          "caption": [
+            "When the line is flat for a long time, something is missing there: a helper, an upgrade, or a surprise."
+          ]
+        },
+        {
+          "action": "Run the scene, and look for flat places.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play for ten minutes. Where was the line flat the longest, and what would you put there?",
+      "mistakes": [
+        {
+          "problem": "The line always looks the same.",
+          "fix": "It shows parts of the highest value. Write this value beside it."
+        },
+        {
+          "problem": "No line at all.",
+          "fix": "It needs two points, so wait for two seconds. And queue_redraw has to be called."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The line rises in steps. What is each step?",
+      "options": ["A purchase", "A mistake", "A new second"],
+      "correct": 0,
+      "explanation": "Between two purchases, per_second stays the same.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find _draw?",
+      "options": [
+        "Script ▸ main.gd ▸ factor",
+        "Script ▸ main.gd ▸ save_cave",
+        "Script ▸ main.gd ▸ _draw"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ _draw. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Once in a second, put per_second into a list, and keep the last 60.",
+        "Draw a line through them. The highest one is always at the top.",
+        "Run the scene, and look for flat places."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Once in a second, put per_second into a list, and keep the last 60. 2. Draw a line through them. The highest one is always at the top. 3. Run the scene, and look for flat places.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-8-s2.zip"
+}

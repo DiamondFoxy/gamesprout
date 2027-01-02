@@ -142,6 +142,7 @@ const longerCourses = [
   ["roblox-studio-starter", 1],
   ["3d-adventure-in-godot", 1],
   ["tower-defense-in-godot", 1],
+  ["idle-game-in-godot", 1],
   ["stealth-game-in-godot", 1],
   ["survivor-game-in-godot", 1],
   ["2d-platformer-in-godot", 1],

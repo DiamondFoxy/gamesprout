@@ -1,0 +1,133 @@
+{
+  "id": "idle-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Save and Sleep: While you slept",
+  "parent": "idle-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Give light for the time in which the game was closed.",
+    "why": "You open the game in the morning, and there is a present. Your worms have worked all night, and waited for you.",
+    "result": "“Welcome back!”",
+    "image": "/learning/tasks/idle-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "welcome_back",
+      "breadcrumb": [["Script", "main.gd", "welcome_back"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/idle-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_time.html",
+      "highlight": [
+        {
+          "label": "Half of it, for eight hours at most",
+          "box": [23.83, 51.25, 37.27, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Save the time, too. When the cave is loaded, subtract it from now.",
+          "where": "Script ▸ main.gd ▸ save_cave",
+          "image": "/learning/photo/godot/idle-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\twelcome_back(Time.get_unix_time_from_system() - data.time)"
+          },
+          "highlight": [
+            {
+              "label": "Half of it, for eight hours at most",
+              "box": [23.83, 51.25, 37.27, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Write welcome_back. Limit the seconds, and earn half of the light.",
+          "where": "Script ▸ main.gd ▸ welcome_back",
+          "image": "/learning/photo/godot/idle-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func welcome_back(seconds: float):\n\t# At most eight hours, and never less than nothing\n\tseconds = clampf(seconds, 0.0, 8.0 * 3600.0)\n\tvar sum := per_second() * seconds * 0.5\n\tif seconds < 60.0 or sum == 0.0:\n\t\treturn\n\tearn(sum)\n\t$Welcome/Words.text = \"Welcome back!\\nIn %d minutes, your cave made %s light.\" % [int(seconds / 60.0), short(sum)]\n\t$Welcome.show()"
+          },
+          "caption": [
+            "The limit is kind: nobody has to get up at night. And clampf helps when a clock was set back."
+          ]
+        },
+        {
+          "action": "Run the scene. Close it, wait for two minutes, and run it again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/idle-game-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Somebody was away for a week. How much should they get, so that they stay?",
+      "mistakes": [
+        {
+          "problem": "Nothing happens when I come back.",
+          "fix": "Below one minute, the game says nothing. And there has to be at least one worm."
+        },
+        {
+          "problem": "Somebody sets the clock forward, and gets light.",
+          "fix": "This works, up to eight hours. In a game for one person, it hurts nobody."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Ten hours are over, and the limit is eight. How many hours are counted?",
+      "options": ["8", "10", "0"],
+      "correct": 0,
+      "explanation": "clampf cuts off what is more.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find welcome_back?",
+      "options": [
+        "Script ▸ main.gd ▸ welcome_back",
+        "GeometryInstance3D ▸ Visibility Range",
+        "ORMMaterial3D ▸ ORM ▸ Texture"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ welcome_back. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Save the time, too. When the cave is loaded, subtract it from now.",
+        "Write welcome_back. Limit the seconds, and earn half of the light.",
+        "Run the scene. Close it, wait for two minutes, and run it again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Save the time, too. When the cave is loaded, subtract it from now. 2. Write welcome_back. Limit the seconds, and earn half of the light. 3. Run the scene. Close it, wait for two minutes, and run it again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/idle-game-in-godot-6-s2.zip"
+}
