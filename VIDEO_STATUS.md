@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 1044  |
-| Recorded task videos                             | 1020  |
-| Checked task videos                              | 1020  |
+| Tasks                                            | 1060  |
+| Recorded task videos                             | 1036  |
+| Checked task videos                              | 1036  |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -1034,6 +1034,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `survivor-game-in-godot-7-s2`: The King of Dust: A flash of light (59 s)
 - `survivor-game-in-godot-8-s1`: Once More: How long? (49 s)
 - `survivor-game-in-godot-8-s2`: Once More: Stronger for ever (81 s)
+- `stealth-game-in-godot-1-s1`: A Museum at Night: A museum at night (145 s)
+- `stealth-game-in-godot-1-s2`: A Museum at Night: In, and out again (66 s)
+- `stealth-game-in-godot-2-s1`: Guards: The guards' round (72 s)
+- `stealth-game-in-godot-2-s2`: Guards: Near, and in front (60 s)
+- `stealth-game-in-godot-3-s1`: Corners and Doubt: Behind the corner (49 s)
+- `stealth-game-in-godot-3-s2`: Corners and Doubt: Was there something? (66 s)
+- `stealth-game-in-godot-4-s1`: Noise: Step, step, step (92 s)
+- `stealth-game-in-godot-4-s2`: Noise: Go and look (95 s)
+- `stealth-game-in-godot-5-s1`: Coins and Boxes: Over there! (57 s)
+- `stealth-game-in-godot-5-s2`: Coins and Boxes: Into the box (80 s)
+- `stealth-game-in-godot-6-s1`: Dark and Glass Eyes: Lights out (64 s)
+- `stealth-game-in-godot-6-s2`: Dark and Glass Eyes: The glass eye (69 s)
+- `stealth-game-in-godot-7-s1`: Chase and Key: After him! (52 s)
+- `stealth-game-in-godot-7-s2`: Chase and Key: The locked door (81 s)
+- `stealth-game-in-godot-8-s1`: A Ghost: Another night (47 s)
+- `stealth-game-in-godot-8-s2`: A Ghost: A ghost! (71 s)
 
 ## Recorded, but not complete
 

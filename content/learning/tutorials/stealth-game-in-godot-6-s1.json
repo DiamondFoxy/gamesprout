@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Dark and Glass Eyes: Lights out",
+  "parent": "stealth-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Switch off the light, and make all eyes weaker.",
+    "why": "One switch changes the whole museum. What was impossible a moment ago is a way now, and everything feels different.",
+    "result": "Short cones in the dark.",
+    "image": "/learning/tasks/stealth-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "far",
+      "breadcrumb": [["Script", "guard.gd", "far"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Half as far",
+          "box": [23.83, 46.53, 31.88, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In museum.gd, add dark, and draw the floor darker. In guard.gd, see half as far.",
+          "where": "Script ▸ guard.gd ▸ far",
+          "image": "/learning/photo/godot/stealth-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func far() -> float:\n\treturn FAR * (0.5 if museum.dark else 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "Half as far",
+              "box": [23.83, 46.53, 31.88, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, let Space use the switch, too.",
+          "where": "Script ▸ main.gd ▸ use_something",
+          "image": "/learning/photo/godot/stealth-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif title == \"switch\":\n\t\t\t$Museum.dark = not $Museum.dark\n\t\t\t$Museum.queue_redraw()"
+          },
+          "caption": [
+            "One function gives the distance, and both use it: the eyes, and the picture of the cone."
+          ]
+        },
+        {
+          "action": "Run the scene, and use the switch.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let a guard notice the dark, and go to the switch. Which function do you have already?",
+      "mistakes": [
+        {
+          "problem": "The cone is long, but nobody sees me.",
+          "fix": "sees and _draw use different numbers. Both have to call far."
+        },
+        {
+          "problem": "I cannot see anything myself.",
+          "fix": "Make the floor dark, but leave walls and cones readable."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does far exist, and not two numbers in two places?",
+      "options": [
+        "Eyes and picture can never say different things",
+        "Functions are faster than numbers",
+        "So that the dark is darker"
+      ],
+      "correct": 0,
+      "explanation": "What belongs together should be written once.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find far?",
+      "options": [
+        "Script ▸ settings.gd ▸ set_volume",
+        "Script ▸ check.gd ▸ contrast",
+        "Script ▸ guard.gd ▸ far"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ guard.gd ▸ far. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In museum.gd, add dark, and draw the floor darker. In guard.gd, see half as far.",
+        "In main.gd, let Space use the switch, too.",
+        "Run the scene, and use the switch."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In museum.gd, add dark, and draw the floor darker. In guard.gd, see half as far. 2. In main.gd, let Space use the switch, too. 3. Run the scene, and use the switch.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-6-s1.zip"
+}

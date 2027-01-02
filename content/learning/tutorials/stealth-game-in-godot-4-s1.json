@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Noise: Step, step, step",
+  "parent": "stealth-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let walking make noise, and sneaking none.",
+    "why": "Until now, you only looked. Now you also listen to yourself. The fastest way is no longer always the best one.",
+    "result": "White rings around Fips.",
+    "image": "/learning/tasks/stealth-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "noise",
+      "breadcrumb": [["Script", "fips.gd", "noise"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "It turns around",
+          "box": [23.83, 74.58, 35.23, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In fips.gd, send a signal for each step. In main.gd, tell all guards, and draw a ring.",
+          "where": "Script ▸ main.gd ▸ make_noise",
+          "image": "/learning/photo/godot/stealth-game-in-godot-4-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func make_noise(place: Vector2, far: float):\n\tfor guard in $Guards.get_children():\n\t\tguard.hear(place, far)"
+          },
+          "caption": [
+            "Walking can be heard, and sneaking cannot. Each step sends out a noise, and a ring shows how far it goes."
+          ]
+        },
+        {
+          "action": "In guard.gd, turn to the noise when it is near enough.",
+          "where": "Script ▸ guard.gd ▸ hear",
+          "image": "/learning/photo/godot/stealth-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hear(place: Vector2, far_away: float):\n\tif position.distance_to(place) < far_away:\n\t\tlook = position.direction_to(place).angle()"
+          },
+          "highlight": [
+            {
+              "label": "It turns around",
+              "box": [23.83, 74.58, 35.23, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Walk, and then sneak.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a carpet into the plan, on which steps are quiet. Which two files do you have to change?",
+      "mistakes": [
+        {
+          "problem": "A hundred rings at once.",
+          "fix": "Count the time between two steps with step."
+        },
+        {
+          "problem": "Guards hear me when I stand still.",
+          "fix": "Ask whether there is any velocity."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the ring end exactly where nobody can hear it any more?",
+      "options": [
+        "So that players can plan with it",
+        "Rings cannot be larger",
+        "So that it looks like water"
+      ],
+      "correct": 0,
+      "explanation": "What counts should be seen.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find noise?",
+      "options": [
+        "Script ▸ fips.gd ▸ noise",
+        "Script ▸ main.gd ▸ EVENING",
+        "Script ▸ sound.gd ▸ LIST"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ fips.gd ▸ noise. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In fips.gd, send a signal for each step. In main.gd, tell all guards, and draw a ring.",
+        "In guard.gd, turn to the noise when it is near enough.",
+        "Run the scene. Walk, and then sneak."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In fips.gd, send a signal for each step. In main.gd, tell all guards, and draw a ring. 2. In guard.gd, turn to the noise when it is near enough. 3. Run the scene. Walk, and then sneak.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-4-s1.zip"
+}

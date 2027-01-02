@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Coins and Boxes: Over there!",
+  "parent": "stealth-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Throw a coin, and lead a guard away.",
+    "why": "Until now, you could only wait. With a coin, you decide where a guard goes. It is the most powerful feeling in this game.",
+    "result": "Two coins left.",
+    "image": "/learning/tasks/stealth-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "throw_coin",
+      "breadcrumb": [["Script", "main.gd", "throw_coin"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "Over there!",
+          "box": [23.83, 24.58, 43.36, 43.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "With a click, let a coin fly, and make a noise where it lands.",
+          "where": "Script ▸ main.gd ▸ throw_coin",
+          "image": "/learning/photo/godot/stealth-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func throw_coin(place: Vector2):\n\tif coins == 0 or place.distance_to($Fips.position) > 320.0:\n\t\treturn\n\tcoins -= 1\n\tshow_all()\n\tvar coin := Sprite2D.new()\n\tcoin.texture = preload(\"res://coin.svg\")\n\tcoin.position = $Fips.position\n\tadd_child(coin)\n\tvar fly := create_tween()\n\tfly.tween_property(coin, \"position\", place, 0.4)\n\tawait fly.finished\n\tmake_noise(place, 260.0)"
+          },
+          "highlight": [
+            {
+              "label": "Over there!",
+              "box": [23.83, 24.58, 43.36, 43.89]
+            }
+          ]
+        },
+        {
+          "action": "Limit it: three coins, and 320 pixels at most.",
+          "where": "Script ▸ main.gd ▸ throw_coin",
+          "image": "/learning/photo/godot/stealth-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif coins == 0 or place.distance_to($Fips.position) > 320.0:\n\t\treturn"
+          },
+          "caption": [
+            "There are only three, and they do not fly far. So you have to think about each of them."
+          ]
+        },
+        {
+          "action": "Run the scene, and send a guard away.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should coins be found again? Play one night with this rule, and one without.",
+      "mistakes": [
+        {
+          "problem": "Guards come to Fips, and not to the coin.",
+          "fix": "The noise has to be at the place where it lands."
+        },
+        {
+          "problem": "I can throw through walls.",
+          "fix": "Yes, over them. If you do not like it, ask the ray first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are there only three coins?",
+      "options": [
+        "Each throw has to be worth a thought",
+        "More would not fit on the screen",
+        "Guards gather the others"
+      ],
+      "correct": 0,
+      "explanation": "With a hundred, nobody would sneak.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find throw_coin?",
+      "options": [
+        "Script ▸ main.gd ▸ throw_coin",
+        "Script ▸ land.gd",
+        "Script ▸ view.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ throw_coin. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "With a click, let a coin fly, and make a noise where it lands.",
+        "Limit it: three coins, and 320 pixels at most.",
+        "Run the scene, and send a guard away."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. With a click, let a coin fly, and make a noise where it lands. 2. Limit it: three coins, and 320 pixels at most. 3. Run the scene, and send a guard away.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-5-s1.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "stealth-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Guards: Near, and in front",
+  "parent": "stealth-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Find out whether a guard sees Fips, and draw its cone.",
+    "why": "The cone is a promise: here you are seen, and there you are not. If it is right to the pixel, you can dare to pass a hand's breadth beside it.",
+    "result": "A yellow cone.",
+    "image": "/learning/tasks/stealth-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "sees",
+      "breadcrumb": [["Script", "guard.gd", "sees"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "Near, and in front",
+          "box": [23.83, 39.86, 41.33, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Ask for the distance, and for the angle between the eyes and Fips.",
+          "where": "Script ▸ guard.gd ▸ sees",
+          "image": "/learning/photo/godot/stealth-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func sees() -> bool:\n\tvar to_fips := fips.position - position\n\tif to_fips.length() > FAR:\n\t\treturn false\n\tif absf(angle_difference(look, to_fips.angle())) > WIDE:\n\t\treturn false\n\treturn true"
+          },
+          "highlight": [
+            {
+              "label": "Near, and in front",
+              "box": [23.83, 39.86, 41.33, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Draw a shape with the same two numbers.",
+          "where": "Script ▸ guard.gd ▸ _draw",
+          "image": "/learning/photo/godot/stealth-game-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tvar points := PackedVector2Array([Vector2.ZERO])\n\tfor i in 21:\n\t\tvar angle := look - WIDE + WIDE * i / 10.0\n\t\tpoints.append(Vector2.from_angle(angle) * FAR)\n\tdraw_colored_polygon(points, Color(1, 0.95, 0.5, 0.28))"
+          },
+          "caption": [
+            "The player has to see it, too. So the same two numbers draw a bright cone."
+          ]
+        },
+        {
+          "action": "Run the scene. Stand in front of a guard, and behind it.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make the cone twice as wide, and half as long. Is the museum easier now?",
+      "mistakes": [
+        {
+          "problem": "It sees me only on one side.",
+          "fix": "absf turns -0.3 into 0.3. Both sides count."
+        },
+        {
+          "problem": "At the left, it goes wrong.",
+          "fix": "Angles jump there from PI to -PI. angle_difference knows this."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "WIDE is 0.55. How wide is the whole cone, in radians?",
+      "options": ["1.1", "0.55", "0.275"],
+      "correct": 0,
+      "explanation": "0.55 to the left, and 0.55 to the right.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find sees?",
+      "options": [
+        "Script ▸ kettle.gd",
+        "Script ▸ guard.gd ▸ sees",
+        "Scene ▸ Bear ▸ Guide"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ guard.gd ▸ sees. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Ask for the distance, and for the angle between the eyes and Fips.",
+        "Draw a shape with the same two numbers.",
+        "Run the scene. Stand in front of a guard, and behind it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Ask for the distance, and for the angle between the eyes and Fips. 2. Draw a shape with the same two numbers. 3. Run the scene. Stand in front of a guard, and behind it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-2-s2.zip"
+}

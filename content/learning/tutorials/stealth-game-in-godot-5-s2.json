@@ -1,0 +1,135 @@
+{
+  "id": "stealth-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Coins and Boxes: Into the box",
+  "parent": "stealth-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Hide in a box, and wait until the danger is over.",
+    "why": "A raccoon in a cardboard box is funny, and a little exciting. You hear the steps, and cannot do anything but wait.",
+    "result": "An innocent box.",
+    "image": "/learning/tasks/stealth-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "inside",
+      "breadcrumb": [["Script", "main.gd", "use_something"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Into the box",
+          "box": [23.83, 37.92, 58.98, 43.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "With Space, go into a box that is near, and out again.",
+          "where": "Script ▸ main.gd ▸ use_something",
+          "image": "/learning/photo/godot/stealth-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func use_something():\n\tif $Fips.inside:\n\t\t$Fips.inside = false\n\t\t$Fips.show()\n\t\treturn\n\tfor title in $Museum.things:\n\t\tvar thing = $Museum.things[title]\n\t\tif not thing is Sprite2D or thing.position.distance_to($Fips.position) > 44.0:\n\t\t\tcontinue\n\t\tif title.begins_with(\"box\"):\n\t\t\t$Fips.inside = true\n\t\t\t$Fips.position = thing.position\n\t\t\t$Fips.hide()"
+          },
+          "highlight": [
+            {
+              "label": "Into the box",
+              "box": [23.83, 37.92, 58.98, 43.89]
+            }
+          ]
+        },
+        {
+          "action": "In guard.gd, ask first whether he is inside. In fips.gd, do not walk then.",
+          "where": "Script ▸ guard.gd ▸ sees",
+          "image": "/learning/photo/godot/stealth-game-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif fips.inside:\n\t\treturn false"
+          },
+          "caption": ["sees asks for it first. Who is inside is not there."]
+        },
+        {
+          "action": "Run the scene, and hide.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "What should happen when a guard has seen Fips climb in? Write down a fair rule.",
+      "mistakes": [
+        {
+          "problem": "Fips stands beside the box after hiding.",
+          "fix": "Set his position to the place of the box."
+        },
+        {
+          "problem": "I cannot get out again.",
+          "fix": "Ask for inside before you look for things."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the price of hiding?",
+      "options": [
+        "You cannot walk, and time goes by",
+        "A coin for each time",
+        "There is none"
+      ],
+      "correct": 0,
+      "explanation": "Without a price, everybody would wait in a box for the morning.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find inside?",
+      "options": [
+        "Script ▸ main.gd ▸ use_something",
+        "Script ▸ land.gd",
+        "Script ▸ view.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ use_something. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "With Space, go into a box that is near, and out again.",
+        "In guard.gd, ask first whether he is inside. In fips.gd, do not walk then.",
+        "Run the scene, and hide."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. With Space, go into a box that is near, and out again. 2. In guard.gd, ask first whether he is inside. In fips.gd, do not walk then. 3. Run the scene, and hide.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-5-s2.zip"
+}

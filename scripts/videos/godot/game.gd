@@ -763,6 +763,28 @@ func act(op: Array):
 			if order.parse(RegEx.create_from_string("\\$([\\w/]+)").sub(op[1], "get_node('$1')", true)) != OK: broken = "cannot read: " + op[1]
 			else: order.execute([], get_tree().current_scene, false)
 			if order.has_execute_failed(): broken = "cannot do: " + op[1]
+		"prowl": # Walks as the raccoon through the museum, one word after the other: a cell such as 3,4 (~3,4 sneaks), 1.5s waits, and others are keys.
+			var thief: Node2D = get_tree().current_scene.get_node("Fips")
+			for word: String in op[1].split(" "):
+				if "," in word:
+					var soft := word.begins_with("~")
+					var to_cell := word.trim_prefix("~")
+					var there := Vector2(float(to_cell.get_slice(",", 0)) + 0.5, float(to_cell.get_slice(",", 1)) + 0.5) * 60
+					var last_time := Time.get_ticks_msec() + 7000
+					if soft: press("Shift", true)
+					while thief.position.distance_to(there) > 6 and Time.get_ticks_msec() < last_time and not get_tree().paused:
+						var rest := there - thief.position
+						var dirs := {"Right": rest.x > 4, "Left": rest.x < -4, "Down": rest.y > 4, "Up": rest.y < -4}
+						for k in dirs: if dirs[k] != is_down(k): press(k, dirs[k])
+						await get_tree().process_frame
+					for k in ["Right", "Left", "Down", "Up"]: if is_down(k): press(k, false)
+					if soft: press("Shift", false)
+				elif word.ends_with("s") and word.trim_suffix("s").is_valid_float(): await wait(float(word))
+				else:
+					press(word, true)
+					await wait(0.06)
+					press(word, false)
+					await wait(0.15)
 		"crowd": # Puts so many dust bunnies around Mia. The subtitle has to say so.
 			for i in int(op[1]): get_tree().current_scene.get_node("Swarm").add("bunny", get_tree().current_scene.get_node("Mia").position + Vector2.from_angle(randf() * TAU) * randf_range(200, 520))
 		"survive": # Dodges the dust, and gathers crumbs: seconds, and if it takes the first gift each time.

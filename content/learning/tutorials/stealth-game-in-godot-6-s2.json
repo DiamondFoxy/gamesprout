@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Dark and Glass Eyes: The glass eye",
+  "parent": "stealth-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Add a camera that turns, and rings.",
+    "why": "A guard can be led away, and a camera cannot. It asks for patience, and for a good feeling for rhythm.",
+    "result": "“Ring, ring!”",
+    "image": "/learning/tasks/stealth-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Lens",
+      "breadcrumb": [["Script", "lens.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "To and fro",
+          "box": [23.83, 39.86, 31.17, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In lens.gd, extend Guard, and change only how it moves and what it does.",
+          "where": "Script ▸ lens.gd ▸ _process",
+          "image": "/learning/photo/godot/stealth-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "extends Guard\nclass_name Lens"
+          },
+          "highlight": [
+            {
+              "label": "To and fro",
+              "box": [23.83, 39.86, 31.17, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, build cameras from the plan. When one is sure, it rings, and everybody comes.",
+          "where": "Script ▸ main.gd ▸ ring",
+          "image": "/learning/photo/godot/stealth-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func ring():\n\tsay(\"Ring, ring!\")\n\tmake_noise($Fips.position, 900.0)"
+          },
+          "caption": [
+            "When it is sure, it does not catch Fips. It rings, and all guards come."
+          ]
+        },
+        {
+          "action": "Run the scene, and get past the camera.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the switch turn off cameras, too. Is the museum still exciting?",
+      "mistakes": [
+        {
+          "problem": "The camera walks.",
+          "fix": "Its _process replaces the one of the guard. Look whether it has the same name."
+        },
+        {
+          "problem": "It rings without an end.",
+          "fix": "Set doubt back to 0 after each alarm."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The camera extends Guard. What does it get without one line?",
+      "options": [
+        "Eyes, a cone, and the ray",
+        "A cap and a way to walk",
+        "Nothing, everything has to be written"
+      ],
+      "correct": 0,
+      "explanation": "Only what is different stands in lens.gd.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Lens?",
+      "options": [
+        "Script ▸ check.gd ▸ contrast",
+        "Script ▸ rules.gd ▸ push",
+        "Script ▸ lens.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ lens.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In lens.gd, extend Guard, and change only how it moves and what it does.",
+        "In main.gd, build cameras from the plan. When one is sure, it rings, and everybody comes.",
+        "Run the scene, and get past the camera."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In lens.gd, extend Guard, and change only how it moves and what it does. 2. In main.gd, build cameras from the plan. When one is sure, it rings, and everybody comes. 3. Run the scene, and get past the camera.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-6-s2.zip"
+}

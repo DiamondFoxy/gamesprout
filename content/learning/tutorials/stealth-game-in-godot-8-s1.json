@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "A Ghost: Another night",
+  "parent": "stealth-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Add a second museum, and set everything back between two nights.",
+    "why": "With a second plan, the first one was practice. And building it takes ten minutes, because everything is a letter.",
+    "result": "Three guards this time.",
+    "image": "/learning/tasks/stealth-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "begin",
+      "breadcrumb": [["Script", "main.gd", "begin"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-8-s1-1.jpg",
+      "notes": "We let a simple program play. It got out of the first museum in 6 of 16 nights, and out of the second one in 7 of 8. So our second night is easier than our first one. Which guard would you move?",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "A new night",
+          "box": [16.33, 15.42, 16.41, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write begin. It sets everything back, and builds the plan with this number.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/stealth-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin(which: int):\n\tnumber = which\n\tplan = Plans.ALL[number]\n\thas_teapot = false\n\thas_key = false\n\tcoins = 3\n\t$Museum.dark = false\n\t$Museum.build(plan)\n\t$Fips.position = $Museum.things.start\n\t$Fips.inside = false\n\t$Fips.show()\n\tfor guard in $Guards.get_children():\n\t\tguard.free()\n\tadd_guards()\n\tshow_all()"
+          },
+          "highlight": [
+            {
+              "label": "A new night",
+              "box": [16.33, 15.42, 16.41, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "With Enter, go on after a success, and try again after a defeat.",
+          "where": "Script ▸ main.gd ▸ _input",
+          "image": "/learning/photo/godot/stealth-game-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tbegin((number + 1) % Plans.ALL.size() if has_teapot and $Fips.position.distance_to($Museum.things.out) < 40.0 else number)"
+          },
+          "caption": [
+            "Who was caught tries the same one again. Who got out goes on."
+          ]
+        },
+        {
+          "action": "Run the scene, and play both nights.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a third plan with only one guard and no box. Can it still be exciting?",
+      "mistakes": [
+        {
+          "problem": "Guards of the last night are still there.",
+          "fix": "Remove them with free, and not with queue_free. The new ones come at once."
+        },
+        {
+          "problem": "Fips sits in an invisible box.",
+          "fix": "inside and visible have to be set back, too."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the safest way to set everything back?",
+      "options": [
+        "One function that lists everything",
+        "To remember it in each place",
+        "To close the window"
+      ],
+      "correct": 0,
+      "explanation": "What is missing in the list will be a mistake one day.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find begin?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ main.gd ▸ begin",
+        "Script ▸ player.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ begin. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write begin. It sets everything back, and builds the plan with this number.",
+        "With Enter, go on after a success, and try again after a defeat.",
+        "Run the scene, and play both nights."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write begin. It sets everything back, and builds the plan with this number. 2. With Enter, go on after a success, and try again after a defeat. 3. Run the scene, and play both nights.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-8-s1.zip"
+}

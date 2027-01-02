@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "A Ghost: A ghost!",
+  "parent": "stealth-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Count how often Fips was noticed, and give a rank.",
+    "why": "Points would say how much. A word says who you were tonight. And nobody wants to be a raccoon in a china shop.",
+    "result": "A ghost!",
+    "image": "/learning/tasks/stealth-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "rank",
+      "breadcrumb": [["Script", "main.gd", "win"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "Ghost, shadow, raccoon",
+          "box": [23.83, 57.92, 10.7, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In guard.gd, send noticed when a chase begins. In main.gd, count it.",
+          "where": "Script ▸ guard.gd ▸ noticed",
+          "image": "/learning/photo/godot/stealth-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tnoticed.emit()"
+          },
+          "highlight": [
+            {
+              "label": "Ghost, shadow, raccoon",
+              "box": [23.83, 57.92, 10.7, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "At the end, choose a rank, and keep the best time.",
+          "where": "Script ▸ main.gd ▸ win",
+          "image": "/learning/photo/godot/stealth-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func win():\n\tvar rank := \"A ghost!\" if noticed == 0 else \"A shadow.\" if noticed < 3 else \"A raccoon in a china shop.\"\n\tvar records := {}\n\tif FileAccess.file_exists(FILE):\n\t\trecords = JSON.parse_string(FileAccess.get_file_as_string(FILE))\n\tvar key_of := str(number)\n\trecords[key_of] = minf(records.get(key_of, 999.0), time)\n\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify(records))\n\tshow_end(\"%s\\n%.1f seconds, best %.1f\\nEnter: go on\" % [rank, time, records[key_of]])"
+          },
+          "caption": [
+            "Three words instead of points. And the best time is kept for those who want to be fast, too."
+          ]
+        },
+        {
+          "action": "Run the scene, and try to become a ghost.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a fourth rank for somebody who did it without coins and without boxes.",
+      "mistakes": [
+        {
+          "problem": "I am a ghost, although a camera has rung.",
+          "fix": "Count alarms of cameras, too."
+        },
+        {
+          "problem": "The best time is always the last one.",
+          "fix": "minf keeps the smaller one of both."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the rank depend on being noticed, and not on the time?",
+      "options": [
+        "It rewards what this game is about",
+        "Time cannot be measured at night",
+        "So that everybody gets the best one"
+      ],
+      "correct": 0,
+      "explanation": "What you praise is what people will do.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find rank?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ main.gd ▸ win",
+        "Script ▸ player.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ win. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In guard.gd, send noticed when a chase begins. In main.gd, count it.",
+        "At the end, choose a rank, and keep the best time.",
+        "Run the scene, and try to become a ghost."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In guard.gd, send noticed when a chase begins. In main.gd, count it. 2. At the end, choose a rank, and keep the best time. 3. Run the scene, and try to become a ghost.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-8-s2.zip"
+}

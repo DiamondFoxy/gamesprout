@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Chase and Key: The locked door",
+  "parent": "stealth-game-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Lock the room with the teapot, and hide a key.",
+    "why": "A key is the simplest reason in the world to go to a place where nobody wants to go.",
+    "result": "Click. The door is open.",
+    "image": "/learning/tasks/stealth-game-in-godot-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "open_door",
+      "breadcrumb": [["Script", "museum.gd", "open_door"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html",
+      "highlight": [
+        {
+          "label": "Key, and door",
+          "box": [23.83, 64.58, 67.11, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In museum.gd, build the door as a wall, and write open_door. In guard.gd, let it stop rays as long as it is there.",
+          "where": "Script ▸ museum.gd ▸ open_door",
+          "image": "/learning/photo/godot/stealth-game-in-godot-7-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func open_door():\n\tways.set_point_solid(cell_of(things.door.position), false)\n\tthings.door.queue_free()\n\tthings.erase(\"door\")"
+          },
+          "caption": [
+            "The room with the teapot is locked now. The key is a reason to go to a place where nobody wants to go."
+          ]
+        },
+        {
+          "action": "In main.gd, take the key, and open the door when Fips is near.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/stealth-game-in-godot-7-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif not has_key and $Fips.position.distance_to(things.key.position) < 34.0:\n\t\thas_key = true\n\t\tthings.key.hide()\n\t\tsay(\"A key\")\n\tif has_key and things.has(\"door\") and $Fips.position.distance_to(things.door.position) < 56.0:\n\t\t$Museum.open_door()"
+          },
+          "highlight": [
+            {
+              "label": "Key, and door",
+              "box": [23.83, 64.58, 67.11, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Get the key, and then the teapot.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-7-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should a guard notice an open door? Write down what it would do.",
+      "mistakes": [
+        {
+          "problem": "The door is open, but guards still walk around it.",
+          "fix": "The search has to know it, too. Set its cell to not solid."
+        },
+        {
+          "problem": "An error when the door is gone.",
+          "fix": "Ask has(\"door\") before you look for its place."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who has to know that the door is open?",
+      "options": [
+        "Feet, eyes, and the search for ways",
+        "Only the picture",
+        "Only Fips"
+      ],
+      "correct": 0,
+      "explanation": "Three parts of the game treat it as a wall.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find open_door?",
+      "options": [
+        "Script ▸ main.gd ▸ be_ready",
+        "Scene ▸ Moss",
+        "Script ▸ museum.gd ▸ open_door"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ museum.gd ▸ open_door. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In museum.gd, build the door as a wall, and write open_door. In guard.gd, let it stop rays as long as it is there.",
+        "In main.gd, take the key, and open the door when Fips is near.",
+        "Run the scene. Get the key, and then the teapot."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In museum.gd, build the door as a wall, and write open_door. In guard.gd, let it stop rays as long as it is there. 2. In main.gd, take the key, and open the door when Fips is near. 3. Run the scene. Get the key, and then the teapot.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-7-s2.zip"
+}

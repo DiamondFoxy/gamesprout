@@ -1,0 +1,133 @@
+{
+  "id": "stealth-game-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "A Museum at Night: In, and out again",
+  "parent": "stealth-game-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Take the teapot, and bring it to the way out.",
+    "why": "The way back is another game. You know the rooms now, and they know that something is missing.",
+    "result": "“The teapot! Now out of here.”",
+    "image": "/learning/tasks/stealth-game-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "has_teapot",
+      "breadcrumb": [["Script", "main.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/pausing_games.html",
+      "highlight": [
+        {
+          "label": "First the teapot, then the door",
+          "box": [23.83, 14.58, 65.7, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When Fips is near the teapot, take it. With it, the green square is the end.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/stealth-game-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar things: Dictionary = $Museum.things\n\tif not has_teapot and $Fips.position.distance_to(things.teapot.position) < 34.0:\n\t\thas_teapot = true\n\t\tthings.teapot.hide()\n\t\tsay(\"The teapot! Now out of here.\")\n\tif has_teapot and $Fips.position.distance_to(things.out) < 30.0 and not $Screen/End.visible:\n\t\tshow_end(\"Home with the teapot!\\nEnter: go on\")"
+          },
+          "highlight": [
+            {
+              "label": "First the teapot, then the door",
+              "box": [23.83, 14.58, 65.7, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Look at Main in the inspector. Its process mode is Always, and the others are Pausable. So it still hears Enter.",
+          "where": "Inspector ▸ Node ▸ Process ▸ Mode",
+          "image": "/learning/photo/godot/stealth-game-in-godot-1-s2-step2.jpg",
+          "caption": [
+            "At the end, everything stands still. Main still hears Enter, because its process mode is Always."
+          ]
+        },
+        {
+          "action": "Run the scene, and steal the teapot.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the second way be different from the first one. What could close behind Fips?",
+      "mistakes": [
+        {
+          "problem": "I win without the teapot.",
+          "fix": "Ask for both: has_teapot, and the distance to the way out."
+        },
+        {
+          "problem": "Enter does nothing at the end.",
+          "fix": "The whole tree is paused. Somebody has to stay awake."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the way out at the beginning, and not behind the teapot?",
+      "options": [
+        "Players have to cross the museum two times, with other feelings",
+        "Museums have only one door",
+        "So that the plan is smaller"
+      ],
+      "correct": 0,
+      "explanation": "On the way in, you explore. On the way out, you hurry.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find has_teapot?",
+      "options": [
+        "Script ▸ solver.gd ▸ solve",
+        "Script ▸ main.gd ▸ _process",
+        "Script ▸ main.gd ▸ measure"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When Fips is near the teapot, take it. With it, the green square is the end.",
+        "Look at Main in the inspector. Its process mode is Always, and the others are Pausable. So it still hears Enter.",
+        "Run the scene, and steal the teapot."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When Fips is near the teapot, take it. With it, the green square is the end. 2. Look at Main in the inspector. Its process mode is Always, and the others are Pausable. So it still hears Enter. 3. Run the scene, and steal the teapot.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-1-s2.zip"
+}

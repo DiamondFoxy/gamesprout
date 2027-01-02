@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Chase and Key: After him!",
+  "parent": "stealth-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Let a guard run after Fips, and give him a chance to get away.",
+    "why": "To be caught at once is an end. To be chased is a story, and most people tell it with a smile, also when it went wrong.",
+    "result": "A raccoon that runs.",
+    "image": "/learning/tasks/stealth-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "CHASE",
+      "breadcrumb": [["Script", "guard.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "After him!",
+          "box": [23.83, 19.86, 53.52, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add the state CHASE. While the guard sees him, it finds a new way.",
+          "where": "Script ▸ guard.gd ▸ _process",
+          "image": "/learning/photo/godot/stealth-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tState.CHASE:\n\t\t\tif sees():\n\t\t\t\tpath = find_path(fips.position)\n\t\t\tif path.is_empty():\n\t\t\t\tstate = State.LOOK\n\t\t\t\ttimer = 3.0\n\t\t\telif walk_to(path[0], delta * 1.9):\n\t\t\t\tpath.pop_front()\n\t\t\tif position.distance_to(fips.position) < 34.0 and not fips.inside:\n\t\t\t\tcaught.emit()"
+          },
+          "highlight": [
+            {
+              "label": "After him!",
+              "box": [23.83, 19.86, 53.52, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "When doubt is at 1, the chase begins.",
+          "where": "Script ▸ guard.gd ▸ _process",
+          "image": "/learning/photo/godot/stealth-game-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif doubt == 1.0 and state != State.CHASE:\n\t\tstate = State.CHASE\n\t\tpath = []"
+          },
+          "caption": [
+            "While it sees him, it finds a new way in each picture. If it loses him, it goes to the last place, and looks around."
+          ]
+        },
+        {
+          "action": "Run the scene. Be seen, and run.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "A guard runs with 133, and Fips walks with 170. When does he still lose?",
+      "mistakes": [
+        {
+          "problem": "Nobody can escape.",
+          "fix": "Compare both speeds. Fips should be a little faster, and have to know the way."
+        },
+        {
+          "problem": "The guard stands still during the chase.",
+          "fix": "When it loses him, it still goes to the end of its path. Only then does it look around."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The guard has lost Fips. Where does it go?",
+      "options": [
+        "To the place where it has seen him last",
+        "Back to its way at once",
+        "To the teapot"
+      ],
+      "correct": 0,
+      "explanation": "This is what you would do, too.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find CHASE?",
+      "options": [
+        "Script ▸ main.gd ▸ peer_disconnected",
+        "Script ▸ main.gd ▸ be_ready",
+        "Script ▸ guard.gd ▸ _process"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ guard.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add the state CHASE. While the guard sees him, it finds a new way.",
+        "When doubt is at 1, the chase begins.",
+        "Run the scene. Be seen, and run."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add the state CHASE. While the guard sees him, it finds a new way. 2. When doubt is at 1, the chase begins. 3. Run the scene. Be seen, and run.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-7-s1.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "stealth-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Corners and Doubt: Was there something?",
+  "parent": "stealth-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let doubt grow while Fips is seen.",
+    "why": "A moment in the light is allowed. This makes you brave, and the ring above its head makes you nervous. Both together are wonderful.",
+    "result": "A red ring that fills.",
+    "image": "/learning/tasks/stealth-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "doubt",
+      "breadcrumb": [["Script", "guard.gd", "doubt"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "How sure is it?",
+          "box": [16.33, 15.42, 66.88, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Let doubt grow faster when Fips is near, and shrink when he is gone.",
+          "where": "Script ▸ guard.gd ▸ _process",
+          "image": "/learning/photo/godot/stealth-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t# Near is quickly clear, and far away it takes longer.\n\tif sees():\n\t\tdoubt += delta * remap(position.distance_to(fips.position), 0.0, FAR, 3.0, 0.7)\n\telse:\n\t\tdoubt -= delta * 0.4\n\tdoubt = clampf(doubt, 0.0, 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "How sure is it?",
+              "box": [16.33, 15.42, 66.88, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "At 1, send caught. In main.gd, this is the end for now.",
+          "where": "Script ▸ main.gd ▸ lose",
+          "image": "/learning/photo/godot/stealth-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func lose():\n\tshow_end(\"Good evening, Fips.\\nEnter: try again\")"
+          },
+          "caption": [
+            "remap turns the distance into a speed. And the ring above its head shows it to you."
+          ]
+        },
+        {
+          "action": "Run the scene. Cross a cone quickly, and then stay in it.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "At the far end, doubt grows by 0.7 in a second. How long can Fips stay there?",
+      "mistakes": [
+        {
+          "problem": "I am caught at once, also from far away.",
+          "fix": "Multiply with delta, and look at the order of the numbers in remap."
+        },
+        {
+          "problem": "The guard never forgets.",
+          "fix": "doubt has to fall again, slowly."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does remap(distance, 0, 210, 3, 0.7) give when Fips stands right beside the guard?",
+      "options": ["3", "0.7", "0"],
+      "correct": 0,
+      "explanation": "Distance 0 becomes the first number, which is 3.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find doubt?",
+      "options": [
+        "Script ▸ guard.gd ▸ doubt",
+        "Run bar ▸ Run Current Scene (F6)",
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ guard.gd ▸ doubt. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Let doubt grow faster when Fips is near, and shrink when he is gone.",
+        "At 1, send caught. In main.gd, this is the end for now.",
+        "Run the scene. Cross a cone quickly, and then stay in it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Let doubt grow faster when Fips is near, and shrink when he is gone. 2. At 1, send caught. In main.gd, this is the end for now. 3. Run the scene. Cross a cone quickly, and then stay in it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-3-s2.zip"
+}

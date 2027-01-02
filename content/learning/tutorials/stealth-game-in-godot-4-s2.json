@@ -1,0 +1,137 @@
+{
+  "id": "stealth-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Noise: Go and look",
+  "parent": "stealth-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let guards walk to a noise, look around, and go back.",
+    "why": "A guard who comes nearer, step by step, while you stand behind a corner and hold your breath: this is the moment for which people play such games.",
+    "result": "“Hm. Nobody here.”",
+    "image": "/learning/tasks/stealth-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "State",
+      "breadcrumb": [["Script", "guard.gd", "State"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/stealth-game-in-godot-4-s2-1.jpg",
+      "notes": "We had this second mistake ourselves. A program that played the second museum could not find the way to the door.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html",
+      "highlight": [
+        {
+          "label": "Walk, search, look",
+          "box": [16.33, 15.42, 42.11, 38.47]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In guard.gd, write three states: walk, search and look.",
+          "where": "Script ▸ guard.gd ▸ _process",
+          "image": "/learning/photo/godot/stealth-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmatch state:\n\t\tState.WALK:\n\t\t\tif walk_to(museum.place_of(way[next]), delta):\n\t\t\t\tnext = (next + 1) % way.size()\n\t\tState.SEARCH:\n\t\t\tif path.is_empty():\n\t\t\t\tstate = State.LOOK\n\t\t\t\ttimer = 2.0\n\t\t\telif walk_to(path[0], delta):\n\t\t\t\tpath.pop_front()\n\t\tState.LOOK:\n\t\t\ttimer -= delta\n\t\t\tlook += sin(timer * 4.0) * 2.0 * delta\n\t\t\tif timer < 0.0:\n\t\t\t\tgo_back()"
+          },
+          "highlight": [
+            {
+              "label": "Walk, search, look",
+              "box": [16.33, 15.42, 42.11, 38.47]
+            }
+          ]
+        },
+        {
+          "action": "In museum.gd, let AStarGrid2D know the walls. It finds the way around them.",
+          "where": "Script ▸ museum.gd ▸ ways",
+          "image": "/learning/photo/godot/stealth-game-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tways.region = Rect2i(0, 0, rows[0].length(), rows.size())\n\tways.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER\n\tways.update()\n\tways.fill_solid_region(ways.region, false)"
+          },
+          "caption": [
+            "AStarGrid2D finds the way around the walls. It only has to know which cells are solid."
+          ]
+        },
+        {
+          "action": "Run the scene. Make a noise, and hide.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/stealth-game-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw the three states with arrows. What leads from each one to the next?",
+      "mistakes": [
+        {
+          "problem": "The guard walks through walls to the noise.",
+          "fix": "Use the path from find_path, and not a straight line."
+        },
+        {
+          "problem": "In the second museum, guards find no way.",
+          "fix": "The old walls are still in the search. Empty it with fill_solid_region before you build."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "After looking around, go_back searches for the nearest cell of its way. Why not always for the first one?",
+      "options": [
+        "It would walk through half of the museum for nothing",
+        "The first cell is always a wall",
+        "It has forgotten the first one"
+      ],
+      "correct": 0,
+      "explanation": "And players could not foresee where it goes.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find State?",
+      "options": [
+        "Script ▸ guard.gd ▸ State",
+        "Script ▸ sound.gd ▸ LIST",
+        "Script ▸ sound.gd ▸ QUIETER"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ guard.gd ▸ State. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In guard.gd, write three states: walk, search and look.",
+        "In museum.gd, let AStarGrid2D know the walls. It finds the way around them.",
+        "Run the scene. Make a noise, and hide."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In guard.gd, write three states: walk, search and look. 2. In museum.gd, let AStarGrid2D know the walls. It finds the way around them. 3. Run the scene. Make a noise, and hide.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/stealth-game-in-godot-4-s2.zip"
+}

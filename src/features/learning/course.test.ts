@@ -10,7 +10,7 @@ const plans = readdirSync(folder).map((file) =>
   readCourse(file.replace(".txt", ""), readFileSync(folder + file, "utf8")),
 );
 describe("complete courses", () => {
-  it("has 61 plans", () => expect(plans).toHaveLength(61));
+  it("has 62 plans", () => expect(plans).toHaveLength(62));
   it.each(plans.map((plan) => [plan.id, plan] as const))(
     "%s has every part",
     (id, plan) => {
@@ -56,6 +56,7 @@ describe("complete courses", () => {
 });
 
 // A name such as "/game.yyp" is skipped or refused by some programs that unpack ZIPs.
+// Reading all of them for the first time after unpacking can take longer than the usual 5 seconds.
 it("has only safe names in all project ZIPs", () => {
   const folder = "public/learning/files/";
   const zips = readdirSync(folder).filter((file) => file.endsWith(".zip"));
@@ -70,7 +71,7 @@ it("has only safe names in all project ZIPs", () => {
       .map((name) => `${file}: ${name}`);
   });
   expect(wrong).toEqual([]);
-});
+}, 30_000);
 
 // Without a start scene, Godot refuses to run a project: "no main scene defined".
 it("names a start scene in every Godot project", () => {
