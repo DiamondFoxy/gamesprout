@@ -1,0 +1,133 @@
+{
+  "id": "snake-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "The Rival: Snap!",
+  "parent": "snake-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Let Rosa bite off the end of her rival.",
+    "why": "It lies across your way, long and proud. You do not turn away. Snap! And it is short again.",
+    "result": "+3 points.",
+    "image": "/learning/tasks/snake-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "resize",
+      "breadcrumb": [["Script", "main.gd", "go"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "From here to the end",
+          "box": [23.83, 67.92, 52.89, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look for the place in the body of the rival. Only the head, which is number 0, is hard.",
+          "where": "Script ▸ main.gd ▸ go",
+          "image": "/learning/photo/godot/snake-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif worm == rosa and rival and to in rival.body: # Rosa bites off the end.\n\t\tvar i := rival.body.find(to)\n\t\tif i > 0:"
+          },
+          "highlight": [
+            {
+              "label": "From here to the end",
+              "box": [23.83, 67.92, 52.89, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Count the cells from there to the end, and cut them off.",
+          "where": "Script ▸ main.gd ▸ go",
+          "image": "/learning/photo/godot/snake-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tpoints += rival.body.size() - i\n\t\t\trival.body.resize(i)"
+          },
+          "caption": [
+            "Only the head is hard. So a dangerous moment becomes a chance."
+          ]
+        },
+        {
+          "action": "Run the scene, and bite.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should the rival be allowed to bite, too? Try it, and ask somebody else.",
+      "mistakes": [
+        {
+          "problem": "I die when I bite.",
+          "fix": "Cut first, and ask afterwards whether the cell is free."
+        },
+        {
+          "problem": "I get points for nothing.",
+          "fix": "find gives -1 when the cell is not in the list. Ask for this first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The rival has 9 cells, and she bites into number 6. How many points?",
+      "options": ["3", "6", "9"],
+      "correct": 0,
+      "explanation": "9 - 6.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find resize?",
+      "options": [
+        "Script ▸ main.gd ▸ go",
+        "Script ▸ main.gd ▸ save_game",
+        "Script ▸ grass.gd ▸ _ready"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ go. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look for the place in the body of the rival. Only the head, which is number 0, is hard.",
+        "Count the cells from there to the end, and cut them off.",
+        "Run the scene, and bite."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look for the place in the body of the rival. Only the head, which is number 0, is hard. 2. Count the cells from there to the end, and cut them off. 3. Run the scene, and bite.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-6-s2.zip"
+}

@@ -1,0 +1,137 @@
+{
+  "id": "snake-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Computer and Replay: The computer plays",
+  "parent": "snake-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Let the computer steer, and avoid traps.",
+    "why": "You press C, and lean back. She runs, she turns, she thinks. It is strange to watch somebody whom you have taught it yourself.",
+    "result": "Very, very quick.",
+    "image": "/learning/tasks/snake-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "think",
+      "breadcrumb": [["Script", "main.gd", "think"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-8-s1-1.jpg",
+      "notes": "We let it play 36 games. In 32 of them, she became a butterfly.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Is there room afterwards?",
+          "box": [16.33, 15.42, 43.44, 38.47]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In brain.gd, write room. It counts how many cells can be reached from a place.",
+          "where": "Script ▸ brain.gd ▸ room",
+          "image": "/learning/photo/godot/snake-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static func room(from: Vector2i, is_free: Callable) -> int:\n\t# How many cells can be reached from here?\n\tvar seen := {from: true}\n\tvar open := [from]\n\twhile not open.is_empty():\n\t\tvar cell: Vector2i = open.pop_back()\n\t\tfor way in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:\n\t\t\tif not seen.has(cell + way) and is_free.call(cell + way):\n\t\t\t\tseen[cell + way] = true\n\t\t\t\topen.append(cell + way)\n\treturn seen.size()"
+          },
+          "highlight": [
+            {
+              "label": "Is there room afterwards?",
+              "box": [16.33, 15.42, 43.44, 38.47]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write think. It takes the way to the leaf if she fits into the room behind it. Otherwise, it goes where the most room is.",
+          "where": "Script ▸ main.gd ▸ think",
+          "image": "/learning/photo/godot/snake-game-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func think():\n\t# To the leaf, but only if there is enough room afterwards\n\tvar best_way := rosa.way\n\tvar most := -1\n\tvar wish := Brain.way_to(rosa.body[0], leaf, is_safe)\n\tfor way in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:\n\t\tvar to: Vector2i = rosa.body[0] + way\n\t\tif not is_safe(to):\n\t\t\tcontinue\n\t\tvar space := Brain.room(to, is_safe)\n\t\tif way == wish and space > rosa.body.size():\n\t\t\tspace = 1000\n\t\tif space > most:\n\t\t\tmost = space\n\t\t\tbest_way = way\n\trosa.wishes.clear()\n\trosa.way = best_way"
+          },
+          "caption": [
+            "So it counts how much room is left after each step. It only takes the short way when it fits into it."
+          ]
+        },
+        {
+          "action": "Run the scene, press C, and watch.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write down how far the computer gets in ten games. Then change one thing, and try again.",
+      "mistakes": [
+        {
+          "problem": "It locks itself in, although it counts.",
+          "fix": "It only looks one step ahead. This is often enough, and not always."
+        },
+        {
+          "problem": "It is too quick to follow.",
+          "fix": "Write 0.18 instead of 0.04."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "She has 30 cells. Behind a step to the leaf, there is room for 12. What does the computer do?",
+      "options": [
+        "It goes where more room is",
+        "It takes the leaf anyway",
+        "It stops"
+      ],
+      "correct": 0,
+      "explanation": "30 do not fit into 12.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find think?",
+      "options": [
+        "Script ▸ sound.gd ▸ QUIETER",
+        "Script ▸ sound.gd ▸ play_note",
+        "Script ▸ main.gd ▸ think"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ think. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In brain.gd, write room. It counts how many cells can be reached from a place.",
+        "In main.gd, write think. It takes the way to the leaf if she fits into the room behind it. Otherwise, it goes where the most room is.",
+        "Run the scene, press C, and watch."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In brain.gd, write room. It counts how many cells can be reached from a place. 2. In main.gd, write think. It takes the way to the leaf if she fits into the room behind it. Otherwise, it goes where the most room is. 3. Run the scene, press C, and watch.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-8-s1.zip"
+}

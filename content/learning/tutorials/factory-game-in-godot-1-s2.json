@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Belts: Draw your own belts",
+  "parent": "factory-game-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Build, erase and turn belts with the mouse.",
+    "why": "You draw a line, and there it lies, and moves. A minute later, you have a labyrinth, and no idea why it is so much fun.",
+    "result": "A pale belt below the mouse.",
+    "image": "/learning/tasks/factory-game-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "build",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html",
+      "highlight": [
+        {
+          "label": "Draw, erase, turn",
+          "box": [23.83, 19.86, 51.48, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "With the left button, build on the cell below the mouse. With the right one, take it away. R turns it.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/factory-game-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif event is InputEventMouse:\n\t\t$Ghost.position = event.position\n\t\tif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):\n\t\t\tbuild(cell_of(event.position))\n\t\telif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):\n\t\t\tremove(cell_of(event.position))\n\tif event is InputEventKey and event.pressed and event.keycode == KEY_R:\n\t\tway = (way + 1) % 4\n\tshow_ghost()"
+          },
+          "highlight": [
+            {
+              "label": "Draw, erase, turn",
+              "box": [23.83, 19.86, 51.48, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "Show a pale picture of what would be built.",
+          "where": "Script ▸ main.gd ▸ show_ghost",
+          "image": "/learning/photo/godot/factory-game-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_ghost():\n\t# What would be built here?\n\t$Ghost.texture = Factory.picture(kind)\n\t$Ghost.rotation = way * PI / 2.0"
+          },
+          "caption": [
+            "A pale picture shows what would come here. So nobody has to build something to see it."
+          ]
+        },
+        {
+          "action": "Run the scene, and draw a way around the whole field.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let belts turn by themselves in the direction in which you draw.",
+      "mistakes": [
+        {
+          "problem": "A click on a button also builds something.",
+          "fix": "Use _unhandled_input. Buttons take their clicks away first."
+        },
+        {
+          "problem": "It builds in the wrong cell.",
+          "fix": "Subtract the place of the factory before you divide by the size."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The factory begins at y 50, and a cell is 60 high. You click at y 120. Which row is it?",
+      "options": ["1", "2", "0"],
+      "correct": 0,
+      "explanation": "120 - 50 is 70, and this is in the second row, with the number 1.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find build?",
+      "options": [
+        "Script ▸ main.gd ▸ _unhandled_input",
+        "Script ▸ main.gd ▸ _process",
+        "Script ▸ factory.gd ▸ speed_of"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "With the left button, build on the cell below the mouse. With the right one, take it away. R turns it.",
+        "Show a pale picture of what would be built.",
+        "Run the scene, and draw a way around the whole field."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. With the left button, build on the cell below the mouse. With the right one, take it away. R turns it. 2. Show a pale picture of what would be built. 3. Run the scene, and draw a way around the whole field.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-1-s2.zip"
+}

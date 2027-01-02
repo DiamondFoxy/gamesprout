@@ -4,6 +4,15 @@
 
 - Godot downloads: every project names its start scene now. Before, two first lessons of Godot and GDScript, and two planning tasks of Your First Game Jam, showed "no main scene defined" with F5. The lessons, the README in each download and the assistant explain the message.
 
+- Snake Game in Godot is a new course: a caterpillar eats leaves and becomes a butterfly, with swiping, a rival, two players, a computer that plays, and replays.
+- Factory Game in Godot is a new course: an ant builds a juice factory out of belts, presses, splitters and tunnels, and finds its slowest part.
+- Cooking Game in Godot is a new course: a panda makes breakfast, with orders, pans, dirty plates, a mouse who helps, and two players at one keyboard.
+- Gravity Game in Godot is a new course: a rocket swings around planets and moons, and the computer measures how hard each sky is and invents new ones.
+- Falling Sand in Godot is a new course: a world of 7,200 grains with sand, water, fire, smoke, plants and lava.
+- Typing Game in Godot is a new course: an owl brings the night mail, with levels, hard keys, and own words in any language, also in Arabic.
+- Pinball in Godot is a new course: a hedgehog rolls through a garden, with flippers, mushrooms, goals and three balls at once.
+- Idle Game in Godot is a new course: glowworms light up a cave, also while the game is closed.
+- Stealth Game in Godot is a new course: a raccoon sneaks through a museum, past guards with cones of light.
 - Survivor Game in Godot is a new course: a mouse cleans an attic against hundreds of dust bunnies, with bubbles, brooms, gifts, a king of dust, and coins that stay.
 - 2D Platformer in Godot is a new course: a squirrel runs, climbs, swims and glides through three levels made of letters.
 - Village Builder in Godot is a new course: beavers build a village with wood, food, paths, winter and a great dam.

@@ -33,6 +33,9 @@ import * as geese from "./geese.mjs";
 import * as jam from "./jam.mjs";
 import * as forest from "./forest.mjs";
 import * as snails from "./snails.mjs";
+import * as rosa from "./rosa.mjs";
+import * as juna from "./juna.mjs";
+import * as bao from "./bao.mjs";
 import * as pico from "./pico.mjs";
 import * as nori from "./nori.mjs";
 import * as ulla from "./ulla.mjs";
@@ -180,6 +183,9 @@ for (const [course, { projects, filesOf, renderer, settingsOf }] of [
   ["your-first-game-jam", jam],
   ["3d-adventure-in-godot", forest],
   ["tower-defense-in-godot", snails],
+  ["snake-game-in-godot", rosa],
+  ["factory-game-in-godot", juna],
+  ["cooking-game-in-godot", bao],
   ["gravity-game-in-godot", pico],
   ["falling-sand-in-godot", nori],
   ["typing-game-in-godot", ulla],

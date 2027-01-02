@@ -1,0 +1,130 @@
+{
+  "id": "cooking-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Patience: A real menu",
+  "parent": "cooking-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Add two more dishes.",
+    "why": "Egg on bread, and the big breakfast. Now a second plate stands ready, and you grin, because you know what will come.",
+    "result": "Three different cards.",
+    "image": "/learning/tasks/cooking-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "ALL",
+      "breadcrumb": [["Script", "recipes.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In recipes.gd, add two rows. The names have to be in the order of the alphabet.",
+          "where": "Script ▸ recipes.gd ▸ ALL",
+          "image": "/learning/photo/godot/cooking-game-in-godot-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"Egg on bread\": [\"bread\", \"fried_egg\"],\n\t\"Big breakfast\": [\"bread\", \"cut_tomato\", \"fried_egg\"],"
+          },
+          "caption": [
+            "Three dishes instead of one. And two of them begin in the same way, so that you can prepare something."
+          ]
+        },
+        {
+          "action": "In main.gd, choose one of them by chance.",
+          "where": "Script ▸ main.gd ▸ new_order",
+          "image": "/learning/photo/godot/cooking-game-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar title: String = Recipes.ALL.keys().pick_random()"
+          },
+          "caption": [
+            "No rule in the kitchen had to change. A new dish is only a new row."
+          ]
+        },
+        {
+          "action": "Run the scene, and serve all three dishes.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-5-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Invent a dish that uses everything that the kitchen has.",
+      "mistakes": [
+        {
+          "problem": "My new dish is never accepted.",
+          "fix": "Look at the order of its parts: bread, cut_lettuce, cut_tomato, fried_egg."
+        },
+        {
+          "problem": "The same dish comes five times.",
+          "fix": "Chance has no memory. Put all titles into a bag, and take them out one after the other."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Which part do “Egg on bread” and “Big breakfast” share?",
+      "options": ["Bread and egg", "Only the plate", "Tomato and egg"],
+      "correct": 0,
+      "explanation": "So you can begin before you know.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find ALL?",
+      "options": [
+        "Scene dock ▸ Hero ▸ + ▸ Area2D",
+        "Script ▸ recipes.gd ▸ ALL",
+        "Inspector ▸ Collision ▸ Layer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ recipes.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In recipes.gd, add two rows. The names have to be in the order of the alphabet.",
+        "In main.gd, choose one of them by chance.",
+        "Run the scene, and serve all three dishes."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In recipes.gd, add two rows. The names have to be in the order of the alphabet. 2. In main.gd, choose one of them by chance. 3. Run the scene, and serve all three dishes.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-5-s2.zip"
+}

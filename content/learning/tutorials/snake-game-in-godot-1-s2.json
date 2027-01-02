@@ -1,0 +1,137 @@
+{
+  "id": "snake-game-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "A Long Body: Left, no, right!",
+  "parent": "snake-game-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Steer her with the arrow keys, and lose no key.",
+    "why": "Up, left, up! Your fingers are quicker than she is. But she has a small memory, and does everything, one after the other.",
+    "result": "A quick turn.",
+    "image": "/learning/tasks/snake-game-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "wishes",
+      "breadcrumb": [["Script", "worm.gd", "turn"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html",
+      "highlight": [
+        {
+          "label": "Up to two wishes",
+          "box": [23.83, 63.19, 60.31, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In worm.gd, write turn. It remembers up to two wishes, and never the opposite direction.",
+          "where": "Script ▸ worm.gd ▸ turn",
+          "image": "/learning/photo/godot/snake-game-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func turn(wish: Vector2i):\n\t# Nobody can turn around on the spot. Two keys may wait, so quick players lose none.\n\tvar last := way if wishes.is_empty() else wishes[-1]\n\tif wishes.size() < 2 and wish != last and wish != -last:\n\t\twishes.append(wish)"
+          },
+          "highlight": [
+            {
+              "label": "Up to two wishes",
+              "box": [23.83, 63.19, 60.31, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, take one wish in each step, and send the keys to turn.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/snake-game-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tconst KEYS := {KEY_RIGHT: Vector2i.RIGHT, KEY_LEFT: Vector2i.LEFT, KEY_UP: Vector2i.UP, KEY_DOWN: Vector2i.DOWN}\n\tif KEYS.has(event.keycode):\n\t\trosa.turn(KEYS[event.keycode])"
+          },
+          "caption": [
+            "Who presses up and left very quickly means both. So two keys may wait, and none gets lost."
+          ]
+        },
+        {
+          "action": "Run the scene, and turn twice, very quickly.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let five wishes wait instead of two. Why does this feel wrong?",
+      "mistakes": [
+        {
+          "problem": "She turns around into herself.",
+          "fix": "Compare with the last wish, and not with the direction in which she is walking now."
+        },
+        {
+          "problem": "Keys do nothing.",
+          "fix": "Click into the window of the game first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "She walks to the right, and up is waiting already. You press left. Is this allowed?",
+      "options": [
+        "Yes, because she will walk up then",
+        "No, never",
+        "Only with four cells"
+      ],
+      "correct": 0,
+      "explanation": "It is compared with the last wish.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find wishes?",
+      "options": [
+        "Script ▸ main.gd ▸ start_wave",
+        "Inspector ▸ Sprinkler ▸ Way",
+        "Script ▸ worm.gd ▸ turn"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ worm.gd ▸ turn. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In worm.gd, write turn. It remembers up to two wishes, and never the opposite direction.",
+        "In main.gd, take one wish in each step, and send the keys to turn.",
+        "Run the scene, and turn twice, very quickly."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In worm.gd, write turn. It remembers up to two wishes, and never the opposite direction. 2. In main.gd, take one wish in each step, and send the keys to turn. 3. Run the scene, and turn twice, very quickly.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-1-s2.zip"
+}

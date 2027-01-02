@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Trees and Shop: The apple tree",
+  "parent": "factory-game-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Add a tree that makes apples.",
+    "why": "Plop. And another one. Plop. It is not much, but it never stops. Your factory has begun to live.",
+    "result": "A tree with a yellow dot.",
+    "image": "/learning/tasks/factory-game-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "make",
+      "breadcrumb": [["Script", "parts.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Time goes by, and there it is",
+          "box": [23.83, 33.19, 41.33, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In parts.gd, write a row for each part. A tree makes an apple in two seconds.",
+          "where": "Script ▸ parts.gd ▸ ALL",
+          "image": "/learning/photo/godot/factory-game-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ALL := {\n\t\"belt\": {\"price\": 1},\n\t\"tree\": {\"price\": 20, \"makes\": \"apple\", \"time\": 2.0},"
+          },
+          "highlight": [
+            {
+              "label": "Time goes by, and there it is",
+              "box": [23.83, 33.19, 41.33, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In factory.gd, write make. It counts the time, and lays the finished thing down.",
+          "where": "Script ▸ factory.gd ▸ make",
+          "image": "/learning/photo/godot/factory-game-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func make(tile: Dictionary, part: Dictionary, delta: float):\n\tif tile.item != \"\": # Still waits to be taken away\n\t\treturn\n\ttile.time += delta / part.time\n\tif tile.time >= 1.0:\n\t\ttile.item = part.makes"
+          },
+          "caption": [
+            "make knows nothing about apples. Each part that has the word makes in its row works like this."
+          ]
+        },
+        {
+          "action": "Run the scene. Build a tree, and a belt beside it.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a second tree with pears. What do you need besides the row?",
+      "mistakes": [
+        {
+          "problem": "The tree does not give its apples away.",
+          "fix": "The yellow dot shows where they come out. There has to be a belt."
+        },
+        {
+          "problem": "Apples disappear when two of them meet.",
+          "fix": "Yes, still. In lesson 3, they learn to wait."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How many apples does one tree make in a minute?",
+      "options": ["30", "60", "2"],
+      "correct": 0,
+      "explanation": "One in two seconds.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find make?",
+      "options": [
+        "GeometryInstance3D ▸ Geometry ▸ LOD Bias",
+        "AnimationMixer ▸ Callback Mode ▸ Process ▸ Manual",
+        "Script ▸ parts.gd ▸ ALL"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ parts.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In parts.gd, write a row for each part. A tree makes an apple in two seconds.",
+        "In factory.gd, write make. It counts the time, and lays the finished thing down.",
+        "Run the scene. Build a tree, and a belt beside it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In parts.gd, write a row for each part. A tree makes an apple in two seconds. 2. In factory.gd, write make. It counts the time, and lays the finished thing down. 3. Run the scene. Build a tree, and a belt beside it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-2-s1.zip"
+}

@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 105 (2 January 2027)
+
+**Nine new courses, and 70 complete ones**
+
+- Stealth Game, Idle Game, Pinball, Typing Game, Falling Sand, Gravity Game, Cooking Game, Factory Game and Snake Game in Godot, each with 8 lessons, 16 tasks and 16 videos.
+- Programs play the finished games, and found mistakes again: a level that nobody could solve, a search for new skies that never ended, and eggs that always burned on the way.
+- The test that opens all project ZIPs has more time now, because the first reading after unpacking is slow.
+
 ## Checkpoint 104 (2 January 2027)
 
 **Eight new courses, and 61 complete ones**

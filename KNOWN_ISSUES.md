@@ -448,6 +448,13 @@
 - Whoever used the old lessons of these courses keeps their progress for the same numbers, although the lessons teach something else now.
 - Do not publish the online content with these lessons before an app version that supports them. Older versions expect all four engines in every lesson.
 
+**The nine games of checkpoint 105**
+
+- Made with Godot 4.8 on Windows. Older versions, macOS, Linux, phones and gamepads were not tried. These games have no sound.
+- Their balance was measured with simple programs, and not with people. In the stealth game, the second museum is easier than the first one for such a program. The lesson says so.
+- The cooking game for two needs a keyboard that notices several keys at once.
+- In some videos, something is laid ready so that the scene is short. The subtitle says so each time.
+
 **The eight games of checkpoint 104**
 
 - Made with Godot 4.8 on Windows. Older versions, macOS, Linux, phones and gamepads were not tried. These games have no sound.

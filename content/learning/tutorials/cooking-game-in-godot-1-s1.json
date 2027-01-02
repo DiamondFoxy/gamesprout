@@ -1,0 +1,133 @@
+{
+  "id": "cooking-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "One Hand: A kitchen out of letters",
+  "parent": "cooking-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Build the kitchen from a plan, and take a tomato.",
+    "why": "Small paws on the tiles, and a red tomato in the hand. It is early in the morning, and nobody is awake yet, only you two.",
+    "result": "A panda with a tomato.",
+    "image": "/learning/tasks/cooking-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "PLAN",
+      "breadcrumb": [["Script", "kitchen.gd", "PLAN"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Kitchen, and attach a script. Each letter is a place, and use says what you get there.",
+          "where": "Scene ▸ Main ▸ Kitchen",
+          "image": "/learning/photo/godot/cooking-game-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func use(cell: Vector2i, hand):\n\t# Somebody presses the key here. The answer is what is in the hand afterwards.\n\tvar here := letter(cell)\n\tif hand == null and CRATES.has(here):\n\t\treturn CRATES[here]\n\treturn hand"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In cook.gd, let Bao walk, and remember where he looks. Space uses the place in front of him.",
+          "where": "Script ▸ cook.gd ▸ _process",
+          "image": "/learning/photo/godot/cooking-game-in-godot-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func before() -> Vector2i:\n\t# The cell in front of the panda\n\treturn kitchen.cell_of(position) + looks\n\nfunc _unhandled_key_input(event):\n\tif event.pressed and not event.echo and event.keycode == keys[4]:\n\t\thand = kitchen.use(before(), hand)"
+          },
+          "caption": [
+            "The cook walks, and remembers where he looks. With Space, he uses the place in front of him."
+          ]
+        },
+        {
+          "action": "Run the scene, and take a tomato.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Move the crate of tomatoes to another place. Which single letter do you move?",
+      "mistakes": [
+        {
+          "problem": "Bao walks through the counter.",
+          "fix": "is_free looks at four corners. Each of them has to be on a dot."
+        },
+        {
+          "problem": "He gets stuck at the counter when he walks diagonally.",
+          "fix": "Try the way to the side and the way up one after the other, and not together."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Bao stands at cell 4, 1, and looks up. Which cell does he use?",
+      "options": ["4, 0", "4, 2", "3, 1"],
+      "correct": 0,
+      "explanation": "Up is one row less.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find PLAN?",
+      "options": [
+        "Script ▸ kitchen.gd ▸ PLAN",
+        "Script ▸ main.gd ▸ flower",
+        "Script ▸ brain.gd ▸ way_to"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ kitchen.gd ▸ PLAN. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Kitchen, and attach a script. Each letter is a place, and use says what you get there.",
+        "In cook.gd, let Bao walk, and remember where he looks. Space uses the place in front of him.",
+        "Run the scene, and take a tomato."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Kitchen, and attach a script. Each letter is a place, and use says what you get there. 2. In cook.gd, let Bao walk, and remember where he looks. Space uses the place in front of him. 3. Run the scene, and take a tomato.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-1-s1.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Share and Pay: Left, right, left",
+  "parent": "factory-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Share things between two belts.",
+    "why": "One to you, and one to you. It is fair, it is simple, and with three of them, you can do magic.",
+    "result": "A yellow fork.",
+    "image": "/learning/tasks/factory-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "splitter",
+      "breadcrumb": [["Script", "factory.gd", "hand_on"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Left, right, left",
+          "box": [23.83, 29.86, 46.8, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In parts.gd, add the splitter.",
+          "where": "Script ▸ parts.gd ▸ ALL",
+          "image": "/learning/photo/godot/factory-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"splitter\": {\"price\": 10},"
+          },
+          "highlight": [
+            {
+              "label": "Left, right, left",
+              "box": [23.83, 29.86, 46.8, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In hand_on, change the side each time. If one side is full, try the other one.",
+          "where": "Script ▸ factory.gd ▸ hand_on",
+          "image": "/learning/photo/godot/factory-game-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif tile.kind == \"splitter\": # Right, then left, then right again\n\t\tfor i in 2:\n\t\t\ttile.turn = 1 - tile.turn\n\t\t\tvar way: int = (tile.way + (1 if tile.turn else 3)) % 4\n\t\t\tif give(cell + WAYS[way], way, tile):\n\t\t\t\treturn true\n\t\treturn false"
+          },
+          "caption": [
+            "If one side is full, it takes the other one. So nothing stops as long as there is a way."
+          ]
+        },
+        {
+          "action": "Run the scene, and share the apples of one tree.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Build a way in which only each fourth apple goes to the shop.",
+      "mistakes": [
+        {
+          "problem": "Everything goes to the same side.",
+          "fix": "turn has to change between 0 and 1. Look whether you save it in the tile."
+        },
+        {
+          "problem": "It also gives something straight ahead.",
+          "fix": "Our splitter only knows left and right. Put belts at its sides."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A splitter gets 12 apples, and both sides are free. How many go to the left?",
+      "options": ["6", "12", "4"],
+      "correct": 0,
+      "explanation": "By turns.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find splitter?",
+      "options": [
+        "Script ▸ main.gd ▸ burst",
+        "Script ▸ goose.gd ▸ patrol",
+        "Script ▸ factory.gd ▸ hand_on"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ factory.gd ▸ hand_on. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In parts.gd, add the splitter.",
+        "In hand_on, change the side each time. If one side is full, try the other one.",
+        "Run the scene, and share the apples of one tree."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In parts.gd, add the splitter. 2. In hand_on, change the side each time. If one side is full, try the other one. 3. Run the scene, and share the apples of one tree.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-4-s1.zip"
+}

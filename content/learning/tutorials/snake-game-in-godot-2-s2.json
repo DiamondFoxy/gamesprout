@@ -1,0 +1,133 @@
+{
+  "id": "snake-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Eat and Ouch: Ouch!",
+  "parent": "snake-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "End the game at the edge, and at her own body.",
+    "why": "It was close. It was very close. And then it was too close. Enter!",
+    "result": "“Ouch!”",
+    "image": "/learning/tasks/snake-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "is_free",
+      "breadcrumb": [["Script", "main.gd", "is_free"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Inside, and not in herself",
+          "box": [23.83, 34.58, 35.94, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write is_free. It is false outside of the garden, and in her body.",
+          "where": "Script ▸ main.gd ▸ is_free",
+          "image": "/learning/photo/godot/snake-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func is_free(cell: Vector2i) -> bool:\n\tif not Rect2i(0, 0, WIDE, HIGH).has_point(cell):\n\t\treturn false\n\treturn not cell in rosa.body"
+          },
+          "highlight": [
+            {
+              "label": "Inside, and not in herself",
+              "box": [23.83, 34.58, 35.94, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In go, ask before each step. If the cell is not free, end the game.",
+          "where": "Script ▸ main.gd ▸ go",
+          "image": "/learning/photo/godot/snake-game-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif not is_free(to):\n\t\tend(\"Ouch!\")\n\t\treturn"
+          },
+          "caption": [
+            "is_free answers two questions: may she go there, and may a leaf lie there? One function, two uses."
+          ]
+        },
+        {
+          "action": "Run the scene, and bump into the edge.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "May she go to the cell that her tail is just leaving? Write down both answers, and choose one.",
+      "mistakes": [
+        {
+          "problem": "She dies as soon as the game begins.",
+          "fix": "Look for the order. First ask whether the new cell is free, and then make the step."
+        },
+        {
+          "problem": "After Enter, it is over at once.",
+          "fix": "begin has to set over back to false."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How many times is is_free used for one leaf and one step?",
+      "options": ["For both of them", "Only for the step", "Only for the leaf"],
+      "correct": 0,
+      "explanation": "One question, two uses.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find is_free?",
+      "options": [
+        "Inspector ▸ Material ▸ Blend Mode",
+        "Scene dock ▸ Main ▸ + ▸ OmniLight3D",
+        "Script ▸ main.gd ▸ is_free"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ is_free. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write is_free. It is false outside of the garden, and in her body.",
+        "In go, ask before each step. If the cell is not free, end the game.",
+        "Run the scene, and bump into the edge."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write is_free. It is false outside of the garden, and in her body. 2. In go, ask before each step. If the cell is not free, end the game. 3. Run the scene, and bump into the edge.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-2-s2.zip"
+}

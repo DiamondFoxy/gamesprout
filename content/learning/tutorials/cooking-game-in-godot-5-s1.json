@@ -1,0 +1,133 @@
+{
+  "id": "cooking-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Patience: I am hungry!",
+  "parent": "cooking-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Let guests lose their patience, and reward quick cooks.",
+    "why": "The bar on the card gets shorter, and gets red. Somebody out there looks at the clock. Run, Bao, run!",
+    "result": "“A guest has gone.”",
+    "image": "/learning/tasks/cooking-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "time",
+      "breadcrumb": [["Script", "main.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "Who goes home?",
+          "box": [16.33, 15.42, 25.08, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Give each order a time. Recipes with more parts get more of it.",
+          "where": "Script ▸ main.gd ▸ new_order",
+          "image": "/learning/photo/godot/cooking-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar all: float = 25.0 + Recipes.ALL[title].size() * 12.0\n\torders.append({\"title\": title, \"time\": all, \"all\": all})"
+          },
+          "highlight": [
+            {
+              "label": "Who goes home?",
+              "box": [16.33, 15.42, 25.08, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "Count it down. At 0, the guest goes, and ten points are gone. In serve, add a tip for quick cooks.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/cooking-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor order in orders.duplicate():\n\t\torder.time -= delta\n\t\tif order.time <= 0.0: # This guest goes home.\n\t\t\torders.erase(order)\n\t\t\tsay(\"A guest has gone.\")\n\t\t\tpoints = maxi(points - 10, 0)"
+          },
+          "caption": [
+            "We go through a copy of the list. Otherwise, one is left out when another one is removed."
+          ]
+        },
+        {
+          "action": "Run the scene, and let one guest wait for too long.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a guest who has no patience at all, but pays twice as much.",
+      "mistakes": [
+        {
+          "problem": "Sometimes, a guest waits longer than the others.",
+          "fix": "You remove from the list while you go through it. Use a copy."
+        },
+        {
+          "problem": "The points fall below 0.",
+          "fix": "maxi keeps them at 0 or more."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A salad has two parts. How long does the guest wait?",
+      "options": ["49 seconds", "25 seconds", "37 seconds"],
+      "correct": 0,
+      "explanation": "25 + 2 x 12.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find time?",
+      "options": [
+        "Scene dock ▸ Player ▸ Inspector ▸ Script",
+        "Script ▸ main.gd ▸ _process",
+        "Scene tabs ▸ + ▸ Other Node ▸ Area2D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Give each order a time. Recipes with more parts get more of it.",
+        "Count it down. At 0, the guest goes, and ten points are gone. In serve, add a tip for quick cooks.",
+        "Run the scene, and let one guest wait for too long."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Give each order a time. Recipes with more parts get more of it. 2. Count it down. At 0, the guest goes, and ten points are gone. In serve, add a tip for quick cooks. 3. Run the scene, and let one guest wait for too long.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-5-s1.zip"
+}

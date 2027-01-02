@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Measure: How many in a minute?",
+  "parent": "factory-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Measure how fast your factory is.",
+    "why": "14 in a minute. You move one belt, and look again. 16! Nobody else would understand why you jump up now.",
+    "result": "“16 in a minute”",
+    "image": "/learning/tasks/factory-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "last",
+      "breadcrumb": [["Script", "main.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-6-s1-1.jpg",
+      "notes": "We have measured a whole line with two trees: it stays at about 15 drinks in a minute, and this is exactly what one oven can do.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "The last 30 seconds, times two",
+          "box": [23.83, 64.58, 38.67, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When something is sold, remember the time in a list.",
+          "where": "Script ▸ main.gd ▸ sold",
+          "image": "/learning/photo/godot/factory-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tlast.append(time)"
+          },
+          "highlight": [
+            {
+              "label": "The last 30 seconds, times two",
+              "box": [23.83, 64.58, 38.67, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In _process, forget everything older than 30 seconds, and show the number times two.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/factory-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\ttime += delta\n\twhile not last.is_empty() and last[0] < time - 30.0:\n\t\tlast.pop_front()\n\t$Rate.text = \"%d in a minute\" % (last.size() * 2)"
+          },
+          "caption": [
+            "We remember when each thing was sold, and forget what is older than 30 seconds."
+          ]
+        },
+        {
+          "action": "Run the scene, and measure your factory.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Show coins in a minute instead. Which number tells you more?",
+      "mistakes": [
+        {
+          "problem": "The number is 0, although I have sold something.",
+          "fix": "It was more than 30 seconds ago."
+        },
+        {
+          "problem": "The number jumps up and down.",
+          "fix": "With a longer time, it is calmer, but it also answers later."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "7 things were sold in the last 30 seconds. What does it show?",
+      "options": ["14 in a minute", "7 in a minute", "30 in a minute"],
+      "correct": 0,
+      "explanation": "Times two.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find last?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ build",
+        "Script ▸ main.gd ▸ _process",
+        "Script ▸ dungeon.gd ▸ dig_corridors"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When something is sold, remember the time in a list.",
+        "In _process, forget everything older than 30 seconds, and show the number times two.",
+        "Run the scene, and measure your factory."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When something is sold, remember the time in a list. 2. In _process, forget everything older than 30 seconds, and show the number times two. 3. Run the scene, and measure your factory.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-6-s1.zip"
+}

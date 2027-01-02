@@ -1,0 +1,133 @@
+{
+  "id": "cooking-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Help and Storm: Pip, the mouse",
+  "parent": "cooking-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Add a helper who looks for work by himself.",
+    "why": "You throw a tomato onto the board and run on, and behind you, it goes chop, chop, chop. You are not alone any more.",
+    "result": "A mouse at the board.",
+    "image": "/learning/tasks/cooking-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Helper",
+      "breadcrumb": [["Script", "helper.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html",
+      "highlight": [
+        {
+          "label": "Look, walk, work",
+          "box": [23.83, 23.19, 43.36, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In helper.gd, learn the ways of the kitchen, and find a job: a board with something to cut, or the sink.",
+          "where": "Script ▸ helper.gd ▸ find_job",
+          "image": "/learning/photo/godot/cooking-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func find_job():\n\tjob = Vector2i(-1, -1)\n\tfor y in ways.region.size.y:\n\t\tfor x in ways.region.size.x:\n\t\t\tif has_work(Vector2i(x, y)) and go_beside(Vector2i(x, y)):\n\t\t\t\tjob = Vector2i(x, y)\n\t\t\t\treturn"
+          },
+          "highlight": [
+            {
+              "label": "Look, walk, work",
+              "box": [23.83, 23.19, 43.36, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Walk there, and call work, exactly as a player does, only slower.",
+          "where": "Script ▸ helper.gd ▸ _process",
+          "image": "/learning/photo/godot/cooking-game-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tif job.x < 0 or not has_work(job):\n\t\tfind_job()\n\telif not path.is_empty():\n\t\tposition = position.move_toward(path[0], SPEED * delta)\n\t\tif position == path[0]:\n\t\t\tpath.remove_at(0)\n\telse:\n\t\tkitchen.work(job, delta * 0.6) # Small paws are slower."
+          },
+          "caption": [
+            "He uses the same function as you: work. So the kitchen does not even know who is cutting."
+          ]
+        },
+        {
+          "action": "Run the scene, and put something onto each board.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let Pip wash first, and cut only afterwards. What do you have to turn around?",
+      "mistakes": [
+        {
+          "problem": "Pip stands in front of a board and does nothing.",
+          "fix": "Look whether has_work is still true. Somebody may have been quicker."
+        },
+        {
+          "problem": "He walks through the counter.",
+          "fix": "Each cell that is not a dot has to be solid."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Pip works with delta * 0.6. How long does he need for a tomato?",
+      "options": ["2 seconds", "1.2 seconds", "0.7 seconds"],
+      "correct": 0,
+      "explanation": "1.2 divided by 0.6.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Helper?",
+      "options": [
+        "Script ▸ helper.gd ▸ _process",
+        "Script ▸ star.gd ▸ multiplayer.is_server",
+        "Script ▸ main.gd ▸ Time.get_ticks_msec"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ helper.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In helper.gd, learn the ways of the kitchen, and find a job: a board with something to cut, or the sink.",
+        "Walk there, and call work, exactly as a player does, only slower.",
+        "Run the scene, and put something onto each board."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In helper.gd, learn the ways of the kitchen, and find a job: a board with something to cut, or the sink. 2. Walk there, and call work, exactly as a player does, only slower. 3. Run the scene, and put something onto each board.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-7-s1.zip"
+}

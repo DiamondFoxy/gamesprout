@@ -1,0 +1,133 @@
+{
+  "id": "cooking-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Days and Plates: The day is over",
+  "parent": "cooking-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Give the day an end, and count stars.",
+    "why": "Everything stops. You breathe out, and look at two stars. Two! There is still this one, and you press Enter.",
+    "result": "“Stars: 2 of 3”",
+    "image": "/learning/tasks/cooking-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "end_day",
+      "breadcrumb": [["Script", "main.gd", "end_day"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-6-s1-1.jpg",
+      "notes": "A program that cooks alone got between 127 and 164 points in this kitchen. So three stars need a little more than it can do.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/pausing_games.html",
+      "highlight": [
+        {
+          "label": "60, 120, 180",
+          "box": [23.83, 34.58, 52.19, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Count left down from 150. At 0, call end_day.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/cooking-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tleft -= delta\n\tif left <= 0.0:\n\t\tend_day()\n\t\treturn"
+          },
+          "highlight": [
+            {
+              "label": "60, 120, 180",
+              "box": [23.83, 34.58, 52.19, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Write end_day. It stops the kitchen, and gives a star for each goal that was reached.",
+          "where": "Script ▸ main.gd ▸ end_day",
+          "image": "/learning/photo/godot/cooking-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func end_day():\n\tset_process(false)\n\tget_tree().paused = true\n\tvar stars := int(points >= 60) + int(points >= 120) + int(points >= 180)\n\t$End/Words.text = \"The day is over\\n\\n%d points\\nStars: %d of 3\\n\\nEnter: \" % [points, stars] + \"again\"\n\t$End.show()"
+          },
+          "caption": [
+            "int turns true into 1. So three questions give the number of stars."
+          ]
+        },
+        {
+          "action": "Run the scene, and work for a whole day.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Show the best day as well. Which two functions do you need?",
+      "mistakes": [
+        {
+          "problem": "Enter does nothing at the end.",
+          "fix": "Main has to stay awake during the pause. Its process mode is Always."
+        },
+        {
+          "problem": "Bao walks on after the end.",
+          "fix": "The kitchen has to be Pausable. Look at Process ▸ Mode in the inspector."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You have 60 points. How many stars do you get?",
+      "options": ["1", "0", "2"],
+      "correct": 0,
+      "explanation": ">= 60 is also true for 60.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find end_day?",
+      "options": [
+        "Script ▸ main.gd ▸ end_day",
+        "Inspector ▸ Theme Overrides",
+        "Script ▸ main.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ end_day. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Count left down from 150. At 0, call end_day.",
+        "Write end_day. It stops the kitchen, and gives a star for each goal that was reached.",
+        "Run the scene, and work for a whole day."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Count left down from 150. At 0, call end_day. 2. Write end_day. It stops the kitchen, and gives a star for each goal that was reached. 3. Run the scene, and work for a whole day.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-6-s1.zip"
+}

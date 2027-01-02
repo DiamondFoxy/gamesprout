@@ -1,0 +1,136 @@
+{
+  "id": "snake-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "A Long Body: Rosa goes for a walk",
+  "parent": "snake-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Let a caterpillar out of four cells walk through the garden.",
+    "why": "Four circles and two eyes, and already she is alive. She walks and walks, and does not know yet that she will fly one day.",
+    "result": "A yellow caterpillar.",
+    "image": "/learning/tasks/snake-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "step",
+      "breadcrumb": [["Script", "worm.gd", "step"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "In front, and behind",
+          "box": [23.83, 69.86, 53.52, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In worm.gd, write step. A new head comes in front, and the last cell goes.",
+          "where": "Script ▸ worm.gd ▸ step",
+          "image": "/learning/photo/godot/snake-game-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func step(to: Vector2i):\n\t# A new head, and the last cell goes. So it looks as if all of them moved.\n\tbody.push_front(to)\n\tbody.pop_back()"
+          },
+          "highlight": [
+            {
+              "label": "In front, and behind",
+              "box": [23.83, 69.86, 53.52, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Attach main.gd to Main. It makes a step each 0.18 seconds, and draws a circle for each cell.",
+          "where": "Scene ▸ Main",
+          "image": "/learning/photo/godot/snake-game-in-godot-1-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\ttime += delta\n\twhile time >= pause:\n\t\ttime -= pause\n\t\tstep()\n\tqueue_redraw()"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and watch her.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-1-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make her ten cells long. Which number do you change?",
+      "mistakes": [
+        {
+          "problem": "She gets longer with each step.",
+          "fix": "pop_back is missing."
+        },
+        {
+          "problem": "She leaves the garden, and never comes back.",
+          "fix": "posmod turns 24 into 0, and -1 into 23."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "posmod(-1, 24) gives a number. Which one?",
+      "options": ["23", "-1", "1"],
+      "correct": 0,
+      "explanation": "One step to the left of 0 is the last column.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find step?",
+      "options": [
+        "Script ▸ main.gd ▸ cell_of",
+        "Script ▸ main.gd ▸ start_wave",
+        "Script ▸ worm.gd ▸ step"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ worm.gd ▸ step. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In worm.gd, write step. A new head comes in front, and the last cell goes.",
+        "Attach main.gd to Main. It makes a step each 0.18 seconds, and draws a circle for each cell.",
+        "Run the scene, and watch her."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In worm.gd, write step. A new head comes in front, and the last cell goes. 2. Attach main.gd to Main. It makes a step each 0.18 seconds, and draws a circle for each cell. 3. Run the scene, and watch her.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-1-s1.zip"
+}

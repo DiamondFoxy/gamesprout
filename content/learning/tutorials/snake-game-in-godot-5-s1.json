@@ -1,0 +1,133 @@
+{
+  "id": "snake-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Butterfly and Holes: The butterfly",
+  "parent": "snake-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Open a flower after eight leaves, and let her fly away.",
+    "why": "You had forgotten that she wanted to fly. And then there are wings, orange and large, and you are really a bit touched.",
+    "result": "“A butterfly!”",
+    "image": "/learning/tasks/snake-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "flower",
+      "breadcrumb": [["Script", "main.gd", "flower"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-5-s1-1.jpg",
+      "notes": "The first mistake was ours. The new hedges lay on top of the old caterpillar.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The next garden",
+          "box": [23.83, 36.53, 18.98, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Count leaves. With the eighth one, lay a flower.",
+          "where": "Script ▸ main.gd ▸ go",
+          "image": "/learning/photo/godot/snake-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\teaten += 1\n\t\tif eaten == 8: # The way out\n\t\t\tflower = free_cell()"
+          },
+          "highlight": [
+            {
+              "label": "The next garden",
+              "box": [23.83, 36.53, 18.98, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "When she reaches it, show the butterfly. In begin, go to the next garden.",
+          "where": "Script ▸ main.gd ▸ go",
+          "image": "/learning/photo/godot/snake-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif to == flower:\n\t\tpoints += 20\n\t\twon = true\n\t\tend(\"A butterfly!\")\n\t\t$Butterfly.show()"
+          },
+          "caption": [
+            "Now there is a goal. Before, each game only ended with a mistake."
+          ]
+        },
+        {
+          "action": "Run the scene, and let her become a butterfly.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "May players go on eating after the flower has opened? What would be the reason?",
+      "mistakes": [
+        {
+          "problem": "The next garden appears too early.",
+          "fix": "Change the garden in begin, and not when the flower is reached."
+        },
+        {
+          "problem": "The flower comes again with each leaf.",
+          "fix": "Compare with == 8, and not with >= 8."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "garden is 2, and there are three gardens. Which one comes next?",
+      "options": ["The first one", "A fourth one", "The same one again"],
+      "correct": 0,
+      "explanation": "(2 + 1) % 3 is 0.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find flower?",
+      "options": [
+        "Script ▸ main.gd ▸ flower",
+        "Script ▸ main.gd ▸ measure",
+        "Script ▸ main.gd ▸ hint"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ flower. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Count leaves. With the eighth one, lay a flower.",
+        "When she reaches it, show the butterfly. In begin, go to the next garden.",
+        "Run the scene, and let her become a butterfly."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Count leaves. With the eighth one, lay a flower. 2. When she reaches it, show the butterfly. In begin, go to the next garden. 3. Run the scene, and let her become a butterfly.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-5-s1.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Faster and Below: Red belts",
+  "parent": "factory-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Add belts that are twice as fast.",
+    "why": "You spend all your money on fast belts, and the number stays the same. Hm. And then you understand something about the whole world.",
+    "result": "Three arrows instead of two.",
+    "image": "/learning/tasks/factory-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "speed_of",
+      "breadcrumb": [["Script", "factory.gd", "speed_of"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Four instead of two",
+          "box": [23.83, 46.53, 45.39, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In parts.gd, add fast, for five coins.",
+          "where": "Script ▸ parts.gd ▸ ALL",
+          "image": "/learning/photo/godot/factory-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"fast\": {\"price\": 5},"
+          },
+          "highlight": [
+            {
+              "label": "Four instead of two",
+              "box": [23.83, 46.53, 45.39, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In factory.gd, let speed_of give 4 cells in a second for it.",
+          "where": "Script ▸ factory.gd ▸ speed_of",
+          "image": "/learning/photo/godot/factory-game-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func speed_of(tile: Dictionary) -> float:\n\treturn 4.0 if tile.kind == \"fast\" else 2.0 # Cells in a second"
+          },
+          "caption": [
+            "You can draw over old belts. Then you only pay the difference."
+          ]
+        },
+        {
+          "action": "Run the scene. Lay both kinds beside each other, and compare.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Find a factory in which fast belts really help. What is different there?",
+      "mistakes": [
+        {
+          "problem": "Fast belts do not turn with R.",
+          "fix": "Add their name to TURNS, so that the picture turns, too."
+        },
+        {
+          "problem": "I sell as much as before.",
+          "fix": "Even a slow belt carries much more than one machine makes. Look for the red parts first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The oven makes 15 cups in a minute. All belts get twice as fast. How many cups now?",
+      "options": ["15", "30", "120"],
+      "correct": 0,
+      "explanation": "The oven has not changed.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find speed_of?",
+      "options": [
+        "Script ▸ factory.gd ▸ speed_of",
+        "Inspector ▸ Parallax2D ▸ Scroll Scale",
+        "Scene dock ▸ Body ▸ Add Child Node"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ factory.gd ▸ speed_of. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In parts.gd, add fast, for five coins.",
+        "In factory.gd, let speed_of give 4 cells in a second for it.",
+        "Run the scene. Lay both kinds beside each other, and compare."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In parts.gd, add fast, for five coins. 2. In factory.gd, let speed_of give 4 cells in a second for it. 3. Run the scene. Lay both kinds beside each other, and compare.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-7-s1.zip"
+}

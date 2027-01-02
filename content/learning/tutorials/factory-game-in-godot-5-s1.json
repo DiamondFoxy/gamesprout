@@ -1,0 +1,130 @@
+{
+  "id": "factory-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Drinks and Goals: Juice to go",
+  "parent": "factory-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Fill juice into cups.",
+    "why": "Two ways meet: one with drops, and one with cups. Now it is a real factory, and you explain it to everybody who passes by.",
+    "result": "20 coins for one drink.",
+    "image": "/learning/tasks/factory-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "filler",
+      "breadcrumb": [["Script", "parts.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In parts.gd, add the oven and the filler, and the values of a cup and a drink.",
+          "where": "Script ▸ parts.gd ▸ ALL",
+          "image": "/learning/photo/godot/factory-game-in-godot-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"oven\": {\"price\": 20, \"makes\": \"cup\", \"time\": 4.0},\n\t\"filler\": {\"price\": 50, \"needs\": [\"cup\", \"juice\"], \"makes\": \"drink\", \"time\": 2.0},"
+          },
+          "caption": [
+            "Juice in a cup is worth 20 coins. An oven makes cups, and a filler needs one cup and one juice."
+          ]
+        },
+        {
+          "action": "Look at make in factory.gd. Nothing has to change, because it only reads the rows.",
+          "where": "Script ▸ factory.gd ▸ make",
+          "image": "/learning/photo/godot/factory-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar all: Array = part.needs.duplicate()\n\t\tfor title in tile.has:\n\t\t\tall.erase(title)\n\t\tif not all.is_empty(): # Something is missing."
+          },
+          "caption": [
+            "And this is all! The factory already knows parts that make something, and parts that need something."
+          ]
+        },
+        {
+          "action": "Run the scene, and sell your first drink.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Invent a third step: a straw, a lemon, or a paper bag.",
+      "mistakes": [
+        {
+          "problem": "The filler is full of cups, and there is no juice.",
+          "fix": "takes only lets in one cup. The others wait, and this is right."
+        },
+        {
+          "problem": "Cups and juice block each other on one belt.",
+          "fix": "Lead them to the filler from two sides."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Juice is worth 5, a cup 1, and a drink 20. How much does the filler add?",
+      "options": ["14", "15", "20"],
+      "correct": 0,
+      "explanation": "20 - 5 - 1.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find filler?",
+      "options": [
+        "Script ▸ chest.gd",
+        "Script ▸ parts.gd ▸ ALL",
+        "Script ▸ camp.gd ▸ save"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ parts.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In parts.gd, add the oven and the filler, and the values of a cup and a drink.",
+        "Look at make in factory.gd. Nothing has to change, because it only reads the rows.",
+        "Run the scene, and sell your first drink."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In parts.gd, add the oven and the filler, and the values of a cup and a drink. 2. Look at make in factory.gd. Nothing has to change, because it only reads the rows. 3. Run the scene, and sell your first drink.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-5-s1.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "cooking-game-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Cut and Serve: Chop, chop, chop",
+  "parent": "cooking-game-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Cut vegetables while the key is held.",
+    "why": "You hold the key, and the bar grows. Only a second, but you cannot go away. This is how work feels.",
+    "result": "A cut tomato.",
+    "image": "/learning/tasks/cooking-game-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "work",
+      "breadcrumb": [["Script", "kitchen.gd", "work"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "1.2 seconds, and it is cut",
+          "box": [23.83, 29.86, 39.3, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In kitchen.gd, write work. It counts the time of this cell, and exchanges the thing at the end.",
+          "where": "Script ▸ kitchen.gd ▸ work",
+          "image": "/learning/photo/godot/cooking-game-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func work(cell: Vector2i, delta: float):\n\t# Somebody holds the key here.\n\tif letter(cell) == \"C\" and CHOP.has(items.get(cell)):\n\t\ttimes[cell] = times.get(cell, 0.0) + delta\n\t\tif times[cell] > 1.2:\n\t\t\titems[cell] = CHOP[items[cell]]\n\t\t\ttimes.erase(cell)"
+          },
+          "highlight": [
+            {
+              "label": "1.2 seconds, and it is cut",
+              "box": [23.83, 29.86, 39.3, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In cook.gd, call it in each picture while Space is held.",
+          "where": "Script ▸ cook.gd ▸ _process",
+          "image": "/learning/photo/godot/cooking-game-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif Input.is_key_pressed(keys[4]):\n\t\tkitchen.work(before(), delta)"
+          },
+          "caption": [
+            "The time belongs to the board, and not to the panda. So somebody else can go on cutting, too."
+          ]
+        },
+        {
+          "action": "Run the scene, and cut a tomato.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 0.2 and then 5 seconds. What happens to your game in each case?",
+      "mistakes": [
+        {
+          "problem": "When I go on cutting, I take the tomato into my hand.",
+          "fix": "In use, give back null as long as the thing on the board is not cut yet."
+        },
+        {
+          "problem": "I can put an egg onto the board.",
+          "fix": "fits asks whether CHOP knows the thing."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Cutting needs 1.2 seconds. You hold for 0.7, let go, and hold again. How long now?",
+      "options": ["0.5 seconds", "1.2 seconds", "0.7 seconds"],
+      "correct": 0,
+      "explanation": "The board has kept the time.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find work?",
+      "options": [
+        "Script ▸ beat.gd ▸ PATTERN",
+        "Script ▸ sound.gd ▸ _process",
+        "Script ▸ kitchen.gd ▸ work"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ kitchen.gd ▸ work. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In kitchen.gd, write work. It counts the time of this cell, and exchanges the thing at the end.",
+        "In cook.gd, call it in each picture while Space is held.",
+        "Run the scene, and cut a tomato."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In kitchen.gd, write work. It counts the time of this cell, and exchanges the thing at the end. 2. In cook.gd, call it in each picture while Space is held. 3. Run the scene, and cut a tomato.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-2-s1.zip"
+}

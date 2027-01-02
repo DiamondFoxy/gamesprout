@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Measure: Where is it stuck?",
+  "parent": "factory-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Color parts that have waited for too long.",
+    "why": "Red, red, red, and then it stops. There! It was never the belts. It was this one little oven, all the time.",
+    "result": "A red belt full of apples.",
+    "image": "/learning/tasks/factory-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "stuck",
+      "breadcrumb": [["Script", "factory.gd", "stuck"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "How long already?",
+          "box": [23.83, 39.86, 24.45, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Count how long a part cannot give its thing away. When it works, begin at 0 again.",
+          "where": "Script ▸ factory.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/factory-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif hand_on(cell, tile):\n\t\t\t\ttile.stuck = 0.0\n\t\t\telse:\n\t\t\t\ttile.stuck += delta"
+          },
+          "highlight": [
+            {
+              "label": "How long already?",
+              "box": [23.83, 39.86, 24.45, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Draw it red after more than a second.",
+          "where": "Script ▸ factory.gd ▸ _draw",
+          "image": "/learning/photo/godot/factory-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tvar color := Color(\"cfe0a8\") if (x + y) % 2 else Color(\"c6d99c\")\n\t\t\tdraw_rect(Rect2(x * SIZE, y * SIZE, SIZE, SIZE), color)\n\tfor cell in tiles:\n\t\tvar tile: Dictionary = tiles[cell]\n\t\tvar center := Vector2(cell * SIZE) + Vector2.ONE * 30\n\t\tvar color := Color(\"ff8a7a\") if tile.stuck > 1.0 else Color.WHITE # Here it is stuck."
+          },
+          "caption": [
+            "Look for the place where red ends. There is the part that is too slow."
+          ]
+        },
+        {
+          "action": "Run the scene, and find the slowest part of your factory.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Remove the jam with only one new part. Which one is it?",
+      "mistakes": [
+        {
+          "problem": "Everything flickers.",
+          "fix": "Short waits are normal. Only color after a whole second."
+        },
+        {
+          "problem": "The slow part itself is not red.",
+          "fix": "It does not wait to give something away. It lets the others wait. So look where red ends."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Three belts in front of the press are red. What is too slow?",
+      "options": ["The press", "The belts", "The tree"],
+      "correct": 0,
+      "explanation": "Red ends at the press.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find stuck?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ dig_corridors",
+        "Script ▸ factory.gd ▸ stuck",
+        "Script ▸ dungeon.gd ▸ distances"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ factory.gd ▸ stuck. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Count how long a part cannot give its thing away. When it works, begin at 0 again.",
+        "Draw it red after more than a second.",
+        "Run the scene, and find the slowest part of your factory."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Count how long a part cannot give its thing away. When it works, begin at 0 again. 2. Draw it red after more than a second. 3. Run the scene, and find the slowest part of your factory.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-6-s2.zip"
+}

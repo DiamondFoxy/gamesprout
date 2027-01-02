@@ -1,0 +1,137 @@
+{
+  "id": "cooking-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Plates and Orders: One salad, please!",
+  "parent": "cooking-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let guests order, and show their cards.",
+    "why": "A card flies in, and then another one. Somebody out there has thought of you, and is hungry.",
+    "result": "Four cards at the top.",
+    "image": "/learning/tasks/cooking-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "orders",
+      "breadcrumb": [["Script", "main.gd", "orders"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "One card for each order",
+          "box": [23.83, 57.92, 57.58, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, add a new order after each twelve seconds, and never more than four.",
+          "where": "Script ▸ main.gd ▸ new_order",
+          "image": "/learning/photo/godot/cooking-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif orders.size() < 4 and next_order <= 0.0:\n\t\tnext_order = 12.0\n\t\tnew_order()"
+          },
+          "highlight": [
+            {
+              "label": "One card for each order",
+              "box": [23.83, 57.92, 57.58, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Draw a card for each of them, with the pictures of its parts. In serve, look for the order that fits.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/cooking-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tfor i in orders.size():\n\t\tvar place := Vector2(60 + i * 165, 10)\n\t\tdraw_rect(Rect2(place, Vector2(155, 82)), Color(\"fbf4e4\"))\n\t\tdraw_string(ThemeDB.fallback_font, place + Vector2(8, 22), orders[i].title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(\"3a2a24\"))\n\t\tvar parts: Array = Recipes.ALL[orders[i].title]\n\t\tfor n in parts.size():\n\t\t\tdraw_texture(Kitchen.picture(parts[n]), place + Vector2(8 + n * 46, 30))"
+          },
+          "caption": [
+            "The card shows pictures of the finished parts. So you can read it without reading."
+          ]
+        },
+        {
+          "action": "Run the scene, and serve three guests.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw the face of a guest onto each card.",
+      "mistakes": [
+        {
+          "problem": "Two orders disappear with one plate.",
+          "fix": "Return after the first one that fits."
+        },
+        {
+          "problem": "I do not see any cards.",
+          "fix": "queue_redraw has to be called when the list changes."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are there never more than four orders?",
+      "options": [
+        "More would only make people give up",
+        "The list is full then",
+        "There are only four recipes"
+      ],
+      "correct": 0,
+      "explanation": "A hill should look as if it can be climbed.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find orders?",
+      "options": [
+        "Script ▸ hud.gd ▸ show_health",
+        "Inspector ▸ Process ▸ Mode",
+        "Script ▸ main.gd ▸ orders"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ orders. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, add a new order after each twelve seconds, and never more than four.",
+        "Draw a card for each of them, with the pictures of its parts. In serve, look for the order that fits.",
+        "Run the scene, and serve three guests."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, add a new order after each twelve seconds, and never more than four. 2. Draw a card for each of them, with the pictures of its parts. In serve, look for the order that fits. 3. Run the scene, and serve three guests.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-3-s2.zip"
+}

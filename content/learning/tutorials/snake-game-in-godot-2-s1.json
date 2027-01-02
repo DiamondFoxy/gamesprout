@@ -1,0 +1,133 @@
+{
+  "id": "snake-game-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Eat and Ouch: The first leaf",
+  "parent": "snake-game-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Lay leaves, and let her grow.",
+    "why": "Crunch. She is a little longer. Crunch. And again. You are proud of each single cell.",
+    "result": "A green leaf.",
+    "image": "/learning/tasks/snake-game-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "hungry",
+      "breadcrumb": [["Script", "worm.gd", "hungry"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "Try until it fits",
+          "box": [23.83, 33.19, 54.92, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In worm.gd, add hungry. As long as it is more than 0, the last cell stays.",
+          "where": "Script ▸ worm.gd ▸ step",
+          "image": "/learning/photo/godot/snake-game-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif hungry > 0:\n\t\thungry -= 1\n\telse:\n\t\tbody.pop_back()"
+          },
+          "highlight": [
+            {
+              "label": "Try until it fits",
+              "box": [23.83, 33.19, 54.92, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write free_cell, and lay a new leaf when she has eaten one.",
+          "where": "Script ▸ main.gd ▸ free_cell",
+          "image": "/learning/photo/godot/snake-game-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func free_cell() -> Vector2i:\n\t# Somewhere where nothing is\n\twhile true:\n\t\tvar cell := Vector2i(randi_range(0, WIDE - 1), randi_range(0, HIGH - 1))\n\t\tif not cell in rosa.body:\n\t\t\treturn cell"
+          },
+          "caption": [
+            "The next leaf comes at a random place, but never below Rosa."
+          ]
+        },
+        {
+          "action": "Run the scene, and eat ten leaves.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let her grow by three cells with each leaf.",
+      "mistakes": [
+        {
+          "problem": "The leaf is hidden.",
+          "fix": "It lies below her body. Ask for a free cell."
+        },
+        {
+          "problem": "The game freezes when she is very long.",
+          "fix": "free_cell tries until it finds a place. If the garden is full, there is none. Then you have won!"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "hungry is 3. After how many steps is she three cells longer?",
+      "options": ["3", "1", "0"],
+      "correct": 0,
+      "explanation": "One cell in each step.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find hungry?",
+      "options": [
+        "Inspector ▸ Material ▸ New CanvasItemMaterial",
+        "Inspector ▸ Material ▸ Blend Mode",
+        "Script ▸ worm.gd ▸ hungry"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ worm.gd ▸ hungry. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In worm.gd, add hungry. As long as it is more than 0, the last cell stays.",
+        "In main.gd, write free_cell, and lay a new leaf when she has eaten one.",
+        "Run the scene, and eat ten leaves."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In worm.gd, add hungry. As long as it is more than 0, the last cell stays. 2. In main.gd, write free_cell, and lay a new leaf when she has eaten one. 3. Run the scene, and eat ten leaves.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-2-s1.zip"
+}

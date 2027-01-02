@@ -868,6 +868,40 @@ func act(op: Array):
 					press(names[4], true)
 					await wait(float(parts[1]))
 					press(names[4], false)
+		"nibble": # Steers the caterpillar with the arrow keys for so many seconds: to the flower, the berry or the leaf.
+			var stop_at := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var asked := []
+			while Time.get_ticks_msec() < stop_at:
+				await get_tree().process_frame
+				var garden_of := get_tree().current_scene
+				var rosa = garden_of.rosa
+				if garden_of.get("over") == true: break
+				if asked == rosa.body: continue
+				asked = rosa.body.duplicate()
+				var goal: Vector2i = garden_of.leaf
+				for special in ["berry", "flower"]: if garden_of.get(special) != null and garden_of.get(special).x >= 0: goal = garden_of.get(special)
+				var came := {rosa.body[0]: rosa.body[0]}
+				var open := [rosa.body[0]]
+				var found := Vector2i.ZERO
+				while not open.is_empty():
+					var cell: Vector2i = open.pop_front()
+					if cell == goal:
+						while came[cell] != rosa.body[0]: cell = came[cell]
+						found = cell - rosa.body[0]
+						break
+					for way in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:
+						var to: Vector2i = cell + way
+						if came.has(to) or cell == rosa.body[0] and way == -rosa.way: continue
+						if not Rect2i(0, 0, 24, 13).has_point(to) or to in rosa.body: continue
+						if garden_of.has_method("is_free") and not garden_of.is_free(to): continue
+						if garden_of.has_method("holes") and to in garden_of.holes(): continue
+						came[to] = cell
+						open.append(to)
+				if found != Vector2i.ZERO and found != rosa.way:
+					var key_of: String = {Vector2i.RIGHT: "Right", Vector2i.DOWN: "Down", Vector2i.LEFT: "Left", Vector2i.UP: "Up"}[found]
+					press(key_of, true)
+					await get_tree().process_frame
+					press(key_of, false)
 		"prowl": # Walks as the raccoon through the museum, one word after the other: a cell such as 3,4 (~3,4 sneaks), 1.5s waits, and others are keys.
 			var thief: Node2D = get_tree().current_scene.get_node("Fips")
 			for word: String in op[1].split(" "):

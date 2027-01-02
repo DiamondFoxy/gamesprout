@@ -1,0 +1,133 @@
+{
+  "id": "snake-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Butterfly and Holes: Through the hole",
+  "parent": "snake-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Connect two holes in the third garden.",
+    "why": "Her head is gone! And over there, it comes out of the ground again. Half of her is here, and the other half there.",
+    "result": "Two brown holes.",
+    "image": "/learning/tasks/snake-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "holes",
+      "breadcrumb": [["Script", "main.gd", "holes"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_string.html",
+      "highlight": [
+        {
+          "label": "The other one, and one step further",
+          "box": [23.83, 46.53, 36.64, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In gardens.gd, write a third garden with two letters o.",
+          "where": "Script ▸ gardens.gd ▸ ALL",
+          "image": "/learning/photo/godot/snake-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"..o...................o.\","
+          },
+          "highlight": [
+            {
+              "label": "The other one, and one step further",
+              "box": [23.83, 46.53, 36.64, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In go, change the goal when it is a hole: the other one, and one step further.",
+          "where": "Script ▸ main.gd ▸ go",
+          "image": "/learning/photo/godot/snake-game-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif to in all: # In here, and out at the other one\n\t\tto = all[1 - all.find(to)] + worm.way"
+          },
+          "caption": [
+            "Her body follows by itself, because it only consists of cells that were the head once."
+          ]
+        },
+        {
+          "action": "Run the scene, and creep through.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "What happens with four holes? Write a rule that says which ones belong together.",
+      "mistakes": [
+        {
+          "problem": "She dies when she comes out.",
+          "fix": "The cell behind the other hole has to be free, in each direction."
+        },
+        {
+          "problem": "An error in a garden without holes.",
+          "fix": "holes gives an empty list there, and nothing is in an empty list."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "all has two holes, and she enters number 0. What is all[1 - 0]?",
+      "options": ["The other hole", "The same hole", "An error"],
+      "correct": 0,
+      "explanation": "1 - 0 is 1, and 1 - 1 is 0.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find holes?",
+      "options": [
+        "Script ▸ main.gd ▸ holes",
+        "Script ▸ main.gd ▸ hint",
+        "Script ▸ main.gd ▸ save_stars"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ holes. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In gardens.gd, write a third garden with two letters o.",
+        "In go, change the goal when it is a hole: the other one, and one step further.",
+        "Run the scene, and creep through."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In gardens.gd, write a third garden with two letters o. 2. In go, change the goal when it is a hole: the other one, and one step further. 3. Run the scene, and creep through.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-5-s2.zip"
+}

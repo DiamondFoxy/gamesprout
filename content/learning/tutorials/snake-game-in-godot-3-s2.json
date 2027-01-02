@@ -1,0 +1,133 @@
+{
+  "id": "snake-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Smooth and Faster: A little faster",
+  "parent": "snake-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Count points, and make her faster with each leaf.",
+    "why": "5, 6, 7. Your eyes are wide open. When did it get so fast? You do not know, and this is the trick.",
+    "result": "“12 points”",
+    "image": "/learning/tasks/snake-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "pause",
+      "breadcrumb": [["Script", "main.gd", "go"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "But never below 0.08",
+          "box": [23.83, 49.86, 46.8, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "With each leaf, add a point, and make the pause two percent shorter, down to 0.08.",
+          "where": "Script ▸ main.gd ▸ go",
+          "image": "/learning/photo/godot/snake-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tpoints += 1\n\t\tpause = maxf(pause * 0.98, 0.08) # A little faster each time"
+          },
+          "highlight": [
+            {
+              "label": "But never below 0.08",
+              "box": [23.83, 49.86, 46.8, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Show the points, and set everything back in begin.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/snake-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin():\n\trosa = Worm.new(Vector2i(6, 6), Color(\"f0c040\"))\n\tover = false\n\t$End.hide()\n\tpoints = 0\n\tpause = 0.18"
+          },
+          "caption": [
+            "With maxf, there is a limit. A game should be hard, and not impossible."
+          ]
+        },
+        {
+          "action": "Run the scene, and get 20 points.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Find a number with which your parents survive for one minute.",
+      "mistakes": [
+        {
+          "problem": "The next game begins fast.",
+          "fix": "Set pause back in begin."
+        },
+        {
+          "problem": "It never gets faster.",
+          "fix": "0.98 is a little less than 1. With 1.02, it would get slower."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does maxf(0.05, 0.08) give?",
+      "options": ["0.08", "0.05", "0.13"],
+      "correct": 0,
+      "explanation": "The larger one of both.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find pause?",
+      "options": [
+        "Audio ▸ Master ▸ HighPassFilter",
+        "Script ▸ main.gd ▸ go",
+        "Script ▸ level.gd ▸ MAP"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ go. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "With each leaf, add a point, and make the pause two percent shorter, down to 0.08.",
+        "Show the points, and set everything back in begin.",
+        "Run the scene, and get 20 points."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. With each leaf, add a point, and make the pause two percent shorter, down to 0.08. 2. Show the points, and set everything back in begin. 3. Run the scene, and get 20 points.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-3-s2.zip"
+}

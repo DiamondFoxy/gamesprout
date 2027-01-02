@@ -1,0 +1,133 @@
+{
+  "id": "snake-game-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Smooth and Faster: She glides",
+  "parent": "snake-game-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Draw her between two cells.",
+    "why": "Before, she hopped like a toy. Now she flows through the grass, and you have not changed a single rule.",
+    "result": "The same steps, and no jumps.",
+    "image": "/learning/tasks/snake-game-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "lerp",
+      "breadcrumb": [["Script", "main.gd", "draw_worm"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_vector2.html",
+      "highlight": [
+        {
+          "label": "How much of the step is over?",
+          "box": [23.83, 57.92, 51.48, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In worm.gd, remember the old cells before each step.",
+          "where": "Script ▸ worm.gd ▸ step",
+          "image": "/learning/photo/godot/snake-game-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\told = body.duplicate()"
+          },
+          "highlight": [
+            {
+              "label": "How much of the step is over?",
+              "box": [23.83, 57.92, 51.48, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In draw_worm, find out how much of the step is over, and draw each part in between.",
+          "where": "Script ▸ main.gd ▸ draw_worm",
+          "image": "/learning/photo/godot/snake-game-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t# Between two steps, each part is between its old cell and its new one.\n\tvar part := clampf(time / pause, 0.0, 1.0)\n\tif over:\n\t\tpart = 1.0\n\tfor i in range(worm.body.size() - 1, -1, -1):\n\t\tvar place := Vector2(worm.body[i])\n\t\tif i < worm.old.size() and Vector2(worm.old[i]).distance_to(place) < 2.0: # Not across the whole garden\n\t\t\tplace = Vector2(worm.old[i]).lerp(place, part)"
+          },
+          "caption": [
+            "part goes from 0 to 1 in each step, and lerp finds the place in between."
+          ]
+        },
+        {
+          "action": "Run the scene, and look at the corners.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write part * part instead of part. How does she walk now?",
+      "mistakes": [
+        {
+          "problem": "She is always one step behind.",
+          "fix": "This is true, and nobody notices it. The rules know already where she will be."
+        },
+        {
+          "problem": "Parts of her fly across the garden.",
+          "fix": "When two cells are far from each other, do not draw in between."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The pause is 0.2, and time is 0.05. What is part?",
+      "options": ["0.25", "0.05", "4"],
+      "correct": 0,
+      "explanation": "0.05 divided by 0.2.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find lerp?",
+      "options": [
+        "Script ▸ sound.gd ▸ _process",
+        "Script ▸ main.gd ▸ draw_worm",
+        "Audio ▸ Master ▸ HighPassFilter"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ draw_worm. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In worm.gd, remember the old cells before each step.",
+        "In draw_worm, find out how much of the step is over, and draw each part in between.",
+        "Run the scene, and look at the corners."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In worm.gd, remember the old cells before each step. 2. In draw_worm, find out how much of the step is over, and draw each part in between. 3. Run the scene, and look at the corners.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-3-s1.zip"
+}

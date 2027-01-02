@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Press and Jam: Please wait",
+  "parent": "factory-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let things wait when the next part does not take them.",
+    "why": "The last one stops. And the one behind it, and the next one. You have not written a jam. You have written one question.",
+    "result": "Apples in a row.",
+    "image": "/learning/tasks/factory-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "takes",
+      "breadcrumb": [["Script", "factory.gd", "takes"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Only when it fits",
+          "box": [23.83, 47.36, 48.13, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write takes. A belt only takes something when it is empty, and not from the front.",
+          "where": "Script ▸ factory.gd ▸ takes",
+          "image": "/learning/photo/godot/factory-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func takes(next: Dictionary, way: int, title: String) -> bool:\n\tif next.kind == \"shop\":\n\t\treturn true\n\tvar part: Dictionary = Parts.ALL[next.kind]\n\tif part.has(\"needs\"): # Only what it needs, and not more than that\n\t\treturn next.has.count(title) < part.needs.count(title)\n\tif part.has(\"makes\"):\n\t\treturn false\n\t# Nothing may lie there, and it must not come from the front.\n\treturn next.item == \"\" and (next.way + 2) % 4 != way"
+          },
+          "highlight": [
+            {
+              "label": "Only when it fits",
+              "box": [23.83, 47.36, 48.13, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "In give, ask takes first. If it says no, the thing stays where it is.",
+          "where": "Script ▸ factory.gd ▸ give",
+          "image": "/learning/photo/godot/factory-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif next == null or not takes(next, way, tile.item):\n\t\treturn false"
+          },
+          "caption": [
+            "Whoever is not taken waits, and then the one behind waits, too. This is how a traffic jam is made, all by itself."
+          ]
+        },
+        {
+          "action": "Run the scene. Let a belt end nowhere, and look.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Lead apples and juice onto the same belt, and then to a press. What happens, and how could a player solve this?",
+      "mistakes": [
+        {
+          "problem": "The press has fifty apples inside.",
+          "fix": "takes compares how many it has with how many it needs."
+        },
+        {
+          "problem": "Two belts that look at each other do not move.",
+          "fix": "This is right. Nothing may come from the front."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The press needs two apples, and has two. What does takes say to a third one?",
+      "options": ["No", "Yes", "Later, yes"],
+      "correct": 0,
+      "explanation": "2 is not less than 2.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find takes?",
+      "options": [
+        "Inspector ▸ Parallax2D ▸ Scroll Scale",
+        "Scene dock ▸ Body ▸ Add Child Node",
+        "Script ▸ factory.gd ▸ takes"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ factory.gd ▸ takes. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write takes. A belt only takes something when it is empty, and not from the front.",
+        "In give, ask takes first. If it says no, the thing stays where it is.",
+        "Run the scene. Let a belt end nowhere, and look."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write takes. A belt only takes something when it is empty, and not from the front. 2. In give, ask takes first. If it says no, the thing stays where it is. 3. Run the scene. Let a belt end nowhere, and look.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-3-s2.zip"
+}

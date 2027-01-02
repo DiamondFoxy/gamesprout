@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Share and Pay: Everything has a price",
+  "parent": "factory-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let parts cost money, and give it back.",
+    "why": "100 coins, and a press for 30. You count on your fingers, and begin to draw on a piece of paper. Now it is a game.",
+    "result": "“This costs 30.”",
+    "image": "/learning/tasks/factory-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "price",
+      "breadcrumb": [["Script", "main.gd", "build"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Only the difference",
+          "box": [23.83, 36.53, 58.98, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In build, ask for the price. If there was another part, only the difference has to be paid.",
+          "where": "Script ▸ main.gd ▸ build",
+          "image": "/learning/photo/godot/factory-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar price: int = Parts.ALL[kind].price - (Parts.ALL[old.kind].price if old else 0)\n\tif money < price:\n\t\tsay(\"This costs %d.\" % Parts.ALL[kind].price)\n\t\treturn\n\tmoney -= price"
+          },
+          "highlight": [
+            {
+              "label": "Only the difference",
+              "box": [23.83, 36.53, 58.98, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In remove, give the whole price back.",
+          "where": "Script ▸ main.gd ▸ remove",
+          "image": "/learning/photo/godot/factory-game-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func remove(cell: Vector2i):\n\tvar old = factory.tiles.get(cell)\n\tif old == null or old.kind == \"shop\":\n\t\treturn\n\tmoney += Parts.ALL[old.kind].price # You get everything back, so try it out!"
+          },
+          "caption": [
+            "When you take something away, you get all of it back. Who may make mistakes for free tries more."
+          ]
+        },
+        {
+          "action": "Run the scene, and build a juice factory for 100 coins.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Give only half of it back. How does your way of playing change?",
+      "mistakes": [
+        {
+          "problem": "I have no money, and cannot do anything.",
+          "fix": "With everything back, this cannot happen. With half of it, you need a way out."
+        },
+        {
+          "problem": "Turning a belt costs money.",
+          "fix": "If the same part is there already, only turn it, and return."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A belt costs 1, and a splitter 10. You build a splitter onto a belt. What do you pay?",
+      "options": ["9", "10", "11"],
+      "correct": 0,
+      "explanation": "The belt is given back.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find price?",
+      "options": [
+        "Script ▸ goose.gd ▸ patrol",
+        "Script ▸ goose.gd ▸ sees",
+        "Script ▸ main.gd ▸ build"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ build. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In build, ask for the price. If there was another part, only the difference has to be paid.",
+        "In remove, give the whole price back.",
+        "Run the scene, and build a juice factory for 100 coins."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In build, ask for the price. If there was another part, only the difference has to be paid. 2. In remove, give the whole price back. 3. Run the scene, and build a juice factory for 100 coins.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-4-s2.zip"
+}

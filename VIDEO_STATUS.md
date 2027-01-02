@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 1140  |
-| Recorded task videos                             | 1116  |
-| Checked task videos                              | 1116  |
+| Tasks                                            | 1188  |
+| Recorded task videos                             | 1164  |
+| Checked task videos                              | 1164  |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -1130,6 +1130,54 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `gravity-game-in-godot-7-s2`: Large Skies: Ask the computer (55 s)
 - `gravity-game-in-godot-8-s1`: Endless: Your best flights (48 s)
 - `gravity-game-in-godot-8-s2`: Endless: Skies without an end (88 s)
+- `cooking-game-in-godot-1-s1`: One Hand: A kitchen out of letters (171 s)
+- `cooking-game-in-godot-1-s2`: One Hand: Only one hand (46 s)
+- `cooking-game-in-godot-2-s1`: Cut and Serve: Chop, chop, chop (78 s)
+- `cooking-game-in-godot-2-s2`: Cut and Serve: Through the window (70 s)
+- `cooking-game-in-godot-3-s1`: Plates and Orders: On a plate (127 s)
+- `cooking-game-in-godot-3-s2`: Plates and Orders: One salad, please! (73 s)
+- `cooking-game-in-godot-4-s1`: Pans: It goes on without you (58 s)
+- `cooking-game-in-godot-4-s2`: Pans: Oh no, the egg! (66 s)
+- `cooking-game-in-godot-5-s1`: Patience: I am hungry! (69 s)
+- `cooking-game-in-godot-5-s2`: Patience: A real menu (52 s)
+- `cooking-game-in-godot-6-s1`: Days and Plates: The day is over (53 s)
+- `cooking-game-in-godot-6-s2`: Days and Plates: Dirty plates (72 s)
+- `cooking-game-in-godot-7-s1`: Help and Storm: Pip, the mouse (101 s)
+- `cooking-game-in-godot-7-s2`: Help and Storm: The storm (49 s)
+- `cooking-game-in-godot-8-s1`: Two Pandas: Another kitchen (106 s)
+- `cooking-game-in-godot-8-s2`: Two Pandas: Two pandas (54 s)
+- `factory-game-in-godot-1-s1`: Belts: Around and around (138 s)
+- `factory-game-in-godot-1-s2`: Belts: Draw your own belts (79 s)
+- `factory-game-in-godot-2-s1`: Trees and Shop: The apple tree (81 s)
+- `factory-game-in-godot-2-s2`: Trees and Shop: The first coin (80 s)
+- `factory-game-in-godot-3-s1`: Press and Jam: The press (81 s)
+- `factory-game-in-godot-3-s2`: Press and Jam: Please wait (60 s)
+- `factory-game-in-godot-4-s1`: Share and Pay: Left, right, left (74 s)
+- `factory-game-in-godot-4-s2`: Share and Pay: Everything has a price (46 s)
+- `factory-game-in-godot-5-s1`: Drinks and Goals: Juice to go (51 s)
+- `factory-game-in-godot-5-s2`: Drinks and Goals: The next step (55 s)
+- `factory-game-in-godot-6-s1`: Measure: How many in a minute? (48 s)
+- `factory-game-in-godot-6-s2`: Measure: Where is it stuck? (52 s)
+- `factory-game-in-godot-7-s1`: Faster and Below: Red belts (51 s)
+- `factory-game-in-godot-7-s2`: Faster and Below: Under the ground (69 s)
+- `factory-game-in-godot-8-s1`: Save and Rocks: Until tomorrow (63 s)
+- `factory-game-in-godot-8-s2`: Save and Rocks: Rocks (96 s)
+- `snake-game-in-godot-1-s1`: A Long Body: Rosa goes for a walk (113 s)
+- `snake-game-in-godot-1-s2`: A Long Body: Left, no, right! (65 s)
+- `snake-game-in-godot-2-s1`: Eat and Ouch: The first leaf (65 s)
+- `snake-game-in-godot-2-s2`: Eat and Ouch: Ouch! (52 s)
+- `snake-game-in-godot-3-s1`: Smooth and Faster: She glides (54 s)
+- `snake-game-in-godot-3-s2`: Smooth and Faster: A little faster (44 s)
+- `snake-game-in-godot-4-s1`: Hedges and Berries: Hedges (83 s)
+- `snake-game-in-godot-4-s2`: Hedges and Berries: A strawberry (49 s)
+- `snake-game-in-godot-5-s1`: Butterfly and Holes: The butterfly (54 s)
+- `snake-game-in-godot-5-s2`: Butterfly and Holes: Through the hole (78 s)
+- `snake-game-in-godot-6-s1`: The Rival: The violet one (98 s)
+- `snake-game-in-godot-6-s2`: The Rival: Snap! (32 s)
+- `snake-game-in-godot-7-s1`: Finger and Friend: With one finger (47 s)
+- `snake-game-in-godot-7-s2`: Finger and Friend: The blue friend (57 s)
+- `snake-game-in-godot-8-s1`: Computer and Replay: The computer plays (96 s)
+- `snake-game-in-godot-8-s2`: Computer and Replay: Once more, please (87 s)
 
 ## Recorded, but not complete
 

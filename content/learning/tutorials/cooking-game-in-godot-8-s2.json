@@ -1,0 +1,137 @@
+{
+  "id": "cooking-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Two Pandas: Two pandas",
+  "parent": "cooking-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Let a second player join at the same keyboard.",
+    "why": "“I cut, you fry!” “Where is the plate?” “Behind you!” You sit shoulder to shoulder, and this is the best game of the world.",
+    "result": "Two pandas, one breakfast.",
+    "image": "/learning/tasks/cooking-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Lin",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_key_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Come in!",
+          "box": [23.83, 74.58, 52.89, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In _ready, give Lin other keys: A, D, W, S and F. Her script is the same.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/cooking-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Kitchen/Lin.keys = [KEY_A, KEY_D, KEY_W, KEY_S, KEY_F]"
+          },
+          "highlight": [
+            {
+              "label": "Come in!",
+              "box": [23.83, 74.58, 52.89, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "When somebody presses F, show her, and wake her up.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/cooking-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event.pressed and event.keycode == KEY_F and not $Kitchen/Lin.visible:\n\t\t$Kitchen/Lin.show() # A second player joins.\n\t\t$Kitchen/Lin.process_mode = PROCESS_MODE_INHERIT"
+          },
+          "caption": [
+            "Two people need a plan. And this is where the real game begins: “I cut, and you fry!”"
+          ]
+        },
+        {
+          "action": "Run the scene, and look for somebody to play with you.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should the guests come more quickly when two people play? Ask those who have played it.",
+      "mistakes": [
+        {
+          "problem": "Some keys do not work together.",
+          "fix": "Many keyboards only notice a few keys at the same time. Try other ones, or a gamepad."
+        },
+        {
+          "problem": "Lin is there, but does not move.",
+          "fix": "Her process mode is Disabled at first. Set it to Inherit."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is different between Bao and Lin in the code?",
+      "options": [
+        "Only the keys and the picture",
+        "Everything",
+        "The speed and the hands"
+      ],
+      "correct": 0,
+      "explanation": "A good script does not care who uses it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Lin?",
+      "options": [
+        "Script ▸ main.gd ▸ _unhandled_key_input",
+        "Script ▸ robot.gd ▸ walk_to",
+        "Script ▸ main.gd ▸ say"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_key_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In _ready, give Lin other keys: A, D, W, S and F. Her script is the same.",
+        "When somebody presses F, show her, and wake her up.",
+        "Run the scene, and look for somebody to play with you."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In _ready, give Lin other keys: A, D, W, S and F. Her script is the same. 2. When somebody presses F, show her, and wake her up. 3. Run the scene, and look for somebody to play with you.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-8-s2.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "cooking-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Days and Plates: Dirty plates",
+  "parent": "cooking-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Give the kitchen only four plates, and let somebody wash them.",
+    "why": "The dish is ready, and there is no plate. You stare at the empty place. Who was going to wash?",
+    "result": "A dirty plate in the sink.",
+    "image": "/learning/tasks/cooking-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "clean",
+      "breadcrumb": [["Script", "kitchen.gd", "work"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Hold the key, as at the board",
+          "box": [16.33, 15.42, 10.7, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In kitchen.gd, count clean and dirty plates. At the sink, holding the key washes one each second.",
+          "where": "Script ▸ kitchen.gd ▸ work",
+          "image": "/learning/photo/godot/cooking-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\telif letter(cell) == \"S\" and dirty > 0:\n\t\ttimes[cell] = times.get(cell, 0.0) + delta\n\t\tif times[cell] > 1.0:\n\t\t\tdirty -= 1\n\t\t\tclean += 1"
+          },
+          "highlight": [
+            {
+              "label": "Hold the key, as at the board",
+              "box": [16.33, 15.42, 10.7, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, bring a dirty plate back five seconds after each meal.",
+          "where": "Script ▸ main.gd ▸ bring_back",
+          "image": "/learning/photo/godot/cooking-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func bring_back():\n\t# The guest eats, and then the plate is dirty.\n\tawait get_tree().create_timer(5.0).timeout\n\t$Kitchen.dirty += 1"
+          },
+          "caption": [
+            "Now you have to think ahead: if nobody washes, nobody can serve."
+          ]
+        },
+        {
+          "action": "Run the scene, and serve five guests.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 2 and then 10 plates. When is the game the most exciting?",
+      "mistakes": [
+        {
+          "problem": "All plates are gone for ever.",
+          "fix": "Wrong dishes have to bring their plate back, too."
+        },
+        {
+          "problem": "I get a plate although there is none.",
+          "fix": "Ask for clean > 0 before you give one out."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "4 plates, 2 lie on the counter, and 1 is dirty. How many are clean?",
+      "options": ["1", "2", "3"],
+      "correct": 0,
+      "explanation": "No plate is ever lost.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find clean?",
+      "options": [
+        "Script ▸ kitchen.gd ▸ work",
+        "Script ▸ stones.gd",
+        "Script ▸ land.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ kitchen.gd ▸ work. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In kitchen.gd, count clean and dirty plates. At the sink, holding the key washes one each second.",
+        "In main.gd, bring a dirty plate back five seconds after each meal.",
+        "Run the scene, and serve five guests."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In kitchen.gd, count clean and dirty plates. At the sink, holding the key washes one each second. 2. In main.gd, bring a dirty plate back five seconds after each meal. 3. Run the scene, and serve five guests.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-6-s2.zip"
+}

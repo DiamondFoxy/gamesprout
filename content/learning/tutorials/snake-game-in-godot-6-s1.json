@@ -1,0 +1,137 @@
+{
+  "id": "snake-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "The Rival: The violet one",
+  "parent": "snake-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Add a rival who finds the shortest way.",
+    "why": "It was your leaf! You were almost there! The violet one chews, and looks at you. All right. Now it is serious.",
+    "result": "Another caterpillar.",
+    "image": "/learning/tasks/snake-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "way_to",
+      "breadcrumb": [["Script", "brain.gd", "way_to"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/snake-game-in-godot-6-s1-1.jpg",
+      "notes": "In our first version, a player controlled by this search ran around in circles at a hole for 1,500 steps.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_2d.html",
+      "highlight": [
+        {
+          "label": "Spread, and go back",
+          "box": [23.83, 39.86, 31.17, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In brain.gd, write way_to. It spreads from cell to cell, and remembers where it came from.",
+          "where": "Script ▸ brain.gd ▸ way_to",
+          "image": "/learning/photo/godot/snake-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static func way_to(from: Vector2i, goal: Vector2i, is_free: Callable) -> Vector2i:\n\t# Spreads like water, until it reaches the goal. Then it goes back to the first step.\n\tvar came := {from: from}\n\tvar open := [from]\n\twhile not open.is_empty():\n\t\tvar cell: Vector2i = open.pop_front()\n\t\tif cell == goal:\n\t\t\twhile came[cell] != from:\n\t\t\t\tcell = came[cell]\n\t\t\treturn cell - from\n\t\tfor way in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT, Vector2i.UP]:\n\t\t\tvar to: Vector2i = cell + way\n\t\t\tif not came.has(to) and is_free.call(to):\n\t\t\t\tcame[to] = cell\n\t\t\t\topen.append(to)"
+          },
+          "highlight": [
+            {
+              "label": "Spread, and go back",
+              "box": [23.83, 39.86, 31.17, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, let the rival look for the leaf in each step, and make its own step.",
+          "where": "Script ▸ main.gd ▸ step",
+          "image": "/learning/photo/godot/snake-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif rival:\n\t\tvar way := Brain.way_to(rival.body[0], leaf, is_safe)\n\t\tif way != Vector2i.ZERO:\n\t\t\trival.way = way\n\t\tif is_free(rival.next()):\n\t\t\tgo(rival)"
+          },
+          "caption": [
+            "The search spreads like water. When it reaches the leaf, it goes back to the first step."
+          ]
+        },
+        {
+          "action": "Run the scene in the second garden, and be quicker.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/snake-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the rival make a mistake in one of ten steps. Is it more fun now?",
+      "mistakes": [
+        {
+          "problem": "The rival runs to and fro at a hole.",
+          "fix": "The search does not know where a hole leads. is_safe tells it to go around."
+        },
+        {
+          "problem": "It stops, and does not move any more.",
+          "fix": "There is no way, and its next cell is not free. So it waits."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does came remember for each cell?",
+      "options": [
+        "From which cell it was reached",
+        "How long the way is",
+        "Who was there first"
+      ],
+      "correct": 0,
+      "explanation": "With it, you can go all the way back.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find way_to?",
+      "options": [
+        "Script ▸ brain.gd ▸ way_to",
+        "Scene ▸ Bear ▸ Guide",
+        "Script ▸ main.gd ▸ save_game"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ brain.gd ▸ way_to. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In brain.gd, write way_to. It spreads from cell to cell, and remembers where it came from.",
+        "In main.gd, let the rival look for the leaf in each step, and make its own step.",
+        "Run the scene in the second garden, and be quicker."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In brain.gd, write way_to. It spreads from cell to cell, and remembers where it came from. 2. In main.gd, let the rival look for the leaf in each step, and make its own step. 3. Run the scene in the second garden, and be quicker.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/snake-game-in-godot-6-s1.zip"
+}

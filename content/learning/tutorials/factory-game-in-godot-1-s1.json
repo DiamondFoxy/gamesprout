@@ -1,0 +1,136 @@
+{
+  "id": "factory-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Belts: Around and around",
+  "parent": "factory-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Let belts hand an apple on, from cell to cell.",
+    "why": "One apple goes around in a circle, and you cannot look away. Nobody steers it. Each belt only does its own small part.",
+    "result": "An apple on its way.",
+    "image": "/learning/tasks/factory-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "hand_on",
+      "breadcrumb": [["Script", "factory.gd", "hand_on"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Factory, and attach a script. tiles knows the part, the direction and the item of each cell.",
+          "where": "Scene ▸ Main ▸ Factory",
+          "image": "/learning/photo/godot/factory-game-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func place(cell: Vector2i, kind: String, way: int):\n\ttiles[cell] = {\"kind\": kind, \"way\": way, \"item\": \"\", \"time\": 0.0}"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "When the time of an item is over, give it to the next cell. Then attach main.gd, which lays eight belts.",
+          "where": "Script ▸ factory.gd ▸ hand_on",
+          "image": "/learning/photo/godot/factory-game-in-godot-1-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hand_on(cell: Vector2i, tile: Dictionary) -> bool:\n\t# The item goes to the next part, if this one takes it.\n\treturn give(cell + WAYS[tile.way], tile.way, tile)\n\nfunc give(to: Vector2i, way: int, tile: Dictionary) -> bool:\n\tvar next = tiles.get(to)\n\tif next == null:\n\t\treturn false\n\tnext.item = tile.item\n\tnext.time = 0.0\n\ttile.item = \"\"\n\ttile.time = 0.0\n\treturn true"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and watch.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-1-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Lay a second apple onto the circle. Then turn one belt around. What happens?",
+      "mistakes": [
+        {
+          "problem": "The apple stops at a corner.",
+          "fix": "Look at the direction of this belt: 0 is right, 1 is down, 2 is left, and 3 is up."
+        },
+        {
+          "problem": "It jumps from cell to cell.",
+          "fix": "Draw it with its time: at 0 it is at the beginning of the cell, and at 1 at the end."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A belt looks to the right, and turns by one quarter to the right. Where does it look now?",
+      "options": ["Down", "Up", "Left"],
+      "correct": 0,
+      "explanation": "way goes from 0 to 1.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find hand_on?",
+      "options": [
+        "Script ▸ factory.gd ▸ hand_on",
+        "Inspector ▸ Directional Shadow ▸ Max Distance",
+        "Inspector ▸ Environment ▸ SDFGI"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ factory.gd ▸ hand_on. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Factory, and attach a script. tiles knows the part, the direction and the item of each cell.",
+        "When the time of an item is over, give it to the next cell. Then attach main.gd, which lays eight belts.",
+        "Run the scene, and watch."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Factory, and attach a script. tiles knows the part, the direction and the item of each cell. 2. When the time of an item is over, give it to the next cell. Then attach main.gd, which lays eight belts. 3. Run the scene, and watch.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-1-s1.zip"
+}

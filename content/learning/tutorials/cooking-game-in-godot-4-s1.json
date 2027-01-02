@@ -1,0 +1,137 @@
+{
+  "id": "cooking-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Pans: It goes on without you",
+  "parent": "cooking-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let an egg fry in a pan, while you do something else.",
+    "why": "The egg sizzles, and you cut the tomato. Four seconds. You do not look, but you think of it all the time.",
+    "result": "A white egg with a yellow eye.",
+    "image": "/learning/tasks/cooking-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "FRY",
+      "breadcrumb": [["Script", "kitchen.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "It goes on without you",
+          "box": [16.33, 15.42, 37.5, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In kitchen.gd, add bread, eggs and pans. FRY says what becomes what.",
+          "where": "Script ▸ kitchen.gd ▸ FRY",
+          "image": "/learning/photo/godot/cooking-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const CRATES := {\"T\": \"tomato\", \"L\": \"lettuce\", \"B\": \"bread\", \"E\": \"egg\"}\nconst CHOP := {\"tomato\": \"cut_tomato\", \"lettuce\": \"cut_lettuce\"}\nconst FRY := {\"egg\": \"fried_egg\"}"
+          },
+          "highlight": [
+            {
+              "label": "It goes on without you",
+              "box": [16.33, 15.42, 37.5, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "In _process, count the time of each pan that has something to fry.",
+          "where": "Script ▸ kitchen.gd ▸ _process",
+          "image": "/learning/photo/godot/cooking-game-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor cell in items:\n\t\tif letter(cell) == \"P\" and FRY.has(items[cell]):\n\t\t\ttimes[cell] = times.get(cell, 0.0) + delta\n\t\t\tif times[cell] > 4.0:\n\t\t\t\titems[cell] = FRY[items[cell]]\n\t\t\t\ttimes[cell] = 0.0"
+          },
+          "caption": [
+            "This is the heart of each cooking game: doing two things at the same time."
+          ]
+        },
+        {
+          "action": "Run the scene. Fry two eggs, and cut a tomato meanwhile.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a toaster for the bread. Which two rows and which letter do you need?",
+      "mistakes": [
+        {
+          "problem": "The egg is done at once.",
+          "fix": "The time of the last egg is still there. Take the time away together with the thing."
+        },
+        {
+          "problem": "Eggs also fry on the counter.",
+          "fix": "Ask for the letter \"P\" first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the difference between a board and a pan for the player?",
+      "options": [
+        "The pan does not need anybody",
+        "The pan is quicker",
+        "The board is only for two"
+      ],
+      "correct": 0,
+      "explanation": "So you can do something else.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find FRY?",
+      "options": [
+        "Script ▸ camp.gd ▸ save",
+        "Script ▸ kitchen.gd ▸ _process",
+        "TileSet panel ▸ Tile Sources"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ kitchen.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In kitchen.gd, add bread, eggs and pans. FRY says what becomes what.",
+        "In _process, count the time of each pan that has something to fry.",
+        "Run the scene. Fry two eggs, and cut a tomato meanwhile."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In kitchen.gd, add bread, eggs and pans. FRY says what becomes what. 2. In _process, count the time of each pan that has something to fry. 3. Run the scene. Fry two eggs, and cut a tomato meanwhile.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-4-s1.zip"
+}

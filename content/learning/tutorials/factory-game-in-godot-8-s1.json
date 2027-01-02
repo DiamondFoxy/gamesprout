@@ -1,0 +1,137 @@
+{
+  "id": "factory-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Save and Rocks: Until tomorrow",
+  "parent": "factory-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Save the factory after each change.",
+    "why": "You open the game, and everything still runs. Somebody has been working all night, and it was not you.",
+    "result": "The same belts as yesterday.",
+    "image": "/learning/tasks/factory-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "save_factory",
+      "breadcrumb": [["Script", "main.gd", "save_factory"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "Four values for each part",
+          "box": [23.83, 27.92, 40, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write each part as a list of four values, and save them together with money and goals.",
+          "where": "Script ▸ main.gd ▸ save_factory",
+          "image": "/learning/photo/godot/factory-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func save_factory():\n\tvar list := []\n\tfor cell in factory.tiles:\n\t\tvar tile: Dictionary = factory.tiles[cell]\n\t\tlist.append([cell.x, cell.y, tile.kind, tile.way])\n\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify({\"tiles\": list, \"money\": money, \"goal\": goal, \"counts\": counts}))"
+          },
+          "highlight": [
+            {
+              "label": "Four values for each part",
+              "box": [23.83, 27.92, 40, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Write load_factory. It builds everything again with place.",
+          "where": "Script ▸ main.gd ▸ load_factory",
+          "image": "/learning/photo/godot/factory-game-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func load_factory():\n\tif not FileAccess.file_exists(FILE):\n\t\treturn\n\tvar data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))\n\tmoney = int(data.money)\n\tgoal = int(data.goal)\n\tcounts = data.counts\n\tfor one in data.tiles:\n\t\tfactory.place(Vector2i(one[0], one[1]), one[2], int(one[3]))"
+          },
+          "caption": [
+            "What lies on the belts is not saved. After a few seconds, it is there again."
+          ]
+        },
+        {
+          "action": "Run the scene. Build, close it, and run it again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Give players three places for saving, with three buttons.",
+      "mistakes": [
+        {
+          "problem": "All belts look to the right after loading.",
+          "fix": "JSON gives numbers with a point. int makes a direction out of them again."
+        },
+        {
+          "problem": "I do not pay, and do not get money for things from the file.",
+          "fix": "This is right. Loading calls place, and not build."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do we not save a cell as a Vector2i?",
+      "options": [
+        "JSON does not know this type",
+        "It is too large",
+        "Cells may not be saved"
+      ],
+      "correct": 0,
+      "explanation": "So we save two numbers.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find save_factory?",
+      "options": [
+        "Script ▸ main.gd ▸ save_factory",
+        "Scene dock ▸ Main ▸ Screen",
+        "Script ▸ main.gd ▸ star"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ save_factory. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write each part as a list of four values, and save them together with money and goals.",
+        "Write load_factory. It builds everything again with place.",
+        "Run the scene. Build, close it, and run it again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write each part as a list of four values, and save them together with money and goals. 2. Write load_factory. It builds everything again with place. 3. Run the scene. Build, close it, and run it again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-8-s1.zip"
+}

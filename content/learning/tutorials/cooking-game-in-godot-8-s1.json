@@ -1,0 +1,137 @@
+{
+  "id": "cooking-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Two Pandas: Another kitchen",
+  "parent": "cooking-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Add a second kitchen for the next day.",
+    "why": "You run to the right, where the eggs have always been, and there is a wall. Everybody has to laugh, and begins anew.",
+    "result": "“Day 2”",
+    "image": "/learning/tasks/cooking-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "PLANS",
+      "breadcrumb": [["Script", "main.gd", "begin"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Everything back to the start",
+          "box": [23.83, 14.58, 43.36, 67.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In kitchen.gd, write two plans, and let plan be the one of today.",
+          "where": "Script ▸ kitchen.gd ▸ PLANS",
+          "image": "/learning/photo/godot/cooking-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PLANS := [\n\t[\n\t\t\"##T#L###B#E###\",\n\t\t\"#............#\",\n\t\t\"D............W\",\n\t\t\"#...#CC#.PP..W\",\n\t\t\"S............#\",\n\t\t\"#............X\",\n\t\t\"##############\",\n\t],"
+          },
+          "highlight": [
+            {
+              "label": "Everything back to the start",
+              "box": [23.83, 14.58, 43.36, 67.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write begin. It sets everything back, and takes the next plan.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/cooking-game-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin():\n\t# Another day, and maybe another kitchen\n\tpoints = 0\n\tleft = DAY\n\torders.clear()\n\tnext_order = 0.5\n\tvar kitchen := $Kitchen\n\tkitchen.plan = kitchen.PLANS[number % kitchen.PLANS.size()]\n\tkitchen.items.clear()\n\tkitchen.times.clear()\n\tkitchen.clean = 4\n\tkitchen.dirty = 0\n\tfor cook in get_tree().get_nodes_in_group(\"cooks\"):\n\t\tcook.hand = null\n\t\tcook.position = Vector2(150, 270)\n\t$Kitchen/Pip.position = Vector2(210, 330)\n\t$Kitchen/Pip.learn_ways()\n\t$End.hide()\n\tset_process(true)\n\tsay(\"Day %d\" % (number + 1))"
+          },
+          "caption": [
+            "Pip has to learn the new ways, too. And with no star, you stay in the same kitchen."
+          ]
+        },
+        {
+          "action": "Run the scene, and reach the second day.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw a third kitchen in which two people are in each other's way.",
+      "mistakes": [
+        {
+          "problem": "Pip walks through walls in the new kitchen.",
+          "fix": "Call learn_ways when the plan has changed."
+        },
+        {
+          "problem": "Eggs of yesterday lie around.",
+          "fix": "Empty items and times in begin."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "number is 2, and there are two kitchens. Which one comes?",
+      "options": [
+        "The first one again",
+        "A third one",
+        "None, there is an error"
+      ],
+      "correct": 0,
+      "explanation": "2 % 2 is 0.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find PLANS?",
+      "options": [
+        "Script ▸ main.gd ▸ begin",
+        "Script ▸ main.gd ▸ draw_worm",
+        "Script ▸ gardens.gd ▸ ALL"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ begin. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In kitchen.gd, write two plans, and let plan be the one of today.",
+        "In main.gd, write begin. It sets everything back, and takes the next plan.",
+        "Run the scene, and reach the second day."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In kitchen.gd, write two plans, and let plan be the one of today. 2. In main.gd, write begin. It sets everything back, and takes the next plan. 3. Run the scene, and reach the second day.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-8-s1.zip"
+}

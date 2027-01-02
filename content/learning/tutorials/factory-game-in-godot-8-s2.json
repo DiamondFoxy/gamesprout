@@ -1,0 +1,137 @@
+{
+  "id": "factory-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Save and Rocks: Rocks",
+  "parent": "factory-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Add two more grounds with rocks in the way.",
+    "why": "One single gap, and everything has to go through it. You have all parts already. Now you need an idea.",
+    "result": "“Map 2”",
+    "image": "/learning/tasks/factory-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "MAPS",
+      "breadcrumb": [["Script", "main.gd", "MAPS"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Only places of rocks",
+          "box": [23.83, 43.19, 10.86, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write the places of the rocks. In factory.gd, draw them.",
+          "where": "Script ▸ main.gd ▸ MAPS",
+          "image": "/learning/photo/godot/factory-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const MAPS := [\n\t[],"
+          },
+          "highlight": [
+            {
+              "label": "Only places of rocks",
+              "box": [23.83, 43.19, 10.86, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Write new_map. It clears the field, and begins again with 100 coins. N calls it.",
+          "where": "Script ▸ main.gd ▸ new_map",
+          "image": "/learning/photo/godot/factory-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func new_map():\n\t# Another ground, and the same goals, but with an empty field\n\tset_map(map + 1)\n\tfactory.tiles.clear()\n\tfactory.place(Vector2i(14, 3), \"shop\", 0)\n\tmoney = 100\n\tgoal = 0\n\tcounts = {}\n\tlast = []\n\tsave_factory()\n\tsay(\"Map %d\" % (map + 1))\n\tshow_all()"
+          },
+          "caption": [
+            "The first map forgives everything. The second one has a single gap, and the third one asks for a plan."
+          ]
+        },
+        {
+          "action": "Run the scene, and reach all goals on the second map.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw a fourth map in which tunnels are the only way.",
+      "mistakes": [
+        {
+          "problem": "I can build on rocks.",
+          "fix": "build has to ask whether the cell is in factory.rocks."
+        },
+        {
+          "problem": "My old factory is gone.",
+          "fix": "N clears the field at once. Ask players first, or save each map on its own."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A wall of rocks is one cell thick. Can a tunnel go through below it?",
+      "options": [
+        "Yes, with one end on each side",
+        "No, never",
+        "Only with fast belts"
+      ],
+      "correct": 0,
+      "explanation": "Tunnels only need their two ends.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find MAPS?",
+      "options": [
+        "Script ▸ main.gd ▸ MAPS",
+        "Script ▸ main.gd ▸ star",
+        "Script ▸ main.gd ▸ _on_gate_entered"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ MAPS. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write the places of the rocks. In factory.gd, draw them.",
+        "Write new_map. It clears the field, and begins again with 100 coins. N calls it.",
+        "Run the scene, and reach all goals on the second map."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write the places of the rocks. In factory.gd, draw them. 2. Write new_map. It clears the field, and begins again with 100 coins. N calls it. 3. Run the scene, and reach all goals on the second map.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-8-s2.zip"
+}

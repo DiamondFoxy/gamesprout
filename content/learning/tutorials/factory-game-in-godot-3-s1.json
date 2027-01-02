@@ -1,0 +1,133 @@
+{
+  "id": "factory-game-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Press and Jam: The press",
+  "parent": "factory-game-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Make juice out of two apples.",
+    "why": "Two go in, and one golden drop comes out. You do not sell fruit any more. You make something.",
+    "result": "A drop of juice.",
+    "image": "/learning/tasks/factory-game-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "needs",
+      "breadcrumb": [["Script", "parts.gd", "press"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/factory-game-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "Is everything there?",
+          "box": [23.83, 33.19, 37.27, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In parts.gd, add the press. It needs two apples, and makes a juice.",
+          "where": "Script ▸ parts.gd ▸ ALL",
+          "image": "/learning/photo/godot/factory-game-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"press\": {\"price\": 30, \"needs\": [\"apple\", \"apple\"], \"makes\": \"juice\", \"time\": 2.0},"
+          },
+          "highlight": [
+            {
+              "label": "Is everything there?",
+              "box": [23.83, 33.19, 37.27, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In factory.gd, look whether everything is there before time goes by.",
+          "where": "Script ▸ factory.gd ▸ make",
+          "image": "/learning/photo/godot/factory-game-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif part.has(\"needs\"):\n\t\tvar all: Array = part.needs.duplicate()\n\t\tfor title in tile.has:\n\t\t\tall.erase(title)\n\t\tif not all.is_empty(): # Something is missing."
+          },
+          "caption": [
+            "We take away from a copy of the list what has come already. If something is left, it is still missing."
+          ]
+        },
+        {
+          "action": "Run the scene. Lead two trees to one press.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/factory-game-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Calculate: is it worth it to press apples? One tree, one minute, with and without a press.",
+      "mistakes": [
+        {
+          "problem": "The press does nothing.",
+          "fix": "Apples have to come in, and it needs two. One tree alone is slow."
+        },
+        {
+          "problem": "One apple is enough for it.",
+          "fix": "erase takes away only one at a time. This is why the list has the word two times."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "needs has two apples, and has one apple. What is left in all?",
+      "options": ["One apple", "Nothing", "Two apples"],
+      "correct": 0,
+      "explanation": "So it still waits.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find needs?",
+      "options": [
+        "Inspector ▸ Sprite2D ▸ Texture",
+        "Inspector ▸ Parallax2D ▸ Scroll Scale",
+        "Script ▸ parts.gd ▸ press"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ parts.gd ▸ press. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In parts.gd, add the press. It needs two apples, and makes a juice.",
+        "In factory.gd, look whether everything is there before time goes by.",
+        "Run the scene. Lead two trees to one press."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In parts.gd, add the press. It needs two apples, and makes a juice. 2. In factory.gd, look whether everything is there before time goes by. 3. Run the scene. Lead two trees to one press.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/factory-game-in-godot-3-s1.zip"
+}

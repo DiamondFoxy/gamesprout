@@ -1,0 +1,56 @@
+intro: Juna, an ant, builds a juice factory. In this course, you build a whole factory game in Godot: belts that hand things on, trees, presses and ovens, traffic jams that come by themselves, splitters and tunnels, goals, numbers that show the slowest part, and three grounds with rocks.
+learn: Let many small parts do a large job | Describe machines in a table | Find out how jams come, and where they end | Ask for a plan with prices and goals | Measure a factory, and find its slowest part | Save everything that players have built
+need: Godot 4.3 or newer on Windows, macOS or Linux | A mouse and a keyboard | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have used dictionaries and signals
+# Hand it on | 1-2 | grid | grid, dictionary, signal
+what: Each belt only knows the next cell. Players draw belts, trees make apples, and a shop pays for them.
+when: Begin with one apple that goes around in a circle. If you like to watch it, go on.
+how: Keep a part, a direction and an item for each cell. Hand an item on when its time is over. Show what would be built.
+stuck: The apple disappears? There is no part in the next cell. Belts look to the wrong side? way counts quarters to the right.
+fast: A new machine is one row.
+sum: Nobody knows the whole way | Show it before it is built | A table says what a part can do
+work: Stand in a row with friends, and hand on a ball. What happens when one of you is slow?
+# Machines and jams | 3-4 | flowchart | state-machine, loop, balancing
+what: A press needs two apples. What is not taken has to wait, a splitter shares, and each part has a price.
+when: Let things wait as soon as two of them can meet.
+how: Ask whether the next part takes this thing. Take both sides of a splitter by turns. Give everything back when something is taken away.
+stuck: The press is full of apples and does nothing? Count what it needs, and not only how many. Everything stops? One part at the end does not take anything.
+fast: Waiting is one question: takes?
+sum: Jams come by themselves | By turns is fair | Mistakes may be free
+work: Look at a crossing for five minutes. Where does the jam begin, and where does it end?
+# The right amount | 5-6 | core-loop | progression, analytics, user-interface
+what: A filler needs two different things, goals say what comes next, and red parts show where it is stuck.
+when: Show numbers when players ask why it does not get faster.
+how: Let goals be a little too large for the old factory. Count the last 30 seconds. Color what waits for more than a second.
+stuck: The number jumps? Measure over a longer time. Everything is red? Look for the place where red ends.
+fast: The rate is a list of times.
+sum: A goal asks a question | Measure, do not guess | The slowest part decides
+work: How many sandwiches can your kitchen make in an hour? What is the slowest step?
+# Bigger and cleverer | 7-8 | decision-tree | optimization, save-system, level-design
+what: Fast belts, tunnels, saving, and other grounds with rocks.
+when: Add tunnels when players complain that two belts cannot cross.
+how: Make things faster only where they are slow. Look for the next tunnel. Save four values for each part.
+stuck: Fast belts change nothing? The belt was not the problem. A tunnel swallows things? Its partner looks to another side.
+fast: A new ground is a list of rocks.
+sum: Faster is only good in the right place | Save what players have built | The same goals, and another ground
+work: Draw the second map on paper, and plan a factory through the gap. Then build it.
+? An apple is at the end of its belt. What does this belt have to know? | Only the next cell | The way to the shop | The whole factory | It hands it on, and that is all. | 1
+? You want to build a mill that makes flour. Where do you begin? | With a row in the table | With a copy of the press | With a new kind of belt | make reads the rows. | 1
+? Why is there a pale picture below the mouse? | To see it before it is built | To hide the real part | To make the mouse larger | Nobody likes to guess a direction. | 2
+? The shop sends a signal. Who counts the money? | main.gd | The belt | The tree | The factory only says what was sold. | 2
+? A press has two apples, and a third one comes. What should happen? | It waits on the belt | It disappears | The press gets faster | takes says no. | 3
+? All belts are full up to the tree. What does the tree do? | It waits, too | It makes two apples at once | It is taken away | So a jam goes back to its beginning. | 3
+? The left side of a splitter is full. Where does the next apple go? | To the right side again | Back to the tree | It is thrown away | Nothing stops as long as there is a way. | 4
+? You get the whole price back when you take a part away. Why is this good? | People dare to try things | The factory gets cheaper every time | Money is not important any more | Mistakes should be free here. | 4
+? An oven makes a cup in 4 seconds, and a filler needs 2. How many drinks are possible in a minute? | 15 | 30 | 60 | The oven decides. | 5
+? Your goal needs 25 drinks, and the old factory would need an hour. What will players do? | Build a second line | Wait for an hour | Sell apples | This is what the goal is for. | 5
+? Everything in front of the filler is red, and behind it nothing is. Where do you look? | At the filler, and at what it waits for | At the shop | At the first tree | Red ends where it is too slow. | 6
+? Why do you count over 30 seconds, and not over one? | The number would jump too much | One second is not allowed in Godot | Apples need 30 seconds | A longer time is calmer. | 6
+? You make all belts twice as fast, but sell as much as before. Why? | The belts were not the slowest part | Fast belts only look faster than others | The shop is closed | A chain is as quick as its slowest link. | 7
+? Two belts have to cross. What do you need? | Two tunnels in the same direction | One tunnel in the middle | Two splitters | In here, and out there. | 7
+? You save place, kind and direction of each part. Why not the apples, too? | They are there again after seconds | They are too heavy | JSON does not know apples | Save what cannot come back by itself. | 8
+? Three maps have the same goals. What makes them different games? | The rocks ask for other plans | The colors of the ground | The price of the belts | A list of places is enough. | 8
+project: Your own machine | factory-game-in-godot-8-s2
+brief: Build a game in which many small parts do a large job: a bakery of robots, a post office, or a factory for dreams. Players should plan, look where it is stuck, and make it better. Let two people build, and look at their factories afterwards.
+must: Parts on a grid, each of which only knows its neighbors | At least four machines out of a table, one of which needs two different things | Waiting, and jams that come by themselves | Something that shares | Prices, and a way back | Three goals, each a little too large for the old factory | A number for the speed, and a color for jams | Two ways to get better, only one of which helps in the right place | Saving | Two grounds, and a picture of two factories by other people
+extra: Trains between two factories | Power for machines | A list of blueprints

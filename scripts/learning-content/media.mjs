@@ -15,6 +15,9 @@ import clickteam from "./tutorials-clickteam.mjs";
 import jam from "./tutorials-jam.mjs";
 import forest from "./tutorials-forest.mjs";
 import snails from "./tutorials-snails.mjs";
+import rosa from "./tutorials-rosa.mjs";
+import juna from "./tutorials-juna.mjs";
+import bao from "./tutorials-bao.mjs";
 import pico from "./tutorials-pico.mjs";
 import nori from "./tutorials-nori.mjs";
 import ulla from "./tutorials-ulla.mjs";
@@ -170,6 +173,9 @@ export const media = {
     ...jam,
     ...forest,
     ...snails,
+    ...rosa,
+    ...juna,
+    ...bao,
     ...pico,
     ...nori,
     ...ulla,

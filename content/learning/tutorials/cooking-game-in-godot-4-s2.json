@@ -1,0 +1,133 @@
+{
+  "id": "cooking-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Pans: Oh no, the egg!",
+  "parent": "cooking-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let eggs burn, and add a bin.",
+    "why": "It smells a little strange in here. You turn around, and there it is, black as the night. And you know exactly whose fault it is.",
+    "result": "A black egg.",
+    "image": "/learning/tasks/cooking-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "burnt_egg",
+      "breadcrumb": [["Script", "kitchen.gd", "FRY"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-4-s2-1.jpg",
+      "notes": "We let a program cook. At first, eggs burned after five seconds, and it lost nearly all of them on the way. With eight, and with the plate ready first, it served seven or eight meals in a day.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Into the bin",
+          "box": [16.33, 15.42, 25.7, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add a row to FRY: fried_egg becomes burnt_egg, after eight more seconds.",
+          "where": "Script ▸ kitchen.gd ▸ FRY",
+          "image": "/learning/photo/godot/cooking-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const FRY := {\"egg\": \"fried_egg\", \"fried_egg\": \"burnt_egg\"}"
+          },
+          "highlight": [
+            {
+              "label": "Into the bin",
+              "box": [16.33, 15.42, 25.7, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "Add the bin. A plate comes back empty, and everything else is gone.",
+          "where": "Script ▸ kitchen.gd ▸ use",
+          "image": "/learning/photo/godot/cooking-game-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif here == \"X\":\n\t\treturn [] if hand is Array else null # The plate stays."
+          },
+          "caption": [
+            "Burning is only one more row in the table: fried_egg becomes burnt_egg."
+          ]
+        },
+        {
+          "action": "Run the scene, and burn an egg.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let smoke come out of the pan two seconds before it is too late.",
+      "mistakes": [
+        {
+          "problem": "I do not see when it begins to burn.",
+          "fix": "The bar gets red for a fried egg. Look at the color in _draw."
+        },
+        {
+          "problem": "A burnt egg goes onto the plate.",
+          "fix": "It is not in READY, and this is right."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "An egg lies in the pan for 11 seconds. What is it?",
+      "options": ["Fried", "Burnt", "Raw"],
+      "correct": 0,
+      "explanation": "4 seconds to fry, and 8 more to burn.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find burnt_egg?",
+      "options": [
+        "TileSet panel ▸ Tile Sources",
+        "Script ▸ kitchen.gd ▸ FRY",
+        "TileMap panel ▸ Terrains ▸ Island"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ kitchen.gd ▸ FRY. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add a row to FRY: fried_egg becomes burnt_egg, after eight more seconds.",
+        "Add the bin. A plate comes back empty, and everything else is gone.",
+        "Run the scene, and burn an egg."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add a row to FRY: fried_egg becomes burnt_egg, after eight more seconds. 2. Add the bin. A plate comes back empty, and everything else is gone. 3. Run the scene, and burn an egg.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-4-s2.zip"
+}

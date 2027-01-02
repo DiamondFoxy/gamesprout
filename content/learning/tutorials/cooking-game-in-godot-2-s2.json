@@ -1,0 +1,133 @@
+{
+  "id": "cooking-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Cut and Serve: Through the window",
+  "parent": "cooking-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Serve something, and get points for it.",
+    "why": "You push it through the window, and a voice says thank you. You do not see who it is. It is nice all the same.",
+    "result": "“Thank you!”",
+    "image": "/learning/tasks/cooking-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "served",
+      "breadcrumb": [["Script", "kitchen.gd", "served"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/cooking-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Is it cut?",
+          "box": [23.83, 43.19, 31.88, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In kitchen.gd, send the signal served with the thing, when somebody uses the window.",
+          "where": "Script ▸ kitchen.gd ▸ use",
+          "image": "/learning/photo/godot/cooking-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif here == \"W\":\n\t\tif hand != null:\n\t\t\tserved.emit(hand)\n\t\t\treturn null"
+          },
+          "highlight": [
+            {
+              "label": "Is it cut?",
+              "box": [23.83, 43.19, 31.88, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, connect it with serve. Only cut vegetables give points.",
+          "where": "Script ▸ main.gd ▸ serve",
+          "image": "/learning/photo/godot/cooking-game-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func serve(plate):\n\tif plate in [\"cut_tomato\", \"cut_lettuce\"]:\n\t\tpoints += 10\n\t\tsay(\"Thank you!\")\n\telse:\n\t\tsay(\"It is not cut yet.\")\n\tshow_all()"
+          },
+          "caption": [
+            "The kitchen knows nothing about points, and Main knows nothing about boards. So both stay small."
+          ]
+        },
+        {
+          "action": "Run the scene. Serve something whole, and something cut.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/cooking-game-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should a whole tomato be lost, or come back? Try both.",
+      "mistakes": [
+        {
+          "problem": "Nothing happens at the window.",
+          "fix": "The signal has to be connected in _ready of Main."
+        },
+        {
+          "problem": "The thing stays in the hand.",
+          "fix": "After emit, give back null."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who knows how many points a tomato is worth?",
+      "options": ["Only main.gd", "Only kitchen.gd", "Both of them"],
+      "correct": 0,
+      "explanation": "The kitchen only says that something was served.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find served?",
+      "options": [
+        "Script ▸ sound.gd ▸ _process",
+        "Audio ▸ Master ▸ HighPassFilter",
+        "Script ▸ kitchen.gd ▸ served"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ kitchen.gd ▸ served. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In kitchen.gd, send the signal served with the thing, when somebody uses the window.",
+        "In main.gd, connect it with serve. Only cut vegetables give points.",
+        "Run the scene. Serve something whole, and something cut."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In kitchen.gd, send the signal served with the thing, when somebody uses the window. 2. In main.gd, connect it with serve. Only cut vegetables give points. 3. Run the scene. Serve something whole, and something cut.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/cooking-game-in-godot-2-s2.zip"
+}
