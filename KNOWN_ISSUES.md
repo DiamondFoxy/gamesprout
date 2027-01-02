@@ -49,6 +49,13 @@
 - The model can propose wrong steps for a diagram: 8 and 7 of 10 free sentences were right, and its examples were written after a first run with the same sentences. Nothing changes before the learner accepts.
 - Lists, diagrams and the saved text are in English, like the lessons.
 
+**Version 0.9.14**
+
+- The packages have up to 1.96 GB, and GitHub takes 2 GB at most. The next release with more courses does not fit in this way. Videos that are downloaded for each course are the plan.
+- The videos in the packages have 720 lines instead of 1080 (`scripts/shrink-media.mjs`). The originals are in the project.
+- When somebody opens a page within the first second of the very first start, the window for the first account closes it again.
+- Not tried on a real phone or on ARM computers.
+
 **Version 0.9.13**
 
 - Each package has 550 to 900 MB, because all videos are inside. Android and Debian users of 0.9.12 have to download it once by hand, because the old update button refuses files over 256 MB.

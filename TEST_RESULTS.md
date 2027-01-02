@@ -220,6 +220,13 @@ In checkpoint 011 this test failed in two of its first four runs. In the failure
 - All 1,241 browser tests passed. The words "telegraph" and "boss phase" did not find the course at first. Now they do.
 - The check of the real Windows app found an old mistake: when somebody pressed Play while the app was still loading a video, nothing happened. The app remembers it now. The check presses Play at once since then, and passed. After this repair, all browser tests that play videos or use the planner were run again, and passed.
 
+**Release 0.9.14** (2 January 2027)
+
+- Every test of the code passed on GitHub for checkpoint 105.
+- The signed setup and the portable ZIP were started on a Windows machine of GitHub: 13,114 lesson files are there, every tenth one was compared by its size, a video plays, and jumping in it works. The first try failed, because the window for the first account opened a moment after the lesson. The test opens the lesson again now.
+- The signed APK showed a lesson and played its video on a virtual phone with Android 14. The `.deb` and the AppImage did the same on Ubuntu 24.04, and the `.deb` on 22.04.
+- All 17 published files have the same checksums as the built ones.
+
 **Release 0.9.13**
 
 - The signed setup and the portable ZIP were started on a Windows machine of GitHub: 5,190 lesson files are there, every tenth one was compared by its size, a video plays, and jumping in it works.

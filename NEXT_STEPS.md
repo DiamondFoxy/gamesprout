@@ -18,7 +18,7 @@ Also open: lighting, hitboxes, sound, optimization, large worlds, subtitles and 
 
 [VIDEO_STATUS.md](VIDEO_STATUS.md) lists the tasks without a video.
 
-Version 0.9.13 was published on 28 December 2026. The number 0.10.0 was never used. The next release needs a new yes from the owner.
+Version 0.9.14 was published on 2 January 2027. It is nearly as large as GitHub allows, so the next release needs videos that are downloaded for each course. The next release needs a new yes from the owner.
 
 The Arabic review needs a fluent speaker. Send them `src/i18n/ar.json` and `content/ai/arabic.json`; when they are finished, set `reviewed: true` in `src/i18n/index.ts` to remove the notice.
 

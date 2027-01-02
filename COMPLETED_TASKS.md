@@ -270,6 +270,11 @@
 - An introduction, 4 chapters, a final test and a final project. This is the 26th complete course, and the category Game development fundamentals has no unfinished course any more.
 - A new diagram for the glossary, boss fight, and a picture for invincibility frames.
 
+## Release 0.9.14 (2 January 2027)
+
+- The owner asked to push the newer version, and then to publish it as GameSprout 0.9.14, with all videos inside and 720 lines.
+- It has the 70 complete courses of checkpoint 105. Courses that were in work are not in it.
+
 ## Release 0.9.13 (28 December 2026)
 
 - The owner asked to publish the app as GameSprout 0.9.13, and chose to keep all videos inside the app.
