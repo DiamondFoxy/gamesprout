@@ -31,10 +31,20 @@ try {
   await page.evaluate(() =>
     localStorage.setItem("gamedev:first-guide:v1", "done"),
   );
-  await page.evaluate(
-    () => (location.hash = "#/lesson/level-design-101-1?step=1"),
-  );
-  await page.locator(".video-box video").waitFor({ timeout: 60_000 });
+  // On its very first start, the app opens the window for the first account as soon as the
+  // database is ready. When this comes after the lesson was opened, open it again.
+  const lesson = "#/lesson/level-design-101-1?step=1";
+  for (let i = 0; ; i++) {
+    await page.evaluate((hash) => (location.hash = hash), lesson);
+    try {
+      await page.locator(".video-box video").waitFor({ timeout: 30_000 });
+      break;
+    } catch (error) {
+      const now = await page.evaluate(() => location.hash);
+      if (i > 2 || now === lesson) throw error;
+      console.log("The app went to " + now + ", opening the lesson again");
+    }
+  }
   const folder = join(dirname(exe), "media", "learning");
   const files = ["tasks", "files", "photo"].flatMap((name) =>
     readdirSync(join(folder, name), { recursive: true })
