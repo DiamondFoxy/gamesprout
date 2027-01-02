@@ -1,0 +1,140 @@
+{
+  "id": "endless-runner-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "A Town Without End: Fair chance",
+  "parent": "endless-runner-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Measure gaps in seconds, and remove what is behind.",
+    "why": "“I could not do anything!” This sentence ends a game for ever. Chance may be hard, but never impossible.",
+    "result": "Each gap can be jumped.",
+    "image": "/learning/tasks/endless-runner-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "randf_range",
+      "breadcrumb": [["Script", "world.gd", "add_roof"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-2-s2-1.jpg",
+      "notes": "We let a program run through six different towns, each for more than 800 meters. It did not lose a life. So every gap can be done.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html",
+      "highlight": [
+        {
+          "label": "Fair gaps",
+          "box": [23.83, 69.86, 63.05, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Work out the gap from the speed. Half a second is the widest one.",
+          "where": "Script ▸ world.gd ▸ add_roof",
+          "image": "/learning/photo/godot/endless-runner-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar speed := 320.0\n\t# The cat is 0.8 seconds in the air. So a gap of 0.5 seconds is hard, and fair.\n\tvar gap := speed * dice.randf_range(0.3, 0.5)\n\tvar place := Vector2(next.x + gap, clampf(next.y + dice.randf_range(-50, 70), 300, 450))\n\tvar roof := ROOF.instantiate()\n\troof.position = place\n\troof.width = speed * dice.randf_range(1.8, 2.8)"
+          },
+          "highlight": [
+            {
+              "label": "Fair gaps",
+              "box": [23.83, 69.86, 63.05, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Remove what is far behind the cat.",
+          "where": "Script ▸ world.gd ▸ _process",
+          "image": "/learning/photo/godot/endless-runner-in-godot-2-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor thing in get_children():\n\t\tvar width: float = thing.width if thing is Roof else 0.0\n\t\tif thing.position.x + width < $\"../Cat\".position.x - 500:\n\t\t\tthing.queue_free()"
+          },
+          "highlight": [
+            {
+              "label": "Clean up",
+              "box": [23.83, 43.19, 44.77, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and run for a while.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-2-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 0.7 instead of 0.5. Can you still do it? What if the next roof is higher?",
+      "mistakes": [
+        {
+          "problem": "Roofs disappear below the cat.",
+          "fix": "Look at the right end of a roof, and not only at its place."
+        },
+        {
+          "problem": "The roofs climb out of the picture.",
+          "fix": "clampf keeps the height between 300 and 450."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The cat gets twice as fast. How wide may the widest gap be now?",
+      "options": [
+        "Twice as wide, because it flies twice as far",
+        "As wide as before",
+        "Half as wide, because it is harder"
+      ],
+      "correct": 0,
+      "explanation": "The time in the air stays the same.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find randf_range?",
+      "options": [
+        "Script ▸ main.gd ▸ strike",
+        "Script ▸ world.gd ▸ add_roof",
+        "Script ▸ main.gd ▸ pull"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ world.gd ▸ add_roof. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Work out the gap from the speed. Half a second is the widest one.",
+        "Remove what is far behind the cat.",
+        "Run the scene, and run for a while."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Work out the gap from the speed. Half a second is the widest one. 2. Remove what is far behind the cat. 3. Run the scene, and run for a while.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-2-s2.zip"
+}

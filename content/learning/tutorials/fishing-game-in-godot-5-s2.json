@@ -1,0 +1,137 @@
+{
+  "id": "fishing-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Kinds of Fish: Rare and common",
+  "parent": "fishing-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Choose kinds by chance, but not all equally often.",
+    "why": "If everything is rare, nothing is. A pike is exciting because nine minnows came before.",
+    "result": "“Pike, 97 cm!”",
+    "image": "/learning/tasks/fishing-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "choose_kind",
+      "breadcrumb": [["Script", "main.gd", "choose_kind"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html",
+      "highlight": [
+        {
+          "label": "The strip of paper",
+          "box": [16.33, 15.42, 48.2, 38.47]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, add up all parts, and throw one number. Go along the strip until it is used up.",
+          "where": "Script ▸ main.gd ▸ choose_kind",
+          "image": "/learning/photo/godot/fishing-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func choose_kind() -> FishKind:\n\tvar here := KINDS\n\tvar all := 0\n\tfor kind in here:\n\t\tall += kind.often\n\t# A number on a long strip. Each kind has a part of it.\n\tvar number := randi_range(1, all)\n\tfor kind in here:\n\t\tnumber -= kind.often\n\t\tif number <= 0:\n\t\t\treturn kind\n\treturn here[0]"
+          },
+          "highlight": [
+            {
+              "label": "The strip of paper",
+              "box": [16.33, 15.42, 48.2, 38.47]
+            }
+          ]
+        },
+        {
+          "action": "In fish.gd, give each fish a length, and make its shadow as large.",
+          "where": "Script ▸ fish.gd ▸ _ready",
+          "image": "/learning/photo/godot/fishing-game-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tlength = randf_range(kind.small, kind.large)\n\tscale = Vector2.ONE * lerpf(0.75, 1.15, (length - kind.small) / (kind.large - kind.small))"
+          },
+          "caption": [
+            "And no two fish are the same. Each has its own length, and a larger shadow."
+          ]
+        },
+        {
+          "action": "Run the scene, and catch some.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Work out how often a pike comes: its part, divided by all parts.",
+      "mistakes": [
+        {
+          "problem": "One kind never comes.",
+          "fix": "Compare with <= 0. With < 0, the last part is lost."
+        },
+        {
+          "problem": "The shadows are all the same size.",
+          "fix": "lerpf needs a number between 0 and 1. Take away small before you divide."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The parts are 10, 6, 4, 2 and 3. How often does the kind with 2 come?",
+      "options": [
+        "Two times out of 25",
+        "Two times out of 10",
+        "Once in five times"
+      ],
+      "correct": 0,
+      "explanation": "All parts together are 25.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find choose_kind?",
+      "options": [
+        "Script ▸ levels.gd ▸ ORDER",
+        "Script ▸ solver.gd ▸ solve",
+        "Script ▸ main.gd ▸ choose_kind"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ choose_kind. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, add up all parts, and throw one number. Go along the strip until it is used up.",
+        "In fish.gd, give each fish a length, and make its shadow as large.",
+        "Run the scene, and catch some."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, add up all parts, and throw one number. Go along the strip until it is used up. 2. In fish.gd, give each fish a length, and make its shadow as large. 3. Run the scene, and catch some.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-5-s2.zip"
+}

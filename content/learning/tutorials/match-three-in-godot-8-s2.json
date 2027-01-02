@@ -1,0 +1,137 @@
+{
+  "id": "match-three-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Orders and Days: Three days at the market",
+  "parent": "match-three-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Write days as data, and let a program test them.",
+    "why": "How hard is a level? You cannot feel it any more after a week. But you can count it: let a program play, and look at how often it wins.",
+    "result": "The market is sold out!",
+    "image": "/learning/tasks/match-three-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "DAYS",
+      "breadcrumb": [["Script", "main.gd", "DAYS"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-8-s2-1.jpg",
+      "notes": "A program played each day twelve times. With our first orders, it won almost always, also with random swaps. So we raised them. Afterwards, a player who only looks at the order, and forgets the stars, won the first day each time, and the others about every second time.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Three days",
+          "box": [23.83, 26.53, 55.55, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write one line for each day: kinds, moves and order.",
+          "where": "Script ▸ main.gd ▸ DAYS",
+          "image": "/learning/photo/godot/match-three-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const DAYS := [\n\t{\"colors\": 4, \"moves\": 12, \"order\": {\"apple\": 15, \"pear\": 15}},\n\t{\"colors\": 5, \"moves\": 14, \"order\": {\"plum\": 18, \"orange\": 18}},\n\t{\"colors\": 6, \"moves\": 18, \"order\": {\"berry\": 15, \"grape\": 15, \"apple\": 12}},\n]"
+          },
+          "highlight": [
+            {
+              "label": "Three days",
+              "box": [23.83, 26.53, 55.55, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In board.gd, use only so many kinds. Enter goes on, or lets you try again.",
+          "where": "Script ▸ board.gd ▸ fill",
+          "image": "/learning/photo/godot/match-three-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var colors := KINDS.size()"
+          },
+          "caption": [
+            "With four kinds, almost everything fits together. With six, you have to look. This makes it harder without one new rule."
+          ]
+        },
+        {
+          "action": "Run the scene, and play all three days.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a fourth day, and let three people try it. How many of them should do it at the first time?",
+      "mistakes": [
+        {
+          "problem": "With four kinds, chains never end.",
+          "fix": "This is why the first day is so easy. With three, it would be too much."
+        },
+        {
+          "problem": "After Enter, the old order is done already.",
+          "fix": "Use duplicate. Otherwise, you change the line in DAYS itself."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You want a harder day without a new rule. What is the gentlest way?",
+      "options": [
+        "One more kind of fruit",
+        "Hide a part of the board",
+        "Count wrong swaps twice"
+      ],
+      "correct": 0,
+      "explanation": "With more kinds, fewer swaps fit.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find DAYS?",
+      "options": [
+        "Script ▸ main.gd ▸ DAYS",
+        "Inspector ▸ Texture ▸ New CanvasTexture",
+        "Inspector ▸ Range ▸ Layer Min"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ DAYS. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write one line for each day: kinds, moves and order.",
+        "In board.gd, use only so many kinds. Enter goes on, or lets you try again.",
+        "Run the scene, and play all three days."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write one line for each day: kinds, moves and order. 2. In board.gd, use only so many kinds. Enter goes on, or lets you try again. 3. Run the scene, and play all three days.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-8-s2.zip"
+}

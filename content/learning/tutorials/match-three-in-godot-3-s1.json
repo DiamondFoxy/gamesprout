@@ -1,0 +1,137 @@
+{
+  "id": "match-three-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Three in a Row: Three of a kind",
+  "parent": "match-three-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Find all cells that belong to a row.",
+    "why": "The computer does not see a row. It compares, cell by cell. When you have written this once, you understand how it looks at every board.",
+    "result": "Three bright apples.",
+    "image": "/learning/tasks/match-three-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "find_rows",
+      "breadcrumb": [["Script", "board.gd", "find_rows"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Three of a kind",
+          "box": [23.83, 55.97, 67.73, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "For each cell, compare the next two to the right, and the next two below.",
+          "where": "Script ▸ board.gd ▸ find_rows",
+          "image": "/learning/photo/godot/match-three-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func find_rows() -> Array:\n\t# All cells that belong to three or more of the same kind\n\tvar found := {}\n\tfor cell in kinds:\n\t\tfor side in [Vector2i.RIGHT, Vector2i.DOWN]:\n\t\t\tif kinds.get(cell + side) == kinds[cell] and kinds.get(cell + side * 2) == kinds[cell]:\n\t\t\t\tfor i in 3:\n\t\t\t\t\tfound[cell + side * i] = true\n\treturn found.keys()"
+          },
+          "highlight": [
+            {
+              "label": "Three of a kind",
+              "box": [23.83, 55.97, 67.73, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Show them after a swap. This is only for now.",
+          "where": "Script ▸ board.gd ▸ try_swap",
+          "image": "/learning/photo/godot/match-three-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor cell in find_rows(): # Show them\n\t\tpictures[cell].modulate = Color(1.6, 1.6, 1.2)"
+          },
+          "caption": [
+            "found is a dictionary, so a cell that belongs to two rows is still there only once."
+          ]
+        },
+        {
+          "action": "Run the scene, and make a row.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Lay five in a row in your head. How often is each cell found, and why does it not matter?",
+      "mistakes": [
+        {
+          "problem": "Rows of four are found only in part.",
+          "fix": "Each cell starts a question of its own. So the first three and the last three are found, and together these are four."
+        },
+        {
+          "problem": "Everything shines.",
+          "fix": "null is the same as null. Go only through cells that have a fruit."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is found a dictionary, and not a list?",
+      "options": [
+        "A cell can belong to two rows, and should be there once",
+        "A list cannot hold cells",
+        "So that the rows are sorted"
+      ],
+      "correct": 0,
+      "explanation": "In an L or a T, one cell belongs to both lines.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find find_rows?",
+      "options": [
+        "Script ▸ board.gd ▸ find_rows",
+        "Scene dock ▸ Main ▸ + ▸ OmniLight3D",
+        "Scene dock ▸ Main ▸ + ▸ DirectionalLight3D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ board.gd ▸ find_rows. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "For each cell, compare the next two to the right, and the next two below.",
+        "Show them after a swap. This is only for now.",
+        "Run the scene, and make a row."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. For each cell, compare the next two to the right, and the next two below. 2. Show them after a swap. This is only for now. 3. Run the scene, and make a row.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-3-s1.zip"
+}

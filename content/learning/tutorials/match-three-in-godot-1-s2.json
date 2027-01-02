@@ -1,0 +1,140 @@
+{
+  "id": "match-three-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "A Board Full of Fruit: No presents at the start",
+  "parent": "match-three-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Fill the board without three of a kind in a row.",
+    "why": "If rows disappear before the player has done anything, it feels like a mistake. The first row belongs to the player.",
+    "result": "A calm board.",
+    "image": "/learning/tasks/match-three-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "makes_row",
+      "breadcrumb": [["Script", "board.gd", "makes_row"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Two of the same before?",
+          "box": [23.83, 69.86, 55.55, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write makes_row. Are the two to the left the same, or the two above?",
+          "where": "Script ▸ board.gd ▸ makes_row",
+          "image": "/learning/photo/godot/match-three-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func makes_row(cell: Vector2i, kind: String) -> bool:\n\tfor side in [Vector2i.LEFT, Vector2i.UP]:\n\t\tif kinds.get(cell + side) == kind and kinds.get(cell + side * 2) == kind:\n\t\t\treturn true\n\treturn false"
+          },
+          "highlight": [
+            {
+              "label": "Two of the same before?",
+              "box": [23.83, 69.86, 55.55, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In fill, throw the dice again as long as it makes a row.",
+          "where": "Script ▸ board.gd ▸ fill",
+          "image": "/learning/photo/godot/match-three-in-godot-1-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\twhile makes_row(Vector2i(x, y), kind):\n\t\t\t\tkind = KINDS.pick_random()"
+          },
+          "highlight": [
+            {
+              "label": "Once more",
+              "box": [23.83, 56.53, 34.61, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene some times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-1-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Why is it enough to look to the left and up? Draw the order in which the cells are filled.",
+      "mistakes": [
+        {
+          "problem": "The game hangs at the start.",
+          "fix": "With only two kinds, sometimes nothing fits. Use three at least."
+        },
+        {
+          "problem": "There are still rows.",
+          "fix": "Ask before you add the fruit, and not afterwards."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does kinds.get(cell) give for a cell outside of the board?",
+      "options": [
+        "null, and this is never the same as a fruit",
+        "An error",
+        "The fruit on the other side"
+      ],
+      "correct": 0,
+      "explanation": "So the edge needs no question of its own.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find makes_row?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ add_monsters",
+        "Script ▸ board.gd ▸ makes_row",
+        "Script ▸ run.gd ▸ look"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ board.gd ▸ makes_row. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write makes_row. Are the two to the left the same, or the two above?",
+        "In fill, throw the dice again as long as it makes a row.",
+        "Run the scene some times."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write makes_row. Are the two to the left the same, or the two above? 2. In fill, throw the dice again as long as it makes a row. 3. Run the scene some times.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-1-s2.zip"
+}

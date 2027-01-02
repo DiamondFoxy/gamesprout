@@ -1,0 +1,138 @@
+{
+  "id": "endless-runner-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "A Town Without End: A town without end",
+  "parent": "endless-runner-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Build roofs while the cat runs.",
+    "why": "No map is endless. But a machine that always builds the next piece just in time looks endless to everybody.",
+    "result": "Roof after roof after roof.",
+    "image": "/learning/tasks/endless-runner-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "add_roof",
+      "breadcrumb": [["Script", "world.gd", "add_roof"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_packedscene.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select World, and attach a script. As long as the end is near, add another roof.",
+          "where": "Script ▸ world.gd ▸ _process",
+          "image": "/learning/photo/godot/endless-runner-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(_delta):\n\twhile next.x < $\"../Cat\".position.x + 1400:\n\t\tadd_roof()"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Make a roof out of the scene, give it a place and a width, and remember its end.",
+          "where": "Script ▸ world.gd ▸ add_roof",
+          "image": "/learning/photo/godot/endless-runner-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func add_roof():\n\tvar gap := dice.randf_range(80, 300)\n\tvar place := Vector2(next.x + gap, dice.randf_range(250, 450))\n\tvar roof := ROOF.instantiate()\n\troof.position = place\n\troof.width = dice.randf_range(300, 900)\n\tadd_child(roof)\n\tnext = place + Vector2(roof.width, 0)"
+          },
+          "caption": [
+            "next is the end of the last roof. As long as it is less than 1,400 pixels away, another roof is added."
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-2-s1-2.jpg",
+          "see": "Some gaps are too wide. This comes next.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 400 instead of 1400. What does the player see?",
+      "mistakes": [
+        {
+          "problem": "All roofs have the same width.",
+          "fix": "Set width before add_child, because _ready reads it."
+        },
+        {
+          "problem": "The game stands still.",
+          "fix": "next has to move on in add_roof. Otherwise, while never ends."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is it while, and not if?",
+      "options": [
+        "Several short roofs may be needed at once",
+        "while is faster than if",
+        "So that the town never ends"
+      ],
+      "correct": 0,
+      "explanation": "It builds until the end is far enough away.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find add_roof?",
+      "options": [
+        "Script ▸ fish.gd ▸ _ready",
+        "Script ▸ world.gd ▸ add_roof",
+        "Script ▸ main.gd ▸ strike"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ world.gd ▸ add_roof. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select World, and attach a script. As long as the end is near, add another roof.",
+        "Make a roof out of the scene, give it a place and a width, and remember its end.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select World, and attach a script. As long as the end is near, add another roof. 2. Make a roof out of the scene, give it a place and a width, and remember its end. 3. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-2-s1.zip"
+}

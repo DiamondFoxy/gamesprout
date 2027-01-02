@@ -1,0 +1,137 @@
+{
+  "id": "point-and-click-adventure-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Puzzle and Hints: What time is it?",
+  "parent": "point-and-click-adventure-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Make a puzzle with the hand of the clock.",
+    "why": "A good puzzle gives you everything that you need, and lets you find out what it means. The painting was there all the time.",
+    "result": "Ding dong!",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "turn_hands",
+      "breadcrumb": [["Script", "main.gd", "turn_hands"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "One hour further",
+          "box": [23.83, 73.19, 51.48, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When the clock has both parts, a click moves the hand.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif spot.name == \"Clock\" and flags.has(\"gear\") and flags.has(\"pendulum\"):\n\t\tturn_hands()\n\t\treturn"
+          },
+          "highlight": [
+            {
+              "label": "One hour further",
+              "box": [23.83, 73.19, 51.48, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "One hour is a twelfth of a whole turn. TAU is a whole turn.",
+          "where": "Script ▸ main.gd ▸ turn_hands",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func turn_hands():\n\thour = (hour + 1) % 12\n\t$Rooms/Shop/Clock/Hand.rotation = hour * TAU / 12"
+          },
+          "caption": [
+            "Which time is right? The painting next door shows it. A puzzle is fair when the answer is somewhere in the game."
+          ]
+        },
+        {
+          "action": "Run the scene, and find the right time.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Ask somebody to solve it without help. Did they see the painting before or after?",
+      "mistakes": [
+        {
+          "problem": "The hand turns around its end.",
+          "fix": "The line has to begin at the middle of the clock."
+        },
+        {
+          "problem": "After 11, it says 12, and nothing works.",
+          "fix": "% 12 makes 0 out of 12."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How much does the hand turn for three hours?",
+      "options": [
+        "A quarter of a whole turn",
+        "A third of a whole turn",
+        "Half of a whole turn"
+      ],
+      "correct": 0,
+      "explanation": "3 of 12 is a quarter.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find turn_hands?",
+      "options": [
+        "Script ▸ arrow.gd",
+        "Script ▸ dummy.gd",
+        "Script ▸ main.gd ▸ turn_hands"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ turn_hands. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When the clock has both parts, a click moves the hand.",
+        "One hour is a twelfth of a whole turn. TAU is a whole turn.",
+        "Run the scene, and find the right time."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When the clock has both parts, a click moves the hand. 2. One hour is a twelfth of a whole turn. TAU is a whole turn. 3. Run the scene, and find the right time.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-6-s1.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "endless-runner-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Kites and Patterns: The kite",
+  "parent": "endless-runner-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Add a gift that changes the jump for six seconds.",
+    "why": "After many jumps, the hands know the rhythm. A kite breaks it, and for a moment the same town is another game.",
+    "result": "A cat that glides.",
+    "image": "/learning/tasks/endless-runner-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "kite",
+      "breadcrumb": [["Script", "cat.gd", "kite"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Gliding",
+          "box": [23.83, 79.86, 40.7, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In cat.gd, fall slowly while Space is held and the kite is there.",
+          "where": "Script ▸ cat.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/endless-runner-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tkite -= delta\n\t$Kite.visible = kite > 0.0\n\tif kite > 0.0 and Input.is_action_pressed(\"ui_accept\"):\n\t\tvelocity.y = minf(velocity.y, 80.0) # Glide"
+          },
+          "highlight": [
+            {
+              "label": "Gliding",
+              "box": [23.83, 79.86, 40.7, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, put some onto roofs. In main.gd, give it to the cat.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/endless-runner-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"kite\":\n\t\t\t$Cat.kite = 6.0"
+          },
+          "caption": [
+            "World puts some onto roofs, and Main gives it to the cat."
+          ]
+        },
+        {
+          "action": "Run the scene, and catch a kite.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Invent a second gift. It should change how you play, and not only give points.",
+      "mistakes": [
+        {
+          "problem": "The cat flies for ever.",
+          "fix": "minf only slows the way down. The cat still has to fall a little."
+        },
+        {
+          "problem": "Nobody notices when the kite ends.",
+          "fix": "Hide it at the end, or let it blink in the last second."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "velocity.y is -300 on the way up, and the cat holds a kite. What does minf(velocity.y, 80) give?",
+      "options": ["-300", "80", "0"],
+      "correct": 0,
+      "explanation": "The smaller number wins. So the way up stays as it is.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find kite?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ cat.gd ▸ kite",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ cat.gd ▸ kite. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In cat.gd, fall slowly while Space is held and the kite is there.",
+        "In world.gd, put some onto roofs. In main.gd, give it to the cat.",
+        "Run the scene, and catch a kite."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In cat.gd, fall slowly while Space is held and the kite is there. 2. In world.gd, put some onto roofs. In main.gd, give it to the cat. 3. Run the scene, and catch a kite.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-7-s1.zip"
+}

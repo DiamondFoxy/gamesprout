@@ -758,6 +758,82 @@ func act(op: Array):
 			press("Space", true)
 			await wait(0.06)
 			press("Space", false)
+		"do": # Runs one line in the scene, such as $World.add_thing('kite', Vector2(0, 0)). The subtitle has to say so.
+			var order := Expression.new()
+			if order.parse(RegEx.create_from_string("\\$([\\w/]+)").sub(op[1], "get_node('$1')", true)) != OK: broken = "cannot read: " + op[1]
+			else: order.execute([], get_tree().current_scene, false)
+			if order.has_execute_failed(): broken = "cannot do: " + op[1]
+		"lay": # Puts fruit onto the board: seven rows of seven letters, and * is a star. The subtitle has to say so.
+			var names := {"a": "apple", "p": "pear", "l": "plum", "o": "orange", "b": "berry", "g": "grape", "*": "star"}
+			var table: Node = get_tree().current_scene.get_node("Board")
+			for y in op[1].size():
+				for x in op[1][y].length():
+					table.kinds[Vector2i(x, y)] = names[op[1][y][x]]
+					table.pictures[Vector2i(x, y)].texture = load("res://%s.svg" % names[op[1][y][x]])
+		"double": # Two fast clicks at one place
+			await act(["tap", op[1]])
+			var second := InputEventMouseButton.new()
+			second.button_index = MOUSE_BUTTON_LEFT; second.pressed = true; second.double_click = true
+			second.position = get_viewport().get_final_transform() * at; second.global_position = second.position
+			Input.parse_input_event(second)
+			await wait(0.08)
+			button(false)
+		"angler": # Fishes, one word after the other: cast:0.5 throws with this power, lure brings a fish near, hook waits for the bite, late misses it, reel and greedy pull, 1.5s waits, and others are keys.
+			for word: String in op[1].split(" "):
+				var lake = get_tree().current_scene
+				var limit := Time.get_ticks_msec() + 16000
+				var is_in := func(name: String) -> bool: return lake.State.has(name) and lake.state == lake.State[name]
+				if word.begins_with("cast:"):
+					press("Space", true)
+					await wait(0.1)
+					while lake.power < float(word.get_slice(":", 1)) and Time.get_ticks_msec() < limit: await get_tree().process_frame
+					press("Space", false)
+					while is_in.call("CHARGING") and Time.get_ticks_msec() < limit: await get_tree().process_frame
+					while is_in.call("FLYING") and Time.get_ticks_msec() < limit: await get_tree().process_frame
+				elif word == "lure":
+					var near: Node2D = lake.get_node("Fishes").get_child(0)
+					near.position = Vector2(lake.get_node("Bobber").position.x + 50, 385)
+					near.set("shy", 0.0)
+				elif word == "hook" or word == "late":
+					while not is_in.call("BITE") and Time.get_ticks_msec() < limit: await get_tree().process_frame
+					await wait(0.3 if word == "hook" else 1.0)
+					if word == "hook":
+						press("Space", true)
+						await wait(0.08)
+						press("Space", false)
+				elif word == "reel" or word == "greedy":
+					while is_in.call("PULLING") and Time.get_ticks_msec() < limit:
+						var calm := sin(lake.time * 2.5) <= 0.2
+						var want: bool = word == "greedy" or lake.tension < (0.55 if calm else 0.25)
+						if want != is_down("Space"): press("Space", want)
+						await get_tree().process_frame
+					if is_down("Space"): press("Space", false)
+				elif word.ends_with("s") and word.trim_suffix("s").is_valid_float(): await wait(float(word))
+				else:
+					press(word, true)
+					await wait(0.06)
+					press(word, false)
+					await wait(0.15)
+		"cat": # Runs over the roofs: seconds, and "lazy" does not see chimneys.
+			var stop_at := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var let_go_at := 0.0
+			while Time.get_ticks_msec() < stop_at and not get_tree().paused:
+				var puss: CharacterBody2D = get_tree().current_scene.get_node("Cat")
+				var fast_now := maxf(puss.velocity.x, 300.0)
+				if is_down("Space") and puss.position.x > let_go_at: press("Space", false)
+				if puss.is_on_floor() and not is_down("Space"):
+					for r in get_tree().current_scene.find_children("*", "StaticBody2D", true, false):
+						var rim: float = r.position.x + r.width
+						if r.position.x < puss.position.x + 10 and rim > puss.position.x - 30 and rim - puss.position.x < fast_now * 0.08:
+							press("Space", true)
+							let_go_at = puss.position.x + fast_now * 0.5
+					if op.size() < 3:
+						for t in get_tree().get_nodes_in_group("chimney"):
+							if t.position.x > puss.position.x and t.position.x - puss.position.x < fast_now * 0.22:
+								press("Space", true)
+								let_go_at = puss.position.x + fast_now * 0.1
+				await get_tree().physics_frame
+			if is_down("Space"): press("Space", false)
 		"from": # Goes to a second of the song. What comes before is over.
 			var tune = get_tree().current_scene.get_node("Song")
 			if get_tree().current_scene.has_node("Notes"):

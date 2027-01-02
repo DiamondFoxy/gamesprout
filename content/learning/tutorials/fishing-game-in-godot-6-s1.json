@@ -1,0 +1,133 @@
+{
+  "id": "fishing-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "The Book: The moment after",
+  "parent": "fishing-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Show the fish on a card, and say whether it is new.",
+    "why": "You have waited, and fought. Now the game has to celebrate with you, for two seconds at least.",
+    "result": "Carp, 58 cm. New!",
+    "image": "/learning/tasks/fishing-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "show_card",
+      "breadcrumb": [["Script", "main.gd", "show_card"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "The card",
+          "box": [23.83, 54.58, 44.06, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add the state SHOWING, and write show_card.",
+          "where": "Script ▸ main.gd ▸ show_card",
+          "image": "/learning/photo/godot/fishing-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_card(fish: Fish):\n\tstate = State.SHOWING\n\tvar title := fish.kind.title\n\tvar best: float = caught.get(title, 0.0)\n\t$Screen/Card/Picture.texture = fish.kind.picture\n\t$Screen/Card/Title.text = \"%s, %d cm\" % [title, fish.length]"
+          },
+          "highlight": [
+            {
+              "label": "The card",
+              "box": [23.83, 54.58, 44.06, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Compare with the longest one until now, and keep the longer one.",
+          "where": "Script ▸ main.gd ▸ show_card",
+          "image": "/learning/photo/godot/fishing-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Screen/Card/News.text = \"New!\" if best == 0.0 else \"Your longest one!\" if fish.length > best else \"Your longest: %d cm\" % best\n\tcaught[title] = maxf(best, fish.length)\n\t$Screen/Card.show()"
+          },
+          "caption": [
+            "caught keeps the longest one of each kind. get answers with 0 when there is none yet."
+          ]
+        },
+        {
+          "action": "Run the scene, and catch one.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "What would you like to hear in this moment? Write down a sound for a new one, and another one for a record.",
+      "mistakes": [
+        {
+          "problem": "The card disappears at once.",
+          "fix": "Space is still held from pulling. Ask for a new press, and not for a held key."
+        },
+        {
+          "problem": "It always says: New!",
+          "fix": "Read the old value before you write the new one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does caught.get(\"Eel\", 0.0) give when there is no eel?",
+      "options": ["0.0", "An error", "The last fish"],
+      "correct": 0,
+      "explanation": "The second value is the answer when the key is missing.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find show_card?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ player.gd",
+        "Script ▸ main.gd ▸ show_card"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ show_card. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add the state SHOWING, and write show_card.",
+        "Compare with the longest one until now, and keep the longer one.",
+        "Run the scene, and catch one."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add the state SHOWING, and write show_card. 2. Compare with the longest one until now, and keep the longer one. 3. Run the scene, and catch one.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-6-s1.zip"
+}

@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 916   |
-| Recorded task videos                             | 892   |
-| Checked task videos                              | 892   |
+| Tasks                                            | 980   |
+| Recorded task videos                             | 956   |
+| Checked task videos                              | 956   |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -906,6 +906,70 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `rhythm-game-in-godot-7-s2`: Count In and Correct: When the speaker is late (60 s)
 - `rhythm-game-in-godot-8-s1`: Your Own Song: Write a song with your fingers (78 s)
 - `rhythm-game-in-godot-8-s2`: Your Own Song: A letter at the end (68 s)
+- `endless-runner-in-godot-1-s1`: Run and Jump: A cat that never stops (41 s)
+- `endless-runner-in-godot-1-s2`: Run and Jump: One key (43 s)
+- `endless-runner-in-godot-2-s1`: A Town Without End: A town without end (49 s)
+- `endless-runner-in-godot-2-s2`: A Town Without End: Fair chance (59 s)
+- `endless-runner-in-godot-3-s1`: A Jump That Forgives: High and low (36 s)
+- `endless-runner-in-godot-3-s2`: A Jump That Forgives: Forgive a little (45 s)
+- `endless-runner-in-godot-4-s1`: Depth and Speed: Depth (44 s)
+- `endless-runner-in-godot-4-s2`: Depth and Speed: Faster and faster (66 s)
+- `endless-runner-in-godot-5-s1`: Chimneys and Fish: Chimneys (91 s)
+- `endless-runner-in-godot-5-s2`: Chimneys and Fish: Fish that teach (58 s)
+- `endless-runner-in-godot-6-s1`: Lives and Feeling: Nine lives, or three (68 s)
+- `endless-runner-in-godot-6-s2`: Lives and Feeling: Dust and trembling (57 s)
+- `endless-runner-in-godot-7-s1`: Kites and Patterns: The kite (61 s)
+- `endless-runner-in-godot-7-s2`: Kites and Patterns: Pieces with rhythm (69 s)
+- `endless-runner-in-godot-8-s1`: The Town of the Day: The town of the day (46 s)
+- `endless-runner-in-godot-8-s2`: The Town of the Day: A flag at your record (75 s)
+- `point-and-click-adventure-in-godot-1-s1`: A Shop Full of Things: Click, and Pip goes (70 s)
+- `point-and-click-adventure-in-godot-1-s2`: A Shop Full of Things: Things with names (58 s)
+- `point-and-click-adventure-in-godot-2-s1`: Look and Talk: Pip has something to say (43 s)
+- `point-and-click-adventure-in-godot-2-s2`: Look and Talk: First walk, then act (51 s)
+- `point-and-click-adventure-in-godot-3-s1`: Into the Bag: Into the bag (39 s)
+- `point-and-click-adventure-in-godot-3-s2`: Into the Bag: A row of pictures (51 s)
+- `point-and-click-adventure-in-godot-4-s1`: What Fits Together: Does it fit? (73 s)
+- `point-and-click-adventure-in-godot-4-s2`: What Fits Together: Oil and rust (57 s)
+- `point-and-click-adventure-in-godot-5-s1`: Two Rooms: Through the door (56 s)
+- `point-and-click-adventure-in-godot-5-s2`: Two Rooms: Flags decide (36 s)
+- `point-and-click-adventure-in-godot-6-s1`: Puzzle and Hints: What time is it? (44 s)
+- `point-and-click-adventure-in-godot-6-s2`: Puzzle and Hints: Ask the cuckoo (56 s)
+- `point-and-click-adventure-in-godot-7-s1`: For Every Player: No hunting for pixels (34 s)
+- `point-and-click-adventure-in-godot-7-s2`: For Every Player: Run, Pip! (46 s)
+- `point-and-click-adventure-in-godot-8-s1`: Ding, Dong: Good night, shop (56 s)
+- `point-and-click-adventure-in-godot-8-s2`: Ding, Dong: Ding, dong (64 s)
+- `fishing-game-in-godot-1-s1`: Throw the Line: Charge and throw (68 s)
+- `fishing-game-in-godot-1-s2`: Throw the Line: A line on the water (55 s)
+- `fishing-game-in-godot-2-s1`: Shadows in the Lake: Somebody lives there (39 s)
+- `fishing-game-in-godot-2-s2`: Shadows in the Lake: Curious (66 s)
+- `fishing-game-in-godot-3-s1`: Nibble and Bite: It bites! (57 s)
+- `fishing-game-in-godot-3-s2`: Nibble and Bite: Nibbles (48 s)
+- `fishing-game-in-godot-4-s1`: Pull and Rest: Pull (75 s)
+- `fishing-game-in-godot-4-s2`: Pull and Rest: It fights back (56 s)
+- `fishing-game-in-godot-5-s1`: Kinds of Fish: A file for each kind (86 s)
+- `fishing-game-in-godot-5-s2`: Kinds of Fish: Rare and common (70 s)
+- `fishing-game-in-godot-6-s1`: The Book: The moment after (66 s)
+- `fishing-game-in-godot-6-s2`: The Book: The book of the lake (60 s)
+- `fishing-game-in-godot-7-s1`: Hours and Baits: Day and night (54 s)
+- `fishing-game-in-godot-7-s2`: Hours and Baits: Three baits (42 s)
+- `fishing-game-in-godot-8-s1`: The Last Secret: Nothing is lost (56 s)
+- `fishing-game-in-godot-8-s2`: The Last Secret: The moonfish (48 s)
+- `match-three-in-godot-1-s1`: A Board Full of Fruit: A board full of fruit (56 s)
+- `match-three-in-godot-1-s2`: A Board Full of Fruit: No presents at the start (39 s)
+- `match-three-in-godot-2-s1`: Click and Swap: Which cell was it? (48 s)
+- `match-three-in-godot-2-s2`: Click and Swap: Change places (59 s)
+- `match-three-in-godot-3-s1`: Three in a Row: Three of a kind (44 s)
+- `match-three-in-godot-3-s2`: Three in a Row: No, this does not fit (35 s)
+- `match-three-in-godot-4-s1`: Clear and Fall: Gone (40 s)
+- `match-three-in-godot-4-s2`: Clear and Fall: Gravity (68 s)
+- `match-three-in-godot-5-s1`: Chains and Points: One thing leads to another (37 s)
+- `match-three-in-godot-5-s2`: Chains and Points: Points (65 s)
+- `match-three-in-godot-6-s1`: The Star: A star for four (72 s)
+- `match-three-in-godot-6-s2`: The Star: The large moment (36 s)
+- `match-three-in-godot-7-s1`: Dead Ends and Hints: Nothing fits any more (63 s)
+- `match-three-in-godot-7-s2`: Dead Ends and Hints: A small push (46 s)
+- `match-three-in-godot-8-s1`: Orders and Days: Somebody is waiting (77 s)
+- `match-three-in-godot-8-s2`: Orders and Days: Three days at the market (94 s)
 
 ## Recorded, but not complete
 

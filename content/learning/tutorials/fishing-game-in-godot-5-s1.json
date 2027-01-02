@@ -1,0 +1,148 @@
+{
+  "id": "fishing-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Kinds of Fish: A file for each kind",
+  "parent": "fishing-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Make a resource for a kind of fish, and load five of them.",
+    "why": "With resources, a new fish needs no code. Somebody who draws, or plans the game, can make one in the inspector.",
+    "result": "Minnow, perch, carp, pike and eel.",
+    "image": "/learning/tasks/fishing-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "FishKind",
+      "breadcrumb": [["Script", "fish_kind.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html",
+      "highlight": [
+        {
+          "label": "What a kind has",
+          "box": [23.83, 29.86, 21.02, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Read fish_kind.gd. It extends Resource, and each @export is a field.",
+          "where": "Script ▸ fish_kind.gd",
+          "image": "/learning/photo/godot/fishing-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@export var title := \"\"\n@export var picture: Texture2D\n@export var strength := 1.0"
+          },
+          "highlight": [
+            {
+              "label": "What a kind has",
+              "box": [23.83, 29.86, 21.02, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Open pike.tres, and look at the inspector. In fish.gd, take the picture from the kind.",
+          "where": "FileSystem ▸ pike.tres",
+          "image": "/learning/photo/godot/fishing-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\ttexture = kind.picture\n\tmodulate = Color(0.1, 0.22, 0.3, 0.75) # Only a shadow under water"
+          },
+          "caption": [
+            "In the inspector, you can change a pike without any code. Now Fish takes its picture from its kind."
+          ]
+        },
+        {
+          "action": "In main.gd, load all kinds, and put five fish into the lake.",
+          "where": "Script ▸ main.gd ▸ add_fish",
+          "image": "/learning/photo/godot/fishing-game-in-godot-5-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func add_fish():\n\tvar fish := Fish.new()\n\tfish.kind = KINDS.pick_random()\n\tfish.position = Vector2(randf_range(320, 900), randf_range(350, 480))\n\t$Fishes.add_child(fish)"
+          },
+          "caption": ["Main loads all kinds, and puts five fish into the lake."]
+        },
+        {
+          "action": "Run the scene, and catch one.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make a sixth kind: copy perch.tres, change its name and strength, and add it to KINDS.",
+      "mistakes": [
+        {
+          "problem": "Godot does not know FishKind.",
+          "fix": "class_name has to stand in fish_kind.gd, and the file must be saved."
+        },
+        {
+          "problem": "All pikes get stronger when I change one.",
+          "fix": "A resource is shared. What belongs to one fish, such as its length, lives in fish.gd."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where does the strength of all pikes belong?",
+      "options": [
+        "In pike.tres",
+        "In each single fish",
+        "In main.gd, in a long if"
+      ],
+      "correct": 0,
+      "explanation": "It is the same for all of them.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find FishKind?",
+      "options": [
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer",
+        "Script ▸ settings.gd",
+        "Script ▸ fish_kind.gd"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ fish_kind.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Read fish_kind.gd. It extends Resource, and each @export is a field.",
+        "Open pike.tres, and look at the inspector. In fish.gd, take the picture from the kind.",
+        "In main.gd, load all kinds, and put five fish into the lake.",
+        "Run the scene, and catch one."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Read fish_kind.gd. It extends Resource, and each @export is a field. 2. Open pike.tres, and look at the inspector. In fish.gd, take the picture from the kind. 3. In main.gd, load all kinds, and put five fish into the lake. 4. Run the scene, and catch one.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-5-s1.zip"
+}

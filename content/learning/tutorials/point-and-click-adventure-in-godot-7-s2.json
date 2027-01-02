@@ -1,0 +1,134 @@
+{
+  "id": "point-and-click-adventure-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "For Every Player: Run, Pip!",
+  "parent": "point-and-click-adventure-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Let two fast clicks make Pip run.",
+    "why": "The first walk through a room is a discovery. The tenth is a waste of time. Respect the time of your players.",
+    "result": "A mouse in a hurry.",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "double_click",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_inputeventmousebutton.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In pip.gd, turn the constant speed into a variable.",
+          "where": "Script ▸ pip.gd ▸ speed",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-7-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var speed := 260.0"
+          },
+          "caption": [
+            "Walking is nice the first time, and slow the tenth time. Two fast clicks let Pip run."
+          ]
+        },
+        {
+          "action": "In main.gd, set it higher for a double click, and back for a single one.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-7-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event is InputEventMouseButton and event.double_click:\n\t\t$Pip.speed = 900.0"
+          },
+          "caption": [
+            "Godot tells with double_click whether a click was the second one."
+          ]
+        },
+        {
+          "action": "Run the scene, and try both.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-7-s2-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Go further: a double click on a door could change the room at once. Would you like this?",
+      "mistakes": [
+        {
+          "problem": "Pip always runs.",
+          "fix": "Set the speed back with a single click."
+        },
+        {
+          "problem": "Two slow clicks count as a double click.",
+          "fix": "The time is a setting of the computer, so leave it to the system."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A double click is two clicks. What does the first one do?",
+      "options": [
+        "Pip begins to walk there",
+        "Nothing, because it waits for the second",
+        "Pip runs already"
+      ],
+      "correct": 0,
+      "explanation": "The second click only makes Pip faster, so nothing is lost.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find double_click?",
+      "options": [
+        "Script ▸ belt.gd",
+        "Script ▸ main.gd ▸ _unhandled_input",
+        "Inspector ▸ Recipe"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In pip.gd, turn the constant speed into a variable.",
+        "In main.gd, set it higher for a double click, and back for a single one.",
+        "Run the scene, and try both."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In pip.gd, turn the constant speed into a variable. 2. In main.gd, set it higher for a double click, and back for a single one. 3. Run the scene, and try both.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-7-s2.zip"
+}

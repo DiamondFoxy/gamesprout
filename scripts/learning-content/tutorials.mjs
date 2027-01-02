@@ -2,6 +2,10 @@ import a from "./tutorials-a.mjs";
 import jam from "./tutorials-jam.mjs";
 import forest from "./tutorials-forest.mjs";
 import snails from "./tutorials-snails.mjs";
+import orchard from "./tutorials-orchard.mjs";
+import lake from "./tutorials-lake.mjs";
+import clocks from "./tutorials-clocks.mjs";
+import roofs from "./tutorials-roofs.mjs";
 import frogs from "./tutorials-frogs.mjs";
 import harbor from "./tutorials-harbor.mjs";
 import farm from "./tutorials-farm.mjs";
@@ -59,6 +63,10 @@ export const tutorials = {
   ...jam,
   ...forest,
   ...snails,
+  ...orchard,
+  ...lake,
+  ...clocks,
+  ...roofs,
   ...frogs,
   ...harbor,
   ...farm,

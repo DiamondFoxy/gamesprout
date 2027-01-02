@@ -1,0 +1,137 @@
+{
+  "id": "point-and-click-adventure-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Look and Talk: First walk, then act",
+  "parent": "point-and-click-adventure-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Wait until Pip has arrived.",
+    "why": "A hand that grabs something from the other end of the room breaks the illusion. And the small way builds a little tension each time.",
+    "result": "Pip talks beside the clock, and not before.",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "await",
+      "breadcrumb": [["Script", "main.gd", "click"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "First walk, then act",
+          "box": [23.83, 76.53, 56.95, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In pip.gd, send arrived at the goal.",
+          "where": "Script ▸ pip.gd ▸ _process",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-2-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\trotation = 0.0\n\t\twalking = false\n\t\tarrived.emit()"
+          },
+          "caption": [
+            "First walk, and then act. Pip sends a signal when it has arrived."
+          ]
+        },
+        {
+          "action": "In main.gd, wait for it, and ask whether the player still wants the same.",
+          "where": "Script ▸ main.gd ▸ click",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tawait $Pip.arrived\n\tif $Pip.goal.distance_to($Pip.position) > 1.0 or not spot.is_visible_in_tree():\n\t\treturn # Somebody has clicked elsewhere meanwhile"
+          },
+          "highlight": [
+            {
+              "label": "First walk, then act",
+              "box": [23.83, 76.53, 56.95, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Click the cuckoo, and then the clock.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Click two things quickly, one after the other. What should happen with the first one?",
+      "mistakes": [
+        {
+          "problem": "Nothing is said when Pip stands there already.",
+          "fix": "go has to set walking to true each time, so that arrived comes again."
+        },
+        {
+          "problem": "Pip talks about two things at once.",
+          "fix": "Both calls are still waiting. Compare the goal after await."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the function do while it waits at await?",
+      "options": [
+        "It rests, and everything else goes on",
+        "It stops the whole game",
+        "It starts again from the beginning"
+      ],
+      "correct": 0,
+      "explanation": "After the signal, it goes on in the next line.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find await?",
+      "options": [
+        "Project ▸ Project Settings ▸ Input Map",
+        "Script ▸ main.gd ▸ click",
+        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ click. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In pip.gd, send arrived at the goal.",
+        "In main.gd, wait for it, and ask whether the player still wants the same.",
+        "Run the scene. Click the cuckoo, and then the clock."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In pip.gd, send arrived at the goal. 2. In main.gd, wait for it, and ask whether the player still wants the same. 3. Run the scene. Click the cuckoo, and then the clock.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-2-s2.zip"
+}

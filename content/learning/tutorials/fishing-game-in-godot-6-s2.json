@@ -1,0 +1,137 @@
+{
+  "id": "fishing-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "The Book: The book of the lake",
+  "parent": "fishing-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Show all kinds on pages, and hide what nobody has seen yet.",
+    "why": "A dark shape with a question mark is a promise. People play for weeks to fill the last page.",
+    "result": "Two pages full, and three to go.",
+    "image": "/learning/tasks/fishing-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "GridContainer",
+      "breadcrumb": [["Script", "main.gd", "show_book"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html",
+      "highlight": [
+        {
+          "label": "Known or not?",
+          "box": [23.83, 71.25, 57.58, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write show_book. It empties the grid, and makes a page for each kind.",
+          "where": "Script ▸ main.gd ▸ show_book",
+          "image": "/learning/photo/godot/fishing-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_book():\n\t$Screen/Book.visible = not $Screen/Book.visible\n\tfor old in $Screen/Book/Grid.get_children():\n\t\t$Screen/Book/Grid.remove_child(old)\n\t\told.queue_free()\n\tfor kind in KINDS:\n\t\tvar page := Button.new()"
+          },
+          "highlight": [
+            {
+              "label": "Known or not?",
+              "box": [23.83, 71.25, 57.58, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Is the kind known? Then show name and length. If not, paint the picture dark.",
+          "where": "Script ▸ main.gd ▸ show_book",
+          "image": "/learning/photo/godot/fishing-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar known: bool = caught.has(kind.title)\n\t\tpage.text = \"%s\\n%d cm\" % [kind.title, caught[kind.title]] if known else \"?\"\n\t\tpage.add_theme_color_override(\"icon_normal_color\", Color.WHITE if known else Color(0, 0, 0, 0.35))"
+          },
+          "caption": [
+            "A dark shape says: there is more. This is stronger than an empty place."
+          ]
+        },
+        {
+          "action": "Run the scene, and press B.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a hint to a page that is unknown, such as “at night”. How much should it tell?",
+      "mistakes": [
+        {
+          "problem": "Each time I press B, there are more pages.",
+          "fix": "Take the old ones away first."
+        },
+        {
+          "problem": "The pages lie on top of each other.",
+          "fix": "They have to be children of the GridContainer. It gives them their places."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who decides where a page lies?",
+      "options": [
+        "The GridContainer",
+        "Each page itself",
+        "The order in the file system"
+      ],
+      "correct": 0,
+      "explanation": "You only say how many columns there are.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find GridContainer?",
+      "options": [
+        "Script ▸ player.gd",
+        "Script ▸ coin.gd",
+        "Script ▸ main.gd ▸ show_book"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ show_book. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write show_book. It empties the grid, and makes a page for each kind.",
+        "Is the kind known? Then show name and length. If not, paint the picture dark.",
+        "Run the scene, and press B."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write show_book. It empties the grid, and makes a page for each kind. 2. Is the kind known? Then show name and length. If not, paint the picture dark. 3. Run the scene, and press B.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-6-s2.zip"
+}

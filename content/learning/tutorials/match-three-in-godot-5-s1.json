@@ -1,0 +1,135 @@
+{
+  "id": "match-three-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Chains and Points: One thing leads to another",
+  "parent": "match-three-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Look for new rows after the fall, again and again.",
+    "why": "You have planned one row, and then three more come by themselves. This is the moment in which everybody smiles.",
+    "result": "Apples, and then pears.",
+    "image": "/learning/tasks/match-three-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "settle",
+      "breadcrumb": [["Script", "board.gd", "settle"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Again and again",
+          "box": [23.83, 54.03, 39.3, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write settle. As long as there are rows, clear them, let everything fall, and look again.",
+          "where": "Script ▸ board.gd ▸ settle",
+          "image": "/learning/photo/godot/match-three-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func settle():\n\t# What falls may make new rows, and these fall again.\n\tvar chain := 1\n\tvar rows := find_rows()\n\twhile rows:\n\t\tawait clear(rows)\n\t\tawait drop()\n\t\tchain += 1\n\t\trows = find_rows()"
+          },
+          "highlight": [
+            {
+              "label": "Again and again",
+              "box": [23.83, 54.03, 39.3, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Call it after a swap that fits.",
+          "where": "Script ▸ board.gd ▸ try_swap",
+          "image": "/learning/photo/godot/match-three-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tawait settle()"
+          },
+          "caption": ["chain counts the rounds. Soon, it will be worth points."]
+        },
+        {
+          "action": "Run the scene, and watch for chains.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Could this go on for ever? Think about how likely it is that new fruit makes a row.",
+      "mistakes": [
+        {
+          "problem": "Only the first round is cleared.",
+          "fix": "Look for rows again at the end of the loop, and not only before it."
+        },
+        {
+          "problem": "Everything happens at the same time.",
+          "fix": "Each step needs await."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who has made the second row of a chain?",
+      "options": [
+        "Often chance, but the player feels clever",
+        "The function swap",
+        "Always the player, with a plan"
+      ],
+      "correct": 0,
+      "explanation": "Good games are generous with such feelings.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find settle?",
+      "options": [
+        "Script ▸ main.gd",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer",
+        "Script ▸ board.gd ▸ settle"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ board.gd ▸ settle. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write settle. As long as there are rows, clear them, let everything fall, and look again.",
+        "Call it after a swap that fits.",
+        "Run the scene, and watch for chains."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write settle. As long as there are rows, clear them, let everything fall, and look again. 2. Call it after a swap that fits. 3. Run the scene, and watch for chains.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-5-s1.zip"
+}

@@ -1,0 +1,137 @@
+{
+  "id": "fishing-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Pull and Rest: It fights back",
+  "parent": "fishing-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let the fish pull in a rhythm, so that the player has to let go.",
+    "why": "A fish that only follows is a shopping bag. One that fights is an opponent, and you will remember it.",
+    "result": "“The line broke!”",
+    "image": "/learning/tasks/fishing-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "fighting",
+      "breadcrumb": [["Script", "main.gd", "pull"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-4-s2-1.jpg",
+      "notes": "We let a program fish in two ways. One watched the bobber, and caught each fish. The other one only held the key, and the line broke each time.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "Fight and rest",
+          "box": [16.33, 15.42, 46.88, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "A sine decides when it fights. Then the tension grows much faster.",
+          "where": "Script ▸ main.gd ▸ pull",
+          "image": "/learning/photo/godot/fishing-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar strength := 1.0\n\tvar fighting := sin(time * 2.5) > 0.2\n\tif fighting:\n\t\ttension += strength * (0.6 if reeling else 0.15) * delta\n\t\tway += 0.06 * strength * delta"
+          },
+          "highlight": [
+            {
+              "label": "Fight and rest",
+              "box": [16.33, 15.42, 46.88, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "Let the bobber tremble while it fights, so that it can be seen.",
+          "where": "Script ▸ main.gd ▸ pull",
+          "image": "/learning/photo/godot/fishing-game-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t$Bobber.position = Vector2(lerpf(250, far, way), WATER + 16 + (randf_range(-5, 5) if fighting else 0.0))"
+          },
+          "caption": [
+            "The bobber trembles while it fights. So the player can see when to let go."
+          ]
+        },
+        {
+          "action": "Run the scene. Hold Space all the time once, and then watch the bobber.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Close your eyes while you pull. Could a sound tell you when to let go?",
+      "mistakes": [
+        {
+          "problem": "Nobody can win any more.",
+          "fix": "Look at the breaks. The fish has to rest longer than it fights."
+        },
+        {
+          "problem": "I cannot see when it fights.",
+          "fix": "Show it in two ways at least, such as trembling and a color."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "sin(time * 2.5) > 0.2 is true for a part of the time. What changes with 0.8?",
+      "options": [
+        "The fish fights for a shorter time",
+        "The fish fights more strongly",
+        "The fish fights all the time"
+      ],
+      "correct": 0,
+      "explanation": "A sine is above 0.8 only near its top.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find fighting?",
+      "options": [
+        "Script ▸ main.gd ▸ pull",
+        "Script ▸ board.gd ▸ settle",
+        "Script ▸ board.gd ▸ star_place"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ pull. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "A sine decides when it fights. Then the tension grows much faster.",
+        "Let the bobber tremble while it fights, so that it can be seen.",
+        "Run the scene. Hold Space all the time once, and then watch the bobber."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. A sine decides when it fights. Then the tension grows much faster. 2. Let the bobber tremble while it fights, so that it can be seen. 3. Run the scene. Hold Space all the time once, and then watch the bobber.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-4-s2.zip"
+}

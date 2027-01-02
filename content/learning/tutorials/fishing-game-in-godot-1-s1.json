@@ -1,0 +1,150 @@
+{
+  "id": "fishing-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Throw the Line: Charge and throw",
+  "parent": "fishing-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Give the game three states, and throw with one key.",
+    "why": "Fishing is a row of moments: charge, fly, wait, bite, pull. If the game always knows in which one it is, the same key can mean something else each time.",
+    "result": "A bobber that flies over the lake.",
+    "image": "/learning/tasks/fishing-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "State",
+      "breadcrumb": [["Script", "main.gd", "State"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Main, and attach a script. Write the states as an enum.",
+          "where": "Scene ▸ Main",
+          "image": "/learning/photo/godot/fishing-game-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "enum State {READY, CHARGING, FLYING}"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In _process, do only what belongs to the state. pingpong lets the power go up and down.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/fishing-game-in-godot-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmatch state:\n\t\tState.CHARGING:\n\t\t\tpower = pingpong(time, 1.0)\n\t\t\t$Screen/Power.value = power\n\t\tState.FLYING:\n\t\t\tvelocity.y += GRAVITY * delta\n\t\t\t$Bobber.position += velocity * delta"
+          },
+          "caption": [
+            "While Space is held, the power goes up and down. match does only what belongs to the state."
+          ]
+        },
+        {
+          "action": "Press to charge, and let go to throw.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/fishing-game-in-godot-1-s1-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif event.is_action_pressed(\"ui_accept\") and not event.is_echo():\n\t\tmatch state:\n\t\t\tState.READY:\n\t\t\t\tstate = State.CHARGING\n\t\t\t\ttime = 0.0\n\tif event.is_action_released(\"ui_accept\") and state == State.CHARGING:\n\t\tcast()"
+          },
+          "caption": [
+            "Pressing begins to charge, and letting go throws. So one key has two jobs."
+          ]
+        },
+        {
+          "action": "Run the scene, and throw two times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw the three states on paper, with an arrow for each way from one to another.",
+      "mistakes": [
+        {
+          "problem": "The bar stays full.",
+          "fix": "pingpong needs a time that goes on. Set it to 0 when you begin to charge."
+        },
+        {
+          "problem": "Space throws again while the bobber flies.",
+          "fix": "Ask for the state READY before you begin to charge."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is an enum good for here?",
+      "options": [
+        "Names for the states, so that each typing mistake is found",
+        "It makes the game faster",
+        "It keeps several states at the same time"
+      ],
+      "correct": 0,
+      "explanation": "State.REDAY is an error at once. The text “reday” would be found much later.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find State?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ main.gd ▸ State",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ State. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Main, and attach a script. Write the states as an enum.",
+        "In _process, do only what belongs to the state. pingpong lets the power go up and down.",
+        "Press to charge, and let go to throw.",
+        "Run the scene, and throw two times."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Main, and attach a script. Write the states as an enum. 2. In _process, do only what belongs to the state. pingpong lets the power go up and down. 3. Press to charge, and let go to throw. 4. Run the scene, and throw two times.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-1-s1.zip"
+}

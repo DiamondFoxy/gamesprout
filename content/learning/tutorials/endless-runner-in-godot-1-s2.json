@@ -1,0 +1,133 @@
+{
+  "id": "endless-runner-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Run and Jump: One key",
+  "parent": "endless-runner-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Add gravity and a jump.",
+    "why": "The whole game hangs on this jump. If it feels good, people play on. If not, nothing else helps.",
+    "result": "Over the gap, and on.",
+    "image": "/learning/tasks/endless-runner-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "JUMP",
+      "breadcrumb": [["Script", "cat.gd", "JUMP"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html",
+      "highlight": [
+        {
+          "label": "Two numbers for the jump",
+          "box": [23.83, 29.86, 16.33, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add gravity to the speed in each step, and begin again after a fall.",
+          "where": "Script ▸ cat.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/endless-runner-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvelocity.y += GRAVITY * delta"
+          },
+          "highlight": [
+            {
+              "label": "Two numbers for the jump",
+              "box": [23.83, 29.86, 16.33, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Space pushes the cat up, when it stands on something.",
+          "where": "Script ▸ cat.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/endless-runner-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_input(event):\n\tif event.is_action_pressed(\"ui_accept\") and is_on_floor():\n\t\tvelocity.y = JUMP"
+          },
+          "caption": [
+            "Two numbers make the whole jump. And who falls begins again at once."
+          ]
+        },
+        {
+          "action": "Run the scene, and jump over two gaps.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 900 for GRAVITY and -510 for JUMP. The cat jumps as high as before. What is different?",
+      "mistakes": [
+        {
+          "problem": "The cat can jump in the air.",
+          "fix": "Ask is_on_floor first."
+        },
+        {
+          "problem": "The jump feels like on the moon.",
+          "fix": "Both numbers are too small. Make both larger."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "JUMP is -720, and GRAVITY 1800. How long does a jump last, until the cat is as high as before?",
+      "options": ["0.8 seconds", "0.4 seconds", "2.5 seconds"],
+      "correct": 0,
+      "explanation": "720 by 1800 is 0.4 for the way up, and the way down takes as long.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find JUMP?",
+      "options": [
+        "Script ▸ goose.gd ▸ match state",
+        "Script ▸ cat.gd ▸ JUMP",
+        "Script ▸ goose.gd ▸ hears"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ cat.gd ▸ JUMP. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add gravity to the speed in each step, and begin again after a fall.",
+        "Space pushes the cat up, when it stands on something.",
+        "Run the scene, and jump over two gaps."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add gravity to the speed in each step, and begin again after a fall. 2. Space pushes the cat up, when it stands on something. 3. Run the scene, and jump over two gaps.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-1-s2.zip"
+}

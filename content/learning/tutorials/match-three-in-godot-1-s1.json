@@ -1,0 +1,133 @@
+{
+  "id": "match-three-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "A Board Full of Fruit: A board full of fruit",
+  "parent": "match-three-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Put a fruit onto each of 49 cells, and remember what lies where.",
+    "why": "The board in your code is not the picture. It is a list of what lies where. If you keep these two apart, everything that follows gets simple.",
+    "result": "Seven rows of apples, pears and plums.",
+    "image": "/learning/tasks/match-three-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "kinds",
+      "breadcrumb": [["Script", "board.gd", "add"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Board, and attach a script. kinds holds the names, and pictures the sprites.",
+          "where": "Scene ▸ Main ▸ Board",
+          "image": "/learning/photo/godot/match-three-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SIZE := 7\nconst CELL := 58.0\nconst KINDS := [\"apple\", \"pear\", \"plum\", \"orange\", \"berry\", \"grape\"]\n\nvar kinds := {} # What lies on each cell\nvar pictures := {} # And its picture"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write place_of and add. One works out the middle of a cell, and the other one puts a fruit there.",
+          "where": "Script ▸ board.gd ▸ add",
+          "image": "/learning/photo/godot/match-three-in-godot-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func place_of(cell: Vector2i) -> Vector2:\n\treturn (Vector2(cell) + Vector2(0.5, 0.5)) * CELL\n\nfunc add(cell: Vector2i, kind: String) -> Sprite2D:\n\tvar picture := Sprite2D.new()\n\tpicture.texture = load(\"res://%s.svg\" % kind)\n\tpicture.scale = Vector2(0.78, 0.78)\n\tpicture.position = place_of(cell)\n\tadd_child(picture)\n\tkinds[cell] = kind\n\tpictures[cell] = picture\n\treturn picture"
+          },
+          "caption": [
+            "kinds says what lies on a cell, and pictures holds the sprite there. place_of works out the middle of a cell."
+          ]
+        },
+        {
+          "action": "Fill all cells in _ready, and run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 5 for SIZE, and 80 for CELL. What else would have to change?",
+      "mistakes": [
+        {
+          "problem": "All fruit lies in the upper left corner.",
+          "fix": "Multiply the cell with CELL. A cell is a number from 0 to 6, and not a place in pixels."
+        },
+        {
+          "problem": "The fruit lies between two cells.",
+          "fix": "Add half a cell, so that you get the middle."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A cell is 58 pixels wide. Where is the middle of the third column, counted from the left edge of the board?",
+      "options": ["At 145 pixels", "At 174 pixels", "At 116 pixels"],
+      "correct": 0,
+      "explanation": "The third column has the number 2. 2.5 times 58 is 145.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find kinds?",
+      "options": [
+        "Script ▸ run.gd ▸ step",
+        "Script ▸ board.gd ▸ add",
+        "Script ▸ dungeon.gd ▸ add_monsters"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ board.gd ▸ add. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Board, and attach a script. kinds holds the names, and pictures the sprites.",
+        "Write place_of and add. One works out the middle of a cell, and the other one puts a fruit there.",
+        "Fill all cells in _ready, and run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Board, and attach a script. kinds holds the names, and pictures the sprites. 2. Write place_of and add. One works out the middle of a cell, and the other one puts a fruit there. 3. Fill all cells in _ready, and run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-1-s1.zip"
+}

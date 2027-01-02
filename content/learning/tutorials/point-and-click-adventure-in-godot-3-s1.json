@@ -1,0 +1,133 @@
+{
+  "id": "point-and-click-adventure-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Into the Bag: Into the bag",
+  "parent": "point-and-click-adventure-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Take things, and remember that they were taken.",
+    "why": "Taking everything that is not nailed down is half of the fun. And each thing is a question: what is it good for?",
+    "result": "A key in a flower pot.",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "bag",
+      "breadcrumb": [["Script", "main.gd", "touch"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "Take it",
+          "box": [23.83, 66.53, 33.2, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Some spots have a value in gives. Put it into the bag.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func touch(spot: Spot):\n\tsay(spot.words)\n\tif spot.gives and not flags.has(spot.gives):\n\t\tflags[spot.gives] = true\n\t\tbag.append(spot.gives)\n\t\tspot.visible = not spot.vanishes"
+          },
+          "highlight": [
+            {
+              "label": "Take it",
+              "box": [23.83, 66.53, 33.2, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Look at the gear and the pot in the inspector. One of them vanishes, and the other one stays.",
+          "where": "Inspector ▸ Spot ▸ Vanishes",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-3-s1-step2.jpg",
+          "caption": [
+            "A flag remembers that it was taken. So nobody gets two keys out of one pot."
+          ]
+        },
+        {
+          "action": "Run the scene, and take both things.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "What does Pip say when the pot is empty? Give it other words for the second time.",
+      "mistakes": [
+        {
+          "problem": "I can take the key as often as I want.",
+          "fix": "Ask for the flag before you take it, and set it afterwards."
+        },
+        {
+          "problem": "The whole pot disappears.",
+          "fix": "vanishes has to be off for things that only hold something."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The key was used, and is no longer in the bag. Why does the pot not give a second one?",
+      "options": [
+        "The flag is still set",
+        "The pot is hidden",
+        "The bag is full"
+      ],
+      "correct": 0,
+      "explanation": "The bag says what you have, and the flag says what has happened.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find bag?",
+      "options": [
+        "Script ▸ main.gd ▸ touch",
+        "Script ▸ level.gd ▸ T",
+        "Script ▸ level.gd ▸ ^"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ touch. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Some spots have a value in gives. Put it into the bag.",
+        "Look at the gear and the pot in the inspector. One of them vanishes, and the other one stays.",
+        "Run the scene, and take both things."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Some spots have a value in gives. Put it into the bag. 2. Look at the gear and the pot in the inspector. One of them vanishes, and the other one stays. 3. Run the scene, and take both things.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-3-s1.zip"
+}

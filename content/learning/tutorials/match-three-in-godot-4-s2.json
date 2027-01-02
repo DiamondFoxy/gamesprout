@@ -1,0 +1,136 @@
+{
+  "id": "match-three-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Clear and Fall: Gravity",
+  "parent": "match-three-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let fruit fall into the holes, and fill up from above.",
+    "why": "Nobody thinks about physics here. It is enough that each column closes its holes from below, and the eye believes the rest.",
+    "result": "A board that is always full.",
+    "image": "/learning/tasks/match-three-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "drop",
+      "breadcrumb": [["Script", "board.gd", "drop"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Into the lowest hole",
+          "box": [23.83, 20.69, 46.09, 40.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Go through a column from below. hole is the lowest empty cell, and each fruit moves into it.",
+          "where": "Script ▸ board.gd ▸ drop",
+          "image": "/learning/photo/godot/match-three-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar hole := SIZE - 1 # The lowest empty cell of this column\n\t\tfor y in range(SIZE - 1, -1, -1):\n\t\t\tvar cell := Vector2i(x, y)\n\t\t\tif kinds.has(cell):\n\t\t\t\tif y != hole:\n\t\t\t\t\tvar goal := Vector2i(x, hole)\n\t\t\t\t\tkinds[goal] = kinds[cell]\n\t\t\t\t\tpictures[goal] = pictures[cell]\n\t\t\t\t\tkinds.erase(cell)\n\t\t\t\t\tpictures.erase(cell)\n\t\t\t\t\tdown.tween_property(pictures[goal], \"position\", place_of(goal), 0.1 * (hole - y)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)\n\t\t\t\thole -= 1"
+          },
+          "highlight": [
+            {
+              "label": "Into the lowest hole",
+              "box": [23.83, 20.69, 46.09, 40.56]
+            }
+          ]
+        },
+        {
+          "action": "What is left empty at the top gets new fruit. They start above the board.",
+          "where": "Script ▸ board.gd ▸ drop",
+          "image": "/learning/photo/godot/match-three-in-godot-4-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t# New ones come from above.\n\t\tfor y in range(hole, -1, -1):\n\t\t\tvar picture := add(Vector2i(x, y), KINDS.pick_random())\n\t\t\tpicture.position.y -= CELL * (hole + 1)"
+          },
+          "highlight": [
+            {
+              "label": "From above",
+              "box": [23.83, 60.69, 46.09, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-4-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play a column by hand with coins on a table. At which moment does hole go up?",
+      "mistakes": [
+        {
+          "problem": "Fruit falls through other fruit.",
+          "fix": "Begin at the bottom. From the top, the lower ones are still in the way."
+        },
+        {
+          "problem": "New fruit is seen over the roof of the market.",
+          "fix": "Let it begin higher, or cover it. Board can also clip its children."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A column has holes in the rows 3 and 5, counted from above, and 6 is the lowest row. Where does the fruit of row 4 end?",
+      "options": ["In row 5", "In row 3", "In row 6"],
+      "correct": 0,
+      "explanation": "Row 6 is full, so 5 is the lowest hole.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find drop?",
+      "options": [
+        "Script ▸ level.gd ▸ T",
+        "Script ▸ level.gd ▸ ^",
+        "Script ▸ board.gd ▸ drop"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ board.gd ▸ drop. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Go through a column from below. hole is the lowest empty cell, and each fruit moves into it.",
+        "What is left empty at the top gets new fruit. They start above the board.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Go through a column from below. hole is the lowest empty cell, and each fruit moves into it. 2. What is left empty at the top gets new fruit. They start above the board. 3. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-4-s2.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "endless-runner-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Chimneys and Fish: Fish that teach",
+  "parent": "endless-runner-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Hang fish over each gap, on the curve of a good jump.",
+    "why": "Fish are a reward, and a teacher. Who follows them lands safely, and has learned to jump without reading a word.",
+    "result": "Four fish, one perfect curve.",
+    "image": "/learning/tasks/endless-runner-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "The curve",
+      "breadcrumb": [["Script", "world.gd", "add_roof"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "The curve of the jump",
+          "box": [23.83, 36.53, 46.09, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In world.gd, work out where the cat would be after 0.16, 0.32, 0.48 and 0.64 seconds.",
+          "where": "Script ▸ world.gd ▸ add_roof",
+          "image": "/learning/photo/godot/endless-runner-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t# Fish show the way of a good jump.\n\tfor i in range(1, 5):\n\t\tvar time := i * 0.16\n\t\tvar high := 720 * time - 900 * time * time\n\t\tadd_thing(\"fish\", next + Vector2(speed * time, -40 - high))"
+          },
+          "highlight": [
+            {
+              "label": "The curve of the jump",
+              "box": [23.83, 36.53, 46.09, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Make the shape larger than the picture, and remove a fish that was taken. Main counts them.",
+          "where": "Script ▸ world.gd ▸ add_thing",
+          "image": "/learning/photo/godot/endless-runner-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif kind != \"chimney\":\n\t\t\t\tthing.queue_free()"
+          },
+          "caption": [
+            "They have a larger shape than they look. Taking should be easy, and bumping hard."
+          ]
+        },
+        {
+          "action": "Run the scene, and follow the fish.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Put one fish so that only a short jump reaches it. Who would risk it?",
+      "mistakes": [
+        {
+          "problem": "The fish hang below the roofs.",
+          "fix": "Up is negative. Take the height away from y."
+        },
+        {
+          "problem": "The curve is too flat later on.",
+          "fix": "Use the speed at this place, and not a fixed number."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "720 * time - 900 * time * time. How high is this after 0.4 seconds?",
+      "options": ["144 pixels", "288 pixels", "0 pixels"],
+      "correct": 0,
+      "explanation": "288 minus 144. This is the highest point of the jump.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find The curve?",
+      "options": [
+        "Inspector ▸ Environment ▸ SDFGI",
+        "Scene dock ▸ Main ▸ + ▸ LightmapGI",
+        "Script ▸ world.gd ▸ add_roof"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ world.gd ▸ add_roof. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In world.gd, work out where the cat would be after 0.16, 0.32, 0.48 and 0.64 seconds.",
+        "Make the shape larger than the picture, and remove a fish that was taken. Main counts them.",
+        "Run the scene, and follow the fish."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In world.gd, work out where the cat would be after 0.16, 0.32, 0.48 and 0.64 seconds. 2. Make the shape larger than the picture, and remove a fish that was taken. Main counts them. 3. Run the scene, and follow the fish.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-5-s2.zip"
+}

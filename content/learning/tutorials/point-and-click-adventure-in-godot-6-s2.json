@@ -1,0 +1,137 @@
+{
+  "id": "point-and-click-adventure-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Puzzle and Hints: Ask the cuckoo",
+  "parent": "point-and-click-adventure-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Give a hint for the next step.",
+    "why": "Who is stuck for ten minutes looks for the answer on the internet, and then always does. A small push in the game keeps them in the story.",
+    "result": "“Oil and rust are old friends.”",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "HINTS",
+      "breadcrumb": [["Script", "main.gd", "HINTS"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "The first open step",
+          "box": [23.83, 63.19, 43.36, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write the hints in the order of the story, each with the thing that it leads to.",
+          "where": "Script ▸ main.gd ▸ HINTS",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const HINTS := [\n\t[\"key\", \"Somebody has watered the flower with a key.\"],"
+          },
+          "highlight": [
+            {
+              "label": "The first open step",
+              "box": [23.83, 63.19, 43.36, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "hint gives the first one that is still open.",
+          "where": "Script ▸ main.gd ▸ hint",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hint() -> String:\n\tfor one in HINTS:\n\t\tif not flags.has(one[0]) and not one[0] in bag:\n\t\t\tif one[0] == \"oil\" and flags.has(\"picture Drawer\"):\n\t\t\t\tcontinue\n\t\t\treturn one[1]\n\treturn \"Cuckoo!\""
+          },
+          "caption": [
+            "hint takes the first thing that is not done yet. It gives a push, and not the answer."
+          ]
+        },
+        {
+          "action": "Run the scene, and ask the cuckoo after each step.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a second, clearer hint for each step, for those who ask twice.",
+      "mistakes": [
+        {
+          "problem": "The hint is always the same.",
+          "fix": "Its name has to be a flag or a thing that appears one day."
+        },
+        {
+          "problem": "It tells too much.",
+          "fix": "Say where to look, and not what to do."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What makes a good hint?",
+      "options": [
+        "It leads to the next thought",
+        "It gives the whole answer",
+        "It is as hard as the puzzle"
+      ],
+      "correct": 0,
+      "explanation": "The player should still have the idea on their own.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find HINTS?",
+      "options": [
+        "Script ▸ dummy.gd",
+        "Script ▸ arrow.gd",
+        "Script ▸ main.gd ▸ HINTS"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ HINTS. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write the hints in the order of the story, each with the thing that it leads to.",
+        "hint gives the first one that is still open.",
+        "Run the scene, and ask the cuckoo after each step."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write the hints in the order of the story, each with the thing that it leads to. 2. hint gives the first one that is still open. 3. Run the scene, and ask the cuckoo after each step.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-6-s2.zip"
+}

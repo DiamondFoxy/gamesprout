@@ -1,0 +1,133 @@
+{
+  "id": "point-and-click-adventure-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Two Rooms: Flags decide",
+  "parent": "point-and-click-adventure-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Build the look of a room only from the flags.",
+    "why": "If a drawer is open because somebody clicked it, nobody knows it after loading. If it is open because a flag says so, it is always right.",
+    "result": "An open drawer, and an empty place.",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "show_room",
+      "breadcrumb": [["Script", "main.gd", "show_room"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "The flags decide",
+          "box": [23.83, 69.86, 54.22, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In use, write down the new picture of a spot as a flag.",
+          "where": "Script ▸ main.gd ▸ use",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tflags[\"picture \" + spot.name] = rule.picture"
+          },
+          "highlight": [
+            {
+              "label": "The flags decide",
+              "box": [23.83, 69.86, 54.22, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In show_room, go through all spots, and let the flags decide.",
+          "where": "Script ▸ main.gd ▸ show_room",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor spot in $Rooms.find_children(\"*\", \"Spot\"):\n\t\tif spot.vanishes and flags.has(spot.gives):\n\t\t\tspot.hide()\n\t\tif flags.has(\"picture \" + spot.name):\n\t\t\tspot.texture = load(\"res://%s.svg\" % flags[\"picture \" + spot.name])"
+          },
+          "caption": [
+            "show_room hides what was taken, and opens the drawer that was opened."
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Which other things in the game could be worked out from the flags? Think of the words of the clock.",
+      "mistakes": [
+        {
+          "problem": "A thing that was taken is there again.",
+          "fix": "The flag has the name of the thing, and not the name of the spot."
+        },
+        {
+          "problem": "The drawer is closed again in the other room.",
+          "fix": "Look for spots in all rooms, and not only in the visible one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the source of truth in this game?",
+      "options": ["The flags", "The pictures", "The last click"],
+      "correct": 0,
+      "explanation": "Everything that you see is made out of them.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find show_room?",
+      "options": [
+        "TileSet panel ▸ + ▸ Scenes Collection",
+        "TileSet panel ▸ Select ▸ Animation",
+        "Script ▸ main.gd ▸ show_room"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ show_room. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In use, write down the new picture of a spot as a flag.",
+        "In show_room, go through all spots, and let the flags decide.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In use, write down the new picture of a spot as a flag. 2. In show_room, go through all spots, and let the flags decide. 3. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-5-s2.zip"
+}

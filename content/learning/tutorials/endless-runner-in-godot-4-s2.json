@@ -1,0 +1,137 @@
+{
+  "id": "endless-runner-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Depth and Speed: Faster and faster",
+  "parent": "endless-runner-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Count the meters, and let the speed grow with them.",
+    "why": "A game that never ends needs something that grows. Here it is the speed, until one day it is too much.",
+    "result": "600 m.",
+    "image": "/learning/tasks/endless-runner-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "speed_at",
+      "breadcrumb": [["Script", "world.gd", "speed_at"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Attach a script to Main, and count the meters.",
+          "where": "Script ▸ main.gd ▸ meters",
+          "image": "/learning/photo/godot/endless-runner-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func meters() -> int:\n\treturn int($Cat.position.x / 50)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, write speed_at. It gives the speed for each place. The cat asks it, too.",
+          "where": "Script ▸ world.gd ▸ speed_at",
+          "image": "/learning/photo/godot/endless-runner-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static func speed_at(x: float) -> float:\n\treturn minf(320.0 + x * 0.005, 620.0)"
+          },
+          "caption": [
+            "The further the cat is, the faster it gets, up to an end. speed_at answers for every place, so the town can be built for the right speed."
+          ]
+        },
+        {
+          "action": "Run the scene, and see how far you get.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw the speed from 0 to 2,000 meters on paper. Where does it stop growing?",
+      "mistakes": [
+        {
+          "problem": "Gaps get too wide when the cat is slow.",
+          "fix": "Town and cat have to use the same function."
+        },
+        {
+          "problem": "It gets too fast to see anything.",
+          "fix": "minf holds the speed at 620."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the speed depend on the place, and not on the time?",
+      "options": [
+        "The town is built ahead, and must know the speed there",
+        "Time cannot be measured while running",
+        "So that waiting makes it slower"
+      ],
+      "correct": 0,
+      "explanation": "A roof at 600 meters is built for the speed at 600 meters.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find speed_at?",
+      "options": [
+        "Script ▸ world.gd ▸ speed_at",
+        "Script ▸ main.gd",
+        "Script ▸ player.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ world.gd ▸ speed_at. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Attach a script to Main, and count the meters.",
+        "In world.gd, write speed_at. It gives the speed for each place. The cat asks it, too.",
+        "Run the scene, and see how far you get."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Attach a script to Main, and count the meters. 2. In world.gd, write speed_at. It gives the speed for each place. The cat asks it, too. 3. Run the scene, and see how far you get.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-4-s2.zip"
+}

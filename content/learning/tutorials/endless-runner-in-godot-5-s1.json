@@ -1,0 +1,137 @@
+{
+  "id": "endless-runner-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Chimneys and Fish: Chimneys",
+  "parent": "endless-runner-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Put chimneys onto roofs, and give the cat three lives.",
+    "why": "Gaps ask: when do you jump? Chimneys ask: how far? Together, they make you think.",
+    "result": "Ouch. Two lives left.",
+    "image": "/learning/tasks/endless-runner-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "add_thing",
+      "breadcrumb": [["Script", "world.gd", "add_thing"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area2d.html",
+      "highlight": [
+        {
+          "label": "A thing to touch",
+          "box": [23.83, 33.19, 33.91, 53.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In world.gd, write add_thing. It makes an area with a picture and a shape.",
+          "where": "Script ▸ world.gd ▸ add_thing",
+          "image": "/learning/photo/godot/endless-runner-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func add_thing(kind: String, place: Vector2):\n\tvar thing := Area2D.new()\n\tvar picture := Sprite2D.new()\n\tpicture.texture = load(\"res://%s.svg\" % kind)\n\tvar shape := CollisionShape2D.new()\n\tshape.shape = CircleShape2D.new()\n\tshape.shape.radius = 16\n\tthing.add_child(picture)\n\tthing.add_child(shape)\n\tthing.position = place\n\tthing.add_to_group(kind)\n\tthing.body_entered.connect(func(body):\n\t\tif body is CharacterBody2D:\n\t\t\ttouched.emit(kind)\n\t)\n\tadd_child(thing)"
+          },
+          "highlight": [
+            {
+              "label": "A thing to touch",
+              "box": [23.83, 33.19, 33.91, 53.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, take a life. In cat.gd, blink, and be safe for a moment.",
+          "where": "Script ▸ main.gd ▸ hurt",
+          "image": "/learning/photo/godot/endless-runner-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hurt():\n\tlives -= 1\n\t$Screen/Lives.text = \"Lives: %d\" % lives\n\t$Cat.safe = 1.5"
+          },
+          "caption": [
+            "Cats have more than one life, and ours has three. After a bump, it blinks, and nothing can happen for a moment."
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "What would change if a chimney stopped the cat, like a wall? Try to imagine the next three seconds.",
+      "mistakes": [
+        {
+          "problem": "One chimney takes all three lives.",
+          "fix": "safe is missing. Ask for it before hurt."
+        },
+        {
+          "problem": "A roof sets the signal off, too.",
+          "fix": "Areas find every body. Ask whether it is a CharacterBody2D."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the cat blink after a bump?",
+      "options": [
+        "It shows that nothing can hurt it for a moment",
+        "It is tired",
+        "The picture is loaded again"
+      ],
+      "correct": 0,
+      "explanation": "Players understand this sign from many games.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find add_thing?",
+      "options": [
+        "Shader Editor ▸ ring.gdshader ▸ fragment",
+        "Script ▸ main.gd ▸ burst",
+        "Script ▸ world.gd ▸ add_thing"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ world.gd ▸ add_thing. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In world.gd, write add_thing. It makes an area with a picture and a shape.",
+        "In main.gd, take a life. In cat.gd, blink, and be safe for a moment.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In world.gd, write add_thing. It makes an area with a picture and a shape. 2. In main.gd, take a life. In cat.gd, blink, and be safe for a moment. 3. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-5-s1.zip"
+}

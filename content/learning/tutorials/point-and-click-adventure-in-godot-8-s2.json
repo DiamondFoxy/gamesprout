@@ -1,0 +1,137 @@
+{
+  "id": "point-and-click-adventure-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Ding, Dong: Ding, dong",
+  "parent": "point-and-click-adventure-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Let the clock run, and close the story.",
+    "why": "For a whole evening, this clock was silent. Now it swings, the light gets warm, and for five seconds nobody has to do anything.",
+    "result": "Four o'clock, and all is well.",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "set_loops",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-8-s2-1.jpg",
+      "notes": "We let a program solve the whole story with real clicks, and load it in the middle. It found that changing the room was not saved, and that Pip could hide behind the bag.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "The clock runs",
+          "box": [23.83, 51.25, 69.14, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write finish: a pendulum that swings for ever, warm light, and the last words.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish():\n\t$Screen/Name.text = \"\"\n\tvar swing := create_tween().set_loops()\n\tswing.tween_property($Rooms/Shop/Clock/Swing, \"rotation\", 0.25, 0.5).set_trans(Tween.TRANS_SINE)\n\tswing.tween_property($Rooms/Shop/Clock/Swing, \"rotation\", -0.25, 0.5).set_trans(Tween.TRANS_SINE)\n\t$Rooms/Shop/Clock/Swing.show()\n\tcreate_tween().tween_property($Light, \"color\", Color(1.0, 0.95, 0.85), 3.0)\n\tawait get_tree().create_timer(2.0).timeout\n\t$Screen/End.text = \"Ding, dong. Four o'clock, and all is well.\\nEnter: once more\"\n\t$Screen/End.show()"
+          },
+          "highlight": [
+            {
+              "label": "The clock runs",
+              "box": [23.83, 51.25, 69.14, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "At the end, only Enter does something. It removes the file, and begins anew.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif $Screen/End.visible:\n\t\tif event is InputEventKey and event.pressed and event.keycode == KEY_ENTER:\n\t\t\tDirAccess.remove_absolute(FILE)\n\t\t\tget_tree().reload_current_scene()"
+          },
+          "caption": [
+            "set_loops lets the tween swing for ever. And Enter begins the story anew."
+          ]
+        },
+        {
+          "action": "Run the scene, and solve the whole story.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "What could be different in the shop in the morning? Write three sentences.",
+      "mistakes": [
+        {
+          "problem": "The pendulum swings like a machine.",
+          "fix": "TRANS_SINE lets it get slow at both ends."
+        },
+        {
+          "problem": "After Enter, the clock runs at once.",
+          "fix": "The old file is still there. Remove it first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the game wait two seconds before the last words?",
+      "options": [
+        "So that players can enjoy the swinging clock",
+        "The file needs time to be removed",
+        "The text has to be loaded"
+      ],
+      "correct": 0,
+      "explanation": "After a long way, the picture should have a moment of its own.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find set_loops?",
+      "options": [
+        "Script ▸ board.gd ▸ clear",
+        "Script ▸ main.gd ▸ finish",
+        "Script ▸ board.gd ▸ settle"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write finish: a pendulum that swings for ever, warm light, and the last words.",
+        "At the end, only Enter does something. It removes the file, and begins anew.",
+        "Run the scene, and solve the whole story."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write finish: a pendulum that swings for ever, warm light, and the last words. 2. At the end, only Enter does something. It removes the file, and begins anew. 3. Run the scene, and solve the whole story.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-8-s2.zip"
+}

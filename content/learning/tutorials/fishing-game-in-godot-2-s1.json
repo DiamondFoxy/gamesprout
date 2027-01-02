@@ -1,0 +1,137 @@
+{
+  "id": "fishing-game-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Shadows in the Lake: Somebody lives there",
+  "parent": "fishing-game-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Let fish swim through the lake.",
+    "why": "A lake without fish is a picture. Shadows that come and go make you want to throw right there.",
+    "result": "Four fish with four speeds.",
+    "image": "/learning/tasks/fishing-game-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "pick_random",
+      "breadcrumb": [["Script", "fish.gd", "_ready"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "Turn around",
+          "box": [23.83, 53.19, 33.91, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "All fish share fish.gd. Give each one a speed and a direction of its own.",
+          "where": "Script ▸ fish.gd ▸ _ready",
+          "image": "/learning/photo/godot/fishing-game-in-godot-2-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tspeed = randf_range(30, 70) * [-1, 1].pick_random()"
+          },
+          "caption": [
+            "Four fish wait in the lake, but they do not move yet. All of them share one script, fish.gd. Each one gets its own speed and direction."
+          ]
+        },
+        {
+          "action": "Turn around at the edge of the lake.",
+          "where": "Script ▸ fish.gd ▸ _process",
+          "image": "/learning/photo/godot/fishing-game-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tposition.x += speed * delta\n\tif position.x < 300 or position.x > 920:\n\t\tposition.x = clampf(position.x, 300, 920)\n\t\tspeed = -speed\n\tflip_h = speed < 0"
+          },
+          "highlight": [
+            {
+              "label": "Turn around",
+              "box": [23.83, 53.19, 33.91, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and watch.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the fish go up and down a little with a sine. Which ones need it, large or small ones?",
+      "mistakes": [
+        {
+          "problem": "A fish trembles at the edge.",
+          "fix": "Put it back into the lake with clampf before you turn it around."
+        },
+        {
+          "problem": "All fish swim backwards.",
+          "fix": "Your picture looks to the left. Turn the question for flip_h around."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does [-1, 1].pick_random() give?",
+      "options": [
+        "-1 or 1, and each of them half of the time",
+        "A number between -1 and 1",
+        "Always -1 first, and then 1"
+      ],
+      "correct": 0,
+      "explanation": "It takes one thing out of the list.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find pick_random?",
+      "options": [
+        "Script ▸ main.gd",
+        "Script ▸ fish.gd ▸ _ready",
+        "Script ▸ player.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ fish.gd ▸ _ready. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "All fish share fish.gd. Give each one a speed and a direction of its own.",
+        "Turn around at the edge of the lake.",
+        "Run the scene, and watch."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. All fish share fish.gd. Give each one a speed and a direction of its own. 2. Turn around at the edge of the lake. 3. Run the scene, and watch.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-2-s1.zip"
+}

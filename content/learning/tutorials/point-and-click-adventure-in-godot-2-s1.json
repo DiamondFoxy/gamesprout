@@ -1,0 +1,134 @@
+{
+  "id": "point-and-click-adventure-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Look and Talk: Pip has something to say",
+  "parent": "point-and-click-adventure-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Show words for each thing, and hide them after some time.",
+    "why": "You learn about a world from what somebody says about it. Two sentences about an old clock tell more than a page of history.",
+    "result": "“It stopped many years ago.”",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "say",
+      "breadcrumb": [["Script", "main.gd", "say"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_timer.html",
+      "highlight": [
+        {
+          "label": "Long words stay longer",
+          "box": [23.83, 66.53, 31.17, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write click. It finds the spot, and lets Pip talk about it.",
+          "where": "Script ▸ main.gd ▸ click",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func click(point: Vector2):\n\tvar spot := spot_at(point)\n\tif not spot:\n\t\t$Pip.go(point)\n\t\treturn\n\t$Pip.go(spot.position + Vector2(-70, 200))\n\tsay(spot.words)"
+          },
+          "highlight": [
+            {
+              "label": "Long words stay longer",
+              "box": [23.83, 66.53, 31.17, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Write say. Longer texts stay longer.",
+          "where": "Script ▸ main.gd ▸ say",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func say(words: String):\n\t$Screen/Say.text = words\n\t$Screen/Say.show()\n\t$Timer.start(1.5 + words.length() * 0.04)\n\tawait $Timer.timeout\n\t$Screen/Say.hide()"
+          },
+          "caption": [
+            "The time depends on the length of the text. So nobody has to read faster than they can."
+          ]
+        },
+        {
+          "action": "Run the scene, and click the clock.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-2-s1-2.jpg",
+          "see": "Pip talks too early. The next task repairs it.",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write new words for all five things, as if Pip were afraid of the dark.",
+      "mistakes": [
+        {
+          "problem": "The second text disappears too early.",
+          "fix": "start begins the timer anew. Use one timer for all texts."
+        },
+        {
+          "problem": "Nothing is said about the floor.",
+          "fix": "This is right. Only spots have words."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A text has 50 letters. How long does it stay, with 1.5 + 50 * 0.04?",
+      "options": ["3.5 seconds", "2 seconds", "51.5 seconds"],
+      "correct": 0,
+      "explanation": "50 times 0.04 is 2, and 1.5 more.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find say?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate",
+        "Script ▸ main.gd ▸ say",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ say. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write click. It finds the spot, and lets Pip talk about it.",
+        "Write say. Longer texts stay longer.",
+        "Run the scene, and click the clock."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write click. It finds the spot, and lets Pip talk about it. 2. Write say. Longer texts stay longer. 3. Run the scene, and click the clock.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-2-s1.zip"
+}

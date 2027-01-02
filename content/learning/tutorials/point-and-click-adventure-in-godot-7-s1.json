@@ -1,0 +1,137 @@
+{
+  "id": "point-and-click-adventure-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "For Every Player: No hunting for pixels",
+  "parent": "point-and-click-adventure-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Let everything shine that can be clicked.",
+    "why": "“I have not seen it” is not a puzzle. It only makes players angry. Show them where, and let them think about what.",
+    "result": "A shop full of light.",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "modulate",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasitem.html",
+      "highlight": [
+        {
+          "label": "Show what can be used",
+          "box": [23.83, 76.53, 59.61, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "While Space is held, make all visible spots brighter.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event is InputEventKey and event.keycode == KEY_SPACE and not event.echo:\n\t\tfor spot in all_spots():\n\t\t\tspot.modulate = Color(1.5, 1.4, 1.0) if event.pressed else Color.WHITE"
+          },
+          "highlight": [
+            {
+              "label": "Show what can be used",
+              "box": [23.83, 76.53, 59.61, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "A value above 1 makes a picture brighter than it is.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tspot.modulate = Color(1.5, 1.4, 1.0) if event.pressed else Color.WHITE"
+          },
+          "caption": [
+            "This also helps people who do not see well, or who play on a small screen."
+          ]
+        },
+        {
+          "action": "Run the scene, and hold Space.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How do players learn about this key? Write one sentence that Pip could say in the first minute.",
+      "mistakes": [
+        {
+          "problem": "Things stay bright.",
+          "fix": "The event comes for letting go, too. Ask event.pressed."
+        },
+        {
+          "problem": "Dark things hardly change.",
+          "fix": "A dark color times 1.5 is still dark. Draw a ring around them instead."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who needs this key most?",
+      "options": [
+        "People who do not see small things well",
+        "People who play very fast",
+        "People who have played it before"
+      ],
+      "correct": 0,
+      "explanation": "And it does not hurt anybody else.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find modulate?",
+      "options": [
+        "Script ▸ slot.gd",
+        "Script ▸ main.gd ▸ _unhandled_input",
+        "Script ▸ belt.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "While Space is held, make all visible spots brighter.",
+        "A value above 1 makes a picture brighter than it is.",
+        "Run the scene, and hold Space."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. While Space is held, make all visible spots brighter. 2. A value above 1 makes a picture brighter than it is. 3. Run the scene, and hold Space.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-7-s1.zip"
+}

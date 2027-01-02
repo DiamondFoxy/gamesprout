@@ -1,0 +1,137 @@
+{
+  "id": "endless-runner-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "The Town of the Day: A flag at your record",
+  "parent": "endless-runner-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Keep the best run, and show it in the town.",
+    "why": "A number is soon forgotten. A flag that comes nearer, with one life left, is not.",
+    "result": "New record!",
+    "image": "/learning/tasks/endless-runner-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "best",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "The flag",
+          "box": [23.83, 69.86, 52.89, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, read the best run, and write it when it was beaten.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/endless-runner-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif meters() > best:\n\t\tFileAccess.open(FILE, FileAccess.WRITE).store_string(str(meters()))"
+          },
+          "highlight": [
+            {
+              "label": "The flag",
+              "box": [23.83, 69.86, 52.89, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, put a flag onto the roof of this place.",
+          "where": "Script ▸ world.gd ▸ add_roof",
+          "image": "/learning/photo/godot/endless-runner-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif best > 0 and best * 50 >= next.x and best * 50 < place.x + roof.width:\n\t\tvar flag := Sprite2D.new()\n\t\tflag.texture = preload(\"res://flag.svg\")\n\t\tflag.position = Vector2(maxf(best * 50, place.x + 20), place.y - 36)\n\t\tadd_child(flag)"
+          },
+          "caption": [
+            "A number on the screen is soon forgotten. A flag that comes nearer makes your heart beat."
+          ]
+        },
+        {
+          "action": "Run the scene, lose, and run again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let two people play by turns. Does the flag change how they play?",
+      "mistakes": [
+        {
+          "problem": "The flag hangs in a gap.",
+          "fix": "maxf moves it onto the next roof."
+        },
+        {
+          "problem": "The record is always beaten.",
+          "fix": "Compare before you write the file, and keep the old number for the text."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do most people do right after a run that ended just before the flag?",
+      "options": [
+        "They run once more",
+        "They close the game",
+        "They delete the record"
+      ],
+      "correct": 0,
+      "explanation": "A goal that was almost reached pulls strongly.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find best?",
+      "options": [
+        "Scene ▸ New Scene ▸ Other Node ▸ StaticBody3D",
+        "Script ▸ main.gd ▸ finish",
+        "Project ▸ Project Settings ▸ Input Map"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, read the best run, and write it when it was beaten.",
+        "In world.gd, put a flag onto the roof of this place.",
+        "Run the scene, lose, and run again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, read the best run, and write it when it was beaten. 2. In world.gd, put a flag onto the roof of this place. 3. Run the scene, lose, and run again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-8-s2.zip"
+}

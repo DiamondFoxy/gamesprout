@@ -1,0 +1,137 @@
+{
+  "id": "match-three-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Dead Ends and Hints: A small push",
+  "parent": "match-three-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Shake a good swap when nobody has clicked for six seconds.",
+    "why": "Some people see every row at once, and others look for a long time. A quiet hint helps them, and does not bother the rest.",
+    "result": "Two pieces that tremble.",
+    "image": "/learning/tasks/match-three-in-godot-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "idle",
+      "breadcrumb": [["Script", "board.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "After six seconds",
+          "box": [23.83, 37.36, 22.42, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Count the seconds without a click. After six, shake both cells of best_move.",
+          "where": "Script ▸ board.gd ▸ _process",
+          "image": "/learning/photo/godot/match-three-in-godot-7-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tidle += delta\n\tif idle > 6.0 and not busy:\n\t\tidle = 3.0\n\t\tfor cell in best_move():"
+          },
+          "highlight": [
+            {
+              "label": "After six seconds",
+              "box": [23.83, 37.36, 22.42, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "A click sets idle back to 0.",
+          "where": "Script ▸ board.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/match-three-in-godot-7-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tidle = 0.0"
+          },
+          "caption": [
+            "The function from the last task does all the work. Each click sets idle back to 0."
+          ]
+        },
+        {
+          "action": "Run the scene, and wait.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-7-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the hint show not the best swap, but any that fits. Is this fairer?",
+      "mistakes": [
+        {
+          "problem": "The fruit stays crooked.",
+          "fix": "The last step of the tween has to bring rotation back to 0."
+        },
+        {
+          "problem": "It shakes while fruit is falling.",
+          "fix": "Ask not busy."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does idle go back to 3, and not to 0, after a hint?",
+      "options": [
+        "So the next hint comes after three more seconds",
+        "So that the hint comes only once",
+        "Because 0 is not allowed"
+      ],
+      "correct": 0,
+      "explanation": "Who is stuck needs the second hint earlier.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find idle?",
+      "options": [
+        "Scene ▸ Path",
+        "Script ▸ board.gd ▸ _process",
+        "Script ▸ tower.gd ▸ find_target"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ board.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Count the seconds without a click. After six, shake both cells of best_move.",
+        "A click sets idle back to 0.",
+        "Run the scene, and wait."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Count the seconds without a click. After six, shake both cells of best_move. 2. A click sets idle back to 0. 3. Run the scene, and wait.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-7-s2.zip"
+}

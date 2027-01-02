@@ -1,0 +1,137 @@
+{
+  "id": "endless-runner-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Lives and Feeling: Dust and trembling",
+  "parent": "endless-runner-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Let landing and bumping be felt.",
+    "why": "Nobody will say: what good dust! They will say that it feels good. Small answers to each event make the difference.",
+    "result": "A soft landing.",
+    "image": "/learning/tasks/endless-runner-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "land",
+      "breadcrumb": [["Script", "cat.gd", "land"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_cpuparticles2d.html",
+      "highlight": [
+        {
+          "label": "Landing",
+          "box": [23.83, 73.19, 48.83, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In cat.gd, notice the landing, and answer with dust and a flat cat.",
+          "where": "Script ▸ cat.gd ▸ land",
+          "image": "/learning/photo/godot/endless-runner-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func land():\n\t$Dust.restart()\n\t$Picture.scale = Vector2(1.25, 0.75)\n\tcreate_tween().tween_property($Picture, \"scale\", Vector2.ONE, 0.15)"
+          },
+          "highlight": [
+            {
+              "label": "Landing",
+              "box": [23.83, 73.19, 48.83, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Let the camera tremble when shake is above 0. main.gd sets it after a bump.",
+          "where": "Script ▸ cat.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/endless-runner-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tshake = move_toward(shake, 0.0, 40 * delta)\n\t$Camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake"
+          },
+          "caption": [
+            "was_in_air remembers the picture before. So land comes only once."
+          ]
+        },
+        {
+          "action": "Run the scene, and bump into something.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Some people feel sick when the picture shakes. Where would you put a switch for it?",
+      "mistakes": [
+        {
+          "problem": "Dust comes all the time.",
+          "fix": "Compare with was_in_air, so that it comes only in the moment of landing."
+        },
+        {
+          "problem": "The camera never gets quiet.",
+          "fix": "move_toward has to bring shake back to 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the right order in each step?",
+      "options": [
+        "Compare with was_in_air, and then set it anew",
+        "Set was_in_air, and then compare",
+        "The order does not matter"
+      ],
+      "correct": 0,
+      "explanation": "Otherwise, both are always the same.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find land?",
+      "options": [
+        "Script ▸ main.gd ▸ save_game",
+        "Script ▸ main.gd ▸ State",
+        "Script ▸ cat.gd ▸ land"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ cat.gd ▸ land. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In cat.gd, notice the landing, and answer with dust and a flat cat.",
+        "Let the camera tremble when shake is above 0. main.gd sets it after a bump.",
+        "Run the scene, and bump into something."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In cat.gd, notice the landing, and answer with dust and a flat cat. 2. Let the camera tremble when shake is above 0. main.gd sets it after a bump. 3. Run the scene, and bump into something.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-6-s2.zip"
+}

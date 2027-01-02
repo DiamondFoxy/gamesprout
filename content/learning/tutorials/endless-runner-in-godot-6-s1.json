@@ -1,0 +1,137 @@
+{
+  "id": "endless-runner-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Lives and Feeling: Nine lives, or three",
+  "parent": "endless-runner-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Put the cat back after a fall, and end the run after the third mistake.",
+    "why": "One mistake after five minutes, and everything is gone? Some love this. Most close the game. Three lives are a good middle.",
+    "result": "“312 m, 64 fish. Enter: once more”",
+    "image": "/learning/tasks/endless-runner-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "fall",
+      "breadcrumb": [["Script", "main.gd", "fall"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/pausing_games.html",
+      "highlight": [
+        {
+          "label": "Back onto a roof",
+          "box": [23.83, 43.19, 46.09, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, look for the next roof, and put the cat above it. In cat.gd, send fell.",
+          "where": "Script ▸ main.gd ▸ fall",
+          "image": "/learning/photo/godot/endless-runner-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func fall():\n\thurt()\n\t# Back onto the next roof, from above\n\tfor roof in $World.get_children():\n\t\tif roof is Roof and roof.position.x > $Cat.position.x - 60:\n\t\t\t$Cat.position = roof.position + Vector2(60, -160)\n\t\t\t$Cat.velocity.y = 0.0\n\t\t\treturn"
+          },
+          "highlight": [
+            {
+              "label": "Back onto a roof",
+              "box": [23.83, 43.19, 46.09, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "After the last life, show the end and stop everything. Look at end.gd, which waits for Enter.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/endless-runner-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish():\n\t$Screen/End.text = \"%d m, %d fish\\nEnter: once more\" % [meters(), fish]\n\t$Screen/End.show()\n\tget_tree().paused = true"
+          },
+          "caption": [
+            "After the third one, everything stands still. The label End waits for Enter. Its script is ready."
+          ]
+        },
+        {
+          "action": "Run the scene, and do not jump.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Measure the time from the last mistake to the next start. It should be less than two seconds.",
+      "mistakes": [
+        {
+          "problem": "Enter does nothing at the end.",
+          "fix": "While the game is paused, only nodes with the process mode Always get keys."
+        },
+        {
+          "problem": "A fall costs two lives.",
+          "fix": "The cat has to be moved at once, so that it is no longer below 700."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the label End not paused with the rest?",
+      "options": [
+        "Somebody has to wait for Enter",
+        "Labels can never be paused",
+        "So that the text can move"
+      ],
+      "correct": 0,
+      "explanation": "Its process mode is Always.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find fall?",
+      "options": [
+        "Script ▸ main.gd ▸ _unhandled_input",
+        "Script ▸ main.gd ▸ save_game",
+        "Script ▸ main.gd ▸ fall"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ fall. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, look for the next roof, and put the cat above it. In cat.gd, send fell.",
+        "After the last life, show the end and stop everything. Look at end.gd, which waits for Enter.",
+        "Run the scene, and do not jump."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, look for the next roof, and put the cat above it. In cat.gd, send fell. 2. After the last life, show the end and stop everything. Look at end.gd, which waits for Enter. 3. Run the scene, and do not jump.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-6-s1.zip"
+}

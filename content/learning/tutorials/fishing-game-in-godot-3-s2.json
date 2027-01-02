@@ -1,0 +1,133 @@
+{
+  "id": "fishing-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Nibble and Bite: Nibbles",
+  "parent": "fishing-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let the fish touch the bobber before it really bites.",
+    "why": "If each movement is a bite, you can press without looking. If some are not, you have to watch, and to trust yourself.",
+    "result": "A bobber that trembles, and trembles, and …",
+    "image": "/learning/tasks/fishing-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "nibbles",
+      "breadcrumb": [["Script", "main.gd", "nibble_or_bite"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html",
+      "highlight": [
+        {
+          "label": "Nibble or bite?",
+          "box": [23.83, 36.53, 44.77, 47.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When the guest arrives, throw dice: 0 to 3 nibbles. After the last one, it bites.",
+          "where": "Script ▸ main.gd ▸ nibble_or_bite",
+          "image": "/learning/photo/godot/fishing-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func nibble_or_bite(delta):\n\tif not guest or guest.position.distance_to(guest.goal) > 2.0:\n\t\treturn\n\tif nibbles < 0: # It has just arrived\n\t\tnibbles = randi_range(0, 3)\n\t\ttimer = 0.5\n\ttimer -= delta\n\tif timer < 0.0 and nibbles == 0:\n\t\tstrike()\n\telif timer < 0.0:\n\t\tnibbles -= 1\n\t\ttimer = randf_range(0.4, 1.2)\n\telif timer < 0.12 and nibbles > 0:\n\t\t$Bobber.position.y += 7.0"
+          },
+          "highlight": [
+            {
+              "label": "Nibble or bite?",
+              "box": [23.83, 36.53, 44.77, 47.22]
+            }
+          ]
+        },
+        {
+          "action": "Who presses too early frightens it away.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/fishing-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\t\tif nibbles >= 0:\n\t\t\t\t\tsay(\"Too early!\")"
+          },
+          "caption": [
+            "Nobody knows how often. This is the whole tension of fishing in one line with randi_range."
+          ]
+        },
+        {
+          "action": "Run the scene, and wait for the real bite.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make the nibbles deeper, until you take one for a bite. Where is the border between exciting and unfair?",
+      "mistakes": [
+        {
+          "problem": "It bites at once, each time.",
+          "fix": "nibbles has to be -1 before a guest arrives. Set it back in back()."
+        },
+        {
+          "problem": "Nibbles cannot be seen.",
+          "fix": "7 pixels for a tenth of a second is little. Try 10."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "randi_range(0, 3) is thrown. How often does the fish bite without any nibble?",
+      "options": ["Once in four times", "Once in three times", "Never"],
+      "correct": 0,
+      "explanation": "0, 1, 2 and 3 are four results.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find nibbles?",
+      "options": [
+        "Script ▸ main.gd ▸ nibble_or_bite",
+        "Script ▸ sign.gd ▸ SIGNS",
+        "Project ▸ Project Settings ▸ Display ▸ Window"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ nibble_or_bite. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When the guest arrives, throw dice: 0 to 3 nibbles. After the last one, it bites.",
+        "Who presses too early frightens it away.",
+        "Run the scene, and wait for the real bite."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When the guest arrives, throw dice: 0 to 3 nibbles. After the last one, it bites. 2. Who presses too early frightens it away. 3. Run the scene, and wait for the real bite.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-3-s2.zip"
+}

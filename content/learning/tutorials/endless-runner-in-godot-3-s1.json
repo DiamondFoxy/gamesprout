@@ -1,0 +1,133 @@
+{
+  "id": "endless-runner-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "A Jump That Forgives: High and low",
+  "parent": "endless-runner-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Let a short press make a small jump.",
+    "why": "With one key, players have only one more thing to play with: how long. This turns a button into an instrument.",
+    "result": "A hop, and a leap.",
+    "image": "/learning/tasks/endless-runner-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "is_action_released",
+      "breadcrumb": [["Script", "cat.gd", "_unhandled_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html",
+      "highlight": [
+        {
+          "label": "Let go",
+          "box": [23.83, 79.86, 46.8, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When Space is let go on the way up, cut the speed.",
+          "where": "Script ▸ cat.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/endless-runner-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event.is_action_released(\"ui_accept\") and velocity.y < SHORT:"
+          },
+          "highlight": [
+            {
+              "label": "Let go",
+              "box": [23.83, 79.86, 46.8, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "SHORT leaves a small rest, so that the curve stays round.",
+          "where": "Script ▸ cat.gd ▸ SHORT",
+          "image": "/learning/photo/godot/endless-runner-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SHORT := -250.0 # So fast at most, when Space is let go"
+          },
+          "caption": [
+            "At this moment, the way up is cut off, down to a small rest. So the jump still ends softly."
+          ]
+        },
+        {
+          "action": "Run the scene. Tap, and then hold.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set SHORT to 0. Look closely at the highest point. What is wrong with it?",
+      "mistakes": [
+        {
+          "problem": "Letting go makes the cat fly up.",
+          "fix": "Ask velocity.y < SHORT. Up is negative, so -700 is smaller than -250."
+        },
+        {
+          "problem": "There is no difference.",
+          "fix": "Very long presses are all the same. Try a real tap."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Space is let go while the cat falls. What happens?",
+      "options": ["Nothing", "It falls faster", "It jumps again"],
+      "correct": 0,
+      "explanation": "On the way down, the speed is above 0, and not below SHORT.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find is_action_released?",
+      "options": [
+        "Script ▸ cat.gd ▸ _unhandled_input",
+        "Script ▸ settings.gd",
+        "Project Settings ▸ Localization"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ cat.gd ▸ _unhandled_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When Space is let go on the way up, cut the speed.",
+        "SHORT leaves a small rest, so that the curve stays round.",
+        "Run the scene. Tap, and then hold."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When Space is let go on the way up, cut the speed. 2. SHORT leaves a small rest, so that the curve stays round. 3. Run the scene. Tap, and then hold.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-3-s1.zip"
+}

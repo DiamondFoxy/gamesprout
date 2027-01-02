@@ -1,0 +1,133 @@
+{
+  "id": "match-three-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "The Star: The large moment",
+  "parent": "match-three-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Let the star work with a wave.",
+    "why": "The strongest thing in your game should also look like it. One after the other is more than all at once.",
+    "result": "Ten oranges that swell up.",
+    "image": "/learning/tasks/match-three-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "create_timer",
+      "breadcrumb": [["Script", "board.gd", "use_star"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_scenetree.html",
+      "highlight": [
+        {
+          "label": "One after the other",
+          "box": [23.83, 74.03, 54.92, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "For each cell, let the fruit grow, and wait for a very short time.",
+          "where": "Script ▸ board.gd ▸ use_star",
+          "image": "/learning/photo/godot/match-three-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tpicture.z_index = 1\n\t\tcreate_tween().tween_property(picture, \"scale\", Vector2(1.2, 1.2), 0.25)\n\t\tawait get_tree().create_timer(0.04).timeout"
+          },
+          "highlight": [
+            {
+              "label": "One after the other",
+              "box": [23.83, 74.03, 54.92, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "z_index lifts it above its neighbors.",
+          "where": "Script ▸ board.gd ▸ use_star",
+          "image": "/learning/photo/godot/match-three-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tpicture.z_index = 1"
+          },
+          "caption": [
+            "The pause between them is only 0.04 seconds. But with ten pieces, it becomes a wave."
+          ]
+        },
+        {
+          "action": "Run the scene, and use a star.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 0.15 instead of 0.04. From which number on does it get boring?",
+      "mistakes": [
+        {
+          "problem": "The board can be clicked during the wave.",
+          "fix": "busy has to stay true until everything is over."
+        },
+        {
+          "problem": "All of them grow together.",
+          "fix": "await belongs into the loop, and not behind it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Twelve pieces, with 0.04 seconds between them. How long is the wave?",
+      "options": ["About half a second", "About five seconds", "0.04 seconds"],
+      "correct": 0,
+      "explanation": "12 times 0.04 is 0.48.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find create_timer?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ build",
+        "Script ▸ board.gd ▸ use_star",
+        "Script ▸ dungeon.gd ▸ dig_corridors"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ board.gd ▸ use_star. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "For each cell, let the fruit grow, and wait for a very short time.",
+        "z_index lifts it above its neighbors.",
+        "Run the scene, and use a star."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. For each cell, let the fruit grow, and wait for a very short time. 2. z_index lifts it above its neighbors. 3. Run the scene, and use a star.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-6-s2.zip"
+}

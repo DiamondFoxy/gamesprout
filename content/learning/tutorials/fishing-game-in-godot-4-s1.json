@@ -1,0 +1,137 @@
+{
+  "id": "fishing-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Pull and Rest: Pull",
+  "parent": "fishing-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Bring the fish to the pier without breaking the line.",
+    "why": "Two numbers that fight each other are enough for a game: how near the fish is, and how tight the line is. What helps one of them hurts the other.",
+    "result": "Caught!",
+    "image": "/learning/tasks/fishing-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "tension",
+      "breadcrumb": [["Script", "main.gd", "pull"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_progressbar.html",
+      "highlight": [
+        {
+          "label": "Two numbers",
+          "box": [23.83, 16.53, 37.97, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write pull. Holding Space brings the fish nearer and the tension up.",
+          "where": "Script ▸ main.gd ▸ pull",
+          "image": "/learning/photo/godot/fishing-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar reeling := Input.is_action_pressed(\"ui_accept\")\n\ttension += (0.35 if reeling else -0.5) * delta\n\tway -= (0.3 if reeling else -0.04) * delta"
+          },
+          "highlight": [
+            {
+              "label": "Two numbers",
+              "box": [23.83, 16.53, 37.97, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "At 1, the line breaks. When way is 0, the fish is yours.",
+          "where": "Script ▸ main.gd ▸ pull",
+          "image": "/learning/photo/godot/fishing-game-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif tension >= 1.0:\n\t\tsay(\"The line broke!\")\n\t\t$Screen/Tension.hide()\n\t\tback()\n\telif way <= 0.0:\n\t\tland()"
+          },
+          "caption": [
+            "way goes from 1 to 0, and tension must stay below 1. Two numbers that fight each other are a game."
+          ]
+        },
+        {
+          "action": "Run the scene. Pull, rest, and pull.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How long does it take at best? Work it out: way falls by 0.3 in a second.",
+      "mistakes": [
+        {
+          "problem": "I hold Space all the time, and still win.",
+          "fix": "Then the tension grows too slowly, compared with the way. The next task helps, too."
+        },
+        {
+          "problem": "The bar is always full.",
+          "fix": "max_value of the ProgressBar has to be 1, and step small."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What makes these two numbers a game?",
+      "options": [
+        "The player has to weigh them against each other",
+        "Both of them always grow",
+        "Nobody can see them"
+      ],
+      "correct": 0,
+      "explanation": "Without a price, holding the key would always be right.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find tension?",
+      "options": [
+        "Script ▸ main.gd ▸ pull",
+        "Script ▸ board.gd ▸ clear",
+        "Script ▸ board.gd ▸ settle"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ pull. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write pull. Holding Space brings the fish nearer and the tension up.",
+        "At 1, the line breaks. When way is 0, the fish is yours.",
+        "Run the scene. Pull, rest, and pull."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write pull. Holding Space brings the fish nearer and the tension up. 2. At 1, the line breaks. When way is 0, the fish is yours. 3. Run the scene. Pull, rest, and pull.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-4-s1.zip"
+}

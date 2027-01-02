@@ -1,0 +1,140 @@
+{
+  "id": "point-and-click-adventure-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "A Shop Full of Things: Things with names",
+  "parent": "point-and-click-adventure-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Show what lies below the mouse.",
+    "why": "Players must see what they can use. A name beside the pointer says: this is not only painted, this is something.",
+    "result": "“Flower pot”",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Spot",
+      "breadcrumb": [["Script", "spot.gd", "is_at"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_sprite2d.html",
+      "highlight": [
+        {
+          "label": "Is the point on me?",
+          "box": [23.83, 39.86, 50.16, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Read spot.gd. Each thing has a title, and knows whether a point lies on its picture.",
+          "where": "Script ▸ spot.gd ▸ is_at",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func is_at(point: Vector2) -> bool:\n\treturn is_visible_in_tree() and get_rect().has_point(to_local(point))"
+          },
+          "highlight": [
+            {
+              "label": "Is the point on me?",
+              "box": [23.83, 39.86, 50.16, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, ask all visible spots when the mouse moves, and show the title.",
+          "where": "Script ▸ main.gd ▸ spot_at",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-1-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func spot_at(point: Vector2) -> Spot:\n\tfor spot in all_spots():\n\t\tif spot.is_at(point):\n\t\t\treturn spot\n\treturn null"
+          },
+          "highlight": [
+            {
+              "label": "Who is there?",
+              "box": [23.83, 66.53, 25.78, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and move over the shop.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-1-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Select the clock, and change its title in the inspector. Did you need any code?",
+      "mistakes": [
+        {
+          "problem": "The name of something hidden appears.",
+          "fix": "Ask is_visible_in_tree. It is false for everything in a hidden room, too."
+        },
+        {
+          "problem": "The name leaves the picture at the right edge.",
+          "fix": "minf keeps it inside."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is title an @export?",
+      "options": [
+        "So each thing can get its own name in the inspector",
+        "So that the name is shown larger",
+        "So that it cannot be changed"
+      ],
+      "correct": 0,
+      "explanation": "Five things share one script, and each has its own words.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Spot?",
+      "options": [
+        "Scene ▸ Mushroom",
+        "Script ▸ spot.gd ▸ is_at",
+        "Script ▸ kettle.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ spot.gd ▸ is_at. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Read spot.gd. Each thing has a title, and knows whether a point lies on its picture.",
+        "In main.gd, ask all visible spots when the mouse moves, and show the title.",
+        "Run the scene, and move over the shop."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Read spot.gd. Each thing has a title, and knows whether a point lies on its picture. 2. In main.gd, ask all visible spots when the mouse moves, and show the title. 3. Run the scene, and move over the shop.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-1-s2.zip"
+}

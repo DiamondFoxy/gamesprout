@@ -1,0 +1,137 @@
+{
+  "id": "point-and-click-adventure-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Into the Bag: A row of pictures",
+  "parent": "point-and-click-adventure-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Show the bag at the bottom of the screen.",
+    "why": "Players think with their eyes. With all things in a row, ideas come by themselves: oil … rust … aha!",
+    "result": "Key and gear below the shop.",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "show_bag",
+      "breadcrumb": [["Script", "main.gd", "show_bag"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html",
+      "highlight": [
+        {
+          "label": "A button for each thing",
+          "box": [23.83, 46.53, 47.42, 40.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write show_bag. It makes one button for each thing, with its picture.",
+          "where": "Script ▸ main.gd ▸ show_bag",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_bag():\n\tfor old in $Screen/Bag.get_children():\n\t\t$Screen/Bag.remove_child(old)\n\t\told.queue_free()\n\tfor thing in bag:\n\t\tvar button := Button.new()\n\t\tbutton.icon = load(\"res://%s.svg\" % thing)\n\t\tbutton.custom_minimum_size = Vector2(76, 70)\n\t\tbutton.expand_icon = true\n\t\tbutton.focus_mode = Control.FOCUS_NONE\n\t\tbutton.pressed.connect(say.bind(\"This is useful, for sure.\"))\n\t\t$Screen/Bag.add_child(button)"
+          },
+          "highlight": [
+            {
+              "label": "A button for each thing",
+              "box": [23.83, 46.53, 47.42, 40.56]
+            }
+          ]
+        },
+        {
+          "action": "Call it whenever the bag has changed, and at the start.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tspot.visible = not spot.vanishes\n\t\tshow_bag()"
+          },
+          "caption": [
+            "The picture is found by the name of the thing. So a new thing needs only one file."
+          ]
+        },
+        {
+          "action": "Run the scene, and fill the bag.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "The bag covers a part of the floor. Where else could it be? Look at two other games.",
+      "mistakes": [
+        {
+          "problem": "All buttons do the same thing.",
+          "fix": "bind gives each button its own value."
+        },
+        {
+          "problem": "Pip runs when I click the bag.",
+          "fix": "Buttons take the click. If not, something lies in front of them, or its mouse filter is wrong."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the whole row built anew each time?",
+      "options": [
+        "It is simple, and always right",
+        "Buttons cannot be removed one by one",
+        "It is faster than one button"
+      ],
+      "correct": 0,
+      "explanation": "For ten things, nobody notices the work.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find show_bag?",
+      "options": [
+        "Script ▸ main.gd ▸ show_bag",
+        "Script ▸ level.gd ▸ ^",
+        "Script ▸ level.gd ▸ MAP"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ show_bag. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write show_bag. It makes one button for each thing, with its picture.",
+        "Call it whenever the bag has changed, and at the start.",
+        "Run the scene, and fill the bag."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write show_bag. It makes one button for each thing, with its picture. 2. Call it whenever the bag has changed, and at the start. 3. Run the scene, and fill the bag.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-3-s2.zip"
+}

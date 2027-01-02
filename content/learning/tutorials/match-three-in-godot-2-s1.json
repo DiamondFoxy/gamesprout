@@ -1,0 +1,133 @@
+{
+  "id": "match-three-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Click and Swap: Which cell was it?",
+  "parent": "match-three-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Turn a click into a cell, and show what is chosen.",
+    "why": "Pixels are for the screen, and cells are for the game. This small step between them is in every board game.",
+    "result": "A large pear.",
+    "image": "/learning/tasks/match-three-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "to_local",
+      "breadcrumb": [["Script", "board.gd", "_unhandled_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_transforms.html",
+      "highlight": [
+        {
+          "label": "From pixels to a cell",
+          "box": [23.83, 43.19, 48.83, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Take the place inside of the board, divide it by CELL, and cut off the rest.",
+          "where": "Script ▸ board.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/match-three-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar cell := Vector2i((to_local(event.position) / CELL).floor())\n\t\tif kinds.has(cell):\n\t\t\tchoose(cell)"
+          },
+          "highlight": [
+            {
+              "label": "From pixels to a cell",
+              "box": [23.83, 43.19, 48.83, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Make the chosen fruit larger, and the old one small again.",
+          "where": "Script ▸ board.gd ▸ mark",
+          "image": "/learning/photo/godot/match-three-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func mark(cell):\n\tif chosen != null and pictures.has(chosen):\n\t\tpictures[chosen].scale = Vector2(0.78, 0.78)\n\tchosen = cell\n\tif chosen != null:\n\t\tpictures[chosen].scale = Vector2(0.95, 0.95)"
+          },
+          "caption": [
+            "The chosen fruit gets larger. A second click lets it go."
+          ]
+        },
+        {
+          "action": "Run the scene, and click around.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Move Board to another place in the scene. Does clicking still work? Why?",
+      "mistakes": [
+        {
+          "problem": "The wrong fruit is chosen.",
+          "fix": "floor cuts off the rest. round would take the neighbor in half of all cases."
+        },
+        {
+          "problem": "An error when I click beside the board.",
+          "fix": "Ask kinds.has(cell) first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The place in the board is (130, 20), and CELL is 58. Which cell is it?",
+      "options": ["Column 2, row 0", "Column 3, row 1", "Column 2, row 1"],
+      "correct": 0,
+      "explanation": "130 by 58 is 2.24, and 20 by 58 is 0.34.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find to_local?",
+      "options": [
+        "Script ▸ board.gd ▸ _unhandled_input",
+        "Inspector ▸ Sprinkler ▸ Way",
+        "Inspector ▸ Beetle ▸ Armor"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ board.gd ▸ _unhandled_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Take the place inside of the board, divide it by CELL, and cut off the rest.",
+        "Make the chosen fruit larger, and the old one small again.",
+        "Run the scene, and click around."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Take the place inside of the board, divide it by CELL, and cut off the rest. 2. Make the chosen fruit larger, and the old one small again. 3. Run the scene, and click around.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-2-s1.zip"
+}

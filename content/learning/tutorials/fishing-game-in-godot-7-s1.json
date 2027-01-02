@@ -1,0 +1,140 @@
+{
+  "id": "fishing-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Hours and Baits: Day and night",
+  "parent": "fishing-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Let time pass, and let each kind have its hours.",
+    "why": "The same lake is another one at night. This doubles your game, and costs one line.",
+    "result": "Eels in the dark.",
+    "image": "/learning/tasks/fishing-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "filter",
+      "breadcrumb": [["Script", "main.gd", "choose_kind"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "Time passes",
+          "box": [23.83, 44.58, 50.86, 40.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write pass_time: the clock, the light, and one new fish in each hour.",
+          "where": "Script ▸ main.gd ▸ pass_time",
+          "image": "/learning/photo/godot/fishing-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func pass_time(delta):\n\tvar before := int(hour)\n\thour = fmod(hour + delta / 4.0, 24.0)\n\t$Screen/Clock.text = \"%02d:00\" % int(hour)\n\t# Dark from 21 to 5, and soft in between\n\tvar light := clampf(minf(hour - 5.0, 21.0 - hour) / 2.0, 0.0, 1.0)\n\t$Light.color = Color(\"5a6aa8\").lerp(Color.WHITE, light)\n\tif int(hour) != before: # Each hour, somebody comes and somebody goes.\n\t\tvar old: Fish = $Fishes.get_child(0)\n\t\tif old != guest:\n\t\t\told.queue_free()\n\t\t\tadd_fish()"
+          },
+          "highlight": [
+            {
+              "label": "Time passes",
+              "box": [23.83, 44.58, 50.86, 40.56]
+            }
+          ]
+        },
+        {
+          "action": "In choose_kind, keep only the kinds that are awake now.",
+          "where": "Script ▸ main.gd ▸ choose_kind",
+          "image": "/learning/photo/godot/fishing-game-in-godot-7-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar here := KINDS.filter(func(kind): return hour >= kind.from and hour < kind.to)"
+          },
+          "highlight": [
+            {
+              "label": "Who is awake?",
+              "box": [23.83, 49.86, 58.28, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and wait for the evening.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-7-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Look at the hours in the five files. At which time can you meet the most kinds?",
+      "mistakes": [
+        {
+          "problem": "The lake gets empty.",
+          "fix": "For each fish that goes, another one has to come."
+        },
+        {
+          "problem": "The fish on my line disappears.",
+          "fix": "Never remove the guest."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "An eel is there from 0 to 7. It is 23:00. Can it come?",
+      "options": [
+        "No, only one hour later",
+        "Yes, because it is dark",
+        "Yes, but it is smaller"
+      ],
+      "correct": 0,
+      "explanation": "For 22 to 7, you would need two parts: from 22 to 24, and from 0 to 7.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find filter?",
+      "options": [
+        "Script ▸ sign.gd ▸ SIGNS",
+        "Script ▸ main.gd ▸ choose_kind",
+        "Project ▸ Project Settings ▸ Display ▸ Window"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ choose_kind. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write pass_time: the clock, the light, and one new fish in each hour.",
+        "In choose_kind, keep only the kinds that are awake now.",
+        "Run the scene, and wait for the evening."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write pass_time: the clock, the light, and one new fish in each hour. 2. In choose_kind, keep only the kinds that are awake now. 3. Run the scene, and wait for the evening.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-7-s1.zip"
+}

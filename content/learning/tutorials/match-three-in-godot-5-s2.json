@@ -1,0 +1,133 @@
+{
+  "id": "match-three-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Chains and Points: Points",
+  "parent": "match-three-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Tell Main what has gone, and count points.",
+    "why": "The board knows fruit, and Main knows the market. If each of them only knows its own part, you can change one without breaking the other.",
+    "result": "90, x2",
+    "image": "/learning/tasks/match-three-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "cleared",
+      "breadcrumb": [["Script", "board.gd", "report"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In board.gd, count each kind, and send a signal for it.",
+          "where": "Script ▸ board.gd ▸ report",
+          "image": "/learning/photo/godot/match-three-in-godot-5-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func report(cells: Array, chain: int):\n\tvar counts := {}\n\tfor cell in cells:\n\t\tcounts[kinds[cell]] = counts.get(kinds[cell], 0) + 1\n\tfor kind in counts:\n\t\tcleared.emit(kind, counts[kind], chain)"
+          },
+          "caption": [
+            "The board only tells what has gone: the kind, how many, and in which round."
+          ]
+        },
+        {
+          "action": "Attach a script to Main. Later rounds of a chain count more.",
+          "where": "Script ▸ main.gd ▸ count",
+          "image": "/learning/photo/godot/match-three-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func count(kind: String, number: int, chain: int):\n\tscore += number * 10 * chain\n\t$Screen/Score.text = str(score)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and collect points.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write another rule: only rows of four give points. Did you have to change the board?",
+      "mistakes": [
+        {
+          "problem": "The points come too late.",
+          "fix": "Send the signal before the fruit is cleared."
+        },
+        {
+          "problem": "A cell counts twice.",
+          "fix": "find_rows gives each cell once. Count cells, and not rows."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Three apples in the first round, and three pears in the second. How many points, with 10 * number * chain?",
+      "options": ["90", "60", "120"],
+      "correct": 0,
+      "explanation": "30 for the apples, and 60 for the pears.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find cleared?",
+      "options": [
+        "Script ▸ main.gd",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer",
+        "Script ▸ board.gd ▸ report"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ board.gd ▸ report. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In board.gd, count each kind, and send a signal for it.",
+        "Attach a script to Main. Later rounds of a chain count more.",
+        "Run the scene, and collect points."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In board.gd, count each kind, and send a signal for it. 2. Attach a script to Main. Later rounds of a chain count more. 3. Run the scene, and collect points.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-5-s2.zip"
+}

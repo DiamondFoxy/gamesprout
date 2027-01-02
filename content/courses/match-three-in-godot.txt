@@ -1,0 +1,56 @@
+intro: A hedgehog has a stall at the market, and a board full of apples, pears and plums. Three of a kind in a row go into its baskets, the rest falls down, and sometimes one thing leads to another. In this course, you build a whole match-three game in Godot: a board as data, swaps, rows, falling fruit, chains, a star, hints, orders, and three days that a program has tested.
+learn: Keep a board as data, apart from its pictures | Turn clicks into cells, and swap neighbors | Find rows, clear them, and let the rest fall | Build chains, and make them count | Let the computer think ahead, for hints and for dead ends | Give goals, and test with a program how hard they are
+need: Godot 4.3 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have used functions and dictionaries
+# A board as data | 1-2 | grid | grid, dictionary, tween
+what: 49 cells know which fruit lies on them. A click becomes a cell, and two neighbors change places.
+when: Begin with the lists. The pictures only show what is in them.
+how: Keep names and sprites in two dictionaries. Divide by the size of a cell, and cut off the rest. Lock the board while something moves.
+stuck: The wrong fruit is chosen? Use floor. Fruit lies on fruit? Somebody clicked too fast.
+fast: The edge needs no question, because get gives null there.
+sum: The list is the game, and the picture shows it | Cells are not pixels | Nobody clicks while something moves
+work: Play one round with coins on paper, and write down each step as a rule.
+# Rows and falling | 3-4 | flowchart | array, for-loop, feedback
+what: The board finds three of a kind, clears them, closes the holes, and fills up from above. Swaps that bring nothing go back.
+when: Do one step at a time. A board with holes is fine for a day.
+how: Compare each cell with the next two. Collect found cells in a dictionary. Go through each column from below.
+stuck: Ghosts on the board? One of the lists has kept a cell. Fruit falls through fruit? Begin at the bottom.
+fast: The way back is the same function once more.
+sum: Each cell asks its neighbors | Both lists lose what goes | Columns fall for themselves
+work: Draw a column with three holes, and number the order in which the fruit moves.
+# Chains and stars | 5-6 | core-loop | combo, game-feel, signal
+what: Falling fruit makes new rows, and these count more. Four in a line leave a star, and a star takes all of one kind.
+when: Add something special when the simple rows are fun. It needs a reason to wait.
+how: Repeat as long as there are rows. Let the board tell, and Main count. Give the strongest thing the largest picture.
+stuck: The star is gone with its row? Put it there afterwards. Two stars make an error? Each cell may be in the list once.
+fast: A wave is one short wait in a loop.
+sum: Chains feel like skill | Board and market know only their own part | Strong things look strong
+work: Invent one more special piece, and write down who would like it.
+# Thinking and testing | 7-8 | difficulty-curve | playtest, difficulty-curve, probability
+what: The computer tries all swaps in its head. So it can help, notice dead ends, and play whole days to test them.
+when: Test with a program when you have played too often yourself. Then test with people.
+how: Change only the list, and change it back. Shake a good swap after some seconds. Write days as data.
+stuck: The game ends too early? Wait until the board is quiet. All days are easy? Count how often a random player wins.
+fast: A new day is one line.
+sum: A game should never let you down | Hints are quiet | Count how hard it is
+work: Write five days from easy to hard, and sort them again after three people have played.
+? A fruit is seen on the board, but clicking it does nothing. What is the likely reason? | The list does not know it | The picture is much too small | The fruit is too ripe | Picture and list have to say the same. | 1
+? You move the whole board to the right. What has to change in the code? | Nothing, because places are inside of the board | Every number in the list of cells | The size of each of the cells | to_local does the work. | 1
+? Two clicks come very fast, one after the other. What keeps the board whole? | A lock while something moves | A louder sound for each click | A larger board with more cells | busy says: wait a moment. | 2
+? Cells are 60 pixels wide. Which column is at 200 pixels? | The one with the number 3 | The one with the number 2 | The one with the number 4 | 200 by 60 is 3.3. | 2
+? An L of five apples lies on the board. How many cells does find_rows give? | 5 | 6 | 3 | The corner belongs to both lines, and counts once. | 3
+? A swap does not fit. Why not simply ignore the click? | Players would think it was not noticed | The fruit would fall down on its own | The list would lose one of the cells | There and back is a clear answer. | 3
+? After clearing, you go through a column from above. What goes wrong? | Lower holes are not closed yet | The new fruit is too heavy | All the columns change places | Begin at the bottom. | 4
+? 49 cells, and a row of four was cleared. How many new pieces come from above? | 4 | 3 | 49 | One for each hole. | 4
+? A chain has three rounds of three, with 10 points times the round. How much is it? | 180 | 90 | 270 | 30, 60 and 90. | 5
+? The board counts points itself. What is the disadvantage? | A new rule means changing the board | The points are always wrong | The fruit falls more slowly | Let it only tell what has gone. | 5
+? Four in a line give a star. What does this change for the player? | Waiting can be better than taking | Three in a row do not work any more | All rows have the same value now | This is a real choice. | 6
+? The strongest effect looks like all others. What do players feel? | Nothing special has happened | The game is balanced very well now | They should use it much more often | Large things need a large picture. | 6
+? No swap fits any more. What should the game do? | Lay a new board | Wait for a better idea of the player | Take away a life | Nobody can solve this. | 7
+? A hint comes after one second. What is wrong with it? | Players have no time to find it themselves | The computer needs longer to think | It shakes the wrong two pieces | Finding it is the fun. | 7
+? How do you find out whether a day is too easy? | Let a player with random swaps try it often | Ask the person who has made the day | Look at how nice the board is | If chance wins, there is no need to think. | 8
+? The last move brings a long chain. When do you check whether the order is done? | When everything is quiet | Right after the click | Before the fruit falls | The chain still counts. | 8
+project: Your own board game | match-three-in-godot-8-s2
+brief: Build a game on a board of your own: stones in a river, notes that make a melody, or a garden in which colors spread. Think of one rule that is different from others, and test with a program whether it can be won. Let two people play, and change one thing because of what you saw.
+must: A board as data, apart from its pictures | One clear action, such as swapping, turning or placing | A rule that finds what belongs together | Something that falls, grows or moves afterwards | Chains that feel good | One special piece, with a picture as strong as it is | A hint, and an answer to dead ends | At least four levels as data, and a goal for each | A program that plays, with its results written down | One change because of your two players
+extra: A second special piece, and what happens when both meet | A level editor made of letters | Colors with shapes, so that color-blind people can play, too

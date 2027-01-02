@@ -95,7 +95,7 @@ for (const role of ["guest", "free", "pro", "admin"] as const) {
     await open(page, "/paths");
     await expectAllPictures(page, role + " tutorials", 4);
     await page.getByRole("button", { name: /^Show all \d+ paths$/ }).click();
-    await expectAllPictures(page, role + " all tutorials", 54);
+    await expectAllPictures(page, role + " all tutorials", 58);
 
     await open(page, "/rewards");
     await expectAllPictures(page, role + " rewards", 9);

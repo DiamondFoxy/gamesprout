@@ -1,0 +1,140 @@
+{
+  "id": "point-and-click-adventure-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "What Fits Together: Does it fit?",
+  "parent": "point-and-click-adventure-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Use a thing from the bag with something in the room.",
+    "why": "This is the heart of the game. You have an idea, you try it, and the world says yes.",
+    "result": "“It opens!”",
+    "image": "/learning/tasks/point-and-click-adventure-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "USES",
+      "breadcrumb": [["Script", "rules.gd", "USES"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/point-and-click-adventure-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "In any order",
+          "box": [23.83, 39.86, 36.64, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Read rules.gd. Each rule has two names in the order of the alphabet, and says what happens.",
+          "where": "Script ▸ rules.gd ▸ find",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static func find(a: String, b: String) -> Dictionary:\n\tvar names := [a, b]\n\tnames.sort()\n\treturn USES.get(\" + \".join(names), {})"
+          },
+          "highlight": [
+            {
+              "label": "In any order",
+              "box": [23.83, 39.86, 36.64, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, choose a thing, and use it with the next click.",
+          "where": "Script ▸ main.gd ▸ use",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-4-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func use(thing: String, other: String, spot: Spot):\n\tvar rule := Rules.find(thing, other)\n\tchosen = \"\"\n\tif rule.is_empty():\n\t\tsay(\"That does not fit.\")\n\t\tshow_bag()\n\t\treturn\n\tbag.erase(thing)\n\tbag.erase(other)\n\tif rule.has(\"gives\"):\n\t\tbag.append(rule.gives)"
+          },
+          "highlight": [
+            {
+              "label": "Is there a rule?",
+              "box": [23.83, 36.53, 35.23, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene: key, drawer, oil.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/point-and-click-adventure-in-godot-4-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a funny answer for the key with the cuckoo. Players will love you for it.",
+      "mistakes": [
+        {
+          "problem": "A rule is never found.",
+          "fix": "The names have to be in the order of the alphabet, with \" + \" between them."
+        },
+        {
+          "problem": "The key is gone although it did not fit.",
+          "fix": "Remove things only after a rule was found."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are both names sorted?",
+      "options": [
+        "So one rule is enough for both orders",
+        "So that the list looks tidy",
+        "Because dictionaries need sorted names"
+      ],
+      "correct": 0,
+      "explanation": "Key with drawer, and drawer with key, become the same words.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find USES?",
+      "options": [
+        "Script ▸ rules.gd ▸ USES",
+        "Script ▸ settings.gd ▸ set_volume",
+        "Script ▸ check.gd ▸ contrast"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ rules.gd ▸ USES. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Read rules.gd. Each rule has two names in the order of the alphabet, and says what happens.",
+        "In main.gd, choose a thing, and use it with the next click.",
+        "Run the scene: key, drawer, oil."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Read rules.gd. Each rule has two names in the order of the alphabet, and says what happens. 2. In main.gd, choose a thing, and use it with the next click. 3. Run the scene: key, drawer, oil.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/point-and-click-adventure-in-godot-4-s1.zip"
+}

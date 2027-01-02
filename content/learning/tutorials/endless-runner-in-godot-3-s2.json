@@ -1,0 +1,137 @@
+{
+  "id": "endless-runner-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "A Jump That Forgives: Forgive a little",
+  "parent": "endless-runner-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Accept presses that come a moment too late or too early.",
+    "why": "Eyes and fingers are slow. Players press when they see the edge, and then the cat is over it already. A tenth of a second of patience makes them feel skilled.",
+    "result": "“It does what I want.”",
+    "image": "/learning/tasks/endless-runner-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "COYOTE",
+      "breadcrumb": [["Script", "cat.gd", "COYOTE"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/endless-runner-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Two short memories",
+          "box": [23.83, 36.53, 38.67, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "ground counts down after the cat has left a roof, and wish after Space.",
+          "where": "Script ▸ cat.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/endless-runner-in-godot-3-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tground = COYOTE if is_on_floor() else ground - delta\n\twish -= delta"
+          },
+          "caption": [
+            "“But I did press!” Often, this is true: a tenth of a second too late after the edge, or too early before landing. The game can forgive both."
+          ]
+        },
+        {
+          "action": "Jump when both are still there, and then empty both.",
+          "where": "Script ▸ cat.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/endless-runner-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif wish > 0.0 and ground > 0.0:\n\t\tvelocity.y = JUMP\n\t\twish = 0.0\n\t\tground = 0.0"
+          },
+          "highlight": [
+            {
+              "label": "Two short memories",
+              "box": [23.83, 36.53, 38.67, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Press a little too late on purpose.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/endless-runner-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set both to 0, and play for a minute. Then set them back. Can a friend feel the difference without knowing?",
+      "mistakes": [
+        {
+          "problem": "The cat jumps two times.",
+          "fix": "Set both numbers to 0 after a jump."
+        },
+        {
+          "problem": "It jumps from the middle of the air.",
+          "fix": "COYOTE is too large. A tenth of a second is enough."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Somebody presses Space 0.08 seconds before landing. What happens?",
+      "options": [
+        "The cat jumps as soon as it lands",
+        "Nothing, because it was in the air",
+        "It jumps in the air at once"
+      ],
+      "correct": 0,
+      "explanation": "wish is still above 0 when the cat touches the roof.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find COYOTE?",
+      "options": [
+        "Script ▸ cat.gd ▸ COYOTE",
+        "Project Settings ▸ Localization",
+        "Inspector ▸ Layout ▸ Localization"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ cat.gd ▸ COYOTE. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "ground counts down after the cat has left a roof, and wish after Space.",
+        "Jump when both are still there, and then empty both.",
+        "Run the scene. Press a little too late on purpose."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. ground counts down after the cat has left a roof, and wish after Space. 2. Jump when both are still there, and then empty both. 3. Run the scene. Press a little too late on purpose.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/endless-runner-in-godot-3-s2.zip"
+}

@@ -1,0 +1,137 @@
+{
+  "id": "match-three-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Dead Ends and Hints: Nothing fits any more",
+  "parent": "match-three-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Notice when there is no swap left, and lay a new board.",
+    "why": "This happens seldom, and then somebody looks for a solution that does not exist. A good game never lets you down like this.",
+    "result": "A fresh board at the right time.",
+    "image": "/learning/tasks/match-three-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "best_move",
+      "breadcrumb": [["Script", "board.gd", "best_move"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/match-three-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "All swaps, without a picture",
+          "box": [16.33, 15.42, 54.92, 49.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Try each swap in kinds only, count the rows, and take it back.",
+          "where": "Script ▸ board.gd ▸ best_move",
+          "image": "/learning/photo/godot/match-three-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func best_move() -> Array:\n\t# Tries all swaps in the head, and gives the one that clears the most.\n\tvar best := []\n\tvar most := 0\n\tfor cell in kinds:\n\t\tfor side in [Vector2i.RIGHT, Vector2i.DOWN]:\n\t\t\tif not kinds.has(cell + side):\n\t\t\t\tcontinue\n\t\t\tif kinds[cell] == \"star\" or kinds[cell + side] == \"star\":\n\t\t\t\treturn [cell, cell + side]\n\t\t\texchange(cell, cell + side)\n\t\t\tvar count := find_rows().size()\n\t\t\texchange(cell, cell + side)\n\t\t\tif count > most:\n\t\t\t\tmost = count\n\t\t\t\tbest = [cell, cell + side]\n\treturn best"
+          },
+          "highlight": [
+            {
+              "label": "All swaps, without a picture",
+              "box": [16.33, 15.42, 54.92, 49.17]
+            }
+          ]
+        },
+        {
+          "action": "If nothing was found, fill the board anew.",
+          "where": "Script ▸ board.gd ▸ settle",
+          "image": "/learning/photo/godot/match-three-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif best_move().is_empty():\n\t\tfill()"
+          },
+          "caption": [
+            "exchange changes only kinds, and then back again. Nobody sees it. If nothing was found, the board is filled anew."
+          ]
+        },
+        {
+          "action": "Run the scene, and play for a while.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/match-three-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How many swaps are there on a board of seven by seven? Count the neighbors to the right and below.",
+      "mistakes": [
+        {
+          "problem": "The board changes while I look at it.",
+          "fix": "exchange has to be called two times, also when a row was found."
+        },
+        {
+          "problem": "The new board has no swap either.",
+          "fix": "fill asks again at its end, and calls itself."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does best_move change only kinds, and no pictures?",
+      "options": [
+        "It only thinks, and nobody should see it",
+        "Pictures cannot be swapped",
+        "So that the player learns something"
+      ],
+      "correct": 0,
+      "explanation": "This is the advantage of keeping list and picture apart.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find best_move?",
+      "options": [
+        "Script ▸ grass.gd ▸ _ready",
+        "Script ▸ board.gd ▸ best_move",
+        "Scene ▸ Path"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ board.gd ▸ best_move. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Try each swap in kinds only, count the rows, and take it back.",
+        "If nothing was found, fill the board anew.",
+        "Run the scene, and play for a while."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Try each swap in kinds only, count the rows, and take it back. 2. If nothing was found, fill the board anew. 3. Run the scene, and play for a while.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/match-three-in-godot-7-s1.zip"
+}

@@ -63,6 +63,15 @@ const courses: {
   { course: "roblox-studio-starter", engine: "Roblox Studio", lessons: 8 },
   { course: "3d-adventure-in-godot", engine: "Godot", lessons: 8, pro: true },
   { course: "tower-defense-in-godot", engine: "Godot", lessons: 8, pro: true },
+  { course: "match-three-in-godot", engine: "Godot", lessons: 8, pro: true },
+  { course: "fishing-game-in-godot", engine: "Godot", lessons: 8, pro: true },
+  {
+    course: "point-and-click-adventure-in-godot",
+    engine: "Godot",
+    lessons: 8,
+    pro: true,
+  },
+  { course: "endless-runner-in-godot", engine: "Godot", lessons: 8, pro: true },
   { course: "rhythm-game-in-godot", engine: "Godot", lessons: 8, pro: true },
   {
     course: "dialogue-and-quests-in-godot",

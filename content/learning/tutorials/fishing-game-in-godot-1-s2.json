@@ -1,0 +1,140 @@
+{
+  "id": "fishing-game-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Throw the Line: A line on the water",
+  "parent": "fishing-game-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Let the bobber float, and draw the line.",
+    "why": "Waiting is the heart of fishing. So the picture has to be beautiful when nothing happens.",
+    "result": "A soft curve, and small waves.",
+    "image": "/learning/tasks/fishing-game-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "draw_polyline",
+      "breadcrumb": [["Script", "main.gd", "_draw"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/fishing-game-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/beziers_and_curves.html",
+      "highlight": [
+        {
+          "label": "Up and down with the waves",
+          "box": [23.83, 46.53, 42.73, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When the bobber reaches the water, change the state to WAITING. There it goes up and down with a sine.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/fishing-game-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif $Bobber.position.y >= WATER:\n\t\t\t\tstate = State.WAITING\n\t\tState.WAITING:\n\t\t\t$Bobber.position.y = WATER + sin(time * 3.0) * 3.0"
+          },
+          "highlight": [
+            {
+              "label": "Up and down with the waves",
+              "box": [23.83, 46.53, 42.73, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Draw a curve from the rod to the bobber. Its middle point hangs lower.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/fishing-game-in-godot-1-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\t# The line hangs a little, and is tight while something pulls.\n\tvar deep := 40.0\n\tvar middle: Vector2 = (TIP + $Bobber.position) / 2 + Vector2(0, deep)\n\tvar points := PackedVector2Array()\n\tfor i in 17:\n\t\tvar part := i / 16.0\n\t\tpoints.append(TIP.lerp(middle, part).lerp(middle.lerp($Bobber.position, part), part))\n\tdraw_polyline(points, Color.WHITE, 2.0)"
+          },
+          "highlight": [
+            {
+              "label": "The line",
+              "box": [23.83, 63.19, 63.67, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, throw, and bring it back.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/fishing-game-in-godot-1-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 150 instead of 40 for deep. What does the line tell you now?",
+      "mistakes": [
+        {
+          "problem": "The line stays where it was.",
+          "fix": "Call queue_redraw in each step."
+        },
+        {
+          "problem": "The bobber jumps when it lands.",
+          "fix": "The sine begins somewhere. Set time to 0 if it bothers you."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A curve is made of 17 points. What would change with 3 points?",
+      "options": [
+        "You would see a corner in the line",
+        "The line would be shorter",
+        "The line would be thinner"
+      ],
+      "correct": 0,
+      "explanation": "Between the points, the line is straight.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find draw_polyline?",
+      "options": [
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer",
+        "Script ▸ main.gd ▸ _draw",
+        "Script ▸ settings.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _draw. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When the bobber reaches the water, change the state to WAITING. There it goes up and down with a sine.",
+        "Draw a curve from the rod to the bobber. Its middle point hangs lower.",
+        "Run the scene, throw, and bring it back."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When the bobber reaches the water, change the state to WAITING. There it goes up and down with a sine. 2. Draw a curve from the rod to the bobber. Its middle point hangs lower. 3. Run the scene, throw, and bring it back.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/fishing-game-in-godot-1-s2.zip"
+}
