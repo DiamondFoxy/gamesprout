@@ -1,0 +1,137 @@
+{
+  "id": "pinball-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Flippers: Three balls",
+  "parent": "pinball-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Count lost balls, and lay the next one into the lane.",
+    "why": "Three tries are a whole story: one to look, one to learn, and one for which your heart beats faster.",
+    "result": "Balls: 2",
+    "image": "/learning/tasks/pinball-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "lose",
+      "breadcrumb": [["Script", "main.gd", "lose"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_node.html",
+      "highlight": [
+        {
+          "label": "One ball less",
+          "box": [23.83, 33.19, 31.88, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In each step, look whether a ball has fallen out at the bottom.",
+          "where": "Script ▸ main.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/pinball-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif ball.position.y > 575.0:\n\t\t\tlose(ball)"
+          },
+          "highlight": [
+            {
+              "label": "One ball less",
+              "box": [23.83, 33.19, 31.88, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Write lose. It removes the ball, and brings the next one, or ends the game.",
+          "where": "Script ▸ main.gd ▸ lose",
+          "image": "/learning/photo/godot/pinball-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func lose(ball: Ball):\n\t$Balls.remove_child(ball)\n\tball.queue_free()\n\tballs -= 1\n\tif balls > 0:\n\t\tnew_ball(START)\n\telse:\n\t\tsay(\"The night is over. Enter: again\")"
+          },
+          "caption": [
+            "remove_child takes it out at once. queue_free alone would wait, and the ball could be counted twice."
+          ]
+        },
+        {
+          "action": "Run the scene, and lose three balls.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 5 for balls. Is each of them still important to you?",
+      "mistakes": [
+        {
+          "problem": "One ball costs two lives.",
+          "fix": "Take it out at once with remove_child. queue_free waits until the end of the picture."
+        },
+        {
+          "problem": "Enter also works in the middle of the game.",
+          "fix": "Ask whether balls is 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the line at 575, and not at 540?",
+      "options": [
+        "The ball should be out of sight first",
+        "The window is 575 high",
+        "The flippers reach down to there"
+      ],
+      "correct": 0,
+      "explanation": "Then nobody sees it disappear.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find lose?",
+      "options": [
+        "Script ▸ main.gd ▸ lose",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer",
+        "Script ▸ settings.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ lose. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In each step, look whether a ball has fallen out at the bottom.",
+        "Write lose. It removes the ball, and brings the next one, or ends the game.",
+        "Run the scene, and lose three balls."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In each step, look whether a ball has fallen out at the bottom. 2. Write lose. It removes the ball, and brings the next one, or ends the game. 3. Run the scene, and lose three balls.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-2-s2.zip"
+}

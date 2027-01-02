@@ -1,0 +1,137 @@
+{
+  "id": "pinball-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Mushrooms: Ten points",
+  "parent": "pinball-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Give points for each mushroom.",
+    "why": "The same table, and one number in the corner. Suddenly you do not want to stop any more.",
+    "result": "10, 20, 30 …",
+    "image": "/learning/tasks/pinball-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "touched",
+      "breadcrumb": [["Script", "bumper.gd", "touched"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "Ten points each",
+          "box": [23.83, 46.53, 30.55, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In bumper.gd, declare the signal touched, and send it at the end of hit.",
+          "where": "Script ▸ bumper.gd ▸ touched",
+          "image": "/learning/photo/godot/pinball-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "signal touched"
+          },
+          "highlight": [
+            {
+              "label": "Ten points each",
+              "box": [23.83, 46.53, 30.55, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, connect all mushrooms with add. bind gives the number of points to it.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/pinball-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor bumper in $Bumpers.get_children():\n\t\tbumper.touched.connect(add.bind(10))"
+          },
+          "caption": [
+            "bind puts the ten into the connection. The mushroom does not know how much it is worth."
+          ]
+        },
+        {
+          "action": "Run the scene, and collect 200 points.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should the mushroom in the middle be worth more? How do you write this?",
+      "mistakes": [
+        {
+          "problem": "All mushrooms give points, and one does not.",
+          "fix": "Look whether it is a child of Bumpers. The loop only finds those."
+        },
+        {
+          "problem": "An error: too many arguments.",
+          "fix": "The signal sends nothing itself. Only the number from bind arrives."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does add.bind(10) make?",
+      "options": [
+        "A call of add that already knows the 10",
+        "Ten calls of add",
+        "A button for the key 10"
+      ],
+      "correct": 0,
+      "explanation": "The signal only has to call it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find touched?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ distances",
+        "Script ▸ dungeon.gd ▸ pick",
+        "Script ▸ bumper.gd ▸ touched"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ bumper.gd ▸ touched. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In bumper.gd, declare the signal touched, and send it at the end of hit.",
+        "In main.gd, connect all mushrooms with add. bind gives the number of points to it.",
+        "Run the scene, and collect 200 points."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In bumper.gd, declare the signal touched, and send it at the end of hit. 2. In main.gd, connect all mushrooms with add. bind gives the number of points to it. 3. Run the scene, and collect 200 points.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-3-s2.zip"
+}

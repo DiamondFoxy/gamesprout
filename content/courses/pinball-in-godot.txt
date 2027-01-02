@@ -1,0 +1,56 @@
+intro: Kuno, a hedgehog, rolls up into a ball and bounces through a garden at night. In this course, you build a whole pinball table in Godot: walls out of points, a spring, two flippers, mushrooms that throw the ball away, falling leaves, a turning wheel, a burrow, goals, three balls at once, and a list of the best nights.
+learn: Work with real physics, and keep it under control | Choose the right kind of body for each thing | Connect many things with one function | Give a goal to each shot | Forgive bad luck, and limit tricks | Measure whether a game is fair
+need: Godot 4.3 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have used functions and signals
+# A ball that stays | 1-2 | flowchart | physics-engine, rigidbody, collision
+what: Lines of points become walls. A spring shoots the ball, and two flippers keep it in the game.
+when: Begin with an empty table. If flipping alone is fun, everything else will be, too.
+how: Build walls out of capsules. Let the flippers be AnimatableBody2D. Count the physics 240 times in a second.
+stuck: The ball goes through a flipper? Look at the physics steps in a second. It rolls back into the lane? Turn the gate around.
+fast: A new wall is one line of points.
+sum: Round ends catch nothing | Who pushes has to move as a body | Fast things need small steps
+work: Let a marble roll down a book. At which angle does it get too fast for your finger?
+# Things to hit | 3-4 | core-loop | event, feedback, signal
+what: Mushrooms push the ball away and give points. Leaves fall, and lanes at the top light up.
+when: Add the next thing when people can keep the ball in the game for twenty seconds.
+how: Let the ball call hit. Send a signal for points. Change shapes a moment later.
+stuck: An error during a collision? Use set_deferred. A leaf gives points twice? Ask first whether it is down.
+fast: A fourth mushroom is a copy in the scene.
+sum: Who is hit decides | Signals bring points home | A full set is worth more
+work: Draw a table on paper, with five things to hit. Which path does the ball take between them?
+# Surprises and mercy | 5-6 | decision-tree | tween, multiplier, balancing
+what: A wheel turns, a burrow keeps the ball, and a push may save it. Who loses at once gets the ball back.
+when: Add mercy when people say that it was not their fault.
+how: Freeze the ball while the burrow has it. Let pushes be forgotten with time. Count nine safe seconds.
+stuck: The ball falls into the burrow again at once? Throw it out with a speed. The table always sleeps? Set the tilt back.
+fast: Nine safe seconds are one number.
+sum: A pause is part of the speed | A trick needs a limit | Bad luck should not end a turn
+work: Watch somebody play. When do they blame themselves, and when do they blame the game?
+# A reason to aim | 7-8 | difficulty-curve | quest, save-system, playtest
+what: Goals lead from one thing to the next, and then the whole family comes. A list keeps the best nights, and the game measures itself.
+when: Add goals when people only hit the ball away, and do not aim.
+how: Write goals as rows. Lose a life only with the last ball. Count how long each ball stays.
+stuck: A ball lies still? Push it after two seconds. The list has the worst one first? Turn it around.
+fast: A new goal is one row.
+sum: A goal turns luck into skill | Three balls are a party | Measure, and then change
+work: Let three people play three games each. How long does a ball stay with each of them?
+? You want to add another wall. What do you change? | The list of points | The picture of the garden | The script of the ball | add_wall does the rest. | 1
+? Why does a capsule make a better wall than a rectangle here? | Its ends are round, so nothing gets caught | It is stronger than a rectangle | Only capsules can be seen | Corners are where balls get stuck. | 1
+? A fast ball sometimes flies through a flipper. What helps most? | More physics steps in a second | A larger picture of the flipper | A lighter color | Then it moves less in each step. | 2
+? You move a flipper as a StaticBody2D. What will be missing? | It does not push the ball | It becomes invisible while it turns | It does not turn | An AnimatableBody2D passes its movement on. | 2
+? A new flower should sing when the ball hits it. What does it need? | A function with the name hit | A change in the script of the ball | A place beside the flippers | The ball calls it by itself. | 3
+? Mushrooms send a signal, and do not change the score themselves. What is this good for? | They also work in another game | They are drawn before the ball | The score gets larger this way | They know nothing about points. | 3
+? Godot complains that a shape cannot be changed now. What do you do? | Change it a moment later | Delete the shape for ever | Ignore it, and go on playing | set_deferred does it. | 4
+? All three leaves are down. Why do they come back after a short time? | So that there is something to aim at again | So that nobody sees that they were gone | Because Godot resets every shape | A table has to last a whole night. | 4
+? The wheel turns longer after a fast ball. Which number decides this? | The speed of the ball when it comes in | The score of the player at this moment | The number of balls that are left | So a good shot is worth more. | 5
+? The burrow holds the ball for a second. What does this do for players? | They can breathe and plan | They lose points | They get bored at once | Fast games need pauses, too. | 5
+? People push the table all the time. What is missing? | A limit, and something to lose | A stronger push | A second key for pushing | Four quick pushes put the flippers to sleep. | 6
+? The ball is lost one second after the start. What is fair? | To give it back for free | To take away points as well | To make the flippers shorter | Nobody could have done anything. | 6
+? Players hit the ball anywhere. How do you teach them to aim? | With a goal that names one thing | With a faster ball for everybody | With more mushrooms in the middle | “Knock down 3 leaves.” | 7
+? Three balls are rolling, and one falls out. What should happen? | Nothing, the other two roll on | One life is lost, as always | The game is over | Only the last one counts. | 7
+? Your list shows the smallest number at the top. What did you forget? | reverse | append | slice | sort begins with the smallest. | 8
+? On average, a ball stays for six seconds. What do you try first? | To make the gap between the flippers smaller | To add a longer list of best nights | To give more points for the leaves | Then look at the number again. | 8
+project: Your own table | pinball-in-godot-8-s2
+brief: Build a pinball table about a place that you like: a kitchen, a harbor, or the inside of a clock. Everything on it should have a reason to be there. Let three people play, and change one thing because of the seconds that you have measured.
+must: Walls out of lines of points | A spring whose strength you can choose | Two flippers that never let the ball through | Three things that push the ball away | A set of targets that is worth more together | Something that turns, and something that holds the ball | A limit for pushing the table | Mercy right after the start | Four goals, and a party at the end | A list of the best nights, and one change because of your measurement
+extra: A third flipper higher up | A ramp to a second floor | A table for one hand only

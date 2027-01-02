@@ -770,6 +770,52 @@ func act(op: Array):
 			if order.parse(RegEx.create_from_string("\\$([\\w/]+)").sub(op[1], "get_node('$1')", true)) != OK: broken = "cannot read: " + op[1]
 			else: order.execute([], get_tree().current_scene, false)
 			if order.has_execute_failed(): broken = "cannot do: " + op[1]
+		"pinball": # Plays pinball with the keys for so many seconds: presses the spring, and flips when a ball comes near.
+			var stop_at := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var until := {"Left": 0, "Right": 0}
+			var spring := 0
+			while Time.get_ticks_msec() < stop_at:
+				var now := Time.get_ticks_msec()
+				var waiting := false
+				for ball: Node2D in get_tree().current_scene.get_node("Balls").get_children():
+					var p := ball.position
+					if p.x > 645 and p.y > 450: waiting = true
+					elif p.y > 440 and p.y < 500 and ball.linear_velocity.y > -50:
+						if p.x > 395 and p.x < 465: until.Left = now + 160
+						elif p.x >= 465 and p.x < 535: until.Right = now + 160
+				for k: String in until: if (now < until[k]) != is_down(k): press(k, now < until[k])
+				if not waiting: spring = now
+				var hold_it := waiting and now - spring > 300 and now - spring < 1150
+				if hold_it != is_down("Space"): press("Space", hold_it)
+				if now - spring > 2400: spring = now
+				await get_tree().process_frame
+			for k in ["Left", "Right", "Space"]: if is_down(k): press(k, false)
+		"mail": # Types for the night mail: w2 finishes two words, 5 types five right keys, x a wrong one.
+			for word: String in op[1].split(" "):
+				var todo := 1 if word == "x" else 999 if word.begins_with("w") else int(word)
+				var goal: int = int(word.trim_prefix("w")) if word.begins_with("w") else 0
+				var until := Time.get_ticks_msec() + 25000
+				while todo > 0 and Time.get_ticks_msec() < until:
+					var scene := get_tree().current_scene
+					var best = scene.get("target")
+					if best == null:
+						for one: Node2D in scene.get_node("Letters").get_children(): if best == null or one.position.y > best.position.y: best = one
+					if best == null or best.position.y < 20:
+						await get_tree().process_frame
+						continue
+					var right: String = best.next_key()
+					var last: bool = best.typed == best.word.length() - 1
+					var e := InputEventKey.new()
+					e.unicode = ("q" if right != "q" else "p").unicode_at(0) if word == "x" else right.unicode_at(0)
+					e.keycode = KEY_SPACE if right == " " else OS.find_keycode_from_string(char(e.unicode).to_upper())
+					for down in [true, false]:
+						var press_it := e.duplicate(); press_it.pressed = down
+						Input.parse_input_event(press_it)
+					todo -= 1
+					if last and word != "x" and goal > 0:
+						goal -= 1
+						if goal == 0: todo = 0
+					await wait(0.17)
 		"prowl": # Walks as the raccoon through the museum, one word after the other: a cell such as 3,4 (~3,4 sneaks), 1.5s waits, and others are keys.
 			var thief: Node2D = get_tree().current_scene.get_node("Fips")
 			for word: String in op[1].split(" "):

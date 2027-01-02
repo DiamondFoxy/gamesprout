@@ -1,0 +1,133 @@
+{
+  "id": "pinball-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Leaves and Lanes: Three leaves",
+  "parent": "pinball-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let leaves fall when they are hit, and reward the whole set.",
+    "why": "Two are down, and one is still hanging there. You have forgotten everything else. There is only this one leaf.",
+    "result": "“All leaves!”",
+    "image": "/learning/tasks/pinball-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "set_deferred",
+      "breadcrumb": [["Script", "leaf.gd", "set_down"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_object.html",
+      "highlight": [
+        {
+          "label": "A moment later",
+          "box": [23.83, 56.53, 58.98, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In leaf.gd, remember whether it is down, and switch off its shape a moment later.",
+          "where": "Script ▸ leaf.gd ▸ set_down",
+          "image": "/learning/photo/godot/pinball-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func set_down(value: bool):\n\tdown = value\n\tvisible = not down\n\t# In the middle of a collision, shapes cannot be changed. So do it a moment later.\n\t$Shape.set_deferred(\"disabled\", down)"
+          },
+          "highlight": [
+            {
+              "label": "A moment later",
+              "box": [23.83, 56.53, 58.98, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write check_leaves. all asks each of them.",
+          "where": "Script ▸ main.gd ▸ check_leaves",
+          "image": "/learning/photo/godot/pinball-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func check_leaves():\n\tadd(50)\n\tif $Leaves.get_children().all(func(leaf): return leaf.down):\n\t\tsay(\"All leaves!\")\n\t\tadd(500)\n\t\tawait get_tree().create_timer(0.8).timeout\n\t\tfor leaf in $Leaves.get_children():\n\t\t\tleaf.set_down(false)"
+          },
+          "caption": [
+            "In the middle of a collision, Godot does not let you change shapes. set_deferred waits until it is over."
+          ]
+        },
+        {
+          "action": "Run the scene, and aim at the left wall.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the leaves come back after ten seconds, even if one is still hanging. What changes?",
+      "mistakes": [
+        {
+          "problem": "An error: “Can't change this state while flushing queries.”",
+          "fix": "Use set_deferred for the shape. The collision has to be over first."
+        },
+        {
+          "problem": "An invisible leaf stops the ball.",
+          "fix": "Hiding the picture does not switch off the shape."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "One leaf gives 50, and all three give 500 more. How much is the whole set?",
+      "options": ["650", "500", "550"],
+      "correct": 0,
+      "explanation": "3 x 50 + 500.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find set_deferred?",
+      "options": [
+        "Script ▸ tower.gd ▸ find_target",
+        "Script ▸ main.gd ▸ cell_of",
+        "Script ▸ leaf.gd ▸ set_down"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ leaf.gd ▸ set_down. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In leaf.gd, remember whether it is down, and switch off its shape a moment later.",
+        "In main.gd, write check_leaves. all asks each of them.",
+        "Run the scene, and aim at the left wall."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In leaf.gd, remember whether it is down, and switch off its shape a moment later. 2. In main.gd, write check_leaves. all asks each of them. 3. Run the scene, and aim at the left wall.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-4-s1.zip"
+}

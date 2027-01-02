@@ -1,0 +1,133 @@
+{
+  "id": "pinball-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Goals: What now?",
+  "parent": "pinball-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Give players one goal after the other.",
+    "why": "“Knock down 3 leaves.” Now there is a left and a right, a good shot and a bad one. Luck turns into skill.",
+    "result": "2 of 3.",
+    "image": "/learning/tasks/pinball-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Missions",
+      "breadcrumb": [["Script", "missions.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Does it fit to the goal?",
+          "box": [23.83, 16.53, 36.64, 37.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In missions.gd, write each goal as a row: text, kind, number and points.",
+          "where": "Script ▸ missions.gd ▸ ALL",
+          "image": "/learning/photo/godot/pinball-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t{\"text\": \"Wake up 8 mushrooms\", \"kind\": \"mushroom\", \"number\": 8, \"points\": 1000},\n\t{\"text\": \"Knock down 3 leaves\", \"kind\": \"leaf\", \"number\": 3, \"points\": 2000},\n\t{\"text\": \"Turn the wheel 15 times\", \"kind\": \"wheel\", \"number\": 15, \"points\": 3000},\n\t{\"text\": \"Visit the burrow\", \"kind\": \"burrow\", \"number\": 1, \"points\": 5000},"
+          },
+          "highlight": [
+            {
+              "label": "Does it fit to the goal?",
+              "box": [23.83, 16.53, 36.64, 37.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, connect everything with event. It gives points, and looks whether it fits to the goal.",
+          "where": "Script ▸ main.gd ▸ event",
+          "image": "/learning/photo/godot/pinball-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func event(kind: String, sum: int):\n\tadd(sum)\n\tvar now: Dictionary = Missions.ALL[mission]\n\tif kind != now.kind:\n\t\treturn\n\tdone += 1\n\tif done == now.number:\n\t\tdone = 0\n\t\tmission = (mission + 1) % Missions.ALL.size()\n\t\tsay(\"Well done! +%d\" % (now.points * times))\n\t\tadd(now.points)"
+          },
+          "caption": [
+            "Everything on the table calls event now, with its name. So goals are only rows in a list."
+          ]
+        },
+        {
+          "action": "Run the scene, and reach the first goal.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a goal for the lanes at the top. Which two lines do you need?",
+      "mistakes": [
+        {
+          "problem": "The number never grows.",
+          "fix": "The names have to be the same in missions.gd and in _ready, letter by letter."
+        },
+        {
+          "problem": "After the last goal, there is an error.",
+          "fix": "% begins again at 0 when the list is over."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "There are four goals, and mission is 3. What is (mission + 1) % 4?",
+      "options": ["0", "4", "1"],
+      "correct": 0,
+      "explanation": "After the last one, the first one comes again.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Missions?",
+      "options": [
+        "Script ▸ maps.gd",
+        "Script ▸ missions.gd",
+        "Inspector ▸ Distance Fade"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ missions.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In missions.gd, write each goal as a row: text, kind, number and points.",
+        "In main.gd, connect everything with event. It gives points, and looks whether it fits to the goal.",
+        "Run the scene, and reach the first goal."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In missions.gd, write each goal as a row: text, kind, number and points. 2. In main.gd, connect everything with event. It gives points, and looks whether it fits to the goal. 3. Run the scene, and reach the first goal.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-7-s1.zip"
+}

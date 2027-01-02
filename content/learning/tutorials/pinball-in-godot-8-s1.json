@@ -1,0 +1,137 @@
+{
+  "id": "pinball-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Best Nights: The five best nights",
+  "parent": "pinball-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Save the best points, and show them in order.",
+    "why": "Yesterday, you had 20,500. It stands there, and looks at you. One more game, only one!",
+    "result": "1.  20500",
+    "image": "/learning/tasks/pinball-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "best",
+      "breadcrumb": [["Script", "main.gd", "game_over"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "In order, and only five",
+          "box": [23.83, 49.86, 18.98, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Load the list, add this night, sort it, and keep the first five.",
+          "where": "Script ▸ main.gd ▸ game_over",
+          "image": "/learning/photo/godot/pinball-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar best := []\n\tif FileAccess.file_exists(FILE):\n\t\tbest = JSON.parse_string(FileAccess.get_file_as_string(FILE))\n\tbest.append(score)\n\tbest.sort()\n\tbest.reverse()\n\tbest = best.slice(0, 5)"
+          },
+          "highlight": [
+            {
+              "label": "In order, and only five",
+              "box": [23.83, 49.86, 18.98, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Save it as JSON, and write it line by line.",
+          "where": "Script ▸ main.gd ▸ game_over",
+          "image": "/learning/photo/godot/pinball-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify(best))\n\t$End/Words.text = \"The night is over\\n\\n\"\n\tfor i in best.size():\n\t\t$End/Words.text += \"%d.  %d\\n\" % [i + 1, best[i]]"
+          },
+          "caption": [
+            "sort begins with the smallest one. reverse turns the list around, and slice cuts off the rest."
+          ]
+        },
+        {
+          "action": "Run the scene, and play two nights.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Mark the line of this night, so that people find themselves.",
+      "mistakes": [
+        {
+          "problem": "The list begins with the worst one.",
+          "fix": "sort puts the smallest one first. Call reverse after it."
+        },
+        {
+          "problem": "The list is always empty.",
+          "fix": "Look for the file before you read it, and write it after you have sorted."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The list has five numbers, and yours is the smallest of six. What happens?",
+      "options": [
+        "slice cuts it off",
+        "It replaces the best one",
+        "The list gets six lines"
+      ],
+      "correct": 0,
+      "explanation": "Only the first five stay.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find best?",
+      "options": [
+        "Script ▸ main.gd ▸ game_over",
+        "Script ▸ solver.gd ▸ solve",
+        "Script ▸ main.gd ▸ measure"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ game_over. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Load the list, add this night, sort it, and keep the first five.",
+        "Save it as JSON, and write it line by line.",
+        "Run the scene, and play two nights."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Load the list, add this night, sort it, and keep the first five. 2. Save it as JSON, and write it line by line. 3. Run the scene, and play two nights.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-8-s1.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "pinball-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Mushrooms: Mushrooms",
+  "parent": "pinball-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Let three mushrooms throw the ball away.",
+    "why": "Ping, ping, ping! The ball jumps between the red heads, and you do not have to do anything but watch with your mouth open.",
+    "result": "A mushroom that grows for a moment.",
+    "image": "/learning/tasks/pinball-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "hit",
+      "breadcrumb": [["Script", "bumper.gd", "hit"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html",
+      "highlight": [
+        {
+          "label": "Away from its middle",
+          "box": [23.83, 26.53, 61.64, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at ball.gd, which is finished already. It calls hit for everything that has this function.",
+          "where": "Script ▸ ball.gd ▸ touch",
+          "image": "/learning/photo/godot/pinball-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func touch(body):\n\tif body.has_method(\"hit\"):\n\t\tbody.hit(self)"
+          },
+          "highlight": [
+            {
+              "label": "Away from its middle",
+              "box": [23.83, 26.53, 61.64, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In bumper.gd, write hit. It pushes the ball away from the middle of the mushroom.",
+          "where": "Script ▸ bumper.gd ▸ hit",
+          "image": "/learning/photo/godot/pinball-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hit(ball: Ball):\n\tball.apply_central_impulse(global_position.direction_to(ball.global_position) * 260.0)\n\t$Picture.scale = Vector2(1.25, 1.25)\n\tcreate_tween().tween_property($Picture, \"scale\", Vector2.ONE, 0.18)"
+          },
+          "caption": [
+            "The ball calls hit when it touches something that has this function. So it does not have to know any mushrooms."
+          ]
+        },
+        {
+          "action": "Run the scene, and shoot into the mushrooms.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 900 instead of 260. How long do you like this table?",
+      "mistakes": [
+        {
+          "problem": "The ball does not notice anything.",
+          "fix": "Contact Monitor has to be on for the ball, and Max Contacts Reported more than 0."
+        },
+        {
+          "problem": "The ball gets faster and faster.",
+          "fix": "limit_length in ball.gd keeps it at 1300."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The ball is above the mushroom. Where does direction_to point?",
+      "options": ["Up", "Down", "To the flippers"],
+      "correct": 0,
+      "explanation": "From the mushroom to the ball.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find hit?",
+      "options": [
+        "Script ▸ dungeon.gd ▸ dig_corridors",
+        "Script ▸ dungeon.gd ▸ distances",
+        "Script ▸ bumper.gd ▸ hit"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ bumper.gd ▸ hit. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at ball.gd, which is finished already. It calls hit for everything that has this function.",
+        "In bumper.gd, write hit. It pushes the ball away from the middle of the mushroom.",
+        "Run the scene, and shoot into the mushrooms."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at ball.gd, which is finished already. It calls hit for everything that has this function. 2. In bumper.gd, write hit. It pushes the ball away from the middle of the mushroom. 3. Run the scene, and shoot into the mushrooms.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-3-s1.zip"
+}

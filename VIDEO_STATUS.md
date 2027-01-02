@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 1076  |
-| Recorded task videos                             | 1052  |
-| Checked task videos                              | 1052  |
+| Tasks                                            | 1092  |
+| Recorded task videos                             | 1068  |
+| Checked task videos                              | 1068  |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -1066,6 +1066,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `idle-game-in-godot-7-s2`: Stars: A falling star (49 s)
 - `idle-game-in-godot-8-s1`: Quiet and Honest: A quiet guest (40 s)
 - `idle-game-in-godot-8-s2`: Quiet and Honest: Where is it boring? (61 s)
+- `pinball-in-godot-1-s1`: A Table and a Spring: A table out of points (94 s)
+- `pinball-in-godot-1-s2`: A Table and a Spring: The spring (51 s)
+- `pinball-in-godot-2-s1`: Flippers: Two flippers (48 s)
+- `pinball-in-godot-2-s2`: Flippers: Three balls (49 s)
+- `pinball-in-godot-3-s1`: Mushrooms: Mushrooms (43 s)
+- `pinball-in-godot-3-s2`: Mushrooms: Ten points (55 s)
+- `pinball-in-godot-4-s1`: Leaves and Lanes: Three leaves (60 s)
+- `pinball-in-godot-4-s2`: Leaves and Lanes: Three ways at the top (81 s)
+- `pinball-in-godot-5-s1`: Wheel and Burrow: The wheel (72 s)
+- `pinball-in-godot-5-s2`: Wheel and Burrow: The burrow (54 s)
+- `pinball-in-godot-6-s1`: Push and Mercy: Push the table (66 s)
+- `pinball-in-godot-6-s2`: Push and Mercy: Once more, for free (34 s)
+- `pinball-in-godot-7-s1`: Goals: What now? (83 s)
+- `pinball-in-godot-7-s2`: Goals: The whole family (54 s)
+- `pinball-in-godot-8-s1`: Best Nights: The five best nights (50 s)
+- `pinball-in-godot-8-s2`: Best Nights: Is it fair? (64 s)
 
 ## Recorded, but not complete
 

@@ -1,0 +1,137 @@
+{
+  "id": "pinball-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Wheel and Burrow: The wheel",
+  "parent": "pinball-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Let a board turn when the ball flies through it.",
+    "why": "Trrrrr! The faster your shot was, the longer it sings. It is the best sound of each arcade, also when you only hear it in your head.",
+    "result": "A blue board that turns.",
+    "image": "/learning/tasks/pinball-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "wheel",
+      "breadcrumb": [["Script", "wheel.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "A turn in two dimensions",
+          "box": [23.83, 73.19, 46.41, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In wheel.gd, take over the speed of the ball, and let it get less with time.",
+          "where": "Script ▸ wheel.gd ▸ _process",
+          "image": "/learning/photo/godot/pinball-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar before := int(turn / PI)\n\tturn += speed * delta\n\tspeed = move_toward(speed, 0.0, 18.0 * delta)\n\tif int(turn / PI) > before: # Half a turn\n\t\ttouched.emit()"
+          },
+          "highlight": [
+            {
+              "label": "A turn in two dimensions",
+              "box": [23.83, 73.19, 46.41, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Draw a rectangle, whose height follows sin. In table.gd, add the wall beside it, and in main.gd, connect it.",
+          "where": "Script ▸ wheel.gd ▸ _draw",
+          "image": "/learning/photo/godot/pinball-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\t# From the side, a turning board becomes thinner and thicker.\n\tvar high := 3.0 + 14.0 * absf(sin(turn))\n\tdraw_rect(Rect2(-28, -high / 2.0, 56, high), Color(\"7ad0e0\"))"
+          },
+          "caption": [
+            "sin makes the board thin and thick again. So it looks as if it were turning, although it is only a rectangle."
+          ]
+        },
+        {
+          "action": "Run the scene, and shoot up at the right.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a soft click for each half turn. How do you make it lower when the wheel gets slower?",
+      "mistakes": [
+        {
+          "problem": "The ball bounces off the wheel.",
+          "fix": "It has to be an Area2D, which only notices things."
+        },
+        {
+          "problem": "It gives hundreds of points in a second.",
+          "fix": "Count half turns, and not pictures. Compare the whole numbers before and after."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "turn goes from 3.0 to 3.3. Is there a point for it?",
+      "options": [
+        "Yes, because PI lies between them",
+        "No, because it is less than 1",
+        "Only with two balls"
+      ],
+      "correct": 0,
+      "explanation": "3.14 is half a turn.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find wheel?",
+      "options": [
+        "Inspector ▸ Range ▸ Layer Min",
+        "Inspector ▸ Material ▸ New CanvasItemMaterial",
+        "Script ▸ wheel.gd ▸ _process"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ wheel.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In wheel.gd, take over the speed of the ball, and let it get less with time.",
+        "Draw a rectangle, whose height follows sin. In table.gd, add the wall beside it, and in main.gd, connect it.",
+        "Run the scene, and shoot up at the right."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In wheel.gd, take over the speed of the ball, and let it get less with time. 2. Draw a rectangle, whose height follows sin. In table.gd, add the wall beside it, and in main.gd, connect it. 3. Run the scene, and shoot up at the right.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-5-s1.zip"
+}

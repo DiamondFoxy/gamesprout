@@ -1,0 +1,133 @@
+{
+  "id": "pinball-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Push and Mercy: Push the table",
+  "parent": "pinball-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Let players push the table, but not too often.",
+    "why": "Everybody does it, and everybody feels a bit guilty. A game that knows this has understood people.",
+    "result": "“Too wild! The flippers are asleep.”",
+    "image": "/learning/tasks/pinball-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "push_table",
+      "breadcrumb": [["Script", "main.gd", "push_table"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "More than three are too many",
+          "box": [23.83, 36.53, 48.83, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "With Up, push all balls a little, and let the table jump.",
+          "where": "Script ▸ main.gd ▸ push_table",
+          "image": "/learning/photo/godot/pinball-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func push_table():\n\tnudges += 1.0\n\tfor ball in $Balls.get_children():\n\t\tball.apply_central_impulse(Vector2(randf_range(-90, 90), -130))\n\tposition = Vector2(0, -7)\n\tcreate_tween().tween_property(self, \"position\", Vector2.ZERO, 0.2)"
+          },
+          "highlight": [
+            {
+              "label": "More than three are too many",
+              "box": [23.83, 36.53, 48.83, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Count nudges, and let them get less with time. With more than three, switch off both flippers.",
+          "where": "Script ▸ main.gd ▸ set_tilt",
+          "image": "/learning/photo/godot/pinball-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func set_tilt(value: bool):\n\t$Left.off = value\n\t$Right.off = value\n\tif value:\n\t\tsay(\"Too wild! The flippers are asleep.\")"
+          },
+          "caption": [
+            "nudges becomes smaller with time. Only who pushes too often loses the flippers, until the ball is gone."
+          ]
+        },
+        {
+          "action": "Run the scene. Push once, and then five times.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How can you warn people before the last push?",
+      "mistakes": [
+        {
+          "problem": "The flippers sleep for the rest of the night.",
+          "fix": "In lose, call set_tilt(false)."
+        },
+        {
+          "problem": "I can push without an end.",
+          "fix": "0.4 in a second is forgotten. With 4, nobody is ever caught."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "nudges is 2, and 0.4 is forgotten in a second. After how many seconds is it 0?",
+      "options": ["5", "2", "0.8"],
+      "correct": 0,
+      "explanation": "2 divided by 0.4.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find push_table?",
+      "options": [
+        "Script ▸ beat.gd ▸ PATTERN",
+        "Script ▸ main.gd ▸ push_table",
+        "Script ▸ sound.gd ▸ _process"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ push_table. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "With Up, push all balls a little, and let the table jump.",
+        "Count nudges, and let them get less with time. With more than three, switch off both flippers.",
+        "Run the scene. Push once, and then five times."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. With Up, push all balls a little, and let the table jump. 2. Count nudges, and let them get less with time. With more than three, switch off both flippers. 3. Run the scene. Push once, and then five times.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-6-s1.zip"
+}

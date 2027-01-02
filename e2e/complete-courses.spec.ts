@@ -38,6 +38,7 @@ for (const { id, chapters, learn, test: questions, project } of plans)
         "roblox-studio-starter",
         "3d-adventure-in-godot",
         "tower-defense-in-godot",
+        "pinball-in-godot",
         "idle-game-in-godot",
         "stealth-game-in-godot",
         "survivor-game-in-godot",

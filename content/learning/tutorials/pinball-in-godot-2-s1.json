@@ -1,0 +1,133 @@
+{
+  "id": "pinball-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Flippers: Two flippers",
+  "parent": "pinball-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Turn two flippers with the arrow keys, and keep the ball in the game.",
+    "why": "Now the table belongs to you. Two fingers, two boards, and a ball that wants to get away.",
+    "result": "Clack!",
+    "image": "/learning/tasks/pinball-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "flipper",
+      "breadcrumb": [["Script", "flipper.gd", "_physics_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_animatablebody2d.html",
+      "highlight": [
+        {
+          "label": "Up while the key is held",
+          "box": [23.83, 49.86, 44.06, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In flipper.gd, turn to UP while the key is held, and to REST otherwise.",
+          "where": "Script ▸ flipper.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/pinball-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _physics_process(delta):\n\tvar goal := UP if Input.is_key_pressed(key) else REST\n\trotation = move_toward(rotation, goal * side, SPEED * delta)"
+          },
+          "highlight": [
+            {
+              "label": "Up while the key is held",
+              "box": [23.83, 49.86, 44.06, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Select Right in the scene, and look at the inspector. Its key is Right, and side is -1.",
+          "where": "Inspector ▸ Right ▸ Key, Side",
+          "image": "/learning/photo/godot/pinball-in-godot-2-s1-step2.jpg",
+          "caption": [
+            "Both flippers have the same script. In the inspector, the right one has another key, and side is -1."
+          ]
+        },
+        {
+          "action": "Run the scene, and keep the ball in the game for ten seconds.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 5 and then 60 for SPEED. With which one can you aim?",
+      "mistakes": [
+        {
+          "problem": "The ball goes through the flipper.",
+          "fix": "Look at the project settings: Physics ▸ Common ▸ Physics Ticks per Second. This project has 240."
+        },
+        {
+          "problem": "The right flipper turns down.",
+          "fix": "Multiply the goal with side."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the flipper move in _physics_process, and not in _process?",
+      "options": [
+        "The ball is pushed in the steps of the physics",
+        "_process does not know any keys",
+        "It is drawn earlier there"
+      ],
+      "correct": 0,
+      "explanation": "Both have to move in the same rhythm.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find flipper?",
+      "options": [
+        "Script ▸ flipper.gd ▸ _physics_process",
+        "Script ▸ main.gd",
+        "Scene dock ▸ Add Child Node ▸ VideoStreamPlayer"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ flipper.gd ▸ _physics_process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In flipper.gd, turn to UP while the key is held, and to REST otherwise.",
+        "Select Right in the scene, and look at the inspector. Its key is Right, and side is -1.",
+        "Run the scene, and keep the ball in the game for ten seconds."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In flipper.gd, turn to UP while the key is held, and to REST otherwise. 2. Select Right in the scene, and look at the inspector. Its key is Right, and side is -1. 3. Run the scene, and keep the ball in the game for ten seconds.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-2-s1.zip"
+}

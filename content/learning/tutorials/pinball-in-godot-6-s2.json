@@ -1,0 +1,137 @@
+{
+  "id": "pinball-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Push and Mercy: Once more, for free",
+  "parent": "pinball-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Give the ball back when it is lost right after the start.",
+    "why": "The ball shoots up, jumps twice, and falls straight into the gap. Nobody could have done anything. A friendly game knows this.",
+    "result": "“Safe!”",
+    "image": "/learning/tasks/pinball-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "save_time",
+      "breadcrumb": [["Script", "main.gd", "save_time"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasitem.html",
+      "highlight": [
+        {
+          "label": "For free",
+          "box": [23.83, 73.19, 24.45, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When you shoot, set save_time to nine seconds, and count it down.",
+          "where": "Script ▸ main.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/pinball-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tsave_time -= delta\n\t$Saver.visible = save_time > 0.0"
+          },
+          "highlight": [
+            {
+              "label": "For free",
+              "box": [23.83, 73.19, 24.45, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In lose, bring a new ball without taking a life, as long as there is time left.",
+          "where": "Script ▸ main.gd ▸ lose",
+          "image": "/learning/photo/godot/pinball-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif save_time > 0.0:\n\t\tsay(\"Once more, for free!\")\n\t\tnew_ball(START)\n\t\treturn"
+          },
+          "caption": [
+            "The word Safe! shows it. Who knows that they are safe plays more bravely."
+          ]
+        },
+        {
+          "action": "Run the scene, and do not touch the flippers.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should it also work the second time? Write a rule for it.",
+      "mistakes": [
+        {
+          "problem": "I never lose a ball.",
+          "fix": "save_time has to be counted down in each step."
+        },
+        {
+          "problem": "The time is over before I shoot.",
+          "fix": "Set it in shoot, and not when the ball is laid into the lane."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the word Safe! have to be seen?",
+      "options": [
+        "Who knows it plays more bravely",
+        "Otherwise, the time does not run",
+        "So that the ball is easier to see"
+      ],
+      "correct": 0,
+      "explanation": "Mercy that nobody notices does not calm anybody.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find save_time?",
+      "options": [
+        "Script ▸ sound.gd ▸ _process",
+        "Script ▸ main.gd ▸ save_time",
+        "Audio ▸ Master ▸ HighPassFilter"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ save_time. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When you shoot, set save_time to nine seconds, and count it down.",
+        "In lose, bring a new ball without taking a life, as long as there is time left.",
+        "Run the scene, and do not touch the flippers."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When you shoot, set save_time to nine seconds, and count it down. 2. In lose, bring a new ball without taking a life, as long as there is time left. 3. Run the scene, and do not touch the flippers.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-6-s2.zip"
+}

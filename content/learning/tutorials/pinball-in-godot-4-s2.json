@@ -1,0 +1,133 @@
+{
+  "id": "pinball-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Leaves and Lanes: Three ways at the top",
+  "parent": "pinball-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Light up three lanes, and multiply all points.",
+    "why": "The ball falls into one of three gaps, and you hold your breath each time: please, the left one!",
+    "result": "All points x2.",
+    "image": "/learning/tasks/pinball-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and signals, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "times",
+      "breadcrumb": [["Script", "main.gd", "check_lanes"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/pinball-in-godot-4-s2-1.jpg",
+      "notes": "The first mistake was ours. The wheel of the next task touched a wall, and asked the wall for its speed.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area2d.html",
+      "highlight": [
+        {
+          "label": "All three, and up",
+          "box": [23.83, 43.19, 42.73, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In table.gd, add four short walls. In lane.gd, light up when the ball rolls through.",
+          "where": "Script ▸ lane.gd ▸ set_lit",
+          "image": "/learning/photo/godot/pinball-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tbody_entered.connect(func(_ball):\n\t\tset_lit(true)\n\t\ttouched.emit())\n\nfunc set_lit(value: bool):\n\tlit = value\n\tqueue_redraw()"
+          },
+          "highlight": [
+            {
+              "label": "All three, and up",
+              "box": [23.83, 43.19, 42.73, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write check_lanes, and multiply with times in add.",
+          "where": "Script ▸ main.gd ▸ check_lanes",
+          "image": "/learning/photo/godot/pinball-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func check_lanes():\n\tadd(25)\n\tif $Lanes.get_children().all(func(lane): return lane.lit):\n\t\ttimes = mini(times + 1, 5)\n\t\tsay(\"All points x%d\" % times)\n\t\tfor lane in $Lanes.get_children():\n\t\t\tlane.set_lit(false)"
+          },
+          "caption": [
+            "A lane is an Area2D. The ball rolls through it, and is only noticed."
+          ]
+        },
+        {
+          "action": "Run the scene, and light all three.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/pinball-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "On many tables, the flippers move the lights to the left and to the right. Can you build this?",
+      "mistakes": [
+        {
+          "problem": "The lanes light up at the start, without a ball.",
+          "fix": "Areas notice walls, too. Their collision mask has to be the layer of the ball only, which is 2."
+        },
+        {
+          "problem": "times is still 5 with the next ball.",
+          "fix": "Set it back to 1 in lose."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "times is 3. How much is a mushroom worth?",
+      "options": ["30", "10", "13"],
+      "correct": 0,
+      "explanation": "10 x 3.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find times?",
+      "options": [
+        "Script ▸ main.gd ▸ cell_of",
+        "Script ▸ main.gd ▸ start_wave",
+        "Script ▸ main.gd ▸ check_lanes"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ check_lanes. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In table.gd, add four short walls. In lane.gd, light up when the ball rolls through.",
+        "In main.gd, write check_lanes, and multiply with times in add.",
+        "Run the scene, and light all three."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In table.gd, add four short walls. In lane.gd, light up when the ball rolls through. 2. In main.gd, write check_lanes, and multiply with times in add. 3. Run the scene, and light all three.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/pinball-in-godot-4-s2.zip"
+}
