@@ -1,5 +1,7 @@
 import {
   copyFileSync,
+  linkSync,
+  rmSync,
   existsSync,
   globSync,
   mkdirSync,
@@ -39,7 +41,13 @@ function run(executable, args) {
 function copy(file, name) {
   mkdirSync(output, { recursive: true });
   const target = join(output, name ?? basename(file));
-  copyFileSync(file, target);
+  // The files are too large to keep them twice.
+  rmSync(target, { force: true });
+  try {
+    linkSync(file, target);
+  } catch {
+    copyFileSync(file, target);
+  }
   console.log(target);
 }
 function copyWithSignature(source, name) {

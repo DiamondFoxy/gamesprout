@@ -1,6 +1,32 @@
 # Changelog
 
-## Unreleased
+## 0.9.14
+
+New:
+
+- 45 more complete courses, 70 in all, with 1,164 videos of whole tasks. The videos have English and Arabic subtitles and the words as text.
+- 26 courses in Godot, each around one small game. New are, for example: 2D Platformer, 3D Adventure, Tower Defense, Racing, Card Game, Farming, Rhythm, Endless Runner, Fishing, Match Three, Turn-Based Tactics, Stealth, Pinball, Falling Sand, Cooking, Factory and Snake.
+- The starters for Unity, Roblox Studio, GameMaker and Clickteam Fusion are new, and still free. Each has 8 lessons with 16 tasks around one game. There is also a new Unity 3D course with a third-person figure.
+- Also made new: Enemy AI, Boss Battles, Shaders, Tilemaps, UI/UX, Mobile Games, Game Audio, Pixel Art, 2D Animation, Optimization, Multiplayer, C#, Build Your Own Engine, Publishing, Portfolio and Your First Game Jam.
+
+Changed:
+
+- The videos in the app have 720 lines now instead of 1080, and the pictures are smaller. Otherwise, the app would not fit into one file any more. Everything is still inside the app and works without internet.
+- This is a large download again. Use Wi-Fi, and keep about 6 GB free.
+
+Fixed:
+
+- Godot downloads: every project names its start scene now. Two first lessons and two planning tasks showed "no main scene defined" before.
+- A video starts when you press Play while it is still loading.
+- In the AI Assistant, a change to your code can always be undone at once.
+- The Arabic search finds lessons about reading, such as reading an error message.
+
+Known:
+
+- Unreal Engine 5 Blueprints has no videos yet. The Arabic text has not been checked by a fluent speaker.
+- The AppImage needs Ubuntu 24.04, Debian 12 or something newer. On Ubuntu 22.04, use the .deb file.
+
+## 0.9.14 in detail
 
 - Godot downloads: every project names its start scene now. Before, two first lessons of Godot and GDScript, and two planning tasks of Your First Game Jam, showed "no main scene defined" with F5. The lessons, the README in each download and the assistant explain the message.
 

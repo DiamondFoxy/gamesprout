@@ -5,6 +5,7 @@ import {
   linkSync,
   mkdirSync,
   readFileSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { basename, join } from "node:path";
@@ -52,6 +53,8 @@ for (const entry of globSync("**/*", { cwd: root })) {
     !original.includes("aarch64")
       ? "arm64-" + original
       : original;
+  if (statSync(join(root, file)).size >= 2 ** 31)
+    throw new Error(original + " is too large for a release on GitHub.");
   // The files are too large to keep them twice.
   linkSync(join(root, file), join(output, name));
   if (!file.endsWith(".sig")) continue;

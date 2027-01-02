@@ -35,8 +35,29 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         run: node scripts/check-instruction-coverage.mjs
 
-  linux:
+  # GitHub takes no file above 2 GB, and the lessons alone have more than that.
+  shrink:
     needs: readiness
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: node scripts/shrink-media.mjs ${{ matrix.part }} 12 smaller
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smaller-lessons-${{ matrix.part }}
+          path: smaller/
+          compression-level: 0
+          if-no-files-found: error
+
+  linux:
+    needs: shrink
     if: ${{ !inputs.android_only }}
     strategy:
       fail-fast: false
@@ -62,6 +83,17 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: pnpm install --frozen-lockfile
+      - name: Use the smaller videos and pictures
+        uses: actions/download-artifact@v4
+        with:
+          pattern: smaller-lessons-*
+          merge-multiple: true
+          path: public/learning
+      - name: Make room for the large packages
+        shell: bash
+        run: |
+          rm -rf .git
+          df -h .
       - run: pnpm build:deb
       - name: Install and launch the Debian package
         shell: bash
@@ -125,7 +157,7 @@ jobs:
           if-no-files-found: error
 
   windows:
-    needs: readiness
+    needs: shrink
     if: ${{ !inputs.android_only }}
     runs-on: windows-latest
     steps:
@@ -136,6 +168,17 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: pnpm install --frozen-lockfile
+      - name: Use the smaller videos and pictures
+        uses: actions/download-artifact@v4
+        with:
+          pattern: smaller-lessons-*
+          merge-multiple: true
+          path: public/learning
+      - name: Make room for the large packages
+        shell: bash
+        run: |
+          rm -rf .git
+          df -h .
       - name: Build Windows installers
         env:
           TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
@@ -154,7 +197,7 @@ jobs:
           if-no-files-found: error
 
   android:
-    needs: readiness
+    needs: shrink
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -169,12 +212,24 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - run: sudo rm -rf -- /usr/share/dotnet /usr/share/swift /opt/ghc
       - name: Install Android SDK packages
         run: |
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           "$sdkmanager" 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.1.13356709'
       - run: echo "NDK_HOME=$ANDROID_HOME/ndk/28.1.13356709" >> "$GITHUB_ENV"
       - run: pnpm install --frozen-lockfile
+      - name: Use the smaller videos and pictures
+        uses: actions/download-artifact@v4
+        with:
+          pattern: smaller-lessons-*
+          merge-multiple: true
+          path: public/learning
+      - name: Make room for the large packages
+        shell: bash
+        run: |
+          rm -rf .git
+          df -h .
       - run: pnpm tauri android init --skip-targets-install --ci
       - run: pnpm build:apk:debug
         if: ${{ !startsWith(github.ref, 'refs/tags/') && !inputs.signed_candidate && !inputs.android_only }}

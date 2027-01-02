@@ -33,7 +33,7 @@ jobs:
       - name: Make room for the emulator userdata image
         run: |
           # The emulator SDK image is downloaded after this check.
-          if [ "$(df -Pk "$HOME" | awk 'NR == 2 {print $4}')" -lt 20000000 ]; then
+          if [ "$(df -Pk "$HOME" | awk 'NR == 2 {print $4}')" -lt 32000000 ]; then
             sudo rm -rf -- /usr/share/dotnet /usr/share/swift
           fi
           df -h "$HOME"
@@ -43,7 +43,7 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
-          disk-size: 6G
+          disk-size: 10G
           script: bash scripts/android-smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
