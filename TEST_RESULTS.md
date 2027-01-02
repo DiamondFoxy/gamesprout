@@ -5,10 +5,10 @@ Run on 1 January 2027, on Windows 11 with a Ryzen 9 7900X, 127 GB of memory and 
 | Check                                 | Result                                                                                                                                                                                                       |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | TypeScript, ESLint, Prettier          | Pass                                                                                                                                                                                                         |
-| Unit tests (Vitest)                   | 1,656 passed                                                                                                                                                                                                 |
+| Unit tests (Vitest)                   | 1,809 passed                                                                                                                                                                                                 |
 | Rust tests                            | 65 passed                                                                                                                                                                                                    |
 | Rust test with a real model           | 1 passed on Windows, also with a fixed form                                                                                                                                                                  |
-| Browser tests, desktop and phone size | 1,938 passed (one of them only when repeated, see checkpoint 104). 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
+| Browser tests, desktop and phone size | 2,130 passed (one of them only when repeated, see checkpoint 105). 48 skipped: some need a live server, some because the feature is not on phones, 16 because they need a finger, 1 because it needs a mouse |
 | Relay tests                           | 5 passed                                                                                                                                                                                                     |
 | Lesson structure check                | Pass                                                                                                                                                                                                         |
 | Search for the right guide            | 25 of 25                                                                                                                                                                                                     |
@@ -21,6 +21,16 @@ Passed: download 564 MB, cancel, check and unpack, start on the graphics card, s
 Also passed with a test project: suggest a fix with the Standard model, compare, apply, keep Windows line endings, refuse to undo over newer work, undo, and refuse three paths outside the project. The real Windows folder dialog was tested separately. It accepted a project folder and refused the whole user folder.
 
 In checkpoint 011 this test failed in two of its first four runs. In the failure with a full log, the small model gave a one-sentence answer before the test pressed Stop. The other run ended on the same page, but its log was incomplete. The test now asks a question with a long answer, and it passed three times in a row.
+
+**Nine games in Godot: Stealth, Idle, Pinball, Typing, Falling Sand, Gravity, Cooking, Factory and Snake** (checkpoint 105)
+
+- All 32 stages of each of the nine projects were started in Godot without an error.
+- A program played each finished game: 24 nights in the museum, two caves of 40 minutes, four games of pinball, typing at four speeds, a cup that had to be filled, 60 new skies, days in both kitchens, a whole juice line, and 36 gardens.
+- These programs and the recordings found mistakes that were then repaired: a level of the gravity game that could not be solved, a search for new skies that never ended after four seconds, a board on which nobody could go on cutting, and a computer that ran in circles through a hole.
+- Pictures from all 144 videos were looked at. About 25 of them were recorded again, because the picture did not show what the subtitle said, or because a check in the recording failed.
+- Full browser run: one group of videos on the desktop stopped at its limit of 30 seconds, while a Windows build was running. Alone, it passed three times in 13 seconds each. All other 2,129 tests passed in the first run.
+- The check of the real Windows app passed.
+- Not tested: these games on macOS, Linux, a phone or with a gamepad, and their balance with real players.
 
 **Eight games in Godot: Endless Runner, Fishing, Point-and-Click Adventure, Match Three, Turn-Based Tactics, Village Builder, 2D Platformer and Survivor** (checkpoint 104)
 
