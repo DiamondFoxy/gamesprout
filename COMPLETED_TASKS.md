@@ -1,5 +1,14 @@
 # Completed tasks
 
+## Checkpoint 103 (2 January 2027)
+
+**Three new courses, and 53 complete ones**
+
+- Farming Game, Dialogue and Quests, and Rhythm Game in Godot, each with 8 lessons, 16 tasks and 16 videos. A program plays each game, and found mistakes before the videos were kept: a frame that showed the wrong cell, a key that started a talk in place of a new game, and a correction for late speakers with the wrong sign.
+- The song of the rhythm game was made for it by a program in this project, `scripts/learning-content/sounds/pond-song.mjs`.
+- New courses share their helpers now: `scenes.mjs` and `kit.mjs` for projects and texts, and `course.mjs` for videos.
+- The windows of test games and recorded games do not take the keyboard from other programs any more.
+
 ## Checkpoint 102 (2 January 2027)
 
 **Three new courses, and 50 complete ones**

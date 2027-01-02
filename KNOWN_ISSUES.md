@@ -448,6 +448,13 @@
 - Whoever used the old lessons of these courses keeps their progress for the same numbers, although the lessons teach something else now.
 - Do not publish the online content with these lessons before an app version that supports them. Older versions expect all four engines in every lesson.
 
+**Farming Game, Dialogue and Quests, and Rhythm Game in Godot**
+
+- Made with Godot 4.8 on Windows. Older versions, macOS, Linux and phones were not tried.
+- The videos have no sound, also where a song or voices matter. The texts say so.
+- The correction for late speakers was tested with a program that presses late, and not with real wireless headphones.
+- Nobody else has followed these courses from start to finish yet.
+
 **Tower Defense, Racing Game and Card Game in Godot**
 
 - Made with Godot 4.8 on Windows. Older versions, macOS, Linux and phones were not tried. The three games have no sound.

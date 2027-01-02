@@ -4,6 +4,9 @@
 
 - Godot downloads: every project names its start scene now. Before, two first lessons of Godot and GDScript, and two planning tasks of Your First Game Jam, showed "no main scene defined" with F5. The lessons, the README in each download and the assistant explain the message.
 
+- Rhythm Game in Godot is a new course, with 8 lessons and 16 tasks: four frogs sing at night. The song is the clock, a text holds the notes, hits are perfect, early or late, and the game measures late speakers. Players can record songs of their own.
+- Dialogue and Quests in Godot is a new course, with 8 lessons and 16 tasks: a fox talks to a mole, an owl and a gull. Talks are data, with faces, voices, answers, a list of quests, signs, saving and two endings.
+- Farming Game in Godot is a new course, with 8 lessons and 16 tasks: a rabbit tills, sows, waters and harvests. Days pass, it rains, a hen lays eggs, and the farm is saved each night.
 - Card Game in Godot is a new course, with 8 lessons and 16 tasks: an owl defends her nest with a deck of cards. Cards are data, the hand is a fan, thieves show their plans, and a program plays 500 nights to compare the rewards.
 - Racing Game in Godot is a new course, with 8 lessons and 16 tasks: a car with real wheels, a road from a curve, laps, two opponents with the same rules, places, a map, sliding, turbo, and a ghost of the best lap.
 - Tower Defense in Godot is a new course, with 8 lessons and 16 tasks: snails on a path, frogs, water and bees, a grid, prices, waves as data, upgrades, and a program that compares three plans.
