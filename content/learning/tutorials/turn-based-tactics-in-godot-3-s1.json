@@ -1,0 +1,133 @@
+{
+  "id": "turn-based-tactics-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Ways: How far can I go?",
+  "parent": "turn-based-tactics-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Show all cells that a duck can reach.",
+    "why": "This bright area is the heart of each tactics game. It answers a question before it is asked, and lets you plan.",
+    "result": "A bright field around the duck.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "reachable",
+      "breadcrumb": [["Script", "field.gd", "reachable"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "The cheapest first",
+          "box": [23.83, 30.69, 65.08, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Begin with the own cell. Take the cheapest open cell, look at its neighbors, and add up the price.",
+          "where": "Script ▸ field.gd ▸ reachable",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func reachable(unit: Unit) -> Dictionary:\n\t# From cell to cell, always the cheapest one first. Each cell remembers where it came from.\n\tvar ways := {unit.cell: {\"price\": 0, \"from\": unit.cell}}\n\tvar open := [unit.cell]\n\twhile open:\n\t\topen.sort_custom(func(a, b): return ways[a].price < ways[b].price)"
+          },
+          "highlight": [
+            {
+              "label": "The cheapest first",
+              "box": [23.83, 30.69, 65.08, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, color all cells of the answer.",
+          "where": "Script ▸ main.gd ▸ choose",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tways = field.reachable(chosen)\n\t\tfor cell in ways:\n\t\t\tfield.marked[cell] = Color(1, 1, 1, 0.45)"
+          },
+          "caption": [
+            "Each cell remembers its price, and where we came from. We will need this at once."
+          ]
+        },
+        {
+          "action": "Run the scene, and choose both ducks.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Put a coin on a paper field, and do it by hand with three steps. Write the price into each cell.",
+      "mistakes": [
+        {
+          "problem": "The area goes through foxes.",
+          "fix": "Cells on which somebody stands must be left out."
+        },
+        {
+          "problem": "A way around a forest is missing.",
+          "fix": "Take a cell again when you find a cheaper way to it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A duck has 3 steps, and two forests lie in front of it. How many forests can it cross?",
+      "options": ["One", "Two", "Three"],
+      "correct": 0,
+      "explanation": "A forest costs 2, so 1 step is left.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find reachable?",
+      "options": [
+        "Script ▸ field.gd ▸ reachable",
+        "Script ▸ level.gd ▸ _draw",
+        "Inspector ▸ ColorRect ▸ Color"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ field.gd ▸ reachable. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Begin with the own cell. Take the cheapest open cell, look at its neighbors, and add up the price.",
+        "In main.gd, color all cells of the answer.",
+        "Run the scene, and choose both ducks."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Begin with the own cell. Take the cheapest open cell, look at its neighbors, and add up the price. 2. In main.gd, color all cells of the answer. 3. Run the scene, and choose both ducks.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-3-s1.zip"
+}

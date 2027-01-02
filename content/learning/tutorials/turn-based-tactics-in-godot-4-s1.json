@@ -1,0 +1,133 @@
+{
+  "id": "turn-based-tactics-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Strikes: Strike",
+  "parent": "turn-based-tactics-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let figures strike who is near enough, and show their health.",
+    "why": "Everything until now was a walk. From here on, each cell is a decision: near enough to strike also means near enough to be struck.",
+    "result": "Two red pieces less.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "can_strike",
+      "breadcrumb": [["Script", "main.gd", "can_strike"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasitem.html",
+      "highlight": [
+        {
+          "label": "There and back",
+          "box": [23.83, 49.86, 54.22, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In unit.gd, draw one small piece for each point of health.",
+          "where": "Script ▸ unit.gd ▸ _draw",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-4-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\t# One small bar for each point of health\n\tfor i in full:\n\t\tvar place := Vector2(-full * 5 + i * 10, 38)\n\t\tdraw_rect(Rect2(place, Vector2(8, 7)), Color(\"d6453d\") if i < health else Color(\"24343a\"))"
+          },
+          "caption": [
+            "Who is near enough can be struck. Small red pieces below each figure show its health."
+          ]
+        },
+        {
+          "action": "In main.gd, ask for the distance, and let the figure jump and strike.",
+          "where": "Script ▸ main.gd ▸ strike",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func can_strike(unit: Unit, other: Unit) -> bool:\n\treturn unit.is_fox != other.is_fox and Hex.distance(unit.cell, other.cell) <= unit.far\n\nfunc strike(unit: Unit, other: Unit):\n\tbusy = true\n\tunit.acted = true\n\tvar home := unit.position\n\tvar jump := create_tween()\n\tjump.tween_property(unit, \"position\", home.lerp(other.position, 0.5), 0.12)\n\tjump.tween_property(unit, \"position\", home, 0.16)\n\tawait jump.finished\n\tother.health -= unit.strength\n\tother.queue_redraw()"
+          },
+          "highlight": [
+            {
+              "label": "There and back",
+              "box": [23.83, 49.86, 54.22, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Go to a fox, and strike.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Give the archer 1 for far, and the guard 3. How does the game change?",
+      "mistakes": [
+        {
+          "problem": "The red pieces do not change.",
+          "fix": "Call queue_redraw for the figure that was struck."
+        },
+        {
+          "problem": "Ducks strike ducks.",
+          "fix": "Compare is_fox of both. It has to be different."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the distance between the cells (2, 3) and (4, 4)?",
+      "options": ["3", "2", "1"],
+      "correct": 0,
+      "explanation": "2 and 1 and 3 together are 6, and half of it is 3.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find can_strike?",
+      "options": [
+        "Script ▸ main.gd ▸ can_strike",
+        "Script ▸ main.gd ▸ burst",
+        "Script ▸ goose.gd ▸ patrol"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ can_strike. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In unit.gd, draw one small piece for each point of health.",
+        "In main.gd, ask for the distance, and let the figure jump and strike.",
+        "Run the scene. Go to a fox, and strike."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In unit.gd, draw one small piece for each point of health. 2. In main.gd, ask for the distance, and let the figure jump and strike. 3. Run the scene. Go to a fox, and strike.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-4-s1.zip"
+}

@@ -1,0 +1,140 @@
+{
+  "id": "survivor-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Levels and Gifts: Three out of five",
+  "parent": "survivor-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Write gifts as data, and let one function give all of them.",
+    "why": "With five gifts, you have a choice. With fifty, no round is like the one before. So each new gift should cost only one line.",
+    "result": "More bubbles!",
+    "image": "/learning/tasks/survivor-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Gifts.ALL",
+      "breadcrumb": [["Script", "gifts.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "One line for each gift",
+          "box": [23.83, 26.53, 54.22, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Read gifts.gd. Each line says whose number changes, and by how much.",
+          "where": "Script ▸ gifts.gd ▸ ALL",
+          "image": "/learning/photo/godot/survivor-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ALL := [\n\t{\"text\": \"More bubbles\", \"of\": \"bubble\", \"value\": \"count\", \"add\": 1},\n\t{\"text\": \"Stronger soap\", \"of\": \"bubble\", \"value\": \"strength\", \"add\": 1.0},\n\t{\"text\": \"Faster hands\", \"of\": \"bubble\", \"value\": \"wait\", \"times\": 0.8},\n\t{\"text\": \"Quick feet\", \"of\": \"mia\", \"value\": \"speed\", \"add\": 20.0},\n\t{\"text\": \"A piece of cheese\", \"of\": \"mia\", \"value\": \"health\", \"add\": 40.0},\n]"
+          },
+          "highlight": [
+            {
+              "label": "One line for each gift",
+              "box": [23.83, 26.53, 54.22, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, shuffle them, show three, and write take.",
+          "where": "Script ▸ main.gd ▸ take",
+          "image": "/learning/photo/godot/survivor-game-in-godot-4-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func take(gift: Dictionary):\n\tvar who = $Mia if gift.of == \"mia\" else $Weapons.get(gift.of)\n\tif gift.has(\"add\"):\n\t\twho[gift.value] += gift.add\n\telse:\n\t\twho[gift.value] *= gift.times\n\t$Mia.health = minf($Mia.health, $Mia.full)\n\tgo_on()"
+          },
+          "highlight": [
+            {
+              "label": "Any number, by its name",
+              "box": [23.83, 59.86, 44.77, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and take some gifts.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-4-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write three gifts of your own. One of them should have a disadvantage, too.",
+      "mistakes": [
+        {
+          "problem": "One click gives two gifts.",
+          "fix": "The button still knows the old gift. Take old connections away first."
+        },
+        {
+          "problem": "Error: Invalid access to property.",
+          "fix": "value has to be written exactly like the name of the number."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "“Faster hands” multiplies with 0.8, and “More bubbles” adds 1. Why not add in both cases?",
+      "options": [
+        "Subtracting from the wait would reach zero one day",
+        "Multiplying is faster for the computer",
+        "So that the list looks nicer"
+      ],
+      "correct": 0,
+      "explanation": "0.8 times 0.8 gets smaller, but never 0.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Gifts.ALL?",
+      "options": [
+        "Script ▸ gifts.gd ▸ ALL",
+        "Script ▸ numbers.gd",
+        "Script ▸ crates.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ gifts.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Read gifts.gd. Each line says whose number changes, and by how much.",
+        "In main.gd, shuffle them, show three, and write take.",
+        "Run the scene, and take some gifts."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Read gifts.gd. Each line says whose number changes, and by how much. 2. In main.gd, shuffle them, show three, and write take. 3. Run the scene, and take some gifts.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-4-s2.zip"
+}

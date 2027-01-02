@@ -1,0 +1,56 @@
+intro: A guard, an archer and a healer defend their pond against hungry foxes, turn by turn, on a field of hexagons. In this course, you build a whole tactics game in Godot: a map out of letters, bright cells that show how far you can go, strikes with a preview, foxes that think, hills and forests, three waves, and a key for the click that you did not mean.
+learn: Work with hexagons, from a cell to a place and back | Find all cells that can be reached, and the way there | Build turns in which everybody moves and strikes | Let enemies think with numbers | Make a map and characters that change each plan | Show everything that a player has to know
+need: Godot 4.3 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have used functions and dictionaries
+# A field of hexagons | 1-2 | grid | grid, vector, dictionary
+what: Each cell has two numbers. Letters become grass, forest, hills and a pond, and figures stand on them.
+when: Begin with the field, and with finding the cell below the mouse. Everything else needs it.
+how: Keep the mathematics in a file of its own. Write maps as text. Make characters out of numbers in the inspector.
+stuck: The wrong cell is marked? Round all three numbers, and repair the worst. A slanted field? Take half of the row away.
+fast: A new map is seven rows of letters.
+sum: Six neighbors, equally far away | Three numbers are always 0 together | Characters are numbers with a face
+work: Draw a map on paper with one place that everybody will want to have.
+# Walk and strike | 3-4 | flowchart | pathfinding, array, tween
+what: A search from cell to cell finds everything that can be reached, and remembers the way. Who is near enough can be struck.
+when: Show bright cells before you let anybody walk. Players need to see their choices.
+how: Always go on with the cheapest cell. Walk back from the goal. Ask one function who can be struck.
+stuck: A way is missing? Take a cell again when it gets cheaper. Somebody invisible blocks a cell? It is still being removed.
+fast: The search is twenty lines, and the whole game lives from it.
+sum: Cheapest first | Each cell knows where it was reached from | Near enough works in both directions
+work: Solve the bright area for three steps by hand, with a forest in the way.
+# Turns and thinking | 5-6 | decision-tree | behavior-tree, decision-tree, feedback
+what: Your turn, and then the foxes. They use your tools, and give each cell a number. Before you strike, you see what will happen.
+when: Let the enemy be simple at first. A simple one that works is a good opponent for a beginner.
+how: Write down what a fox likes, and not what it does. Let preview and strike ask the same function.
+stuck: The fox stands still? All cells are worth the same. The preview is wrong? Two places do the same sum.
+fast: A new behavior is one more number in worth_of.
+sum: Same rules for everybody | Likes instead of orders | No surprises, but hard choices
+work: Play ten turns against somebody with coins. What do you look at first?
+# A whole fight | 7-8 | difficulty-curve | balancing, difficulty-curve, game-loop
+what: A healer, hills and forests change the plans. Three waves make a fight, and one key takes back a wrong click.
+when: Add characters one after the other, and play after each of them.
+how: Change one rule at a time. Give time between waves. Take back ways, but no strikes.
+stuck: A fight never ends? Each strike takes at least 1. Too easy? Look at which ducks are left at the end.
+fast: A wave is one line.
+sum: One new character changes all others | The map plays, too | Forgive the finger, and not the plan
+work: Let three people play the same map. Where did each of them stand?
+? Why do many tactics games use hexagons? | All neighbors are equally far away | They need less room on the screen | They can be drawn without any numbers | Squares have near sides and far corners. | 1
+? You round the place of the mouse to a hexagon, and sometimes get the neighbor. What was forgotten? | To repair the number with the largest mistake | To divide the result by six at the end | To draw a much thicker line around the cell | The three numbers have to be 0 together. | 1
+? Swamp should cost three steps. What do you change? | One letter with a price and a color | The search, in all of its twenty lines | Each duck in the inspector | The ground is data. | 2
+? Two characters feel the same. What can you change without code? | Steps, health, strength, and how far they strike | Only the color of their pictures on the field | The names that they have in the scene | Numbers make characters. | 2
+? The search takes any open cell, and not the cheapest. What may go wrong? | Some cells get a price that is too high | The search goes on and on, and never ends | Ducks can walk through water | Then a good way is found too late. | 3
+? How does a duck find its way around the pond? | The cells remember where they were reached from | It tries each direction until it fits | It always keeps to the left side | And the water was never added. | 3
+? Your archer strikes from 3 cells away, and foxes have 3 steps. Where is it safe? | At least five cells away from a fox | Right beside a fox, in the open field | Exactly three cells away from a fox | Three steps and one cell for the strike. | 4
+? Two foxes are hurt a little. What is better in the next turn? | Drive one away for good | Hurt both a little more | Walk away from both of them | Each fox less is a strike less. | 4
+? Foxes may look at your plans, and walk through forests for free. How does it feel? | Unfair, even if it is easier to win | Exciting, because they are clever | Good, because the game is faster | The same rules for everybody. | 5
+? Your turn ends by itself after the last duck. What is the disadvantage? | You cannot look at everything once more | The foxes do not know that your turn is over | The ducks would be too tired | Let the player say when. | 5
+? A fox should like hills. What do you write? | A few more points for cells with a hill | A new way that leads over all of the hills | A second fox that stands on a hill | It will find out the rest. | 6
+? The preview says 2, and then 3 are taken. What do players do? | They stop trusting the game | They are happy about the extra one | They look for a better duck | Both have to ask the same function. | 6
+? A healer makes your game easy. What is a good answer? | It has to stand near, where it can be struck | It heals all of them in each turn | It is removed from the whole game | Help should have a price. | 7
+? Somebody in a forest could never be hurt. What would happen? | Nobody would ever leave the forest | The forest would be removed soon | The foxes would win each time | So each strike takes at least 1. | 7
+? Why is there a quiet moment between two waves? | To heal, and to choose a place | So that the computer can rest | Because foxes are always late | Fast and slow belong together. | 8
+? A player clicks the wrong cell. What should the game allow? | To take the way back | To begin the whole fight again | To strike a second time | A finger may slip. | 8
+project: Your own small battle | turn-based-tactics-in-godot-8-s2
+brief: Build a fight of your own, turn by turn, that can be friendly: robots that tidy up a room, gardeners against weeds, or two choirs on one stage. One game should take about fifteen minutes. Let two people play it, watch where they wait and think, and change one thing because of it.
+must: A field with at least three kinds of ground that matter | Bright cells that show how far somebody can go | At least three characters that play differently | Turns, with one way and one action each | An enemy that gives numbers to its choices | A preview that is always right | At least three waves, and a victory and a defeat | A way to take back a wrong click | A note how hard it is, and how you know it | One change because of your two players
+extra: A second map with another plan | A character that moves others | A way to save in the middle of a fight

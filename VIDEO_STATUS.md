@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 980   |
-| Recorded task videos                             | 956   |
-| Checked task videos                              | 956   |
+| Tasks                                            | 1044  |
+| Recorded task videos                             | 1020  |
+| Checked task videos                              | 1020  |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -970,6 +970,70 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `match-three-in-godot-7-s2`: Dead Ends and Hints: A small push (46 s)
 - `match-three-in-godot-8-s1`: Orders and Days: Somebody is waiting (77 s)
 - `match-three-in-godot-8-s2`: Orders and Days: Three days at the market (94 s)
+- `turn-based-tactics-in-godot-1-s1`: Hexagons: Six neighbors (50 s)
+- `turn-based-tactics-in-godot-1-s2`: Hexagons: Which cell is it? (75 s)
+- `turn-based-tactics-in-godot-2-s1`: Ground and Figures: Grass, forest, pond (54 s)
+- `turn-based-tactics-in-godot-2-s2`: Ground and Figures: Ducks and foxes (82 s)
+- `turn-based-tactics-in-godot-3-s1`: Ways: How far can I go? (75 s)
+- `turn-based-tactics-in-godot-3-s2`: Ways: Along the way (61 s)
+- `turn-based-tactics-in-godot-4-s1`: Strikes: Strike (78 s)
+- `turn-based-tactics-in-godot-4-s2`: Strikes: Running away (40 s)
+- `turn-based-tactics-in-godot-5-s1`: Turns: Your turn, my turn (52 s)
+- `turn-based-tactics-in-godot-5-s2`: Turns: The foxes come (55 s)
+- `turn-based-tactics-in-godot-6-s1`: Foxes That Think: What is a cell worth? (56 s)
+- `turn-based-tactics-in-godot-6-s2`: Foxes That Think: No surprises (55 s)
+- `turn-based-tactics-in-godot-7-s1`: Healer and Hills: The healer (53 s)
+- `turn-based-tactics-in-godot-7-s2`: Healer and Hills: High ground (41 s)
+- `turn-based-tactics-in-godot-8-s1`: Waves: Three waves (78 s)
+- `turn-based-tactics-in-godot-8-s2`: Waves: Oh no, not there! (47 s)
+- `village-builder-in-godot-1-s1`: The Island: An island out of letters (75 s)
+- `village-builder-in-godot-1-s2`: The Island: The first house (51 s)
+- `village-builder-in-godot-2-s1`: A Catalog: A catalog of buildings (80 s)
+- `village-builder-in-godot-2-s2`: A Catalog: May I build here? (56 s)
+- `village-builder-in-godot-3-s1`: Wood and Days: Forty pieces of wood (56 s)
+- `village-builder-in-godot-3-s2`: Wood and Days: A new morning (93 s)
+- `village-builder-in-godot-4-s1`: Beavers: Many hands (61 s)
+- `village-builder-in-godot-4-s2`: Beavers: Breakfast (45 s)
+- `village-builder-in-godot-5-s1`: Paths: Paths (78 s)
+- `village-builder-in-godot-5-s2`: Paths: Somebody is on the way (93 s)
+- `village-builder-in-godot-6-s1`: Mistakes: Oh, not there (56 s)
+- `village-builder-in-godot-6-s2`: Mistakes: Why does it not work? (65 s)
+- `village-builder-in-godot-7-s1`: Winter and Goals: Winter (57 s)
+- `village-builder-in-godot-7-s2`: Winter and Goals: What should I do now? (56 s)
+- `village-builder-in-godot-8-s1`: The Great Dam: The village stays (69 s)
+- `village-builder-in-godot-8-s2`: The Great Dam: The great dam (61 s)
+- `2d-platformer-in-godot-1-s1`: Run and Jump: A level out of letters (115 s)
+- `2d-platformer-in-godot-1-s2`: Run and Jump: Run and jump (76 s)
+- `2d-platformer-in-godot-2-s1`: Branches and a Raft: Branches (59 s)
+- `2d-platformer-in-godot-2-s2`: Branches and a Raft: A raft (74 s)
+- `2d-platformer-in-godot-3-s1`: Nuts and Springs: Nuts (78 s)
+- `2d-platformer-in-godot-3-s2`: Nuts and Springs: Boing (52 s)
+- `2d-platformer-in-godot-4-s1`: Vines and Water: Up the vine (77 s)
+- `2d-platformer-in-godot-4-s2`: Vines and Water: Splash (70 s)
+- `2d-platformer-in-godot-5-s1`: Beetles: A beetle on its round (56 s)
+- `2d-platformer-in-godot-5-s2`: Beetles: From above (34 s)
+- `2d-platformer-in-godot-6-s1`: Hearts and Signs: Three hearts (57 s)
+- `2d-platformer-in-godot-6-s2`: Hearts and Signs: Signs on the way (45 s)
+- `2d-platformer-in-godot-7-s1`: Walls and Flying: Up the wall (33 s)
+- `2d-platformer-in-godot-7-s2`: Walls and Flying: A flying squirrel (39 s)
+- `2d-platformer-in-godot-8-s1`: To the Oak: The old oak (68 s)
+- `2d-platformer-in-godot-8-s2`: To the Oak: Three stars (60 s)
+- `survivor-game-in-godot-1-s1`: The Attic: An attic without end (67 s)
+- `survivor-game-in-godot-1-s2`: The Attic: Dust bunnies (96 s)
+- `survivor-game-in-godot-2-s1`: Bubbles: Soap bubbles (82 s)
+- `survivor-game-in-godot-2-s2`: Bubbles: Swept (71 s)
+- `survivor-game-in-godot-3-s1`: Ouch and Crumbs: Ouch (72 s)
+- `survivor-game-in-godot-3-s2`: Ouch and Crumbs: Crumbs (76 s)
+- `survivor-game-in-godot-4-s1`: Levels and Gifts: The next level (54 s)
+- `survivor-game-in-godot-4-s2`: Levels and Gifts: Three out of five (88 s)
+- `survivor-game-in-godot-5-s1`: Brooms and a Splash: Flying brooms (61 s)
+- `survivor-game-in-godot-5-s2`: Brooms and a Splash: Splash (66 s)
+- `survivor-game-in-godot-6-s1`: Masses: Quick ones and fat ones (79 s)
+- `survivor-game-in-godot-6-s2`: Masses: Three hundred at once (78 s)
+- `survivor-game-in-godot-7-s1`: The King of Dust: The king of dust (69 s)
+- `survivor-game-in-godot-7-s2`: The King of Dust: A flash of light (59 s)
+- `survivor-game-in-godot-8-s1`: Once More: How long? (49 s)
+- `survivor-game-in-godot-8-s2`: Once More: Stronger for ever (81 s)
 
 ## Recorded, but not complete
 

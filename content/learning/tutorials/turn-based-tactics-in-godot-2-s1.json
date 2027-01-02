@@ -1,0 +1,137 @@
+{
+  "id": "turn-based-tactics-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Ground and Figures: Grass, forest, pond",
+  "parent": "turn-based-tactics-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Read the ground out of rows of letters.",
+    "why": "An empty field has no places. With a forest here and a hill there, people begin to say: I want to be there.",
+    "result": "A pond in the middle of the green.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "MAP",
+      "breadcrumb": [["Script", "field.gd", "MAP"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_string.html",
+      "highlight": [
+        {
+          "label": "Seven rows of letters",
+          "box": [23.83, 23.19, 11.56, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write the map, the colors, and the price of each ground.",
+          "where": "Script ▸ field.gd ▸ MAP",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const MAP := [\n\t\"gggfggggg\",\n\t\"ggffgghgg\",\n\t\"ghgggwwgg\",\n\t\"gggggwwfg\",\n\t\"gfgghgggg\",\n\t\"ggfgggghg\",\n\t\"ggggfgggg\",\n]\nconst COLORS := {\"g\": Color(\"a5d287\"), \"f\": Color(\"5f9a58\"), \"h\": Color(\"cdb37a\"), \"w\": Color(\"6fb7d6\")}\nconst PRICE := {\"g\": 1, \"f\": 2, \"h\": 2, \"w\": 99}"
+          },
+          "highlight": [
+            {
+              "label": "Seven rows of letters",
+              "box": [23.83, 23.19, 11.56, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Read the letters into cells, and draw each one in its color.",
+          "where": "Script ▸ field.gd ▸ _ready",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor row in MAP.size():\n\t\tfor column in MAP[row].length():\n\t\t\tcells[Vector2i(column - int(row / 2.0), row)] = MAP[row][column]"
+          },
+          "caption": [
+            "A forest costs two steps. Water costs 99, and this simply means: nobody can go there."
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw a river with one bridge. Which side would you rather defend?",
+      "mistakes": [
+        {
+          "problem": "The map in the game looks shifted.",
+          "fix": "Each second row is moved by half a cell. Put a space before it in your head."
+        },
+        {
+          "problem": "Error: Invalid access to key.",
+          "fix": "There is a letter in the map that has no color."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does water have the price 99, and no rule of its own?",
+      "options": [
+        "Nobody has so many steps, so it closes itself",
+        "Water is 99 cells deep",
+        "So that swimming is possible later"
+      ],
+      "correct": 0,
+      "explanation": "One large number replaces an if in three places.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find MAP?",
+      "options": [
+        "Scene dock ▸ TileMapLayer",
+        "Script ▸ field.gd ▸ MAP",
+        "TileSet panel ▸ Paint ▸ Physics Layer 0"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ field.gd ▸ MAP. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write the map, the colors, and the price of each ground.",
+        "Read the letters into cells, and draw each one in its color.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write the map, the colors, and the price of each ground. 2. Read the letters into cells, and draw each one in its color. 3. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-2-s1.zip"
+}

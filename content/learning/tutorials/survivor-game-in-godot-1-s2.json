@@ -1,0 +1,153 @@
+{
+  "id": "survivor-game-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "The Attic: Dust bunnies",
+  "parent": "survivor-game-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Let dust come from all sides, and keep it from melting together.",
+    "why": "One dust bunny is cute. Two hundred are a flood. The whole game lives from this change.",
+    "result": "They come.",
+    "image": "/learning/tasks/survivor-game-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "all",
+      "breadcrumb": [["Script", "swarm.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Swarm, and attach a script. Each bunny is a dictionary in one list.",
+          "where": "Scene ▸ Main ▸ Swarm",
+          "image": "/learning/photo/godot/survivor-game-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func add(place: Vector2):\n\tvar picture := Sprite2D.new()\n\tpicture.texture = preload(\"res://bunny.svg\")\n\tpicture.position = place\n\tadd_child(picture)\n\tall.append({\"place\": place, \"picture\": picture, \"health\": 3.0, \"speed\": 62.0, \"size\": 20.0})"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Let each one walk to Mia, and away from neighbors that are too near.",
+          "where": "Script ▸ swarm.gd ▸ _process",
+          "image": "/learning/photo/godot/survivor-game-in-godot-1-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor one in all:\n\t\tvar way: Vector2 = one.place.direction_to(mia)\n\t\t# Keep away from the neighbors, or they all become one.\n\t\tfor other in all:\n\t\t\tvar gap: Vector2 = one.place - other.place\n\t\t\tif other != one and gap.length_squared() < one.size * one.size:\n\t\t\t\tway += gap.normalized() * 0.9\n\t\tone.place += way.limit_length(1.0) * one.speed * delta\n\t\tone.picture.position = one.place"
+          },
+          "highlight": [
+            {
+              "label": "Keep a distance",
+              "box": [23.83, 63.19, 51.48, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, let them come from a circle outside of the picture.",
+          "where": "Script ▸ main.gd ▸ come",
+          "image": "/learning/photo/godot/survivor-game-in-godot-1-s2-step3.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func come():\n\t# More and more, the longer it lasts\n\tnext = 1.0 / (1.0 + time / 30.0)\n\t# Just outside of the picture, on a circle around Mia\n\tvar place: Vector2 = $Mia.position + Vector2.from_angle(randf() * TAU) * 620.0\n\t$Swarm.add(place)"
+          },
+          "caption": [
+            "Main lets them come from a circle outside of the picture, and faster and faster."
+          ]
+        },
+        {
+          "action": "Run the scene, and run away.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-1-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Take the lines with gap out. Run for half a minute. How many bunnies do you see, and how many are there?",
+      "mistakes": [
+        {
+          "problem": "All of them come from the right.",
+          "fix": "randf() * TAU gives each direction. Look whether TAU is there."
+        },
+        {
+          "problem": "They appear in the middle of the picture.",
+          "fix": "620 pixels are just outside of a corner. Smaller numbers can be seen."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are the bunnies no CharacterBody2D?",
+      "options": [
+        "Distances are enough here, and much cheaper",
+        "Dust has no body",
+        "A CharacterBody2D cannot follow anybody"
+      ],
+      "correct": 0,
+      "explanation": "For hundreds of them, physics would be the most expensive part.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find all?",
+      "options": [
+        "Scene dock ▸ Add Child Node ▸ MultiplayerSpawner",
+        "Bottom panel ▸ Replication",
+        "Script ▸ swarm.gd ▸ _process"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ swarm.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Swarm, and attach a script. Each bunny is a dictionary in one list.",
+        "Let each one walk to Mia, and away from neighbors that are too near.",
+        "In main.gd, let them come from a circle outside of the picture.",
+        "Run the scene, and run away."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Swarm, and attach a script. Each bunny is a dictionary in one list. 2. Let each one walk to Mia, and away from neighbors that are too near. 3. In main.gd, let them come from a circle outside of the picture. 4. Run the scene, and run away.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-1-s2.zip"
+}

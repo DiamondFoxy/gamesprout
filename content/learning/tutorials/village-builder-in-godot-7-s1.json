@@ -1,0 +1,133 @@
+{
+  "id": "village-builder-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Winter and Goals: Winter",
+  "parent": "village-builder-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Let fields rest for five days, and paint the island white.",
+    "why": "Until now, every day was like the one before. With winter, autumn gets a meaning: is the store full enough?",
+    "result": "Day 11, winter.",
+    "image": "/learning/tasks/village-builder-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "is_winter",
+      "breadcrumb": [["Script", "main.gd", "is_winter"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Ten and five",
+          "box": [23.83, 41.25, 33.91, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, work out the season from the day. Fields make nothing in winter.",
+          "where": "Script ▸ main.gd ▸ is_winter",
+          "image": "/learning/photo/godot/village-builder-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func is_winter() -> bool:\n\t# Ten days of summer, and then five of winter\n\treturn (day - 1) % 15 >= 10"
+          },
+          "highlight": [
+            {
+              "label": "Ten and five",
+              "box": [23.83, 41.25, 33.91, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "In map.gd, draw the ground white.",
+          "where": "Script ▸ map.gd ▸ _draw",
+          "image": "/learning/photo/godot/village-builder-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar grass := Color(\"e8eef2\") if owner.is_winter() else Color(\"9fca7a\")"
+          },
+          "caption": [
+            "Now you have to think ahead. A full store in autumn is worth more than one more house."
+          ]
+        },
+        {
+          "action": "Run the scene, and live through a winter.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How much food do eight beavers need for five days? Write it on a note beside the screen.",
+      "mistakes": [
+        {
+          "problem": "Winter comes as a surprise.",
+          "fix": "Warn two days before, for example with yellow trees."
+        },
+        {
+          "problem": "The first winter is the end for everybody.",
+          "fix": "Let it begin later, or last only three days the first time."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "(day - 1) % 15 >= 10 is the question. Is day 27 in winter?",
+      "options": ["Yes", "No", "Only at night"],
+      "correct": 0,
+      "explanation": "26 % 15 is 11.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find is_winter?",
+      "options": [
+        "Script ▸ nix.gd ▸ _unhandled_input",
+        "Script ▸ main.gd ▸ is_winter",
+        "Script ▸ main.gd ▸ begin"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ is_winter. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, work out the season from the day. Fields make nothing in winter.",
+        "In map.gd, draw the ground white.",
+        "Run the scene, and live through a winter."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, work out the season from the day. Fields make nothing in winter. 2. In map.gd, draw the ground white. 3. Run the scene, and live through a winter.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-7-s1.zip"
+}

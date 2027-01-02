@@ -1,0 +1,135 @@
+{
+  "id": "2d-platformer-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Vines and Water: Splash",
+  "parent": "2d-platformer-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let Nix sink slowly, and swim with Space.",
+    "why": "Water changes the rules for a moment, and everybody knows them already. Nobody needs an explanation for a pond.",
+    "result": "Stroke by stroke.",
+    "image": "/learning/tasks/2d-platformer-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "wet",
+      "breadcrumb": [["Script", "nix.gd", "wet"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html",
+      "highlight": [
+        {
+          "label": "Slow in water",
+          "box": [23.83, 26.53, 56.25, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In nix.gd, bring the speed softly to 60 in water. Each press on Space is a stroke.",
+          "where": "Script ▸ nix.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif wet > 0:\n\t\tvelocity.y = move_toward(velocity.y, 60.0, 900 * delta) # It sinks slowly.\n\telse:\n\t\tvelocity.y += GRAVITY * delta"
+          },
+          "highlight": [
+            {
+              "label": "Slow in water",
+              "box": [23.83, 26.53, 56.25, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In level.gd, build water, and in main.gd, count it like vines.",
+          "where": "Script ▸ main.gd ▸ enter",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func enter(kind: String, thing: Area2D):\n\t$Nix.set(\"vine\" if kind == \"vine\" else \"wet\", $Nix.get(\"vine\" if kind == \"vine\" else \"wet\") + 1)\n\tawait thing.body_exited\n\t$Nix.set(\"vine\" if kind == \"vine\" else \"wet\", maxi($Nix.get(\"vine\" if kind == \"vine\" else \"wet\") - 1, 0))"
+          },
+          "caption": ["Main counts it like the vines."]
+        },
+        {
+          "action": "Run the scene, and swim through the pond.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add some bubbles at each stroke. Which node do you know for it?",
+      "mistakes": [
+        {
+          "problem": "Nix cannot get out of the water.",
+          "fix": "The last stroke has to lift it above the edge. Make the stroke a little stronger."
+        },
+        {
+          "problem": "Nix falls through the bottom.",
+          "fix": "Water holds nobody. It needs ground below it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does Nix not stop at once when it falls into the water?",
+      "options": [
+        "move_toward changes the speed little by little",
+        "Water has no shape",
+        "The stroke is too weak"
+      ],
+      "correct": 0,
+      "explanation": "So you see it dive in, and then slow down.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find wet?",
+      "options": [
+        "Script ▸ nix.gd ▸ wet",
+        "Skeleton3D ▸ Motion Scale",
+        "GeometryInstance3D ▸ Geometry ▸ LOD Bias"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ nix.gd ▸ wet. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In nix.gd, bring the speed softly to 60 in water. Each press on Space is a stroke.",
+        "In level.gd, build water, and in main.gd, count it like vines.",
+        "Run the scene, and swim through the pond."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In nix.gd, bring the speed softly to 60 in water. Each press on Space is a stroke. 2. In level.gd, build water, and in main.gd, count it like vines. 3. Run the scene, and swim through the pond.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-4-s2.zip"
+}

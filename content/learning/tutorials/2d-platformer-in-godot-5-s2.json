@@ -1,0 +1,133 @@
+{
+  "id": "2d-platformer-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Beetles: From above",
+  "parent": "2d-platformer-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Win against a beetle by landing on it.",
+    "why": "The same touch can be a victory or a mistake. It only depends on where you come from, and this is easy to understand and hard to do.",
+    "result": "Hop!",
+    "image": "/learning/tasks/2d-platformer-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "velocity.y",
+      "breadcrumb": [["Script", "main.gd", "touch"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Above, or beside",
+          "box": [23.83, 64.58, 55.55, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Ask two things: does Nix fall, and is it higher than the beetle?",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"beetle\":\n\t\t\tif $Nix.velocity.y > 0.0 and $Nix.position.y < thing.position.y - 10:\n\t\t\t\tthing.queue_free()\n\t\t\t\t$Nix.velocity.y = -420.0\n\t\t\telse:\n\t\t\t\t$Nix.position = $Level.start"
+          },
+          "highlight": [
+            {
+              "label": "Above, or beside",
+              "box": [23.83, 64.58, 55.55, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Let Nix bounce up afterwards. This feels good, and protects it from the next beetle.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\t\t$Nix.velocity.y = -420.0"
+          },
+          "caption": [
+            "Two questions: does Nix fall, and is it higher than the beetle? Afterwards, it bounces up a little."
+          ]
+        },
+        {
+          "action": "Run the scene. Try it from the side, and from above.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make the bounce higher while Space is held. What new ways does this open?",
+      "mistakes": [
+        {
+          "problem": "I was above, and still lost.",
+          "fix": "Be generous: 10 pixels are enough to count as above."
+        },
+        {
+          "problem": "Nix wins by standing beside it.",
+          "fix": "On the floor, velocity.y is 0. Ask for more than 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A player hits the beetle exactly at its upper edge. How should you decide?",
+      "options": ["For the player", "Against the player", "By chance"],
+      "correct": 0,
+      "explanation": "In doubt, be kind. Nobody complains about luck.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find velocity.y?",
+      "options": [
+        "Script ▸ main.gd ▸ touch",
+        "2D toolbar ▸ Anchor presets",
+        "Inspector ▸ Theme ▸ theme.tres"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ touch. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Ask two things: does Nix fall, and is it higher than the beetle?",
+        "Let Nix bounce up afterwards. This feels good, and protects it from the next beetle.",
+        "Run the scene. Try it from the side, and from above."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Ask two things: does Nix fall, and is it higher than the beetle? 2. Let Nix bounce up afterwards. This feels good, and protects it from the next beetle. 3. Run the scene. Try it from the side, and from above.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-5-s2.zip"
+}

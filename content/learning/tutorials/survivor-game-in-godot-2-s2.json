@@ -1,0 +1,137 @@
+{
+  "id": "survivor-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Bubbles: Swept",
+  "parent": "survivor-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Hit everybody in a circle, and remove who has no health left.",
+    "why": "One function for all weapons: a bubble is a small circle, a broom a larger one, and a splash a very large one.",
+    "result": "Less dust than before.",
+    "image": "/learning/tasks/survivor-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "sweep",
+      "breadcrumb": [["Script", "swarm.gd", "sweep"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "Everybody in a circle",
+          "box": [23.83, 44.58, 55.55, 37.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In swarm.gd, write sweep. It tells how many were hit.",
+          "where": "Script ▸ swarm.gd ▸ sweep",
+          "image": "/learning/photo/godot/survivor-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func sweep(place: Vector2, radius: float, strength: float) -> int:\n\t# Hits everybody in a circle, and tells how many there were.\n\tvar count := 0\n\tfor one in all.duplicate():\n\t\tif one.health > 0.0 and one.place.distance_to(place) < radius + one.size:\n\t\t\tcount += 1\n\t\t\tone.health -= strength\n\t\t\tif one.health <= 0.0:\n\t\t\t\tall.erase(one)\n\t\t\t\tone.picture.queue_free()\n\treturn count"
+          },
+          "highlight": [
+            {
+              "label": "Everybody in a circle",
+              "box": [23.83, 44.58, 55.55, 37.22]
+            }
+          ]
+        },
+        {
+          "action": "In weapons.gd, let a bubble burst when it has hit somebody.",
+          "where": "Script ▸ weapons.gd ▸ _process",
+          "image": "/learning/photo/godot/survivor-game-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif one.time < 0.0 or $\"../Swarm\".sweep(one.picture.position, 10.0, bubble.strength) > 0:"
+          },
+          "caption": [
+            "A bubble bursts when it has hit somebody. Two bubbles for each bunny."
+          ]
+        },
+        {
+          "action": "Run the scene, and sweep.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "A bunny has 3 health, and a bubble takes 2. How many bubbles does it need? And with 3?",
+      "mistakes": [
+        {
+          "problem": "Some bunnies are skipped.",
+          "fix": "Never remove something from a list while you go through it. Go through a copy."
+        },
+        {
+          "problem": "One bubble goes through a whole row.",
+          "fix": "This is another weapon, and a good one. Here, it bursts at the first one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the use of the number that sweep gives back?",
+      "options": [
+        "The weapon learns whether it has hit somebody",
+        "It is the health of Mia",
+        "It is the strength of the next bubble"
+      ],
+      "correct": 0,
+      "explanation": "A bubble bursts at 1 or more.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find sweep?",
+      "options": [
+        "Scene dock ▸ Attach Script",
+        "Script ▸ swarm.gd ▸ sweep",
+        "Script ▸ main.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ swarm.gd ▸ sweep. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In swarm.gd, write sweep. It tells how many were hit.",
+        "In weapons.gd, let a bubble burst when it has hit somebody.",
+        "Run the scene, and sweep."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In swarm.gd, write sweep. It tells how many were hit. 2. In weapons.gd, let a bubble burst when it has hit somebody. 3. Run the scene, and sweep.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-2-s2.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "2d-platformer-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Walls and Flying: Up the wall",
+  "parent": "2d-platformer-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Slide along walls, and push away from them.",
+    "why": "A wall was the end of the way. Now it is a ladder, and the whole level looks different.",
+    "result": "Push, back, push, back.",
+    "image": "/learning/tasks/2d-platformer-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "get_wall_normal",
+      "breadcrumb": [["Script", "nix.gd", "_unhandled_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html",
+      "highlight": [
+        {
+          "label": "Away from the wall",
+          "box": [23.83, 79.86, 48.83, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Let Nix slide slowly when it holds on to a wall.",
+          "where": "Script ▸ nix.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif is_on_wall_only() and velocity.y > 90.0 and way:\n\t\tvelocity.y = 90.0 # It slides down slowly."
+          },
+          "highlight": [
+            {
+              "label": "Away from the wall",
+              "box": [23.83, 79.86, 48.83, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "With Space, push it away and up. The normal points away from the wall.",
+          "where": "Script ▸ nix.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\telif is_on_wall_only():\n\t\t\tvelocity = Vector2(get_wall_normal().x * 330.0, JUMP * 0.9)"
+          },
+          "caption": [
+            "get_wall_normal points away from the wall. So it works on the left and on the right."
+          ]
+        },
+        {
+          "action": "Run the scene, and climb the wall.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "With these numbers, one wall is enough to get up. How strong must the push be, so that you need two walls?",
+      "mistakes": [
+        {
+          "problem": "Nix sticks to the wall without a key.",
+          "fix": "Ask whether the player pushes against it."
+        },
+        {
+          "problem": "It jumps straight up.",
+          "fix": "Set both parts of the speed, and not only y."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Nix touches a wall on its right side. Where does the normal point?",
+      "options": ["To the left", "To the right", "Up"],
+      "correct": 0,
+      "explanation": "A normal always points away from the surface.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find get_wall_normal?",
+      "options": [
+        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D",
+        "Script editor ▸ Click left of the line number",
+        "Script ▸ nix.gd ▸ _unhandled_input"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ nix.gd ▸ _unhandled_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Let Nix slide slowly when it holds on to a wall.",
+        "With Space, push it away and up. The normal points away from the wall.",
+        "Run the scene, and climb the wall."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Let Nix slide slowly when it holds on to a wall. 2. With Space, push it away and up. The normal points away from the wall. 3. Run the scene, and climb the wall.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-7-s1.zip"
+}

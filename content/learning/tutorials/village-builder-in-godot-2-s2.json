@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "A Catalog: May I build here?",
+  "parent": "village-builder-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Ask for ground, room and neighbors, and answer with a color.",
+    "why": "A rule that you see before the click feels like help. The same rule after the click feels like a punishment.",
+    "result": "Green, or red.",
+    "image": "/learning/tasks/village-builder-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "can_build",
+      "breadcrumb": [["Script", "map.gd", "can_build"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "May I build here?",
+          "box": [23.83, 41.25, 38.67, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write can_build. Each cell has to be grass and free, and some kinds need a neighbor.",
+          "where": "Script ▸ map.gd ▸ can_build",
+          "image": "/learning/photo/godot/village-builder-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func can_build(name_of: String, cell: Vector2i) -> bool:\n\tvar cells := cells_of(name_of, cell)\n\tfor spot in cells:\n\t\tif ground.get(spot) != \"g\" or built.has(spot):\n\t\t\treturn false"
+          },
+          "highlight": [
+            {
+              "label": "May I build here?",
+              "box": [23.83, 41.25, 38.67, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Color the ghost with the answer, and ask the same function for the click.",
+          "where": "Script ▸ map.gd ▸ _draw",
+          "image": "/learning/photo/godot/village-builder-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar color := Color(0.4, 1, 0.5, 0.5) if can_build(kind, ghost) else Color(1, 0.3, 0.3, 0.5)"
+          },
+          "caption": [
+            "The ghost answers before the click: green for yes, and red for no."
+          ]
+        },
+        {
+          "action": "Run the scene, and look for a place for the lumber camp.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a rule for a mill: it needs a free cell on each side. Which part of can_build helps you?",
+      "mistakes": [
+        {
+          "problem": "The ghost is green, but the click does nothing.",
+          "fix": "Two places ask different questions. Let both ask can_build."
+        },
+        {
+          "problem": "Everybody finds the color, except some.",
+          "fix": "Red and green look alike for many people. Draw a cross into the red one, too."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does a lumber camp need a tree beside it?",
+      "options": [
+        "Places become different, and you have to choose",
+        "The picture looks better with a tree",
+        "So that the map is drawn faster"
+      ],
+      "correct": 0,
+      "explanation": "Without such rules, each cell is as good as any other.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find can_build?",
+      "options": [
+        "Script ▸ map.gd ▸ can_build",
+        "Script ▸ check.gd ▸ look_at_page",
+        "Scene dock ▸ + ▸ VBoxContainer"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ map.gd ▸ can_build. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write can_build. Each cell has to be grass and free, and some kinds need a neighbor.",
+        "Color the ghost with the answer, and ask the same function for the click.",
+        "Run the scene, and look for a place for the lumber camp."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write can_build. Each cell has to be grass and free, and some kinds need a neighbor. 2. Color the ghost with the answer, and ask the same function for the click. 3. Run the scene, and look for a place for the lumber camp.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-2-s2.zip"
+}

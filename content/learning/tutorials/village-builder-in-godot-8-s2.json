@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "The Great Dam: The great dam",
+  "parent": "village-builder-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Set a large goal at the end, and let players choose the speed.",
+    "why": "Everything until now was for this: 150 pieces of wood, and a dam between two shores. Then the island has a story.",
+    "result": "The dam stands!",
+    "image": "/learning/tasks/village-builder-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "finish",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-8-s2-1.jpg",
+      "notes": "We let a program build a village with a fixed plan. It reached all goals, lived through the first winter, and built the dam on day 27, in the second one.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_engine.html",
+      "highlight": [
+        {
+          "label": "Three speeds",
+          "box": [23.83, 74.58, 45.39, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Look at the line for the dam. It is two cells wide, and needs water beside it.",
+          "where": "Script ▸ buildings.gd ▸ ALL",
+          "image": "/learning/photo/godot/village-builder-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\"dam\": {\"size\": Vector2i(2, 1), \"price\": 150, \"near\": \"w\", \"makes\": {}, \"beds\": 0, \"workers\": 0},"
+          },
+          "highlight": [
+            {
+              "label": "Three speeds",
+              "box": [23.83, 74.58, 45.39, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Add the last goal, the end, and three speeds.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/village-builder-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_key_input(event):\n\tif not event.pressed:\n\t\treturn\n\tif event.keycode == KEY_ENTER and $Screen/End.visible:\n\t\tDirAccess.remove_absolute(FILE)\n\t\tEngine.time_scale = 1.0\n\t\tget_tree().reload_current_scene()\n\telif event.keycode >= KEY_1 and event.keycode <= KEY_3:\n\t\tEngine.time_scale = [1.0, 3.0, 8.0][event.keycode - KEY_1]"
+          },
+          "caption": [
+            "The keys 1 to 3 change the speed. Who waits for wood does not have to wait long."
+          ]
+        },
+        {
+          "action": "Run the scene, and build the dam.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How many days do you need? Play twice, and change your plan for the second time.",
+      "mistakes": [
+        {
+          "problem": "The new game runs eight times as fast.",
+          "fix": "Engine.time_scale stays when the scene is loaded again. Set it back."
+        },
+        {
+          "problem": "The dam hangs over the coast.",
+          "fix": "can_build has to ask all cells of a building, and not only the first one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why should players be able to make the game faster?",
+      "options": [
+        "Waiting without a decision is not play",
+        "So that the computer has more to do",
+        "Because winter is too long"
+      ],
+      "correct": 0,
+      "explanation": "And they can slow down when it gets interesting.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find finish?",
+      "options": [
+        "Script ▸ main.gd ▸ create_tween",
+        "Script ▸ main.gd ▸ finish",
+        "Inspector ▸ CollisionShape2D ▸ Shape ▸ Radius"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Look at the line for the dam. It is two cells wide, and needs water beside it.",
+        "Add the last goal, the end, and three speeds.",
+        "Run the scene, and build the dam."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Look at the line for the dam. It is two cells wide, and needs water beside it. 2. Add the last goal, the end, and three speeds. 3. Run the scene, and build the dam.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-8-s2.zip"
+}

@@ -763,6 +763,64 @@ func act(op: Array):
 			if order.parse(RegEx.create_from_string("\\$([\\w/]+)").sub(op[1], "get_node('$1')", true)) != OK: broken = "cannot read: " + op[1]
 			else: order.execute([], get_tree().current_scene, false)
 			if order.has_execute_failed(): broken = "cannot do: " + op[1]
+		"crowd": # Puts so many dust bunnies around Mia. The subtitle has to say so.
+			for i in int(op[1]): get_tree().current_scene.get_node("Swarm").add("bunny", get_tree().current_scene.get_node("Mia").position + Vector2.from_angle(randf() * TAU) * randf_range(200, 520))
+		"survive": # Dodges the dust, and gathers crumbs: seconds, and if it takes the first gift each time.
+			var finish_time := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var mouse: Node2D = get_tree().current_scene.get_node("Mia")
+			while Time.get_ticks_msec() < finish_time:
+				if get_tree().paused:
+					for k in ["Right", "Left", "Down", "Up"]: if is_down(k): press(k, false)
+					if op.size() < 3: break
+					await wait(1.0)
+					press("Enter", true)
+					await wait(0.08)
+					press("Enter", false)
+					await wait(0.15)
+					continue
+				var away := Vector2.ZERO
+				for dust in get_tree().current_scene.get_node("Swarm").all:
+					var off: Vector2 = mouse.position - dust.place
+					if off.length() < 130.0: away += off.normalized() * (130.0 / maxf(off.length(), 12.0))
+				var heap: Node = get_tree().current_scene.get_node_or_null("Crumbs")
+				var aim = null
+				if heap:
+					for bit in heap.get_children():
+						if aim == null or bit.position.distance_squared_to(mouse.position) < aim.distance_squared_to(mouse.position): aim = bit.position
+				if aim != null: away += mouse.position.direction_to(aim) * 1.6
+				away = away.normalized()
+				var wanted := {"Right": away.x > 0.3, "Left": away.x < -0.3, "Down": away.y > 0.3, "Up": away.y < -0.3}
+				for k in wanted: if wanted[k] != is_down(k): press(k, wanted[k])
+				await get_tree().process_frame
+			for k in ["Right", "Left", "Down", "Up"]: if is_down(k): press(k, false)
+		"squirrel": # Runs to the right, jumps at walls, gaps and beetles, and climbs: seconds, and the column where it stops.
+			var end_time := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var nix: CharacterBody2D = get_tree().current_scene.get_node("Nix")
+			var wood: Node2D = get_tree().current_scene.get_node("Level")
+			var free_at := 0
+			press("Right", true)
+			while Time.get_ticks_msec() < end_time and nix.position.x < float(op[2]) * 54:
+				var col := int(nix.position.x / 54)
+				var line := int((nix.position.y + 20) / 54)
+				var hop: bool = wood.at(col + 1, line) == "#" and nix.position.x > col * 54 + 20
+				var empty := true
+				for y in range(line, wood.rows.size()):
+					if wood.at(int((nix.position.x + 34) / 54), y) in ["#", "=", "~"]: empty = false
+				hop = hop or empty or wood.at(col, line) == "~"
+				for bug in get_tree().get_nodes_in_group("beetle"):
+					var gap: Vector2 = bug.position - nix.position
+					if gap.x > 0 and gap.x < 80 and absf(gap.y) < 40: hop = true
+				var climbs: bool = nix.get("vine") != null and nix.vine > 0
+				if climbs != is_down("Up"): press("Up", climbs)
+				var now := Time.get_ticks_msec()
+				if hop and now > free_at and (nix.is_on_floor() or (nix.get("wet") != null and nix.wet > 0)) or (nix.is_on_wall_only() and now > free_at and nix.velocity.y > 0 and not climbs):
+					press("Space", false)
+					await get_tree().physics_frame
+					press("Space", true)
+					free_at = now + (430 if nix.is_on_floor() else 260)
+				elif now > free_at and is_down("Space"): press("Space", false)
+				await get_tree().physics_frame
+			for k in ["Right", "Up", "Space"]: if is_down(k): press(k, false)
 		"lay": # Puts fruit onto the board: seven rows of seven letters, and * is a star. The subtitle has to say so.
 			var names := {"a": "apple", "p": "pear", "l": "plum", "o": "orange", "b": "berry", "g": "grape", "*": "star"}
 			var table: Node = get_tree().current_scene.get_node("Board")

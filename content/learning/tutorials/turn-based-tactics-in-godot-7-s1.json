@@ -1,0 +1,133 @@
+{
+  "id": "turn-based-tactics-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Healer and Hills: The healer",
+  "parent": "turn-based-tactics-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Add a duck that helps others.",
+    "why": "With a healer, retreat is suddenly a good idea. One new character can change everything that the others do.",
+    "result": "Three red pieces more.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "heals",
+      "breadcrumb": [["Script", "main.gd", "can_strike"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Another question",
+          "box": [23.83, 46.53, 12.89, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In can_strike, the healer asks another question: who of us is hurt?",
+          "where": "Script ▸ main.gd ▸ can_strike",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif unit.heals:\n\t\treturn not other.is_fox and other.health < other.full and Hex.distance(unit.cell, other.cell) <= unit.far"
+          },
+          "highlight": [
+            {
+              "label": "Another question",
+              "box": [23.83, 46.53, 12.89, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In strike, health grows, but never above its full value.",
+          "where": "Script ▸ main.gd ▸ strike",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tother.health = mini(other.health + unit.strength, other.full)\n\telse:\n\t\tother.health -= damage(unit, other)"
+          },
+          "caption": [
+            "Only two places had to change: who can be reached, and what happens. Blue cells show it."
+          ]
+        },
+        {
+          "action": "Run the scene, and heal the archer.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Invent a fourth duck whose strength is neither striking nor healing. What does it do for the others?",
+      "mistakes": [
+        {
+          "problem": "The healer heals foxes.",
+          "fix": "Ask not other.is_fox."
+        },
+        {
+          "problem": "Blue cells appear beside healthy ducks.",
+          "fix": "Only who has less than full health needs help."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A duck has 4 of 5 health, and the healer gives 3. How much has it afterwards?",
+      "options": ["5", "7", "3"],
+      "correct": 0,
+      "explanation": "mini stops at the full value.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find heals?",
+      "options": [
+        "Inspector ▸ Distance Fade",
+        "Inspector ▸ Theme Overrides",
+        "Script ▸ main.gd ▸ can_strike"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ can_strike. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In can_strike, the healer asks another question: who of us is hurt?",
+        "In strike, health grows, but never above its full value.",
+        "Run the scene, and heal the archer."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In can_strike, the healer asks another question: who of us is hurt? 2. In strike, health grows, but never above its full value. 3. Run the scene, and heal the archer.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-7-s1.zip"
+}

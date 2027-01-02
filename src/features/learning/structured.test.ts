@@ -25,7 +25,7 @@ describe("structured learning content", () => {
   it("covers every tutorial task, chapter step and 594 glossary terms", () => {
     const count = (kind: string) =>
       items.filter((item) => item.kind === kind).length;
-    expect(count("tutorial")).toBe(964);
+    expect(count("tutorial")).toBe(1028);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBe(594);
   });
@@ -78,7 +78,7 @@ describe("structured learning content", () => {
 
   it("keeps the Roblox, GameMaker, Clickteam, Blender, VS Code and Audacity courses to their own engine", () => {
     const own = items.filter((item) => item.engines?.length);
-    expect(own).toHaveLength(950);
+    expect(own).toHaveLength(1014);
     for (const item of own) {
       const [engine] = item.engines!;
       expect(item.id).toMatch(
@@ -89,7 +89,7 @@ describe("structured learning content", () => {
           blender:
             /^(blender-for-games-[1-6]|character-modeling-in-blender-\d+|animation-in-blender-and-godot-[1-5]|model-and-texture-optimization-[1-3])-s[12]$|^(blender-for-games-7|model-and-texture-optimization-[46])-s1$/,
           godot:
-            /^godot-4-fundamentals-[4-8]-s[12]$|^(gdscript-for-beginners|[23]d-lighting-in-godot|hitboxes-in-godot|physics-in-godot|game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|shaders-vfx|tilemaps-world-building|2d-game-art-animation|ui-ux-for-games|mobile-game-development|your-first-game-jam|3d-adventure-in-godot|tower-defense-in-godot|match-three-in-godot|fishing-game-in-godot|point-and-click-adventure-in-godot|endless-runner-in-godot|rhythm-game-in-godot|dialogue-and-quests-in-godot|farming-game-in-godot|card-game-in-godot|racing-game-in-godot|game-audio-basics|enemy-ai-behavior-trees|multiplayer-in-godot|cutscenes-in-godot|sound-in-godot|optimization-in-godot|large-worlds-in-godot|subtitles-in-godot)-\d+-s[12]$|^(blender-for-games-7|character-modeling-in-blender-11)-s2$|^animation-in-blender-and-godot-([6-9]|10)-s[12]$|^model-and-texture-optimization-([578]-s[12]|[46]-s2)$/,
+            /^godot-4-fundamentals-[4-8]-s[12]$|^(gdscript-for-beginners|[23]d-lighting-in-godot|hitboxes-in-godot|physics-in-godot|game-design-basics|level-design-101|inventory-crafting|roguelike-dungeons|puzzle-game-design|boss-battle-design|shaders-vfx|tilemaps-world-building|2d-game-art-animation|ui-ux-for-games|mobile-game-development|your-first-game-jam|3d-adventure-in-godot|tower-defense-in-godot|survivor-game-in-godot|2d-platformer-in-godot|village-builder-in-godot|turn-based-tactics-in-godot|match-three-in-godot|fishing-game-in-godot|point-and-click-adventure-in-godot|endless-runner-in-godot|rhythm-game-in-godot|dialogue-and-quests-in-godot|farming-game-in-godot|card-game-in-godot|racing-game-in-godot|game-audio-basics|enemy-ai-behavior-trees|multiplayer-in-godot|cutscenes-in-godot|sound-in-godot|optimization-in-godot|large-worlds-in-godot|subtitles-in-godot)-\d+-s[12]$|^(blender-for-games-7|character-modeling-in-blender-11)-s2$|^animation-in-blender-and-godot-([6-9]|10)-s[12]$|^model-and-texture-optimization-([578]-s[12]|[46]-s2)$/,
           unity: /^unity-(2d-starter-path|3d-third-person-game)-[1-8]-s[12]$/,
           vscode:
             /^(visual-studio-code-for-games-\d+|(build-your-own-engine|c-for-game-developers|building-a-game-dev-portfolio|publishing-monetization|intro-to-pixel-art|optimization-performance|multiplayer-basics)-[1-8])-s[12]$/,

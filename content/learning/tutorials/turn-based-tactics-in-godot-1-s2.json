@@ -1,0 +1,133 @@
+{
+  "id": "turn-based-tactics-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Hexagons: Which cell is it?",
+  "parent": "turn-based-tactics-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Find the hexagon below the mouse.",
+    "why": "With squares, you divide and cut off. With hexagons, this would often be the neighbor. Three numbers that belong together solve it.",
+    "result": "A white line around the cell below the mouse.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Hex.to_cell",
+      "breadcrumb": [["Script", "hex.gd", "to_cell"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_vector3.html",
+      "highlight": [
+        {
+          "label": "Round, and repair the worst",
+          "box": [23.83, 31.25, 38.67, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In hex.gd, round all three numbers. Work out the worst one from the other two.",
+          "where": "Script ▸ hex.gd ▸ to_cell",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static func to_cell(place: Vector2) -> Vector2i:\n\t# Three numbers that are always 0 together. The one with the largest mistake is worked out from the others.\n\tvar r := place.y / SIZE / 1.5\n\tvar q := place.x / SIZE / sqrt(3) - r / 2.0\n\tvar s := -q - r\n\tvar cell := Vector3(roundf(q), roundf(r), roundf(s))\n\tvar wrong := (cell - Vector3(q, r, s)).abs()\n\tif wrong.x > wrong.y and wrong.x > wrong.z:\n\t\tcell.x = -cell.y - cell.z\n\telif wrong.y > wrong.z:\n\t\tcell.y = -cell.x - cell.z\n\treturn Vector2i(int(cell.x), int(cell.y))"
+          },
+          "highlight": [
+            {
+              "label": "Round, and repair the worst",
+              "box": [23.83, 31.25, 38.67, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "In field.gd, remember the cell below the mouse, and draw a line around it.",
+          "where": "Script ▸ field.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event is InputEventMouseMotion:\n\t\tvar cell := Hex.to_cell(to_local(event.position))\n\t\tpointed = cell if cells.has(cell) else null\n\t\tqueue_redraw()"
+          },
+          "caption": [
+            "After rounding, the sum may be wrong. Then the number with the largest mistake is worked out from the others."
+          ]
+        },
+        {
+          "action": "Run the scene, and move the mouse slowly over an edge.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Take the repair out, and round only q and r. At which places is the wrong cell marked?",
+      "mistakes": [
+        {
+          "problem": "The line is one cell too far to the right.",
+          "fix": "Use to_local. Field does not begin at the corner of the window."
+        },
+        {
+          "problem": "An error beside the field.",
+          "fix": "Ask cells.has(cell) before you use it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "q is 2 and r is 3. What is the third number?",
+      "options": ["-5", "5", "1"],
+      "correct": 0,
+      "explanation": "All three together are 0.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Hex.to_cell?",
+      "options": [
+        "Script ▸ maps.gd",
+        "Script ▸ hex.gd ▸ to_cell",
+        "Inspector ▸ Distance Fade"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ hex.gd ▸ to_cell. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In hex.gd, round all three numbers. Work out the worst one from the other two.",
+        "In field.gd, remember the cell below the mouse, and draw a line around it.",
+        "Run the scene, and move the mouse slowly over an edge."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In hex.gd, round all three numbers. Work out the worst one from the other two. 2. In field.gd, remember the cell below the mouse, and draw a line around it. 3. Run the scene, and move the mouse slowly over an edge.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-1-s2.zip"
+}

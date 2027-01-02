@@ -1,0 +1,133 @@
+{
+  "id": "village-builder-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Wood and Days: A new morning",
+  "parent": "village-builder-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let buildings make wood and food each day.",
+    "why": "Now something happens while you do nothing. You wait for the morning, and have a plan for it already.",
+    "result": "+3",
+    "image": "/learning/tasks/village-builder-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "new_day",
+      "breadcrumb": [["Script", "main.gd", "new_day"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "Each morning",
+          "box": [23.83, 34.58, 50.16, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, count the time, and let each building add what it makes.",
+          "where": "Script ▸ main.gd ▸ new_day",
+          "image": "/learning/photo/godot/village-builder-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func new_day():\n\tday += 1\n\tfor building in all_buildings():\n\t\tif not building.works:\n\t\t\tcontinue\n\t\tfor thing in Buildings.ALL[building.name_of].makes:\n\t\t\tvar count: int = Buildings.ALL[building.name_of].makes[thing]\n\t\t\tstores[thing] += count\n\t\t\tbuilding.float_up(\"+%d\" % count)\n\tshow_all()"
+          },
+          "highlight": [
+            {
+              "label": "Each morning",
+              "box": [23.83, 34.58, 50.16, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "In building.gd, let a small number float up, and remove it afterwards.",
+          "where": "Script ▸ building.gd ▸ float_up",
+          "image": "/learning/photo/godot/village-builder-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func float_up(words: String):\n\tvar label := Label.new()\n\tlabel.text = words\n\tlabel.add_theme_font_size_override(\"font_size\", 20)\n\tlabel.add_theme_constant_override(\"outline_size\", 6)\n\tlabel.add_theme_color_override(\"font_outline_color\", Color(\"3b2d22\"))\n\tlabel.position = Vector2(8, -6)\n\tadd_child(label)\n\tvar up := create_tween()\n\tup.tween_property(label, \"position:y\", -34.0, 0.9)\n\tup.tween_callback(label.queue_free)"
+          },
+          "caption": [
+            "A small number floats up. So you see where it comes from."
+          ]
+        },
+        {
+          "action": "Run the scene, and wait for three mornings.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Work out after how many days a lumber camp has earned its price. Is this soon enough to be fun?",
+      "mistakes": [
+        {
+          "problem": "Hundreds of labels pile up.",
+          "fix": "The tween has to remove the label at its end."
+        },
+        {
+          "problem": "With a high speed, days get lost.",
+          "fix": "Take DAY away from time, and do not set it to 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A lumber camp costs 8 wood, and makes 3 a day. After how many days is it worth it?",
+      "options": ["After three days", "After eight days", "After one day"],
+      "correct": 0,
+      "explanation": "After two days, it has made 6, and after three days 9.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find new_day?",
+      "options": [
+        "Script ▸ main.gd ▸ new_day",
+        "Script ▸ belt.gd",
+        "Inspector ▸ Recipe"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ new_day. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, count the time, and let each building add what it makes.",
+        "In building.gd, let a small number float up, and remove it afterwards.",
+        "Run the scene, and wait for three mornings."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, count the time, and let each building add what it makes. 2. In building.gd, let a small number float up, and remove it afterwards. 3. Run the scene, and wait for three mornings.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-3-s2.zip"
+}

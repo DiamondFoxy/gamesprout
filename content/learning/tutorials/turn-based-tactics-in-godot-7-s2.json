@@ -1,0 +1,133 @@
+{
+  "id": "turn-based-tactics-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Healer and Hills: High ground",
+  "parent": "turn-based-tactics-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Let hills make stronger, and forests protect.",
+    "why": "Two small numbers, and the map becomes a player. Now you look at it before the fight, and not only at the foxes.",
+    "result": "4 → 1 from the hill.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "damage",
+      "breadcrumb": [["Script", "main.gd", "damage"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-7-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Hills and forests",
+          "box": [23.83, 26.53, 32.58, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In damage, a hill adds 1, and a forest takes 1 away.",
+          "where": "Script ▸ main.gd ▸ damage",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-7-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func damage(unit: Unit, other: Unit) -> int:\n\t# Forests protect, and hills make stronger.\n\tvar sum := unit.strength\n\tif field.cells[unit.cell] == \"h\":\n\t\tsum += 1\n\tif field.cells[other.cell] == \"f\":\n\t\tsum -= 1\n\treturn maxi(sum, 1)"
+          },
+          "highlight": [
+            {
+              "label": "Hills and forests",
+              "box": [23.83, 26.53, 32.58, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Foxes like forests, too. A few points are enough.",
+          "where": "Script ▸ main.gd ▸ worth_of",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-7-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\treturn 100.0 - target.health * 10.0 + (5.0 if field.cells[cell] == \"f\" else 0.0)"
+          },
+          "caption": [
+            "Foxes know this as well. A forest is worth five points more to them."
+          ]
+        },
+        {
+          "action": "Run the scene, and strike from a hill.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-7-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 50.0 instead of 5.0. What do the foxes do now, and why is it bad for them?",
+      "mistakes": [
+        {
+          "problem": "Somebody in the forest cannot be hurt at all.",
+          "fix": "maxi keeps at least 1. Otherwise, a fight might never end."
+        },
+        {
+          "problem": "Nobody notices the forest.",
+          "fix": "Say it on the screen: the preview shows the smaller number already."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A guard with a strength of 2 stands on a hill, and the fox in a forest. How much health does the fox lose?",
+      "options": ["2", "3", "1"],
+      "correct": 0,
+      "explanation": "2 plus 1 minus 1.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find damage?",
+      "options": [
+        "Script ▸ level.gd ▸ ?",
+        "Script ▸ level.gd ▸ E",
+        "Script ▸ main.gd ▸ damage"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ damage. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In damage, a hill adds 1, and a forest takes 1 away.",
+        "Foxes like forests, too. A few points are enough.",
+        "Run the scene, and strike from a hill."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In damage, a hill adds 1, and a forest takes 1 away. 2. Foxes like forests, too. A few points are enough. 3. Run the scene, and strike from a hill.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-7-s2.zip"
+}

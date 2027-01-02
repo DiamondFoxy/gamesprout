@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Paths: Somebody is on the way",
+  "parent": "village-builder-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Let beavers walk from their work to the store.",
+    "why": "They carry nothing, and change no number. But without them, it is a table, and with them, it is a village.",
+    "result": "Small beavers on sandy paths.",
+    "image": "/learning/tasks/village-builder-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "way_home",
+      "breadcrumb": [["Script", "main.gd", "way_home"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "The way to the store",
+          "box": [23.83, 21.25, 56.25, 60.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Search from the store again. This time, each cell remembers where it was reached from.",
+          "where": "Script ▸ main.gd ▸ way_home",
+          "image": "/learning/photo/godot/village-builder-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func way_home(start: Vector2i) -> Array:\n\t# The same search as in connected, but each cell remembers where it came from.\n\tvar from := {Vector2i(5, 3): null}\n\tvar open := [Vector2i(5, 3)]\n\twhile open and not from.has(start):\n\t\tvar cell: Vector2i = open.pop_front()\n\t\tfor side in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:\n\t\t\tvar next: Building = $Map.built.get(cell + side)\n\t\t\tif next and not from.has(cell + side):\n\t\t\t\tfrom[cell + side] = cell\n\t\t\t\tif next.name_of == \"path\":\n\t\t\t\t\topen.append(cell + side)\n\tvar way := []\n\tvar here = from.get(start)\n\twhile here != null:\n\t\tway.append(here)\n\t\there = from[here]\n\treturn way"
+          },
+          "highlight": [
+            {
+              "label": "The way to the store",
+              "box": [23.83, 21.25, 56.25, 60.56]
+            }
+          ]
+        },
+        {
+          "action": "Send a beaver along the way each morning, with one step of a tween for each cell.",
+          "where": "Script ▸ main.gd ▸ send_walkers",
+          "image": "/learning/photo/godot/village-builder-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func send_walkers():\n\t# Somebody walks from each workplace to the store, just for the eye.\n\tfor building in all_buildings():\n\t\tif building.works and Buildings.ALL[building.name_of].workers > 0:\n\t\t\tvar walker := Sprite2D.new()\n\t\t\twalker.texture = preload(\"res://beaver.svg\")\n\t\t\twalker.position = building.position + Vector2(28, 40)\n\t\t\twalker.z_index = 2\n\t\t\t$Map.add_child(walker)\n\t\t\tvar walk := create_tween()\n\t\t\tfor cell in way_home(building.cell):\n\t\t\t\twalk.tween_property(walker, \"position\", Vector2(cell) * 56 + Vector2(28, 40), 0.3)\n\t\t\twalk.tween_callback(walker.queue_free)"
+          },
+          "caption": [
+            "way_home is the same search, but each cell remembers where it was reached from. So the way is found backwards."
+          ]
+        },
+        {
+          "action": "Run the scene, and watch the morning.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let them carry a small piece of wood or a loaf. How do they know which one?",
+      "mistakes": [
+        {
+          "problem": "A beaver walks over the grass.",
+          "fix": "It jumps from the first cell to the last one. Use all cells of the way."
+        },
+        {
+          "problem": "The ways are longer than they should be.",
+          "fix": "pop_front takes the oldest cell first, and so finds the shortest way. pop_back does not."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The beavers are only for the eye. Why is it good that no number depends on them?",
+      "options": [
+        "The game stays right, also when a picture is late",
+        "Beavers cannot count",
+        "They would be too heavy otherwise"
+      ],
+      "correct": 0,
+      "explanation": "Keep what is true apart from what looks nice.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find way_home?",
+      "options": [
+        "Script ▸ people.gd",
+        "Script ▸ maps.gd",
+        "Script ▸ main.gd ▸ way_home"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ way_home. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Search from the store again. This time, each cell remembers where it was reached from.",
+        "Send a beaver along the way each morning, with one step of a tween for each cell.",
+        "Run the scene, and watch the morning."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Search from the store again. This time, each cell remembers where it was reached from. 2. Send a beaver along the way each morning, with one step of a tween for each cell. 3. Run the scene, and watch the morning.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-5-s2.zip"
+}

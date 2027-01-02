@@ -1,0 +1,131 @@
+{
+  "id": "2d-platformer-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Hearts and Signs: Three hearts",
+  "parent": "2d-platformer-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Forgive two mistakes, and give a moment of safety after each one.",
+    "why": "With one life, people stop trying things. With three hearts, they jump where they are not sure, and this is where the fun is.",
+    "result": "Two hearts left.",
+    "image": "/learning/tasks/2d-platformer-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "hurt",
+      "breadcrumb": [["Script", "nix.gd", "hurt"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Away from it",
+          "box": [23.83, 76.53, 45.39, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In nix.gd, throw Nix away from the beetle, and let it blink.",
+          "where": "Script ▸ nix.gd ▸ hurt",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hurt(from: Vector2):\n\tsafe = 1.5\n\tvelocity = Vector2(signf(position.x - from.x) * 300.0, -320.0)"
+          },
+          "highlight": [
+            {
+              "label": "Away from it",
+              "box": [23.83, 76.53, 45.39, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, take a heart for a hit, and for a fall.",
+          "where": "Script ▸ main.gd ▸ lose_heart",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func lose_heart():\n\thearts -= 1\n\tif hearts == 0:\n\t\thearts = 3\n\t\tget_tree().reload_current_scene()\n\tshow_all()"
+          },
+          "caption": ["Main counts the hearts. Falling costs one, too."]
+        },
+        {
+          "action": "Run the scene, and walk into the beetle.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Put a heart into the level that can be found. Where is it most welcome?",
+      "mistakes": [
+        {
+          "problem": "All hearts are gone at once.",
+          "fix": "safe is missing. Ask for it before you take a heart."
+        },
+        {
+          "problem": "Nix is thrown into the beetle.",
+          "fix": "signf of the difference gives the direction away from it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Nix stands at 300, and the beetle at 340. In which direction is Nix thrown?",
+      "options": ["To the left", "To the right", "Only upwards"],
+      "correct": 0,
+      "explanation": "300 - 340 is below 0.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find hurt?",
+      "options": [
+        "Script ▸ main.gd ▸ _notification",
+        "Script ▸ main.gd ▸ save_battery",
+        "Script ▸ nix.gd ▸ hurt"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ nix.gd ▸ hurt. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In nix.gd, throw Nix away from the beetle, and let it blink.",
+        "In main.gd, take a heart for a hit, and for a fall.",
+        "Run the scene, and walk into the beetle."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In nix.gd, throw Nix away from the beetle, and let it blink. 2. In main.gd, take a heart for a hit, and for a fall. 3. Run the scene, and walk into the beetle.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-6-s1.zip"
+}

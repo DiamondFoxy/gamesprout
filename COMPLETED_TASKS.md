@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Checkpoint 104 (2 January 2027)
+
+**Eight new courses, and 61 complete ones**
+
+- Endless Runner, Fishing Game, Point-and-Click Adventure, Match Three, Turn-Based Tactics, Village Builder, 2D Platformer and Survivor Game in Godot, each with 8 lessons, 16 tasks and 16 videos. There are more than 1,000 task videos now.
+- A program plays each finished game. It found mistakes that no compiler sees: a crash when two stars are swapped, a pond without a floor, a way past the goal, and gaps in a level. They were repaired before the videos were kept.
+- A new check compares the scene at the start and at the end of each task. So a lesson cannot leave out something that only the finished project has.
+
 ## Checkpoint 103 (2 January 2027)
 
 **Three new courses, and 53 complete ones**

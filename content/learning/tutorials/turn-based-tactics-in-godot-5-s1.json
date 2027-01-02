@@ -1,0 +1,137 @@
+{
+  "id": "turn-based-tactics-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Turns: Your turn, my turn",
+  "parent": "turn-based-tactics-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Give each duck one way and one strike in a turn.",
+    "why": "Turns give time. Nobody has to be quick, and everybody has to think. This is why such games can be played by all ages.",
+    "result": "The foxes move …",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "end_turn",
+      "breadcrumb": [["Script", "main.gd", "end_turn"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The turn goes round",
+          "box": [23.83, 57.92, 34.61, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write side and end_turn. After the foxes, all ducks are fresh again.",
+          "where": "Script ▸ main.gd ▸ end_turn",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func end_turn():\n\tchoose(null)\n\t$Screen/Turn.text = \"The foxes move\"\n\tawait get_tree().create_timer(0.8).timeout\n\tfor unit in side(false):\n\t\tunit.moved = false\n\t\tunit.acted = false\n\t$Screen/Turn.text = \"Your turn. Enter: end it\""
+          },
+          "highlight": [
+            {
+              "label": "The turn goes round",
+              "box": [23.83, 57.92, 34.61, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Who has moved already gets no bright cells.",
+          "where": "Script ▸ main.gd ▸ choose",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tways = {} if chosen.moved else field.reachable(chosen)"
+          },
+          "caption": [
+            "The foxes only wait for now. Afterwards, all ducks are fresh again."
+          ]
+        },
+        {
+          "action": "Run the scene. Move, press Enter, and move again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Show which ducks can still do something, for example with a small dot. Where is the best place for this code?",
+      "mistakes": [
+        {
+          "problem": "I can move while the foxes move.",
+          "fix": "Each fox sets busy while it walks. Between two foxes, set it, too, if you want to be sure."
+        },
+        {
+          "problem": "A duck can strike, and then walk away.",
+          "fix": "This is a rule, and not a mistake. Decide whether you like it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What would happen if moved were never set back?",
+      "options": [
+        "Each duck could walk only once in the whole game",
+        "All ducks would walk twice as far",
+        "The foxes would never move"
+      ],
+      "correct": 0,
+      "explanation": "The new turn makes them fresh.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find end_turn?",
+      "options": [
+        "Script ▸ main.gd ▸ end_turn",
+        "Script ▸ view.gd",
+        "Script ▸ meadow.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ end_turn. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write side and end_turn. After the foxes, all ducks are fresh again.",
+        "Who has moved already gets no bright cells.",
+        "Run the scene. Move, press Enter, and move again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write side and end_turn. After the foxes, all ducks are fresh again. 2. Who has moved already gets no bright cells. 3. Run the scene. Move, press Enter, and move again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-5-s1.zip"
+}

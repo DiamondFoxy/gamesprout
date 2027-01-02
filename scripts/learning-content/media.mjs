@@ -15,6 +15,10 @@ import clickteam from "./tutorials-clickteam.mjs";
 import jam from "./tutorials-jam.mjs";
 import forest from "./tutorials-forest.mjs";
 import snails from "./tutorials-snails.mjs";
+import dust from "./tutorials-dust.mjs";
+import squirrel from "./tutorials-squirrel.mjs";
+import beavers from "./tutorials-beavers.mjs";
+import meadow from "./tutorials-meadow.mjs";
 import orchard from "./tutorials-orchard.mjs";
 import lake from "./tutorials-lake.mjs";
 import clocks from "./tutorials-clocks.mjs";
@@ -160,6 +164,10 @@ export const media = {
     ...jam,
     ...forest,
     ...snails,
+    ...dust,
+    ...squirrel,
+    ...beavers,
+    ...meadow,
     ...orchard,
     ...lake,
     ...clocks,

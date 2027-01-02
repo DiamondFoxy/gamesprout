@@ -1,0 +1,133 @@
+{
+  "id": "survivor-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Brooms and a Splash: Flying brooms",
+  "parent": "survivor-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Let brooms circle around Mia.",
+    "why": "The bubbles go far, and the brooms stay near. Now you can walk into a crowd, and it opens before you.",
+    "result": "Three brooms, equally far apart.",
+    "image": "/learning/tasks/survivor-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "swing",
+      "breadcrumb": [["Script", "weapons.gd", "swing"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "Around and around",
+          "box": [23.83, 41.25, 12.89, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Put each broom onto a circle. TAU divided by their number keeps them equally far apart.",
+          "where": "Script ▸ weapons.gd ▸ swing",
+          "image": "/learning/photo/godot/survivor-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func swing(delta):\n\tangle += 3.0 * delta\n\twhile $Brooms.get_child_count() < broom.count:\n\t\tvar picture := Sprite2D.new()\n\t\tpicture.texture = preload(\"res://broom.svg\")\n\t\t$Brooms.add_child(picture)\n\tfor i in $Brooms.get_child_count():\n\t\tvar way := Vector2.from_angle(angle + TAU * i / broom.count)\n\t\tvar picture: Sprite2D = $Brooms.get_child(i)\n\t\tpicture.position = $\"../Mia\".position + way * broom.far\n\t\tpicture.rotation = way.angle() + PI"
+          },
+          "highlight": [
+            {
+              "label": "Around and around",
+              "box": [23.83, 41.25, 12.89, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Hit with strength for each second, and not for each picture.",
+          "where": "Script ▸ weapons.gd ▸ swing",
+          "image": "/learning/photo/godot/survivor-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t# Strength for each second, and not for each picture\n\t\t$\"../Swarm\".sweep(picture.position, 22.0, broom.strength * 6.0 * delta)"
+          },
+          "caption": [
+            "They hit in each picture. So the strength is multiplied with delta. Otherwise, a fast computer would sweep better."
+          ]
+        },
+        {
+          "action": "Run the scene, and take the broom.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the brooms go nearer and further with a sine. What does this change for you?",
+      "mistakes": [
+        {
+          "problem": "All brooms are at the same place.",
+          "fix": "i has to be part of the angle."
+        },
+        {
+          "problem": "On a fast computer, brooms are much stronger.",
+          "fix": "Multiply with delta."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Five brooms circle around Mia. How many degrees are between two of them?",
+      "options": ["72", "60", "90"],
+      "correct": 0,
+      "explanation": "360 divided by 5.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find swing?",
+      "options": [
+        "Script ▸ weapons.gd ▸ swing",
+        "Inspector ▸ Layout ▸ Container Sizing",
+        "Script ▸ main.gd ▸ finish"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ weapons.gd ▸ swing. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Put each broom onto a circle. TAU divided by their number keeps them equally far apart.",
+        "Hit with strength for each second, and not for each picture.",
+        "Run the scene, and take the broom."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Put each broom onto a circle. TAU divided by their number keeps them equally far apart. 2. Hit with strength for each second, and not for each picture. 3. Run the scene, and take the broom.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-5-s1.zip"
+}

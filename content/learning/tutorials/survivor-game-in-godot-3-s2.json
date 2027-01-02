@@ -1,0 +1,137 @@
+{
+  "id": "survivor-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Ouch and Crumbs: Crumbs",
+  "parent": "survivor-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Leave a crumb for each bunny, and let near ones fly to Mia.",
+    "why": "The crumbs lie where the danger was, and where it will be again. So you turn around, and go back into it, smiling.",
+    "result": "Green crumbs on their way to Mia.",
+    "image": "/learning/tasks/survivor-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "gather",
+      "breadcrumb": [["Script", "main.gd", "gather"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "Crumbs fly to Mia",
+          "box": [23.83, 53.19, 58.28, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In swarm.gd, tell where somebody was swept. In main.gd, put a crumb there.",
+          "where": "Script ▸ main.gd ▸ drop_crumb",
+          "image": "/learning/photo/godot/survivor-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func drop_crumb(place: Vector2):\n\tswept += 1\n\tvar picture := Sprite2D.new()\n\tpicture.texture = preload(\"res://crumb.svg\")\n\tpicture.position = place\n\t$Crumbs.add_child(picture)\n\tcrumbs.append(picture)"
+          },
+          "highlight": [
+            {
+              "label": "Crumbs fly to Mia",
+              "box": [23.83, 53.19, 58.28, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Near crumbs fly to Mia. Very near ones are counted.",
+          "where": "Script ▸ main.gd ▸ gather",
+          "image": "/learning/photo/godot/survivor-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func gather(delta):\n\tfor crumb in crumbs.duplicate():\n\t\tvar far: float = crumb.position.distance_to($Mia.position)\n\t\tif far < 90.0: # Near ones fly to Mia by themselves.\n\t\t\tcrumb.position = crumb.position.move_toward($Mia.position, 360.0 * delta)\n\t\tif far < 16.0:\n\t\t\tcrumbs.erase(crumb)\n\t\t\tcrumb.queue_free()\n\t\t\tpoints += 1"
+          },
+          "caption": [
+            "Now walking has two reasons: away from the dust, and to the crumbs."
+          ]
+        },
+        {
+          "action": "Run the scene, and gather.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 90 as 30, and then as 300. Where does gathering stop being a decision?",
+      "mistakes": [
+        {
+          "problem": "Crumbs run after Mia, and never reach her.",
+          "fix": "They must be faster than she is. She walks with 190."
+        },
+        {
+          "problem": "After ten minutes, the game gets slow.",
+          "fix": "Old crumbs lie far away. Join many small ones to a large one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do crumbs lie there, and do not come to Mia from everywhere?",
+      "options": [
+        "Fetching them is a risk that you choose",
+        "They would be too fast",
+        "So that the floor looks nicer"
+      ],
+      "correct": 0,
+      "explanation": "Without the way, there would be no reason to move.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find gather?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ TileMapLayer",
+        "Script ▸ main.gd ▸ gather",
+        "Scene dock ▸ Main ▸ + ▸ CanvasLayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ gather. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In swarm.gd, tell where somebody was swept. In main.gd, put a crumb there.",
+        "Near crumbs fly to Mia. Very near ones are counted.",
+        "Run the scene, and gather."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In swarm.gd, tell where somebody was swept. In main.gd, put a crumb there. 2. Near crumbs fly to Mia. Very near ones are counted. 3. Run the scene, and gather.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-3-s2.zip"
+}

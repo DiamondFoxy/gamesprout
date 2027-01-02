@@ -1,0 +1,131 @@
+{
+  "id": "survivor-game-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Ouch and Crumbs: Ouch",
+  "parent": "survivor-game-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Let dust hurt for each second, and show the health.",
+    "why": "Nothing happens at once, and nothing for free. This lets you run through a gap in the crowd, and pay a little for it.",
+    "result": "A red bar that gets shorter.",
+    "image": "/learning/tasks/survivor-game-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "touch",
+      "breadcrumb": [["Script", "main.gd", "touch"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-3-s1-1.jpg",
+      "notes": "We let a program stand still, three times. The dust won after 17 seconds each time.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_progressbar.html",
+      "highlight": [
+        {
+          "label": "Each second counts",
+          "box": [23.83, 56.53, 45.7, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, take health for everybody who touches Mia, multiplied with delta.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/survivor-game-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func touch(delta):\n\t# Everybody who touches Mia hurts for each second.\n\tfor one in $Swarm.all:\n\t\tif one.place.distance_to($Mia.position) < one.size + 14.0:\n\t\t\t$Mia.health -= one.hurts * delta\n\t\t\t$Mia.modulate = Color(1, 0.5, 0.5)\n\t$Mia.modulate = $Mia.modulate.lerp(Color.WHITE, 6.0 * delta)"
+          },
+          "highlight": [
+            {
+              "label": "Each second counts",
+              "box": [23.83, 56.53, 45.7, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In mia.gd, add the health. In swarm.gd, say how much a bunny hurts.",
+          "where": "Script ▸ mia.gd ▸ health",
+          "image": "/learning/photo/godot/survivor-game-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "var full := 100.0\nvar health := 100.0"
+          },
+          "caption": ["Mia has 100 points of health."]
+        },
+        {
+          "action": "Run the scene. Stand still, and then run.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How long does Mia live with ten bunnies around her? Work it out with 8 points for each of them in a second.",
+      "mistakes": [
+        {
+          "problem": "Mia is gone in a moment.",
+          "fix": "delta is missing. Without it, she pays in each picture."
+        },
+        {
+          "problem": "Mia stays red.",
+          "fix": "lerp brings the color back to white, a little in each picture."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Four bunnies touch Mia, and each takes 8 a second. How much does she lose in half a second?",
+      "options": ["16", "32", "4"],
+      "correct": 0,
+      "explanation": "4 times 8 times 0.5.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find touch?",
+      "options": [
+        "Project ▸ Project Settings ▸ Input Map",
+        "Script ▸ main.gd ▸ touch",
+        "Scene dock ▸ Main ▸ + ▸ TileMapLayer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ touch. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, take health for everybody who touches Mia, multiplied with delta.",
+        "In mia.gd, add the health. In swarm.gd, say how much a bunny hurts.",
+        "Run the scene. Stand still, and then run."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, take health for everybody who touches Mia, multiplied with delta. 2. In mia.gd, add the health. In swarm.gd, say how much a bunny hurts. 3. Run the scene. Stand still, and then run.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-3-s1.zip"
+}

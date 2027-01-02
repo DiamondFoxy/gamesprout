@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Beavers: Breakfast",
+  "parent": "village-builder-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let beavers eat, and get slow when there is nothing.",
+    "why": "Each new house is a help, and also one more hungry mouth. Now growing too fast is a mistake that you can feel.",
+    "result": "Day 4, hungry!",
+    "image": "/learning/tasks/village-builder-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "hungry",
+      "breadcrumb": [["Script", "main.gd", "hungry"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Breakfast",
+          "box": [23.83, 46.53, 33.2, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Each morning, take one food for each beaver. Remember whether it was enough.",
+          "where": "Script ▸ main.gd ▸ new_day",
+          "image": "/learning/photo/godot/village-builder-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\thungry = stores.food < beavers\n\tstores.food = maxi(stores.food - beavers, 0)"
+          },
+          "highlight": [
+            {
+              "label": "Breakfast",
+              "box": [23.83, 46.53, 33.2, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Hungry beavers make only 1, whatever the building could do.",
+          "where": "Script ▸ main.gd ▸ new_day",
+          "image": "/learning/photo/godot/village-builder-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif hungry:\n\t\t\t\tcount = 1 # Hungry beavers are slow."
+          },
+          "caption": [
+            "This is a gentle punishment. Who makes a mistake can still repair it."
+          ]
+        },
+        {
+          "action": "Run the scene, and let them go hungry.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "What would happen if hungry beavers left the village? Play it in your head for five days.",
+      "mistakes": [
+        {
+          "problem": "The food goes below zero.",
+          "fix": "maxi keeps it at 0."
+        },
+        {
+          "problem": "One bad day, and the village never recovers.",
+          "fix": "Hungry beavers must still make something. So there is always a way back."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A field makes 3 food, and needs one worker. How many beavers can one field feed?",
+      "options": [
+        "Three, and one of them is the farmer",
+        "One, only the farmer",
+        "Six"
+      ],
+      "correct": 0,
+      "explanation": "So two are free for other work. This is how a village grows.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find hungry?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ ReflectionProbe",
+        "Inspector ▸ Environment ▸ Tonemap",
+        "Script ▸ main.gd ▸ hungry"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ hungry. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Each morning, take one food for each beaver. Remember whether it was enough.",
+        "Hungry beavers make only 1, whatever the building could do.",
+        "Run the scene, and let them go hungry."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Each morning, take one food for each beaver. Remember whether it was enough. 2. Hungry beavers make only 1, whatever the building could do. 3. Run the scene, and let them go hungry.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-4-s2.zip"
+}

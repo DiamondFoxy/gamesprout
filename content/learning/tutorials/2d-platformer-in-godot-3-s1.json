@@ -1,0 +1,137 @@
+{
+  "id": "2d-platformer-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Nuts and Springs: Nuts",
+  "parent": "2d-platformer-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Put nuts into the level, and count them.",
+    "why": "A nut is never only a nut. It says: come here, jump now, look up there. With nuts, you talk to the player.",
+    "result": "3 / 11",
+    "image": "/learning/tasks/2d-platformer-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "add_area",
+      "breadcrumb": [["Script", "level.gd", "add_area"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area2d.html",
+      "highlight": [
+        {
+          "label": "Something to touch",
+          "box": [23.83, 26.53, 47.42, 57.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In level.gd, write add_area. It makes a shape and a picture, and tells when Nix touches it.",
+          "where": "Script ▸ level.gd ▸ add_area",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func add_area(kind: String, place: Vector2, radius: float) -> Area2D:\n\tvar thing := Area2D.new()\n\tvar shape := CollisionShape2D.new()\n\tshape.shape = CircleShape2D.new()\n\tshape.shape.radius = radius\n\tthing.add_child(shape)\n\tif ResourceLoader.exists(\"res://%s.svg\" % kind):\n\t\tvar picture := Sprite2D.new()\n\t\tpicture.texture = load(\"res://%s.svg\" % kind)\n\t\tthing.add_child(picture)\n\tthing.position = place\n\tthing.add_to_group(kind)\n\tthing.body_entered.connect(func(body):\n\t\tif body is Nix:\n\t\t\ttouched.emit(kind, thing))\n\tadd_child(thing)\n\treturn thing"
+          },
+          "highlight": [
+            {
+              "label": "Something to touch",
+              "box": [23.83, 26.53, 47.42, 57.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, count the nut, and remove it.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func touch(kind: String, thing: Area2D):\n\tmatch kind:\n\t\t\"nut\":\n\t\t\tnuts += 1\n\t\t\tthing.queue_free()"
+          },
+          "caption": [
+            "The level only tells what was touched. Main decides what it means."
+          ]
+        },
+        {
+          "action": "Run the scene, and gather some.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Put three nuts so that they show the curve of a good jump. Did players follow them?",
+      "mistakes": [
+        {
+          "problem": "The ground sets the signal off.",
+          "fix": "Ask whether the body is Nix."
+        },
+        {
+          "problem": "The number of all nuts is 0.",
+          "fix": "Count them after the level was built."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You want to show players a secret way. What is the kindest hint?",
+      "options": [
+        "One nut that can just be seen from the path",
+        "A text that says: look here",
+        "An arrow on the whole screen"
+      ],
+      "correct": 0,
+      "explanation": "Who finds it feels clever.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find add_area?",
+      "options": [
+        "Project ▸ Project Settings ▸ Input Map",
+        "Script ▸ level.gd ▸ add_area",
+        "Scene dock ▸ Camera3D ▸ + ▸ RayCast3D"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ level.gd ▸ add_area. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In level.gd, write add_area. It makes a shape and a picture, and tells when Nix touches it.",
+        "In main.gd, count the nut, and remove it.",
+        "Run the scene, and gather some."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In level.gd, write add_area. It makes a shape and a picture, and tells when Nix touches it. 2. In main.gd, count the nut, and remove it. 3. Run the scene, and gather some.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-3-s1.zip"
+}

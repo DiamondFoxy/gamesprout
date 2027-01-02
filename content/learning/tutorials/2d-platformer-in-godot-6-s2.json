@@ -1,0 +1,137 @@
+{
+  "id": "2d-platformer-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Hearts and Signs: Signs on the way",
+  "parent": "2d-platformer-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Come back at the last sign, and not at the beginning.",
+    "why": "Doing something difficult again is practice. Doing something easy again, only to get there, is punishment.",
+    "result": "A sign that shines.",
+    "image": "/learning/tasks/2d-platformer-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "home",
+      "breadcrumb": [["Script", "main.gd", "home"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Here I am at home",
+          "box": [23.83, 74.58, 35.55, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Remember the place of the last sign in home, and let it shine.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-6-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"sign\":\n\t\t\thome = thing.position\n\t\t\tthing.modulate = Color(1.3, 1.5, 1.0)"
+          },
+          "caption": [
+            "Signs along the way remember how far you have come. Who falls comes back there, and not at the beginning."
+          ]
+        },
+        {
+          "action": "After a fall, put Nix there, without any speed.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t$Nix.position = home\n\t\t$Nix.velocity = Vector2.ZERO"
+          },
+          "highlight": [
+            {
+              "label": "Here I am at home",
+              "box": [23.83, 74.58, 35.55, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Pass a sign, and fall.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Where do your players lose most often? Put a sign right before it, and watch them again.",
+      "mistakes": [
+        {
+          "problem": "Nix falls again right after it has come back.",
+          "fix": "Its speed is still there. Set it to zero."
+        },
+        {
+          "problem": "Going back to an old sign takes progress away.",
+          "fix": "Take a new place only when it is further to the right."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where is the best place for a sign?",
+      "options": [
+        "Right before something difficult",
+        "Right after something difficult, and nowhere else",
+        "Every ten cells"
+      ],
+      "correct": 0,
+      "explanation": "So each new try begins with the interesting part.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find home?",
+      "options": [
+        "Script ▸ main.gd ▸ save_battery",
+        "Script ▸ check.gd ▸ look_at_page",
+        "Script ▸ main.gd ▸ home"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ home. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Remember the place of the last sign in home, and let it shine.",
+        "After a fall, put Nix there, without any speed.",
+        "Run the scene. Pass a sign, and fall."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Remember the place of the last sign in home, and let it shine. 2. After a fall, put Nix there, without any speed. 3. Run the scene. Pass a sign, and fall.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-6-s2.zip"
+}

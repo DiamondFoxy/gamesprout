@@ -1,0 +1,137 @@
+{
+  "id": "turn-based-tactics-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Turns: The foxes come",
+  "parent": "turn-based-tactics-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Let the computer play the foxes.",
+    "why": "You have built good tools for the player. The computer can use them, too. This is fair, and there is hardly anything left to write.",
+    "result": "Two foxes beside your ducks.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "foxes_move",
+      "breadcrumb": [["Script", "main.gd", "foxes_move"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "One fox after the other",
+          "box": [23.83, 21.25, 52.89, 47.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Find the nearest duck, and go to the cell that is closest to it.",
+          "where": "Script ▸ main.gd ▸ foxes_move",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func foxes_move():\n\tfor fox in side(true):\n\t\tif side(false).is_empty():\n\t\t\treturn\n\t\tways = field.reachable(fox)\n\t\tvar goal: Unit = nearest(fox, fox.cell)\n\t\tvar best: Vector2i = fox.cell\n\t\tfor cell in ways:\n\t\t\tif Hex.distance(cell, goal.cell) < Hex.distance(best, goal.cell):\n\t\t\t\tbest = cell\n\t\tawait go(fox, field.way_to(ways, best))"
+          },
+          "highlight": [
+            {
+              "label": "One fox after the other",
+              "box": [23.83, 21.25, 52.89, 47.22]
+            }
+          ]
+        },
+        {
+          "action": "Strike if somebody is near enough.",
+          "where": "Script ▸ main.gd ▸ foxes_move",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar target: Unit = nearest(fox, fox.cell)\n\t\tif target and can_strike(fox, target):\n\t\t\tawait strike(fox, target)"
+          },
+          "caption": [
+            "Each one goes to the cell that is nearest to a duck, and strikes if it can."
+          ]
+        },
+        {
+          "action": "Run the scene, and end your turn.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Stand so that only one fox can reach you. How do you use the pond for it?",
+      "mistakes": [
+        {
+          "problem": "All foxes walk at the same time.",
+          "fix": "await has to stand before go and before strike."
+        },
+        {
+          "problem": "An error when the last duck is gone.",
+          "fix": "Ask whether there are ducks left before each fox."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Foxes use reachable, as you do. What is good about this?",
+      "options": [
+        "They follow the same rules",
+        "They are always cleverer than you",
+        "They need no turn of their own"
+      ],
+      "correct": 0,
+      "explanation": "Players accept a strong enemy, but not one that cheats.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find foxes_move?",
+      "options": [
+        "Script ▸ meadow.gd",
+        "Script ▸ far.gd",
+        "Script ▸ main.gd ▸ foxes_move"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ foxes_move. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Find the nearest duck, and go to the cell that is closest to it.",
+        "Strike if somebody is near enough.",
+        "Run the scene, and end your turn."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Find the nearest duck, and go to the cell that is closest to it. 2. Strike if somebody is near enough. 3. Run the scene, and end your turn.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-5-s2.zip"
+}

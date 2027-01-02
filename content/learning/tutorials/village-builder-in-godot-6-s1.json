@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Mistakes: Oh, not there",
+  "parent": "village-builder-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Take buildings away, and give half of the wood back.",
+    "why": "Who cannot take anything back does not dare to try. Half of the price is a fair fee for an experiment.",
+    "result": "+5 wood, and a free cell.",
+    "image": "/learning/tasks/village-builder-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "tear_down",
+      "breadcrumb": [["Script", "main.gd", "tear_down"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Half comes back",
+          "box": [23.83, 54.58, 46.09, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In map.gd, listen to the right button. The store stays.",
+          "where": "Script ▸ map.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/village-builder-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:\n\t\tif built.has(ghost) and built[ghost].name_of != \"store\":\n\t\t\towner.tear_down(built[ghost])"
+          },
+          "highlight": [
+            {
+              "label": "Half comes back",
+              "box": [23.83, 54.58, 46.09, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, give wood back, free all cells, and share the work anew.",
+          "where": "Script ▸ main.gd ▸ tear_down",
+          "image": "/learning/photo/godot/village-builder-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func tear_down(building: Building):\n\t# Half of the wood comes back.\n\tstores.wood += int(Buildings.ALL[building.name_of].price / 2.0)\n\tfor cell in $Map.cells_of(building.name_of, building.cell):\n\t\t$Map.built.erase(cell)\n\tbuilding.queue_free()\n\tshare_work()\n\tshow_all()"
+          },
+          "caption": [
+            "All cells of the building become free, and the work is shared anew."
+          ]
+        },
+        {
+          "action": "Run the scene, build, and take away.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should it cost nothing in the first ten seconds after building? Think of a wrong click.",
+      "mistakes": [
+        {
+          "problem": "I cannot build there again.",
+          "fix": "All cells of the building have to leave built."
+        },
+        {
+          "problem": "The building still works for one more day.",
+          "fix": "It is removed at the end of the picture. Leave it out when you count."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What could players do if the full price came back?",
+      "options": [
+        "Move the whole village each morning",
+        "Nothing, because it would be the same",
+        "Build without any wood"
+      ],
+      "correct": 0,
+      "explanation": "Then no place would matter any more.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find tear_down?",
+      "options": [
+        "Debug ▸ Customize Run Instances...",
+        "Script ▸ main.gd ▸ tear_down",
+        "Scene dock ▸ Add Child Node ▸ MultiplayerSpawner"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ tear_down. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In map.gd, listen to the right button. The store stays.",
+        "In main.gd, give wood back, free all cells, and share the work anew.",
+        "Run the scene, build, and take away."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In map.gd, listen to the right button. The store stays. 2. In main.gd, give wood back, free all cells, and share the work anew. 3. Run the scene, build, and take away.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-6-s1.zip"
+}

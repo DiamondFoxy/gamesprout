@@ -1,0 +1,137 @@
+{
+  "id": "2d-platformer-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Branches and a Raft: Branches",
+  "parent": "2d-platformer-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Jump through a branch from below, and stand on it.",
+    "why": "With thin branches, a level gets a second and a third floor, and there is always more than one way.",
+    "result": "Up, and down again.",
+    "image": "/learning/tasks/2d-platformer-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "one_way_collision",
+      "breadcrumb": [["Script", "level.gd", "add_ground"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_collisionshape2d.html",
+      "highlight": [
+        {
+          "label": "Only from above",
+          "box": [23.83, 26.53, 35.23, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In level.gd, make thin bodies for =, which hold only from above. They lie on layer 2.",
+          "where": "Script ▸ level.gd ▸ add_ground",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tshape.one_way_collision = thin\n\tbody.position = Vector2(x, y) * CELL + size / 2\n\tif thin:\n\t\tbody.collision_layer = 2"
+          },
+          "highlight": [
+            {
+              "label": "Only from above",
+              "box": [23.83, 26.53, 35.23, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In nix.gd, forget layer 2 for a moment when the arrow down is pressed.",
+          "where": "Script ▸ nix.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event.is_action_pressed(\"ui_down\") and is_on_floor():\n\t\t# For a moment, branches do not hold it.\n\t\tset_collision_mask_value(2, false)\n\t\tawait get_tree().create_timer(0.2).timeout\n\t\tset_collision_mask_value(2, true)"
+          },
+          "caption": [
+            "Branches lie on layer 2. With the arrow down, Nix forgets this layer for a moment, and falls through."
+          ]
+        },
+        {
+          "action": "Run the scene. Jump onto a branch, and fall through it.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a ladder out of four branches, two cells apart. Can Nix climb it without letting go of Space?",
+      "mistakes": [
+        {
+          "problem": "Nix falls through solid ground, too.",
+          "fix": "Ground has to stay on layer 1."
+        },
+        {
+          "problem": "Nix hangs halfway in the branch.",
+          "fix": "0.2 seconds may be too short for a slow fall. Try 0.25."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why do branches have a layer of their own?",
+      "options": [
+        "So that they can be switched off without the ground",
+        "So that they are drawn in front",
+        "Because they are thinner"
+      ],
+      "correct": 0,
+      "explanation": "The mask says what a body bumps into.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find one_way_collision?",
+      "options": [
+        "Script ▸ main.gd ▸ finish",
+        "Script ▸ level.gd ▸ add_ground",
+        "Script ▸ main.gd ▸ _notification"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ level.gd ▸ add_ground. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In level.gd, make thin bodies for =, which hold only from above. They lie on layer 2.",
+        "In nix.gd, forget layer 2 for a moment when the arrow down is pressed.",
+        "Run the scene. Jump onto a branch, and fall through it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In level.gd, make thin bodies for =, which hold only from above. They lie on layer 2. 2. In nix.gd, forget layer 2 for a moment when the arrow down is pressed. 3. Run the scene. Jump onto a branch, and fall through it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-2-s1.zip"
+}

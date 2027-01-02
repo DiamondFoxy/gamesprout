@@ -1,0 +1,137 @@
+{
+  "id": "survivor-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "The King of Dust: The king of dust",
+  "parent": "survivor-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Let a large enemy come after two and a half minutes.",
+    "why": "A round needs something to look forward to, and to be afraid of. When he comes, you see what your gifts were worth.",
+    "result": "“The king of dust!”",
+    "image": "/learning/tasks/survivor-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "king_came",
+      "breadcrumb": [["Script", "main.gd", "come"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "He comes once",
+          "box": [23.83, 39.86, 26.48, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In swarm.gd, give the king his own numbers, and tell when he is gone.",
+          "where": "Script ▸ swarm.gd ▸ add",
+          "image": "/learning/photo/godot/survivor-game-in-godot-7-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar data: Dictionary = {\"health\": 260.0, \"speed\": 48.0, \"size\": 62.0, \"hurts\": 30.0} if kind == \"king\" else Dust.KINDS[kind]"
+          },
+          "caption": [
+            "After two and a half minutes, the king of dust comes. He is as large as a cupboard, and has 260 points of health."
+          ]
+        },
+        {
+          "action": "In main.gd, let him come once, with words on the screen.",
+          "where": "Script ▸ main.gd ▸ come",
+          "image": "/learning/photo/godot/survivor-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif time > 150.0 and not king_came:\n\t\tking_came = true\n\t\t$Swarm.add(\"king\", place)\n\t\tsay(\"The king of dust!\")"
+          },
+          "highlight": [
+            {
+              "label": "He comes once",
+              "box": [23.83, 39.86, 26.48, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and face him.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Give him a habit: each five seconds, he stands still for one. What can players do with it?",
+      "mistakes": [
+        {
+          "problem": "Ten kings come.",
+          "fix": "king_came has to be set at once."
+        },
+        {
+          "problem": "The bubbles never hit him, because others are nearer.",
+          "fix": "This is his strength. Brooms and splash reach him, or a way around the crowd."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the king come at a fixed time, and not by chance?",
+      "options": [
+        "Players can prepare for him",
+        "Chance needs too much time",
+        "So that nobody meets him"
+      ],
+      "correct": 0,
+      "explanation": "The clock becomes exciting when you know what it brings.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find king_came?",
+      "options": [
+        "Scene dock ▸ TileMapLayer",
+        "TileSet panel ▸ Paint ▸ Physics Layer 0",
+        "Script ▸ main.gd ▸ come"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ come. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In swarm.gd, give the king his own numbers, and tell when he is gone.",
+        "In main.gd, let him come once, with words on the screen.",
+        "Run the scene, and face him."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In swarm.gd, give the king his own numbers, and tell when he is gone. 2. In main.gd, let him come once, with words on the screen. 3. Run the scene, and face him.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-7-s1.zip"
+}

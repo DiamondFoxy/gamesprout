@@ -1,0 +1,133 @@
+{
+  "id": "village-builder-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Beavers: Many hands",
+  "parent": "village-builder-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let beavers live in houses, and work in workplaces.",
+    "why": "Suddenly everything hangs together: fields need beavers, beavers need houses, and houses need wood. You have built a circle.",
+    "result": "2 beavers, 2 at work.",
+    "image": "/learning/tasks/village-builder-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "share_work",
+      "breadcrumb": [["Script", "main.gd", "share_work"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Who works where?",
+          "box": [23.83, 27.92, 68.05, 40.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Count all beds. Then go through the workplaces, as long as there are beavers.",
+          "where": "Script ▸ main.gd ▸ share_work",
+          "image": "/learning/photo/godot/village-builder-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func share_work():\n\t# Each bed brings a beaver, and each workplace takes one, as long as there are some.\n\tbeavers = 0\n\tfor building in all_buildings():\n\t\tbeavers += Buildings.ALL[building.name_of].beds\n\tbusy = 0\n\tfor building in all_buildings():\n\t\tvar need: int = Buildings.ALL[building.name_of].workers\n\t\tbuilding.works = busy + need <= beavers\n\t\tif building.works:\n\t\t\tbusy += need\n\t\tbuilding.modulate = Color.WHITE if building.works or need == 0 else Color(0.6, 0.6, 0.65)"
+          },
+          "highlight": [
+            {
+              "label": "Who works where?",
+              "box": [23.83, 27.92, 68.05, 40.56]
+            }
+          ]
+        },
+        {
+          "action": "Call it after each building, and each morning.",
+          "where": "Script ▸ main.gd ▸ build",
+          "image": "/learning/photo/godot/village-builder-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func build(kind: String, cell: Vector2i):\n\tstores.wood -= Buildings.ALL[kind].price\n\t$Map.add(kind, cell)\n\tshare_work()\n\tshow_all()"
+          },
+          "caption": [
+            "share_work goes through the list. Who comes first gets a beaver, and the rest stay dark."
+          ]
+        },
+        {
+          "action": "Run the scene. Build fields first, and then a house.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Who should get the first beaver, a field or a lumber camp? Write a better order.",
+      "mistakes": [
+        {
+          "problem": "The number of beavers grows each morning.",
+          "fix": "Set it to 0 before you count."
+        },
+        {
+          "problem": "A house is dark.",
+          "fix": "It needs no workers, so it always works."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Three houses, two lumber camps and five fields. How many workplaces stand still?",
+      "options": ["One", "None", "Four"],
+      "correct": 0,
+      "explanation": "Six beavers, and seven workplaces.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find share_work?",
+      "options": [
+        "Scene dock ▸ Main ▸ + ▸ LightmapGI",
+        "Scene dock ▸ Main ▸ + ▸ ReflectionProbe",
+        "Script ▸ main.gd ▸ share_work"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ share_work. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Count all beds. Then go through the workplaces, as long as there are beavers.",
+        "Call it after each building, and each morning.",
+        "Run the scene. Build fields first, and then a house."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Count all beds. Then go through the workplaces, as long as there are beavers. 2. Call it after each building, and each morning. 3. Run the scene. Build fields first, and then a house.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-4-s1.zip"
+}

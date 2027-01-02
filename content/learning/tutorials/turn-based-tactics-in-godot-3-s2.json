@@ -1,0 +1,135 @@
+{
+  "id": "turn-based-tactics-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Ways: Along the way",
+  "parent": "turn-based-tactics-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let the duck walk, cell by cell.",
+    "why": "A figure that jumps to its goal is a chess piece. One that walks around the corner is somebody.",
+    "result": "A guard on its way.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "way_to",
+      "breadcrumb": [["Script", "field.gd", "way_to"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Back to the start",
+          "box": [23.83, 67.36, 37.97, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In field.gd, go back from the goal. Each cell knows where it was reached from.",
+          "where": "Script ▸ field.gd ▸ way_to",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func way_to(ways: Dictionary, goal: Vector2i) -> Array:\n\tvar way := [goal]\n\twhile ways[way[0]].from != way[0]:\n\t\tway.push_front(ways[way[0]].from)\n\treturn way"
+          },
+          "highlight": [
+            {
+              "label": "Back to the start",
+              "box": [23.83, 67.36, 37.97, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, let the duck walk this way with one tween for each cell.",
+          "where": "Script ▸ main.gd ▸ go",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func go(unit: Unit, way: Array):\n\tbusy = true\n\tfor cell in way:\n\t\tvar step := create_tween()\n\t\tstep.tween_property(unit, \"position\", Hex.to_place(cell) + Vector2(0, -12), 0.14)\n\t\tawait step.finished\n\tunit.cell = way[-1]\n\tbusy = false"
+          },
+          "caption": ["go walks along this way. busy keeps other clicks away."]
+        },
+        {
+          "action": "Run the scene, and walk around the forest.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw the way as a line while the mouse is over a goal. Which function do you have already?",
+      "mistakes": [
+        {
+          "problem": "The duck walks through the pond.",
+          "fix": "It goes straight to the goal. Use all cells of the way."
+        },
+        {
+          "problem": "After a fast second click, the duck is between two cells.",
+          "fix": "busy has to lock the clicks."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does way_to begin at the goal?",
+      "options": [
+        "Each cell knows only where it was reached from",
+        "The goal is always nearer",
+        "So that the duck walks backwards"
+      ],
+      "correct": 0,
+      "explanation": "Forwards, there would be many ways. Backwards, there is one.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find way_to?",
+      "options": [
+        "Script ▸ field.gd ▸ way_to",
+        "Inspector ▸ ColorRect ▸ Color",
+        "Shader Editor ▸ sky.gdshader ▸ fragment"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ field.gd ▸ way_to. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In field.gd, go back from the goal. Each cell knows where it was reached from.",
+        "In main.gd, let the duck walk this way with one tween for each cell.",
+        "Run the scene, and walk around the forest."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In field.gd, go back from the goal. Each cell knows where it was reached from. 2. In main.gd, let the duck walk this way with one tween for each cell. 3. Run the scene, and walk around the forest.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-3-s2.zip"
+}

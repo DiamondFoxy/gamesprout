@@ -1,0 +1,576 @@
+// The videos of the course Survivor Game in Godot, by lesson and task.
+import * as c from "../../../learning-content/dust.mjs";
+import { course } from "../course.mjs";
+
+const tools = course(c, "Floor");
+const { say, wait, script, leave, set, is, play, attach } = tools;
+const { lesson, change, part, fresh } = tools;
+const order = (line) => ["game", "do", line];
+/** Dodges and gathers for so many seconds. With "take", it also takes gifts. */
+const survive = (...how) => ["game", "survive", ...how];
+const hold = (keys, seconds) => ["game", "hold", keys, seconds];
+/** Puts some dust around Mia, counted from her place. The subtitle says so. */
+const dust = (kind, ...places) =>
+  places.map(([x, y]) =>
+    order(
+      `$Swarm.add(${kind ? `'${kind}', ` : ""}$Mia.position + Vector2(${x}, ${y}))`,
+    ),
+  );
+const ring = (count, far) =>
+  Array.from({ length: count }, (_, n) => [
+    Math.round(Math.cos((n / count) * 2 * Math.PI) * far),
+    Math.round(Math.sin((n / count) * 2 * Math.PI) * far),
+  ]);
+const mia = fresh("1-s1", "mia.gd");
+const main = fresh("1-s1", "main.gd");
+const swarm = fresh("1-s2", "swarm.gd", "func _process");
+const weapons = fresh("2-s1", "weapons.gd", "func throw");
+
+export default {
+  "1-s1": lesson("1-s1", [
+    say(
+      "Mia, a mouse, wants to clean the old attic. In a survivor game, the player only walks. Everything else happens by itself. Select Mia, and attach a script.",
+      "تريد الفأرة Mia تنظيف العلية القديمة. في لعبة البقاء يمشي اللاعب فقط وكل شيء آخر يحدث وحده. حدد Mia وأرفق سكربتًا.",
+      1,
+    ),
+    ["click", { item: "Mia" }],
+    wait(0.5),
+    ...attach(),
+    ...mia[0],
+    ...leave,
+    say(
+      "The attic has no end. The floor is only a little larger than the picture, and jumps along in steps of its own pattern. Nobody can see it.",
+      "لا نهاية للعلية. الأرضية أكبر من الصورة قليلًا فقط وتقفز معنا بخطوات نقشها. لا أحد يلاحظ ذلك.",
+      2,
+    ),
+    ["click", { item: "Main" }],
+    ...attach(true),
+    ...main[0],
+    ...part(
+      "1-s1",
+      "main.gd",
+      "$Floor.position",
+      "$Floor.position",
+      "A floor without end",
+    ),
+    ...leave,
+    say("Run the game, and walk.", "شغّل اللعبة وامشِ.", 3),
+    ...play(
+      hold(["Right"], 2),
+      hold(["Right", "Down"], 1.5),
+      hold(["Left"], 0.8),
+      is("$Mia.position.x > 800", "$Floor.position.x > -500"),
+    ),
+  ]),
+  "1-s2": lesson("1-s2", [
+    say(
+      "Hundreds of dust bunnies will come. So they are no bodies with physics, but dictionaries in one list. That is much cheaper.",
+      "ستأتي مئات من أرانب الغبار. لذلك ليست أجسامًا فيزيائية بل قواميس في قائمة واحدة. وهذا أرخص بكثير.",
+      1,
+    ),
+    ["click", { item: "Swarm" }],
+    wait(0.4),
+    ...attach(),
+    ...swarm[0],
+    say(
+      "Each one walks to Mia, and keeps away from its neighbors. Without this, they would all melt into one.",
+      "يمشي كل واحد نحو Mia ويبتعد عن جيرانه. من دون ذلك يذوبون كلهم في واحد.",
+      2,
+    ),
+    ...swarm[1],
+    ...part(
+      "1-s2",
+      "swarm.gd",
+      "for other in all",
+      "way += gap",
+      "Keep a distance",
+    ),
+    ...leave,
+    say(
+      "Main lets them come from a circle outside of the picture, and faster and faster.",
+      "يجعلهم Main يأتون من دائرة خارج الصورة وأسرع فأسرع.",
+      3,
+    ),
+    ...change("1-s2", "main.gd"),
+    ...leave,
+    say(
+      "Run the game. Here, some are near already.",
+      "شغّل اللعبة. هنا بعضهم قريب بالفعل.",
+      4,
+    ),
+    ...play(
+      ...dust("", ...ring(9, 300)),
+      wait(1.5),
+      survive(5),
+      is("$Swarm.all.size() >= 12"),
+    ),
+  ]),
+  "2-s1": lesson("2-s1", [
+    say(
+      "Mia throws soap bubbles, each 0.8 seconds, at whoever is nearest. Attach a script to Weapons.",
+      "ترمي Mia فقاعات صابون كل 0.8 ثانية نحو الأقرب. أرفق سكربتًا بـ Weapons.",
+      1,
+    ),
+    ["click", { item: "Weapons" }],
+    wait(0.4),
+    ...attach(),
+    ...weapons[0],
+    ...weapons[1],
+    ...part("2-s1", "weapons.gd", "func throw", "return", "At the nearest one"),
+    ...leave,
+    say(
+      "nearest goes through the whole list, and keeps the best one. It compares squares, which saves a root each time.",
+      "تمر nearest على القائمة كلها وتحتفظ بالأفضل. تقارن المربعات فتوفر جذرًا في كل مرة.",
+      2,
+    ),
+    ...change("2-s1", "swarm.gd"),
+    ...leave,
+    say(
+      "Run the game. The bubbles find their way, but they do nothing yet.",
+      "شغّل اللعبة. تجد الفقاعات طريقها لكنها لا تفعل شيئًا بعد.",
+      3,
+    ),
+    ...play(
+      ...dust("", ...ring(7, 260)),
+      wait(1),
+      survive(4.5),
+      is("$Swarm.all.size() >= 8"),
+    ),
+  ]),
+  "2-s2": lesson("2-s2", [
+    say(
+      "sweep hits everybody in a circle, and tells how many there were. Each weapon will use it.",
+      "تصيب sweep كل من في دائرة وتخبر بعددهم. ستستعملها كل الأسلحة.",
+      1,
+    ),
+    ...change("2-s2", "swarm.gd"),
+    ...part(
+      "2-s2",
+      "swarm.gd",
+      "func sweep",
+      "return count",
+      "Everybody in a circle",
+    ),
+    ...leave,
+    say(
+      "A bubble bursts when it has hit somebody. Two bubbles for each bunny.",
+      "تنفجر الفقاعة عندما تصيب أحدًا. فقاعتان لكل أرنب.",
+      2,
+    ),
+    ...change("2-s2", "weapons.gd"),
+    ...leave,
+    ...change("2-s2", "main.gd"),
+    ...leave,
+    say(
+      "Run the game. Now there is less dust.",
+      "شغّل اللعبة. الآن يقل الغبار.",
+      3,
+    ),
+    ...play(
+      ...dust("", ...ring(6, 240)),
+      wait(0.3),
+      survive(8),
+      is("$Swarm.all.size() <= 12"),
+    ),
+  ]),
+  "3-s1": lesson("3-s1", [
+    say(
+      "Who touches Mia hurts for each second. One bunny is bad luck, and ten of them are a catastrophe. So you have to keep moving.",
+      "من يلمس Mia يؤلم كل ثانية. أرنب واحد سوء حظ وعشرة كارثة. فعليك أن تبقى متحركًا.",
+      1,
+    ),
+    ...change("3-s1", "main.gd"),
+    ...part("3-s1", "main.gd", "func touch", "lerp", "Each second counts"),
+    ...leave,
+    ...change("3-s1", "swarm.gd"),
+    ...leave,
+    say("Mia has 100 points of health.", "لدى Mia مئة نقطة صحة.", 2),
+    ...change("3-s1", "mia.gd"),
+    ...leave,
+    say(
+      "Run the game. We stand still, and then we run.",
+      "شغّل اللعبة. نقف أولًا ثم نجري.",
+      3,
+    ),
+    ...play(
+      ...dust("", ...ring(8, 150)),
+      wait(4.2),
+      is("$Mia.health < 90.0", "$Mia.health > 5.0"),
+      survive(3),
+    ),
+  ]),
+  "3-s2": lesson("3-s2", [
+    say(
+      "Each bunny leaves a crumb. Near ones fly to Mia by themselves. This small pull feels wonderful, and lets you walk into danger.",
+      "يترك كل أرنب فتاتة. القريبة تطير نحو Mia وحدها. هذا الجذب الصغير رائع ويجعلك تمشي نحو الخطر.",
+      1,
+    ),
+    ...change("3-s2", "swarm.gd"),
+    ...leave,
+    ...change("3-s2", "main.gd"),
+    ...part(
+      "3-s2",
+      "main.gd",
+      "func gather",
+      "points += 1",
+      "Crumbs fly to Mia",
+    ),
+    say(
+      "Now walking has two reasons: away from the dust, and to the crumbs.",
+      "الآن للمشي سببان: بعيدًا عن الغبار ونحو الفتات.",
+      2,
+    ),
+    ...leave,
+    say("Run the game.", "شغّل اللعبة.", 3),
+    ...play(
+      ...dust("", ...ring(7, 220)),
+      wait(0.3),
+      survive(11),
+      is("points >= 2", "swept >= 3"),
+    ),
+  ]),
+  "4-s1": lesson("4-s1", [
+    say(
+      "With five crumbs, Mia reaches the next level. The whole attic stands still, and three gifts appear.",
+      "بخمس فتات تصل Mia إلى المستوى التالي. تتوقف العلية كلها وتظهر ثلاث هدايا.",
+      1,
+    ),
+    ...change("4-s1", "main.gd"),
+    ...part(
+      "4-s1",
+      "main.gd",
+      "func level_up",
+      "grab_focus",
+      "Everything stands still",
+    ),
+    say(
+      "The layer with the buttons has the process mode Always. Only so can it be clicked during the pause.",
+      "الطبقة التي فيها الأزرار وضع عملها Always. هكذا فقط يمكن نقرها أثناء التوقف.",
+      2,
+    ),
+    ...leave,
+    say(
+      "Run the game. Here, four crumbs are in the pocket already.",
+      "شغّل اللعبة. هنا أربع فتات في الجيب بالفعل.",
+      3,
+    ),
+    ...play(
+      set("points = 4"),
+      ...dust("", ...ring(6, 200)),
+      survive(14),
+      wait(0.8),
+      is("level == 2", "$Screen/Choice.visible", "needed == 13"),
+      hold(["Enter"], 0.1),
+      wait(1),
+      is("not $Screen/Choice.visible"),
+    ),
+  ]),
+  "4-s2": lesson("4-s2", [
+    say(
+      "A gift changes one number. gifts.gd says whose number it is, and what is added.",
+      "تغير الهدية رقمًا واحدًا. يقول gifts.gd رقم من هو وما الذي يُضاف.",
+      1,
+    ),
+    ...script("gifts.gd"),
+    ...part("4-s2", "gifts.gd", "const ALL", "]", "One line for each gift"),
+    wait(0.6),
+    ...leave,
+    ...change("4-s2", "weapons.gd"),
+    ...leave,
+    say(
+      "take needs no list of questions. It finds the right place by its name.",
+      "لا تحتاج take إلى قائمة أسئلة. تجد المكان الصحيح باسمه.",
+      2,
+    ),
+    ...change("4-s2", "main.gd"),
+    ...part(
+      "4-s2",
+      "main.gd",
+      "func take",
+      "go_on()",
+      "Any number, by its name",
+    ),
+    ...leave,
+    say(
+      "Run the game. Here, we give Mia two more bubbles by hand.",
+      "شغّل اللعبة. هنا نعطي Mia فقاعتين إضافيتين باليد.",
+      3,
+    ),
+    ...play(
+      order("take({'of': 'bubble', 'value': 'count', 'add': 1})"),
+      order("take({'of': 'bubble', 'value': 'count', 'add': 1})"),
+      ...dust("", ...ring(10, 260)),
+      survive(6.5, "take"),
+      is("$Weapons.bubble.count >= 3"),
+    ),
+  ]),
+  "5-s1": lesson("5-s1", [
+    say(
+      "The second weapon circles around Mia. Brooms are placed on a circle, equally far from each other, however many there are.",
+      "السلاح الثاني يدور حول Mia. توضع المكانس على دائرة بأبعاد متساوية مهما كان عددها.",
+      1,
+    ),
+    ...change("5-s1", "weapons.gd"),
+    ...part("5-s1", "weapons.gd", "func swing", "delta)", "Around and around"),
+    say(
+      "They hit in each picture. So the strength is multiplied with delta. Otherwise, a fast computer would sweep better.",
+      "تصيب في كل صورة. لذلك تُضرب القوة في delta. وإلا كنس الحاسوب السريع أفضل.",
+      2,
+    ),
+    ...leave,
+    say("Run the game with three brooms.", "شغّل اللعبة بثلاث مكانس.", 3),
+    ...play(
+      order("$Weapons.broom.set('count', 3)"),
+      ...dust("", ...ring(12, 280)),
+      survive(7, "take"),
+      is("$Weapons/Brooms.get_child_count() == 3", "swept >= 4"),
+    ),
+  ]),
+  "5-s2": lesson("5-s2", [
+    say(
+      "The third one is a splash. Each 2.5 seconds, a ring of soap runs outwards, and hits everybody at once.",
+      "الثالث رذاذ. كل 2.5 ثانية تجري حلقة صابون إلى الخارج وتصيب الجميع دفعة واحدة.",
+      1,
+    ),
+    ...change("5-s2", "weapons.gd"),
+    ...part(
+      "5-s2",
+      "weapons.gd",
+      "func make_splash",
+      "add_child(circle)",
+      "A ring of 40 points",
+    ),
+    say(
+      "Bubbles are for far away, brooms for near, and the splash for when it gets tight. Each weapon needs a task of its own.",
+      "الفقاعات للبعيد والمكانس للقريب والرذاذ عندما يضيق الأمر. يحتاج كل سلاح إلى مهمة خاصة.",
+      2,
+    ),
+    ...leave,
+    say(
+      "Run the game with a splash of 150 pixels.",
+      "شغّل اللعبة برذاذ مداه 150 بكسلًا.",
+      3,
+    ),
+    ...play(
+      order("$Weapons.splash.set('far', 150.0)"),
+      ...dust("", ...ring(14, 190)),
+      wait(3),
+      survive(4.5, "take"),
+      is("swept >= 5"),
+    ),
+  ]),
+  "6-s1": lesson("6-s1", [
+    say(
+      "New kinds come with time: quick ones after half a minute, and fat ones after a minute. dust.gd has one line for each.",
+      "تأتي أنواع جديدة مع الوقت: سريعة بعد نصف دقيقة وسمينة بعد دقيقة. في dust.gd سطر لكل نوع.",
+      1,
+    ),
+    ...script("dust.gd"),
+    ...part("6-s1", "dust.gd", "const KINDS", "}", "Three kinds of dust"),
+    wait(0.5),
+    ...leave,
+    ...change("6-s1", "swarm.gd"),
+    ...leave,
+    say(
+      "choose_kind puts each kind into a bag, as often as it should come, and draws one.",
+      "تضع choose_kind كل نوع في كيس بعدد مرات ظهوره ثم تسحب واحدًا.",
+      2,
+    ),
+    ...change("6-s1", "main.gd"),
+    ...part(
+      "6-s1",
+      "main.gd",
+      "func choose_kind",
+      "pick_random",
+      "Out of the bag",
+    ),
+    ...leave,
+    say(
+      "Run the game. Here, we begin after one minute, with three brooms.",
+      "شغّل اللعبة. هنا نبدأ بعد دقيقة بثلاث مكانس.",
+      3,
+    ),
+    ...play(
+      set("time = 62.0"),
+      order("$Weapons.broom.set('count', 3)"),
+      ...dust("quick", [-240, -120], [250, 60]),
+      ...dust("fat", [200, -170], [-210, 150]),
+      ...dust("bunny", ...ring(6, 300)),
+      survive(8, "take"),
+      is("$Swarm.all.size() > 8"),
+    ),
+  ]),
+  "6-s2": lesson("6-s2", [
+    say(
+      "With 300 bunnies, each one looks at 300 others. These are 90,000 questions for each picture, and the game gets slow.",
+      "مع 300 أرنب ينظر كل واحد إلى 300 آخرين. هذه 90 ألف سؤال لكل صورة وتصبح اللعبة بطيئة.",
+      1,
+    ),
+    ...change("6-s2", "swarm.gd"),
+    ...part(
+      "6-s2",
+      "swarm.gd",
+      "func sort_into_cells",
+      "cells[cell].append",
+      "Everybody into a cell",
+    ),
+    say(
+      "Now they are sorted into cells first, and each one only looks around itself. It is the same result, for a small part of the work.",
+      "الآن يُرتبون في خلايا أولًا وينظر كل واحد حوله فقط. النتيجة نفسها بجزء صغير من العمل.",
+      2,
+    ),
+    ...part(
+      "6-s2",
+      "swarm.gd",
+      "func near",
+      "return found",
+      "Only the cells around",
+    ),
+    ...leave,
+    ...change("6-s2", "main.gd"),
+    ...leave,
+    say(
+      "Run the game. We put 200 into the attic at once here.",
+      "شغّل اللعبة. نضع هنا مئتين في العلية دفعة واحدة.",
+      3,
+    ),
+    ...play(
+      ["game", "crowd", 200],
+      set("time = 62.0"),
+      order("$Weapons.broom.set('count', 4)"),
+      survive(7, "take"),
+      is("$Swarm.all.size() > 120", "$Swarm.cells.size() > 10"),
+    ),
+  ]),
+  "7-s1": lesson("7-s1", [
+    say(
+      "After two and a half minutes, the king of dust comes. He is as large as a cupboard, and has 260 points of health.",
+      "بعد دقيقتين ونصف يأتي ملك الغبار. إنه بحجم خزانة ولديه 260 نقطة صحة.",
+      1,
+    ),
+    ...change("7-s1", "swarm.gd"),
+    ...leave,
+    say(
+      "Everything until now was practice for him. A large picture and a few words are enough to make him a king.",
+      "كل ما سبق كان تدريبًا عليه. صورة كبيرة وبضع كلمات تكفي لتجعله ملكًا.",
+      2,
+    ),
+    ...change("7-s1", "main.gd"),
+    ...part(
+      "7-s1",
+      "main.gd",
+      "if time > 150.0",
+      "king of dust",
+      "He comes once",
+    ),
+    ...leave,
+    say(
+      "Run the game. Here, it is almost time, and Mia has strong weapons.",
+      "شغّل اللعبة. هنا اقترب الوقت ولدى Mia أسلحة قوية.",
+      3,
+    ),
+    ...play(
+      set("time = 149.5"),
+      order("$Weapons.broom.set('count', 4)"),
+      order("$Weapons.bubble.set('count', 3)"),
+      wait(1.5),
+      survive(7, "take"),
+      is("king_came"),
+    ),
+  ]),
+  "7-s2": lesson("7-s2", [
+    say(
+      "Each hit should be seen. The bunny lights up, and is pressed flat for a moment. When Mia is hurt, the camera trembles.",
+      "ينبغي رؤية كل إصابة. يلمع الأرنب وينضغط لحظة. وعندما تُصاب Mia ترتجف الكاميرا.",
+      1,
+    ),
+    ...change("7-s2", "swarm.gd"),
+    ...part("7-s2", "swarm.gd", "func flash", "Vector2.ONE", "Lights up"),
+    ...leave,
+    say(
+      "With hundreds of hits, less is more. 0.15 seconds are enough, and no sound for each of them.",
+      "مع مئات الإصابات القليل أفضل. تكفي 0.15 ثانية ولا صوت لكل واحدة.",
+      2,
+    ),
+    ...change("7-s2", "main.gd"),
+    ...leave,
+    say("Run the game.", "شغّل اللعبة.", 3),
+    ...play(
+      order("$Weapons.broom.set('count', 2)"),
+      order("$Weapons.bubble.set('count', 2)"),
+      ...dust("bunny", ...ring(10, 230)),
+      ...dust("fat", [180, 60], [-170, -90]),
+      survive(7, "take"),
+      is("swept >= 2"),
+    ),
+  ]),
+  "8-s1": lesson("8-s1", [
+    say(
+      "The king is gone, or Mia is tired: both are an end, and both show how far you have come.",
+      "ذهب الملك أو تعبت Mia: كلاهما نهاية وكلاهما يُظهر إلى أين وصلت.",
+      1,
+    ),
+    ...change("8-s1", "main.gd"),
+    ...part("8-s1", "main.gd", "func finish", "End.show", "How was it?"),
+    say(
+      "The time at the top is the most important number of this kind of game. Everybody asks: how long?",
+      "الوقت في الأعلى هو أهم رقم في هذا النوع من الألعاب. يسأل الجميع: كم من الوقت؟",
+      2,
+    ),
+    ...leave,
+    say(
+      "Run the game. Here, little health is left.",
+      "شغّل اللعبة. هنا بقيت صحة قليلة.",
+      3,
+    ),
+    ...play(
+      set("time = 95.0"),
+      order("$Mia.set('health', 9.0)"),
+      ...dust("bunny", ...ring(8, 130)),
+      wait(4.5),
+      is(
+        "$Screen/End.visible",
+        "$Screen/End/Words.text.contains('dust has won')",
+      ),
+      ["game", "tap", "Screen/End/Again"],
+      wait(1),
+      is("not $Screen/End.visible", "time < 5.0"),
+    ),
+  ]),
+  "8-s2": lesson("8-s2", [
+    say(
+      "Even a lost round should bring something. Ten bunnies are one coin, and coins make Mia stronger for ever.",
+      "حتى الجولة الخاسرة ينبغي أن تجلب شيئًا. عشرة أرانب قطعة نقود والنقود تقوي Mia إلى الأبد.",
+      1,
+    ),
+    ...change("8-s2", "main.gd"),
+    ...part("8-s2", "main.gd", "func buy", "show_shop()", "Stronger for ever"),
+    say(
+      "Each purchase costs ten more than the one before. So there is always a next wish.",
+      "كل شراء يكلف عشرة أكثر من سابقه. فهناك دائمًا أمنية تالية.",
+      2,
+    ),
+    ...leave,
+    say(
+      "Run the game. Here, 300 bunnies were swept already.",
+      "شغّل اللعبة. هنا كُنس 300 أرنب بالفعل.",
+      3,
+    ),
+    ...play(
+      set("swept = 300"),
+      set("time = 140.0"),
+      order("$Mia.set('health', 5.0)"),
+      ...dust("bunny", ...ring(8, 120)),
+      wait(3.6),
+      is("$Screen/End.visible", "saved.coins >= 30"),
+      ["game", "tap", "Screen/End/Soap"],
+      wait(0.9),
+      ["game", "tap", "Screen/End/Health"],
+      wait(0.9),
+      is("saved.soap == 1.0 or saved.soap == 1", "saved.coins >= 10"),
+      ["game", "tap", "Screen/End/Again"],
+      wait(1),
+      is("$Mia.full == 120.0"),
+    ),
+  ]),
+};

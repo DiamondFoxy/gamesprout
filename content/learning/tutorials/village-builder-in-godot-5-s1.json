@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Paths: Paths",
+  "parent": "village-builder-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Let only those take part who are connected with the store.",
+    "why": "With paths, a heap of buildings becomes a village. You begin to think in streets, and each island looks different.",
+    "result": "A field that wakes up.",
+    "image": "/learning/tasks/village-builder-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "connected",
+      "breadcrumb": [["Script", "map.gd", "connected"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "From cell to cell",
+          "box": [23.83, 41.25, 63.67, 43.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In map.gd, begin at the store, and go along the paths. Remember everything that you touch.",
+          "where": "Script ▸ map.gd ▸ connected",
+          "image": "/learning/photo/godot/village-builder-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func connected() -> Dictionary:\n\t# From the store along the paths. Everything beside a path that was reached is connected.\n\tvar found := {built[Vector2i(5, 3)]: true}\n\tvar open := [Vector2i(5, 3)]\n\twhile open:\n\t\tvar cell: Vector2i = open.pop_back()\n\t\tfor side in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:\n\t\t\tvar next: Building = built.get(cell + side)\n\t\t\tif next and not found.has(next):\n\t\t\t\tfound[next] = true\n\t\t\t\tif next.name_of == \"path\":\n\t\t\t\t\topen.append(cell + side)\n\treturn found"
+          },
+          "highlight": [
+            {
+              "label": "From cell to cell",
+              "box": [23.83, 41.25, 63.67, 43.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, count only who is connected.",
+          "where": "Script ▸ main.gd ▸ share_work",
+          "image": "/learning/photo/godot/village-builder-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tbuilding.works = busy + need <= beavers and connected.has(building)"
+          },
+          "caption": [
+            "The search begins at the store, and goes on only from paths. Buildings are found, but they do not lead on."
+          ]
+        },
+        {
+          "action": "Run the scene. Build a field far away, and then a path.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Do it with a coin on paper: put it on the store, and mark all cells that it can reach.",
+      "mistakes": [
+        {
+          "problem": "Everything is connected, also without paths.",
+          "fix": "Only paths may lead on. A house is found, but the search ends there."
+        },
+        {
+          "problem": "The game hangs.",
+          "fix": "Skip what was found already. Otherwise, the search runs in circles."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A house stands beside the store, and a field beside the house. Is the field connected?",
+      "options": [
+        "No, because a house does not lead on",
+        "Yes, because they touch each other",
+        "Only in summer"
+      ],
+      "correct": 0,
+      "explanation": "It needs a path, or a place beside the store.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find connected?",
+      "options": [
+        "Script ▸ far.gd",
+        "Script ▸ people.gd",
+        "Script ▸ map.gd ▸ connected"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ map.gd ▸ connected. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In map.gd, begin at the store, and go along the paths. Remember everything that you touch.",
+        "In main.gd, count only who is connected.",
+        "Run the scene. Build a field far away, and then a path."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In map.gd, begin at the store, and go along the paths. Remember everything that you touch. 2. In main.gd, count only who is connected. 3. Run the scene. Build a field far away, and then a path.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-5-s1.zip"
+}

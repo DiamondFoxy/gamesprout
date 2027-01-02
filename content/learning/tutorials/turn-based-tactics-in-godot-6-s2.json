@@ -1,0 +1,137 @@
+{
+  "id": "turn-based-tactics-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Foxes That Think: No surprises",
+  "parent": "turn-based-tactics-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Show what a strike will do.",
+    "why": "In chess, nothing is hidden, and it is still hard. Good tactics games show everything, and let you worry about the rest.",
+    "result": "4 → 2",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "show_preview",
+      "breadcrumb": [["Script", "main.gd", "show_preview"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_label.html",
+      "highlight": [
+        {
+          "label": "Before and after",
+          "box": [23.83, 57.36, 58.98, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write damage. Strike and preview both ask it.",
+          "where": "Script ▸ main.gd ▸ damage",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func damage(unit: Unit, other: Unit) -> int:\n\treturn unit.strength"
+          },
+          "highlight": [
+            {
+              "label": "Before and after",
+              "box": [23.83, 57.36, 58.98, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "When the mouse is over somebody who can be struck, show the health before and after.",
+          "where": "Script ▸ main.gd ▸ show_preview",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_preview(cell: Vector2i):\n\t$Screen/Preview.text = \"\"\n\tvar other: Unit = field.unit_at(cell)\n\tif chosen and other and not chosen.acted and can_strike(chosen, other):\n\t\tvar left := maxi(other.health - damage(chosen, other), 0)\n\t\t$Screen/Preview.text = \"%d → %d\" % [other.health, left]\n\t\t$Screen/Preview.position = field.to_global(other.position) + Vector2(-60, -86)"
+          },
+          "caption": [
+            "The preview and the strike ask the same function. So they can never say different things."
+          ]
+        },
+        {
+          "action": "Run the scene, and point at a fox.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Could you also show who might strike your duck on a cell? Which functions would you need?",
+      "mistakes": [
+        {
+          "problem": "The preview stays on the screen.",
+          "fix": "Make it empty when somebody else is chosen, and before each question."
+        },
+        {
+          "problem": "The preview says 2, and the strike takes 3.",
+          "fix": "Two places do the same sum. Let both ask damage."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A game shows all numbers before the click. What is left to think about?",
+      "options": [
+        "What the others will do next",
+        "Nothing any more",
+        "How fast you can click"
+      ],
+      "correct": 0,
+      "explanation": "Seeing one step ahead is easy. Three steps are an art.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find show_preview?",
+      "options": [
+        "TileSet panel ▸ Tile Sources",
+        "TileMap panel ▸ Terrains ▸ Island",
+        "Script ▸ main.gd ▸ show_preview"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ show_preview. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write damage. Strike and preview both ask it.",
+        "When the mouse is over somebody who can be struck, show the health before and after.",
+        "Run the scene, and point at a fox."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write damage. Strike and preview both ask it. 2. When the mouse is over somebody who can be struck, show the health before and after. 3. Run the scene, and point at a fox.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-6-s2.zip"
+}

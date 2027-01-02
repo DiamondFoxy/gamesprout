@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Wood and Days: Forty pieces of wood",
+  "parent": "village-builder-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Give the village a store, and each building a price.",
+    "why": "With endless wood, you paint a picture. With forty pieces, you play a game.",
+    "result": "Wood 0.",
+    "image": "/learning/tasks/village-builder-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "stores",
+      "breadcrumb": [["Script", "main.gd", "stores"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Pay, and build",
+          "box": [23.83, 49.86, 30.55, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, take the price off, build, and show what is left.",
+          "where": "Script ▸ main.gd ▸ build",
+          "image": "/learning/photo/godot/village-builder-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func build(kind: String, cell: Vector2i):\n\tstores.wood -= Buildings.ALL[kind].price\n\t$Map.add(kind, cell)\n\tshow_all()"
+          },
+          "highlight": [
+            {
+              "label": "Pay, and build",
+              "box": [23.83, 49.86, 30.55, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In map.gd, let can_build ask for the wood first.",
+          "where": "Script ▸ map.gd ▸ can_build",
+          "image": "/learning/photo/godot/village-builder-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif owner.stores.wood < Buildings.ALL[name_of].price:\n\t\treturn false"
+          },
+          "caption": [
+            "The map asks for the wood, too. Without enough of it, the ghost stays red everywhere."
+          ]
+        },
+        {
+          "action": "Run the scene, and use up all wood.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Which is the worst first building, with only 40 wood? Why?",
+      "mistakes": [
+        {
+          "problem": "The wood goes below zero.",
+          "fix": "Ask before you build. can_build is the right place for it."
+        },
+        {
+          "problem": "The number on the screen is old.",
+          "fix": "Call show_all after each change."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A house costs 10, and a field 5. What can you build with 40 wood?",
+      "options": [
+        "Two houses and four fields",
+        "Four houses and one field",
+        "Three houses and three fields"
+      ],
+      "correct": 0,
+      "explanation": "20 and 20 make 40. The others cost 45.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find stores?",
+      "options": [
+        "Script ▸ main.gd ▸ stores",
+        "Script ▸ slot.gd",
+        "Script ▸ belt.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ stores. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, take the price off, build, and show what is left.",
+        "In map.gd, let can_build ask for the wood first.",
+        "Run the scene, and use up all wood."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, take the price off, build, and show what is left. 2. In map.gd, let can_build ask for the wood first. 3. Run the scene, and use up all wood.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-3-s1.zip"
+}

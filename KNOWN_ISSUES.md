@@ -448,6 +448,13 @@
 - Whoever used the old lessons of these courses keeps their progress for the same numbers, although the lessons teach something else now.
 - Do not publish the online content with these lessons before an app version that supports them. Older versions expect all four engines in every lesson.
 
+**The eight games of checkpoint 104**
+
+- Made with Godot 4.8 on Windows. Older versions, macOS, Linux, phones and gamepads were not tried. These games have no sound.
+- Their balance was measured with simple programs that play, and not with people.
+- In some videos, something is laid ready so that the scene is short, such as a fish near the bobber. The subtitle says so each time.
+- Nobody else has followed these courses from start to finish yet.
+
 **Farming Game, Dialogue and Quests, and Rhythm Game in Godot**
 
 - Made with Godot 4.8 on Windows. Older versions, macOS, Linux and phones were not tried.

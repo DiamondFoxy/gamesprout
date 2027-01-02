@@ -1,0 +1,133 @@
+{
+  "id": "2d-platformer-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Nuts and Springs: Boing",
+  "parent": "2d-platformer-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Throw Nix high up with a spring.",
+    "why": "A spring is a present: for one second, you are much stronger than you are. And then you see the level from above.",
+    "result": "On top of the rock.",
+    "image": "/learning/tasks/2d-platformer-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "SPRING",
+      "breadcrumb": [["Script", "main.gd", "touch"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html",
+      "highlight": [
+        {
+          "label": "Up!",
+          "box": [23.83, 73.19, 47.42, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In nix.gd, write down how strong it is. In level.gd, build one for each s.",
+          "where": "Script ▸ nix.gd ▸ SPRING",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-3-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const SPRING := -980.0"
+          },
+          "caption": [
+            "A spring throws Nix high up. It only sets the speed, and gravity does the rest."
+          ]
+        },
+        {
+          "action": "In main.gd, set the speed, and press the spring flat for a moment.",
+          "where": "Script ▸ main.gd ▸ touch",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"spring\":\n\t\t\t$Nix.velocity.y = $Nix.SPRING\n\t\t\tthing.scale.y = 0.5\n\t\t\tcreate_tween().tween_property(thing, \"scale:y\", 1.0, 0.3)"
+          },
+          "highlight": [
+            {
+              "label": "Up!",
+              "box": [23.83, 73.19, 47.42, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and jump onto the spring.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "How high does it throw you? Work it out: speed times speed, divided by two times gravity.",
+      "mistakes": [
+        {
+          "problem": "Nix jumps only a little.",
+          "fix": "The speed is cut when Space is let go. The spring should not care: ask for the key only after your own jump."
+        },
+        {
+          "problem": "The spring works only from above, but I walk into it.",
+          "fix": "Decide: a soft spring works always, and a strict one asks whether Nix falls."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The spring throws with 980, and gravity is 1500. How high is this, with v * v / (2 * g)?",
+      "options": ["About 320 pixels", "About 980 pixels", "About 100 pixels"],
+      "correct": 0,
+      "explanation": "960,400 by 3,000. Almost six cells.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find SPRING?",
+      "options": [
+        "Scene dock ▸ Main ▸ Screen",
+        "Script ▸ main.gd ▸ touch",
+        "Script ▸ main.gd ▸ star"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ touch. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In nix.gd, write down how strong it is. In level.gd, build one for each s.",
+        "In main.gd, set the speed, and press the spring flat for a moment.",
+        "Run the scene, and jump onto the spring."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In nix.gd, write down how strong it is. In level.gd, build one for each s. 2. In main.gd, set the speed, and press the spring flat for a moment. 3. Run the scene, and jump onto the spring.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-3-s2.zip"
+}

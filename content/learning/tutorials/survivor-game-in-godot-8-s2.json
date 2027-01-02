@@ -1,0 +1,133 @@
+{
+  "id": "survivor-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Once More: Stronger for ever",
+  "parent": "survivor-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Turn swept dust into coins, and buy something that stays.",
+    "why": "A lost round that brings nothing makes you tired. A lost round with 30 coins makes you say: one more, now with better soap.",
+    "result": "More health: 20",
+    "image": "/learning/tasks/survivor-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "buy",
+      "breadcrumb": [["Script", "main.gd", "buy"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-8-s2-1.jpg",
+      "notes": "In our test, a program that only dodges and gathers won against the king without buying anything. So skill is enough, and coins help everybody else.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "Stronger for ever",
+          "box": [23.83, 43.19, 23.75, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "At the end, turn ten bunnies into a coin, and save.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/survivor-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar coins := int(swept / 10.0)\n\tsaved.coins += coins\n\tsave()\n\tshow_shop()"
+          },
+          "highlight": [
+            {
+              "label": "Stronger for ever",
+              "box": [23.83, 43.19, 23.75, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Write price and buy. Each purchase makes the next one dearer, and _ready uses what was bought.",
+          "where": "Script ▸ main.gd ▸ buy",
+          "image": "/learning/photo/godot/survivor-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func price(what: String) -> int:\n\treturn 10 + int(saved[what]) * 10\n\nfunc buy(what: String):\n\tif saved.coins >= price(what):\n\t\tsaved.coins -= price(what)\n\t\tsaved[what] += 1\n\t\tsave()\n\t\tshow_shop()"
+          },
+          "caption": [
+            "Each purchase costs ten more than the one before. So there is always a next wish."
+          ]
+        },
+        {
+          "action": "Run the scene, play, buy, and play again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "After how many rounds does your sister win against the king? Should this be five, or fifty?",
+      "mistakes": [
+        {
+          "problem": "The shop is empty after a start.",
+          "fix": "Save after each purchase, and not only at the end of a round."
+        },
+        {
+          "problem": "After ten rounds, the game is too easy.",
+          "fix": "Let prices grow faster, or let more dust come with each victory."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "More health costs 10, then 20, then 30. What do three of them cost together?",
+      "options": ["60", "30", "90"],
+      "correct": 0,
+      "explanation": "10 plus 20 plus 30.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find buy?",
+      "options": [
+        "Scene ▸ New Scene ▸ Other Node ▸ CharacterBody2D",
+        "Script ▸ main.gd ▸ buy",
+        "Scene dock ▸ + ▸ Button"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ buy. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "At the end, turn ten bunnies into a coin, and save.",
+        "Write price and buy. Each purchase makes the next one dearer, and _ready uses what was bought.",
+        "Run the scene, play, buy, and play again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. At the end, turn ten bunnies into a coin, and save. 2. Write price and buy. Each purchase makes the next one dearer, and _ready uses what was bought. 3. Run the scene, play, buy, and play again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-8-s2.zip"
+}

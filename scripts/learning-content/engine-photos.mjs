@@ -310,6 +310,12 @@ export const coursePhotos = {
   "inventory-crafting": "/learning/tasks/inventory-crafting-7-s1.jpg",
   "tilemaps-world-building": "/learning/tasks/tilemaps-world-building-8-s1.jpg",
   "tower-defense-in-godot": "/learning/tasks/tower-defense-in-godot-7-s2.jpg",
+  "survivor-game-in-godot": "/learning/tasks/survivor-game-in-godot-6-s1.jpg",
+  "2d-platformer-in-godot": "/learning/tasks/2d-platformer-in-godot-5-s2.jpg",
+  "village-builder-in-godot":
+    "/learning/tasks/village-builder-in-godot-7-s1.jpg",
+  "turn-based-tactics-in-godot":
+    "/learning/tasks/turn-based-tactics-in-godot-6-s2.jpg",
   "match-three-in-godot": "/learning/tasks/match-three-in-godot-6-s2.jpg",
   "fishing-game-in-godot": "/learning/tasks/fishing-game-in-godot-6-s2.jpg",
   "point-and-click-adventure-in-godot":

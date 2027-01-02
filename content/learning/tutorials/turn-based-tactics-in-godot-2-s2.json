@@ -1,0 +1,140 @@
+{
+  "id": "turn-based-tactics-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Ground and Figures: Ducks and foxes",
+  "parent": "turn-based-tactics-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Put figures onto the field, and choose one.",
+    "why": "A guard who stands everything, and an archer who strikes from far away: two numbers in the inspector make two characters.",
+    "result": "A bright duck.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Unit",
+      "breadcrumb": [["Script", "unit.gd"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_exports.html",
+      "highlight": [
+        {
+          "label": "What somebody can do",
+          "box": [23.83, 29.86, 30.55, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Read unit.gd, and compare Guard and Archer in the inspector.",
+          "where": "Script ▸ unit.gd",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "@export var cell := Vector2i.ZERO\n@export var steps := 3\n@export var health := 5\n@export var strength := 2\n@export var far := 1 # How far it can strike\n@export var is_fox := false"
+          },
+          "highlight": [
+            {
+              "label": "What somebody can do",
+              "box": [23.83, 29.86, 30.55, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In field.gd, find out who stands on a cell. Attach a script to Main, and choose a duck with a click.",
+          "where": "Script ▸ main.gd ▸ click",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-2-s2-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func click(cell: Vector2i):\n\tvar unit: Unit = field.unit_at(cell)\n\tif unit and not unit.is_fox:\n\t\tchoose(unit)\n\telse:\n\t\tchoose(null)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and choose both ducks.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-2-s2-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Copy the archer, and change only its numbers until it is a third character. What is its name?",
+      "mistakes": [
+        {
+          "problem": "All figures stand in one corner.",
+          "fix": "cell has to be set in the inspector, and _ready puts the figure there."
+        },
+        {
+          "problem": "I can choose foxes.",
+          "fix": "Ask not unit.is_fox."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Where does the game look when it wants to know who stands on a cell?",
+      "options": [
+        "It asks each figure for its cell",
+        "It compares the colors of the picture",
+        "It remembers all clicks"
+      ],
+      "correct": 0,
+      "explanation": "With seven figures, this is quick enough.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Unit?",
+      "options": [
+        "TileSet panel ▸ Paint ▸ Physics Layer 0",
+        "Script ▸ unit.gd",
+        "TileSet panel ▸ + ▸ Scenes Collection"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ unit.gd. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Read unit.gd, and compare Guard and Archer in the inspector.",
+        "In field.gd, find out who stands on a cell. Attach a script to Main, and choose a duck with a click.",
+        "Run the scene, and choose both ducks."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Read unit.gd, and compare Guard and Archer in the inspector. 2. In field.gd, find out who stands on a cell. Attach a script to Main, and choose a duck with a click. 3. Run the scene, and choose both ducks.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-2-s2.zip"
+}

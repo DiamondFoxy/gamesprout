@@ -1,0 +1,137 @@
+{
+  "id": "turn-based-tactics-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Strikes: Running away",
+  "parent": "turn-based-tactics-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Let figures without health leave the field.",
+    "why": "A short farewell gives the moment its weight. And it tells the player: this was you.",
+    "result": "One fox less.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "queue_free",
+      "breadcrumb": [["Script", "main.gd", "strike"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_node.html",
+      "highlight": [
+        {
+          "label": "Away",
+          "box": [23.83, 69.86, 40, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When health is gone, let the figure fade, and remove it.",
+          "where": "Script ▸ main.gd ▸ strike",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif other.health <= 0:\n\t\tvar away := create_tween()\n\t\taway.tween_property(other, \"modulate:a\", 0.0, 0.3)\n\t\tawait away.finished\n\t\tother.queue_free()"
+          },
+          "highlight": [
+            {
+              "label": "Away",
+              "box": [23.83, 69.86, 40, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Look at unit_at again. It leaves out figures that are being removed.",
+          "where": "Script ▸ field.gd ▸ unit_at",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func unit_at(cell: Vector2i) -> Unit:\n\tfor unit in $Units.get_children():\n\t\tif unit.cell == cell and not unit.is_queued_for_deletion():\n\t\t\treturn unit\n\treturn null"
+          },
+          "caption": [
+            "unit_at leaves out figures that are on their way out. So their cell is free at once."
+          ]
+        },
+        {
+          "action": "Run the scene, and strike one fox with both ducks.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should a duck be gone for ever, or come back in the next wave? Write down what each answer does to the player.",
+      "mistakes": [
+        {
+          "problem": "Somebody invisible blocks a cell.",
+          "fix": "queue_free removes only at the end of the picture. Ask is_queued_for_deletion."
+        },
+        {
+          "problem": "The next click makes an error.",
+          "fix": "chosen still holds somebody who is gone. Choose null after each strike."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A fox has 4 health. Guard and archer have a strength of 2. What is the quickest way to drive it away?",
+      "options": [
+        "Both strike the same fox",
+        "Each strikes another fox",
+        "Only the guard strikes, two times in one turn"
+      ],
+      "correct": 0,
+      "explanation": "A hurt fox strikes as hard as a healthy one. So finish one first.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find queue_free?",
+      "options": [
+        "Script ▸ main.gd ▸ strike",
+        "Script ▸ main.gd ▸ WAVES",
+        "Script ▸ map.gd ▸ MAP"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ strike. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When health is gone, let the figure fade, and remove it.",
+        "Look at unit_at again. It leaves out figures that are being removed.",
+        "Run the scene, and strike one fox with both ducks."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When health is gone, let the figure fade, and remove it. 2. Look at unit_at again. It leaves out figures that are being removed. 3. Run the scene, and strike one fox with both ducks.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-4-s2.zip"
+}

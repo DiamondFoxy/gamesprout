@@ -1,0 +1,137 @@
+{
+  "id": "turn-based-tactics-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Waves: Oh no, not there!",
+  "parent": "turn-based-tactics-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Take back the last way.",
+    "why": "A wrong click should never lose a game. Taking back costs ten lines, and saves your players a lot of anger.",
+    "result": "Back at the old place.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "take_back",
+      "breadcrumb": [["Script", "main.gd", "take_back"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-8-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "One step back",
+          "box": [23.83, 60.69, 50.86, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Before a duck walks, remember it and its cell.",
+          "where": "Script ▸ main.gd ▸ click",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tbefore = {\"unit\": chosen, \"cell\": chosen.cell}\n\t\tawait go(chosen, field.way_to(ways, cell))"
+          },
+          "highlight": [
+            {
+              "label": "One step back",
+              "box": [23.83, 60.69, 50.86, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Write take_back. After a strike or a turn, there is nothing to take back.",
+          "where": "Script ▸ main.gd ▸ take_back",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func take_back():\n\tif before:\n\t\tbefore.unit.cell = before.cell\n\t\tbefore.unit.position = Hex.to_place(before.cell) + Vector2(0, -12)\n\t\tbefore.unit.moved = false\n\t\tchoose(before.unit)\n\t\tbefore = {}"
+          },
+          "caption": [
+            "before remembers only the duck and its old cell. A strike or the end of the turn makes it empty."
+          ]
+        },
+        {
+          "action": "Run the scene, walk, and press Z.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Turn before into a list, so that all ways of this turn can be taken back. What has to be at its end?",
+      "mistakes": [
+        {
+          "problem": "The duck stands there, but the game thinks it is elsewhere.",
+          "fix": "Set both: cell, and position."
+        },
+        {
+          "problem": "I can strike, go back, and strike again.",
+          "fix": "A strike has to make before empty."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why may a strike not be taken back?",
+      "options": [
+        "Then everybody would try everything until it fits",
+        "Health cannot grow again",
+        "The foxes would forget it"
+      ],
+      "correct": 0,
+      "explanation": "Taking back is for wrong clicks, and not for wrong plans.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find take_back?",
+      "options": [
+        "Script ▸ main.gd ▸ can_strike",
+        "Script ▸ main.gd ▸ take_back",
+        "Script ▸ main.gd ▸ end_turn"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ take_back. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Before a duck walks, remember it and its cell.",
+        "Write take_back. After a strike or a turn, there is nothing to take back.",
+        "Run the scene, walk, and press Z."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Before a duck walks, remember it and its cell. 2. Write take_back. After a strike or a turn, there is nothing to take back. 3. Run the scene, walk, and press Z.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-8-s2.zip"
+}

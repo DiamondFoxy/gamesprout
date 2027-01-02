@@ -1,0 +1,135 @@
+{
+  "id": "2d-platformer-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Beetles: A beetle on its round",
+  "parent": "2d-platformer-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Let a beetle walk, and turn at walls and edges.",
+    "why": "It does not think, and it does not hunt. But it has a rhythm, and you have to find your moment.",
+    "result": "To and fro.",
+    "image": "/learning/tasks/2d-platformer-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "at",
+      "breadcrumb": [["Script", "beetle.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_area2d.html",
+      "highlight": [
+        {
+          "label": "Look ahead",
+          "box": [23.83, 43.19, 40, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Open beetle.gd. Look one step ahead: a wall, or no ground? Then turn around.",
+          "where": "Script ▸ beetle.gd ▸ _process",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tposition.x += speed * delta\n\tvar x := int((position.x + signf(speed) * 24) / 54)\n\tvar y := int(position.y / 54)\n\tif level.at(x, y) == \"#\" or level.at(x, y + 1) != \"#\":\n\t\tspeed = -speed\n\tscale.x = signf(speed)"
+          },
+          "highlight": [
+            {
+              "label": "Look ahead",
+              "box": [23.83, 43.19, 40, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In level.gd, build one for each b, and give it the level.",
+          "where": "Script ▸ level.gd ▸ add_beetle",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func add_beetle(place: Vector2):\n\tvar beetle := add_area(\"beetle\", place + Vector2(0, 12), 16)\n\tbeetle.set_script(preload(\"res://beetle.gd\"))\n\tbeetle.level = self"
+          },
+          "caption": ["The level puts it there, and gives it the map."]
+        },
+        {
+          "action": "Run the scene, and watch it.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a second kind that does not look for edges, and falls. Where would it be funny?",
+      "mistakes": [
+        {
+          "problem": "The beetle trembles on one spot.",
+          "fix": "It turns in each step. Look ahead in the direction of the new speed."
+        },
+        {
+          "problem": "It walks in the air.",
+          "fix": "Ask for the cell below, and not for the one beside it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How does the beetle know where the ground ends?",
+      "options": [
+        "It looks into the letters of the level",
+        "It falls down, and comes back",
+        "Somebody has written down two places"
+      ],
+      "correct": 0,
+      "explanation": "So it works in each level that you write.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find at?",
+      "options": [
+        "Script ▸ beetle.gd ▸ _process",
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ beetle.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Open beetle.gd. Look one step ahead: a wall, or no ground? Then turn around.",
+        "In level.gd, build one for each b, and give it the level.",
+        "Run the scene, and watch it."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Open beetle.gd. Look one step ahead: a wall, or no ground? Then turn around. 2. In level.gd, build one for each b, and give it the level. 3. Run the scene, and watch it.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-5-s1.zip"
+}

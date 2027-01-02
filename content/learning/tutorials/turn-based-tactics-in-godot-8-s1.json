@@ -1,0 +1,140 @@
+{
+  "id": "turn-based-tactics-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Waves: Three waves",
+  "parent": "turn-based-tactics-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Let new foxes come, and end the game with a victory or a defeat.",
+    "why": "Between two waves, there is a moment to breathe: heal, and choose a good place. This change of speed makes an evening out of a fight.",
+    "result": "Wave 3 of 3.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "WAVES",
+      "breadcrumb": [["Script", "main.gd", "WAVES"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-8-s1-1.jpg",
+      "notes": "We let a program play six whole games, in a clever and in a plain way, each time with the guard at another place. Both won two out of three. The clever one lost no duck in its victories, and the plain one lost one each time.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_packedscene.html",
+      "highlight": [
+        {
+          "label": "Somebody comes",
+          "box": [16.33, 15.42, 50.23, 38.47]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write the waves as lists, and let each fox come through a door.",
+          "where": "Script ▸ main.gd ▸ next_wave",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func next_wave():\n\tfor i in WAVES[wave].size():\n\t\tvar fox: Unit = FOX.instantiate()\n\t\tfox.cell = DOORS[i]\n\t\twhile field.unit_at(fox.cell): # Somebody stands there\n\t\t\tfox.cell += Vector2i(-1, 0)\n\t\tif WAVES[wave][i] == \"chief\":\n\t\t\tfox.texture = preload(\"res://chief.svg\")\n\t\t\tfox.health = 7\n\t\t\tfox.strength = 3\n\t\tfield.get_node(\"Units\").add_child(fox)\n\twave += 1"
+          },
+          "highlight": [
+            {
+              "label": "Somebody comes",
+              "box": [16.33, 15.42, 50.23, 38.47]
+            }
+          ]
+        },
+        {
+          "action": "After each strike, look whether somebody has won.",
+          "where": "Script ▸ main.gd ▸ look_at_end",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-8-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func look_at_end():\n\tif side(false).is_empty():\n\t\tshow_end(\"The foxes have the pond.\\nEnter: once more\")\n\telif side(true).is_empty() and wave == WAVES.size():\n\t\tshow_end(\"The pond is safe!\\nEnter: once more\")"
+          },
+          "highlight": [
+            {
+              "label": "Won or lost?",
+              "box": [23.83, 56.53, 42.73, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and defend the pond.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-8-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a fourth wave. How many foxes are exciting, and how many are only work?",
+      "mistakes": [
+        {
+          "problem": "Two foxes stand on one cell.",
+          "fix": "Look for a free cell beside the door."
+        },
+        {
+          "problem": "The next wave comes before I can move.",
+          "fix": "Send it at the end of the foxes' turn, so that you have a whole turn."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is a wave a list of names, and not a number?",
+      "options": [
+        "So a wave can mix different foxes",
+        "Numbers cannot be in a list",
+        "So that the foxes know each other"
+      ],
+      "correct": 0,
+      "explanation": "The chief in the last one is only another name.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find WAVES?",
+      "options": [
+        "Script ▸ field.gd ▸ reachable",
+        "Script ▸ main.gd ▸ WAVES",
+        "Script ▸ main.gd ▸ can_strike"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ WAVES. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write the waves as lists, and let each fox come through a door.",
+        "After each strike, look whether somebody has won.",
+        "Run the scene, and defend the pond."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write the waves as lists, and let each fox come through a door. 2. After each strike, look whether somebody has won. 3. Run the scene, and defend the pond.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-8-s1.zip"
+}

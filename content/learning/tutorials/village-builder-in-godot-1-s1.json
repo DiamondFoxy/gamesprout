@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "The Island: An island out of letters",
+  "parent": "village-builder-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Draw the map, and show the cell below the mouse.",
+    "why": "Before anybody builds, they want to look around. An island with trees and a coast makes you think: here a house, and there a field.",
+    "result": "A white square that follows the mouse.",
+    "image": "/learning/tasks/village-builder-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "MAP",
+      "breadcrumb": [["Script", "map.gd", "MAP"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Map, and attach a script. Read the letters into ground.",
+          "where": "Scene ▸ Main ▸ Map",
+          "image": "/learning/photo/godot/village-builder-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const MAP := [\n\t\"wwgggtgggww\",\n\t\"wggttggggtw\",\n\t\"gggtggggggw\",\n\t\"ggggggggtgg\",\n\t\"wgtggggggtg\",\n\t\"wggggtggggw\",\n\t\"wwggggttwww\",\n]"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Draw grass and trees, and a bright square on the cell of the mouse.",
+          "where": "Script ▸ map.gd ▸ _draw",
+          "image": "/learning/photo/godot/village-builder-in-godot-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tfor cell in ground:\n\t\tif ground[cell] == \"w\":\n\t\t\tcontinue\n\t\tvar rect := Rect2(Vector2(cell) * CELL, Vector2(CELL, CELL))\n\t\tvar grass := Color(\"9fca7a\")\n\t\tdraw_rect(rect.grow(-1), grass if (cell.x + cell.y) % 2 else grass.darkened(0.04))\n\t\tif ground[cell] == \"t\":\n\t\t\tdraw_circle(rect.get_center() + Vector2(0, 8), 7, Color(\"7a5235\"))\n\t\t\tdraw_circle(rect.get_center() - Vector2(0, 8), 19, Color(\"4f8f4a\"))\n\tif ground.has(ghost):\n\t\tvar size := Vector2i.ONE\n\t\tvar color := Color(1, 1, 1, 0.5)\n\t\tdraw_rect(Rect2(Vector2(ghost) * CELL, Vector2(size) * CELL), color)"
+          },
+          "caption": [
+            "It draws itself. The cell below the mouse is called ghost, because something will stand there soon."
+          ]
+        },
+        {
+          "action": "Run the scene, and move the mouse.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw an island of your own with letters. Where is a good place for a harbor?",
+      "mistakes": [
+        {
+          "problem": "The square does not move.",
+          "fix": "queue_redraw has to be called in _process."
+        },
+        {
+          "problem": "An error at the edge of the map.",
+          "fix": "Ask ground.has(ghost) before you draw it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is the advantage of a map out of letters?",
+      "options": [
+        "You see it in the code, and change it in a second",
+        "It is drawn faster than pictures",
+        "Letters need no colors"
+      ],
+      "correct": 0,
+      "explanation": "Seven rows are the whole island.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find MAP?",
+      "options": [
+        "Script ▸ sound.gd ▸ QUIETER",
+        "Script ▸ map.gd ▸ MAP",
+        "Script ▸ sound.gd ▸ play_note"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ map.gd ▸ MAP. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Map, and attach a script. Read the letters into ground.",
+        "Draw grass and trees, and a bright square on the cell of the mouse.",
+        "Run the scene, and move the mouse."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Map, and attach a script. Read the letters into ground. 2. Draw grass and trees, and a bright square on the cell of the mouse. 3. Run the scene, and move the mouse.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-1-s1.zip"
+}

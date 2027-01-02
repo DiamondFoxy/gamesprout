@@ -4,6 +4,14 @@
 
 - Godot downloads: every project names its start scene now. Before, two first lessons of Godot and GDScript, and two planning tasks of Your First Game Jam, showed "no main scene defined" with F5. The lessons, the README in each download and the assistant explain the message.
 
+- Survivor Game in Godot is a new course: a mouse cleans an attic against hundreds of dust bunnies, with bubbles, brooms, gifts, a king of dust, and coins that stay.
+- 2D Platformer in Godot is a new course: a squirrel runs, climbs, swims and glides through three levels made of letters.
+- Village Builder in Godot is a new course: beavers build a village with wood, food, paths, winter and a great dam.
+- Turn-Based Tactics in Godot is a new course: three ducks defend a pond on hexagons, against foxes that think.
+- Match Three in Godot is a new course: a hedgehog sells fruit, with chains, a star, hints, and days that a program has tested.
+- Point-and-Click Adventure in Godot is a new course: a mouse repairs an old clock, with a bag, rules, two rooms and a puzzle.
+- Fishing Game in Godot is a new course: a bear fills the book of a lake, with kinds as resource files, baits and a last secret.
+- Endless Runner in Godot is a new course: a cat runs over roofs that are built ahead, with fair gaps and a town of the day.
 - Rhythm Game in Godot is a new course, with 8 lessons and 16 tasks: four frogs sing at night. The song is the clock, a text holds the notes, hits are perfect, early or late, and the game measures late speakers. Players can record songs of their own.
 - Dialogue and Quests in Godot is a new course, with 8 lessons and 16 tasks: a fox talks to a mole, an owl and a gull. Talks are data, with faces, voices, answers, a list of quests, signs, saving and two endings.
 - Farming Game in Godot is a new course, with 8 lessons and 16 tasks: a rabbit tills, sows, waters and harvests. Days pass, it rains, a hen lays eggs, and the farm is saved each night.

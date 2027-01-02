@@ -1,0 +1,133 @@
+{
+  "id": "survivor-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Once More: How long?",
+  "parent": "survivor-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "End the round, and show the time.",
+    "why": "“Four minutes twelve!” This is how people talk about these games. So the clock is always there, and largest at the end.",
+    "result": "1:39, 84 swept.",
+    "image": "/learning/tasks/survivor-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "finish",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_scenetree.html",
+      "highlight": [
+        {
+          "label": "How was it?",
+          "box": [23.83, 59.86, 56.95, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write finish, for both ends: the king is gone, or Mia is tired.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/survivor-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish(words: String):\n\tget_tree().paused = true\n\t$Screen/End/Words.text = \"%s\\n%s, %d swept\" % [words, $Screen/Time.text, swept]\n\t$Screen/End.show()"
+          },
+          "highlight": [
+            {
+              "label": "How was it?",
+              "box": [23.83, 59.86, 56.95, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Connect the button with again in _ready. again ends the pause first.",
+          "where": "Script ▸ main.gd ▸ again",
+          "image": "/learning/photo/godot/survivor-game-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func again():\n\tget_tree().paused = false\n\tget_tree().reload_current_scene()"
+          },
+          "caption": [
+            "The time at the top is the most important number of this kind of game. Everybody asks: how long?"
+          ]
+        },
+        {
+          "action": "Run the scene, and play a whole round.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Also show which weapon has swept the most. What would players do with it in the next round?",
+      "mistakes": [
+        {
+          "problem": "After “Once more”, everything stands still.",
+          "fix": "The pause belongs to the tree, and not to the scene. End it before you load."
+        },
+        {
+          "problem": "An error in the moment when the king goes.",
+          "fix": "finish is called in the middle of a loop over the list. call_deferred waits until the loop is over."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How do you write 99 seconds as minutes and seconds?",
+      "options": ["1:39", "1:99", "0:99"],
+      "correct": 0,
+      "explanation": "99 by 60 is 1, and 39 are left.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find finish?",
+      "options": [
+        "TileSet panel ▸ + ▸ Scenes Collection",
+        "Script ▸ main.gd ▸ finish",
+        "TileSet panel ▸ Select ▸ Animation"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write finish, for both ends: the king is gone, or Mia is tired.",
+        "Connect the button with again in _ready. again ends the pause first.",
+        "Run the scene, and play a whole round."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write finish, for both ends: the king is gone, or Mia is tired. 2. Connect the button with again in _ready. again ends the pause first. 3. Run the scene, and play a whole round.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-8-s1.zip"
+}

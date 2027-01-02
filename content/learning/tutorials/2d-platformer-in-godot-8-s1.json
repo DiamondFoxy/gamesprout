@@ -1,0 +1,137 @@
+{
+  "id": "2d-platformer-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "To the Oak: The old oak",
+  "parent": "2d-platformer-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Reach the goal, and go on to the next level.",
+    "why": "Three levels are a journey: in the first one you learn, in the second you use it, and in the third you show it.",
+    "result": "7 of 11 nuts. Go on!",
+    "image": "/learning/tasks/2d-platformer-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "begin",
+      "breadcrumb": [["Script", "main.gd", "begin"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/2d-platformer-in-godot-8-s1-1.jpg",
+      "notes": "We let a program play all three levels. At first, it ran past the oak and out of the forest, fell through a pond without a floor, and got stuck below a ledge. After our repairs, it reached each oak without losing a heart.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "A new level",
+          "box": [16.33, 15.42, 39.38, 38.47]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write begin. It sets everything back, and builds the level with this number.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-8-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin(which: int):\n\tnumber = which\n\tnuts = 0\n\thearts = 3\n\t$Nix.vine = 0\n\t$Nix.wet = 0\n\t$Level.build(number)\n\t$Nix.position = $Level.start\n\thome = $Level.start\n\tall_nuts = \"\".join($Level.rows).count(\"o\")\n\tshow_all()\n\tset_edges()"
+          },
+          "caption": [
+            "The old oak is the goal. Three levels lie in levels.gd, and after the last one, the first one comes again."
+          ]
+        },
+        {
+          "action": "When Nix reaches the oak, show the result. Enter goes on.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish():\n\t$Screen/End.text = \"%d of %d nuts\\nEnter: go on\" % [nuts, all_nuts]\n\t$Screen/End.show()\n\t$Nix.set_physics_process(false)"
+          },
+          "highlight": [
+            {
+              "label": "A new level",
+              "box": [16.33, 15.42, 39.38, 38.47]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and play all three levels.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/2d-platformer-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a fourth level in which each skill is used once. Then take away what nobody enjoyed.",
+      "mistakes": [
+        {
+          "problem": "The new level has two squirrels' worth of nuts.",
+          "fix": "queue_free removes the old ones a little later. Count the letters, and not the nodes."
+        },
+        {
+          "problem": "Nix can run past the goal.",
+          "fix": "Keep it inside of the level with clampf."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What should the first level of a game do?",
+      "options": [
+        "Teach one thing after the other, without danger",
+        "Show the hardest place at once",
+        "Explain all keys in a long text"
+      ],
+      "correct": 0,
+      "explanation": "Who has learned to jump over a small gap will try a large one.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find begin?",
+      "options": [
+        "Skeleton3D ▸ Motion Scale",
+        "Script ▸ main.gd ▸ begin",
+        "GeometryInstance3D ▸ Geometry ▸ LOD Bias"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ begin. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write begin. It sets everything back, and builds the level with this number.",
+        "When Nix reaches the oak, show the result. Enter goes on.",
+        "Run the scene, and play all three levels."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write begin. It sets everything back, and builds the level with this number. 2. When Nix reaches the oak, show the result. Enter goes on. 3. Run the scene, and play all three levels.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/2d-platformer-in-godot-8-s1.zip"
+}

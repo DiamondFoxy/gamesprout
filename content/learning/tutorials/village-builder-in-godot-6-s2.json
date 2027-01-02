@@ -1,0 +1,137 @@
+{
+  "id": "village-builder-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Mistakes: Why does it not work?",
+  "parent": "village-builder-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Say the reason when a building stands still.",
+    "why": "A dark field is a riddle. One sentence turns it into a task: aha, a path is missing.",
+    "result": "“Field: No way to the store”",
+    "image": "/learning/tasks/village-builder-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "problem",
+      "breadcrumb": [["Script", "main.gd", "share_work"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/village-builder-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The reason",
+          "box": [23.83, 49.86, 10.7, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "share_work knows the reason. Let it write it into the building.",
+          "where": "Script ▸ main.gd ▸ share_work",
+          "image": "/learning/photo/godot/village-builder-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tbuilding.problem = \"\" if building.works else \"No way to the store\" if not connected.has(building) else \"Nobody has time to work here\""
+          },
+          "highlight": [
+            {
+              "label": "The reason",
+              "box": [23.83, 49.86, 10.7, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "Show it for the building below the mouse, and the price for a free cell.",
+          "where": "Script ▸ main.gd ▸ show_info",
+          "image": "/learning/photo/godot/village-builder-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func show_info():\n\tvar building: Building = $Map.built.get($Map.ghost)\n\t$Screen/Info.text = \"\"\n\tif building:\n\t\t$Screen/Info.text = building.name_of.capitalize() + (\": \" + building.problem if building.problem else \"\")\n\telif $Map.ground.has($Map.ghost):\n\t\t$Screen/Info.text = \"%s, %d wood\" % [$Map.kind.capitalize(), Buildings.ALL[$Map.kind].price]"
+          },
+          "caption": [
+            "show_info shows it for the building below the mouse. For an empty cell, it shows the price."
+          ]
+        },
+        {
+          "action": "Run the scene, and ask two dark fields.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/village-builder-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write the words as somebody who lives there would say them: “Nobody comes to us.”",
+      "mistakes": [
+        {
+          "problem": "It says the wrong reason.",
+          "fix": "When both are missing, say the one first that can be repaired first."
+        },
+        {
+          "problem": "The text stays when I go away.",
+          "fix": "Make it empty at the beginning of show_info."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Who should find out why a building stands still?",
+      "options": [
+        "The function that has decided it",
+        "The player, by trying",
+        "A new function that guesses"
+      ],
+      "correct": 0,
+      "explanation": "It has the answer already, and only has to say it.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find problem?",
+      "options": [
+        "Script ▸ camp.gd ▸ save",
+        "Script ▸ main.gd ▸ share_work",
+        "TileSet panel ▸ Tile Sources"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ share_work. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "share_work knows the reason. Let it write it into the building.",
+        "Show it for the building below the mouse, and the price for a free cell.",
+        "Run the scene, and ask two dark fields."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. share_work knows the reason. Let it write it into the building. 2. Show it for the building below the mouse, and the price for a free cell. 3. Run the scene, and ask two dark fields.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/village-builder-in-godot-6-s2.zip"
+}

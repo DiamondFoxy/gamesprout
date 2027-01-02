@@ -1,0 +1,137 @@
+{
+  "id": "turn-based-tactics-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Foxes That Think: What is a cell worth?",
+  "parent": "turn-based-tactics-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Let foxes think before they move.",
+    "why": "You do not write down what a fox does. You write down what it likes. Then it finds out on its own, and will surprise even you.",
+    "result": "A fox that goes for the weakest.",
+    "image": "/learning/tasks/turn-based-tactics-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "worth_of",
+      "breadcrumb": [["Script", "main.gd", "worth_of"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/turn-based-tactics-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "What is a cell worth?",
+          "box": [23.83, 67.36, 42.73, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write worth_of. Somebody to strike is worth a lot, and the weakest one most.",
+          "where": "Script ▸ main.gd ▸ worth_of",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func worth_of(fox: Unit, cell: Vector2i) -> float:\n\tvar target := weakest(fox, cell)\n\tif target:\n\t\treturn 100.0 - target.health * 10.0\n\treturn -float(Hex.distance(cell, nearest(fox, cell).cell))"
+          },
+          "highlight": [
+            {
+              "label": "What is a cell worth?",
+              "box": [23.83, 67.36, 42.73, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Go to the cell that is worth most.",
+          "where": "Script ▸ main.gd ▸ foxes_move",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar most := -INF\n\t\tfor cell in ways:\n\t\t\tvar worth := worth_of(fox, cell)\n\t\t\tif worth > most:\n\t\t\t\tmost = worth\n\t\t\t\tbest = cell"
+          },
+          "caption": [
+            "If somebody can be struck from there, the weakest counts most. If not, near is better than far."
+          ]
+        },
+        {
+          "action": "Run the scene, and watch who is struck.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/turn-based-tactics-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a shy fox: cells beside two ducks are worth less. Does it play better, or only differently?",
+      "mistakes": [
+        {
+          "problem": "The fox stays where it is.",
+          "fix": "All cells are worth the same. Distance has to count when nobody can be struck."
+        },
+        {
+          "problem": "It runs past a weak duck.",
+          "fix": "Print the worth of each cell, and look at the numbers."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "From one cell, a fox can strike a duck with 2 health, and from another one a duck with 5. Which cell does it take?",
+      "options": [
+        "The one beside the duck with 2",
+        "The one beside the duck with 5",
+        "The one that is nearer"
+      ],
+      "correct": 0,
+      "explanation": "100 - 20 is more than 100 - 50.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find worth_of?",
+      "options": [
+        "Script ▸ camp.gd ▸ save",
+        "TileSet panel ▸ Tile Sources",
+        "Script ▸ main.gd ▸ worth_of"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ worth_of. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write worth_of. Somebody to strike is worth a lot, and the weakest one most.",
+        "Go to the cell that is worth most.",
+        "Run the scene, and watch who is struck."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write worth_of. Somebody to strike is worth a lot, and the weakest one most. 2. Go to the cell that is worth most. 3. Run the scene, and watch who is struck.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/turn-based-tactics-in-godot-6-s1.zip"
+}

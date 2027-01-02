@@ -1,0 +1,136 @@
+{
+  "id": "survivor-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Masses: Quick ones and fat ones",
+  "parent": "survivor-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Let new kinds come as time goes by.",
+    "why": "Just when you feel safe, something comes that is faster than your habits. This is what keeps three minutes exciting.",
+    "result": "Yellow and blue dust.",
+    "image": "/learning/tasks/survivor-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "choose_kind",
+      "breadcrumb": [["Script", "main.gd", "choose_kind"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_dictionary.html",
+      "highlight": [
+        {
+          "label": "Three kinds of dust",
+          "box": [23.83, 26.53, 66.41, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Read dust.gd, and let swarm.gd take its numbers from there.",
+          "where": "Script ▸ dust.gd ▸ KINDS",
+          "image": "/learning/photo/godot/survivor-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const KINDS := {\n\t\"bunny\": {\"from\": 0.0, \"health\": 3.0, \"speed\": 62.0, \"size\": 20.0, \"hurts\": 8.0, \"often\": 6},"
+          },
+          "highlight": [
+            {
+              "label": "Three kinds of dust",
+              "box": [23.83, 26.53, 66.41, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, put each kind into a bag, as often as it should come, and draw one.",
+          "where": "Script ▸ main.gd ▸ choose_kind",
+          "image": "/learning/photo/godot/survivor-game-in-godot-6-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func choose_kind() -> String:\n\tvar bag := []\n\tfor kind in Dust.KINDS:\n\t\tif time / 60.0 >= Dust.KINDS[kind].from:\n\t\t\tfor i in Dust.KINDS[kind].often:\n\t\t\t\tbag.append(kind)\n\treturn bag.pick_random()"
+          },
+          "highlight": [
+            {
+              "label": "Out of the bag",
+              "box": [23.83, 59.86, 33.2, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and hold out for more than a minute.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-6-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Invent a fourth kind for minute two. It should ask for another way of walking, and not only have more health.",
+      "mistakes": [
+        {
+          "problem": "Quick ones come from the beginning.",
+          "fix": "from is counted in minutes, and time in seconds."
+        },
+        {
+          "problem": "The quick ones run in front of the crowd, and are harmless.",
+          "fix": "Let several of them come at once."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "In the bag are 6 bunnies, 3 quick ones and 2 fat ones. How likely is a fat one?",
+      "options": ["2 out of 11", "2 out of 6", "1 out of 3"],
+      "correct": 0,
+      "explanation": "All together, there are 11.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find choose_kind?",
+      "options": [
+        "Script ▸ robot.gd ▸ walk_to",
+        "Script ▸ main.gd ▸ say",
+        "Script ▸ main.gd ▸ choose_kind"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ choose_kind. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Read dust.gd, and let swarm.gd take its numbers from there.",
+        "In main.gd, put each kind into a bag, as often as it should come, and draw one.",
+        "Run the scene, and hold out for more than a minute."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Read dust.gd, and let swarm.gd take its numbers from there. 2. In main.gd, put each kind into a bag, as often as it should come, and draw one. 3. Run the scene, and hold out for more than a minute.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-6-s1.zip"
+}

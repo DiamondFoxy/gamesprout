@@ -1,0 +1,133 @@
+{
+  "id": "survivor-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Levels and Gifts: The next level",
+  "parent": "survivor-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Stop everything, and offer three gifts.",
+    "why": "From noise to silence: the whole crowd freezes, and you have all the time in the world for one decision.",
+    "result": "Gift 1, gift 2, or gift 3?",
+    "image": "/learning/tasks/survivor-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and dictionaries, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "paused",
+      "breadcrumb": [["Script", "main.gd", "level_up"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/survivor-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/pausing_games.html",
+      "highlight": [
+        {
+          "label": "Everything stands still",
+          "box": [23.83, 39.86, 34.61, 33.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "When there are enough crumbs, pause the game, and show the buttons.",
+          "where": "Script ▸ main.gd ▸ level_up",
+          "image": "/learning/photo/godot/survivor-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func level_up():\n\tpoints -= needed\n\tlevel += 1\n\tneeded = 5 + level * 4\n\tget_tree().paused = true\n\t$Screen/Choice.show()\n\tfor button in $Screen/Choice.get_children():\n\t\tif not button.pressed.is_connected(go_on):\n\t\t\tbutton.pressed.connect(go_on)\n\t$Screen/Choice.get_child(0).grab_focus()"
+          },
+          "highlight": [
+            {
+              "label": "Everything stands still",
+              "box": [23.83, 39.86, 34.61, 33.89]
+            }
+          ]
+        },
+        {
+          "action": "Look at Screen in the inspector. Its process mode is Always, so the buttons work during the pause.",
+          "where": "Inspector ▸ Node ▸ Process ▸ Mode",
+          "image": "/learning/photo/godot/survivor-game-in-godot-4-s1-step2.jpg",
+          "caption": [
+            "The layer with the buttons has the process mode Always. Only so can it be clicked during the pause."
+          ]
+        },
+        {
+          "action": "Run the scene, and reach level 2.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/survivor-game-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "needed grows by four each time. Write down how many crumbs level 10 needs in total.",
+      "mistakes": [
+        {
+          "problem": "The buttons cannot be clicked.",
+          "fix": "They sleep as well. Set the process mode of their layer."
+        },
+        {
+          "problem": "Two levels at once, and only one gift.",
+          "fix": "The next one comes when the game goes on, because the crumbs stay."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does a level need more crumbs each time?",
+      "options": [
+        "Mia gets stronger, and sweeps more of them",
+        "So that the bar gets longer",
+        "To punish good players"
+      ],
+      "correct": 0,
+      "explanation": "So gifts come at about the same pace.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find paused?",
+      "options": [
+        "Script ▸ main.gd ▸ level_up",
+        "Import dock ▸ Compress ▸ Mode",
+        "Script ▸ numbers.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ level_up. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "When there are enough crumbs, pause the game, and show the buttons.",
+        "Look at Screen in the inspector. Its process mode is Always, so the buttons work during the pause.",
+        "Run the scene, and reach level 2."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. When there are enough crumbs, pause the game, and show the buttons. 2. Look at Screen in the inspector. Its process mode is Always, so the buttons work during the pause. 3. Run the scene, and reach level 2.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/survivor-game-in-godot-4-s1.zip"
+}
