@@ -1,0 +1,133 @@
+{
+  "id": "gravity-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Large Skies: A large sky",
+  "parent": "gravity-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Let the camera go back for large levels.",
+    "why": "The picture gets wide, and Pico tiny. It is a long journey, past three worlds, and you hold your breath until the end.",
+    "result": "“Level 8”",
+    "image": "/learning/tasks/gravity-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "zoom",
+      "breadcrumb": [["Script", "main.gd", "begin"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_camera2d.html",
+      "highlight": [
+        {
+          "label": "0.6 shows more",
+          "box": [23.83, 76.53, 50.16, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In begin, set the place and the zoom of the camera for a big level.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/gravity-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar is_big := level.has(\"big\")\n\t$Camera.position = Vector2(800, 450) if is_big else Vector2(480, 270)\n\t$Camera.zoom = Vector2.ONE * (0.6 if is_big else 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "0.6 shows more",
+              "box": [23.83, 76.53, 50.16, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Look at _unhandled_input. make_input_local turns the mouse into a place in space.",
+          "where": "Script ▸ main.gd ▸ _unhandled_input",
+          "image": "/learning/photo/godot/gravity-game-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event is InputEventMouse:\n\t\tmouse = make_input_local(event).position"
+          },
+          "caption": [
+            "make_input_local turns the place on the screen into a place in space. So aiming still works."
+          ]
+        },
+        {
+          "action": "Run the scene, and solve level 8.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the camera follow Pico instead. Is it easier to aim now, or harder?",
+      "mistakes": [
+        {
+          "problem": "Aiming goes to a wrong place.",
+          "fix": "event.position belongs to the screen. With a camera, this is not the same as the place in space."
+        },
+        {
+          "problem": "Pico is lost in the middle of the sky.",
+          "fix": "where has to use the large rectangle for big levels."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "zoom is 0.6. How wide is the part of space that you see in a window of 960?",
+      "options": ["1600", "576", "960"],
+      "correct": 0,
+      "explanation": "960 divided by 0.6.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find zoom?",
+      "options": [
+        "Script ▸ main.gd ▸ begin",
+        "Inspector ▸ Parallax2D ▸ Scroll Scale",
+        "Scene dock ▸ Body ▸ Add Child Node"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ begin. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In begin, set the place and the zoom of the camera for a big level.",
+        "Look at _unhandled_input. make_input_local turns the mouse into a place in space.",
+        "Run the scene, and solve level 8."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In begin, set the place and the zoom of the camera for a big level. 2. Look at _unhandled_input. make_input_local turns the mouse into a place in space. 3. Run the scene, and solve level 8.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-7-s1.zip"
+}

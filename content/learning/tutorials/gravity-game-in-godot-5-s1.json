@@ -1,0 +1,134 @@
+{
+  "id": "gravity-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Push and Fog: The purple ones",
+  "parent": "gravity-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Add planets that push Pico away.",
+    "why": "You have learned for an hour that planets pull. And now there is one that does the opposite. Your head makes a small jump.",
+    "result": "A purple planet.",
+    "image": "/learning/tasks/gravity-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "PUSH",
+      "breadcrumb": [["Script", "levels.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In levels.gd, write a level with a planet whose pull is less than 0.",
+          "where": "Script ▸ levels.gd ▸ ALL",
+          "image": "/learning/photo/godot/gravity-game-in-godot-5-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ALL := [\n\t{\"start\": Vector2(120, 270), \"goal\": Vector2(820, 270),\n\t\t\"planets\": [{\"at\": Vector2(480, 190), \"size\": 46, \"pull\": 2.6}],\n\t\t\"stars\": [Vector2(289, 306), Vector2(467, 331), Vector2(647, 326)]},"
+          },
+          "caption": [
+            "What if a planet pushes? You only need a minus in front of the number, and everything turns around."
+          ]
+        },
+        {
+          "action": "In main.gd, choose another picture for it. Nothing changes in flight.gd.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/gravity-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar picture: Texture2D = MOON if planet.has(\"far\") else PUSH if planet.pull < 0.0 else PLANET\n\t\tshow_picture(picture, Flight.at(planet, time), planet.size)"
+          },
+          "caption": [
+            "No rule in flight.gd has changed. Only its picture is purple, so that everybody sees it at once."
+          ]
+        },
+        {
+          "action": "Run the scene, and solve level 5.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-5-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Build a narrow way between two purple planets.",
+      "mistakes": [
+        {
+          "problem": "It looks like the others.",
+          "fix": "The picture has to ask for planet.pull < 0.0."
+        },
+        {
+          "problem": "Pico cannot crash into it.",
+          "fix": "He can, when he is fast enough. Try a strong shot straight at it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does a purple planet need no new rule for flying?",
+      "options": [
+        "A minus turns the same push around",
+        "It is only a picture",
+        "It is too far away"
+      ],
+      "correct": 0,
+      "explanation": "One number, and a new idea.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find PUSH?",
+      "options": [
+        "Script ▸ main.gd ▸ refresh",
+        "Script ▸ levels.gd ▸ ALL",
+        "Script ▸ attacks.gd ▸ ALL"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ levels.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In levels.gd, write a level with a planet whose pull is less than 0.",
+        "In main.gd, choose another picture for it. Nothing changes in flight.gd.",
+        "Run the scene, and solve level 5."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In levels.gd, write a level with a planet whose pull is less than 0. 2. In main.gd, choose another picture for it. Nothing changes in flight.gd. 3. Run the scene, and solve level 5.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-5-s1.zip"
+}

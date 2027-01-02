@@ -1,0 +1,133 @@
+{
+  "id": "falling-sand-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Hills and Stone: Stone",
+  "parent": "falling-sand-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Add stone and an eraser, and choose them with buttons.",
+    "why": "A slide here, a bowl there. Suddenly you are not drawing any more. You are building machines.",
+    "result": "Sand slides down a stone.",
+    "image": "/learning/tasks/falling-sand-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "kind",
+      "breadcrumb": [["Script", "main.gd", "choose"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html",
+      "highlight": [
+        {
+          "label": "0, 1, 2",
+          "box": [23.83, 33.19, 33.91, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In world.gd, add STONE with its color, and a variable kind for what you draw.",
+          "where": "Script ▸ world.gd ▸ kind",
+          "image": "/learning/photo/godot/falling-sand-in-godot-2-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "enum {AIR, SAND, STONE}"
+          },
+          "caption": [
+            "Stone has the simplest rule of all: it does nothing. With it, you build bowls and slides for the sand."
+          ]
+        },
+        {
+          "action": "In main.gd, connect the three buttons. Each of them sends its number.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/falling-sand-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor button in $Bar.get_children():\n\t\tbutton.pressed.connect(choose.bind(kind))\n\t\tkind += 1"
+          },
+          "highlight": [
+            {
+              "label": "0, 1, 2",
+              "box": [23.83, 33.19, 33.91, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and build a slide.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Build an hourglass that runs for ten seconds.",
+      "mistakes": [
+        {
+          "problem": "I draw sand through the stone.",
+          "fix": "put does not ask what is there. This is good for the eraser. Decide whether sand may do it, too."
+        },
+        {
+          "problem": "A button also draws below itself.",
+          "fix": "The mouse is outside the world there, so put does nothing."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "How many lines does stone have in move?",
+      "options": ["None", "Three", "One for each side"],
+      "correct": 0,
+      "explanation": "Who has no rule stays where it is.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find kind?",
+      "options": [
+        "Inspector ▸ Collision ▸ Layer",
+        "Script ▸ main.gd ▸ choose",
+        "Inspector ▸ Disabled"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ choose. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In world.gd, add STONE with its color, and a variable kind for what you draw.",
+        "In main.gd, connect the three buttons. Each of them sends its number.",
+        "Run the scene, and build a slide."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In world.gd, add STONE with its color, and a variable kind for what you draw. 2. In main.gd, connect the three buttons. Each of them sends its number. 3. Run the scene, and build a slide.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-2-s2.zip"
+}

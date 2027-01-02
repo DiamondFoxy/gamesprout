@@ -1,0 +1,56 @@
+intro: In this world, everything consists of small grains: sand makes hills, water finds its way, fire eats wood, plants drink, and lava turns into stone. In this course, you build a whole falling-sand world in Godot. There is no big plan inside, only small rules, and when they meet, things happen that nobody has written.
+learn: Store a world as a long list of numbers | Let big things come out of small rules | Describe materials in a table | Draw without gaps, and give life to one color | Make a slow world fast by letting it sleep | Turn a toy into a game with one question
+need: Godot 4.3 or newer on Windows, macOS or Linux | A mouse | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have used lists and loops
+# A list that falls | 1-2 | grid | array, grid, loop
+what: 7,200 numbers become a picture. One rule lets sand fall, a second one makes hills, and stone holds them.
+when: Begin with one grain. When a single one falls correctly, a thousand will, too.
+how: Calculate the place with y times WIDE plus x. Go from the bottom to the top. Choose the side by chance.
+stuck: Everything is at the bottom at once? You go from the top to the bottom. Hills lean? Look at the side.
+fast: The whole world is one list.
+sum: Two numbers become one place | From the bottom to the top | Doing nothing is also a rule
+work: Let sugar or sand run through your fingers. How steep does the hill get?
+# Water and a table | 3-4 | flowchart | dictionary, constant, refactoring
+what: Water flows, sand sinks in it, and a table describes all materials. The brush draws without gaps.
+when: Make a table as soon as you write the same rule for the second time.
+how: Let water go up to four places to the side. Swap two grains by weight. Draw all places between two points.
+stuck: Water stays as a hill? Let it flow further. The brush leaves dots? The mouse jumps between two pictures.
+fast: A new material is one row.
+sum: Heavier ones sink | Data instead of special cases | A little shade makes it real
+work: Pour oil and water into a glass. Who is on top, and who would win in your table?
+# Fire, smoke and life | 5-6 | state-machine | random-number, particle, procedural-generation
+what: Fire spreads and dies, smoke rises, plants drink and grow, and lava meets water.
+when: Add a material when it does something with at least two others.
+how: Look at the four neighbors. Let two chances fight. Climb up through a plant to find its top.
+stuck: The whole world burns at once? Make the chance smaller. Smoke does not go away? It needs a chance to die.
+fast: Steam is only smoke from another reason.
+sum: Two chances make a fire | Up is down, turned around | Islands come by themselves
+work: Watch a candle. What does it need, what does it make, and when does it go out?
+# Fast, saved and a question | 7-8 | decision-tree | optimization, serialization, playtest
+what: Parts of the world sleep, you can stop it and go step by step, save it as a picture, and fill a cup.
+when: Measure first. Only make it faster when it is too slow.
+how: Wake a part when something changes in it or beside it. Save each grain as a pixel. Ask a question with many answers.
+stuck: Sand hangs in the air? Its part sleeps, and nobody has woken it. Loaded worlds do not move? Wake everything.
+fast: A quiet world costs almost nothing.
+sum: Who sleeps costs nothing | A picture can be a memory | One question makes a game
+work: Give your world to somebody without any goal. What do they try first?
+? WIDE is 120. At which place in the list is x 5, y 2? | 245 | 125 | 10 | 2 x 120 + 5. | 1
+? Your sand is at the bottom after a single step. What is wrong? | Rows are done from the top to the bottom | The grains are too heavy for the world | The list is not long enough | One grain is moved again and again. | 1
+? All hills lean to the left. What do you change? | The side that is tried first becomes random | The color of the sand | The number of the rows | Then both sides have the same chance. | 2
+? Stone has no movement at all. Why is it so useful? | It gives a shape to all the others | It makes the game a little faster for all | It can never be erased | Bowls, slides and walls. | 2
+? Water stands like a tower. Which rule is missing? | Flow to the side | Fall down much faster | Get lighter | Then it gets flat. | 3
+? Sand and water change places. Why do you mark both of them? | So that neither moves again in this step | So that the water gets wet | So that sand can be painted | One step for each of them. | 3
+? You want to add oil, which swims on water. What do you need? | A row with a smaller weight | A second world | A new function for each kind | The table does the rest. | 4
+? You move the mouse quickly, and get single dots. Why? | It was at many places between two pictures | The mouse sends too many places at once | The brush is round | So draw the line between them. | 4
+? Wood burns at 12 percent, and fire dies at 5 percent. You write 1 and 50. What happens? | The fire goes out at once | The whole forest burns | The wood turns into water | Dying wins. | 5
+? Smoke uses the same rules as water. What is different? | It goes up | It cannot be seen | It never disappears | One sign is turned around. | 5
+? Where does a plant grow when it drinks? | At its top | At the place of the water | In the whole world | The loop climbs up to find it. | 6
+? Lava flows into the sea, and islands come. Who has written the rule for islands? | Nobody, they come out of small rules | The player | Godot | This is the beauty of it. | 6
+? A hill lies still. What does it cost in each step? | Nothing, because its part sleeps | As much as a falling one | Twice as much | Nobody asks these grains. | 7
+? You take away a stone below sleeping sand. What has to happen? | The part with the sand wakes up | The sand gets lighter than the air | The game begins again | wake also looks at the neighbors. | 7
+? Why is a PNG good for saving this world? | Each grain fits into one pixel | It looks much prettier than a text | PNGs can be played | And it is packed tightly. | 8
+? Somebody fills the cup in a way that you have never thought of. What do you do? | Be happy about it | Forbid this way | Move the cup | This is what the question was for. | 8
+project: Your own world of small rules | falling-sand-in-godot-8-s2
+brief: Build a world with materials that do not exist here: honey, snow, rust, ants, or music. Each of them should do something with at least two others. Then ask one question that can be answered in many ways, and let two people find their answers.
+must: At least eight materials, all described in a table | Something that falls, something that flows, and something that rises | Three meetings in which something new comes out | One thing that you did not plan, written down | A brush without gaps | Parts that sleep, and a number that shows it | Pause, and single steps | Saving and loading | One question with many answers | Two solutions by other people, and what surprised you
+extra: A material that remembers something, such as its temperature | Wind that you can draw | A gallery of worlds as pictures

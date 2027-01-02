@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Roofs and Mistakes: No, no, no",
+  "parent": "typing-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Let a letter shake when a key is wrong, and count keys in a row.",
+    "why": "Your finger slips, and the letter shakes its head. It is not angry. You have to laugh, and go on.",
+    "result": "0 in a row.",
+    "image": "/learning/tasks/typing-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "shake",
+      "breadcrumb": [["Script", "letter.gd", "shake"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_tween.html",
+      "highlight": [
+        {
+          "label": "No, no, no",
+          "box": [23.83, 71.25, 43.36, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In letter.gd, write shake. A tween moves the picture to the right and to the left.",
+          "where": "Script ▸ letter.gd ▸ shake",
+          "image": "/learning/photo/godot/typing-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func shake():\n\tvar away := create_tween()\n\tfor side in [8, -8, 5, 0]:\n\t\taway.tween_property($Picture, \"position:x\", side, 0.04)"
+          },
+          "highlight": [
+            {
+              "label": "No, no, no",
+              "box": [23.83, 71.25, 43.36, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write wrong. It counts the mistake, and sets the row to 0.",
+          "where": "Script ▸ main.gd ▸ wrong",
+          "image": "/learning/photo/godot/typing-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func wrong(_key: String):\n\terrors += 1\n\tstreak = 0\n\tshow_all()"
+          },
+          "caption": [
+            "But nothing that is typed gets lost. A mistake costs time, and not the whole word."
+          ]
+        },
+        {
+          "action": "Run the scene, and type a wrong key.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let a mistake delete the whole word. Play both versions, and write down how they feel.",
+      "mistakes": [
+        {
+          "problem": "The letter moves away when it shakes.",
+          "fix": "Move the picture, and not the whole letter. And end at 0."
+        },
+        {
+          "problem": "Shift counts as a mistake.",
+          "fix": "Only go on when unicode is more than 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Your row is 14, and you make a mistake. What is typed of the word?",
+      "options": ["As much as before", "Nothing any more", "One letter less"],
+      "correct": 0,
+      "explanation": "Only the row is gone.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find shake?",
+      "options": [
+        "Script ▸ main.gd ▸ _notification",
+        "Script ▸ main.gd ▸ save_battery",
+        "Script ▸ letter.gd ▸ shake"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ letter.gd ▸ shake. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In letter.gd, write shake. A tween moves the picture to the right and to the left.",
+        "In main.gd, write wrong. It counts the mistake, and sets the row to 0.",
+        "Run the scene, and type a wrong key."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In letter.gd, write shake. A tween moves the picture to the right and to the left. 2. In main.gd, write wrong. It counts the mistake, and sets the row to 0. 3. Run the scene, and type a wrong key.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-3-s2.zip"
+}

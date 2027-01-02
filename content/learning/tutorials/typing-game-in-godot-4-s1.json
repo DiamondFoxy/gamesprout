@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Levels and Points: Every night a little harder",
+  "parent": "typing-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Add levels with longer words and faster letters.",
+    "why": "You do not notice it. Only when you look back, you see: three days ago, this was much too fast for you.",
+    "result": "Level 2.",
+    "image": "/learning/tasks/typing-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "level",
+      "breadcrumb": [["Script", "main.gd", "level"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "Which words for which level?",
+          "box": [23.83, 69.86, 38.67, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In words.gd, add longer words, and write of. It says which list belongs to which level.",
+          "where": "Script ▸ words.gd ▸ of",
+          "image": "/learning/photo/godot/typing-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static func of(level: int) -> Array:\n\tif level < 3:\n\t\treturn EASY\n\treturn EASY + MIDDLE if level < 5 else MIDDLE + LONG"
+          },
+          "highlight": [
+            {
+              "label": "Which words for which level?",
+              "box": [23.83, 69.86, 38.67, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, go up after each eight letters. The pause and the speed follow the level.",
+          "where": "Script ▸ main.gd ▸ deliver",
+          "image": "/learning/photo/godot/typing-game-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif delivered % 8 == 0:\n\t\tlevel += 1\n\t\tsay(\"Level %d\" % level)"
+          },
+          "caption": [
+            "Three small numbers make it harder, and each of them only a little. This is how it stays fair."
+          ]
+        },
+        {
+          "action": "Run the scene, and reach level 3.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Change only one of the three numbers, but strongly. Why is this less fun?",
+      "mistakes": [
+        {
+          "problem": "At level 20, letters come without any pause.",
+          "fix": "maxf keeps at least 1.3 seconds."
+        },
+        {
+          "problem": "It says level 2 at the beginning.",
+          "fix": "0 % 8 is also 0. Look only after a delivery, when the number is at least 1."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The pause is 3.4 - level * 0.25. How long is it at level 4?",
+      "options": ["2.4 seconds", "3.15 seconds", "1.3 seconds"],
+      "correct": 0,
+      "explanation": "3.4 - 1.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find level?",
+      "options": [
+        "Script ▸ bag.gd ▸ add",
+        "Inspector ▸ Columns",
+        "Script ▸ main.gd ▸ level"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ level. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In words.gd, add longer words, and write of. It says which list belongs to which level.",
+        "In main.gd, go up after each eight letters. The pause and the speed follow the level.",
+        "Run the scene, and reach level 3."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In words.gd, add longer words, and write of. It says which list belongs to which level. 2. In main.gd, go up after each eight letters. The pause and the speed follow the level. 3. Run the scene, and reach level 3.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-4-s1.zip"
+}

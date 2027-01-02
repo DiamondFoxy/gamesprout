@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Letting Go: Let go",
+  "parent": "typing-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Let go of a word with Escape.",
+    "why": "Half a word, and behind it, another one falls. Letting go is hard. Who can do it saves the night.",
+    "result": "A letter with two pale keys.",
+    "image": "/learning/tasks/typing-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "KEY_ESCAPE",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_key_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html",
+      "highlight": [
+        {
+          "label": "Let it go",
+          "box": [23.83, 75.97, 47.42, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "With Escape or Backspace, call aim(null), and return.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/typing-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event.keycode == KEY_ESCAPE or event.keycode == KEY_BACKSPACE:\n\t\taim(null)\n\t\treturn"
+          },
+          "highlight": [
+            {
+              "label": "Let it go",
+              "box": [23.83, 75.97, 47.42, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Look at find. It asks for the next key, and not for the first one. So you can go on in the middle of a word.",
+          "where": "Script ▸ main.gd ▸ find",
+          "image": "/learning/photo/godot/typing-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif letter.next_key() == key and (best == null or letter.position.y > best.position.y):\n\t\t\tbest = letter"
+          },
+          "caption": [
+            "Backspace does the same, because many people press it without thinking."
+          ]
+        },
+        {
+          "action": "Run the scene. Begin a word, let go, and type another one.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let the game choose a new target by itself when a letter is almost down. Is this help, or is it annoying?",
+      "mistakes": [
+        {
+          "problem": "After Escape, the wrong letter goes on.",
+          "fix": "Two of them wait for the same key now. The lowest one is taken."
+        },
+        {
+          "problem": "Escape closes my game.",
+          "fix": "This only happens when you have written it somewhere. Godot does not do it by itself."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You have typed “la” of “lamp”, and pressed Escape. With which key do you get it back?",
+      "options": ["m", "l", "p"],
+      "correct": 0,
+      "explanation": "next_key gives the third letter.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find KEY_ESCAPE?",
+      "options": [
+        "Scene dock ▸ Hero ▸ + ▸ Area2D",
+        "Script ▸ main.gd ▸ _unhandled_key_input",
+        "Inspector ▸ Collision ▸ Layer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_key_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "With Escape or Backspace, call aim(null), and return.",
+        "Look at find. It asks for the next key, and not for the first one. So you can go on in the middle of a word.",
+        "Run the scene. Begin a word, let go, and type another one."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. With Escape or Backspace, call aim(null), and return. 2. Look at find. It asks for the next key, and not for the first one. So you can go on in the middle of a word. 3. Run the scene. Begin a word, let go, and type another one.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-5-s1.zip"
+}

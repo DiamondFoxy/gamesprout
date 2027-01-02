@@ -1,0 +1,137 @@
+{
+  "id": "falling-sand-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Fire and Smoke: Smoke",
+  "parent": "falling-sand-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Let smoke rise, and disappear slowly.",
+    "why": "It curls around your stones, and gathers below the ceiling. With smoke, a fire gets a story.",
+    "result": "Gray clouds.",
+    "image": "/learning/tasks/falling-sand-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "gas",
+      "breadcrumb": [["Script", "world.gd", "move"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Like water, but up",
+          "box": [23.83, 46.53, 40.7, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In grains.gd, add SMOKE, the lightest one of all.",
+          "where": "Script ▸ grains.gd ▸ ALL",
+          "image": "/learning/photo/godot/falling-sand-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tSMOKE: {\"name\": \"Smoke\", \"color\": \"5a5f72\", \"moves\": \"gas\", \"weight\": 0},"
+          },
+          "highlight": [
+            {
+              "label": "Like water, but up",
+              "box": [23.83, 46.53, 40.7, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, add gas to move: like a liquid, but up. Two percent of it disappear in each step.",
+          "where": "Script ▸ world.gd ▸ move",
+          "image": "/learning/photo/godot/falling-sand-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"gas\":\n\t\t\ttry_moves(x, y, [0, -1, side(), -1, side(), 0])"
+          },
+          "caption": [
+            "For a gas, only the direction is turned around. And slowly, it disappears."
+          ]
+        },
+        {
+          "action": "Run the scene. Make a fire, and put it out with water.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Build a chimney. Does the smoke find its way out?",
+      "mistakes": [
+        {
+          "problem": "Smoke falls.",
+          "fix": "Up is -1. And look at swap: up, the lighter one wins."
+        },
+        {
+          "problem": "There is a button for smoke missing.",
+          "fix": "We leave it out, because smoke comes from fire. Take away the two lines in main.gd if you want one."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Smoke is below water. What happens?",
+      "options": [
+        "It rises, and the water sinks",
+        "It stays there for ever",
+        "It turns into fire"
+      ],
+      "correct": 0,
+      "explanation": "0 is lighter than 3.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find gas?",
+      "options": [
+        "Script ▸ world.gd ▸ move",
+        "Scene dock ▸ Main ▸ + ▸ CanvasModulate",
+        "Scene dock ▸ Hero ▸ + ▸ PointLight2D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ world.gd ▸ move. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In grains.gd, add SMOKE, the lightest one of all.",
+        "In world.gd, add gas to move: like a liquid, but up. Two percent of it disappear in each step.",
+        "Run the scene. Make a fire, and put it out with water."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In grains.gd, add SMOKE, the lightest one of all. 2. In world.gd, add gas to move: like a liquid, but up. Two percent of it disappear in each step. 3. Run the scene. Make a fire, and put it out with water.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-5-s2.zip"
+}

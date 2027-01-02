@@ -2,6 +2,9 @@ import a from "./tutorials-a.mjs";
 import jam from "./tutorials-jam.mjs";
 import forest from "./tutorials-forest.mjs";
 import snails from "./tutorials-snails.mjs";
+import pico from "./tutorials-pico.mjs";
+import nori from "./tutorials-nori.mjs";
+import ulla from "./tutorials-ulla.mjs";
 import kuno from "./tutorials-kuno.mjs";
 import glow from "./tutorials-glow.mjs";
 import fips from "./tutorials-fips.mjs";
@@ -70,6 +73,9 @@ export const tutorials = {
   ...jam,
   ...forest,
   ...snails,
+  ...pico,
+  ...nori,
+  ...ulla,
   ...kuno,
   ...glow,
   ...fips,

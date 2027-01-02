@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "A Good Teacher: Practice what is hard",
+  "parent": "typing-game-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Choose words that have your hard keys.",
+    "why": "A good teacher remembers what you cannot do yet, and brings it back with a smile. This one has feathers.",
+    "result": "zoo, quiz, zebra …",
+    "image": "/learning/tasks/typing-game-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "trouble",
+      "breadcrumb": [["Script", "main.gd", "new_word"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-7-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "The hardest of four",
+          "box": [23.83, 39.31, 38.67, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write trouble in main.gd. It is the average of all keys of a word.",
+          "where": "Script ▸ main.gd ▸ trouble",
+          "image": "/learning/photo/godot/typing-game-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func trouble(word: String) -> float:\n\tvar sum := 0.0\n\tfor key in word:\n\t\tsum += $End/Keys.trouble(key)\n\treturn sum / word.length()"
+          },
+          "highlight": [
+            {
+              "label": "The hardest of four",
+              "box": [23.83, 39.31, 38.67, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In new_word, pick four words, and take the hardest one.",
+          "where": "Script ▸ main.gd ▸ new_word",
+          "image": "/learning/photo/godot/typing-game-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t# Of four words, take the one with the hardest keys.\n\tvar best: String = free.pick_random()\n\tfor i in 3:\n\t\tvar other: String = free.pick_random()\n\t\tif trouble(other) > trouble(best):\n\t\t\tbest = other\n\treturn best"
+          },
+          "caption": [
+            "Four, and not all. Otherwise, the same word would come again and again."
+          ]
+        },
+        {
+          "action": "Run the scene. Always miss the same key, and watch the words.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 1 and then 30 instead of 4 words. Which game teaches better?",
+      "mistakes": [
+        {
+          "problem": "I only get long words.",
+          "fix": "Divide by the length. Otherwise, more keys always mean more trouble."
+        },
+        {
+          "problem": "After a new start, it has forgotten everything.",
+          "fix": "Save hits and misses in a file, such as in the last task."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You have not made any mistakes yet. Which word does it take?",
+      "options": ["The first of the four", "None at all", "The longest one"],
+      "correct": 0,
+      "explanation": "All of them have 0, and nobody is harder than the first.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find trouble?",
+      "options": [
+        "Script ▸ main.gd ▸ new_word",
+        "Script ▸ main.gd ▸ star",
+        "Script ▸ main.gd ▸ _on_gate_entered"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ new_word. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write trouble in main.gd. It is the average of all keys of a word.",
+        "In new_word, pick four words, and take the hardest one.",
+        "Run the scene. Always miss the same key, and watch the words."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write trouble in main.gd. It is the average of all keys of a word. 2. In new_word, pick four words, and take the hardest one. 3. Run the scene. Always miss the same key, and watch the words.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-7-s1.zip"
+}

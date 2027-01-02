@@ -1,0 +1,137 @@
+{
+  "id": "falling-sand-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Plants and Lava: Something grows",
+  "parent": "falling-sand-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Let plants drink water, and grow at the top.",
+    "why": "You draw three green dots, and let it rain. And then it grows, crooked and beautiful, and each time in another way.",
+    "result": "A little green forest.",
+    "image": "/learning/tasks/falling-sand-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "grow",
+      "breadcrumb": [["Script", "world.gd", "grow"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "Drink below, grow above",
+          "box": [23.83, 43.19, 41.33, 37.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In grains.gd, add PLANT, and let it burn, too.",
+          "where": "Script ▸ grains.gd ▸ ALL",
+          "image": "/learning/photo/godot/falling-sand-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tPLANT: {\"name\": \"Plant\", \"color\": \"4cb060\", \"moves\": \"\", \"weight\": 9},"
+          },
+          "highlight": [
+            {
+              "label": "Drink below, grow above",
+              "box": [23.83, 43.19, 41.33, 37.22]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, write grow. It drinks one grain of water, climbs to a tip, and adds a grain there.",
+          "where": "Script ▸ world.gd ▸ grow",
+          "image": "/learning/photo/godot/falling-sand-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func grow(x: int, y: int):\n\t# It drinks the water beside it, and grows there, or up.\n\tfor way in AROUND:\n\t\tif look(x + way.x, y + way.y) == Grains.WATER:\n\t\t\tif randf() < 0.05:\n\t\t\t\tput(x + way.x, y + way.y, Grains.AIR)\n\t\t\t\tvar tip := Vector2i(x, y)\n\t\t\t\twhile look(tip.x, tip.y) == Grains.PLANT:\n\t\t\t\t\ttip += Vector2i(randi_range(-1, 1), -1)\n\t\t\t\tif look(tip.x, tip.y) == Grains.AIR:\n\t\t\t\t\tput(tip.x, tip.y, Grains.PLANT)"
+          },
+          "caption": [
+            "The loop climbs up through the plant, a little to the left or to the right. So no two of them look the same."
+          ]
+        },
+        {
+          "action": "Run the scene. Draw seeds, and let it rain.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let flowers come when a plant is higher than ten grains.",
+      "mistakes": [
+        {
+          "problem": "The plant drinks, but does not grow.",
+          "fix": "Its tip has hit a stone or other water. Then the grain is lost."
+        },
+        {
+          "problem": "It grows in one second up to the sky.",
+          "fix": "5 percent in each step are a lot already. Try 1."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the while loop in grow do?",
+      "options": [
+        "It climbs up until the plant ends",
+        "It waits for rain",
+        "It counts all plants"
+      ],
+      "correct": 0,
+      "explanation": "There is the place for the new grain.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find grow?",
+      "options": [
+        "Script ▸ world.gd ▸ grow",
+        "Inspector ▸ Collision ▸ Layer",
+        "Inspector ▸ Disabled"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ world.gd ▸ grow. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In grains.gd, add PLANT, and let it burn, too.",
+        "In world.gd, write grow. It drinks one grain of water, climbs to a tip, and adds a grain there.",
+        "Run the scene. Draw seeds, and let it rain."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In grains.gd, add PLANT, and let it burn, too. 2. In world.gd, write grow. It drinks one grain of water, climbs to a tip, and adds a grain there. 3. Run the scene. Draw seeds, and let it rain.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-6-s1.zip"
+}

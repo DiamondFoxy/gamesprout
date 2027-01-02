@@ -1,0 +1,137 @@
+{
+  "id": "falling-sand-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Water: Water",
+  "parent": "falling-sand-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Let water flow to the side.",
+    "why": "You pour a tower, and it melts into a lake. It looks for each little hole, and finds it.",
+    "result": "A flat lake.",
+    "image": "/learning/tasks/falling-sand-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "flow",
+      "breadcrumb": [["Script", "world.gd", "flow"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-3-s1-1.jpg",
+      "notes": "With one place in a step, our water stood like a hill for many seconds. With four, it is flat soon.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "To one side",
+          "box": [23.83, 56.53, 46.8, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add WATER. It falls like sand, and flows when it cannot fall.",
+          "where": "Script ▸ world.gd ▸ move",
+          "image": "/learning/photo/godot/falling-sand-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\telif what == WATER:\n\t\tvar side := 1 if randf() < 0.5 else -1\n\t\tif not swap(x, y, x, y + 1) and not swap(x, y, x + side, y + 1):\n\t\t\tflow(x, y)"
+          },
+          "highlight": [
+            {
+              "label": "To one side",
+              "box": [23.83, 56.53, 46.8, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Write flow. It goes up to four places to one side, as long as they are free.",
+          "where": "Script ▸ world.gd ▸ flow",
+          "image": "/learning/photo/godot/falling-sand-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func flow(x: int, y: int):\n\t# Up to four places to one side, so that water gets flat quickly\n\tvar way := 1 if randf() < 0.5 else -1\n\tvar to := x\n\twhile absi(to - x) < 4 and look(to + way, y) == AIR:\n\t\tto += way\n\tif to != x:\n\t\tswap(x, y, to, y)"
+          },
+          "caption": [
+            "This is why a hill of water does not last. It becomes flat, and nobody has told it to."
+          ]
+        },
+        {
+          "action": "Run the scene, and fill a bowl out of stone.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 1 and then 30 instead of 4. Which one is honey?",
+      "mistakes": [
+        {
+          "problem": "Water runs through a thin diagonal wall.",
+          "fix": "It moves diagonally between two corners. Draw the wall thicker."
+        },
+        {
+          "problem": "The lake trembles.",
+          "fix": "Water at the top always looks for a place. This is how waves look here."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does flow stop at the first place that is not free?",
+      "options": [
+        "Otherwise, water would jump over walls",
+        "Because four is the largest number",
+        "So that it can turn into ice"
+      ],
+      "correct": 0,
+      "explanation": "It goes step by step.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find flow?",
+      "options": [
+        "Script ▸ main.gd ▸ hint",
+        "Script ▸ world.gd ▸ flow",
+        "Script ▸ main.gd ▸ save_stars"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ world.gd ▸ flow. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add WATER. It falls like sand, and flows when it cannot fall.",
+        "Write flow. It goes up to four places to one side, as long as they are free.",
+        "Run the scene, and fill a bowl out of stone."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add WATER. It falls like sand, and flows when it cannot fall. 2. Write flow. It goes up to four places to one side, as long as they are free. 3. Run the scene, and fill a bowl out of stone.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-3-s1.zip"
+}

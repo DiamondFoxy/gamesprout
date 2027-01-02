@@ -1,0 +1,137 @@
+{
+  "id": "falling-sand-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Save and Ask: Fill the cup",
+  "parent": "falling-sand-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Ask one question, and let players find their own answer.",
+    "why": "A lake, a wall, lava, and a cup. Nobody says how. And then you see a solution that you have never thought of.",
+    "result": "Water in the cup: 108 of 150.",
+    "image": "/learning/tasks/falling-sand-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "count_in",
+      "breadcrumb": [["Script", "main.gd", "build_task"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-8-s2-1.jpg",
+      "notes": "We have tried one solution with a slide out of stone and a burning wall. The cup was full after five seconds.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "A lake, a cup, and lava",
+          "box": [23.83, 26.53, 12.89, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In world.gd, write count_in. It counts one material in a rectangle.",
+          "where": "Script ▸ world.gd ▸ count_in",
+          "image": "/learning/photo/godot/falling-sand-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func count_in(area: Rect2i, what: int) -> int:\n\tvar sum := 0\n\tfor y in range(area.position.y, area.end.y):\n\t\tfor x in range(area.position.x, area.end.x):\n\t\t\tif look(x, y) == what:\n\t\t\t\tsum += 1\n\treturn sum"
+          },
+          "highlight": [
+            {
+              "label": "A lake, a cup, and lava",
+              "box": [23.83, 26.53, 12.89, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, build the lake, the cup and the lava, and show how much water has arrived.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/falling-sand-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar sum: int = $World.count_in(CUP, Grains.WATER)\n\t$Goal.text = \"Water in the cup: %d of %d\" % [sum, WANTED]\n\tif sum >= WANTED:\n\t\t$Goal.text = \"Done! How few grains do you need?\""
+          },
+          "caption": [
+            "There are many solutions: a slide, a bridge, or a hill of sand. Nobody has to find yours."
+          ]
+        },
+        {
+          "action": "Run the scene, and fill the cup.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Count how many grains of stone players use. Who needs the fewest?",
+      "mistakes": [
+        {
+          "problem": "Somebody draws water directly into the cup.",
+          "fix": "Is this cheating, or a clever idea? You can take the button away."
+        },
+        {
+          "problem": "The water never arrives.",
+          "fix": "Look for thin places in the slide. Water slips through corners."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What makes this question better than a list of steps?",
+      "options": [
+        "Each player can have an answer of their own",
+        "It is shorter to read",
+        "Nobody can solve it"
+      ],
+      "correct": 0,
+      "explanation": "And you will learn from them.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find count_in?",
+      "options": [
+        "Inspector ▸ Parallax2D ▸ Scroll Scale",
+        "Scene dock ▸ Body ▸ Add Child Node",
+        "Script ▸ main.gd ▸ build_task"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ build_task. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In world.gd, write count_in. It counts one material in a rectangle.",
+        "In main.gd, build the lake, the cup and the lava, and show how much water has arrived.",
+        "Run the scene, and fill the cup."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In world.gd, write count_in. It counts one material in a rectangle. 2. In main.gd, build the lake, the cup and the lava, and show how much water has arrived. 3. Run the scene, and fill the cup.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-8-s2.zip"
+}

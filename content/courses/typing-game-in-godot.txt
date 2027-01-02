@@ -1,0 +1,56 @@
+intro: Ulla, an owl, brings the night mail, but she only takes a letter when its word is typed. In this course, you build a whole typing game in Godot: letters that sink from the sky, a target that you choose with one key, levels, points for clean typing, a keyboard that shows your hard keys, your own word lists in any language, and a game that waits for those who need time.
+learn: Read letters from a keyboard, in every language | Let players choose a target with one key | Make a game harder in small steps | Measure speed and accuracy honestly | Turn mistakes into good practice | Adapt a game to the one who plays it
+need: Godot 4.3 or newer on Windows, macOS or Linux | A keyboard | The project of each task, which you download above the steps
+before: GDScript for Beginners, or another course in which you have used functions and lists
+# One word, many words | 1-2 | flowchart | player-input, string, instancing
+what: A letter knows its word, and how much of it is typed. Many of them sink, and the first key chooses one.
+when: Begin with one word that does not move. If typing it feels good, let it fall.
+how: Ask unicode, and not the key. Move finished letters to another node. Never show two words with the same beginning.
+stuck: Nothing happens when you type? Look whether unicode is 0. Your keys go to an old letter? Set the target back.
+fast: A new word is one more entry in the list.
+sum: A letter knows its own word | One key chooses | Waiting and finished letters live apart
+work: Write down ten words that are fun to type, and ten that are horrible. What is the difference?
+# Danger and reward | 3-4 | difficulty-curve | difficulty-curve, feedback, balancing
+what: Letters that reach the roofs are lost. Mistakes end your row, and levels make everything a little harder.
+when: Add lives when nobody is in a hurry any more.
+how: Let go of a lost target. Keep what is typed after a mistake. Change three numbers a little with each level.
+stuck: An error after a letter is lost? Something still points to it. Level 9 is impossible? Look at the smallest time between two letters.
+fast: A new level is a number, and not new code.
+sum: A mistake costs time, not the word | Small steps in three places | Clean typing is worth more
+work: Type one page quickly, and one page cleanly. Which one was done first, with all corrections?
+# Calm and truth | 5-6 | core-loop | analytics, visual-hierarchy, feedback
+what: Escape lets a letter go, and a blue one stops the sky. At the end, a keyboard shows where your fingers get lost.
+when: Measure as soon as people ask whether they have become better.
+how: Count five keys as a word. Let time run only while somebody types. Count the key that was needed.
+stuck: The speed is far too low? You also count the waiting. Everything is red? Divide by all tries.
+fast: The keyboard is three strings and one loop.
+sum: Letting go is a skill | Measure only what people can change | Colors say it faster than numbers
+work: Which three keys do you find without looking? Which three do you have to search?
+# A good teacher | 7-8 | decision-tree | difficulty-scaling, localization, playtest
+what: The game chooses words with your hard keys, reads your own list, sends a whole sentence, and waits for you.
+when: Add this when one child is bored, and another one is crying.
+how: Take the hardest of four words. Read a text file line by line. Get slower quickly, and faster slowly.
+stuck: The same word comes all the time? Choose out of fewer. Your words are missing? Look for the user data folder.
+fast: A parcel is a letter with a long word.
+sum: Practice what is hard | Your own words teach best | Compete with yourself
+work: Write a list for somebody else: names, places, and words that make them laugh.
+? A key has unicode 0. What does this mean? | It does not write a letter | It is broken | It was pressed two times | Shift and the arrows are like this. | 1
+? Why does your game ask for the letter, and not for the place of the key? | Keyboards are not the same everywhere | Places of keys are secret | Because letters are faster | On a French keyboard, A is where others have Q. | 1
+? Two words on the screen begin with m. Somebody presses m. What is the problem? | It is not clear which one is meant | The game writes m twice | Both words are wrong | So no two words begin alike. | 2
+? Finished letters fly to the owl, and the game still counts them. What is a good way? | Move them to another node | Make them invisible | Let them fly faster | Then the list only has those that wait. | 2
+? The target has fallen onto a roof. What must happen to target? | It has to be set to null | It has to become larger | Nothing, Godot knows it | Otherwise, it points to something that is gone. | 3
+? Somebody makes a mistake at the last letter of “lighthouse”. What is fair? | What is typed already stays | The whole word begins again | The night is over at once | A mistake should cost a moment. | 3
+? You want level 6 to be a little harder. What do you change? | Several numbers, each a little | One number, as much as possible | The picture of the sky | People notice small steps less. | 4
+? Long words give more points. Why is this important? | Nobody would choose them otherwise | They are written in larger letters | Short words are forbidden | More work, and more reward. | 4
+? You have typed two keys, and press Escape. What should happen to these two? | They stay typed | They go to the next word | They count as mistakes | Whoever comes back goes on there. | 5
+? Everything stands still for four seconds. What can players do now? | Type without hurry | Only wait until it is over | Look for the key to go on | Calm is a present. | 5
+? 100 right keys in two minutes. How many words in a minute is it? | 10 | 20 | 50 | 100 / 5 = 20 words, in two minutes. | 6
+? Somebody needs e, and presses r. Which key gets the mistake? | e, because the finger did not find it | r, because it was pressed | Both, half a mistake for each | e is the one to practice. | 6
+? The game always takes the hardest word of all. What happens? | The same word comes again and again | Everything gets too easy | Nobody makes mistakes any more | So it chooses only out of four. | 7
+? Your sister learns Arabic words. What do you have to change? | Only the list in the text file | The whole script of the letters | The keyboard of the computer | The game compares letters, in any language. | 7
+? How is the parcel made? | It is a letter with other values | It is a new scene with a script of its own | It is a picture | The same scene, with more to type. | 8
+? After a lost letter, the game gets 12 percent slower, and after a delivery 2 percent faster. Why so different? | Who struggles needs help at once | Slow letters look nicer at night | So that the night never ends | And speed comes back step by step. | 8
+project: Your own word machine | typing-game-in-godot-8-s2
+brief: Build a game in which typing does something nice: it plants a garden, feeds fish, or builds a tower. It should teach words that somebody needs, in a language of your choice. Let two people play who type very differently, and make sure that both have fun.
+must: At least four words on the screen, and one key to choose | Words out of a text file | Mistakes that can be felt, and are not cruel | Levels that change three numbers | Points for clean typing | A way to let a word go | Speed and accuracy, measured honestly | A picture that shows the hard keys | Words that practice them | A speed that adapts, and one change because of your two players
+extra: Words that are spoken aloud | Two players at one keyboard | A story that is told by the sentences

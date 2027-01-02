@@ -1,0 +1,133 @@
+{
+  "id": "falling-sand-in-godot-7-s1",
+  "kind": "tutorial",
+  "title": "Sleep and Time: Let it sleep",
+  "parent": "falling-sand-in-godot-7",
+  "order": 1,
+  "what": {
+    "goal": "Only look at parts of the world in which something changes.",
+    "why": "The number falls: 7,200, 900, 300, 0. The hill lies there, and costs nothing. This is one of the most beautiful tricks of all.",
+    "result": "0 grains looked at.",
+    "image": "/learning/tasks/falling-sand-in-godot-7-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "wake",
+      "breadcrumb": [["Script", "world.gd", "wake"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-7-s1-1.jpg",
+      "notes": "We have measured a step: 5.4 milliseconds when all 7,200 cells are awake, and about 2 with 1,000.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/performance/cpu_optimization.html",
+      "highlight": [
+        {
+          "label": "This part, and its neighbors",
+          "box": [23.83, 39.86, 43.36, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write wake. Each change wakes its part for the next step, and the neighbors at the edge.",
+          "where": "Script ▸ world.gd ▸ wake",
+          "image": "/learning/photo/godot/falling-sand-in-godot-7-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func wake(x: int, y: int):\n\t# This part, and its neighbors if the cell lies at the edge\n\tfor part in [Vector2i(x - 1, y - 1) / PART, Vector2i(x + 1, y - 1) / PART, Vector2i(x - 1, y + 1) / PART, Vector2i(x + 1, y + 1) / PART]:\n\t\tnext_awake[part] = true"
+          },
+          "highlight": [
+            {
+              "label": "This part, and its neighbors",
+              "box": [23.83, 39.86, 43.36, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "In step, leave out all cells in parts that sleep. In main.gd, show how many you have looked at.",
+          "where": "Script ▸ world.gd ▸ step",
+          "image": "/learning/photo/godot/falling-sand-in-godot-7-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif not awake.has(Vector2i(x, y) / PART):\n\t\t\t\tcontinue\n\t\t\tlooked_at += 1"
+          },
+          "caption": [
+            "Whoever changes something wakes its part. If nothing changes there, it sleeps in the next step."
+          ]
+        },
+        {
+          "action": "Run the scene. Draw, and wait until the number is 0.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-7-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 5 and then 30 for PART. With which one is the number the smallest?",
+      "mistakes": [
+        {
+          "problem": "Sand hangs in the air over a hole.",
+          "fix": "A change has to wake the neighbors, too, and not only its own part."
+        },
+        {
+          "problem": "The number never gets to 0.",
+          "fix": "Fire, plants at the water, and lava stay awake. So does water that still moves."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A part is 10 x 10 cells. How many parts does a world of 120 x 60 have?",
+      "options": ["72", "18", "7200"],
+      "correct": 0,
+      "explanation": "12 x 6.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find wake?",
+      "options": [
+        "Script ▸ main.gd ▸ save_stars",
+        "Script ▸ dungeon.gd ▸ build",
+        "Script ▸ world.gd ▸ wake"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ world.gd ▸ wake. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write wake. Each change wakes its part for the next step, and the neighbors at the edge.",
+        "In step, leave out all cells in parts that sleep. In main.gd, show how many you have looked at.",
+        "Run the scene. Draw, and wait until the number is 0."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write wake. Each change wakes its part for the next step, and the neighbors at the edge. 2. In step, leave out all cells in parts that sleep. In main.gd, show how many you have looked at. 3. Run the scene. Draw, and wait until the number is 0.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-7-s1.zip"
+}

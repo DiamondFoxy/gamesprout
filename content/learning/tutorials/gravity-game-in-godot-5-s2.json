@@ -1,0 +1,133 @@
+{
+  "id": "gravity-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Push and Fog: Fog",
+  "parent": "gravity-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Add fog that brakes Pico.",
+    "why": "He dives in, and it gets slow, as in a dream. And then the planet takes him, gently, and you did not want that at all.",
+    "result": "A bright circle.",
+    "image": "/learning/tasks/gravity-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "clouds",
+      "breadcrumb": [["Script", "flight.gd", "step"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "A little slower, 60 times a second",
+          "box": [23.83, 76.53, 42.03, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In flight.gd, multiply the speed by 0.985 in each step inside of the fog.",
+          "where": "Script ▸ flight.gd ▸ step",
+          "image": "/learning/photo/godot/gravity-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor cloud in level.get(\"clouds\", []): # Thick fog brakes.\n\t\tif place.distance_to(cloud.at) < cloud.size:\n\t\t\tspeed *= 0.985"
+          },
+          "highlight": [
+            {
+              "label": "A little slower, 60 times a second",
+              "box": [23.83, 76.53, 42.03, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "In levels.gd, add a level with fog, and draw it in main.gd.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/gravity-game-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor cloud in level.get(\"clouds\", []):\n\t\tdraw_circle(cloud.at, cloud.size, Color(0.7, 0.8, 0.9, 0.18))"
+          },
+          "caption": [
+            "And who is slow is caught by gravity more easily. So old things become new when they meet."
+          ]
+        },
+        {
+          "action": "Run the scene, and solve level 6.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make a cloud with a tail wind. Which number do you write?",
+      "mistakes": [
+        {
+          "problem": "An error in levels without fog.",
+          "fix": "get(\"clouds\", []) gives an empty list when there is none."
+        },
+        {
+          "problem": "Pico stands still.",
+          "fix": "Write a number that is closer to 1. 0.9 leaves almost nothing after one second."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "After 60 steps with 0.985, how much of the speed is left?",
+      "options": ["About 40 percent", "98.5 percent", "Nothing"],
+      "correct": 0,
+      "explanation": "0.985 times itself, 60 times, is about 0.4.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find clouds?",
+      "options": [
+        "Script ▸ main.gd ▸ refresh",
+        "Script ▸ flight.gd ▸ step",
+        "Script ▸ attacks.gd ▸ ALL"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ flight.gd ▸ step. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In flight.gd, multiply the speed by 0.985 in each step inside of the fog.",
+        "In levels.gd, add a level with fog, and draw it in main.gd.",
+        "Run the scene, and solve level 6."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In flight.gd, multiply the speed by 0.985 in each step inside of the fog. 2. In levels.gd, add a level with fog, and draw it in main.gd. 3. Run the scene, and solve level 6.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-5-s2.zip"
+}

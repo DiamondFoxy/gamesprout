@@ -1,0 +1,133 @@
+{
+  "id": "falling-sand-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Grains: 7,200 numbers",
+  "parent": "falling-sand-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Store a world in a list, paint it, and draw with the mouse.",
+    "why": "It looks like a small drawing program. But each dot is a grain that waits for its rules. You are about to make a world.",
+    "result": "Yellow dots in the dark.",
+    "image": "/learning/tasks/falling-sand-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "cells",
+      "breadcrumb": [["Script", "world.gd", "cells"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_image.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select World, and attach a script. cells holds one number for each grain, and look and put find the place.",
+          "where": "Scene ▸ Main ▸ World",
+          "image": "/learning/photo/godot/falling-sand-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func look(x: int, y: int) -> int:\n\tif x < 0 or x >= WIDE or y < 0 or y >= HIGH:\n\t\treturn SAND # So nothing falls out of the world.\n\treturn cells[y * WIDE + x]\n\nfunc put(x: int, y: int, what: int):\n\tif x >= 0 and x < WIDE and y >= 0 and y < HIGH:\n\t\tcells[y * WIDE + x] = what"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Write paint. It gives each pixel of a small picture the color of its grain.",
+          "where": "Script ▸ world.gd ▸ paint",
+          "image": "/learning/photo/godot/falling-sand-in-godot-1-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func paint():\n\tfor y in HIGH:\n\t\tfor x in WIDE:\n\t\t\timage.set_pixel(x, y, COLORS[cells[y * WIDE + x]])\n\ttexture.update(image)"
+          },
+          "caption": [
+            "y times WIDE plus x finds the place in the list. So two numbers become one."
+          ]
+        },
+        {
+          "action": "Run the scene, and draw.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 16 for SIZE, and change WIDE and HIGH so that the window is full again.",
+      "mistakes": [
+        {
+          "problem": "The picture is blurred.",
+          "fix": "Set the texture filter of World to Nearest in the inspector."
+        },
+        {
+          "problem": "An error at the edge.",
+          "fix": "look and put have to ask first whether the place lies in the world."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "WIDE is 120. Which cell is right below cells[7]?",
+      "options": ["cells[127]", "cells[8]", "cells[14]"],
+      "correct": 0,
+      "explanation": "One row further is 120 more.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find cells?",
+      "options": [
+        "Inspector ▸ Transform ▸ Position ▸ Key",
+        "Script ▸ robot.gd ▸ walk_to",
+        "Script ▸ world.gd ▸ cells"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ world.gd ▸ cells. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select World, and attach a script. cells holds one number for each grain, and look and put find the place.",
+        "Write paint. It gives each pixel of a small picture the color of its grain.",
+        "Run the scene, and draw."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select World, and attach a script. cells holds one number for each grain, and look and put find the place. 2. Write paint. It gives each pixel of a small picture the color of its grain. 3. Run the scene, and draw.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-1-s1.zip"
+}

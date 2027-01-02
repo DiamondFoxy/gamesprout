@@ -1,0 +1,137 @@
+{
+  "id": "gravity-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Endless: Skies without an end",
+  "parent": "gravity-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Let the computer invent new skies that can be solved.",
+    "why": "This sky has never been seen by anybody, not even by you. And still, you know that there is a way with three stars.",
+    "result": "“Level 9”",
+    "image": "/learning/tasks/gravity-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "random_level",
+      "breadcrumb": [["Script", "main.gd", "random_level"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-8-s2-1.jpg",
+      "notes": "Our first version compared each flight with the clock of the game. After four seconds, no sky was good enough any more, and it searched for ever. We only noticed it in the video of this task.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html",
+      "highlight": [
+        {
+          "label": "Impossible, or too easy",
+          "box": [23.83, 34.58, 50.16, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write random_level. It throws three planets into space, and tries whether shots land.",
+          "where": "Script ▸ main.gd ▸ random_level",
+          "image": "/learning/photo/godot/gravity-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func random_level() -> Dictionary:\n\tsay(\"Looking for a good level …\")\n\twhile true:\n\t\tvar new := {\"start\": Vector2(110, randf_range(80, 460)), \"goal\": Vector2(850, randf_range(80, 460)), \"planets\": [], \"stars\": []}\n\t\tfor i in 3:\n\t\t\tvar size := randf_range(36.0, 56.0)\n\t\t\tnew.planets.append({\"at\": Vector2(260 + i * 200, randf_range(60, 480)), \"size\": size, \"pull\": size / 16.0 * (-1.0 if randf() < 0.25 else 1.0)})\n\t\tvar good := await shots(new)\n\t\tif good.size() < 3 or good.size() > 30: # Impossible, or too easy\n\t\t\tcontinue"
+          },
+          "highlight": [
+            {
+              "label": "Impossible, or too easy",
+              "box": [23.83, 34.58, 50.16, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Lay the stars onto one of the ways that have landed.",
+          "where": "Script ▸ main.gd ▸ random_level",
+          "image": "/learning/photo/godot/gravity-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar path := Flight.new(new, good.pick_random().first_push, time)\n\t\tvar places := [path.place]\n\t\twhile path.step() == \"\":\n\t\t\tplaces.append(path.place)\n\t\tif not places.all(Rect2(20, 20, 920, 460).has_point):\n\t\t\tcontinue # Each star has to be in the picture.\n\t\tfor part in [0.3, 0.55, 0.8]:\n\t\t\tnew.stars.append(places[int(places.size() * part)])\n\t\treturn new"
+          },
+          "caption": [
+            "The stars lie on a way that really lands. So three stars are possible in each sky."
+          ]
+        },
+        {
+          "action": "Run the scene, and go past level 8 with N.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make skies harder with each level. Which of the two numbers, 3 and 30, do you change?",
+      "mistakes": [
+        {
+          "problem": "It searches for a long time.",
+          "fix": "Your limits are too narrow. Allow more or fewer shots."
+        },
+        {
+          "problem": "Two planets lie on top of each other.",
+          "fix": "Each of them has its own column: 260, 460 and 660."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why are skies with more than 30 good shots thrown away?",
+      "options": [
+        "They would be too easy",
+        "They cannot be drawn",
+        "They have too many planets"
+      ],
+      "correct": 0,
+      "explanation": "Impossible is bad, and boring is, too.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find random_level?",
+      "options": [
+        "Import dock ▸ Compress ▸ Mode",
+        "Script ▸ treasure.gd",
+        "Script ▸ main.gd ▸ random_level"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ random_level. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write random_level. It throws three planets into space, and tries whether shots land.",
+        "Lay the stars onto one of the ways that have landed.",
+        "Run the scene, and go past level 8 with N."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write random_level. It throws three planets into space, and tries whether shots land. 2. Lay the stars onto one of the ways that have landed. 3. Run the scene, and go past level 8 with N.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-8-s2.zip"
+}

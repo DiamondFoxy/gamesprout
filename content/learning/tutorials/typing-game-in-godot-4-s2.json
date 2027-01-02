@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Levels and Points: Fast or clean?",
+  "parent": "typing-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Give points for long words, and more for a long row.",
+    "why": "18, 19, 20, now everything counts twice! And suddenly you type very, very carefully.",
+    "result": "22 in a row, x2.",
+    "image": "/learning/tasks/typing-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "times",
+      "breadcrumb": [["Script", "main.gd", "times"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "Twenty right ones, one more",
+          "box": [23.83, 39.86, 24.45, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write times. Each 20 keys in a row add one, up to 5.",
+          "where": "Script ▸ main.gd ▸ times",
+          "image": "/learning/photo/godot/typing-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func times() -> int:\n\treturn mini(1 + streak / 20, 5)"
+          },
+          "highlight": [
+            {
+              "label": "Twenty right ones, one more",
+              "box": [23.83, 39.86, 24.45, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "In deliver, give 10 points for each letter of the word, times this number.",
+          "where": "Script ▸ main.gd ▸ deliver",
+          "image": "/learning/photo/godot/typing-game-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tscore += letter.word.length() * 10 * times()"
+          },
+          "caption": [
+            "So you have to weigh up: typing quickly, or typing cleanly?"
+          ]
+        },
+        {
+          "action": "Run the scene, and reach x2.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should a mistake take away the whole row, or only ten keys of it? Try it.",
+      "mistakes": [
+        {
+          "problem": "It stays at x1 for ever.",
+          "fix": "Look whether streak grows in type, with each right key."
+        },
+        {
+          "problem": "A warning about a division.",
+          "fix": "Two whole numbers give a whole one. This is what we want here."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "“moon”, with 45 keys in a row. How many points?",
+      "options": ["120", "40", "90"],
+      "correct": 0,
+      "explanation": "4 x 10 x 3.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find times?",
+      "options": [
+        "Inspector ▸ Columns",
+        "Script ▸ slot.gd",
+        "Script ▸ main.gd ▸ times"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ times. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write times. Each 20 keys in a row add one, up to 5.",
+        "In deliver, give 10 points for each letter of the word, times this number.",
+        "Run the scene, and reach x2."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write times. Each 20 keys in a row add one, up to 5. 2. In deliver, give 10 points for each letter of the word, times this number. 3. Run the scene, and reach x2.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-4-s2.zip"
+}

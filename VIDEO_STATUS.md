@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 1092  |
-| Recorded task videos                             | 1068  |
-| Checked task videos                              | 1068  |
+| Tasks                                            | 1140  |
+| Recorded task videos                             | 1116  |
+| Checked task videos                              | 1116  |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -1082,6 +1082,54 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `pinball-in-godot-7-s2`: Goals: The whole family (54 s)
 - `pinball-in-godot-8-s1`: Best Nights: The five best nights (50 s)
 - `pinball-in-godot-8-s2`: Best Nights: Is it fair? (64 s)
+- `typing-game-in-godot-1-s1`: One Word: O, w, l (90 s)
+- `typing-game-in-godot-1-s2`: One Word: A bag full of words (67 s)
+- `typing-game-in-godot-2-s1`: Falling Letters: It is raining letters (59 s)
+- `typing-game-in-godot-2-s2`: Falling Letters: You, please! (79 s)
+- `typing-game-in-godot-3-s1`: Roofs and Mistakes: Wet paper (60 s)
+- `typing-game-in-godot-3-s2`: Roofs and Mistakes: No, no, no (58 s)
+- `typing-game-in-godot-4-s1`: Levels and Points: Every night a little harder (85 s)
+- `typing-game-in-godot-4-s2`: Levels and Points: Fast or clean? (42 s)
+- `typing-game-in-godot-5-s1`: Letting Go: Let go (31 s)
+- `typing-game-in-godot-5-s2`: Letting Go: The wind holds its breath (59 s)
+- `typing-game-in-godot-6-s1`: Measure: How fast are you? (56 s)
+- `typing-game-in-godot-6-s2`: Measure: The red keys (88 s)
+- `typing-game-in-godot-7-s1`: A Good Teacher: Practice what is hard (46 s)
+- `typing-game-in-godot-7-s2`: A Good Teacher: Your own words (63 s)
+- `typing-game-in-godot-8-s1`: Parcels: A whole parcel (86 s)
+- `typing-game-in-godot-8-s2`: Parcels: It waits for you (63 s)
+- `falling-sand-in-godot-1-s1`: Grains: 7,200 numbers (75 s)
+- `falling-sand-in-godot-1-s2`: Grains: Let it fall (63 s)
+- `falling-sand-in-godot-2-s1`: Hills and Stone: Hills (44 s)
+- `falling-sand-in-godot-2-s2`: Hills and Stone: Stone (70 s)
+- `falling-sand-in-godot-3-s1`: Water: Water (62 s)
+- `falling-sand-in-godot-3-s2`: Water: Who is heavier? (56 s)
+- `falling-sand-in-godot-4-s1`: A Table: A table for everything (125 s)
+- `falling-sand-in-godot-4-s2`: A Table: A real brush (99 s)
+- `falling-sand-in-godot-5-s1`: Fire and Smoke: Fire (68 s)
+- `falling-sand-in-godot-5-s2`: Fire and Smoke: Smoke (84 s)
+- `falling-sand-in-godot-6-s1`: Plants and Lava: Something grows (77 s)
+- `falling-sand-in-godot-6-s2`: Plants and Lava: Lava meets water (65 s)
+- `falling-sand-in-godot-7-s1`: Sleep and Time: Let it sleep (71 s)
+- `falling-sand-in-godot-7-s2`: Sleep and Time: Stop the time (54 s)
+- `falling-sand-in-godot-8-s1`: Save and Ask: A world as a picture (63 s)
+- `falling-sand-in-godot-8-s2`: Save and Ask: Fill the cup (94 s)
+- `gravity-game-in-godot-1-s1`: Slingshot and Pull: A slingshot in space (109 s)
+- `gravity-game-in-godot-1-s2`: Slingshot and Pull: The pull (39 s)
+- `gravity-game-in-godot-2-s1`: Dots and Landing: A line that never lies (36 s)
+- `gravity-game-in-godot-2-s2`: Dots and Landing: Landed! (94 s)
+- `gravity-game-in-godot-3-s1`: Skies and Stars: More than one sky (78 s)
+- `gravity-game-in-godot-3-s2`: Skies and Stars: Three stars (83 s)
+- `gravity-game-in-godot-4-s1`: Moons and Trails: Round and round (97 s)
+- `gravity-game-in-godot-4-s2`: Moons and Trails: Your last try (51 s)
+- `gravity-game-in-godot-5-s1`: Push and Fog: The purple ones (55 s)
+- `gravity-game-in-godot-5-s2`: Push and Fog: Fog (67 s)
+- `gravity-game-in-godot-6-s1`: Holes and Boost: In here, out there (75 s)
+- `gravity-game-in-godot-6-s2`: Holes and Boost: One push (36 s)
+- `gravity-game-in-godot-7-s1`: Large Skies: A large sky (74 s)
+- `gravity-game-in-godot-7-s2`: Large Skies: Ask the computer (55 s)
+- `gravity-game-in-godot-8-s1`: Endless: Your best flights (48 s)
+- `gravity-game-in-godot-8-s2`: Endless: Skies without an end (88 s)
 
 ## Recorded, but not complete
 

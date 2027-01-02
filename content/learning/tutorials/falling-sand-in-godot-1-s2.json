@@ -1,0 +1,133 @@
+{
+  "id": "falling-sand-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "Grains: Let it fall",
+  "parent": "falling-sand-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Let each grain fall when the place below it is free.",
+    "why": "You draw a line, and it rains down. It is one single rule, and already you cannot stop.",
+    "result": "Sand on the ground.",
+    "image": "/learning/tasks/falling-sand-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "step",
+      "breadcrumb": [["Script", "world.gd", "step"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "From the bottom to the top",
+          "box": [23.83, 26.53, 47.42, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write step. It goes through all rows, from the bottom to the top.",
+          "where": "Script ▸ world.gd ▸ step",
+          "image": "/learning/photo/godot/falling-sand-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func step():\n\tmoved.fill(0)\n\t# From the bottom to the top, so that each grain falls only once.\n\tfor y in range(HIGH - 1, -1, -1):\n\t\tfor i in WIDE:\n\t\t\tvar x := i\n\t\t\tif moved[y * WIDE + x] == 0:\n\t\t\t\tmove(x, y)"
+          },
+          "highlight": [
+            {
+              "label": "From the bottom to the top",
+              "box": [23.83, 26.53, 47.42, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Write swap. It moves a grain when the new place is free, and says whether it has worked.",
+          "where": "Script ▸ world.gd ▸ swap",
+          "image": "/learning/photo/godot/falling-sand-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func swap(x: int, y: int, to_x: int, to_y: int) -> bool:\n\tif look(to_x, to_y) != AIR:\n\t\treturn false\n\tput(to_x, to_y, look(x, y))\n\tput(x, y, AIR)\n\tmoved[to_y * WIDE + to_x] = 1\n\treturn true"
+          },
+          "caption": [
+            "We begin at the bottom row. From the top, one grain would fall through the whole world in a single step."
+          ]
+        },
+        {
+          "action": "Run the scene, and let it rain.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Turn the loop around, so that it begins at the top. What do you see, and why?",
+      "mistakes": [
+        {
+          "problem": "Sand falls out of the world.",
+          "fix": "look has to give something solid for places outside."
+        },
+        {
+          "problem": "It falls in jumps.",
+          "fix": "moved marks who has moved already. Empty it at the beginning of each step."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "There are 60 steps in a second. How long does a grain need for 30 rows?",
+      "options": ["Half a second", "30 seconds", "Two seconds"],
+      "correct": 0,
+      "explanation": "One row in each step.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find step?",
+      "options": [
+        "Script ▸ robot.gd ▸ walk_to",
+        "Script ▸ main.gd ▸ say",
+        "Script ▸ world.gd ▸ step"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ world.gd ▸ step. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write step. It goes through all rows, from the bottom to the top.",
+        "Write swap. It moves a grain when the new place is free, and says whether it has worked.",
+        "Run the scene, and let it rain."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write step. It goes through all rows, from the bottom to the top. 2. Write swap. It moves a grain when the new place is free, and says whether it has worked. 3. Run the scene, and let it rain.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-1-s2.zip"
+}

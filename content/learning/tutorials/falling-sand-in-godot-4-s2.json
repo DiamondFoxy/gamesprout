@@ -1,0 +1,133 @@
+{
+  "id": "falling-sand-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "A Table: A real brush",
+  "parent": "falling-sand-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Draw without gaps, and give each cell its own shade.",
+    "why": "Before, it was paint. Now it is sand, and you almost want to touch it. It is only a little chance in the color.",
+    "result": "Sand with shades.",
+    "image": "/learning/tasks/falling-sand-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "draw_to",
+      "breadcrumb": [["Script", "world.gd", "draw_to"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_color.html",
+      "highlight": [
+        {
+          "label": "No gaps",
+          "box": [23.83, 39.86, 52.19, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write draw_to. It sets a dot at each place between the last one and this one.",
+          "where": "Script ▸ world.gd ▸ draw_to",
+          "image": "/learning/photo/godot/falling-sand-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func draw_to(cell: Vector2i):\n\t# The mouse jumps, so draw all places between the last one and this one.\n\tif last_place.x < 0:\n\t\tlast_place = cell"
+          },
+          "highlight": [
+            {
+              "label": "No gaps",
+              "box": [23.83, 39.86, 52.19, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Make the dot round, and darken each grain by the shade of its cell.",
+          "where": "Script ▸ world.gd ▸ dot",
+          "image": "/learning/photo/godot/falling-sand-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func dot(middle: Vector2i):\n\tfor y in range(-wide, wide + 1):\n\t\tfor x in range(-wide, wide + 1):\n\t\t\tif x * x + y * y <= wide * wide + 1:\n\t\t\t\tput(middle.x + x, middle.y + y, kind)"
+          },
+          "caption": [
+            "Each cell gets a small shade of its own. Now a hill looks like sand, and not like yellow paint."
+          ]
+        },
+        {
+          "action": "Run the scene. Draw quickly, and turn the wheel of the mouse.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make a brush that only hits every third place. What is it good for?",
+      "mistakes": [
+        {
+          "problem": "A line goes from my last stroke to the new one.",
+          "fix": "When the button is up, forget last_place."
+        },
+        {
+          "problem": "The sand flickers.",
+          "fix": "The shade belongs to the cell, and is chosen only once, in _ready."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The mouse goes from 10, 10 to 16, 13. How many steps does draw_to make?",
+      "options": ["6", "3", "9"],
+      "correct": 0,
+      "explanation": "The longer one of both ways.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find draw_to?",
+      "options": [
+        "Script ▸ world.gd ▸ draw_to",
+        "Inspector ▸ Sprite2D ▸ Texture",
+        "Inspector ▸ Parallax2D ▸ Scroll Scale"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ world.gd ▸ draw_to. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write draw_to. It sets a dot at each place between the last one and this one.",
+        "Make the dot round, and darken each grain by the shade of its cell.",
+        "Run the scene. Draw quickly, and turn the wheel of the mouse."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write draw_to. It sets a dot at each place between the last one and this one. 2. Make the dot round, and darken each grain by the shade of its cell. 3. Run the scene. Draw quickly, and turn the wheel of the mouse.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-4-s2.zip"
+}

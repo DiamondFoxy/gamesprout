@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Parcels: It waits for you",
+  "parent": "typing-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Let the speed follow the player, and keep the best result.",
+    "why": "Your grandma plays it, and your cousin plays it, and both say: “It was just right!” They have not seen the same game.",
+    "result": "Your best: 24 words in a minute.",
+    "image": "/learning/tasks/typing-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "pace",
+      "breadcrumb": [["Script", "main.gd", "pace"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-8-s2-1.jpg",
+      "notes": "We let a program play at four speeds. With one key in a second, it delivered 24 letters before the night was over, and with five keys 90.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "Slower for those who need it",
+          "box": [23.83, 25.97, 47.42, 3.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Each delivery makes pace 2 percent larger, and each lost letter makes it 12 percent smaller.",
+          "where": "Script ▸ main.gd ▸ lose",
+          "image": "/learning/photo/godot/typing-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tpace = maxf(pace * 0.88, 0.6) # It waits for those who need time."
+          },
+          "highlight": [
+            {
+              "label": "Slower for those who need it",
+              "box": [23.83, 25.97, 47.42, 3.89]
+            }
+          ]
+        },
+        {
+          "action": "At the end, read the best result, compare it, and save it again.",
+          "where": "Script ▸ main.gd ▸ end",
+          "image": "/learning/photo/godot/typing-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar best := 0.0\n\tif FileAccess.file_exists(FILE):\n\t\tbest = JSON.parse_string(FileAccess.get_file_as_string(FILE)).best\n\tbest = maxf(best, words_per_minute())\n\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify({\"best\": best}))\n\t$End/Words.text += \"\\nYour best: %d words in a minute\" % best"
+          },
+          "caption": [
+            "And at the end, you only compete with yourself: with your own best speed."
+          ]
+        },
+        {
+          "action": "Run the scene. Play once well, and once very slowly.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should players know that the game helps them? Write down a reason for it, and one against it.",
+      "mistakes": [
+        {
+          "problem": "It gets so slow that nothing happens.",
+          "fix": "maxf keeps pace at 0.6 or more."
+        },
+        {
+          "problem": "The best result gets smaller.",
+          "fix": "Take the larger one of both with maxf, before you save."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "pace is 1, and one letter is lost. What is it now?",
+      "options": ["0.88", "0.98", "1.12"],
+      "correct": 0,
+      "explanation": "1 x 0.88.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find pace?",
+      "options": [
+        "Script ▸ main.gd ▸ pace",
+        "Script ▸ world.gd ▸ grow",
+        "Script ▸ world.gd ▸ wake"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ pace. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Each delivery makes pace 2 percent larger, and each lost letter makes it 12 percent smaller.",
+        "At the end, read the best result, compare it, and save it again.",
+        "Run the scene. Play once well, and once very slowly."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Each delivery makes pace 2 percent larger, and each lost letter makes it 12 percent smaller. 2. At the end, read the best result, compare it, and save it again. 3. Run the scene. Play once well, and once very slowly.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-8-s2.zip"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "gravity-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "Slingshot and Pull: A slingshot in space",
+  "parent": "gravity-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Pull Pico back with the mouse, and let him fly.",
+    "why": "You pull, you let go, and he flies. Nothing stops him, because there is nothing in space. It is quiet, and a bit lonely.",
+    "result": "A rocket that flies straight on.",
+    "image": "/learning/tasks/gravity-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Flight",
+      "breadcrumb": [["Script", "flight.gd", "step"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In flight.gd, store the place and the speed. In each step, the place moves on by a little bit of speed.",
+          "where": "Script ▸ flight.gd ▸ step",
+          "image": "/learning/photo/godot/gravity-game-in-godot-1-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func step():\n\ttime += STEP\n\tplace += speed * STEP"
+          },
+          "caption": [
+            "Pico, a little rocket, brings seeds to a green world. You pull it back like a slingshot, and let go. flight.gd knows where it is, and how fast."
+          ]
+        },
+        {
+          "action": "Attach main.gd to Main. The push goes from the mouse to the start, and is limited.",
+          "where": "Scene ▸ Main",
+          "image": "/learning/photo/godot/gravity-game-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func push() -> Vector2:\n\t# Like a slingshot: pull back, and it flies to the other side.\n\treturn ((level.start - mouse) * 3.0).limit_length(STRONGEST)"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene. Pull back, and let go.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-1-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Turn the slingshot around: Pico should fly to the mouse. Which sign do you change?",
+      "mistakes": [
+        {
+          "problem": "Pico does not move.",
+          "fix": "step has to be called in _physics_process, as long as there is a flight."
+        },
+        {
+          "problem": "He flies backwards.",
+          "fix": "start minus mouse is a slingshot, and mouse minus start is a pointer."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "The start is at 120, and the mouse at 20. In which direction does the push go?",
+      "options": ["To the right", "To the left", "Nowhere"],
+      "correct": 0,
+      "explanation": "120 - 20 is more than 0.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Flight?",
+      "options": [
+        "Script ▸ flight.gd ▸ step",
+        "Script ▸ main.gd ▸ make_current",
+        "Script ▸ main.gd ▸ create_tween"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ flight.gd ▸ step. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In flight.gd, store the place and the speed. In each step, the place moves on by a little bit of speed.",
+        "Attach main.gd to Main. The push goes from the mouse to the start, and is limited.",
+        "Run the scene. Pull back, and let go."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In flight.gd, store the place and the speed. In each step, the place moves on by a little bit of speed. 2. Attach main.gd to Main. The push goes from the mouse to the start, and is limited. 3. Run the scene. Pull back, and let go.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-1-s1.zip"
+}

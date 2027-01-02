@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Measure: How fast are you?",
+  "parent": "typing-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Measure words in a minute, and how many keys were right.",
+    "why": "A number that belongs only to you. Today 15, next week 18. Nobody has given it to you. You have typed it.",
+    "result": "15 words in a minute, 98% right.",
+    "image": "/learning/tasks/typing-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "words_per_minute",
+      "breadcrumb": [["Script", "main.gd", "words_per_minute"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-6-s1-1.jpg",
+      "notes": "We let a program play with five keys in a second, which is 60 words in a minute. At first, the game said 40, because it also counted the time in which no letter was there.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "Speed, and accuracy",
+          "box": [23.83, 62.64, 42.73, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Let time run only while there is a target.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/typing-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif target: # Waiting for the next letter does not count.\n\t\ttime += delta"
+          },
+          "highlight": [
+            {
+              "label": "Speed, and accuracy",
+              "box": [23.83, 62.64, 42.73, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Write both functions. Five keys are one word.",
+          "where": "Script ▸ main.gd ▸ words_per_minute",
+          "image": "/learning/photo/godot/typing-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func words_per_minute() -> float:\n\t# All over the world, five keys count as one word.\n\treturn right_keys / 5.0 / maxf(time / 60.0, 0.1)\n\nfunc accuracy() -> float:\n\treturn 100.0 * right_keys / maxf(right_keys + errors, 1.0)"
+          },
+          "caption": [
+            "Time only runs while a letter is chosen. Waiting for the next one is not your fault."
+          ]
+        },
+        {
+          "action": "Run the scene, and play until the end.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Should mistakes make the speed smaller? Write a second formula, and compare.",
+      "mistakes": [
+        {
+          "problem": "The speed is enormous after one key.",
+          "fix": "Only a moment is over. maxf divides by at least a tenth of a minute."
+        },
+        {
+          "problem": "Accuracy is always 0 or 100.",
+          "fix": "100.0 has to have a point, so that Godot calculates with parts."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "90 right keys, and 10 mistakes. What is the accuracy?",
+      "options": ["90%", "80%", "99%"],
+      "correct": 0,
+      "explanation": "90 of 100 keys.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find words_per_minute?",
+      "options": [
+        "Script ▸ view.gd",
+        "Script ▸ main.gd ▸ words_per_minute",
+        "Script ▸ meadow.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ words_per_minute. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Let time run only while there is a target.",
+        "Write both functions. Five keys are one word.",
+        "Run the scene, and play until the end."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Let time run only while there is a target. 2. Write both functions. Five keys are one word. 3. Run the scene, and play until the end.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-6-s1.zip"
+}

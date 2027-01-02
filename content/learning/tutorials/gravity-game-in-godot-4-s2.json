@@ -1,0 +1,137 @@
+{
+  "id": "gravity-game-in-godot-4-s2",
+  "kind": "tutorial",
+  "title": "Moons and Trails: Your last try",
+  "parent": "gravity-game-in-godot-4",
+  "order": 2,
+  "what": {
+    "goal": "Draw the way of the flight, and keep the last one.",
+    "why": "There it was, a finger's breadth too low. You do not have to remember anything. The sky remembers it for you.",
+    "result": "A pale line, and a yellow one.",
+    "image": "/learning/tasks/gravity-game-in-godot-4-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "old_trail",
+      "breadcrumb": [["Script", "main.gd", "old_trail"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-4-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "The new one becomes the old one",
+          "box": [23.83, 43.19, 25.78, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In each step, add the place to trail. In reset, the new line becomes the old one.",
+          "where": "Script ▸ main.gd ▸ reset",
+          "image": "/learning/photo/godot/gravity-game-in-godot-4-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif trail.size() > 1:\n\t\told_trail = trail.duplicate()\n\ttrail.clear()"
+          },
+          "highlight": [
+            {
+              "label": "The new one becomes the old one",
+              "box": [23.83, 43.19, 25.78, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Draw both: the old one pale, and the new one yellow.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/gravity-game-in-godot-4-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif old_trail.size() > 1: # Your last try\n\t\tdraw_polyline(old_trail, Color(1, 1, 1, 0.15), 2.0)\n\tif trail.size() > 1:\n\t\tdraw_polyline(trail, Color(1, 0.85, 0.35, 0.6), 3.0)"
+          },
+          "caption": [
+            "Now you can aim a little higher than before, and see exactly what it changes."
+          ]
+        },
+        {
+          "action": "Run the scene. Try, look at the line, and try again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-4-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Keep the last five tries, each of them paler than the one before.",
+      "mistakes": [
+        {
+          "problem": "Both lines are always the same.",
+          "fix": "duplicate makes a real copy. Without it, both names mean one list."
+        },
+        {
+          "problem": "The old line of the last level is still there.",
+          "fix": "Clear both in begin."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does the pale line tell a player?",
+      "options": [
+        "In which direction to change the shot",
+        "Where the goal is",
+        "How many tries are left"
+      ],
+      "correct": 0,
+      "explanation": "A mistake that you can see is half a solution.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find old_trail?",
+      "options": [
+        "Script ▸ settings.gd ▸ set_volume",
+        "Script ▸ main.gd ▸ old_trail",
+        "Script ▸ check.gd ▸ contrast"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ old_trail. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In each step, add the place to trail. In reset, the new line becomes the old one.",
+        "Draw both: the old one pale, and the new one yellow.",
+        "Run the scene. Try, look at the line, and try again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In each step, add the place to trail. In reset, the new line becomes the old one. 2. Draw both: the old one pale, and the new one yellow. 3. Run the scene. Try, look at the line, and try again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-4-s2.zip"
+}

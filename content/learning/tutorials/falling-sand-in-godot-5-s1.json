@@ -1,0 +1,133 @@
+{
+  "id": "falling-sand-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Fire and Smoke: Fire",
+  "parent": "falling-sand-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Let fire spread over wood, and die.",
+    "why": "It eats its way along the beam, and you look at it like at a real campfire. Two numbers decide whether it lives.",
+    "result": "A burning beam.",
+    "image": "/learning/tasks/falling-sand-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "burn",
+      "breadcrumb": [["Script", "world.gd", "burn"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "Spread, or go out",
+          "box": [23.83, 49.86, 31.88, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In grains.gd, add FIRE, and a list of what burns.",
+          "where": "Script ▸ grains.gd ▸ BURNS",
+          "image": "/learning/photo/godot/falling-sand-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const BURNS := [WOOD]"
+          },
+          "highlight": [
+            {
+              "label": "Spread, or go out",
+              "box": [23.83, 49.86, 31.88, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, write burn. It looks at four neighbors. Water puts it out, and wood may burn, too.",
+          "where": "Script ▸ world.gd ▸ burn",
+          "image": "/learning/photo/godot/falling-sand-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func burn(x: int, y: int):\n\tfor way in AROUND:\n\t\tvar near := look(x + way.x, y + way.y)\n\t\tif near == Grains.WATER:\n\t\t\tput(x, y, Grains.AIR)\n\t\t\treturn\n\t\tif near in Grains.BURNS and randf() < 0.12:\n\t\t\tput(x + way.x, y + way.y, Grains.FIRE)\n\tif randf() < 0.05:"
+          },
+          "caption": [
+            "Two chances fight with each other: 12 percent to spread, and 5 percent to die. Change them, and you get another fire."
+          ]
+        },
+        {
+          "action": "Run the scene, and set fire to a beam.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Find two numbers with which half of the beam is left.",
+      "mistakes": [
+        {
+          "problem": "The fire goes out at once.",
+          "fix": "It dies faster than it spreads. Change one of both chances."
+        },
+        {
+          "problem": "Everything burns in one moment.",
+          "fix": "New flames burn in the same step. A smaller chance makes this rare."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A flame dies with a chance of 5 percent in each step. How many steps does it live on average?",
+      "options": ["20", "5", "95"],
+      "correct": 0,
+      "explanation": "1 divided by 0.05.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find burn?",
+      "options": [
+        "Script ▸ world.gd ▸ burn",
+        "Script ▸ robot.gd ▸ walk_to",
+        "Script ▸ main.gd ▸ say"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ world.gd ▸ burn. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In grains.gd, add FIRE, and a list of what burns.",
+        "In world.gd, write burn. It looks at four neighbors. Water puts it out, and wood may burn, too.",
+        "Run the scene, and set fire to a beam."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In grains.gd, add FIRE, and a list of what burns. 2. In world.gd, write burn. It looks at four neighbors. Water puts it out, and wood may burn, too. 3. Run the scene, and set fire to a beam.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-5-s1.zip"
+}

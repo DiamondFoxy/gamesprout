@@ -1,0 +1,133 @@
+{
+  "id": "falling-sand-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "A Table: A table for everything",
+  "parent": "falling-sand-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Describe all materials in a table.",
+    "why": "Your rules were about sand and water. Now they are about heavy and light, and you can invent materials faster than you can name them.",
+    "result": "Five buttons, out of a table.",
+    "image": "/learning/tasks/falling-sand-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Grains",
+      "breadcrumb": [["Script", "grains.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Name, color, movement, weight",
+          "box": [23.83, 33.19, 54.92, 20.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In grains.gd, write a row for each material: name, color, movement and weight.",
+          "where": "Script ▸ grains.gd ▸ ALL",
+          "image": "/learning/photo/godot/falling-sand-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ALL := {\n\tAIR: {\"name\": \"Erase\", \"color\": \"171a26\", \"moves\": \"\", \"weight\": 1},\n\tSAND: {\"name\": \"Sand\", \"color\": \"e6c26a\", \"moves\": \"powder\", \"weight\": 5},\n\tSTONE: {\"name\": \"Stone\", \"color\": \"7c8296\", \"moves\": \"\", \"weight\": 9},\n\tWATER: {\"name\": \"Water\", \"color\": \"4a90d8\", \"moves\": \"liquid\", \"weight\": 3},\n\tWOOD: {\"name\": \"Wood\", \"color\": \"8a5a34\", \"moves\": \"\", \"weight\": 9},"
+          },
+          "highlight": [
+            {
+              "label": "Name, color, movement, weight",
+              "box": [23.83, 33.19, 54.92, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "In world.gd, ask the table. In main.gd, make one button for each row.",
+          "where": "Script ▸ world.gd ▸ move",
+          "image": "/learning/photo/godot/falling-sand-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tmatch Grains.ALL[what].moves:\n\t\t\"powder\":\n\t\t\ttry_moves(x, y, [0, 1, side(), 1, 0, 0])\n\t\t\"liquid\":\n\t\t\tif not try_moves(x, y, [0, 1, side(), 1]):\n\t\t\t\tflow(x, y)"
+          },
+          "caption": [
+            "The world only asks for two things: how does it move, and who is heavier? Water under sand works by itself now."
+          ]
+        },
+        {
+          "action": "Run the scene. Everything should work as before, and there is wood.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add oil, which flows, and swims on water. You need one number and one row.",
+      "mistakes": [
+        {
+          "problem": "Oil sinks.",
+          "fix": "Its weight has to be less than 3, and more than the 1 of air."
+        },
+        {
+          "problem": "Sand falls through wood.",
+          "fix": "Only things that flow, and air, can be replaced. Look at free in swap."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Sand weighs 5, water 3, and oil 2. What lies at the bottom?",
+      "options": ["Sand", "Water", "Oil"],
+      "correct": 0,
+      "explanation": "The heaviest one sinks.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Grains?",
+      "options": [
+        "Script ▸ grains.gd ▸ ALL",
+        "Project ▸ Project Settings ▸ General",
+        "Inspector ▸ Sprite2D ▸ Texture"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ grains.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In grains.gd, write a row for each material: name, color, movement and weight.",
+        "In world.gd, ask the table. In main.gd, make one button for each row.",
+        "Run the scene. Everything should work as before, and there is wood."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In grains.gd, write a row for each material: name, color, movement and weight. 2. In world.gd, ask the table. In main.gd, make one button for each row. 3. Run the scene. Everything should work as before, and there is wood.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-4-s1.zip"
+}

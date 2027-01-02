@@ -1,0 +1,137 @@
+{
+  "id": "typing-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Letting Go: The wind holds its breath",
+  "parent": "typing-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Add blue letters that stop the sky for four seconds.",
+    "why": "Everything stands still. You hear your own breath, and type three words in peace. Then it goes on.",
+    "result": "A blue envelope.",
+    "image": "/learning/tasks/typing-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "calm",
+      "breadcrumb": [["Script", "main.gd", "calm"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_node.html",
+      "highlight": [
+        {
+          "label": "Nobody sinks",
+          "box": [23.83, 36.53, 29.14, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In letter.gd, add kind, and change the picture for “wind”.",
+          "where": "Script ▸ letter.gd ▸ _ready",
+          "image": "/learning/photo/godot/typing-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif kind == \"wind\":\n\t\t$Picture.texture = preload(\"res://wind.svg\")"
+          },
+          "highlight": [
+            {
+              "label": "Nobody sinks",
+              "box": [23.83, 36.53, 29.14, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, count calm down. As long as it is more than 0, no letter sinks, and no new one comes.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/typing-game-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tcalm -= delta\n\tfor letter in $Letters.get_children():\n\t\tletter.set_process(calm <= 0.0)\n\tif calm > 0.0:\n\t\treturn"
+          },
+          "caption": [
+            "set_process stops the letters. You can go on typing, because this has nothing to do with it."
+          ]
+        },
+        {
+          "action": "Run the scene, and wait for a blue letter.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Invent a second kind: a letter that lets all others rise a little.",
+      "mistakes": [
+        {
+          "problem": "I cannot type while it is calm.",
+          "fix": "Keys do not come through _process, so they still work. Look whether you have paused the whole tree."
+        },
+        {
+          "problem": "Nearly all letters are blue.",
+          "fix": "randf gives numbers between 0 and 1. Less than 0.1 is one of ten."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the blue letter not come at a fixed time?",
+      "options": [
+        "A surprise makes people look more closely",
+        "Godot cannot count to ten",
+        "So that it is never used"
+      ],
+      "correct": 0,
+      "explanation": "Maybe the next one is blue!",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find calm?",
+      "options": [
+        "Inspector ▸ Environment ▸ SDFGI",
+        "Script ▸ main.gd ▸ calm",
+        "Scene dock ▸ Main ▸ + ▸ LightmapGI"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ calm. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In letter.gd, add kind, and change the picture for “wind”.",
+        "In main.gd, count calm down. As long as it is more than 0, no letter sinks, and no new one comes.",
+        "Run the scene, and wait for a blue letter."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In letter.gd, add kind, and change the picture for “wind”. 2. In main.gd, count calm down. As long as it is more than 0, no letter sinks, and no new one comes. 3. Run the scene, and wait for a blue letter.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-5-s2.zip"
+}

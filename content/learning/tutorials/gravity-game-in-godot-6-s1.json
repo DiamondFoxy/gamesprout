@@ -1,0 +1,133 @@
+{
+  "id": "gravity-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Holes and Boost: In here, out there",
+  "parent": "gravity-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Add two holes that are connected.",
+    "why": "A wall, and no way through. You look at the two black circles, and then you have to smile.",
+    "result": "Two circles with a bright edge.",
+    "image": "/learning/tasks/gravity-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "holes",
+      "breadcrumb": [["Script", "flight.gd", "step"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-6-s1-1.jpg",
+      "notes": "In one of our first layouts, one could fly straight past the holes. A small program has shown it to us: 34 ways without them, and none through them. Now there are 35 through them, and none without.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The place changes, the speed stays",
+          "box": [23.83, 76.53, 59.61, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In flight.gd, set the place to the second hole when Pico is near the first one.",
+          "where": "Script ▸ flight.gd ▸ step",
+          "image": "/learning/photo/godot/gravity-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif level.has(\"holes\") and not through and place.distance_to(level.holes[0]) < 20.0:\n\t\tplace = level.holes[1] # The speed stays the same.\n\t\tthrough = true"
+          },
+          "highlight": [
+            {
+              "label": "The place changes, the speed stays",
+              "box": [23.83, 76.53, 59.61, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "In levels.gd, add a level with a wall of purple planets, and draw the holes in main.gd.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/gravity-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor hole in level.get(\"holes\", []):\n\t\tdraw_circle(hole, 20.0, Color(\"0a0a18\"))\n\t\tdraw_arc(hole, 20.0, 0.0, TAU, 32, Color(\"6ae0e0\"), 4.0)"
+          },
+          "caption": [
+            "through makes sure that Pico does not fall in a second time."
+          ]
+        },
+        {
+          "action": "Run the scene, and solve level 7.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Turn the speed by a quarter when he comes out. Which function of Vector2 does this?",
+      "mistakes": [
+        {
+          "problem": "The preview ends at the hole.",
+          "fix": "It uses the same step, so it goes through. Look whether it has enough dots."
+        },
+        {
+          "problem": "He jumps to and fro.",
+          "fix": "through remembers that he has been in there."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "He flies into the hole to the right. In which direction does he come out?",
+      "options": ["To the right", "To the left", "Straight up"],
+      "correct": 0,
+      "explanation": "Only the place changes.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find holes?",
+      "options": [
+        "Script ▸ flight.gd ▸ step",
+        "Script ▸ rules.gd ▸ undo",
+        "Script ▸ levels.gd ▸ ALL"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ flight.gd ▸ step. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In flight.gd, set the place to the second hole when Pico is near the first one.",
+        "In levels.gd, add a level with a wall of purple planets, and draw the holes in main.gd.",
+        "Run the scene, and solve level 7."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In flight.gd, set the place to the second hole when Pico is near the first one. 2. In levels.gd, add a level with a wall of purple planets, and draw the holes in main.gd. 3. Run the scene, and solve level 7.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-6-s1.zip"
+}

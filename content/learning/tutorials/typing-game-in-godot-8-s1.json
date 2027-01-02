@@ -1,0 +1,137 @@
+{
+  "id": "typing-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Parcels: A whole parcel",
+  "parent": "typing-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Send a whole sentence after each level.",
+    "why": "No other letter in the sky, only this one long sentence. You sit up straight. Now you show what you can do.",
+    "result": "“the owl brings the mail”",
+    "image": "/learning/tasks/typing-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "new_parcel",
+      "breadcrumb": [["Script", "main.gd", "new_parcel"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_packedscene.html",
+      "highlight": [
+        {
+          "label": "A letter with a long word",
+          "box": [23.83, 35.97, 47.42, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Add sentences to words.gd, and the picture to letter.gd.",
+          "where": "Script ▸ words.gd ▸ PARCELS",
+          "image": "/learning/photo/godot/typing-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const PARCELS := [\n\t\"the owl brings the mail\", \"good night little town\", \"a long way over the roofs\",\n\t\"who writes letters gets letters\", \"the moon reads along\",\n]"
+          },
+          "highlight": [
+            {
+              "label": "A letter with a long word",
+              "box": [23.83, 35.97, 47.42, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write new_parcel. It is a letter with a long word and a small speed.",
+          "where": "Script ▸ main.gd ▸ new_parcel",
+          "image": "/learning/photo/godot/typing-game-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func new_parcel():\n\t# A whole sentence. Until it is delivered, no other letters come.\n\tparcel_waits = true\n\tvar parcel := LETTER.instantiate()\n\tparcel.kind = \"parcel\"\n\tparcel.word = Words.PARCELS.pick_random()\n\tparcel.position = Vector2(480, -50)\n\tparcel.speed = 18.0\n\t$Letters.add_child(parcel)"
+          },
+          "caption": [
+            "It is the same scene as each letter. Only its picture, its word and its speed are different."
+          ]
+        },
+        {
+          "action": "Run the scene, and reach the first parcel.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write five sentences that tell a small story, one after the other.",
+      "mistakes": [
+        {
+          "problem": "No letters come after the parcel.",
+          "fix": "Set parcel_waits to false, also when the parcel is lost."
+        },
+        {
+          "problem": "I cannot type the spaces.",
+          "fix": "A space also has a unicode. Look whether your sentence has two of them in a row."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What is new in the code for typing a sentence?",
+      "options": [
+        "Nothing, a space is a letter like all others",
+        "A list of words for each sentence",
+        "A special key for spaces"
+      ],
+      "correct": 0,
+      "explanation": "word[typed] can also be a space.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find new_parcel?",
+      "options": [
+        "Script ▸ main.gd ▸ new_parcel",
+        "Script ▸ world.gd ▸ burn",
+        "Script ▸ world.gd ▸ grow"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ new_parcel. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Add sentences to words.gd, and the picture to letter.gd.",
+        "In main.gd, write new_parcel. It is a letter with a long word and a small speed.",
+        "Run the scene, and reach the first parcel."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Add sentences to words.gd, and the picture to letter.gd. 2. In main.gd, write new_parcel. It is a letter with a long word and a small speed. 3. Run the scene, and reach the first parcel.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-8-s1.zip"
+}

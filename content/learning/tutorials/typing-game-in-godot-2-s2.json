@@ -1,0 +1,137 @@
+{
+  "id": "typing-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Falling Letters: You, please!",
+  "parent": "typing-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Choose a letter with its first key.",
+    "why": "Left or right? The short one, or the one that is almost down? One key is enough to decide, and now it is really your game.",
+    "result": "The chosen one gets larger.",
+    "image": "/learning/tasks/typing-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "find",
+      "breadcrumb": [["Script", "main.gd", "find"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "The lowest one that fits",
+          "box": [23.83, 29.86, 64.38, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Write find. It takes the lowest letter that goes on with this key.",
+          "where": "Script ▸ main.gd ▸ find",
+          "image": "/learning/photo/godot/typing-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func find(key: String) -> Letter:\n\t# The lowest one that goes on with this key\n\tvar best: Letter = null\n\tfor letter in $Letters.get_children():\n\t\tif letter.next_key() == key and (best == null or letter.position.y > best.position.y):\n\t\t\tbest = letter\n\treturn best"
+          },
+          "highlight": [
+            {
+              "label": "The lowest one that fits",
+              "box": [23.83, 29.86, 64.38, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "In new_word, only take words that begin differently from all the others.",
+          "where": "Script ▸ main.gd ▸ new_word",
+          "image": "/learning/photo/godot/typing-game-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t# Two words on the screen never begin with the same letter.\n\tvar used := $Letters.get_children().map(func(letter): return letter.word[0])\n\tvar free := words.filter(func(word): return not word[0] in used)\n\tif free.is_empty():\n\t\tfree = words"
+          },
+          "caption": [
+            "Two words on the screen never begin with the same letter. So one key is always clear."
+          ]
+        },
+        {
+          "action": "Run the scene, wait for three letters, and choose.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Draw a thin line from Ulla to the chosen letter.",
+      "mistakes": [
+        {
+          "problem": "Two words begin with the same letter.",
+          "fix": "There are more letters in the sky than beginnings in your list. Add words with other beginnings."
+        },
+        {
+          "problem": "All letters are large.",
+          "fix": "aim has to make the old one small first."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What does filter do with the list of words?",
+      "options": [
+        "It gives a new list with the fitting ones",
+        "It deletes words for ever",
+        "It sorts them by length"
+      ],
+      "correct": 0,
+      "explanation": "The list itself stays as it is.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find find?",
+      "options": [
+        "Script ▸ main.gd ▸ find",
+        "Script ▸ sound.gd ▸ LIST",
+        "Script ▸ sound.gd ▸ QUIETER"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ find. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Write find. It takes the lowest letter that goes on with this key.",
+        "In new_word, only take words that begin differently from all the others.",
+        "Run the scene, wait for three letters, and choose."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Write find. It takes the lowest letter that goes on with this key. 2. In new_word, only take words that begin differently from all the others. 3. Run the scene, wait for three letters, and choose.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-2-s2.zip"
+}

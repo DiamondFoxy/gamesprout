@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Falling Letters: It is raining letters",
+  "parent": "typing-game-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Let letters sink, and send a new one every three seconds.",
+    "why": "Suddenly there are two. Then three. You do not do anything differently, but your shoulders go up.",
+    "result": "Three letters in the sky.",
+    "image": "/learning/tasks/typing-game-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "next_letter",
+      "breadcrumb": [["Script", "main.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html",
+      "highlight": [
+        {
+          "label": "One in three seconds",
+          "box": [23.83, 36.53, 18.36, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In letter.gd, let the letter sink with its speed.",
+          "where": "Script ▸ letter.gd ▸ _process",
+          "image": "/learning/photo/godot/typing-game-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _process(delta):\n\tposition.y += speed * delta"
+          },
+          "highlight": [
+            {
+              "label": "One in three seconds",
+              "box": [23.83, 36.53, 18.36, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, count down three seconds, and make the next letter at a random place.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/typing-game-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tnext_letter -= delta\n\tif next_letter <= 0.0:\n\t\tnext_letter = 3.0\n\t\tnew_letter()"
+          },
+          "caption": [
+            "For now, the oldest letter is always the next one. That is easy, but a little bit boring."
+          ]
+        },
+        {
+          "action": "Run the scene, and do not let more than two wait.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 1 instead of 3 seconds. How long can you keep up?",
+      "mistakes": [
+        {
+          "problem": "All letters come at the same place.",
+          "fix": "randf_range gives a new number for each of them. Call it in new_letter."
+        },
+        {
+          "problem": "A hundred letters in a second.",
+          "fix": "Set next_letter back to 3 when it is over."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A letter sinks with 40 pixels in a second. The way is 510 long. About how long do you have?",
+      "options": ["13 seconds", "5 seconds", "40 seconds"],
+      "correct": 0,
+      "explanation": "510 divided by 40.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find next_letter?",
+      "options": [
+        "Script ▸ main.gd ▸ _process",
+        "Script ▸ main.gd ▸ EVENING",
+        "Script ▸ sound.gd ▸ LIST"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In letter.gd, let the letter sink with its speed.",
+        "In main.gd, count down three seconds, and make the next letter at a random place.",
+        "Run the scene, and do not let more than two wait."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In letter.gd, let the letter sink with its speed. 2. In main.gd, count down three seconds, and make the next letter at a random place. 3. Run the scene, and do not let more than two wait.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-2-s1.zip"
+}

@@ -1,0 +1,137 @@
+{
+  "id": "falling-sand-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Save and Ask: A world as a picture",
+  "parent": "falling-sand-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Save the world as a PNG, and load it again.",
+    "why": "You send your friend a small dark picture, and inside is a whole world with a lake. That feels like a secret.",
+    "result": "“Saved”",
+    "image": "/learning/tasks/falling-sand-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "save_png",
+      "breadcrumb": [["Script", "world.gd", "save_world"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_image.html",
+      "highlight": [
+        {
+          "label": "A very dark picture",
+          "box": [23.83, 47.36, 55.55, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In world.gd, turn the list into a gray picture, and save it.",
+          "where": "Script ▸ world.gd ▸ save_world",
+          "image": "/learning/photo/godot/falling-sand-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func save_world():\n\t# Each cell is a pixel whose red says which kind it is.\n\tvar data := Image.create_from_data(WIDE, HIGH, false, Image.FORMAT_L8, cells)\n\tdata.save_png(\"user://world.png\")"
+          },
+          "highlight": [
+            {
+              "label": "A very dark picture",
+              "box": [23.83, 47.36, 55.55, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Write load_world, and wake everything afterwards. In main.gd, add the keys S and L.",
+          "where": "Script ▸ world.gd ▸ load_world",
+          "image": "/learning/photo/godot/falling-sand-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func load_world():\n\tif FileAccess.file_exists(\"user://world.png\"):\n\t\tvar data := Image.load_from_file(\"user://world.png\")\n\t\tdata.convert(Image.FORMAT_L8)\n\t\tcells = data.get_data()\n\t\twake_all()"
+          },
+          "caption": [
+            "After loading, everything has to wake up. Otherwise, sand would hang in the air."
+          ]
+        },
+        {
+          "action": "Run the scene. Save, clear, and load.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Save ten worlds, with the time in the name of each file.",
+      "mistakes": [
+        {
+          "problem": "The picture is completely black.",
+          "fix": "Grains have numbers from 0 to 8, and 255 would be white. So everything is nearly black, and still right."
+        },
+        {
+          "problem": "Other materials come after loading.",
+          "fix": "You have changed the order in enum. Only add new ones at the end."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the PNG and not a JPG used?",
+      "options": [
+        "A PNG keeps each number exactly",
+        "A PNG has more colors",
+        "A JPG cannot be loaded"
+      ],
+      "correct": 0,
+      "explanation": "A JPG changes pixels a little, and 3 could become 4.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find save_png?",
+      "options": [
+        "Inspector ▸ Sprite2D ▸ Texture",
+        "Inspector ▸ Parallax2D ▸ Scroll Scale",
+        "Script ▸ world.gd ▸ save_world"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ world.gd ▸ save_world. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In world.gd, turn the list into a gray picture, and save it.",
+        "Write load_world, and wake everything afterwards. In main.gd, add the keys S and L.",
+        "Run the scene. Save, clear, and load."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In world.gd, turn the list into a gray picture, and save it. 2. Write load_world, and wake everything afterwards. In main.gd, add the keys S and L. 3. Run the scene. Save, clear, and load.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-8-s1.zip"
+}

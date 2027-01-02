@@ -1,0 +1,137 @@
+{
+  "id": "typing-game-in-godot-1-s2",
+  "kind": "tutorial",
+  "title": "One Word: A bag full of words",
+  "parent": "typing-game-in-godot-1",
+  "order": 2,
+  "what": {
+    "goal": "Take a new word from a list, and let finished letters fly to Ulla.",
+    "why": "Whoosh, off it goes, and the next one is there already. You do not read any more. Your fingers do it alone.",
+    "result": "Letters: 4",
+    "image": "/learning/tasks/typing-game-in-godot-1-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "pick_random",
+      "breadcrumb": [["Script", "main.gd", "new_word"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-1-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "Off to Ulla",
+          "box": [23.83, 53.19, 44.06, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In words.gd, write a list. All words only have small letters.",
+          "where": "Script ▸ words.gd ▸ EASY",
+          "image": "/learning/photo/godot/typing-game-in-godot-1-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const EASY := [\n\t\"owl\", \"moon\", \"star\", \"nest\", \"wing\", \"leaf\", \"tree\", \"roof\", \"door\", \"lamp\", \"bell\", \"fox\",\n\t\"mouse\", \"cloud\", \"hat\", \"key\", \"ink\", \"pen\", \"rain\", \"jam\", \"zoo\", \"yarn\", \"quiz\", \"vase\",\n]"
+          },
+          "highlight": [
+            {
+              "label": "Off to Ulla",
+              "box": [23.83, 53.19, 44.06, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, take one of them. A finished letter moves to Away, and flies to Ulla.",
+          "where": "Script ▸ main.gd ▸ deliver",
+          "image": "/learning/photo/godot/typing-game-in-godot-1-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tletter.reparent($Away)\n\tvar away := create_tween().set_parallel()\n\taway.tween_property(letter, \"position\", $Owl.position, 0.4)\n\taway.tween_property(letter, \"scale\", Vector2(0.1, 0.1), 0.4)\n\taway.chain().tween_callback(letter.queue_free)"
+          },
+          "caption": [
+            "reparent moves it to another node. So Letters only has those that are still waiting."
+          ]
+        },
+        {
+          "action": "Run the scene, and type four words.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-1-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write ten words into the list that have to do with your favorite thing.",
+      "mistakes": [
+        {
+          "problem": "The same word comes two times.",
+          "fix": "This can happen with pick_random. Remember the last one if you do not like it."
+        },
+        {
+          "problem": "I can never finish one of my words.",
+          "fix": "Is there a capital letter in it? The game makes each key small."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the finished letter move to Away?",
+      "options": [
+        "So that Letters only has those that wait",
+        "Only there, it can fly",
+        "So that it is drawn behind the sky"
+      ],
+      "correct": 0,
+      "explanation": "Later, the game often asks who is still waiting.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find pick_random?",
+      "options": [
+        "Script ▸ main.gd ▸ new_word",
+        "Script ▸ main.gd ▸ say",
+        "Scene dock ▸ Main ▸ Screen"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ new_word. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In words.gd, write a list. All words only have small letters.",
+        "In main.gd, take one of them. A finished letter moves to Away, and flies to Ulla.",
+        "Run the scene, and type four words."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In words.gd, write a list. All words only have small letters. 2. In main.gd, take one of them. A finished letter moves to Away, and flies to Ulla. 3. Run the scene, and type four words.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-1-s2.zip"
+}

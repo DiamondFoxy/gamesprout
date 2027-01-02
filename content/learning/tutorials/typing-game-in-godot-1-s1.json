@@ -1,0 +1,136 @@
+{
+  "id": "typing-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "One Word: O, w, l",
+  "parent": "typing-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Type a word, key by key, until Ulla takes the letter.",
+    "why": "Three keys, and the word gets paler with each of them. It is almost nothing, and still your fingers want to do it again.",
+    "result": "“Delivered!”",
+    "image": "/learning/tasks/typing-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "unicode",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_key_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-1-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html",
+      "highlight": [
+        {
+          "label": "Right, or wrong",
+          "box": [16.33, 15.42, 11.64, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In letter.gd, write type. It compares one key with the next letter of the word.",
+          "where": "Script ▸ letter.gd ▸ type",
+          "image": "/learning/photo/godot/typing-game-in-godot-1-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func type(key: String) -> bool:\n\tif key != next_key():\n\t\treturn false\n\ttyped += 1\n\tshow_word()\n\treturn true"
+          },
+          "highlight": [
+            {
+              "label": "Right, or wrong",
+              "box": [16.33, 15.42, 11.64, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "Attach main.gd to Main. It makes a letter, and gives every key that writes something to type.",
+          "where": "Scene ▸ Main",
+          "image": "/learning/photo/godot/typing-game-in-godot-1-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_key_input(event):\n\tif not event.pressed or event.echo:\n\t\treturn\n\tif event.unicode > 0: # Shift and the arrows do not write anything.\n\t\ttype(char(event.unicode).to_lower())"
+          },
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and type owl.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-1-s1-3.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write your own name as the first word. Does it also work with a capital letter?",
+      "mistakes": [
+        {
+          "problem": "Nothing happens when I type.",
+          "fix": "Click into the window of the game first. Then it gets your keys."
+        },
+        {
+          "problem": "One press writes three letters.",
+          "fix": "A key that is held sends echoes. Return when event.echo is true."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "typed is 1, and the word is owl. Which key is right now?",
+      "options": ["w", "o", "l"],
+      "correct": 0,
+      "explanation": "word[1] is the second letter.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find unicode?",
+      "options": [
+        "Script ▸ main.gd ▸ _unhandled_key_input",
+        "Script ▸ main.gd",
+        "Script ▸ player.gd"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_key_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In letter.gd, write type. It compares one key with the next letter of the word.",
+        "Attach main.gd to Main. It makes a letter, and gives every key that writes something to type.",
+        "Run the scene, and type owl."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In letter.gd, write type. It compares one key with the next letter of the word. 2. Attach main.gd to Main. It makes a letter, and gives every key that writes something to type. 3. Run the scene, and type owl.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-1-s1.zip"
+}

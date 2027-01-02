@@ -1,0 +1,133 @@
+{
+  "id": "gravity-game-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Dots and Landing: A line that never lies",
+  "parent": "gravity-game-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Show the beginning of the flight with dots.",
+    "why": "You move the mouse by a hair, and the dots swing to the other side. Now you understand the sky a little better with each try.",
+    "result": "White dots.",
+    "image": "/learning/tasks/gravity-game-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "test",
+      "breadcrumb": [["Script", "main.gd", "_draw"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "A flight that only draws",
+          "box": [23.83, 67.92, 52.89, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "While you aim, make a second flight with the same push.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/gravity-game-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar test := Flight.new(level, push())\n\t\tfor i in 90:\n\t\t\ttest.step()"
+          },
+          "highlight": [
+            {
+              "label": "A flight that only draws",
+              "box": [23.83, 67.92, 52.89, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Draw a dot after each six steps, paler and paler.",
+          "where": "Script ▸ main.gd ▸ _draw",
+          "image": "/learning/photo/godot/gravity-game-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\tif i % 6 == 5:\n\t\t\t\tdraw_circle(test.place, 3.0, Color(1, 1, 1, 1.0 - i / 100.0))"
+          },
+          "caption": [
+            "It is the same class as the real flight. So the dots can never lie."
+          ]
+        },
+        {
+          "action": "Run the scene, aim slowly, and compare.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Show 20 steps, and then 600. Which game is more fun?",
+      "mistakes": [
+        {
+          "problem": "The dots stay where they are.",
+          "fix": "queue_redraw has to be called while you aim."
+        },
+        {
+          "problem": "The real flight goes another way.",
+          "fix": "Both have to use the same push. Do not round it in between."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "90 steps with 60 in a second. How much of the flight do you see?",
+      "options": ["One and a half seconds", "Half a second", "90 seconds"],
+      "correct": 0,
+      "explanation": "90 divided by 60.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find test?",
+      "options": [
+        "Inspector ▸ CPUParticles2D",
+        "Script ▸ main.gd ▸ EVENING",
+        "Script ▸ main.gd ▸ _draw"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ _draw. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "While you aim, make a second flight with the same push.",
+        "Draw a dot after each six steps, paler and paler.",
+        "Run the scene, aim slowly, and compare."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. While you aim, make a second flight with the same push. 2. Draw a dot after each six steps, paler and paler. 3. Run the scene, aim slowly, and compare.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-2-s1.zip"
+}

@@ -1,0 +1,137 @@
+{
+  "id": "falling-sand-in-godot-2-s1",
+  "kind": "tutorial",
+  "title": "Hills and Stone: Hills",
+  "parent": "falling-sand-in-godot-2",
+  "order": 1,
+  "what": {
+    "goal": "Let grains slide down to the side.",
+    "why": "A tower became a hill. Nobody has explained to the sand what a hill is, and still it knows it.",
+    "result": "A hill with two equal sides.",
+    "image": "/learning/tasks/falling-sand-in-godot-2-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, lists and loops, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "move",
+      "breadcrumb": [["Script", "world.gd", "move"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/falling-sand-in-godot-2-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_@globalscope.html",
+      "highlight": [
+        {
+          "label": "Down, or down to the side",
+          "box": [23.83, 66.53, 49.45, 17.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "If a grain cannot fall, try the lower left or the lower right. The first side is random.",
+          "where": "Script ▸ world.gd ▸ move",
+          "image": "/learning/photo/godot/falling-sand-in-godot-2-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func move(x: int, y: int):\n\tvar what := look(x, y)\n\tif what == SAND:\n\t\tvar side := 1 if randf() < 0.5 else -1\n\t\tif not swap(x, y, x, y + 1) and not swap(x, y, x + side, y + 1):\n\t\t\tswap(x, y, x - side, y + 1)"
+          },
+          "highlight": [
+            {
+              "label": "Down, or down to the side",
+              "box": [23.83, 66.53, 49.45, 17.22]
+            }
+          ]
+        },
+        {
+          "action": "Go through each row sometimes from the left, and sometimes from the right.",
+          "where": "Script ▸ world.gd ▸ step",
+          "image": "/learning/photo/godot/falling-sand-in-godot-2-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar to_right := randf() < 0.5 # Not always the same side first\n\t\tfor i in WIDE:\n\t\t\tvar x := i if to_right else WIDE - 1 - i"
+          },
+          "caption": [
+            "The side is random. If it were always the left one first, all hills would lean."
+          ]
+        },
+        {
+          "action": "Run the scene, and hold the mouse at one place.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/falling-sand-in-godot-2-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let sand slide only in three of ten steps. How steep do the hills get?",
+      "mistakes": [
+        {
+          "problem": "The hill leans to one side.",
+          "fix": "Look whether side is chosen anew for each grain."
+        },
+        {
+          "problem": "There are no hills, only towers.",
+          "fix": "y + 1 belongs to the side steps, too."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Below a grain, and at its lower left, there is sand. What does it do?",
+      "options": [
+        "It goes to the lower right, if this is free",
+        "It stays there in any case",
+        "It pushes the sand away"
+      ],
+      "correct": 0,
+      "explanation": "Both sides are tried.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find move?",
+      "options": [
+        "Scene dock ▸ Hero ▸ + ▸ Area2D",
+        "Script ▸ world.gd ▸ move",
+        "Inspector ▸ Collision ▸ Layer"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ world.gd ▸ move. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "If a grain cannot fall, try the lower left or the lower right. The first side is random.",
+        "Go through each row sometimes from the left, and sometimes from the right.",
+        "Run the scene, and hold the mouse at one place."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. If a grain cannot fall, try the lower left or the lower right. The first side is random. 2. Go through each row sometimes from the left, and sometimes from the right. 3. Run the scene, and hold the mouse at one place.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/falling-sand-in-godot-2-s1.zip"
+}

@@ -1,0 +1,137 @@
+{
+  "id": "typing-game-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Roofs and Mistakes: Wet paper",
+  "parent": "typing-game-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Take a life when a letter reaches the roofs.",
+    "why": "It falls, and you see it, and two keys are missing. Oh no! Now each letter has a weight.",
+    "result": "“Morning! 12 letters delivered.”",
+    "image": "/learning/tasks/typing-game-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "lose",
+      "breadcrumb": [["Script", "main.gd", "lose"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_node.html",
+      "highlight": [
+        {
+          "label": "One life less",
+          "box": [23.83, 19.86, 23.05, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In _process, look for letters below 470, and call lose.",
+          "where": "Script ▸ main.gd ▸ _process",
+          "image": "/learning/photo/godot/typing-game-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif letter.position.y > 470.0:\n\t\t\tlose(letter)"
+          },
+          "highlight": [
+            {
+              "label": "One life less",
+              "box": [23.83, 19.86, 23.05, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Write lose. If this letter was the target, let it go first. At 0 lives, the night ends.",
+          "where": "Script ▸ main.gd ▸ lose",
+          "image": "/learning/photo/godot/typing-game-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func lose(letter: Letter):\n\tif letter == target:\n\t\taim(null)\n\t$Letters.remove_child(letter)\n\tletter.queue_free()\n\tlives -= 1\n\tshow_all()\n\tif lives == 0:\n\t\tend()"
+          },
+          "caption": [
+            "If the lost letter was the target, it has to be let go. Otherwise, your keys would go to something that is not there."
+          ]
+        },
+        {
+          "action": "Run the scene, and lose three letters.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Let a lost letter make a small splash on the roof.",
+      "mistakes": [
+        {
+          "problem": "An error when I go on typing after a letter was lost.",
+          "fix": "target still points to it. Call aim(null)."
+        },
+        {
+          "problem": "After the end, letters still come.",
+          "fix": "Return at the beginning of _process when lives is 0."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does lose use remove_child, and not only queue_free?",
+      "options": [
+        "The letter is out of the list at once",
+        "It makes a sound",
+        "queue_free does not work with letters"
+      ],
+      "correct": 0,
+      "explanation": "Otherwise, it could be lost two times.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find lose?",
+      "options": [
+        "Script ▸ main.gd ▸ finish",
+        "Script ▸ main.gd ▸ _notification",
+        "Script ▸ main.gd ▸ lose"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ lose. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In _process, look for letters below 470, and call lose.",
+        "Write lose. If this letter was the target, let it go first. At 0 lives, the night ends.",
+        "Run the scene, and lose three letters."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In _process, look for letters below 470, and call lose. 2. Write lose. If this letter was the target, let it go first. At 0 lives, the night ends. 3. Run the scene, and lose three letters.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-3-s1.zip"
+}

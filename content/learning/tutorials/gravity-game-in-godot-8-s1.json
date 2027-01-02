@@ -1,0 +1,133 @@
+{
+  "id": "gravity-game-in-godot-8-s1",
+  "kind": "tutorial",
+  "title": "Endless: Your best flights",
+  "parent": "gravity-game-in-godot-8",
+  "order": 1,
+  "what": {
+    "goal": "Save the best number of stars for each level.",
+    "why": "Level 3, best: 2 stars. It does not say that you have to. But you know exactly which one is missing.",
+    "result": "“Level 1, best: 3 stars”",
+    "image": "/learning/tasks/gravity-game-in-godot-8-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "best",
+      "breadcrumb": [["Script", "main.gd", "best"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-8-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "Only when it is better",
+          "box": [23.83, 74.58, 58.98, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In finish, write a result down only when it is better than the last one.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/gravity-game-in-godot-8-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tif stars > best.get(str(number), -1):\n\t\t\tbest[str(number)] = stars\n\t\t\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify(best))"
+          },
+          "highlight": [
+            {
+              "label": "Only when it is better",
+              "box": [23.83, 74.58, 58.98, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "In _ready, load it. In begin, show it together with the level.",
+          "where": "Script ▸ main.gd ▸ _ready",
+          "image": "/learning/photo/godot/gravity-game-in-godot-8-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _ready():\n\tif FileAccess.file_exists(FILE):\n\t\tbest = JSON.parse_string(FileAccess.get_file_as_string(FILE))"
+          },
+          "caption": [
+            "In JSON, all keys are words. So the number of the level becomes a word with str."
+          ]
+        },
+        {
+          "action": "Run the scene. Land, close it, and run it again.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-8-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Save the number of tries, too, and show the better one of both.",
+      "mistakes": [
+        {
+          "problem": "The best result is never found.",
+          "fix": "In JSON, names are words. Use str(number), and not number."
+        },
+        {
+          "problem": "0 stars are not saved.",
+          "fix": "The value for an unknown level is -1, so that 0 is better."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "best has 2 for this level, and you land with 1 star. What is saved?",
+      "options": ["Nothing, 2 stays", "1", "3"],
+      "correct": 0,
+      "explanation": "1 is not more than 2.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find best?",
+      "options": [
+        "Script ▸ land.gd",
+        "Import dock ▸ Compress ▸ Mode",
+        "Script ▸ main.gd ▸ best"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ best. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In finish, write a result down only when it is better than the last one.",
+        "In _ready, load it. In begin, show it together with the level.",
+        "Run the scene. Land, close it, and run it again."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In finish, write a result down only when it is better than the last one. 2. In _ready, load it. In begin, show it together with the level. 3. Run the scene. Land, close it, and run it again.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-8-s1.zip"
+}

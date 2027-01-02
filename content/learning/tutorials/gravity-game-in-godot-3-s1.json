@@ -1,0 +1,137 @@
+{
+  "id": "gravity-game-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Skies and Stars: More than one sky",
+  "parent": "gravity-game-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Describe levels as a list, and go from one to the next.",
+    "why": "A new sky, and everything that you have learned is worth something, and not enough. Exactly so it should be.",
+    "result": "“Level 2”",
+    "image": "/learning/tasks/gravity-game-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Levels",
+      "breadcrumb": [["Script", "levels.gd", "ALL"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-3-s1-2.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Run Current Scene",
+          "box": [91.72, 0.83, 2.5, 4.17]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In levels.gd, write each sky as a dictionary: start, goal and planets.",
+          "where": "Script ▸ levels.gd ▸ ALL",
+          "image": "/learning/photo/godot/gravity-game-in-godot-3-s1-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const ALL := [\n\t{\"start\": Vector2(120, 270), \"goal\": Vector2(820, 270),\n\t\t\"planets\": [{\"at\": Vector2(480, 190), \"size\": 46, \"pull\": 2.6}]},"
+          },
+          "caption": [
+            "One sky is soon solved. A level is only a list: start, goal, and planets with a place, a size and a pull."
+          ]
+        },
+        {
+          "action": "In main.gd, write begin. It takes a level, and sets everything back.",
+          "where": "Script ▸ main.gd ▸ begin",
+          "image": "/learning/photo/godot/gravity-game-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func begin(new_number: int):\n\tnumber = new_number % Levels.ALL.size()\n\tlevel = Levels.ALL[number]\n\ttries = 0\n\treset()\n\tsay(\"Level %d\" % (number + 1))"
+          },
+          "highlight": [
+            {
+              "label": "A new sky",
+              "box": [23.83, 33.19, 29.84, 20.56]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and solve three levels.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Build a fourth sky with one idea that the others do not have.",
+      "mistakes": [
+        {
+          "problem": "Nobody can solve my level.",
+          "fix": "Try it yourself first. Later, the computer will help you."
+        },
+        {
+          "problem": "After the last level, there is an error.",
+          "fix": "% begins again at 0 when the list is over."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What do you have to program for a new level?",
+      "options": [
+        "Nothing, only a new entry in the list",
+        "A new flight",
+        "A new scene with planets"
+      ],
+      "correct": 0,
+      "explanation": "This is why it is data.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Levels?",
+      "options": [
+        "Shader Editor ▸ grass.gdshader ▸ vertex",
+        "Shader Editor ▸ ghost.gdshader ▸ fragment",
+        "Script ▸ levels.gd ▸ ALL"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ levels.gd ▸ ALL. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In levels.gd, write each sky as a dictionary: start, goal and planets.",
+        "In main.gd, write begin. It takes a level, and sets everything back.",
+        "Run the scene, and solve three levels."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In levels.gd, write each sky as a dictionary: start, goal and planets. 2. In main.gd, write begin. It takes a level, and sets everything back. 3. Run the scene, and solve three levels.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-3-s1.zip"
+}

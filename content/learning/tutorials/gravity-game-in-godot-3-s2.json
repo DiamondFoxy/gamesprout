@@ -1,0 +1,137 @@
+{
+  "id": "gravity-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Skies and Stars: Three stars",
+  "parent": "gravity-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Lay three stars into each sky, and collect them on the way.",
+    "why": "You have landed already. You could go on. But there is this one star on the other side, and you press R.",
+    "result": "“Stars: 3, tries: 7”",
+    "image": "/learning/tasks/gravity-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "found",
+      "breadcrumb": [["Script", "flight.gd", "found"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-3-s2-1.jpg",
+      "notes": "We have laid the stars onto a way that really lands. First we had placed them by eye, and not one of 216 test shots found all three.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_array.html",
+      "highlight": [
+        {
+          "label": "On the way",
+          "box": [23.83, 76.53, 48.83, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In levels.gd, add three places for stars to each level.",
+          "where": "Script ▸ levels.gd ▸ ALL",
+          "image": "/learning/photo/godot/gravity-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\t\"stars\": [Vector2(289, 306), Vector2(467, 331), Vector2(647, 326)]},"
+          },
+          "highlight": [
+            {
+              "label": "On the way",
+              "box": [23.83, 76.53, 48.83, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "In flight.gd, remember the numbers of the stars that are near enough. In main.gd, draw only the others.",
+          "where": "Script ▸ flight.gd ▸ step",
+          "image": "/learning/photo/godot/gravity-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfor i in level.stars.size():\n\t\tif not i in found and place.distance_to(level.stars[i]) < 24.0:\n\t\t\tfound.append(i)"
+          },
+          "caption": [
+            "Stars are never necessary. So beginners get on, and experts stay longer."
+          ]
+        },
+        {
+          "action": "Run the scene, and look for all three.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Move one star so that the shortest way is not the best one any more.",
+      "mistakes": [
+        {
+          "problem": "One star counts many times.",
+          "fix": "Ask whether its number is in found already."
+        },
+        {
+          "problem": "Stars are missing after a failed try.",
+          "fix": "They belong to the flight, and not to the level. A new flight begins with an empty list."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does the flight remember the stars, and not the level?",
+      "options": [
+        "With each new try, all of them are there again",
+        "Levels cannot have lists",
+        "So that stars are faster"
+      ],
+      "correct": 0,
+      "explanation": "The level itself never changes.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find found?",
+      "options": [
+        "Script ▸ land.gd",
+        "Script ▸ view.gd",
+        "Script ▸ flight.gd ▸ found"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ flight.gd ▸ found. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In levels.gd, add three places for stars to each level.",
+        "In flight.gd, remember the numbers of the stars that are near enough. In main.gd, draw only the others.",
+        "Run the scene, and look for all three."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In levels.gd, add three places for stars to each level. 2. In flight.gd, remember the numbers of the stars that are near enough. In main.gd, draw only the others. 3. Run the scene, and look for all three.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-3-s2.zip"
+}

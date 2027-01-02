@@ -1,0 +1,137 @@
+{
+  "id": "gravity-game-in-godot-2-s2",
+  "kind": "tutorial",
+  "title": "Dots and Landing: Landed!",
+  "parent": "gravity-game-in-godot-2",
+  "order": 2,
+  "what": {
+    "goal": "Find out whether Pico lands, crashes, or gets lost.",
+    "why": "“Ouch!” And at once, he stands there again, and you pull back before you have even thought about it. This is how you know that a game is good.",
+    "result": "“Landed! Tries: 4”",
+    "image": "/learning/tasks/gravity-game-in-godot-2-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 9,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "where",
+      "breadcrumb": [["Script", "flight.gd", "where"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-2-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Goal, crash, or lost",
+          "box": [23.83, 49.86, 44.77, 37.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In flight.gd, write where. It gives a word for each end, and an empty one in between.",
+          "where": "Script ▸ flight.gd ▸ where",
+          "image": "/learning/photo/godot/gravity-game-in-godot-2-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func where() -> String:\n\tif place.distance_to(level.goal) < 40.0:\n\t\treturn \"goal\"\n\tfor planet in level.planets:\n\t\tif place.distance_to(planet.at) < planet.size:\n\t\t\treturn \"crash\"\n\tvar space := Rect2(0, 0, 960, 540)\n\t# A rocket may leave the picture for a moment, and come back.\n\tif not space.grow(250.0).has_point(place):\n\t\treturn \"lost\"\n\treturn \"\""
+          },
+          "highlight": [
+            {
+              "label": "Goal, crash, or lost",
+              "box": [23.83, 49.86, 44.77, 37.22]
+            }
+          ]
+        },
+        {
+          "action": "In main.gd, write finish. After a mistake, it goes on after 0.7 seconds.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/gravity-game-in-godot-2-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func finish(result: String):\n\tflight = null\n\twaiting = true\n\tif result == \"goal\":\n\t\tsay(\"Landed! Tries: %d\" % tries)\n\t\tawait get_tree().create_timer(1.5).timeout\n\t\treset()\n\telse:\n\t\tsay(\"Ouch!\" if result == \"crash\" else \"Lost in space\")\n\t\tawait get_tree().create_timer(0.7).timeout\n\t\treset()\n\nfunc say(words: String):"
+          },
+          "caption": [
+            "After a mistake, it goes on at once. Who waits for a long time does not like to try again."
+          ]
+        },
+        {
+          "action": "Run the scene. Crash once, and land once.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-2-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write 3 seconds instead of 0.7. How many tries do you make now before you stop?",
+      "mistakes": [
+        {
+          "problem": "Pico is lost as soon as he leaves the picture.",
+          "fix": "grow makes the space larger by 250 on each side, so that he can come back."
+        },
+        {
+          "problem": "I can shoot while the text is still there.",
+          "fix": "waiting has to be asked when the mouse is pressed."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why does where give an empty word during the flight?",
+      "options": [
+        "So that the game knows: it goes on",
+        "Words are not allowed in space",
+        "It has forgotten the place"
+      ],
+      "correct": 0,
+      "explanation": "Only an end has a name.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find where?",
+      "options": [
+        "Script ▸ main.gd ▸ EVENING",
+        "Script ▸ sound.gd ▸ LIST",
+        "Script ▸ flight.gd ▸ where"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ flight.gd ▸ where. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In flight.gd, write where. It gives a word for each end, and an empty one in between.",
+        "In main.gd, write finish. After a mistake, it goes on after 0.7 seconds.",
+        "Run the scene. Crash once, and land once."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In flight.gd, write where. It gives a word for each end, and an empty one in between. 2. In main.gd, write finish. After a mistake, it goes on after 0.7 seconds. 3. Run the scene. Crash once, and land once.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-2-s2.zip"
+}

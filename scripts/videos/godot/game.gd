@@ -816,6 +816,58 @@ func act(op: Array):
 						goal -= 1
 						if goal == 0: todo = 0
 					await wait(0.17)
+		"sling": # Pulls the rocket back to this place, waits, and lets go. With a third number, the moons stand where they are at this time.
+			var scene := get_tree().current_scene
+			await glide(spot({"world": [scene.level.start.x, scene.level.start.y]}))
+			button(true)
+			await glide(spot({"world": op[1]}), true)
+			if op.size() > 3: scene.set("time", float(op[3]))
+			await wait(op[2])
+			button(false)
+			await wait(0.1)
+		"kitchen": # Cooks with the keys: 2,0 goes to this place and presses the key there, 5,3*1.5 also holds it, and 0.5s waits. Lin has W, A, S, D and F.
+			var room: Node2D = get_tree().current_scene.get_node("Kitchen")
+			var panda: Node2D = room.get_node(op[2] if op.size() > 2 else "Bao")
+			var names: Array = ["A", "D", "W", "S", "F"] if op.size() > 2 else ["Left", "Right", "Up", "Down", "Space"]
+			var rows: Array = room.get("plan") if room.get("plan") != null else room.get_script().get_script_constant_map().PLAN
+			var ways := AStarGrid2D.new()
+			ways.region = Rect2i(0, 0, rows[0].length(), rows.size()); ways.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER; ways.update()
+			for y in rows.size(): for x in rows[y].length(): ways.set_point_solid(Vector2i(x, y), rows[y][x] != ".")
+			for word: String in op[1].split(" "):
+				if word.ends_with("s"):
+					await wait(float(word))
+					continue
+				var parts := word.split("*")
+				var goal := Vector2i(int(parts[0].get_slice(",", 0)), int(parts[0].get_slice(",", 1)))
+				var best: Array = []
+				var side := Vector2i.DOWN
+				for s in [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]:
+					var beside: Vector2i = goal + s
+					if not ways.is_in_boundsv(beside) or ways.is_point_solid(beside): continue
+					var road: Array = ways.get_id_path(Vector2i(panda.position / 60), beside)
+					if not road.is_empty() and (best.is_empty() or road.size() < best.size()): best = road; side = s
+				for cell in best:
+					var there := Vector2(cell) * 60 + Vector2(30, 30)
+					var last_time := Time.get_ticks_msec() + 3000
+					while panda.position.distance_to(there) > 7 and Time.get_ticks_msec() < last_time:
+						var rest := there - panda.position
+						var dirs := [rest.x < -4, rest.x > 4, rest.y < -4, rest.y > 4]
+						for i in 4: if dirs[i] != is_down(names[i]): press(names[i], dirs[i])
+						await get_tree().process_frame
+					for i in 4: if is_down(names[i]): press(names[i], false)
+				var turn: String = names[{Vector2i.DOWN: 2, Vector2i.UP: 3, Vector2i.LEFT: 1, Vector2i.RIGHT: 0}[side]]
+				press(turn, true)
+				await wait(0.07)
+				press(turn, false)
+				await wait(0.1)
+				press(names[4], true)
+				await wait(0.1)
+				press(names[4], false)
+				await wait(0.15)
+				if parts.size() > 1:
+					press(names[4], true)
+					await wait(float(parts[1]))
+					press(names[4], false)
 		"prowl": # Walks as the raccoon through the museum, one word after the other: a cell such as 3,4 (~3,4 sneaks), 1.5s waits, and others are keys.
 			var thief: Node2D = get_tree().current_scene.get_node("Fips")
 			for word: String in op[1].split(" "):

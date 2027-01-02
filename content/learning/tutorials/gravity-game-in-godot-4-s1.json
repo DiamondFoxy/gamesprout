@@ -1,0 +1,133 @@
+{
+  "id": "gravity-game-in-godot-4-s1",
+  "kind": "tutorial",
+  "title": "Moons and Trails: Round and round",
+  "parent": "gravity-game-in-godot-4",
+  "order": 1,
+  "what": {
+    "goal": "Let a moon turn around a planet, and pull as well.",
+    "why": "Now it is not only the question where, but also when. You wait, the moon goes on, and, now!",
+    "result": "A gray moon on its way.",
+    "image": "/learning/tasks/gravity-game-in-godot-4-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 13,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and vectors, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "at",
+      "breadcrumb": [["Script", "flight.gd", "at"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/gravity-game-in-godot-4-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_vector2.html",
+      "highlight": [
+        {
+          "label": "Where is it at this time?",
+          "box": [23.83, 53.19, 54.22, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In flight.gd, write at. It calculates where something is at a certain time.",
+          "where": "Script ▸ flight.gd ▸ at",
+          "image": "/learning/photo/godot/gravity-game-in-godot-4-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "static func at(planet: Dictionary, when: float) -> Vector2:\n\tif planet.has(\"far\"): # A moon turns around this place.\n\t\treturn planet.at + Vector2.from_angle(when * planet.speed) * planet.far"
+          },
+          "highlight": [
+            {
+              "label": "Where is it at this time?",
+              "box": [23.83, 53.19, 54.22, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Give the time to each flight, also to the preview. While you aim, it stands still.",
+          "where": "Script ▸ main.gd ▸ _physics_process",
+          "image": "/learning/photo/godot/gravity-game-in-godot-4-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif flight == null and not aiming: # Aiming stops the time.\n\t\ttime += delta"
+          },
+          "caption": [
+            "While you aim, the time stands still. It is a game about thinking, and not about being quick."
+          ]
+        },
+        {
+          "action": "Run the scene, skip to level 4 with N, and wait for the right moment.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/gravity-game-in-godot-4-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Add a second moon that turns the other way. Which number does it need?",
+      "mistakes": [
+        {
+          "problem": "The preview is right, and the flight is not.",
+          "fix": "Both have to begin with the same time. Look at start_time."
+        },
+        {
+          "problem": "The moon jumps back after each flight.",
+          "fix": "Take over the time of the flight into time."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "speed is 1.1. About how long does one round take?",
+      "options": ["5.7 seconds", "1.1 seconds", "11 seconds"],
+      "correct": 0,
+      "explanation": "TAU is 6.28, divided by 1.1.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find at?",
+      "options": [
+        "Script ▸ main.gd ▸ choose_first",
+        "Script ▸ flight.gd ▸ at",
+        "Script ▸ settings.gd ▸ set_volume"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ flight.gd ▸ at. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In flight.gd, write at. It calculates where something is at a certain time.",
+        "Give the time to each flight, also to the preview. While you aim, it stands still.",
+        "Run the scene, skip to level 4 with N, and wait for the right moment."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In flight.gd, write at. It calculates where something is at a certain time. 2. Give the time to each flight, also to the preview. While you aim, it stands still. 3. Run the scene, skip to level 4 with N, and wait for the right moment.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/gravity-game-in-godot-4-s1.zip"
+}

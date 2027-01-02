@@ -1,0 +1,133 @@
+{
+  "id": "typing-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Measure: The red keys",
+  "parent": "typing-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Draw a keyboard that shows where your fingers get lost.",
+    "why": "So it is the p, all the time! You have always felt it, and now it stands there in red. You can do something about it.",
+    "result": "Green, green, red.",
+    "image": "/learning/tasks/typing-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and lists, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "Keys",
+      "breadcrumb": [["Script", "keys.gd", "_draw"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/typing-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/2d/custom_drawing_in_2d.html",
+      "highlight": [
+        {
+          "label": "From 0 to 1",
+          "box": [16.33, 15.42, 38.05, 0.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In keys.gd, count right and wrong tries for each key. trouble gives a number from 0 to 1.",
+          "where": "Script ▸ keys.gd ▸ trouble",
+          "image": "/learning/photo/godot/typing-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func count(key: String, right: bool):\n\tvar where := hits if right else misses\n\twhere[key] = where.get(key, 0) + 1\n\nfunc trouble(key: String) -> float:\n\t# 0 is never wrong, and 1 is always wrong.\n\tvar wrong: float = misses.get(key, 0)\n\treturn wrong / maxf(wrong + hits.get(key, 0), 1.0)"
+          },
+          "highlight": [
+            {
+              "label": "From 0 to 1",
+              "box": [16.33, 15.42, 38.05, 0.56]
+            }
+          ]
+        },
+        {
+          "action": "Draw three rows, and mix green and red with lerp. In main.gd, count in type and in wrong.",
+          "where": "Script ▸ keys.gd ▸ _draw",
+          "image": "/learning/photo/godot/typing-game-in-godot-6-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _draw():\n\tfor row in ROWS.size():\n\t\tfor i in ROWS[row].length():\n\t\t\tvar key: String = ROWS[row][i]\n\t\t\tvar place := Vector2(i * 36 + row * 14, row * 36)\n\t\t\tvar color := Color(\"5a5480\")\n\t\t\tif hits.has(key) or misses.has(key):\n\t\t\t\tcolor = Color(\"4a9a6a\").lerp(Color(\"e0503f\"), minf(trouble(key) * 3.0, 1.0))\n\t\t\tdraw_rect(Rect2(place, Vector2(32, 32)), color)\n\t\t\tdraw_string(ThemeDB.fallback_font, place + Vector2(11, 22), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 18)"
+          },
+          "caption": [
+            "If you press a wrong key, the one that you needed is counted. This is the one that your finger did not find."
+          ]
+        },
+        {
+          "action": "Run the scene, and make a few mistakes on purpose.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/typing-game-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write the rows of your own keyboard into ROWS. What changes for other languages?",
+      "mistakes": [
+        {
+          "problem": "The wrong key gets red.",
+          "fix": "Count the key that was needed, and not the one that was pressed."
+        },
+        {
+          "problem": "The keyboard stays gray.",
+          "fix": "Call queue_redraw when the night ends."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "e was right 9 times and wrong once. What does trouble(\"e\") give?",
+      "options": ["0.1", "0.9", "1"],
+      "correct": 0,
+      "explanation": "One of ten tries.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find Keys?",
+      "options": [
+        "Script ▸ meadow.gd",
+        "Script ▸ keys.gd ▸ _draw",
+        "Script ▸ far.gd"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ keys.gd ▸ _draw. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In keys.gd, count right and wrong tries for each key. trouble gives a number from 0 to 1.",
+        "Draw three rows, and mix green and red with lerp. In main.gd, count in type and in wrong.",
+        "Run the scene, and make a few mistakes on purpose."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In keys.gd, count right and wrong tries for each key. trouble gives a number from 0 to 1. 2. Draw three rows, and mix green and red with lerp. In main.gd, count in type and in wrong. 3. Run the scene, and make a few mistakes on purpose.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/typing-game-in-godot-6-s2.zip"
+}
