@@ -198,6 +198,8 @@ for (const id of ids) {
       .replace("gl_compatibility", renderer) +
       // The editor and the game would write the same files, and show errors.
       "\n[rendering]\n\nshader_compiler/shader_cache/enabled=false\n" +
+      // The window of the game must not take the keys that somebody types meanwhile.
+      "\n[display]\n\nwindow/size/no_focus=true\n" +
       // Mixes in the usual time, but nothing comes out of the speakers.
       '\n[audio]\n\ndriver/driver="Dummy"\n' +
       settings,

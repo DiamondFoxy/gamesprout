@@ -1,0 +1,137 @@
+{
+  "id": "rhythm-game-in-godot-5-s2",
+  "kind": "tutorial",
+  "title": "Points and Sparks: Sparks",
+  "parent": "rhythm-game-in-godot-5",
+  "order": 2,
+  "what": {
+    "goal": "Answer each hit with sparks and a jump.",
+    "why": "Ears hear the hit, and eyes should see it. Both together in the same moment feel like an instrument.",
+    "result": "A frog that jumps for joy.",
+    "image": "/learning/tasks/rhythm-game-in-godot-5-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "restart",
+      "breadcrumb": [["Script", "main.gd", "praise"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-5-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_cpuparticles2d.html",
+      "highlight": [
+        {
+          "label": "Sparks and a jump",
+          "box": [23.83, 72.64, 53.52, 13.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, let the sparks of this frog fly, and let it jump.",
+          "where": "Script ▸ main.gd ▸ praise",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-5-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tfrog.get_node(\"Spark\").restart()\n\tvar jump := create_tween()\n\tjump.tween_property(frog, \"position:y\", 450.0 if perfect else 462.0, 0.08)\n\tjump.tween_property(frog, \"position:y\", 474.0, 0.12)"
+          },
+          "highlight": [
+            {
+              "label": "Sparks and a jump",
+              "box": [23.83, 72.64, 53.52, 13.89]
+            }
+          ]
+        },
+        {
+          "action": "Give a perfect hit a higher jump.",
+          "where": "Script ▸ main.gd ▸ praise",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-5-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tjump.tween_property(frog, \"position:y\", 450.0 if perfect else 462.0, 0.08)"
+          },
+          "caption": [
+            "restart begins again, even if the last sparks are still flying. And a perfect hit jumps higher."
+          ]
+        },
+        {
+          "action": "Run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-5-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Make everything twice as large, and then half as large. Where is the picture still easy to read?",
+      "mistakes": [
+        {
+          "problem": "The sparks come only once.",
+          "fix": "one_shot is on, so call restart for each hit."
+        },
+        {
+          "problem": "The frog ends up in the air.",
+          "fix": "The jump has to end at a fixed place, and not at the place where it began."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "What must effects never do in a rhythm game?",
+      "options": [
+        "Cover the next notes",
+        "Come with the beat",
+        "Differ from hit to hit"
+      ],
+      "correct": 0,
+      "explanation": "Players look ahead. This part of the picture has to stay clear.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find restart?",
+      "options": [
+        "Script ▸ check.gd ▸ contrast",
+        "Script ▸ main.gd ▸ praise",
+        "Script ▸ rules.gd ▸ push"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ praise. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, let the sparks of this frog fly, and let it jump.",
+        "Give a perfect hit a higher jump.",
+        "Run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, let the sparks of this frog fly, and let it jump. 2. Give a perfect hit a higher jump. 3. Run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-5-s2.zip"
+}

@@ -1,0 +1,56 @@
+intro: Four frogs sit in a pond at night, and want to sing. Fireflies come down with the music, and each one wants its key in the right moment. In this course, you build a whole rhythm game in Godot: a clock that follows the song, notes out of a text, perfect hits and misses, long notes, a correction for slow headphones, and a recorder for songs of your own.
+learn: Keep picture and music together for a whole song | Write a song as a text, and turn it into notes | Judge a key press in thousandths of a second | Make each hit felt with sparks, light and words | Measure how late a speaker is, and correct it | Record your own patterns, and give a grade
+need: Godot 4.3 or newer on Windows, macOS or Linux | The project of each task, which you download above the steps | Speakers or headphones
+before: GDScript for Beginners, or another course in which you have used functions and arrays
+# Time and notes | 1-2 | timeline | audio-source, array, delta-time
+what: The song is the clock. A text says which key comes when, and each firefly is drawn where the time puts it.
+when: Begin with the time, before anything else. If it is wrong, nothing that you build on it can feel right.
+how: Ask the song for its position. Turn letters into times. Work out each place anew, and never add up small steps.
+stuck: The time jumps? Add the time since the last mix. Notes come from below? Look at the sign.
+fast: One row of eight letters is four beats.
+sum: The song is the only clock | A song can be a text | The place comes from the time
+work: Clap a rhythm of four beats, and write it down with letters and dots.
+# Keys and hits | 3-4 | flowchart | player-input, feedback, latency
+what: Each key has a frog. The next note of a lane is caught when it is near enough, and the game says how good it was.
+when: Judge only when pressing feels good already. The answer has to come in the same moment.
+how: Read keys in events. Look only at the first note of the lane. End each note that is too old.
+stuck: One press catches two? Return after the first. A lane is blocked? Mark what was missed.
+fast: Early and late help more than good.
+sum: A small window is fair | Early and late show the way | A missed note has to end
+work: Let a friend press a key with a song. Are they early or late most of the time?
+# Feeling | 5-6 | particle-lifetime | combo, particle, game-feel
+what: Points grow with many hits in a row. Sparks, jumps and light answer each hit, and long notes let singers breathe.
+when: Add feeling when the hits are right. Effects cannot hide a clock that is wrong.
+how: Multiply the points, with an end. Keep effects away from the next notes. Let a miss cost more than a hit brings.
+stuck: Sparks only once? Call restart. A frog in the air? End the jump at a fixed place.
+fast: Light tells how it goes, without one number.
+sum: A row makes it exciting | Effects must not cover notes | Long notes bring rest
+work: Watch a rhythm game without sound. What tells you that a hit was good?
+# For every player | 7-8 | difficulty-curve | latency, accessibility, difficulty-curve
+what: The song counts itself in, can be stopped, and corrects slow headphones. Players record their own songs, and get a grade.
+when: Do this before others play. Their speakers are not yours.
+how: Start the time before zero. Use the average of many hits. Put recorded notes onto the nearest step.
+stuck: Worse after the correction? The sign is wrong. Everybody gets an S? Move the borders.
+fast: The best patterns come from hands, and not from thinking.
+sum: Each device is late in its own way | Regular mistakes come from the device | Your own songs are too hard at first
+work: Let three people play with three different speakers, and write down the numbers.
+? Your notes are in time at the start, and late at the end of the song. What is the reason? | A clock of its own that drifts away | A song that gets slower by itself | Too many notes in the last rows | Ask the song for its time. | 1
+? A song has 120 beats in a minute. How long is a beat? | Half a second | Two whole seconds | A tenth of a second | 60 divided by 120. | 1
+? Eight letters are one row, and each is half a beat. How many beats are three rows? | 12 | 24 | 6 | Each row has four beats. | 2
+? A firefly is worked out from the time. What happens when one picture is left out? | The next one is right again | It stays behind until the end | It jumps back up to the top | Nothing is added up. | 2
+? Which place is best to read a key in a rhythm game? | An event for each press | A timer with half a second | A question on each beat | No press gets lost, and the time is exact. | 3
+? Two notes of one lane are near. You press once. Which one is caught? | The one that comes first | Both of them together | The one that is brighter | And only when it is near enough. | 3
+? The window is 130 milliseconds. What happens when you make it three times as wide? | Almost every press is a hit | The song gets three times longer | Nobody can hit anything any more | It gets easy, and soon boring. | 4
+? A player always reads “Early”. What should they do? | Press a little later | Press the keys harder | Press twice for each note | This is why the word helps. | 4
+? After ten hits in a row, each one counts double. What else changes for the player? | There is more to lose | The notes fall slower | The keys change places | This makes it exciting. | 5
+? Sparks fly over the whole picture with each hit. What is wrong with this? | The next notes are covered | The song cannot be heard | Hits are counted twice | Players have to look ahead. | 5
+? The mood falls by 0.1 for a miss, and grows by 0.04 for a hit. Why not the same number? | So that a mistake can be felt | So that nobody can ever lose | Because 0.1 is easier to write | And yet it can be made good again. | 6
+? You let go of a long note after half of it. What should the game say? | Miss | Perfect | Nothing at all | It wanted to be held. | 6
+? Why does the time begin before zero? | The first notes need time to fall | The song is too long otherwise | The keys have to be loaded first | And players get the beat into their hands. | 7
+? All hits are 70 milliseconds late, one like the other. What helps? | A correction of the clock | A slower song for this player | A wider window for everybody | The device is late, and not the player. | 7
+? Your recording has a note at 2.26 seconds, and steps of 0.25. Where does it belong? | At 2.25 seconds | At 2.50 seconds | At 2.00 seconds | This is the nearest step. | 8
+? You have made a pattern that is fun for you. Others fail. What do you do? | Take some notes away | Tell them to practice more | Make the window smaller | You know it by heart, and they do not. | 8
+project: Your own musical game | rhythm-game-in-godot-8-s2
+brief: Build a rhythm game of your own around one song that you may use: your own music, or music with a free license. It can be a kitchen with pots, a march of ants, or a heart that beats. Let three people play it with their own headphones, and change one thing because of what you saw.
+must: A song that you may use, with its author and license written down | A clock that follows the song to the end | At least 60 notes, written as a text | Three results for a hit, and a clear miss | A row that makes points grow | An answer for eyes at each hit, which never covers the next notes | Long notes, or another second kind | A count before the song, and a pause | A correction for late speakers | A grade, the best result, and one change because of your players
+extra: A second, harder pattern for the same song | A way to play with one hand | A song that gets faster

@@ -6,9 +6,9 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 
 | What                                             | Count |
 | ------------------------------------------------ | ----- |
-| Tasks                                            | 900   |
-| Recorded task videos                             | 876   |
-| Checked task videos                              | 876   |
+| Tasks                                            | 916   |
+| Recorded task videos                             | 892   |
+| Checked task videos                              | 892   |
 | Tasks without a video                            | 24    |
 | Other videos (labs, assistant, two engine clips) | 11    |
 
@@ -890,6 +890,22 @@ A task video counts only when `public/learning/tasks/<task id>.mp4` exists, play
 - `dialogue-and-quests-in-godot-7-s2`: Words With Results: Signs above their heads (47 s)
 - `dialogue-and-quests-in-godot-8-s1`: Endings: The harbor remembers (67 s)
 - `dialogue-and-quests-in-godot-8-s2`: Endings: Two endings (61 s)
+- `rhythm-game-in-godot-1-s1`: The Song Is the Clock: The clock is the song (50 s)
+- `rhythm-game-in-godot-1-s2`: The Song Is the Clock: A pond that dances (50 s)
+- `rhythm-game-in-godot-2-s1`: A Song as a Text: A song as a text (49 s)
+- `rhythm-game-in-godot-2-s2`: A Song as a Text: Fireflies (72 s)
+- `rhythm-game-in-godot-3-s1`: Keys and Hits: Four voices (40 s)
+- `rhythm-game-in-godot-3-s2`: Keys and Hits: Caught (44 s)
+- `rhythm-game-in-godot-4-s1`: Perfect or Late: Perfect, early, late (45 s)
+- `rhythm-game-in-godot-4-s2`: Perfect or Late: Too late (50 s)
+- `rhythm-game-in-godot-5-s1`: Points and Sparks: In a row (45 s)
+- `rhythm-game-in-godot-5-s2`: Points and Sparks: Sparks (37 s)
+- `rhythm-game-in-godot-6-s1`: Mood and Long Notes: The mood of the pond (42 s)
+- `rhythm-game-in-godot-6-s2`: Mood and Long Notes: Hold it (83 s)
+- `rhythm-game-in-godot-7-s1`: Count In and Correct: Three, two, one (63 s)
+- `rhythm-game-in-godot-7-s2`: Count In and Correct: When the speaker is late (60 s)
+- `rhythm-game-in-godot-8-s1`: Your Own Song: Write a song with your fingers (78 s)
+- `rhythm-game-in-godot-8-s2`: Your Own Song: A letter at the end (68 s)
 
 ## Recorded, but not complete
 

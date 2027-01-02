@@ -1,0 +1,133 @@
+{
+  "id": "rhythm-game-in-godot-6-s1",
+  "kind": "tutorial",
+  "title": "Mood and Long Notes: The mood of the pond",
+  "parent": "rhythm-game-in-godot-6",
+  "order": 1,
+  "what": {
+    "goal": "Let the picture show how the song goes, and end it when nobody sings.",
+    "why": "A bar with numbers must be read. Light is felt, also by somebody who only looks at the notes.",
+    "result": "“The pond falls asleep.”",
+    "image": "/learning/tasks/rhythm-game-in-godot-6-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "change_mood",
+      "breadcrumb": [["Script", "main.gd", "change_mood"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-6-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/classes/class_canvasmodulate.html",
+      "highlight": [
+        {
+          "label": "The mood of the pond",
+          "box": [23.83, 62.64, 43.36, 23.89]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write change_mood. Light gets darker with each miss.",
+          "where": "Script ▸ main.gd ▸ change_mood",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-6-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func change_mood(by: float):\n\tmood = clampf(mood + by, 0.0, 1.0)\n\t$Light.color = Color(\"4a5578\").lerp(Color.WHITE, mood)\n\tif mood == 0.0 and is_processing():\n\t\tsay(\"The pond falls asleep\")\n\t\t$Song.stop()\n\t\tset_process(false)"
+          },
+          "highlight": [
+            {
+              "label": "The mood of the pond",
+              "box": [23.83, 62.64, 43.36, 23.89]
+            }
+          ]
+        },
+        {
+          "action": "Call it for each hit and each miss. A miss costs more.",
+          "where": "Script ▸ main.gd ▸ miss",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-6-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tchange_mood(-0.1)"
+          },
+          "caption": [
+            "A miss costs more than a hit brings. At zero, the pond falls asleep, and the song ends."
+          ]
+        },
+        {
+          "action": "Run the scene, and press nothing.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-6-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Some games let you sing to the end, whatever happens. Who would like this, and why?",
+      "mistakes": [
+        {
+          "problem": "The mood gets better than 1.",
+          "fix": "clampf keeps it between 0 and 1."
+        },
+        {
+          "problem": "It is so dark that nobody can play.",
+          "fix": "Begin the color at a dark blue, and not at black."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A hit gives 0.04, and a miss costs 0.1. How many hits make one miss good again?",
+      "options": ["Three", "One", "Ten"],
+      "correct": 0,
+      "explanation": "Three hits bring 0.12.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find change_mood?",
+      "options": [
+        "Script ▸ main.gd ▸ _unhandled_key_input",
+        "Script ▸ main.gd ▸ change_mood",
+        "Script ▸ main.gd ▸ praise"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ change_mood. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write change_mood. Light gets darker with each miss.",
+        "Call it for each hit and each miss. A miss costs more.",
+        "Run the scene, and press nothing."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write change_mood. Light gets darker with each miss. 2. Call it for each hit and each miss. A miss costs more. 3. Run the scene, and press nothing.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-6-s1.zip"
+}

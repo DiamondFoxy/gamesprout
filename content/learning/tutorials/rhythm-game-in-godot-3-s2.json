@@ -1,0 +1,137 @@
+{
+  "id": "rhythm-game-in-godot-3-s2",
+  "kind": "tutorial",
+  "title": "Keys and Hits: Caught",
+  "parent": "rhythm-game-in-godot-3",
+  "order": 2,
+  "what": {
+    "goal": "Find the next note of a lane, and catch it when it is near enough.",
+    "why": "Nobody hits the exact moment. A small window before and after makes the game fair, and still asks for care.",
+    "result": "The firefly disappears on the line.",
+    "image": "/learning/tasks/rhythm-game-in-godot-3-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "hit",
+      "breadcrumb": [["Script", "main.gd", "hit"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-3-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "The next firefly",
+          "box": [23.83, 56.53, 39.3, 30.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, write hit. Look only at the first note of this lane that is still coming.",
+          "where": "Script ▸ main.gd ▸ hit",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-3-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func hit(lane: int):\n\t# The next firefly of this lane, if it is near enough\n\tfor note in $Notes.list:\n\t\tif note.lane != lane or note.state != \"coming\":\n\t\t\tcontinue\n\t\tvar error: float = $Song.now - note.time\n\t\tif absf(error) <= GOOD:\n\t\t\tnote.state = \"done\"\n\t\treturn"
+          },
+          "highlight": [
+            {
+              "label": "The next firefly",
+              "box": [23.83, 56.53, 39.3, 30.56]
+            }
+          ]
+        },
+        {
+          "action": "Compare the time of the song with the time of the note. GOOD is the window.",
+          "where": "Script ▸ main.gd ▸ GOOD",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-3-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "const GOOD := 0.13"
+          },
+          "caption": [
+            "Only the first one in the lane counts. Otherwise, one press could catch a firefly that comes much later."
+          ]
+        },
+        {
+          "action": "Run the scene, and catch some.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-3-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Set GOOD to 0.05, and then to 0.3. When is it unfair, and when is it boring?",
+      "mistakes": [
+        {
+          "problem": "One press catches two fireflies.",
+          "fix": "return has to come after the first one."
+        },
+        {
+          "problem": "Nothing can be caught any more after a miss.",
+          "fix": "The missed note is still the first one. The next task takes care of it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "error is -0.04. What does this mean?",
+      "options": [
+        "The key came a little too early",
+        "The key came a little too late",
+        "The wrong key was pressed"
+      ],
+      "correct": 0,
+      "explanation": "The song has not reached the note yet.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find hit?",
+      "options": [
+        "Shader Editor ▸ water.gdshader ▸ fragment",
+        "Inspector ▸ CPUParticles2D ▸ Time",
+        "Script ▸ main.gd ▸ hit"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ hit. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, write hit. Look only at the first note of this lane that is still coming.",
+        "Compare the time of the song with the time of the note. GOOD is the window.",
+        "Run the scene, and catch some."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, write hit. Look only at the first note of this lane that is still coming. 2. Compare the time of the song with the time of the note. GOOD is the window. 3. Run the scene, and catch some.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-3-s2.zip"
+}

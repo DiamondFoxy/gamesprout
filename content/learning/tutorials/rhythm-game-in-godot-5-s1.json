@@ -1,0 +1,133 @@
+{
+  "id": "rhythm-game-in-godot-5-s1",
+  "kind": "tutorial",
+  "title": "Points and Sparks: In a row",
+  "parent": "rhythm-game-in-godot-5",
+  "order": 1,
+  "what": {
+    "goal": "Count points, and more of them for many hits in a row.",
+    "why": "One hit is easy. Twenty without a mistake are exciting, and with each one there is more to lose.",
+    "result": "30 in a row.",
+    "image": "/learning/tasks/rhythm-game-in-godot-5-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 14,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "combo",
+      "breadcrumb": [["Script", "main.gd", "praise"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-5-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "More in a row",
+          "box": [23.83, 29.31, 43.36, 10.56]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, count the row, and multiply the points.",
+          "where": "Script ▸ main.gd ▸ praise",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-5-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tcombo += 1\n\tscore += (100 if perfect else 50) * mini(1 + combo / 10, 4)\n\tshow_score()"
+          },
+          "highlight": [
+            {
+              "label": "More in a row",
+              "box": [23.83, 29.31, 43.36, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "A miss ends the row.",
+          "where": "Script ▸ main.gd ▸ miss",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-5-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func miss():\n\tsay(\"Miss\")\n\tcombo = 0\n\tshow_score()"
+          },
+          "caption": [
+            "A miss sets the row back to zero. This is what makes your heart beat."
+          ]
+        },
+        {
+          "action": "Run the scene, and try to get ten in a row.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-5-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Work out on paper: how many points does a perfect song with 40 notes bring?",
+      "mistakes": [
+        {
+          "problem": "The points grow without end.",
+          "fix": "mini keeps the factor at 4."
+        },
+        {
+          "problem": "Godot warns about a division.",
+          "fix": "combo / 10 cuts off the rest, and this is what we want here."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "You have 25 in a row. How much does the next perfect hit bring?",
+      "options": ["300 points", "100 points", "2,600 points"],
+      "correct": 0,
+      "explanation": "1 + 26 / 10 is 3, and 3 times 100 is 300.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find combo?",
+      "options": [
+        "Script ▸ settings.gd ▸ set_volume",
+        "Script ▸ main.gd ▸ praise",
+        "Script ▸ check.gd ▸ contrast"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ praise. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, count the row, and multiply the points.",
+        "A miss ends the row.",
+        "Run the scene, and try to get ten in a row."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, count the row, and multiply the points. 2. A miss ends the row. 3. Run the scene, and try to get ten in a row.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-5-s1.zip"
+}

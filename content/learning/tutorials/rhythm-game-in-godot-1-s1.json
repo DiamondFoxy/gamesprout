@@ -1,0 +1,137 @@
+{
+  "id": "rhythm-game-in-godot-1-s1",
+  "kind": "tutorial",
+  "title": "The Song Is the Clock: The clock is the song",
+  "parent": "rhythm-game-in-godot-1",
+  "order": 1,
+  "what": {
+    "goal": "Ask the song for its time, and count the beats.",
+    "why": "A tenth of a second decides in a rhythm game. A clock of your own drifts away from the music, and then every hit feels wrong.",
+    "result": "Beat 1, beat 2, beat 3 …",
+    "image": "/learning/tasks/rhythm-game-in-godot-1-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 7,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "get_playback_position",
+      "breadcrumb": [["Script", "song.gd", "_process"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-1-s1-1.jpg",
+      "notes": "The video has no sound. Run the project to hear the song.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/sync_with_audio.html",
+      "highlight": [
+        {
+          "label": "Attach Script",
+          "box": [17.03, 10.83, 2.5, 4.58]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "Select Song, and attach a script.",
+          "where": "Scene ▸ Main ▸ Song",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-1-s1-1.jpg",
+          "highlight": [
+            {
+              "label": "Attach Script",
+              "box": [17.03, 10.83, 2.5, 4.58]
+            }
+          ]
+        },
+        {
+          "action": "Ask for the position. Add the time since the last mix, and take away the way to the speaker.",
+          "where": "Script ▸ song.gd ▸ _process",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-1-s1-2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\tvar heard := get_playback_position() + AudioServer.get_time_since_last_mix()\n\t\theard -= AudioServer.get_output_latency()\n\t\tnow = maxf(now, heard) # The time never goes back"
+          },
+          "highlight": [
+            {
+              "label": "The time of the song",
+              "box": [23.83, 59.86, 57.58, 10.56]
+            }
+          ]
+        },
+        {
+          "action": "Count the beats, and run the scene.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-1-s1-3.jpg",
+          "see": "Two beats in each second",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Clap with the song for a whole minute. Does the output still count with you at the end?",
+      "mistakes": [
+        {
+          "problem": "The time jumps in small steps.",
+          "fix": "get_time_since_last_mix is missing. The sound card works in packets."
+        },
+        {
+          "problem": "A beat comes two times.",
+          "fix": "The time went back a little. Keep the larger one with maxf."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why not simply add delta to a clock?",
+      "options": [
+        "It would drift away from the song",
+        "delta is not allowed in _process",
+        "The song would play faster"
+      ],
+      "correct": 0,
+      "explanation": "The sound has its own clock, and players hear the sound.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find get_playback_position?",
+      "options": [
+        "Script ▸ song.gd ▸ _process",
+        "Scene ▸ New Scene ▸ Other Node ▸ StaticBody3D",
+        "Project ▸ Project Settings ▸ Input Map"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ song.gd ▸ _process. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "Select Song, and attach a script.",
+        "Ask for the position. Add the time since the last mix, and take away the way to the speaker.",
+        "Count the beats, and run the scene."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. Select Song, and attach a script. 2. Ask for the position. Add the time since the last mix, and take away the way to the speaker. 3. Count the beats, and run the scene.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-1-s1.zip"
+}

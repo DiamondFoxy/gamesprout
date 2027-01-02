@@ -1,0 +1,137 @@
+{
+  "id": "rhythm-game-in-godot-3-s1",
+  "kind": "tutorial",
+  "title": "Keys and Hits: Four voices",
+  "parent": "rhythm-game-in-godot-3",
+  "order": 1,
+  "what": {
+    "goal": "Let each key open the mouth of its frog.",
+    "why": "Before anything is judged, pressing must feel good. The answer has to come in the same moment.",
+    "result": "A choir below your fingers.",
+    "image": "/learning/tasks/rhythm-game-in-godot-3-s1.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 11,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "_unhandled_key_input",
+      "breadcrumb": [["Script", "main.gd", "_unhandled_key_input"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-3-s1-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html",
+      "highlight": [
+        {
+          "label": "A key for each frog",
+          "box": [23.83, 59.86, 66.41, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, find the frog of a key. Change its picture when the key goes down, and back when it goes up.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-3-s1-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func _unhandled_key_input(event):\n\tif event.echo:\n\t\treturn\n\tvar lane := KEYS.find(event.keycode)\n\tif lane < 0:\n\t\treturn\n\tvar frog: Sprite2D = $Frogs.get_child(lane)\n\tfrog.texture = preload(\"res://frog-sing.svg\") if event.pressed else preload(\"res://frog.svg\")"
+          },
+          "highlight": [
+            {
+              "label": "A key for each frog",
+              "box": [23.83, 59.86, 66.41, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Leave out echo. It comes again and again while a key stays down.",
+          "where": "Script ▸ main.gd ▸ _unhandled_key_input",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-3-s1-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tif event.echo:\n\t\treturn"
+          },
+          "caption": [
+            "event.echo comes when a key stays down. We do not want that."
+          ]
+        },
+        {
+          "action": "Run the scene, and play with the keys.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-3-s1-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Which four keys would you take for one hand? Try them for a whole song.",
+      "mistakes": [
+        {
+          "problem": "On another keyboard, the keys lie somewhere else.",
+          "fix": "keycode means the letter. physical_keycode means the place on the keyboard."
+        },
+        {
+          "problem": "A frog keeps its mouth open.",
+          "fix": "Change the picture in both cases, for pressed and for released."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Why is the key read in an event, and not in _process?",
+      "options": [
+        "The event tells of each press, also of a very short one",
+        "_process cannot read keys",
+        "Events are drawn in front"
+      ],
+      "correct": 0,
+      "explanation": "Between two pictures, a fast finger can press and let go.",
+      "review": 3
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find _unhandled_key_input?",
+      "options": [
+        "Script ▸ sound.gd ▸ LIST",
+        "Script ▸ sound.gd ▸ QUIETER",
+        "Script ▸ main.gd ▸ _unhandled_key_input"
+      ],
+      "correct": 2,
+      "explanation": "Godot: Script ▸ main.gd ▸ _unhandled_key_input. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, find the frog of a key. Change its picture when the key goes down, and back when it goes up.",
+        "Leave out echo. It comes again and again while a key stays down.",
+        "Run the scene, and play with the keys."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, find the frog of a key. Change its picture when the key goes down, and back when it goes up. 2. Leave out echo. It comes again and again while a key stays down. 3. Run the scene, and play with the keys.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-3-s1.zip"
+}

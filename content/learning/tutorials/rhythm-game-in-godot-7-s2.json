@@ -1,0 +1,137 @@
+{
+  "id": "rhythm-game-in-godot-7-s2",
+  "kind": "tutorial",
+  "title": "Count In and Correct: When the speaker is late",
+  "parent": "rhythm-game-in-godot-7",
+  "order": 2,
+  "what": {
+    "goal": "Measure how late a player is, and take it into account.",
+    "why": "Wireless headphones can be a fifth of a second late. Without a correction, your game is unfair, and nobody knows why.",
+    "result": "From “Late” to “Perfect!” with one key.",
+    "image": "/learning/tasks/rhythm-game-in-godot-7-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 18,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "offset",
+      "breadcrumb": [["Script", "song.gd", "offset"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-7-s2-1.jpg",
+      "notes": "We made exactly this mistake with the sign at first. A program that always pressed 80 milliseconds late showed it. After the correction, it got the best grade.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/audio/sync_with_audio.html",
+      "highlight": [
+        {
+          "label": "How late on average?",
+          "box": [23.83, 75.97, 54.22, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, collect the error of each hit, and work out the average.",
+          "where": "Script ▸ main.gd ▸ average",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-7-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func average() -> float:\n\treturn errors.reduce(func(sum, one): return sum + one, 0.0) / errors.size()"
+          },
+          "highlight": [
+            {
+              "label": "How late on average?",
+              "box": [23.83, 75.97, 54.22, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "C takes the average away from offset, and song.gd adds offset to its time.",
+          "where": "Script ▸ song.gd ▸ _process",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-7-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\theard -= AudioServer.get_output_latency() + offset"
+          },
+          "caption": [
+            "Each hit tells by how much it was off. C takes the average over into the clock of the song."
+          ]
+        },
+        {
+          "action": "Run the scene, sing ten notes, and press C.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-7-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Measure your speaker and your headphones. How large is the difference?",
+      "mistakes": [
+        {
+          "problem": "After C, everything is worse.",
+          "fix": "The sign is wrong. Somebody who is late needs a clock that goes behind, so take the average away."
+        },
+        {
+          "problem": "The number jumps a lot.",
+          "fix": "Use more hits. An average of two says nothing."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "A player is late by 60 milliseconds on average, but each hit is very regular. What is the likely reason?",
+      "options": [
+        "The sound reaches them late",
+        "They cannot keep the beat",
+        "The song is too fast"
+      ],
+      "correct": 0,
+      "explanation": "Regular mistakes come from the device, and random ones from the hands.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find offset?",
+      "options": [
+        "Script ▸ song.gd ▸ offset",
+        "Inspector ▸ Environment ▸ Tonemap",
+        "Scene dock ▸ Main ▸ + ▸ SpotLight3D"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ song.gd ▸ offset. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, collect the error of each hit, and work out the average.",
+        "C takes the average away from offset, and song.gd adds offset to its time.",
+        "Run the scene, sing ten notes, and press C."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, collect the error of each hit, and work out the average. 2. C takes the average away from offset, and song.gd adds offset to its time. 3. Run the scene, sing ten notes, and press C.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-7-s2.zip"
+}

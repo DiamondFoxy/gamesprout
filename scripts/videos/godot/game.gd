@@ -758,6 +758,38 @@ func act(op: Array):
 			press("Space", true)
 			await wait(0.06)
 			press("Space", false)
+		"from": # Goes to a second of the song. What comes before is over.
+			var tune = get_tree().current_scene.get_node("Song")
+			if get_tree().current_scene.has_node("Notes"):
+				for n in get_tree().current_scene.get_node("Notes").list: if n.time < float(op[1]): n.state = "done"
+			tune.play(float(op[1]))
+			tune.now = float(op[1])
+		"sing": # Presses the keys of the song: for so many seconds, so many milliseconds late, and leaves out each n-th note.
+			var clock = get_tree().current_scene.get_node("Song")
+			var notes_node: Node = get_tree().current_scene.get_node_or_null("Notes")
+			var coming: Array = notes_node.list.filter(func(n): return n.state == "coming")
+			var late := float(op[2]) / 1000.0 if op.size() > 2 else 0.0
+			var left_out := int(op[3]) if op.size() > 3 else 0
+			var until_then := Time.get_ticks_msec() + int(float(op[1]) * 1000)
+			var ups := []
+			var number := 0
+			while number < coming.size() and coming[number].time < clock.now - 0.05: number += 1
+			while Time.get_ticks_msec() < until_then:
+				# The player hears the song, and knows nothing of a correction.
+				var moved = clock.get("offset")
+				var heard: float = clock.now - (0.0 if moved == null else float(moved))
+				while number < coming.size() and heard >= coming[number].time + late:
+					var one: Dictionary = coming[number]
+					number += 1
+					if left_out and number % left_out == 0: continue
+					press("DFJK"[one.lane], true)
+					ups.append([one.time + late + maxf(one.get("length", 0.0), 0.1), "DFJK"[one.lane]])
+				for up in ups.duplicate():
+					if heard >= up[0]:
+						press(up[1], false)
+						ups.erase(up)
+				await get_tree().process_frame
+			for up in ups: press(up[1], false)
 		"stroll": # Walks with real keys, one word after the other: 400,300 is a place for the fox, 1.5s waits, and others are keys.
 			var walker: Node2D = get_tree().current_scene.get_node("Fox")
 			for word: String in op[1].split(" "):

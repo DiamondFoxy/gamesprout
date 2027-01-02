@@ -1,0 +1,133 @@
+{
+  "id": "rhythm-game-in-godot-8-s2",
+  "kind": "tutorial",
+  "title": "Your Own Song: A letter at the end",
+  "parent": "rhythm-game-in-godot-8",
+  "order": 2,
+  "what": {
+    "goal": "Show a grade, and keep the best result.",
+    "why": "“Once more” is the best thing that somebody can say about your game. A letter that is almost an S makes them say it.",
+    "result": "S",
+    "image": "/learning/tasks/rhythm-game-in-godot-8-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "finish",
+      "breadcrumb": [["Script", "main.gd", "finish"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-8-s2-1.jpg",
+      "notes": "We let a program play the whole song: in time, always late, and without some notes. It got an S, a C and a B.",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+      "highlight": [
+        {
+          "label": "S, A, B or C",
+          "box": [23.83, 55.97, 61.64, 7.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In main.gd, turn the hits into a part of all notes, and the part into a letter.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-8-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar part: float = points / maxi($Notes.list.size(), 1)\n\tvar grade := \"S\" if part > 0.95 else \"A\" if part > 0.8 else \"B\" if part > 0.6 else \"C\""
+          },
+          "highlight": [
+            {
+              "label": "S, A, B or C",
+              "box": [23.83, 55.97, 61.64, 7.22]
+            }
+          ]
+        },
+        {
+          "action": "Keep the best score in a file.",
+          "where": "Script ▸ main.gd ▸ finish",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-8-s2-step2.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\tvar best := 0\n\tif FileAccess.file_exists(FILE):\n\t\tbest = int(JSON.parse_string(FileAccess.get_file_as_string(FILE)).best)\n\tif score > best:\n\t\tFileAccess.open(FILE, FileAccess.WRITE).store_string(JSON.stringify({\"best\": score}))"
+          },
+          "caption": [
+            "The best result is kept in a file. And when the pond falls asleep, the same end comes."
+          ]
+        },
+        {
+          "action": "Run the scene, and sing the whole song.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-8-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Play three times. Do you get better? If not, what does the game not tell you?",
+      "mistakes": [
+        {
+          "problem": "After falling asleep, nothing can be pressed any more.",
+          "fix": "This needs the same end as the song. Call finish there, too."
+        },
+        {
+          "problem": "Everybody gets an S.",
+          "fix": "Move the borders. An S should be rare, and a B friendly."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "40 notes: 30 perfect, 4 good and 6 missed. Which part is it?",
+      "options": ["80 percent", "85 percent", "75 percent"],
+      "correct": 0,
+      "explanation": "30 and 4 halves are 32, and 32 of 40 are 80 percent.",
+      "review": 1
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find finish?",
+      "options": [
+        "Script ▸ main.gd ▸ finish",
+        "Scene dock ▸ Hero ▸ + ▸ Area2D",
+        "Inspector ▸ Collision ▸ Layer"
+      ],
+      "correct": 0,
+      "explanation": "Godot: Script ▸ main.gd ▸ finish. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In main.gd, turn the hits into a part of all notes, and the part into a letter.",
+        "Keep the best score in a file.",
+        "Run the scene, and sing the whole song."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In main.gd, turn the hits into a part of all notes, and the part into a letter. 2. Keep the best score in a file. 3. Run the scene, and sing the whole song.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-8-s2.zip"
+}

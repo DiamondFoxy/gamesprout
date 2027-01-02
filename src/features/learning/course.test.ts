@@ -10,7 +10,7 @@ const plans = readdirSync(folder).map((file) =>
   readCourse(file.replace(".txt", ""), readFileSync(folder + file, "utf8")),
 );
 describe("complete courses", () => {
-  it("has 52 plans", () => expect(plans).toHaveLength(52));
+  it("has 53 plans", () => expect(plans).toHaveLength(53));
   it.each(plans.map((plan) => [plan.id, plan] as const))(
     "%s has every part",
     (id, plan) => {

@@ -1,0 +1,133 @@
+{
+  "id": "rhythm-game-in-godot-6-s2",
+  "kind": "tutorial",
+  "title": "Mood and Long Notes: Hold it",
+  "parent": "rhythm-game-in-godot-6",
+  "order": 2,
+  "what": {
+    "goal": "Add long notes that want to be held.",
+    "why": "Short notes are for fingers that jump. Long ones bring rest, and make singers out of drummers.",
+    "result": "A light with a tail.",
+    "image": "/learning/tasks/rhythm-game-in-godot-6-s2.jpg",
+    "difficulty": "Intermediate",
+    "minutes": 16,
+    "reward": {
+      "xp": 15,
+      "gems": 2
+    },
+    "prerequisites": [
+      "Godot 4.3 or newer, with the project of this task. You can download it above the steps",
+      "You know variables, functions and arrays, for example from GDScript for Beginners"
+    ]
+  },
+  "engines": ["godot"],
+  "where": {
+    "godot": {
+      "available": true,
+      "name": "held",
+      "breadcrumb": [["Script", "main.gd", "let_go"]],
+      "panel": "Script",
+      "image": "/learning/photo/godot/rhythm-game-in-godot-6-s2-1.jpg",
+      "notes": "",
+      "verified": true,
+      "docs": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html",
+      "highlight": [
+        {
+          "label": "Let go",
+          "box": [23.83, 42.64, 40, 27.22]
+        }
+      ]
+    }
+  },
+  "how": {
+    "godot": {
+      "steps": [
+        {
+          "action": "In chart.gd, let each = make the last note longer. In notes.gd, draw the tail.",
+          "where": "Script ▸ chart.gd ▸ read",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-6-s2-step1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "\t\telif all[i] == \"=\":\n\t\t\tnotes[-1].length += HALF"
+          },
+          "caption": [
+            "Some fireflies want to be held. In the text, the sign = makes a note longer."
+          ]
+        },
+        {
+          "action": "In main.gd, write let_go. Who lets go too early has missed the note.",
+          "where": "Script ▸ main.gd ▸ let_go",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-6-s2-1.jpg",
+          "code": {
+            "lang": "gdscript",
+            "text": "func let_go(lane: int):\n\tfor note in $Notes.list:\n\t\tif note.lane == lane and note.state == \"held\":\n\t\t\tif $Song.now < note.time + note.length - GOOD:\n\t\t\t\tnote.state = \"missed\"\n\t\t\t\tmiss()\n\t\t\telse:\n\t\t\t\tend_hold(note)"
+          },
+          "highlight": [
+            {
+              "label": "Let go",
+              "box": [23.83, 42.64, 40, 27.22]
+            }
+          ]
+        },
+        {
+          "action": "Run the scene, and hold the long ones.",
+          "where": "Run bar ▸ Run Current Scene (F6)",
+          "image": "/learning/photo/godot/rhythm-game-in-godot-6-s2-2.jpg",
+          "highlight": [
+            {
+              "label": "Run Current Scene",
+              "box": [91.72, 0.83, 2.5, 4.17]
+            }
+          ]
+        }
+      ],
+      "check": "Write a row in which one hand holds, while the other one plays. You need a second row of letters for it. How would you read both?",
+      "mistakes": [
+        {
+          "problem": "The tail stays when the note is over.",
+          "fix": "_process has to end a note that is held until its time is over."
+        },
+        {
+          "problem": "Error in the first row.",
+          "fix": "A = needs a note before it."
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "D==. is in the text. How long is the note, with half a beat for each sign?",
+      "options": ["One beat", "Three beats", "Two beats"],
+      "correct": 0,
+      "explanation": "Two signs = are two halves.",
+      "review": 2
+    },
+    {
+      "type": "location",
+      "prompt": "In Godot, where do you find held?",
+      "options": [
+        "Script ▸ main.gd ▸ praise",
+        "Script ▸ main.gd ▸ let_go",
+        "Script ▸ song.gd ▸ start"
+      ],
+      "correct": 1,
+      "explanation": "Godot: Script ▸ main.gd ▸ let_go. It is in the Script.",
+      "review": 0
+    },
+    {
+      "type": "order",
+      "prompt": "Put these Godot steps in order.",
+      "options": [
+        "In chart.gd, let each = make the last note longer. In notes.gd, draw the tail.",
+        "In main.gd, write let_go. Who lets go too early has missed the note.",
+        "Run the scene, and hold the long ones."
+      ],
+      "correct": 0,
+      "explanation": "In Godot: 1. In chart.gd, let each = make the last note longer. In notes.gd, draw the tail. 2. In main.gd, write let_go. Who lets go too early has missed the note. 3. Run the scene, and hold the long ones.",
+      "review": 1
+    }
+  ],
+  "links": [],
+  "project": "/learning/files/rhythm-game-in-godot-6-s2.zip"
+}
